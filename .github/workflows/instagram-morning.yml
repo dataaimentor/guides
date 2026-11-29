@@ -66,12 +66,17 @@ jobs:
           set -euo pipefail
           TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
           TITLE=$(python -c "import json; print(json.load(open('output/post.json'))['title'])")
-          # Remove a half-finished draft left by an earlier failed run.
-          if [ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)" = "true" ]; then
+          # Remove a half-finished draft left by an earlier failed run, or skip if already published.
+          IS_DRAFT=$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || echo "missing")
+          if [ "$IS_DRAFT" = "true" ]; then
             gh release delete "$TAG" --yes
+            gh release create "$TAG" output/reel.mp4 --title "$TITLE" --notes-file output/caption.txt
+          elif [ "$IS_DRAFT" = "false" ]; then
+            echo "Release $TAG already exists (published); skipping duplicate creation."
+          else
+            # Attach only reel.mp4 so Zapier's Publish Video step always gets the exact MP4 asset.
+            gh release create "$TAG" output/reel.mp4 --title "$TITLE" --notes-file output/caption.txt
           fi
-          # Attach only reel.mp4 so Zapier's Publish Video step always gets the exact MP4 asset.
-          gh release create "$TAG" output/reel.mp4 --title "$TITLE" --notes-file output/caption.txt
 
       - name: Record progress
         if: env.PUBLISH == 'true'
