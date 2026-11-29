@@ -76,15 +76,16 @@ jobs:
           python src/generate.py --mark-posted
           TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
           PDF=$(python -c "import json; print(json.load(open('output/post.json'))['pdf'])")
-          mkdir -p posts archive
+          mkdir -p posts archive docs
           cp output/spec.json "posts/${TAG}.json"
           cp "$PDF" "archive/${TAG}.pdf"
           if [ -f output/reel.mp4 ]; then
             cp output/reel.mp4 "archive/${TAG}-reel.mp4"
           fi
+          python src/build_site.py
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add history.json posts/ archive/
-          git commit -m "chore: record published guide"
+          git add history.json posts/ archive/ docs/
+          git commit -m "chore: record published guide and update web reader"
           git pull --rebase
           git push
