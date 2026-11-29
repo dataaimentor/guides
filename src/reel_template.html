@@ -9,13 +9,19 @@
   @font-face { font-family: 'JetBrainsMono'; src: url('../fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
 
   :root {
-    --bg: #F5F3EE;
-    --ink: #18181B;
-    --muted: #64748B;
-    --accent: #D97757;
-    --indigo: #5B32D6;
+    --bg: #F4F5FC;
+    --grid: rgba(76, 29, 190, 0.055);
+    --ink: #0B1026;
+    --muted: #525A75;
+    --accent: #5B32D6;
+    --accent-text: #FFFFFF;
+    --accent-soft: rgba(91, 50, 214, 0.22);
+    --secondary: #C2410C;
+    --secondary-bg: #FFEDD5;
     --card-bg: #FFFFFF;
-    --card-border: #E7E2D8;
+    --card-border: #DCE0F2;
+    --sub-bg: #0B1026;
+    --sub-text: #FFFFFF;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,402 +29,291 @@
     width: 1080px;
     height: 1920px;
     overflow: hidden;
-    font-family: 'Poppins', sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--ink);
+    font-family: 'Poppins', sans-serif;
   }
 
   .canvas {
     position: relative;
     width: 1080px;
     height: 1920px;
-    overflow: hidden;
     background-color: var(--bg);
-  }
-  .canvas.bg-cream_dots {
-    background-color: #F5F3EE;
-    background-image: radial-gradient(rgba(24, 24, 27, 0.12) 2px, transparent 2px);
-    background-size: 38px 38px;
-    color: #18181B;
-  }
-  .canvas.bg-brand_orange {
-    background-color: #D97757;
-    background-image: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.14) 0%, transparent 65%);
-    color: #FFFFFF;
-  }
-  .canvas.bg-brand_indigo {
-    background-color: #5B32D6;
-    background-image: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.14) 0%, transparent 65%);
-    color: #FFFFFF;
-  }
-  .canvas.bg-dark_slate {
-    background-color: #141418;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 2px, transparent 2px);
-    background-size: 38px 38px;
-    color: #F8FAFC;
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 54px 54px;
+    overflow: hidden;
   }
 
-  /* Persistent Top Terminal HUD Chrome */
-  .hud-bar {
+  /* Same Topbar Header as instagram-reels-engine */
+  .topbar {
     position: absolute;
-    top: 92px;
-    left: 68px;
-    right: 68px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    z-index: 22;
-  }
-  .hud-left { opacity: 0.72; }
-  .hud-right {
-    padding: 8px 18px;
-    border-radius: 10px;
-    background: rgba(217, 119, 87, 0.16);
-    border: 2px solid #D97757;
-    color: #D97757;
-  }
-  .canvas.bg-brand_indigo .hud-right,
-  .canvas.bg-brand_orange .hud-right {
-    background: rgba(255, 255, 255, 0.18);
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-  }
-
-  /* Top Zone: Dynamic 1-5 word kinetic captions */
-  .caption-zone {
-    position: absolute;
-    top: 175px;
+    top: 106px;
     left: 64px;
     right: 64px;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    justify-content: space-between;
     z-index: 20;
-    min-height: 110px;
   }
-  .cap-word {
-    font-size: 54px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-  }
-  .cap-serif {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-style: italic;
-    font-weight: 700;
-    font-size: 58px;
-    color: #D97757;
-    line-height: 1.1;
-  }
-  .canvas.bg-brand_indigo .cap-serif,
-  .canvas.bg-brand_orange .cap-serif {
-    color: #FDE68A;
-  }
-  .cap-pill {
-    font-size: 54px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    padding: 10px 30px;
-    border-radius: 22px;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
-    line-height: 1.15;
-  }
-  .cap-pill.orange { background: #D97757; color: #FFFFFF; }
-  .cap-pill.indigo { background: #5B32D6; color: #FFFFFF; }
-  .cap-pill.white { background: #FFFFFF; color: #18181B; }
-  .cap-pill.dark { background: #18181B; color: #FFFFFF; }
-
-  /* Center Zone: Focal UI Mockup Card */
-  .center-zone {
-    position: absolute;
-    top: 345px;
-    left: 72px;
-    right: 72px;
-    height: 980px;
+  .brand {
     display: flex;
     align-items: center;
+    gap: 16px;
+  }
+  .brand img {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ink);
+  }
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .brand-sub {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .topic-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--secondary);
+    background: var(--secondary-bg);
+    border: 1.5px solid var(--accent-soft);
+    padding: 9px 18px;
+    border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Same Minimal Cover Intro as instagram-reels-engine */
+  .intro-cover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     justify-content: center;
+    text-align: center;
+    padding: 0 76px;
+    z-index: 18;
+  }
+  .intro-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--secondary);
+    background: var(--secondary-bg);
+    border: 1.5px solid var(--accent-soft);
+    padding: 10px 24px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+  }
+  .intro-title {
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    max-width: 920px;
+  }
+  .intro-title-accent { color: var(--accent); }
+  .intro-rule {
+    width: 110px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--accent);
+    margin: 42px auto 34px;
+  }
+  .intro-sub {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 22px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Same Headlines */
+  .headline-wrap {
+    position: absolute;
+    top: 235px;
+    left: 64px;
+    right: 64px;
+    text-align: center;
+    z-index: 15;
+  }
+  .headline-main {
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+  .headline-accent {
+    font-size: 62px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .stage {
+    position: absolute;
+    top: 425px;
+    left: 60px;
+    right: 60px;
+    height: 980px;
     z-index: 10;
   }
 
-  .ui-card {
-    width: 100%;
-    background: #FFFFFF;
-    color: #18181B;
-    border-radius: 34px;
-    border: 3px solid #18181B;
-    box-shadow: 12px 12px 0px rgba(24, 24, 27, 0.85);
-    overflow: hidden;
+  .card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 32px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.05);
   }
 
-  /* Split-Flap Mechanical Board */
-  .flap-card {
-    background: #18181B;
-    color: #F8FAFC;
-    padding: 40px 36px;
+  .subtitle-bar {
+    position: absolute;
+    top: 1475px;
+    left: 64px;
+    right: 64px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
   }
-  .flap-label {
+  .subtitle-pill {
+    background: var(--sub-bg);
+    color: var(--sub-text);
+    font-size: 28px;
+    font-weight: 700;
+    padding: 18px 34px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    letter-spacing: 0.02em;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+  }
+  .footer-meta {
     font-family: 'JetBrainsMono', monospace;
     font-size: 18px;
-    color: #94A3B8;
-    letter-spacing: 0.12em;
+    color: var(--muted);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
   }
-  .flap-row {
-    background: #27272A;
-    border: 2px solid #3F3F46;
-    border-radius: 16px;
-    padding: 22px 28px;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 40px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-  }
-  .flap-row.highlight {
-    background: #D97757;
-    border-color: #FFFFFF;
-    color: #FFFFFF;
-  }
 
-  /* Animated IG Comments Sheet CTA */
-  .comment-sheet {
-    background: #FFFFFF;
-    color: #18181B;
-    padding: 32px 36px;
+  /* Concept Cards */
+  .concept-wrap {
+    width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    justify-content: center;
+    gap: 22px;
   }
-  .comment-head {
-    text-align: center;
-    font-size: 24px;
-    font-weight: 700;
-    padding-bottom: 14px;
-    border-bottom: 2px solid #E2E8F0;
-  }
-  .comment-item {
+  .concept-card {
+    padding: 30px 34px;
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 18px;
-    border-radius: 18px;
-    background: #F8FAFC;
-    border: 1.5px solid #E2E8F0;
+    gap: 24px;
+    border: 2px solid var(--card-border);
+    border-radius: 28px;
+    background: var(--card-bg);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.07);
   }
-  .comment-dot {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #5B32D6;
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 20px;
+  .concept-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px var(--accent-soft);
+  }
+  .concept-icon {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 38px;
     flex-shrink: 0;
+    border: 2px solid var(--accent-soft);
   }
-  .comment-user { font-size: 20px; font-weight: 700; color: #0F172A; }
-  .comment-txt { font-size: 24px; font-weight: 600; color: #D97757; font-family: 'JetBrainsMono', monospace; }
+  .concept-card.active .concept-icon {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .concept-title { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+  .concept-detail { font-size: 21px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
 
-  /* 1. Browser Card */
-  .browser-bar {
-    background: #F1EFEA;
-    padding: 22px 28px;
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    border-bottom: 1.5px solid #E5E0D5;
-  }
-  .dots { display: flex; gap: 10px; }
-  .dots span { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
-  .url-pill {
-    flex: 1;
-    background: #FFFFFF;
-    border-radius: 12px;
-    padding: 10px 20px;
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 20px;
-    color: #475569;
-    text-align: center;
-  }
-  .browser-body { padding: 48px 46px 54px; }
-  .serif-title {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.12;
-    color: #18181B;
-    margin-bottom: 24px;
-  }
-  .browser-list { display: flex; flex-direction: column; gap: 18px; }
-  .browser-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    font-size: 26px;
-    font-weight: 500;
-    color: #334155;
-    background: #F8F7F4;
-    padding: 18px 24px;
-    border-radius: 18px;
-    border-left: 6px solid #5B32D6;
-  }
-
-  /* 2. iMessage Chat Card */
-  .chat-card {
-    background: #FFFFFF;
-    padding: 36px 36px 44px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .chat-header {
-    text-align: center;
-    font-size: 20px;
-    font-weight: 600;
-    color: #64748B;
+  /* Comparison Table */
+  .comp-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .comp-card { padding: 34px 38px; display: flex; flex-direction: column; gap: 18px; }
+  .comp-head {
+    display: grid;
+    grid-template-columns: 2fr 2.4fr 2.6fr;
     padding-bottom: 16px;
-    border-bottom: 1.5px solid #F1F5F9;
-  }
-  .bubble {
-    max-width: 82%;
-    padding: 22px 28px;
-    border-radius: 28px;
-    font-size: 29px;
-    line-height: 1.32;
-    font-weight: 500;
-  }
-  .bubble.them {
-    align-self: flex-start;
-    background: #E9E9EB;
-    color: #18181B;
-    border-bottom-left-radius: 8px;
-  }
-  .bubble.me {
-    align-self: flex-end;
-    background: #007AFF;
-    color: #FFFFFF;
-    border-bottom-right-radius: 8px;
-  }
-
-  /* 3. Brand Splash */
-  .splash-box {
-    width: 100%;
-    text-align: center;
-    padding: 40px 24px;
-  }
-  .splash-kicker {
+    border-bottom: 2px solid var(--card-border);
     font-family: 'JetBrainsMono', monospace;
-    font-size: 24px;
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: 0.12em;
+    color: var(--muted);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    opacity: 0.88;
-    margin-bottom: 22px;
   }
-  .splash-big {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 86px;
-    font-weight: 700;
-    line-height: 1.06;
-    color: #FFFFFF;
-  }
-  .splash-sub {
-    margin-top: 24px;
-    font-size: 30px;
-    font-weight: 500;
-    opacity: 0.92;
-  }
-
-  /* 4. Receipt / Value Breakdown Card */
-  .receipt-card { padding: 40px 42px 0; }
-  .receipt-head {
-    display: flex;
-    justify-content: space-between;
+  .comp-row {
+    display: grid;
+    grid-template-columns: 2fr 2.4fr 2.6fr;
     align-items: center;
-    padding-bottom: 24px;
-    border-bottom: 2px dashed #CBD5E1;
+    padding: 22px 24px;
+    border-radius: 20px;
+    background: var(--bg);
+    border: 2px solid transparent;
   }
-  .receipt-brand { font-size: 32px; font-weight: 700; color: #18181B; }
-  .receipt-tag { font-size: 22px; font-weight: 600; color: #64748B; }
-  .receipt-rows {
-    padding: 26px 0;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
+  .comp-row.active {
+    border-color: var(--accent);
+    background: var(--card-bg);
+    box-shadow: 0 12px 28px var(--accent-soft);
   }
-  .receipt-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 27px;
-    font-weight: 500;
-    color: #334155;
-  }
-  .receipt-val {
+  .comp-feature { font-size: 24px; font-weight: 700; color: var(--ink); }
+  .comp-badge {
+    padding: 8px 16px;
+    border-radius: 999px;
     font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
     font-weight: 700;
-    color: #18181B;
+    display: inline-flex;
   }
-  .receipt-total-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 0 24px;
-    border-top: 2px solid #E2E8F0;
-  }
-  .receipt-total-lbl { font-size: 32px; font-weight: 700; color: #18181B; }
-  .receipt-total-num {
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 62px;
-    font-weight: 700;
-    color: #18181B;
-    position: relative;
-  }
-  .receipt-total-num.struck::after {
-    content: "";
-    position: absolute;
-    left: -8px;
-    right: -8px;
-    top: 52%;
-    height: 7px;
-    background: #D97757;
-    transform: rotate(-3deg);
-    border-radius: 4px;
-  }
-  .receipt-payoff {
-    margin: 0 -42px;
-    background: #D97757;
-    color: #FFFFFF;
-    padding: 28px 42px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .payoff-lbl { font-size: 34px; font-weight: 700; }
-  .payoff-val { font-size: 56px; font-weight: 700; font-family: 'JetBrainsMono', monospace; }
+  .comp-badge.old { background: rgba(17, 19, 29, 0.08); color: var(--muted); }
+  .comp-badge.new { background: var(--accent); color: var(--accent-text); }
 
-  /* 5. Code Terminal Card */
-  .code-card {
+  /* Dark Code Terminal */
+  .term-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .terminal {
     background: #131624;
-    color: #F8FAFC;
-    border: 2px solid #2A304A;
+    border-radius: 30px;
+    border: 2.5px solid #2A304A;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
   }
-  .code-bar {
+  .term-bar {
     background: #1B2034;
     padding: 20px 28px;
     display: flex;
@@ -426,101 +321,248 @@
     justify-content: space-between;
     border-bottom: 1.5px solid #2A304A;
   }
-  .code-file { font-family: 'JetBrainsMono', monospace; font-size: 21px; color: #CBD5E1; }
-  .code-badge {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 16px;
-    font-weight: 700;
-    background: rgba(34, 197, 94, 0.16);
-    color: #4ADE80;
-    padding: 6px 14px;
-    border-radius: 999px;
-  }
-  .code-body {
+  .term-dots { display: flex; gap: 10px; }
+  .term-dots span { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .term-file { font-family: 'JetBrainsMono', monospace; font-size: 20px; color: #CBD5E1; }
+  .term-lang { font-family: 'JetBrainsMono', monospace; font-size: 16px; color: var(--accent); text-transform: uppercase; }
+  .term-body {
     padding: 34px 32px;
     font-family: 'JetBrainsMono', monospace;
     font-size: 24px;
     line-height: 1.65;
-    min-height: 440px;
+    color: #F8FAFC;
+    min-height: 490px;
   }
-  .code-line { white-space: pre-wrap; min-height: 39px; }
+  .code-line { white-space: pre-wrap; word-break: break-word; min-height: 40px; }
+  .code-comment { color: #94A3B8; }
   .kw { color: #38BDF8; font-weight: 700; }
   .str { color: #A3E635; }
-  .cmt { color: #94A3B8; }
-  .cursor {
+  .type-cursor {
     display: inline-block;
-    width: 13px;
-    height: 25px;
-    background: #D97757;
+    width: 14px;
+    height: 26px;
+    background: var(--accent);
     vertical-align: middle;
     margin-left: 3px;
   }
+  .term-status {
+    background: #1B2034;
+    border-top: 1.5px solid #2A304A;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    color: #4ADE80;
+  }
 
-  /* 6. Lockscreen CTA */
-  .lock-wrap {
+  /* Pipeline Flow */
+  .pipe-container {
     width: 100%;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 34px;
-    color: #FFFFFF;
+    justify-content: center;
+    gap: 20px;
   }
-  .lock-clock {
-    font-size: 128px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-  }
-  .lock-date { font-size: 28px; font-weight: 500; opacity: 0.78; margin-top: -18px; }
-  .notif-card {
-    width: 100%;
-    background: rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(18px);
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    border-radius: 32px;
-    padding: 28px 32px;
+  .pipe-card {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 26px;
+    padding: 24px 30px;
     display: flex;
     align-items: center;
     gap: 22px;
-    box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.06);
   }
-  .notif-avatar {
-    width: 78px;
-    height: 78px;
-    border-radius: 20px;
-    border: 2px solid rgba(255,255,255,0.4);
+  .pipe-card.active {
+    border-color: var(--accent);
+    box-shadow: 0 16px 36px var(--accent-soft);
   }
-  .notif-title { font-size: 26px; font-weight: 700; color: #FFFFFF; }
-  .notif-body { font-size: 24px; color: #E2E8F0; margin-top: 4px; line-height: 1.3; }
+  .pipe-num {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .pipe-card.active .pipe-num { background: var(--accent); color: var(--accent-text); }
+  .pipe-title { font-size: 26px; font-weight: 700; color: var(--ink); }
+  .pipe-detail { font-size: 20px; color: var(--muted); margin-top: 3px; }
 
-  /* Bottom-Right Zone: Animated DataAIMentor Character */
+  /* Same Big Logo Closing & Follow CTA as instagram-reels-engine */
+  .cta-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+  }
+  .cta-hero {
+    padding: 40px 40px 42px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-logo {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 6px solid var(--ink);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    margin-bottom: 24px;
+  }
+  .cta-box-title { font-size: 38px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+  .cta-box-sub { font-size: 24px; color: var(--muted); margin-bottom: 24px; }
+  .cta-pill {
+    display: inline-block;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    padding: 20px 44px;
+    border-radius: 999px;
+    border: 3px solid var(--ink);
+    color: var(--ink);
+    background: var(--bg);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.10);
+  }
+  .cta-pill.hovered {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+  .takeaway-card {
+    padding: 28px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .takeaway-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .takeaway-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--secondary-bg);
+    color: var(--secondary);
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .cursor-svg {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    pointer-events: none;
+    z-index: 30;
+    filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
+  }
+
+  /* Animated DataAIMentor Logo Character Overlay (bottom-right) */
   .avatar-zone {
     position: absolute;
-    bottom: -8px;
-    right: 14px;
-    width: 450px;
-    height: 490px;
+    bottom: -10px;
+    right: 12px;
+    width: 310px;
+    height: 340px;
     z-index: 25;
     pointer-events: none;
-    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.24));
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.22));
   }
 </style>
 </head>
 <body>
-<div class="canvas bg-cream_dots" id="root">
-  <div class="hud-bar">
-    <span class="hud-left" id="hudLeft">// 01 - HOOK</span>
-    <span class="hud-right" id="hudRight">STACK 0/4</span>
+<div class="canvas" id="root">
+  <div class="topbar">
+    <div class="brand">
+      <img src="../assets/logo.png" alt="logo" />
+      <div class="brand-text">
+        <span class="brand-name">Data AI Mentor</span>
+        <span class="brand-sub">@dataaimentor</span>
+      </div>
+    </div>
+    <span class="topic-pill" id="topicBadge">DATA &amp; AI</span>
   </div>
-  <div class="caption-zone" id="captionZone"></div>
-  <div class="center-zone" id="centerZone"></div>
-  <div class="avatar-zone" id="avatarZone"></div>
+
+  <div class="headline-wrap">
+    <div class="headline-main" id="headlineMain"></div>
+    <div class="headline-accent" id="headlineAccent"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+  <div class="intro-cover" id="introCover" style="display:none;"></div>
+
+  <div class="subtitle-bar" id="subtitleBar">
+    <div class="subtitle-pill" id="subtitlePill"></div>
+    <div class="footer-meta" id="footerMeta"></div>
+  </div>
+
+  <div class="avatar-zone" id="avatarZone" style="display:none;"></div>
 </div>
 
 <script>
+  const THEMES = {
+    royal_indigo: {
+      '--bg': '#F4F5FC', '--grid': 'rgba(76, 29, 190, 0.055)', '--ink': '#0B1026', '--muted': '#525A75',
+      '--accent': '#5B32D6', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(91, 50, 214, 0.22)',
+      '--secondary': '#C2410C', '--secondary-bg': '#FFEDD5',
+      '--card-bg': '#FFFFFF', '--card-border': '#DCE0F2',
+      '--sub-bg': '#0B1026', '--sub-text': '#FFFFFF'
+    },
+    terracotta_cream: {
+      '--bg': '#FAF6EE', '--grid': 'rgba(17, 19, 29, 0.048)', '--ink': '#11131D', '--muted': '#5C6274',
+      '--accent': '#E06D3B', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(224, 109, 59, 0.22)',
+      '--secondary': '#4C1DBE', '--secondary-bg': '#EFEAFE',
+      '--card-bg': '#FFFFFF', '--card-border': '#E5DDD0',
+      '--sub-bg': '#11131D', '--sub-text': '#FFFFFF'
+    },
+    midnight_cyan: {
+      '--bg': '#0B101D', '--grid': 'rgba(56, 189, 248, 0.075)', '--ink': '#F8FAFC', '--muted': '#94A3B8',
+      '--accent': '#38BDF8', '--accent-text': '#081221', '--accent-soft': 'rgba(56, 189, 248, 0.24)',
+      '--secondary': '#FBBF24', '--secondary-bg': 'rgba(251, 191, 36, 0.16)',
+      '--card-bg': '#141B2D', '--card-border': '#28354F',
+      '--sub-bg': '#141B2D', '--sub-text': '#F8FAFC'
+    },
+    emerald_paper: {
+      '--bg': '#F2F7F4', '--grid': 'rgba(15, 118, 110, 0.055)', '--ink': '#0D1B18', '--muted': '#4B635D',
+      '--accent': '#0F766E', '--accent-text': '#FFFFFF', '--accent-soft': 'rgba(15, 118, 110, 0.22)',
+      '--secondary': '#B45309', '--secondary-bg': '#FEF3C7',
+      '--card-bg': '#FFFFFF', '--card-border': '#D4E4DC',
+      '--sub-bg': '#0D1B18', '--sub-text': '#FFFFFF'
+    }
+  };
+
   let REEL_SPEC = null;
   let TIMINGS = [];
   let LAST_BEAT = -1;
+
+  function applyTheme(name) {
+    const theme = THEMES[name] || THEMES.royal_indigo;
+    const root = document.documentElement;
+    Object.entries(theme).forEach(([k, v]) => root.style.setProperty(k, v));
+  }
 
   function esc(str) {
     return String(str ?? '')
@@ -532,48 +574,28 @@
   function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
 
   function renderCharacterSVG(pose, mouthState, blink, bobY, headTilt) {
-    // Cel-shaded 2D SVG matching assets/logo.png:
-    // messy dark hair, black rectangular glasses, light stubble, dark hoodie with </> emblem
     const eyeRy = blink ? 1.5 : 8.5;
-    let mouthPath = 'M 185 182 Q 205 194 226 180'; // smile
-    if (mouthState === 1) {
-      mouthPath = 'M 188 180 Q 205 192 223 180 Q 205 186 188 180 Z';
-    } else if (mouthState === 2) {
-      mouthPath = 'M 185 178 Q 205 202 225 178 Q 205 184 185 178 Z';
-    } else if (mouthState === 3) {
-      mouthPath = 'M 182 177 Q 205 206 228 177 Z';
-    }
+    let mouthPath = 'M 185 182 Q 205 194 226 180';
+    if (mouthState === 1) mouthPath = 'M 188 180 Q 205 192 223 180 Q 205 186 188 180 Z';
+    else if (mouthState === 2) mouthPath = 'M 185 178 Q 205 202 225 178 Q 205 184 185 178 Z';
+    else if (mouthState === 3) mouthPath = 'M 182 177 Q 205 206 228 177 Z';
 
-    // Pose-specific arms
     let armsHtml = '';
     if (pose === 'point') {
-      // Pointing up-left toward the UI card
       armsHtml = `
-        <g>
-          <path d="M 122 280 L 42 195 L 70 176 L 142 252 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="52" cy="182" r="22" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
-          <path d="M 46 172 L 16 138" stroke="#F3C299" stroke-width="14" stroke-linecap="round"/>
-          <path d="M 46 172 L 16 138" stroke="#181824" stroke-width="3" stroke-linecap="round" fill="none"/>
-        </g>
+        <path d="M 122 280 L 42 195 L 70 176 L 142 252 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="52" cy="182" r="22" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+        <path d="M 46 172 L 16 138" stroke="#F3C299" stroke-width="14" stroke-linecap="round"/>
         <path d="M 278 272 Q 315 320 302 390 L 258 390 Q 262 330 250 285 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
       `;
     } else if (pose === 'celebrate') {
-      // Double fist pump celebration
       armsHtml = `
         <path d="M 122 278 L 76 205 L 110 192 L 146 254 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
         <circle cx="88" cy="192" r="23" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
         <path d="M 282 278 L 328 205 L 294 192 L 258 254 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
         <circle cx="316" cy="192" r="23" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
       `;
-    } else if (pose === 'wave') {
-      // Waving open palm
-      armsHtml = `
-        <path d="M 122 276 L 62 212 L 96 196 L 144 252 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
-        <ellipse cx="72" cy="188" rx="22" ry="27" transform="rotate(-18 72 188)" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
-        <path d="M 278 272 Q 315 320 302 390 L 258 390 Q 262 330 250 285 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
-      `;
     } else {
-      // Default explain gesture
       armsHtml = `
         <path d="M 122 278 Q 84 316 98 375 L 138 368 Q 126 322 146 286 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
         <circle cx="106" cy="336" r="20" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
@@ -583,66 +605,37 @@
 
     return `
       <svg viewBox="0 0 400 430" width="100%" height="100%" style="transform: translateY(${bobY.toFixed(1)}px);">
-        <!-- Soft indigo aura circle echoing logo -->
-        <circle cx="205" cy="195" r="145" fill="#C4B5FD" fill-opacity="0.30"/>
-
-        <!-- Torso & Dark Navy Hoodie -->
+        <circle cx="205" cy="195" r="145" fill="#C4B5FD" fill-opacity="0.28"/>
         <path d="M 105 430 L 116 285 Q 122 248 168 238 L 242 238 Q 288 248 294 285 L 305 430 Z"
               fill="#1B1E2B" stroke="#0F111A" stroke-width="4.5" stroke-linejoin="round"/>
-        <!-- Hoodie collar & drawstrings -->
         <path d="M 156 238 Q 205 272 254 238" fill="none" stroke="#2D334A" stroke-width="6" stroke-linecap="round"/>
         <line x1="184" y1="258" x2="180" y2="322" stroke="#3B425E" stroke-width="4.5" stroke-linecap="round"/>
         <line x1="226" y1="258" x2="230" y2="322" stroke="#3B425E" stroke-width="4.5" stroke-linecap="round"/>
-        <!-- Signature </> chest emblem from DataAIMentor logo -->
         <text x="236" y="314" font-family="JetBrainsMono, monospace" font-size="26" font-weight="700" fill="#E2E8F0">&lt;/&gt;</text>
-
-        <!-- Neck -->
         <rect x="182" y="206" width="46" height="44" rx="16" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
-
-        <!-- Animated Head -->
         <g transform="rotate(${headTilt.toFixed(2)} 205 145)">
-          <!-- Ears -->
           <ellipse cx="138" cy="154" rx="14" ry="22" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
           <ellipse cx="272" cy="154" rx="14" ry="22" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
-
-          <!-- Face -->
           <path d="M 142 125 Q 142 74 205 74 Q 268 74 268 125 L 265 170 Q 262 214 205 220 Q 148 214 145 170 Z"
                 fill="#F3C299" stroke="#181824" stroke-width="4"/>
-
-          <!-- Light stubble shading -->
           <path d="M 152 175 Q 158 210 205 216 Q 252 210 258 175 Q 248 202 205 206 Q 162 202 152 175 Z"
                 fill="#5C4B43" fill-opacity="0.28"/>
-
-          <!-- Eyebrows -->
           <path d="M 164 118 Q 178 112 192 117" fill="none" stroke="#141422" stroke-width="5.5" stroke-linecap="round"/>
           <path d="M 218 117 Q 232 112 246 118" fill="none" stroke="#141422" stroke-width="5.5" stroke-linecap="round"/>
-
-          <!-- Eyes -->
           <ellipse cx="178" cy="138" rx="7.5" ry="${eyeRy}" fill="#1E1B2E"/>
           <ellipse cx="232" cy="138" rx="7.5" ry="${eyeRy}" fill="#1E1B2E"/>
           ${blink ? '' : '<circle cx="180" cy="135" r="2.4" fill="#FFFFFF"/><circle cx="234" cy="135" r="2.4" fill="#FFFFFF"/>'}
-
-          <!-- Signature Black Rectangular Glasses -->
           <rect x="155" y="122" width="44" height="32" rx="7" fill="rgba(255,255,255,0.12)" stroke="#141422" stroke-width="5.5"/>
           <rect x="211" y="122" width="44" height="32" rx="7" fill="rgba(255,255,255,0.12)" stroke="#141422" stroke-width="5.5"/>
           <line x1="199" y1="136" x2="211" y2="136" stroke="#141422" stroke-width="5"/>
           <line x1="142" y1="134" x2="155" y2="134" stroke="#141422" stroke-width="4.5"/>
           <line x1="255" y1="134" x2="268" y2="134" stroke="#141422" stroke-width="4.5"/>
-
-          <!-- Nose -->
           <path d="M 205 142 L 200 162 L 210 164" fill="none" stroke="#C68B5E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-
-          <!-- Lip-Synced Animated Mouth -->
           <path d="${mouthPath}" fill="${mouthState > 0 ? '#7F1D1D' : 'none'}" stroke="#181824" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
           ${mouthState >= 2 ? '<path d="M 190 180 Q 205 186 220 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' : ''}
-
-          <!-- Messy Dark Hair matching logo -->
-          <path d="M 134 140 Q 124 98 150 74 Q 142 52 174 52 Q 192 26 224 44 Q 254 28 264 62 Q 290 74 276 116 Q 284 134 270 144
-                   Q 264 102 240 94 Q 218 108 194 92 Q 168 108 152 96 Q 140 116 134 140 Z"
+          <path d="M 134 140 Q 124 98 150 74 Q 142 52 174 52 Q 192 26 224 44 Q 254 28 264 62 Q 290 74 276 116 Q 284 134 270 144 Q 264 102 240 94 Q 218 108 194 92 Q 168 108 152 96 Q 140 116 134 140 Z"
                 fill="#181824" stroke="#0F111A" stroke-width="3.5" stroke-linejoin="round"/>
         </g>
-
-        <!-- Dynamic Arms -->
         ${armsHtml}
       </svg>
     `;
@@ -652,151 +645,107 @@
     REEL_SPEC = spec;
     TIMINGS = timings;
     LAST_BEAT = -1;
+    applyTheme(spec.theme);
+    document.getElementById('topicBadge').textContent = spec.badge || 'DATA & AI';
+    const words = String(spec.title || '').trim().split(/\s+/);
+    const splitAt = Math.max(1, Math.ceil(words.length / 2));
+    const line1 = words.slice(0, splitAt).join(' ');
+    const line2 = words.slice(splitAt).join(' ');
+    document.getElementById('introCover').innerHTML = `
+      <div class="intro-pill">${esc(spec.badge || 'DATA & AI')}</div>
+      <div class="intro-title">
+        ${esc(line1)}${line2 ? `<br><span class="intro-title-accent">${esc(line2)}</span>` : ''}
+      </div>
+      <div class="intro-rule"></div>
+      <div class="intro-sub">EXPLAINED IN 30 SECONDS</div>
+    `;
   };
 
-  function buildBeatMarkup(beat, idx) {
-    const root = document.getElementById('root');
-    root.className = 'canvas bg-' + (beat.bg || 'cream_dots');
-
-    // Persistent Top Terminal HUD
-    document.getElementById('hudLeft').textContent = beat.hud_left || `// 0${(idx ?? 0) + 1}`;
-    document.getElementById('hudRight').textContent = beat.hud_right || 'DATA & AI';
-
-    // Top 1-5 word kinetic captions with pill badges & italic serif keywords
-    const capZone = document.getElementById('captionZone');
-    const tokens = beat.caption_tokens || [{ text: beat.caption || '', pill: 'orange' }];
-    capZone.innerHTML = tokens.map(t => {
-      if (t.pill) {
-        return `<span class="cap-pill ${esc(t.pill)}">${esc(t.text)}</span>`;
-      }
-      if (t.serif) {
-        return `<span class="cap-serif">${esc(t.text)}</span>`;
-      }
-      const txtColor = (beat.bg === 'cream_dots' || !beat.bg) ? '#18181B' : '#FFFFFF';
-      return `<span class="cap-word" style="color:${txtColor};">${esc(t.text)}</span>`;
-    }).join('');
-
-    const cz = document.getElementById('centerZone');
-    if (beat.card_type === 'browser_card') {
-      const items = (beat.items || []).map(it => `<div class="browser-item">${esc(it)}</div>`).join('');
-      cz.innerHTML = `
-        <div class="ui-card" id="activeCard">
-          <div class="browser-bar">
-            <div class="dots">
-              <span style="background:#EF4444"></span>
-              <span style="background:#F59E0B"></span>
-              <span style="background:#22C55E"></span>
-            </div>
-            <div class="url-pill">${esc(beat.url || 'dataaimentor.ai/roadmap')}</div>
-          </div>
-          <div class="browser-body">
-            <div class="serif-title">${esc(beat.card_title)}</div>
-            <div class="browser-list">${items}</div>
-          </div>
-        </div>
-      `;
-    } else if (beat.card_type === 'chat_hook') {
-      const msgs = (beat.messages || []).map((m, i) => `
-        <div class="bubble ${m.from === 'me' ? 'me' : 'them'}" id="chat-msg-${i}">${esc(m.text)}</div>
-      `).join('');
-      cz.innerHTML = `
-        <div class="ui-card chat-card" id="activeCard">
-          <div class="chat-header">${esc(beat.chat_title || 'Data & AI Engineers')}</div>
-          ${msgs}
-        </div>
-      `;
-    } else if (beat.card_type === 'brand_splash') {
-      cz.innerHTML = `
-        <div class="splash-box" id="activeCard">
-          <div class="splash-kicker">${esc(beat.kicker || 'DATA AI MENTOR')}</div>
-          <div class="splash-big">${esc(beat.splash_title || '')}</div>
-          <div class="splash-sub">${esc(beat.splash_sub || '')}</div>
-        </div>
-      `;
-    } else if (beat.card_type === 'receipt_card') {
-      const rows = (beat.rows || []).map((r, i) => `
-        <div class="receipt-row" id="rec-row-${i}">
-          <span>${esc(r.label)}</span>
-          <span class="receipt-val">${esc(r.value)}</span>
-        </div>
-      `).join('');
-      cz.innerHTML = `
-        <div class="ui-card receipt-card" id="activeCard">
-          <div class="receipt-head">
-            <span class="receipt-brand">${esc(beat.receipt_title || 'AI Stack')}</span>
-            <span class="receipt-tag">${esc(beat.receipt_tag || 'Breakdown')}</span>
-          </div>
-          <div class="receipt-rows">${rows}</div>
-          <div class="receipt-total-row">
-            <span class="receipt-total-lbl">${esc(beat.total_label || 'Legacy Cost')}</span>
-            <span class="receipt-total-num" id="receiptTotal">${esc(beat.total_val || '$0')}</span>
-          </div>
-          <div class="receipt-payoff">
-            <span class="payoff-lbl">${esc(beat.payoff_label || 'With This Stack')}</span>
-            <span class="payoff-val">${esc(beat.payoff_val || 'FREE')}</span>
-          </div>
-        </div>
-      `;
-    } else if (beat.card_type === 'code_card') {
-      const lines = (beat.code || []).slice(0, 10);
-      const linesHtml = lines.map((_, i) => `<div class="code-line" id="code-line-${i}"></div>`).join('');
-      cz.innerHTML = `
-        <div class="ui-card code-card" id="activeCard">
-          <div class="code-bar">
-            <div class="dots">
-              <span style="background:#EF4444"></span>
-              <span style="background:#F59E0B"></span>
-              <span style="background:#22C55E"></span>
-            </div>
-            <div class="code-file">${esc(beat.filename || 'pipeline.py')}</div>
-            <div class="code-badge">${esc(beat.status || '200 OK')}</div>
-          </div>
-          <div class="code-body">${linesHtml}</div>
-        </div>
-      `;
-    } else if (beat.card_type === 'lockscreen_cta') {
-      cz.innerHTML = `
-        <div class="lock-wrap" id="activeCard">
-          <div class="lock-clock">7:30</div>
-          <div class="lock-date">Morning Guide Ready</div>
-          <div class="notif-card">
-            <img class="notif-avatar" src="../assets/logo.png" alt="DataAIMentor"/>
-            <div>
-              <div class="notif-title">${esc(beat.notif_title || 'DataAIMentor • now')}</div>
-              <div class="notif-body">${esc(beat.notif_body || 'Follow & comment ROADMAP for the 20-page PDF!')}</div>
-            </div>
-          </div>
-        </div>
-      `;
-    } else if (beat.card_type === 'split_flap') {
-      const flaps = (beat.flaps || []).slice(0, 4);
-      const flapsHtml = flaps.map((f, i) => `
-        <div class="flap-row" id="flap-row-${i}">
-          <span>${esc(f.left)}</span>
-          <span style="font-size:24px;opacity:0.85;">${esc(f.right || '')}</span>
-        </div>
-      `).join('');
-      cz.innerHTML = `
-        <div class="ui-card flap-card" id="activeCard">
-          <div class="flap-label">${esc(beat.flap_label || 'SYSTEM BOARD · LIVE')}</div>
-          ${flapsHtml}
-        </div>
-      `;
-    } else if (beat.card_type === 'comment_cta') {
-      const comments = (beat.comments || []).slice(0, 3);
-      const itemsHtml = comments.map((c, i) => `
-        <div class="comment-item" id="cmt-item-${i}">
-          <div class="comment-dot">${esc((c.user || 'U')[0].toUpperCase())}</div>
+  function buildBeatMarkup(beat) {
+    const stage = document.getElementById('stage');
+    if (beat.type === 'concept_cards') {
+      const cards = (beat.cards || []).slice(0, 3);
+      stage.innerHTML = `<div class="concept-wrap">${cards.map((c, i) => `
+        <div class="concept-card" id="concept-card-${i}">
+          <div class="concept-icon">${esc(c.symbol || '⚡')}</div>
           <div>
-            <div class="comment-user">${esc(c.user)}</div>
-            <div class="comment-txt">${esc(c.text)}</div>
+            <div class="concept-title">${esc(c.title)}</div>
+            <div class="concept-detail">${esc(c.detail)}</div>
           </div>
         </div>
-      `).join('');
-      cz.innerHTML = `
-        <div class="ui-card comment-sheet" id="activeCard">
-          <div class="comment-head">${esc(beat.sheet_title || 'Comments · Comment "' + (beat.keyword || 'GUIDE') + '"')}</div>
-          ${itemsHtml}
+      `).join('')}</div>`;
+    } else if (beat.type === 'comparison_table') {
+      const rows = (beat.rows || []).slice(0, 4);
+      stage.innerHTML = `
+        <div class="comp-wrap">
+          <div class="card comp-card">
+            <div class="comp-head">
+              <span>${esc(beat.col_feature || 'LAYER')}</span>
+              <span>${esc(beat.col_old || 'NAIVE')}</span>
+              <span style="color:var(--accent);">${esc(beat.col_new || 'PRODUCTION')}</span>
+            </div>
+            ${rows.map((r, i) => `
+              <div class="comp-row" id="comp-row-${i}">
+                <div class="comp-feature">${esc(r.feature)}</div>
+                <div><span class="comp-badge old">${esc(r.old_val)}</span></div>
+                <div><span class="comp-badge new">${esc(r.new_val)}</span></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    } else if (beat.type === 'pipeline_flow') {
+      const steps = (beat.steps || []).slice(0, 4);
+      stage.innerHTML = `<div class="pipe-container">${steps.map((s, i) => `
+        <div class="pipe-card" id="pipe-card-${i}">
+          <div class="pipe-num">${esc(s.step || '0' + (i + 1))}</div>
+          <div>
+            <div class="pipe-title">${esc(s.title)}</div>
+            <div class="pipe-detail">${esc(s.detail)}</div>
+          </div>
+        </div>
+      `).join('')}</div>`;
+    } else if (beat.type === 'code_terminal') {
+      const lines = (beat.code || []).slice(0, 10);
+      stage.innerHTML = `
+        <div class="term-wrap">
+          <div class="terminal" id="termBox">
+            <div class="term-bar">
+              <div class="term-dots">
+                <span style="background:#EF4444"></span>
+                <span style="background:#F59E0B"></span>
+                <span style="background:#22C55E"></span>
+              </div>
+              <div class="term-file">${esc(beat.filename || 'pipeline.py')}</div>
+              <div class="term-lang">${esc(beat.lang || 'python')}</div>
+            </div>
+            <div class="term-body">${lines.map((_, i) => `<div class="code-line" id="code-line-${i}"></div>`).join('')}</div>
+            <div class="term-status">
+              <span>&#9679; ${esc(beat.status || '200 OK · VERIFIED')}</span>
+              <span id="termTimer">12ms</span>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (beat.type === 'cta_card') {
+      const items = (beat.takeaways || []).slice(0, 3);
+      stage.innerHTML = `
+        <div class="cta-wrap">
+          <div class="card cta-hero" id="ctaBox">
+            <img class="cta-logo" src="../assets/logo.png" alt="Data AI Mentor" />
+            <div class="cta-box-title">${esc(beat.cta_title || 'Follow @dataaimentor')}</div>
+            <div class="cta-box-sub">Save this &amp; share with a friend learning Data &amp; AI</div>
+            <div class="cta-pill" id="ctaPill">${esc(beat.cta_button || 'FOLLOW @DATAAIMENTOR ->')}</div>
+            <svg class="cursor-svg" id="ctaCursor" viewBox="0 0 24 24">
+              <path d="M4 2l15 10-6.5 1.8L16 20l-2.6 1.2-3.5-6.2L5 19V2z" fill="#11131D" stroke="#FFFFFF" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="card takeaway-card">${items.map((t, i) => `
+            <div class="takeaway-row" id="takeaway-${i}">
+              <span class="takeaway-num">0${i + 1}</span>
+              <span>${esc(t)}</span>
+            </div>
+          `).join('')}</div>
         </div>
       `;
     }
@@ -804,6 +753,29 @@
 
   window.renderAtTime = function(tSec) {
     if (!REEL_SPEC || !TIMINGS.length) return;
+    const introEl = document.getElementById('introCover');
+    const stageEl = document.getElementById('stage');
+    const headEl = document.querySelector('.headline-wrap');
+    const subEl = document.getElementById('subtitleBar');
+    const avatarEl = document.getElementById('avatarZone');
+
+    if (tSec < TIMINGS[0].start) {
+      introEl.style.display = 'flex';
+      stageEl.style.display = 'none';
+      headEl.style.display = 'none';
+      subEl.style.display = 'none';
+      avatarEl.style.display = 'none';
+      const enterCover = easeOutCubic(Math.min(1, tSec / 0.30));
+      introEl.style.opacity = 0.4 + 0.6 * enterCover;
+      introEl.style.transform = `translateY(${(1 - enterCover) * 16}px)`;
+      return;
+    }
+
+    introEl.style.display = 'none';
+    stageEl.style.display = 'block';
+    headEl.style.display = 'block';
+    subEl.style.display = 'flex';
+
     let idx = TIMINGS.length - 1;
     for (let i = 0; i < TIMINGS.length; i++) {
       if (tSec < TIMINGS[i].end) { idx = i; break; }
@@ -815,74 +787,72 @@
 
     if (idx !== LAST_BEAT) {
       LAST_BEAT = idx;
-      buildBeatMarkup(beat, idx);
+      document.getElementById('headlineMain').textContent = beat.headline || '';
+      document.getElementById('headlineAccent').textContent = beat.accent_headline || '';
+      document.getElementById('subtitlePill').textContent = beat.subtitle || '';
+      document.getElementById('footerMeta').textContent = beat.footer || 'DATA AI MENTOR · DATA & AI';
+      buildBeatMarkup(beat);
     }
 
-    // Snappy entrance animation on caption & card
-    const enter = easeOutCubic(Math.min(1, localT / 0.18));
-    const capZone = document.getElementById('captionZone');
-    capZone.style.opacity = 0.2 + 0.8 * enter;
-    capZone.style.transform = `translateY(${(1 - enter) * -14}px) scale(${0.94 + 0.06 * enter})`;
+    const enter = easeOutCubic(Math.min(1, localT / 0.22));
+    headEl.style.opacity = 0.3 + 0.7 * enter;
+    headEl.style.transform = `translateY(${(1 - enter) * 12}px)`;
 
-    const card = document.getElementById('activeCard');
-    if (card) {
-      card.style.opacity = 0.25 + 0.75 * enter;
-      card.style.transform = `translateY(${(1 - enter) * 20}px) scale(${0.96 + 0.04 * enter})`;
+    // Show animated logo character on explanation scenes (hide on final big-logo CTA)
+    if (beat.type === 'cta_card') {
+      avatarEl.style.display = 'none';
+    } else {
+      avatarEl.style.display = 'block';
+      const isSpeaking = localT < Math.max(0.2, timing.duration - 0.12);
+      const mouthCycle = isSpeaking ? (Math.floor(tSec * 12) % 4) : 0;
+      const blink = (tSec % 3.1) > 2.96;
+      const bobY = Math.sin(tSec * 4.5) * 4.0;
+      const headTilt = Math.sin(tSec * 2.2) * 2.0;
+      avatarEl.innerHTML = renderCharacterSVG(beat.pose || 'point', mouthCycle, blink, bobY, headTilt);
     }
 
-    // Beat-specific internal animations
-    if (beat.card_type === 'chat_hook') {
-      const msgs = beat.messages || [];
-      msgs.forEach((_, i) => {
-        const el = document.getElementById(`chat-msg-${i}`);
+    if (beat.type === 'concept_cards') {
+      const cards = (beat.cards || []).slice(0, 3);
+      const activeIdx = Math.min(cards.length - 1, Math.floor(p * cards.length));
+      cards.forEach((_, i) => {
+        const el = document.getElementById(`concept-card-${i}`);
         if (!el) return;
-        const me = easeOutCubic((localT - i * 0.35) / 0.20);
-        el.style.opacity = me;
-        el.style.transform = `translateY(${(1 - me) * 16}px)`;
+        const ce = easeOutCubic((localT - i * 0.10) / 0.22);
+        el.style.opacity = 0.25 + 0.75 * ce;
+        el.classList.toggle('active', i === activeIdx);
       });
-    } else if (beat.card_type === 'receipt_card') {
-      const rows = beat.rows || [];
+    } else if (beat.type === 'comparison_table') {
+      const rows = (beat.rows || []).slice(0, 4);
+      const activeIdx = Math.min(rows.length - 1, Math.floor(p * rows.length));
       rows.forEach((_, i) => {
-        const el = document.getElementById(`rec-row-${i}`);
+        const el = document.getElementById(`comp-row-${i}`);
         if (!el) return;
-        const re = easeOutCubic((localT - i * 0.14) / 0.18);
-        el.style.opacity = 0.2 + 0.8 * re;
+        const re = easeOutCubic((localT - i * 0.08) / 0.20);
+        el.style.opacity = 0.3 + 0.7 * re;
+        el.classList.toggle('active', i === activeIdx);
       });
-      const tot = document.getElementById('receiptTotal');
-      if (tot) {
-        tot.classList.toggle('struck', p > 0.45);
-      }
-    } else if (beat.card_type === 'split_flap') {
-      const flaps = (beat.flaps || []).slice(0, 4);
-      const activeFlap = Math.min(flaps.length - 1, Math.floor(p * flaps.length));
-      flaps.forEach((_, i) => {
-        const el = document.getElementById(`flap-row-${i}`);
+    } else if (beat.type === 'pipeline_flow') {
+      const steps = (beat.steps || []).slice(0, 4);
+      const activeIdx = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      steps.forEach((_, i) => {
+        const el = document.getElementById(`pipe-card-${i}`);
         if (!el) return;
-        const fe = easeOutCubic((localT - i * 0.14) / 0.18);
-        el.style.opacity = 0.25 + 0.75 * fe;
-        el.classList.toggle('highlight', i === activeFlap);
+        const pe = easeOutCubic((localT - i * 0.08) / 0.22);
+        el.style.opacity = 0.3 + 0.7 * pe;
+        el.classList.toggle('active', i === activeIdx);
       });
-    } else if (beat.card_type === 'comment_cta') {
-      const comments = (beat.comments || []).slice(0, 3);
-      comments.forEach((_, i) => {
-        const el = document.getElementById(`cmt-item-${i}`);
-        if (!el) return;
-        const ce = easeOutCubic((localT - i * 0.25) / 0.20);
-        el.style.opacity = ce;
-        el.style.transform = `translateY(${(1 - ce) * 14}px)`;
-      });
-    } else if (beat.card_type === 'code_card') {
+    } else if (beat.type === 'code_terminal') {
       const lines = (beat.code || []).slice(0, 10);
       const totalChars = lines.reduce((acc, l) => acc + Math.max(1, l.length), 0);
-      const budget = Math.floor(clamp01(p * 1.15) * totalChars);
+      const budget = Math.floor(clamp01(p * 1.18) * totalChars);
       let rem = budget;
       let cursorPlaced = false;
       const blinkC = Math.floor(localT * 4) % 2 === 0;
       const hi = (raw) => {
-        if (raw.trim().startsWith('#') || raw.trim().startsWith('--')) return `<span class="cmt">${esc(raw)}</span>`;
+        if (raw.trim().startsWith('#') || raw.trim().startsWith('--')) return `<span class="code-comment">${esc(raw)}</span>`;
         return esc(raw)
           .replace(/('[^']*')/g, '<span class="str">$1</span>')
-          .replace(/\b(from|import|def|return|SELECT|FROM|WHERE|GROUP|BY|AS)\b/g, '<span class="kw">$1</span>');
+          .replace(/\b(from|import|def|return|class|async|await)\b/g, '<span class="kw">$1</span>');
       };
       lines.forEach((line, i) => {
         const el = document.getElementById(`code-line-${i}`);
@@ -893,27 +863,31 @@
           rem -= len;
         } else if (rem > 0 || !cursorPlaced) {
           cursorPlaced = true;
-          el.innerHTML = hi(line.slice(0, Math.max(0, rem))) + (blinkC ? '<span class="cursor"></span>' : '');
+          el.innerHTML = hi(line.slice(0, Math.max(0, rem))) + (blinkC ? '<span class="type-cursor"></span>' : '');
           rem = 0;
         } else {
           el.innerHTML = '&nbsp;';
         }
       });
+    } else if (beat.type === 'cta_card') {
+      const items = (beat.takeaways || []).slice(0, 3);
+      items.forEach((_, i) => {
+        const row = document.getElementById(`takeaway-${i}`);
+        if (!row) return;
+        const re = easeOutCubic((localT - i * 0.12) / 0.24);
+        row.style.opacity = 0.25 + 0.75 * re;
+      });
+      const box = document.getElementById('ctaBox');
+      const pill = document.getElementById('ctaPill');
+      const cursor = document.getElementById('ctaCursor');
+      const bw = box.clientWidth || 960;
+      const bh = box.clientHeight || 460;
+      const cp = easeOutCubic(clamp01((p - 0.18) / 0.42));
+      cursor.style.left = `${bw * 0.78 - cp * (bw * 0.24)}px`;
+      cursor.style.top = `${bh * 0.88 - cp * (bh * 0.14)}px`;
+      cursor.style.transform = `scale(${(p > 0.65 && p < 0.84) ? 0.86 : 1.0})`;
+      pill.classList.toggle('hovered', p >= 0.60);
     }
-
-    // Animated DataAIMentor Character (lip-sync + blink + pose + bob)
-    const isSpeaking = localT < Math.max(0.2, timing.duration - 0.12);
-    const mouthCycle = isSpeaking ? (Math.floor(tSec * 12) % 4) : 0;
-    const blink = (tSec % 3.1) > 2.96;
-    const bobY = Math.sin(tSec * 4.5) * 4.5;
-    const headTilt = Math.sin(tSec * 2.2) * 2.0;
-    document.getElementById('avatarZone').innerHTML = renderCharacterSVG(
-      beat.pose || 'explain',
-      mouthCycle,
-      blink,
-      bobY,
-      headTilt
-    );
   };
 </script>
 </body>

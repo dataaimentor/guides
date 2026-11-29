@@ -113,14 +113,21 @@ def build_audio_track(
     beats: list[dict],
     work_dir: Path,
     use_tts: bool = True,
+    intro_sec: float = 1.5,
 ) -> tuple[Path, list[dict]]:
-    """Synthesize beat voiceovers, pack tightly for 1.4x-1.5x pacing, and mix audio."""
+    """Synthesize beat voiceovers, pack tightly for ~1.4x pacing, and mix audio."""
     work_dir.mkdir(parents=True, exist_ok=True)
     ffmpeg = ffmpeg_exe()
     timings: list[dict] = []
     concat_inputs: list[Path] = []
     cursor = 0.0
     gap = 0.08  # tight 80ms gap between beats for fast, snappy pacing
+
+    if intro_sec > 0:
+        intro_wav = work_dir / "intro_silence.wav"
+        _write_silence_wav(intro_wav, intro_sec)
+        concat_inputs.append(intro_wav)
+        cursor = intro_sec
 
     for idx, beat in enumerate(beats):
         narration = beat.get("narration", "").strip()

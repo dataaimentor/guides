@@ -33,7 +33,7 @@ def render_reel(
     out_dir.mkdir(parents=True, exist_ok=True)
     audio_dir = out_dir / "_reel_audio"
     master_wav, timings = reel_audio.build_audio_track(
-        spec["beats"], audio_dir, use_tts=use_tts
+        spec["beats"], audio_dir, use_tts=use_tts, intro_sec=1.5
     )
     total_duration = timings[-1]["end"] + 0.25
     total_frames = max(1, round(total_duration * fps))
