@@ -1,0 +1,446 @@
+"""Write one 20-page guide with Gemini, render it, and save the release metadata.
+
+  python src/generate.py                      next topic in topics.json (needs GEMINI_API_KEY)
+  python src/generate.py --spec FILE.json     render an existing spec, no API call
+  python src/generate.py --mark-posted        advance history.json after the release succeeded
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import render  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+TOPICS = ROOT / "topics.json"
+HISTORY = ROOT / "history.json"
+OUT = ROOT / "output"
+IST = timezone(timedelta(hours=5, minutes=30))
+MODELS = [m.strip() for m in os.environ.get(
+    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
+MAX_HASHTAGS = 5
+ATTEMPTS = 3
+MIN_SECTION_CHARS = 1000
+
+
+# ---------------------------------------------------------------- Gemini
+
+def discover_models(key: str) -> list[str]:
+    """Discover available generateContent Gemini models for this API key, prioritized."""
+    candidates: list[str] = []
+    req = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models",
+        headers={"x-goog-api-key": key},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            data = json.load(resp)
+        for m in data.get("models", []):
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            name = m.get("name", "").removeprefix("models/")
+            lower = name.lower()
+            if any(s in lower for s in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
+                continue
+            if "gemini" in lower:
+                candidates.append(name)
+    except Exception as exc:
+        print(f"Model discovery warning: {exc}", file=sys.stderr)
+
+    def rank(name: str) -> tuple[int, str]:
+        lower = name.lower()
+        if lower == "gemini-3.8-flash":
+            return (0, lower)
+        if "3." in lower and "flash" in lower:
+            return (1, lower)
+        if "flash" in lower:
+            return (2, lower)
+        if "3." in lower and "pro" in lower:
+            return (3, lower)
+        if "pro" in lower:
+            return (4, lower)
+        return (5, lower)
+
+    ordered = list(MODELS)
+    for c in sorted(set(candidates), key=rank):
+        if c not in ordered:
+            ordered.append(c)
+    return ordered[:10]
+
+
+def _parse_json_response(raw: str) -> dict:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"\s*```$", "", text)
+    return json.loads(text)
+
+
+def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        raise RuntimeError("GEMINI_API_KEY is not set")
+    payload = json.dumps({
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
+                             "maxOutputTokens": 32768},
+    }).encode()
+    models = discover_models(key)
+    skip: set[str] = set()
+    last = "no model tried"
+    for wait in (0, 20, 60):
+        time.sleep(wait)
+        for model in models:
+            if model in skip:
+                continue
+            req = urllib.request.Request(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(req, timeout=240) as resp:
+                    data = json.load(resp)
+                parts = data["candidates"][0]["content"]["parts"]
+                return _parse_json_response("".join(p.get("text", "") for p in parts if not p.get("thought")))
+            except urllib.error.HTTPError as exc:
+                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                if exc.code in (401, 403):
+                    raise RuntimeError(last) from exc
+                if exc.code in (400, 404):
+                    skip.add(model)
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
+                last = f"{model}: {type(exc).__name__}: {exc}"
+            print(f"Gemini attempt failed - {last}", file=sys.stderr)
+    raise RuntimeError(f"Gemini failed: {last}")
+
+
+# ---------------------------------------------------------------- validation
+
+def need(condition: bool, message: str) -> None:
+    if not condition:
+        raise ValueError(message)
+
+
+def text_ok(value, limit: int, where: str) -> None:
+    need(isinstance(value, str) and value.strip() != "", f"{where} must be non-empty text")
+    need(len(value) <= limit, f"{where} is {len(value)} characters, maximum {limit}")
+
+
+def check_python(code: str, where: str) -> None:
+    try:
+        ast.parse(code)
+    except SyntaxError as exc:
+        raise ValueError(f"{where}: Python syntax error on line {exc.lineno}: {exc.msg}") from exc
+
+
+def check_code(item: dict, where: str, max_lines: int) -> None:
+    code = item.get("code")
+    need(isinstance(code, str) and code.strip() != "", f"{where}: empty code")
+    lines = code.rstrip().split("\n")
+    need(len(lines) <= max_lines, f"{where}: {len(lines)} code lines, maximum {max_lines}")
+    need(max(map(len, lines)) <= 74, f"{where}: a code line exceeds 74 characters")
+    if str(item.get("lang", "")).lower() == "python":
+        check_python(code, where)
+
+
+def check_outline(spec: dict) -> None:
+    text_ok(spec.get("tagline"), 60, "tagline")
+    text_ok(spec.get("description"), 170, "description")
+    about = spec.get("about") or {}
+    for key, low, high in (("prerequisites", 1, 3), ("outcomes", 3, 4), ("how_to", 3, 4)):
+        need(isinstance(about.get(key), list) and low <= len(about[key]) <= high,
+             f"about.{key} needs {low}-{high} items")
+        for t in about[key]:
+            text_ok(t, 90, f"about.{key}")
+    terms = spec.get("key_terms")
+    need(isinstance(terms, list) and 5 <= len(terms) <= 6, "key_terms needs 5-6 rows")
+    for row in terms:
+        need(isinstance(row, list) and len(row) == 2, "each key term is [term, meaning]")
+        text_ok(row[0], 20, "term")
+        text_ok(row[1], 60, "meaning")
+    phases = spec.get("phases")
+    need(isinstance(phases, list) and len(phases) == 3, "exactly 3 phases required")
+    for phase, count in zip(phases, render.SECTIONS_PER_PHASE):
+        text_ok(phase.get("name"), 14, "phase.name")
+        text_ok(phase.get("summary"), 60, "phase.summary")
+        text_ok(phase.get("milestone"), 70, "phase.milestone")
+        need(len(phase.get("sections", [])) == count, f"phase {phase.get('name')} needs {count} sections")
+        for s in phase["sections"]:
+            text_ok(s.get("title"), 46, "section.title")
+            text_ok(s.get("short"), 28, "section.short")
+            text_ok(s.get("keywords"), 40, "section.keywords")
+            need(isinstance(s.get("hours"), int) and 5 <= s["hours"] <= 80, "section.hours must be 5-80")
+
+
+def check_table(block: dict, where: str, max_cols: int = 3) -> int:
+    cols, rows = block.get("columns"), block.get("rows")
+    need(isinstance(cols, list) and 2 <= len(cols) <= max_cols, f"{where}: table needs 2-{max_cols} columns")
+    need(isinstance(rows, list) and 2 <= len(rows) <= 6, f"{where}: table needs 2-6 rows")
+    total = 0
+    for row in [cols] + rows:
+        need(isinstance(row, list) and len(row) == len(cols), f"{where}: table row has wrong cell count")
+        for cell in row:
+            text_ok(cell, 60, f"{where}.table cell")
+            total += len(cell)
+    return total
+
+
+def check_blocks(blocks, where: str) -> None:
+    need(isinstance(blocks, list) and 6 <= len(blocks) <= 11, f"{where}: needs 6-11 blocks")
+    kinds = [b.get("type") for b in blocks]
+    need("code" in kinds, f"{where}: needs a code block")
+    for required in ("table", "callout", "revise"):
+        need(required in kinds, f"{where}: needs a {required} block")
+    total = 0
+    for b in blocks:
+        kind = b.get("type")
+        if kind in ("text", "heading"):
+            text_ok(b.get("text"), 320 if kind == "text" else 50, f"{where}.{kind}")
+            total += len(b["text"])
+        elif kind == "bullets":
+            need(isinstance(b.get("items"), list) and 2 <= len(b["items"]) <= 6, f"{where}: 2-6 bullets")
+            for item in b["items"]:
+                text_ok(item.get("text"), 130, f"{where}.bullet")
+                total += len(item["text"]) + len(item.get("label") or "")
+        elif kind == "code":
+            check_code(b, where, 18)
+            total += len(b["code"])
+        elif kind == "callout":
+            text_ok(b.get("label"), 24, f"{where}.callout.label")
+            text_ok(b.get("text"), 180, f"{where}.callout.text")
+        elif kind == "table":
+            total += check_table(b, where)
+        elif kind == "revise":
+            need(isinstance(b.get("items"), list) and 2 <= len(b["items"]) <= 4, f"{where}: 2-4 revision questions")
+            for item in b["items"]:
+                text_ok(item.get("q"), 80, f"{where}.question")
+                text_ok(item.get("a"), 140, f"{where}.answer")
+                total += len(item["q"]) + len(item["a"])
+        else:
+            raise ValueError(f"{where}: unknown block type {kind!r}")
+    need(total >= MIN_SECTION_CHARS,
+         f"{where}: too thin ({total} characters, minimum {MIN_SECTION_CHARS})")
+
+
+def check_extras(spec: dict) -> None:
+    projects = spec.get("projects")
+    need(isinstance(projects, list) and len(projects) == 5, "exactly 5 projects required")
+    for pr in projects:
+        text_ok(pr.get("name"), 38, "project.name")
+        text_ok(pr.get("level"), 14, "project.level")
+        text_ok(pr.get("build"), 110, "project.build")
+        text_ok(pr.get("skills"), 80, "project.skills")
+    sheet = spec.get("cheat_sheet")
+    need(isinstance(sheet, list) and len(sheet) == 5, "exactly 5 cheat sheet items required")
+    for item in sheet:
+        text_ok(item.get("heading"), 40, "cheat.heading")
+        check_code(item, "cheat sheet", 8)
+
+
+def validate(spec: dict) -> None:
+    check_outline(spec)
+    for phase in spec["phases"]:
+        for s in phase["sections"]:
+            check_blocks(s.get("blocks"), s["title"])
+    check_extras(spec)
+
+
+# ---------------------------------------------------------------- prompts
+
+STYLE = """You are writing a detailed study guide for @dataaimentor on Instagram.
+Readers range from beginners to working engineers.
+Rules:
+- Be technically accurate and specific. Explain the why, trade-offs and failure modes.
+- Use current, real APIs. Never invent functions, flags, products, statistics or prices.
+- Do not mention model version names; use a placeholder such as MODEL_NAME.
+- Never put real keys or secrets in code.
+- Plain ASCII punctuation. No emojis. No markdown syntax such as ** or backticks.
+- Respect every character limit. Return only JSON."""
+
+
+def ask(prompt: str, check) -> dict:
+    """Call Gemini until the answer passes validation, feeding errors back."""
+    feedback = ""
+    for attempt in range(1, ATTEMPTS + 1):
+        result = call_gemini(prompt + feedback)
+        try:
+            check(result)
+            return result
+        except (ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"Rejected answer {attempt}/{ATTEMPTS}: {exc}", file=sys.stderr)
+            feedback = f"\n\nYour previous answer was rejected: {exc}. Return a corrected full answer."
+    raise RuntimeError("Gemini could not produce a valid answer")
+
+
+def outline_prompt(topic: dict) -> str:
+    return f"""{STYLE}
+
+Plan the guide "{topic['title']}". Scope: {topic['scope']}
+It must cover the whole topic from zero to advanced in exactly 13 sections:
+4 in phase 1 (Beginner), 4 in phase 2 (Intermediate), 5 in phase 3 (Advanced).
+JSON schema (numbers are maximum characters):
+{{"tagline": "60", "description": "170, one sentence on the journey",
+ "key_terms": [5-6 rows of ["term, 20", "plain meaning, 60"]],
+ "about": {{"prerequisites": ["1-3 items, 90"], "outcomes": ["3-4 items, 90"], "how_to": ["3-4 items, 90"]}},
+ "phases": [{{"name": "Beginner|Intermediate|Advanced", "summary": "60", "milestone": "70",
+   "sections": [{{"title": "46", "short": "28", "keywords": "40, comma separated", "hours": 20}}]}}]}}"""
+
+
+def sections_prompt(topic: dict, spec: dict, phase_index: int) -> str:
+    plan = [[s["title"] for s in p["sections"]] for p in spec["phases"]]
+    wanted = spec["phases"][phase_index]["sections"]
+    return f"""{STYLE}
+
+Guide: "{topic['title']}". Full section plan by phase: {json.dumps(plan)}
+Write the full page content for these sections only, in this order:
+{json.dumps([{'title': s['title'], 'keywords': s['keywords']} for s in wanted])}
+
+Each section fills exactly one dense portrait page of a revision handbook:
+1100-1450 characters in total, counting code. Use 6-9 blocks in a logical order:
+a definition (text), key points (bullets), a comparison or decision table, one code example
+of 6-10 lines, a "callout" (label such as "Common Mistake" or "Best Practice"), and last a
+"revise" block with 2-3 interview-style questions and short answers. Include numbers or rules
+of thumb only when they are accurate. No filler, no repetition across sections.
+Code: at most 16 lines, 70 characters per line, runnable or clearly labelled pseudocode,
+with lang "python", "sql", "bash", "yaml" or "text".
+Block shapes (numbers are maximum characters):
+{{"type":"text","text":"320"}} {{"type":"heading","text":"50"}}
+{{"type":"bullets","items":[{{"label":"24","text":"130"}}]}}  (2-6 items)
+{{"type":"table","columns":["60","60"],"rows":[["60","60"]]}}  (2-3 columns, 2-6 rows)
+{{"type":"code","lang":"python","code":"..."}}
+{{"type":"callout","label":"24","text":"180"}}
+{{"type":"revise","items":[{{"q":"80","a":"140"}}]}}  (2-4 items)
+Return {{"sections":[{{"blocks":[...]}}]}} with exactly {len(wanted)} entries."""
+
+
+def extras_prompt(topic: dict) -> str:
+    return f"""{STYLE}
+
+Guide: "{topic['title']}". Scope: {topic['scope']}
+Return (numbers are maximum characters):
+{{"projects": [exactly 5, easiest first, {{"name":"38","level":"Beginner|Intermediate|Advanced",
+   "build":"110","skills":"80"}}],
+ "cheat_sheet": [exactly 5, {{"heading":"40","lang":"python|sql|bash|yaml|text",
+   "code":"at most 6 lines, 70 characters per line"}}]}}"""
+
+
+def review_prompt(topic: dict, sections: list) -> str:
+    return f"""{STYLE}
+
+You are now the technical reviewer for "{topic['title']}". Check every claim and code
+example below. Fix anything wrong, outdated or invented. Keep the same structure,
+block types and length limits; leave correct text unchanged.
+{json.dumps({'sections': sections})}
+Return the corrected {{"sections":[...]}} with exactly {len(sections)} entries."""
+
+
+def generate_spec(topic: dict) -> dict:
+    spec = ask(outline_prompt(topic), check_outline)
+    spec.update(title=topic["title"], slug=topic["slug"], edition=str(datetime.now(IST).year))
+
+    for index, phase in enumerate(spec["phases"]):
+        def check(result, phase=phase):
+            items = result["sections"]
+            need(len(items) == len(phase["sections"]), f"need {len(phase['sections'])} sections")
+            for meta, item in zip(phase["sections"], items):
+                check_blocks(item["blocks"], meta["title"])
+                # Render the page now so an over-long section is rewritten, not lost.
+                number = sum(render.SECTIONS_PER_PHASE[:index]) + 1
+                header = render.section_header(index + 1, phase, number, meta, True)
+                try:
+                    render.flow(header, item["blocks"])
+                except render.Overflow as exc:
+                    raise ValueError(f"{meta['title']} does not fit on one page, shorten it ({exc})") from exc
+
+        draft = ask(sections_prompt(topic, spec, index), check)
+        reviewed = ask(review_prompt(topic, draft["sections"]), check)
+        for meta, item in zip(phase["sections"], reviewed["sections"]):
+            meta["blocks"] = item["blocks"]
+
+    extras = ask(extras_prompt(topic), check_extras)
+    spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
+    return spec
+
+
+# ---------------------------------------------------------------- caption and files
+
+def caption_for(spec: dict, topic: dict) -> str:
+    sections = [s["short"] for p in spec["phases"] for s in p["sections"]]
+    hours = sum(render.phase_hours(p) for p in spec["phases"])
+    tags = [re.sub(r"[^A-Za-z0-9]", "", t) for t in topic.get("hashtags", [])]
+    tags = [f"#{t}" for t in tags if t][:MAX_HASHTAGS]
+    body = "\n".join(f"{i}. {name}" for i, name in enumerate(sections, 1))
+    caption = (f"{spec['title']} ({spec['edition']})\n\n{spec['description']}\n\n"
+               f"Inside: 13 topics, 5 projects, about {hours} study hours\n\n{body}\n\n"
+               f"Save it for quick revision and follow {render.HANDLE} for the next guide.\n"
+               f"Which section should we go deeper on? Tell us in the comments.\n\n{' '.join(tags)}")
+    need(len(caption) <= 2200, "caption exceeds Instagram's 2,200 character limit")
+    return caption
+
+
+def read_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path: Path, data) -> None:
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def next_topic() -> dict:
+    topics = read_json(TOPICS)["topics"]
+    index = read_json(HISTORY)["next_topic_index"]
+    if index >= len(topics):
+        raise RuntimeError("All topics are posted. Add new ones to the end of topics.json.")
+    return topics[index]
+
+
+def mark_posted() -> None:
+    meta = read_json(OUT / "post.json")
+    history = read_json(HISTORY)
+    history["next_topic_index"] += 1
+    history["posted"].append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    write_json(HISTORY, history)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, help="render this spec instead of calling Gemini")
+    parser.add_argument("--mark-posted", action="store_true")
+    args = parser.parse_args()
+    if args.mark_posted:
+        mark_posted()
+        return 0
+
+    if args.spec:
+        spec = read_json(args.spec)
+        topic = next((t for t in read_json(TOPICS)["topics"] if t["slug"] == spec["slug"]), spec)
+    else:
+        topic = next_topic()
+        spec = generate_spec(topic)
+    validate(spec)
+
+    today = datetime.now(IST).strftime("%Y-%m-%d")
+    pages = render.render(spec, OUT / "pages")
+    caption = caption_for(spec, topic)
+    write_json(OUT / "spec.json", spec)
+    (OUT / "caption.txt").write_text(caption, encoding="utf-8")
+    write_json(OUT / "post.json", {
+        "date": today, "slug": spec["slug"], "tag": f"guide-{today}-{spec['slug']}",
+        "title": spec["title"], "pages": [str(p.relative_to(ROOT)) for p in pages]})
+    print(f"Rendered {len(pages)} pages for '{spec['title']}' into {OUT}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

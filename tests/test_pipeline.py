@@ -1,0 +1,101 @@
+"""Offline tests: a fake Gemini replays the sample guide, so no API key is needed."""
+
+import copy
+import json
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import generate  # noqa: E402
+import render  # noqa: E402
+
+SAMPLE = json.loads((ROOT / "sample" / "ai-data-engineering.json").read_text(encoding="utf-8"))
+TOPICS = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))["topics"]
+
+
+class FakeGemini:
+    def __init__(self, bad_first_answer=False):
+        self.phase = 0
+        self.calls = 0
+        self.bad = bad_first_answer
+
+    def __call__(self, prompt, temperature=0.4):
+        self.calls += 1
+        if self.bad:
+            self.bad = False
+            return {"tagline": ""}
+        if "Plan the guide" in prompt:
+            outline = copy.deepcopy({k: SAMPLE[k] for k in ("tagline", "description", "about", "key_terms", "phases")})
+            for phase in outline["phases"]:
+                for section in phase["sections"]:
+                    del section["blocks"]
+            return outline
+        if '"projects": [exactly 5' in prompt:
+            return copy.deepcopy({k: SAMPLE[k] for k in ("projects", "cheat_sheet")})
+        phase = SAMPLE["phases"][self.phase]
+        if "technical reviewer" in prompt:
+            self.phase += 1
+        return {"sections": [{"blocks": copy.deepcopy(s["blocks"])} for s in phase["sections"]]}
+
+
+class PipelineTest(unittest.TestCase):
+    def test_sample_renders_twenty_jpegs_in_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = render.render(SAMPLE, Path(tmp))
+            self.assertEqual([p.name for p in paths], sorted(p.name for p in paths))
+            self.assertEqual(len(paths), 20)
+            for p in paths:
+                with Image.open(p) as img:
+                    self.assertEqual((img.format, img.size), ("JPEG", (1080, 1350)))
+                self.assertLess(p.stat().st_size, 8_000_000)
+
+    def test_generation_with_retry(self):
+        fake = FakeGemini(bad_first_answer=True)
+        with mock.patch.object(generate, "call_gemini", fake):
+            spec = generate.generate_spec(TOPICS[0])
+        generate.validate(spec)
+        self.assertEqual(fake.calls, 9)  # 1 rejected + outline + 3 x (draft, review) + extras
+        self.assertEqual(len(render.build_pages(spec)), 20)
+
+    def test_caption_limits(self):
+        caption = generate.caption_for(SAMPLE, {"hashtags": ["a", "b", "c", "d", "e", "f", "g"]})
+        self.assertEqual(caption.count("#"), 5)
+        self.assertLessEqual(len(caption), 2200)
+
+    def test_rejects_broken_python_and_long_pages(self):
+        spec = copy.deepcopy(SAMPLE)
+        blocks = spec["phases"][0]["sections"][1]["blocks"]
+        next(b for b in blocks if b["type"] == "code")["code"] = "def broken(:"
+        with self.assertRaises(ValueError):
+            generate.validate(spec)
+        spec = copy.deepcopy(SAMPLE)
+        spec["phases"][0]["sections"][0]["blocks"] = [{"type": "text", "text": "word " * 900}]
+        with self.assertRaisesRegex(render.Overflow, "section 1"):
+            render.build_pages(spec)
+
+    def test_mark_posted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "history.json").write_text('{"next_topic_index": 0, "posted": []}')
+            (tmp / "post.json").write_text('{"date": "d", "slug": "s", "tag": "t"}')
+            with mock.patch.object(generate, "HISTORY", tmp / "history.json"), mock.patch.object(generate, "OUT", tmp):
+                generate.mark_posted()
+                self.assertEqual(generate.next_topic()["slug"], TOPICS[1]["slug"])
+
+    def test_topics_have_unique_slugs_and_short_titles(self):
+        slugs = [t["slug"] for t in TOPICS]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for t in TOPICS:
+            spec = dict(SAMPLE, title=t["title"])
+            render.cover(spec)
+
+
+if __name__ == "__main__":
+    unittest.main()

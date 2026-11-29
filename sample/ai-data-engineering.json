@@ -1,0 +1,1527 @@
+{
+  "slug": "ai-data-engineering",
+  "title": "AI Data Engineering Roadmap",
+  "edition": "2026",
+  "tagline": "From first pipeline to production AI",
+  "description": "A structured path from Python and SQL to lakehouses, streaming, features and vector pipelines.",
+  "about": {
+    "prerequisites": [
+      "Basic programming helps but is not required",
+      "A laptop that can run Python"
+    ],
+    "outcomes": [
+      "Build reliable batch and streaming pipelines",
+      "Model clean, trustworthy tables for analytics",
+      "Serve features and vector indexes to AI apps"
+    ],
+    "how_to": [
+      "Follow the sections in order",
+      "Type every example and change it",
+      "Finish one project before the next phase"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Python, SQL, formats and storage",
+      "milestone": "Turn raw files into a clean Parquet dataset",
+      "sections": [
+        {
+          "title": "AI Data Engineering Fundamentals",
+          "short": "Foundations",
+          "keywords": "roles, lifecycle, data types",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "AI data engineering builds the pipelines that feed models and AI apps with correct, fresh and permitted data. A model can only be as useful as the data it can reach."
+            },
+            {
+              "type": "heading",
+              "text": "The data lifecycle"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Ingest",
+                  "text": "pull from databases, APIs, files and event streams"
+                },
+                {
+                  "label": "Store",
+                  "text": "keep raw history cheaply, usually in object storage"
+                },
+                {
+                  "label": "Transform",
+                  "text": "clean, deduplicate, join and model"
+                },
+                {
+                  "label": "Serve",
+                  "text": "tables, features and vector indexes for apps and models"
+                },
+                {
+                  "label": "Batch",
+                  "text": "runs on a schedule; simplest to build and rerun"
+                },
+                {
+                  "label": "Streaming",
+                  "text": "handles each event soon after it arrives"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Data type",
+                "Examples",
+                "Typical store"
+              ],
+              "rows": [
+                [
+                  "Structured",
+                  "orders, users",
+                  "warehouse tables"
+                ],
+                [
+                  "Semi-structured",
+                  "JSON events, logs",
+                  "object storage"
+                ],
+                [
+                  "Unstructured",
+                  "PDFs, images, audio",
+                  "object storage + index"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "text",
+              "code": "sources -> ingest -> raw -> clean -> curated\n                                      |-> dashboards\n                                      |-> feature tables\n                                      |-> vector index"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Start",
+                  "text": "name the consumer, freshness need and owner"
+                },
+                {
+                  "label": "Keep raw",
+                  "text": "you can rebuild later layers from it"
+                },
+                {
+                  "label": "Automate",
+                  "text": "manual steps are the first to break"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Starting with tools. First write down who uses the data, how fresh it must be and what breaks if it is wrong."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "ETL vs ELT?",
+                  "a": "ETL transforms before loading; ELT loads raw data first and transforms inside the platform."
+                },
+                {
+                  "q": "What is data freshness?",
+                  "a": "The delay between something happening and the data being usable."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Python for Data Pipelines",
+          "short": "Python",
+          "keywords": "generators, typing, files, retries",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Python is the glue of most pipelines. Write small functions with clear inputs and outputs so each step can be tested on its own."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Generators",
+                  "text": "process large files without loading them into memory"
+                },
+                {
+                  "label": "Type hints",
+                  "text": "make data shapes visible to readers and tools"
+                },
+                {
+                  "label": "Logging",
+                  "text": "record counts in and out of every step"
+                },
+                {
+                  "label": "Environments",
+                  "text": "pin dependencies so runs are repeatable"
+                },
+                {
+                  "label": "Context managers",
+                  "text": "use with so files and connections always close"
+                },
+                {
+                  "label": "Testing",
+                  "text": "keep logic in pure functions and test with small samples"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Need",
+                "Use",
+                "Why"
+              ],
+              "rows": [
+                [
+                  "Small data, analysis",
+                  "pandas",
+                  "rich table operations in memory"
+                ],
+                [
+                  "Data bigger than RAM",
+                  "PySpark or DuckDB",
+                  "process in parts or in parallel"
+                ],
+                [
+                  "Many API calls",
+                  "asyncio",
+                  "waits on many requests at once"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import json\nfrom collections.abc import Iterator\n\ndef read_events(path: str) -> Iterator[dict]:\n    with open(path, encoding=\"utf-8\") as f:\n        for line in f:\n            if line.strip():\n                yield json.loads(line)\n\ndef valid(events: Iterator[dict]) -> Iterator[dict]:\n    return (e for e in events if e.get(\"event_id\"))"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Structure",
+                  "text": "separate reading, transforming and writing"
+                },
+                {
+                  "label": "Failures",
+                  "text": "fail loudly with the file and row that broke"
+                },
+                {
+                  "label": "Memory",
+                  "text": "stream or chunk anything that may grow"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Count rejected rows and save them with a reason. Silently dropping bad data hides real bugs."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "List vs generator?",
+                  "a": "A list holds all items in memory. A generator yields one at a time and is read once."
+                },
+                {
+                  "q": "Why use retries with backoff?",
+                  "a": "Temporary failures recover, and the growing delay avoids overloading the service."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "SQL You Must Know",
+          "short": "SQL",
+          "keywords": "joins, windows, CTEs, MERGE",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "SQL is where most transformation happens. Master the grain of a table: what exactly one row represents. Most wrong numbers come from joins that change the grain."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Joins",
+                  "text": "check row counts before and after every join"
+                },
+                {
+                  "label": "Windows",
+                  "text": "rank, deduplicate and compute running totals"
+                },
+                {
+                  "label": "CTEs",
+                  "text": "split long queries into named, readable steps"
+                }
+              ]
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "NULLs",
+                  "text": "NULL = NULL is not true; use IS NULL or COALESCE"
+                },
+                {
+                  "label": "Plans",
+                  "text": "run EXPLAIN to find large scans and costly joins"
+                },
+                {
+                  "label": "Filters",
+                  "text": "filter early and select only the columns you need"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Keep the latest row per key"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Join",
+                "Keeps",
+                "Watch out for"
+              ],
+              "rows": [
+                [
+                  "INNER",
+                  "matching rows only",
+                  "silently dropped rows"
+                ],
+                [
+                  "LEFT",
+                  "all left rows",
+                  "filters in WHERE on right columns"
+                ],
+                [
+                  "FULL",
+                  "all rows from both",
+                  "many NULLs to handle"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "WITH ranked AS (\n  SELECT *,\n         ROW_NUMBER() OVER (\n           PARTITION BY customer_id\n           ORDER BY updated_at DESC\n         ) AS rn\n  FROM raw_customers\n)\nSELECT * FROM ranked WHERE rn = 1;"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Order",
+                  "text": "FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY"
+                },
+                {
+                  "label": "COUNT",
+                  "text": "COUNT(col) skips NULLs; COUNT(*) does not"
+                },
+                {
+                  "label": "UNION",
+                  "text": "UNION removes duplicates; UNION ALL keeps them"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using DISTINCT to hide duplicate rows. Find the join or source that created them and fix that."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "WHERE vs HAVING?",
+                  "a": "WHERE filters rows before grouping; HAVING filters groups after aggregation."
+                },
+                {
+                  "q": "RANK vs ROW_NUMBER?",
+                  "a": "RANK gives ties the same rank and leaves gaps; ROW_NUMBER is always unique."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "File Formats and Storage",
+          "short": "Formats and storage",
+          "keywords": "Parquet, partitions, object storage",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Analytics reads a few columns from many rows. Columnar formats such as Parquet store each column together, so queries read less data and compress it well."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "CSV",
+                  "text": "easy to inspect, but no types and costly to scan"
+                },
+                {
+                  "label": "JSON",
+                  "text": "flexible for raw events, verbose at scale"
+                },
+                {
+                  "label": "Parquet",
+                  "text": "typed, compressed, columnar; the usual analytics choice"
+                },
+                {
+                  "label": "Partitioning",
+                  "text": "split by a commonly filtered column such as date"
+                },
+                {
+                  "label": "Compression",
+                  "text": "columnar files compress well; Snappy and Zstd are common"
+                },
+                {
+                  "label": "Schema",
+                  "text": "store types with the data to avoid guessing on read"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Layout",
+                "Best for"
+              ],
+              "rows": [
+                [
+                  "CSV",
+                  "row, text",
+                  "small exchanges"
+                ],
+                [
+                  "Avro",
+                  "row, binary",
+                  "event streams, schema evolution"
+                ],
+                [
+                  "Parquet",
+                  "columnar, binary",
+                  "analytics scans"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\n\ndf = pd.read_csv(\"orders.csv\", parse_dates=[\"created_at\"])\ndf[\"order_date\"] = df[\"created_at\"].dt.date\n\n# needs the pyarrow package\ndf.to_parquet(\"lake/orders\", partition_cols=[\"order_date\"])"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Pruning",
+                  "text": "filter on the partition column to skip files"
+                },
+                {
+                  "label": "Pushdown",
+                  "text": "Parquet statistics let engines skip row groups"
+                },
+                {
+                  "label": "Raw zone",
+                  "text": "keep original files unchanged for replay"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Partitioning by a high-cardinality column like user_id. It creates huge numbers of tiny files and slows reads."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is partition pruning?",
+                  "a": "The engine skips partitions that cannot match the filter."
+                },
+                {
+                  "q": "Why avoid tiny files?",
+                  "a": "Each file adds listing and open overhead, which slows queries."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Ingestion, transforms, orchestration",
+      "milestone": "Run a tested daily pipeline that is safe to retry",
+      "sections": [
+        {
+          "title": "Ingestion: Batch and CDC",
+          "short": "Batch and CDC",
+          "keywords": "incremental loads, watermarks",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Full reloads are simple but get slower as data grows. Incremental ingestion moves only what changed since the last successful run. Choose it by how the source records changes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Watermark",
+                  "text": "remember the highest updated_at you have loaded"
+                },
+                {
+                  "label": "Overlap",
+                  "text": "re-read a short window to catch late commits"
+                },
+                {
+                  "label": "CDC",
+                  "text": "read the database change log, including deletes"
+                },
+                {
+                  "label": "Initial load",
+                  "text": "backfill history first, then switch to increments"
+                },
+                {
+                  "label": "API sources",
+                  "text": "handle paging and rate limits; save the cursor"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Sees deletes",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Full reload",
+                  "yes",
+                  "costly as data grows"
+                ],
+                [
+                  "Watermark",
+                  "no",
+                  "simple, needs a reliable timestamp"
+                ],
+                [
+                  "Log-based CDC",
+                  "yes",
+                  "more setup and operations"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT *\nFROM orders\nWHERE updated_at >= :last_watermark - INTERVAL '10' MINUTE\n  AND updated_at <  :run_started_at;\n-- upsert by order_id, so re-read rows are harmless"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "State",
+                  "text": "save the watermark only after a successful load"
+                },
+                {
+                  "label": "Keys",
+                  "text": "every incremental load needs a stable key"
+                },
+                {
+                  "label": "Replay",
+                  "text": "be able to reload a date range on demand"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Relying on a timestamp column to find deleted rows. A deleted row cannot match the query. Use CDC or soft deletes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is a late-arriving record?",
+                  "a": "Data that arrives after its time window was already processed."
+                },
+                {
+                  "q": "Why keep an overlap window?",
+                  "a": "It re-reads recent rows so delayed commits are not missed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Transformation and Idempotency",
+          "short": "Transform",
+          "keywords": "medallion, MERGE, backfills",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Layer your data: bronze keeps raw input, silver holds cleaned records, gold holds business-ready tables. A pipeline is idempotent when running it twice gives the same result. That makes retries and reruns safe."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Late data",
+                  "text": "reprocess the affected partitions or merge by key"
+                },
+                {
+                  "label": "Testing",
+                  "text": "compare row counts and key totals between layers"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Content",
+                "Rule"
+              ],
+              "rows": [
+                [
+                  "Bronze",
+                  "raw input",
+                  "append only, keep history"
+                ],
+                [
+                  "Silver",
+                  "clean records",
+                  "typed and deduplicated"
+                ],
+                [
+                  "Gold",
+                  "business tables",
+                  "modelled for consumers"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "MERGE INTO silver.orders AS t\nUSING staged_orders AS s\n  ON t.order_id = s.order_id\nWHEN MATCHED AND s.updated_at > t.updated_at THEN\n  UPDATE SET status = s.status,\n             amount = s.amount,\n             updated_at = s.updated_at\nWHEN NOT MATCHED THEN\n  INSERT (order_id, status, amount, updated_at)\n  VALUES (s.order_id, s.status, s.amount, s.updated_at);"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Source rows",
+                  "text": "keep one row per key before the MERGE"
+                },
+                {
+                  "label": "Backfill",
+                  "text": "rerun old dates with the same code path"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Determinism",
+                  "text": "avoid current time and random values in logic"
+                },
+                {
+                  "label": "Atomic",
+                  "text": "publish all changes together or none"
+                },
+                {
+                  "label": "History",
+                  "text": "decide which attributes must keep old values"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Never use plain INSERT in a job that can retry. Merge on a key or overwrite the whole partition."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What makes a job idempotent?",
+                  "a": "Running it again with the same input leaves the same final state."
+                },
+                {
+                  "q": "SCD type 1 vs type 2?",
+                  "a": "Type 1 overwrites the old value; type 2 adds a row to keep history."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Orchestration with Airflow",
+          "short": "Orchestration",
+          "keywords": "DAGs, retries, schedules",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An orchestrator runs tasks in dependency order, retries failures and shows what happened. A DAG is a set of tasks with one-way dependencies and no loops."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Sensors",
+                  "text": "wait for a file or event before continuing"
+                },
+                {
+                  "label": "Alerts",
+                  "text": "notify an owner when retries are exhausted"
+                },
+                {
+                  "label": "Dates",
+                  "text": "use the run's data interval, not the current time"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Concept",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "Task",
+                  "one unit of work"
+                ],
+                [
+                  "Dependency",
+                  "which task must finish first"
+                ],
+                [
+                  "Backfill",
+                  "running the DAG for past dates"
+                ],
+                [
+                  "Retry",
+                  "automatic rerun after a failure"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datetime import datetime\nfrom airflow.sdk import dag, task\n\n@dag(schedule=\"@daily\", start_date=datetime(2026, 1, 1),\n     catchup=False)\ndef orders_pipeline():\n    @task(retries=3)\n    def extract() -> str:\n        return \"s3://lake/raw/orders/\"\n\n    @task\n    def transform(path: str) -> None:\n        print(f\"transforming {path}\")\n\n    transform(extract())\n\norders_pipeline()"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Pass paths and IDs between tasks, not large datasets. Keep the data in storage."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does catchup=False do?",
+                  "a": "The scheduler does not create runs for all the past intervals since start_date."
+                },
+                {
+                  "q": "Why must tasks be idempotent?",
+                  "a": "Retries and backfills run them again, so reruns must not duplicate data."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Quality and Contracts",
+          "short": "Data quality",
+          "keywords": "tests, schemas, freshness",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bad data that looks normal is worse than a failed job. Check data before consumers see it, and agree the expected shape with the team that produces it."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema",
+                  "text": "expected columns, types and nullability"
+                },
+                {
+                  "label": "Uniqueness",
+                  "text": "one row per primary key"
+                },
+                {
+                  "label": "Freshness",
+                  "text": "newest record is recent enough"
+                },
+                {
+                  "label": "Volume",
+                  "text": "row count is within the normal range"
+                },
+                {
+                  "label": "Placement",
+                  "text": "test at the source, after transforms and before serving"
+                },
+                {
+                  "label": "Quarantine",
+                  "text": "move failing rows aside so good rows can continue"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Check",
+                "Example rule",
+                "On failure"
+              ],
+              "rows": [
+                [
+                  "Uniqueness",
+                  "order_id is unique",
+                  "block publish"
+                ],
+                [
+                  "Freshness",
+                  "updated within 24 h",
+                  "alert owner"
+                ],
+                [
+                  "Volume",
+                  "rows near usual range",
+                  "investigate"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def check_orders(df):\n    problems = []\n    if df[\"order_id\"].isna().any():\n        problems.append(\"null order_id\")\n    if df[\"order_id\"].duplicated().any():\n        problems.append(\"duplicate order_id\")\n    if (df[\"amount\"] < 0).any():\n        problems.append(\"negative amount\")\n    if problems:\n        raise ValueError(\"; \".join(problems))"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Start small",
+                  "text": "key, not-null and freshness checks catch much"
+                },
+                {
+                  "label": "Reconcile",
+                  "text": "match totals with the source system"
+                },
+                {
+                  "label": "Record",
+                  "text": "keep check results to see trends"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Block publishing on critical checks and only alert on minor ones. Too many alerts get ignored."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is a data contract?",
+                  "a": "An agreed schema, meaning and service level between producer and consumer."
+                },
+                {
+                  "q": "What is schema drift?",
+                  "a": "Source columns or types change without the pipeline expecting it."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Streaming, features, vectors, ops",
+      "milestone": "Operate a monitored pipeline feeding an AI app",
+      "sections": [
+        {
+          "title": "Streaming Pipelines",
+          "short": "Streaming",
+          "keywords": "Kafka, offsets, event time",
+          "hours": 40,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Streaming processes events as they arrive. Use it when a delayed answer loses value, such as fraud checks. It adds state, ordering and recovery problems."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Partitions",
+                  "text": "ordering is guaranteed only within one partition"
+                },
+                {
+                  "label": "Offsets",
+                  "text": "commit after processing for at-least-once delivery"
+                },
+                {
+                  "label": "Windows",
+                  "text": "group events by time: tumbling, sliding or session"
+                },
+                {
+                  "label": "Watermark",
+                  "text": "how long to wait for late events"
+                },
+                {
+                  "label": "Keys",
+                  "text": "same key goes to the same partition"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Guarantee",
+                "Meaning",
+                "Risk"
+              ],
+              "rows": [
+                [
+                  "At most once",
+                  "commit before processing",
+                  "lost events"
+                ],
+                [
+                  "At least once",
+                  "commit after processing",
+                  "duplicates"
+                ],
+                [
+                  "Exactly once",
+                  "atomic state and output",
+                  "needs system support"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Consumer\n\nc = Consumer({\"bootstrap.servers\": \"localhost:9092\",\n              \"group.id\": \"orders\",\n              \"enable.auto.commit\": False})\nc.subscribe([\"orders\"])\nwhile True:\n    msg = c.poll(1.0)\n    if msg is None or msg.error():\n        continue  # log errors in real code\n    save_idempotently(msg.key(), msg.value())\n    c.commit(message=msg, asynchronous=False)"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Retention",
+                  "text": "keep enough history to replay after a bug"
+                },
+                {
+                  "label": "Poison events",
+                  "text": "send unreadable ones to a dead-letter topic"
+                },
+                {
+                  "label": "Scale",
+                  "text": "active consumers are limited by partition count"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Assuming each event arrives once. Make writes idempotent so a redelivered event changes nothing."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is consumer lag?",
+                  "a": "How far a consumer group is behind the newest offset."
+                },
+                {
+                  "q": "Event vs processing time?",
+                  "a": "When it happened versus when the system handled it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lakehouse and Table Formats",
+          "short": "Lakehouse",
+          "keywords": "Delta, Iceberg, time travel",
+          "hours": 35,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Open table formats such as Delta Lake and Apache Iceberg add a metadata layer over data files. This gives atomic commits, schema evolution and queries on older versions."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Transactions",
+                  "text": "readers never see a half-written table"
+                },
+                {
+                  "label": "Compaction",
+                  "text": "merge small files to speed up reads"
+                },
+                {
+                  "label": "Retention",
+                  "text": "old versions disappear after cleanup"
+                },
+                {
+                  "label": "Schema evolution",
+                  "text": "add columns without rewriting old files"
+                },
+                {
+                  "label": "Choosing",
+                  "text": "check which engines can read and write the format"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Plain Parquet",
+                "Table format"
+              ],
+              "rows": [
+                [
+                  "Atomic commits",
+                  "no",
+                  "yes"
+                ],
+                [
+                  "Row updates",
+                  "rewrite by hand",
+                  "MERGE and UPDATE"
+                ],
+                [
+                  "Old versions",
+                  "no",
+                  "yes, until cleanup"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "-- Delta Lake SQL\nCREATE TABLE silver.orders (\n  order_id BIGINT,\n  amount   DECIMAL(12,2),\n  order_ts TIMESTAMP\n) USING DELTA;\n\nOPTIMIZE silver.orders;\nSELECT * FROM silver.orders VERSION AS OF 0;"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Commits",
+                  "text": "each write creates a new table version"
+                },
+                {
+                  "label": "Layout",
+                  "text": "cluster or partition for common filters"
+                },
+                {
+                  "label": "Cleanup",
+                  "text": "run it deliberately and know what it deletes"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Treating time travel as a backup. Cleanup removes old files, so keep a separate recovery plan."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is a lakehouse?",
+                  "a": "Warehouse-style tables and transactions on low-cost object storage."
+                },
+                {
+                  "q": "Why compact files?",
+                  "a": "Fewer, larger files mean less overhead per query."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Feature Stores and Point in Time",
+          "short": "Features",
+          "keywords": "point-in-time joins, serving",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Features are model inputs computed from data. Training must see only what was known at prediction time. Using later values causes leakage: great offline scores, poor results live."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Freshness",
+                  "text": "decide how old a feature may be at prediction"
+                },
+                {
+                  "label": "Backfill",
+                  "text": "recompute history when feature logic changes"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Point-in-time join"
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Part",
+                "Role"
+              ],
+              "rows": [
+                [
+                  "Entity",
+                  "the key, such as user_id"
+                ],
+                [
+                  "Feature timestamp",
+                  "when the value became known"
+                ],
+                [
+                  "Registry",
+                  "definitions, owners and reuse"
+                ],
+                [
+                  "Online store",
+                  "fast lookup at prediction time"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT l.user_id, l.label_ts, f.orders_30d, l.churned\nFROM labels AS l\nLEFT JOIN user_features AS f\n  ON f.user_id = l.user_id\n AND f.feature_ts <= l.label_ts\nQUALIFY ROW_NUMBER() OVER (\n  PARTITION BY l.user_id, l.label_ts\n  ORDER BY f.feature_ts DESC\n) = 1;\n-- QUALIFY: Snowflake, Databricks, DuckDB"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Offline",
+                  "text": "history for training"
+                },
+                {
+                  "label": "Online",
+                  "text": "latest values with low latency"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Keys",
+                  "text": "join on entity and time, never entity alone"
+                },
+                {
+                  "label": "Reuse",
+                  "text": "shared definitions prevent conflicting numbers"
+                },
+                {
+                  "label": "Monitor",
+                  "text": "watch for feature drift and missing values"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Define each feature once and reuse it for training and serving to avoid mismatches."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is data leakage?",
+                  "a": "Training uses information that would not exist at prediction time."
+                },
+                {
+                  "q": "What is training-serving skew?",
+                  "a": "Features are computed differently in training and production."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Embeddings and Vector Pipelines",
+          "short": "Vector pipelines",
+          "keywords": "chunking, embeddings, upserts",
+          "hours": 35,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Retrieval apps split documents into chunks, turn each chunk into a vector and search by similarity. Treat this as a real pipeline with incremental updates and deletes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Chunk",
+                  "text": "split on structure such as headings, then by size"
+                },
+                {
+                  "label": "Metadata",
+                  "text": "store source, version and access rules"
+                },
+                {
+                  "label": "Re-embed",
+                  "text": "a new embedding model needs new vectors"
+                },
+                {
+                  "label": "Index",
+                  "text": "approximate search trades some recall for speed"
+                },
+                {
+                  "label": "Access",
+                  "text": "filter by permissions before returning results"
+                },
+                {
+                  "label": "Evaluate",
+                  "text": "measure recall@k on real questions"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Search",
+                "Strength",
+                "Weakness"
+              ],
+              "rows": [
+                [
+                  "Keyword (BM25)",
+                  "exact terms, IDs",
+                  "misses paraphrases"
+                ],
+                [
+                  "Vector",
+                  "matches meaning",
+                  "can miss exact codes"
+                ],
+                [
+                  "Hybrid",
+                  "combines both",
+                  "more tuning"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import hashlib\n\ndef sync(doc_id, chunks, store, embed):\n    keep = set()\n    for text in chunks:\n        digest = hashlib.sha256(text.encode()).hexdigest()\n        key = f\"{doc_id}:{digest}\"\n        keep.add(key)\n        if not store.exists(key):\n            store.upsert(key, embed(text), text=text)\n    store.delete_missing(doc_id, keep)"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Versions",
+                  "text": "record the embedding model with each vector"
+                },
+                {
+                  "label": "Size",
+                  "text": "test chunk sizes on your own documents"
+                },
+                {
+                  "label": "Citations",
+                  "text": "return the source with every passage"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Never deleting old chunks. The app then answers confidently from outdated documents."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why overlap chunks?",
+                  "a": "So an idea split at a boundary still appears whole in one chunk."
+                },
+                {
+                  "q": "What is reranking?",
+                  "a": "A second model reorders the top results by relevance to the query."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reliability, Cost and Governance",
+          "short": "Production",
+          "keywords": "monitoring, lineage, access, cost",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Production work is mostly keeping pipelines trustworthy and affordable. Decide targets, measure them and make failures easy to trace."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "SLOs",
+                  "text": "state targets for freshness and success rate"
+                },
+                {
+                  "label": "Lineage",
+                  "text": "know which tables and models use each source"
+                },
+                {
+                  "label": "Access",
+                  "text": "grant the least privilege and mask personal data"
+                },
+                {
+                  "label": "Cost",
+                  "text": "filter early, prune partitions, stop idle compute"
+                },
+                {
+                  "label": "Runbooks",
+                  "text": "write the first checks and the rollback step"
+                },
+                {
+                  "label": "Secrets",
+                  "text": "store in a secret manager and rotate them"
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Signal",
+                "Question it answers"
+              ],
+              "rows": [
+                [
+                  "Freshness",
+                  "Is the data up to date?"
+                ],
+                [
+                  "Success rate",
+                  "Do runs finish correctly?"
+                ],
+                [
+                  "Cost per run",
+                  "Is spend changing?"
+                ],
+                [
+                  "Lineage",
+                  "What breaks downstream?"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "dataset: gold.daily_revenue\nowner: data-platform\nfreshness_slo: 06:00 Asia/Kolkata\nchecks: [not_empty, unique_date, revenue_non_negative]\npii: false\non_failure: page_owner"
+            },
+            {
+              "type": "heading",
+              "text": "Remember"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Alerts",
+                  "text": "alert on symptoms users feel"
+                },
+                {
+                  "label": "Changes",
+                  "text": "review, test and be able to roll back"
+                },
+                {
+                  "label": "Postmortem",
+                  "text": "fix the process, not the person"
+                }
+              ]
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Give every important dataset a named owner and a short runbook for its most likely failures."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "SLA vs SLO?",
+                  "a": "An SLO is an internal target; an SLA is a promise with consequences."
+                },
+                {
+                  "q": "First step in an incident?",
+                  "a": "Limit the impact, such as pausing publishing, then find the cause."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sales file cleaner",
+      "level": "Beginner",
+      "build": "Load messy CSV files, validate rows and write partitioned Parquet",
+      "skills": "Python, types, rejected-row handling"
+    },
+    {
+      "name": "Incremental warehouse load",
+      "level": "Beginner",
+      "build": "Load only changed rows and upsert them into a table",
+      "skills": "SQL, watermarks, MERGE"
+    },
+    {
+      "name": "Orchestrated medallion pipeline",
+      "level": "Intermediate",
+      "build": "Schedule bronze, silver and gold steps with quality gates",
+      "skills": "Airflow, testing, backfills"
+    },
+    {
+      "name": "Live order alerts",
+      "level": "Advanced",
+      "build": "Consume events and flag unusual orders without double counting",
+      "skills": "Kafka, offsets, idempotency"
+    },
+    {
+      "name": "Document search pipeline",
+      "level": "Advanced",
+      "build": "Sync documents to a vector index with updates, deletes and sources",
+      "skills": "Chunking, embeddings, evaluation"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Project setup",
+      "lang": "bash",
+      "code": "python -m venv .venv\nsource .venv/bin/activate\npip install pandas pyarrow confluent-kafka"
+    },
+    {
+      "heading": "Running total per customer",
+      "lang": "sql",
+      "code": "SELECT customer_id, order_ts,\n  SUM(amount) OVER (\n    PARTITION BY customer_id ORDER BY order_ts\n  ) AS running_total\nFROM orders;"
+    },
+    {
+      "heading": "Find duplicate keys",
+      "lang": "sql",
+      "code": "SELECT order_id, COUNT(*) AS n\nFROM orders\nGROUP BY order_id\nHAVING COUNT(*) > 1;"
+    },
+    {
+      "heading": "Quick Parquet check",
+      "lang": "python",
+      "code": "import pandas as pd\ndf = pd.read_parquet(\"lake/orders\")\nprint(df.dtypes)\nprint(len(df), df.isna().sum())"
+    },
+    {
+      "heading": "Pipeline checklist",
+      "lang": "text",
+      "code": "1. Safe to rerun?\n2. Late and deleted data handled?\n3. Quality checks before publish?\n4. Owner, alert and runbook?\n5. Cost per run known?"
+    }
+  ],
+  "key_terms": [
+    [
+      "Pipeline",
+      "Automated steps that move and transform data"
+    ],
+    [
+      "Grain",
+      "What exactly one row of a table represents"
+    ],
+    [
+      "Idempotent",
+      "Safe to run again with the same result"
+    ],
+    [
+      "CDC",
+      "Capturing inserts, updates and deletes from a source"
+    ],
+    [
+      "Feature",
+      "A model input computed from data"
+    ],
+    [
+      "Embedding",
+      "A vector of numbers that represents meaning"
+    ]
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "topics": [
+    {
+      "slug": "ai-data-engineering",
+      "title": "AI Data Engineering Roadmap",
+      "scope": "Python, SQL, pipelines, lakehouses, streaming, feature stores, embeddings and vector data pipelines for AI",
+      "hashtags": [
+        "DataEngineering",
+        "AI",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "ai-engineering",
+      "title": "AI Engineering Roadmap",
+      "scope": "Python, APIs, LLM apps, prompting, tools, RAG, agents, evaluation and deployment",
+      "hashtags": [
+        "AIEngineering",
+        "LLM",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "generative-ai-llm",
+      "title": "Generative AI and LLM Engineering",
+      "scope": "Transformers, tokens, fine-tuning, RAG, alignment, inference optimisation, multimodal models, LLMOps",
+      "hashtags": [
+        "GenerativeAI",
+        "LLM",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "agentic-ai",
+      "title": "Agentic AI Roadmap",
+      "scope": "Tool use, agent loops, memory, planning, multi-agent systems, safety and production",
+      "hashtags": [
+        "AgenticAI",
+        "AIAgents",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "mcp-tools",
+      "title": "MCP and Agent Tools Guide",
+      "scope": "Model Context Protocol hosts, clients, servers, tools, resources, transports, security and testing",
+      "hashtags": [
+        "MCP",
+        "AIAgents",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "data-engineering",
+      "title": "Data Engineering Roadmap",
+      "scope": "Ingestion, storage, transformation, orchestration, quality, serving, cost and reliability",
+      "hashtags": [
+        "DataEngineering",
+        "BigData",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "data-modelling",
+      "title": "Data Modelling Masterclass",
+      "scope": "Normalisation, dimensional modelling, star and snowflake schemas, SCDs, data vault, medallion layers",
+      "hashtags": [
+        "DataModeling",
+        "DataWarehouse",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "data-preparation",
+      "title": "Data Preparation Playbook",
+      "scope": "Profiling, cleaning, deduplication, missing values, outliers, leakage, validation and reproducibility",
+      "hashtags": [
+        "DataPreparation",
+        "MachineLearning",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "sql",
+      "title": "SQL for Data Engineers",
+      "scope": "Querying, joins, aggregations, window functions, CTEs, query plans, indexing and incremental loads",
+      "hashtags": [
+        "SQL",
+        "DataEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "python-data",
+      "title": "Python for Data Engineers",
+      "scope": "Core Python, typing, files, APIs, pandas, testing, packaging, concurrency and performance",
+      "hashtags": [
+        "Python",
+        "DataEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "apache-spark",
+      "title": "Apache Spark and PySpark",
+      "scope": "Architecture, DataFrames, joins, shuffles, partitioning, skew, tuning and structured streaming",
+      "hashtags": [
+        "ApacheSpark",
+        "PySpark",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "databricks-lakehouse",
+      "title": "Databricks Lakehouse Guide",
+      "scope": "Delta Lake, Unity Catalog, medallion design, jobs, declarative pipelines, performance and cost",
+      "hashtags": [
+        "Databricks",
+        "Lakehouse",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "dbt",
+      "title": "dbt Analytics Engineering",
+      "scope": "Models, refs, tests, snapshots, incremental models, macros, documentation and CI",
+      "hashtags": [
+        "dbt",
+        "AnalyticsEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "airflow",
+      "title": "Apache Airflow Orchestration",
+      "scope": "DAGs, tasks, scheduling, backfills, retries, sensors, assets, testing and deployment",
+      "hashtags": [
+        "ApacheAirflow",
+        "DataPipelines",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "kafka-streaming",
+      "title": "Kafka and Real Time Streaming",
+      "scope": "Topics, partitions, consumer groups, delivery semantics, schemas, stream processing and operations",
+      "hashtags": [
+        "ApacheKafka",
+        "Streaming",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "rag",
+      "title": "RAG Engineering Masterclass",
+      "scope": "Chunking, embeddings, hybrid search, reranking, grounding, evaluation and production operations",
+      "hashtags": [
+        "RAG",
+        "LLM",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "vector-databases",
+      "title": "Vector Databases Guide",
+      "scope": "Embeddings, similarity metrics, HNSW and IVF indexes, filtering, hybrid search, scaling",
+      "hashtags": [
+        "VectorDatabase",
+        "AI",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "mlops-llmops",
+      "title": "MLOps and LLMOps Roadmap",
+      "scope": "Experiment tracking, packaging, CI/CD, serving, monitoring, drift, tracing, evaluation and cost",
+      "hashtags": [
+        "MLOps",
+        "LLMOps",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "machine-learning",
+      "title": "Machine Learning Roadmap",
+      "scope": "Statistics, supervised and unsupervised learning, features, evaluation, deployment",
+      "hashtags": [
+        "MachineLearning",
+        "DataScience",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "deep-learning",
+      "title": "Deep Learning Roadmap",
+      "scope": "Tensors, backpropagation, CNNs, sequence models, transformers, training and optimisation",
+      "hashtags": [
+        "DeepLearning",
+        "PyTorch",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "prompt-context",
+      "title": "Prompt and Context Engineering",
+      "scope": "Instructions, examples, structured output, context windows, retrieval, caching, evals and injection defence",
+      "hashtags": [
+        "PromptEngineering",
+        "GenerativeAI",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "llm-evals",
+      "title": "LLM Evaluation Masterclass",
+      "scope": "Golden datasets, metrics, judges, human review, regression gates, online monitoring",
+      "hashtags": [
+        "LLM",
+        "AIEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "data-quality",
+      "title": "Data Quality and Observability",
+      "scope": "Dimensions, contracts, tests, freshness, lineage, anomaly detection, incident response",
+      "hashtags": [
+        "DataQuality",
+        "DataEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    },
+    {
+      "slug": "cloud-data",
+      "title": "Cloud Data Platforms Guide",
+      "scope": "Object storage, warehouses, IAM, networking, infrastructure as code, cost control",
+      "hashtags": [
+        "CloudComputing",
+        "DataEngineering",
+        "LearnToCode",
+        "TechCareers"
+      ]
+    }
+  ]
+}
