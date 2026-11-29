@@ -119,11 +119,20 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
             req = urllib.request.Request(
                 endpoint,
                 data=payload,
-                headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+                headers={
+                    "Content-Type": "application/json",
+                    "Accept": "application/vnd.github+json",
+                    "X-GitHub-Api-Version": "2022-11-28",
+                    "User-Agent": "dataaimentor-guides/1.0",
+                    "Authorization": f"Bearer {key}",
+                },
             )
             try:
                 with urllib.request.urlopen(req, timeout=240) as resp:
-                    data = json.load(resp)
+                    raw_body = resp.read().decode("utf-8", errors="replace")
+                if not raw_body.strip():
+                    raise ValueError(f"Empty HTTP {resp.status} response from {endpoint}")
+                data = json.loads(raw_body)
                 content = data["choices"][0]["message"]["content"]
                 return _parse_json_response(content)
             except urllib.error.HTTPError as exc:
@@ -132,37 +141,47 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
                     raise RuntimeError(last) from exc
                 if exc.code in (400, 404):
                     skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
                 last = f"{model}: {type(exc).__name__}: {exc}"
             print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
     raise RuntimeError(f"Open-source LLM failed: {last}")
 
 
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Generate structured JSON using free open-source models (GitHub Models / Groq) or Gemini fallback."""
+    """Generate structured JSON using free open-source models (GitHub Models / Groq) with Gemini fallback."""
+    errors: list[str] = []
+
     gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
     if gh_token:
-        return _call_openai_compat(
-            "https://models.github.ai/inference/chat/completions",
-            gh_token,
-            OSS_GITHUB_MODELS,
-            prompt,
-            temperature,
-        )
+        try:
+            return _call_openai_compat(
+                "https://models.github.ai/inference/chat/completions",
+                gh_token,
+                OSS_GITHUB_MODELS,
+                prompt,
+                temperature,
+            )
+        except Exception as exc:
+            errors.append(f"GitHubModels: {exc}")
+            print(f"GitHub Models unavailable, trying next provider: {exc}", file=sys.stderr)
 
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
-        return _call_openai_compat(
-            "https://api.groq.com/openai/v1/chat/completions",
-            groq_key,
-            OSS_GROQ_MODELS,
-            prompt,
-            temperature,
-        )
+        try:
+            return _call_openai_compat(
+                "https://api.groq.com/openai/v1/chat/completions",
+                groq_key,
+                OSS_GROQ_MODELS,
+                prompt,
+                temperature,
+            )
+        except Exception as exc:
+            errors.append(f"Groq: {exc}")
+            print(f"Groq unavailable, trying next provider: {exc}", file=sys.stderr)
 
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("Set GITHUB_TOKEN (for GitHub Models), GROQ_API_KEY, or GEMINI_API_KEY")
+        raise RuntimeError("All configured LLM providers failed: " + " | ".join(errors or ["No API token set"]))
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",

@@ -45,6 +45,8 @@ jobs:
       - name: Write and render the next guide
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/generate.py
 
       - name: Render fast-paced Character Explainer Reel (1.4x-1.5x)
