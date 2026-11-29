@@ -1,0 +1,1171 @@
+{
+  "tagline": "Master Model Context Protocol and Agent Tool Integration",
+  "description": "From core MCP primitives to building production-ready hosts, servers, custom tools, secure transports, and comprehensive test suites for robust agent workflows.",
+  "key_terms": [
+    [
+      "MCP Host",
+      "Runtime application driving sessions and managing context"
+    ],
+    [
+      "MCP Client",
+      "Protocol entity connecting hosts to modular backend servers"
+    ],
+    [
+      "MCP Server",
+      "Process exposing specialized tools, prompts, and resources"
+    ],
+    [
+      "JSON-RPC 2.0",
+      "Transport payload protocol structuring messages and errors"
+    ],
+    [
+      "Tool Call",
+      "Model directed execution invoking server side capabilities"
+    ],
+    [
+      "Resource",
+      "Context provider exposing static or dynamic read only data"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Familiarity with Python or TypeScript and asynchronous programming patterns",
+      "Basic understanding of JSON-RPC protocols and REST architectural concepts",
+      "Foundational knowledge of LLM tool invocation and prompt engineering"
+    ],
+    "outcomes": [
+      "Build and deploy standard-compliant MCP servers using official SDKs",
+      "Integrate tools, prompts, and resources cleanly into modern host applications",
+      "Secure agent tool chains against prompt injection and unauthorized execution",
+      "Implement robust integration testing and error isolation across transport layers"
+    ],
+    "how_to": [
+      "Run local stdio servers and inspect protocol handshakes using inspector tools",
+      "Implement incremental server capabilities starting from tools to dynamic resources",
+      "Migrate local transports to production SSE servers with strict authorization",
+      "Write automated unit tests verifying JSON-RPC schemas and edge-case handling"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core architecture, protocol primitives, and local setup",
+      "milestone": "Build your first stdio MCP server and verify tool call responses",
+      "sections": [
+        {
+          "title": "MCP Architecture and Ecosystem Fundamentals",
+          "short": "MCP Architecture Basics",
+          "keywords": "MCP, hosts, clients, servers, protocol",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "MCP Architecture and Ecosystem Fundamentals"
+            },
+            {
+              "type": "text",
+              "text": "Model Context Protocol connects AI host applications to local or remote context providers. Hosts orchestrate queries, clients manage dedicated protocol sessions, and servers expose resources, dynamic prompts, and callable tools across standardized communication boundaries."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Host Layer",
+                  "text": "Coordinates model calls and controls access permissions for attached client sessions."
+                },
+                {
+                  "label": "Client Layer",
+                  "text": "Maintains an isolated 1-to-1 transport channel with an individual MCP server."
+                },
+                {
+                  "label": "Server Layer",
+                  "text": "Implements service endpoints without holding state across external user sessions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Primary Role",
+                "Connection Topology"
+              ],
+              "rows": [
+                [
+                  "Host",
+                  "User interface and LLM loop",
+                  "1 to N clients"
+                ],
+                [
+                  "Client",
+                  "Protocol session adapter",
+                  "1 to 1 server connection"
+                ],
+                [
+                  "Server",
+                  "Resource and tool provider",
+                  "Stateless child process"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "mcpServers:\n  postgres-db:\n    command: \"npx\"\n    args:\n      - \"-y\"\n      - \"@modelcontextprotocol/server-postgres\"\n      - \"postgresql://localhost/appdb\"\n    env:\n      PORT: \"5432\""
+            },
+            {
+              "type": "callout",
+              "label": "Architectural Rule",
+              "text": "Hosts never allow direct server to server messaging. Every inter-tool transaction passes strictly through host coordination to enforce token security and policy governance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does MCP separate the Host from the Client?",
+                  "a": "Separation isolates security policies in the host while clients handle protocol encoding and process transport lifecycles."
+                },
+                {
+                  "q": "How do servers scale when many tools are required?",
+                  "a": "Hosts spin up modular micro-servers over local stdio or remote SSE pipes rather than maintaining monolithic tool scripts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Understanding JSON-RPC 2.0 and Wire Frames",
+          "short": "JSON-RPC Protocol Basics",
+          "keywords": "JSON-RPC, request, response, schema",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Understanding JSON-RPC 2.0 and Wire Frames"
+            },
+            {
+              "type": "text",
+              "text": "MCP specifies JSON-RPC 2.0 as its wire format over newline-delimited streams. Clients emit request frames expecting matching response frames keyed by integer or string identifiers. Notifications omit identifiers entirely and mandate no response."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Request Frame",
+                  "text": "Includes id, method string, and params map. Requires a paired response."
+                },
+                {
+                  "label": "Response Frame",
+                  "text": "Echoes caller id, containing either result payload or error object."
+                },
+                {
+                  "label": "Notification",
+                  "text": "Omits id field completely to signal unidirectional status changes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Frame Type",
+                "Has ID Field",
+                "Expects Response"
+              ],
+              "rows": [
+                [
+                  "Request",
+                  "Yes (int or string)",
+                  "Yes (result or error)"
+                ],
+                [
+                  "Response",
+                  "Yes (matches request)",
+                  "No"
+                ],
+                [
+                  "Notification",
+                  "No (strictly omitted)",
+                  "No"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "text",
+              "code": "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\",\"params\":{}}\n{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"tools\":[{\"name\":\"calc\"}]}}\n{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}"
+            },
+            {
+              "type": "callout",
+              "label": "Malformed ID Bug",
+              "text": "Sending a null identifier converts a standard request into an unroutable response target under JSON-RPC 2.0. Always supply deterministic sequential integers."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens if a server returns an error payload with an ID?",
+                  "a": "The client resolves the pending promise associated with that ID and branches to an error handling route."
+                },
+                {
+                  "q": "Why must notification payloads omit the id field entirely?",
+                  "a": "Presence of an id marks the frame as a request, forcing receivers to send return packets and creating message loops."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building Your First Stdio MCP Server",
+          "short": "First Stdio Server",
+          "keywords": "stdio, server SDK, lifecycle, init",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Building Your First Stdio MCP Server"
+            },
+            {
+              "type": "text",
+              "text": "Standard I/O transport connects host applications to local child processes using OS pipes. The MCP server reads newline-terminated JSON-RPC objects from standard input and emits responses to standard output. Diagnostics must flow exclusively to standard error."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Lifecycle Init",
+                  "text": "Negotiate capabilities and protocol version during the initialize handshake."
+                },
+                {
+                  "label": "Stdio Isolation",
+                  "text": "Never write raw text logs to stdout; dirty stdout stream corrupts JSON parser."
+                },
+                {
+                  "label": "Process Signal",
+                  "text": "Gracefully handle SIGTERM and EOF on standard input to release resources."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Channel",
+                "MCP Wire Role",
+                "Permitted Data"
+              ],
+              "rows": [
+                [
+                  "stdin",
+                  "Inbound host frames",
+                  "JSON-RPC requests and notices"
+                ],
+                [
+                  "stdout",
+                  "Outbound server frames",
+                  "Clean JSON-RPC responses only"
+                ],
+                [
+                  "stderr",
+                  "Diagnostic logging",
+                  "Plain text logs and traces"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from mcp.server.fastmcp import FastMCP\n\nserver = FastMCP(\"system-reporter\")\n\n@server.tool()\ndef read_uptime() -> str:\n    with open(\"/proc/uptime\", \"r\") as f:\n        return f.read().split()[0]\n\nif __name__ == \"__main__\":\n    server.run(transport=\"stdio\")"
+            },
+            {
+              "type": "callout",
+              "label": "Stdout Pollution",
+              "text": "Any standard print statement in Python writes directly to stdout, crashing the JSON deserializer. Configure logging to stream specifically to sys.stderr."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is stdio preferred for local agent execution?",
+                  "a": "Stdio avoids opening network ports, inherits parent OS sandboxing, and cleanly terminates when the host closes the pipe."
+                },
+                {
+                  "q": "What step follows the initialize method call?",
+                  "a": "The host sends an initialized notification frame, confirming capability negotiation before invoking tools."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Declaring and Executing Basic Tools",
+          "short": "Tool Declaration Basics",
+          "keywords": "tool schemas, arguments, execution",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Declaring and Executing Basic Tools"
+            },
+            {
+              "type": "text",
+              "text": "Tools represent executable actions declared with JSON Schema specifications. Servers announce callable tool definitions during discovery via tools/list. When an LLM generates structured arguments matching the schema, the host triggers tools/call."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Contract",
+                  "text": "Defines argument names, types, constraints, and descriptions for the LLM."
+                },
+                {
+                  "label": "Validation Step",
+                  "text": "Input payloads validate against schema before executing internal logic."
+                },
+                {
+                  "label": "Result Packaging",
+                  "text": "Outputs return as text or binary image content arrays inside response."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "MCP Method",
+                "Payload Contents",
+                "Execution Stage"
+              ],
+              "rows": [
+                [
+                  "tools/list",
+                  "Tool names, descriptions, inputSchema",
+                  "Discovery"
+                ],
+                [
+                  "tools/call",
+                  "Tool name and validated arguments",
+                  "Invocation"
+                ],
+                [
+                  "notifications",
+                  "tools/list_changed indicator",
+                  "Dynamic update"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from mcp.server.fastmcp import FastMCP\n\napp = FastMCP(\"math-service\")\n\n@app.tool()\ndef calculate_interest(principal: float, rate: float) -> float:\n    \"\"\"Compute simple interest given principal and rate.\"\"\"\n    if principal <= 0 or rate < 0:\n        raise ValueError(\"Values must be positive numbers\")\n    return principal * rate"
+            },
+            {
+              "type": "callout",
+              "label": "Validation Trap",
+              "text": "Failing to define explicit parameter bounds allows hallucinated model inputs to execute dangerous arithmetic or boundary operations. Always enforce type validations."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does the model know what arguments to supply to a tool?",
+                  "a": "The host translates the tool inputSchema object into function calling specifications in the LLM context prompt."
+                },
+                {
+                  "q": "How should runtime tool execution failures be returned?",
+                  "a": "Return an isError: true flag inside the result content payload instead of throwing an unhandled JSON-RPC transport error."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Resources, dynamic prompts, transports, and client hosts",
+      "milestone": "Integrate resources and SSE transports into a working client host",
+      "sections": [
+        {
+          "title": "Exposing Context via Resources and URIs",
+          "short": "Resources and URIs",
+          "keywords": "resources, URI templates, context",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "MCP resources allow servers to expose read-only data like system logs, database rows, and application metrics. Unlike tools that trigger model actions, resources act like GET endpoints mapped to standardized Uniform Resource Identifiers (URIs)."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Static Resources",
+                  "text": "Directly map fixed URIs like file:///logs/app.log to concrete data."
+                },
+                {
+                  "label": "URI Templates",
+                  "text": "Dynamic patterns like db://users/{id} parsed at read time via RFC 6570."
+                },
+                {
+                  "label": "Subscriptions",
+                  "text": "Clients subscribe to resource URIs to receive push update alerts."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Aspect",
+                "Resource",
+                "Tool"
+              ],
+              "rows": [
+                [
+                  "Intent",
+                  "Read-only context intake",
+                  "Model action execution"
+                ],
+                [
+                  "Trigger",
+                  "Host reads via URI",
+                  "Model requests call"
+                ],
+                [
+                  "Effect",
+                  "Strictly idempotent",
+                  "State mutations allowed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from mcp.server.fastmcp import FastMCP\n\nserver = FastMCP(\"MetricsServer\")\n\n@server.resource(\"metrics://system/{name}\")\ndef get_metric(name: str) -> str:\n    data = {\"cpu\": \"load: 12%\", \"mem\": \"used: 4GB\"}\n    return data.get(name, \"unknown metric\")"
+            },
+            {
+              "type": "callout",
+              "label": "Architectural Rule",
+              "text": "Never execute write operations inside resource handlers. Resources must remain idempotent GET operations to prevent accidental mutations during context loading."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do URI templates differ from static URIs?",
+                  "a": "URI templates parameterize paths via RFC 6570 to support dynamic query routing without fixed endpoints."
+                },
+                {
+                  "q": "When should an agent use a resource over a tool?",
+                  "a": "Use resources for read-only context retrieval when the host application directs context injection."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dynamic Prompts and Context Templates",
+          "short": "Prompts and Templates",
+          "keywords": "prompts, parameterized, templates",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "MCP prompts offer reusable, server-managed templates that standardize how instructions and context reach models. Prompts accept typed arguments and read server state before returning structured messages to the host."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Message Structure",
+                  "text": "Returns user or assistant roles containing text and embedded resource contents."
+                },
+                {
+                  "label": "Schema Validation",
+                  "text": "Servers define typed arguments so clients validate parameters before execution."
+                },
+                {
+                  "label": "Dynamic Context",
+                  "text": "Templates pull live application state before returning messages to the caller."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Aspect",
+                "MCP Prompt",
+                "Client Hardcoded"
+              ],
+              "rows": [
+                [
+                  "Ownership",
+                  "Managed by data server",
+                  "Hardcoded in host client"
+                ],
+                [
+                  "Updates",
+                  "Server updates instantly",
+                  "Requires host deployment"
+                ],
+                [
+                  "Context",
+                  "Direct local state access",
+                  "Requires extra tool queries"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from mcp.server.fastmcp import FastMCP\n\nserver = FastMCP(\"PromptServer\")\n\n@server.prompt(\"review_code\")\ndef review_prompt(lang: str, code: str) -> str:\n    template = f\"Review this {lang} code:\\n{code}\"\n    return template"
+            },
+            {
+              "type": "callout",
+              "label": "Design Principle",
+              "text": "Expose dynamic prompts to encapsulate domain context logic. Servers should structure complex instructions instead of requiring clients to assemble prompt strings manually."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why serve prompt templates from an MCP server?",
+                  "a": "Servers own domain context, letting teams update prompt text and data injection without client deployments."
+                },
+                {
+                  "q": "What content can MCP prompt messages contain?",
+                  "a": "Prompts return structured messages containing text strings, image data, or embedded resource contents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Remote Transports with Server-Sent Events",
+          "short": "SSE Remote Transports",
+          "keywords": "SSE, HTTP streaming, remote transport",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Server-Sent Events (SSE) provide a streaming HTTP transport for remote MCP servers. The server streams JSON-RPC events over an HTTP response, while the client sends commands via standard HTTP POST calls to a session endpoint URL."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Channel Split",
+                  "text": "Server pushes events via text/event-stream while client sends POST bodies."
+                },
+                {
+                  "label": "Session Routing",
+                  "text": "The SSE stream returns a dedicated POST URL containing a session token."
+                },
+                {
+                  "label": "Network Traversal",
+                  "text": "Uses standard HTTP and HTTPS ports, bypassing local subprocess limits."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Dimension",
+                "Stdio Transport",
+                "SSE Transport"
+              ],
+              "rows": [
+                [
+                  "Topology",
+                  "Colocated subprocess",
+                  "Remote networked service"
+                ],
+                [
+                  "Streaming",
+                  "OS standard pipes",
+                  "HTTP event stream"
+                ],
+                [
+                  "Multi-Client",
+                  "One client per process",
+                  "Multiple concurrent clients"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from mcp.server.fastmcp import FastMCP\n\nserver = FastMCP(\"RemoteService\")\n\n@server.tool()\ndef calculate(expr: str) -> str:\n    return f\"Result: {expr}\"\n\nif __name__ == \"__main__\":\n    server.run(transport=\"sse\")"
+            },
+            {
+              "type": "callout",
+              "label": "Idle Timeouts",
+              "text": "Reverse proxies terminate idle SSE streams after 60 seconds. Enable TCP keep-alive or periodic ping events to maintain active streaming connections across network gateways."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does MCP SSE require two distinct channels?",
+                  "a": "SSE is strictly server-to-client, so clients need a paired HTTP POST endpoint to send JSON-RPC requests."
+                },
+                {
+                  "q": "How does SSE isolate multiple client sessions?",
+                  "a": "The server returns a distinct POST URL containing a session ID inside the initial endpoint event."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building a Custom MCP Client Host",
+          "short": "Custom Host Integration",
+          "keywords": "MCP client, host runtime, orchestration",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An MCP client host connects to servers, negotiates capabilities, discovers tools, and proxies model calls. The host runtime translates agent actions into valid JSON-RPC requests while enforcing security perimeters."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Handshake Protocol",
+                  "text": "Negotiates protocol versions and capabilities during startup."
+                },
+                {
+                  "label": "Schema Discovery",
+                  "text": "Fetches tool definitions via tools/list to pass to the model."
+                },
+                {
+                  "label": "Execution Dispatch",
+                  "text": "Routes model tool selections to appropriate server processes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Stage",
+                "Client Action",
+                "MCP Method"
+              ],
+              "rows": [
+                [
+                  "Handshake",
+                  "Negotiate capabilities",
+                  "initialize"
+                ],
+                [
+                  "Discovery",
+                  "Query tool schemas",
+                  "tools/list"
+                ],
+                [
+                  "Execution",
+                  "Invoke selected tool",
+                  "tools/call"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import asyncio\nfrom mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\n\nasync def main():\n    p = StdioServerParameters(command=\"python\", args=[\"s.py\"])\n    async with stdio_client(p) as (r, w):\n        async with ClientSession(r, w) as session:\n            await session.initialize()\n            res = await session.list_tools()\n            print(res.tools)\n\nasyncio.run(main())"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Calling tools/list before initialize causes instant rejection. Hosts must complete the capabilities handshake before dispatching queries."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is the initialize handshake required?",
+                  "a": "It negotiates protocol versions and exchanges capabilities between host and server."
+                },
+                {
+                  "q": "How should a host prevent tool collisions?",
+                  "a": "Prefix each tool name with its server identifier when registering with the model."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Security, sandboxing, error handling, and production testing",
+      "milestone": "Deploy a hardened, fully tested MCP server infrastructure",
+      "sections": [
+        {
+          "title": "Authentication and Network Security in MCP",
+          "short": "Auth and Network Security",
+          "keywords": "OAuth, mTLS, headers, access control",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Authentication and Network Security in MCP"
+            },
+            {
+              "type": "text",
+              "text": "Remote MCP servers operating over HTTP SSE require authentication to prevent unauthorized tool execution. While local stdio relies on OS process boundaries, network transports demand token verification or mutual TLS to establish identity and enforce granular access control."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Bearer Tokens",
+                  "text": "Signed JWTs pass via HTTP headers during SSE handshake."
+                },
+                {
+                  "label": "Mutual TLS",
+                  "text": "Enforces peer identity at transport layer for VPC calls."
+                },
+                {
+                  "label": "Granular RBAC",
+                  "text": "Token scopes restrict which tools a client can invoke."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Mechanism",
+                "Security Scope",
+                "Primary Trade-off"
+              ],
+              "rows": [
+                [
+                  "OAuth2 Bearer",
+                  "User or app identity",
+                  "Token expiry management"
+                ],
+                [
+                  "Mutual TLS",
+                  "Host-to-host channel",
+                  "Certificate rotation ops"
+                ],
+                [
+                  "Stdio IPC",
+                  "Local process space",
+                  "Single node limitation"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import os\nfrom fastapi import FastAPI, Header, HTTPException\n\napp = FastAPI()\nEXPECTED_TOKEN = os.environ.get(\"AUTH_TOKEN\", \"test_token_placeholder\")\n\nasync def verify_auth(authorization: str = Header(...)):\n    scheme, _, token = authorization.partition(\" \")\n    if scheme.lower() != \"bearer\" or token != EXPECTED_TOKEN:\n        raise HTTPException(status_code=401, detail=\"Unauthorized\")\n    return token"
+            },
+            {
+              "type": "callout",
+              "label": "Security Risk",
+              "text": "Never send tokens in SSE URL query parameters. Proxies and server access logs store query strings in plain text."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is stdio immune to network credential theft?",
+                  "a": "It uses local OS standard streams without opening network ports."
+                },
+                {
+                  "q": "How does an MCP server reject unauthorized tool calls?",
+                  "a": "By validating token scopes during call_tool and returning an RPC error."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tool Sandboxing and Prompt Injection Defense",
+          "short": "Sandboxing and Injection",
+          "keywords": "sandboxing, prompt injection, safety",
+          "hours": 7,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Tool Sandboxing and Prompt Injection Defense"
+            },
+            {
+              "type": "text",
+              "text": "Exposing tools to autonomous agents introduces prompt injection risks, where untrusted content manipulates model instructions. Robust parameter schemas, isolated microVM sandboxes, and human approval for sensitive actions prevent host compromise and unconstrained execution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Validation",
+                  "text": "Pydantic models reject unexpected fields and illegal types."
+                },
+                {
+                  "label": "MicroVM Isolation",
+                  "text": "Run shell commands in ephemeral containers or microVMs."
+                },
+                {
+                  "label": "Human Approval",
+                  "text": "Pause execution for interactive confirmation on write tools."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Defense Layer",
+                "Threat Mitigated",
+                "Overhead"
+              ],
+              "rows": [
+                [
+                  "Schema Check",
+                  "Malformed payload",
+                  "Sub-millisecond"
+                ],
+                [
+                  "MicroVM Sandbox",
+                  "Host takeover",
+                  "10-50ms startup"
+                ],
+                [
+                  "Human in Loop",
+                  "Accidental deletion",
+                  "Requires user input"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pydantic import BaseModel, Field, field_validator\n\nclass ShellInput(BaseModel):\n    cmd: str = Field(..., max_length=50)\n\n    @field_validator(\"cmd\")\n    @classmethod\n    def block_operators(cls, val: str) -> str:\n        if any(c in val for c in [\";\", \"&\", \"|\"]):\n            raise ValueError(\"Chaining forbidden\")\n        return val"
+            },
+            {
+              "type": "callout",
+              "label": "Injection Trap",
+              "text": "Avoid passing arguments to system shells. Use vector argument lists to eliminate shell operator injection."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is indirect prompt injection in MCP?",
+                  "a": "Malicious text inside tool outputs that hijacks the LLM context."
+                },
+                {
+                  "q": "Why is schema validation alone insufficient?",
+                  "a": "Valid strings can still carry malicious semantic instructions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "State Management and Concurrency Control",
+          "short": "State and Concurrency",
+          "keywords": "sessions, concurrency, race handling",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "State Management and Concurrency Control"
+            },
+            {
+              "type": "text",
+              "text": "MCP servers must manage concurrent operations across client sessions without data corruption. Stdio connections are strictly 1-to-1 process mappings, but remote SSE servers multiplex multiple connections, requiring thread-safe handlers, distributed locks, or stateless designs to handle concurrent tool execution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Stateless Workers",
+                  "text": "Persist state in external stores to keep servers horizontally scalable."
+                },
+                {
+                  "label": "Distributed Locks",
+                  "text": "Prevent race conditions when multiple agent steps mutate one resource."
+                },
+                {
+                  "label": "Session Affinity",
+                  "text": "Route reconnecting SSE clients to the same instance for local caching."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Transport",
+                "Concurrency Model",
+                "State Strategy"
+              ],
+              "rows": [
+                [
+                  "Stdio Server",
+                  "Single-client process",
+                  "In-memory variables"
+                ],
+                [
+                  "SSE Single-Node",
+                  "Asyncio event loop",
+                  "Local thread-safe locks"
+                ],
+                [
+                  "SSE Cluster",
+                  "Distributed worker pods",
+                  "Redis or Postgres storage"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import asyncio\nfrom collections import defaultdict\n\nlocks = defaultdict(asyncio.Lock)\n\nasync def execute_tool(session_id: str, tool_func, *args):\n    async with locks[session_id]:\n        result = await tool_func(*args)\n        return result"
+            },
+            {
+              "type": "callout",
+              "label": "Concurrency Bug",
+              "text": "Global mutable state in SSE servers causes data leaks between unrelated user sessions under parallel load. Always scope state by session ID."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do stdio and SSE session lifecycles differ?",
+                  "a": "Stdio dies with the parent process; SSE sessions persist across reconnects."
+                },
+                {
+                  "q": "When are distributed locks required in MCP?",
+                  "a": "When multiple distributed tool workers write to the same shared database row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Comprehensive Testing and Protocol Mocking",
+          "short": "Testing and Mocking",
+          "keywords": "unit tests, mock transports, fixtures",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Comprehensive Testing and Protocol Mocking"
+            },
+            {
+              "type": "text",
+              "text": "Testing MCP servers requires validating both JSON-RPC protocol adherence and tool domain logic. Unit tests should exercise tool functions directly, while integration tests must mock stdio streams or SSE connections using in-memory transports to ensure valid serialization, routing, and error responses."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Direct Unit Testing",
+                  "text": "Call tool functions with typed inputs to verify business logic quickly."
+                },
+                {
+                  "label": "In-Memory Transports",
+                  "text": "Test client-server sessions over asyncio pipes without network I/O."
+                },
+                {
+                  "label": "Schema Validation",
+                  "text": "Assert that outputs strictly follow JSON Schema contracts."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Test Level",
+                "Target Layer",
+                "Testing Tool"
+              ],
+              "rows": [
+                [
+                  "Unit Test",
+                  "Tool business logic",
+                  "pytest with raw calls"
+                ],
+                [
+                  "Integration Test",
+                  "JSON-RPC serialization",
+                  "In-memory mock transport"
+                ],
+                [
+                  "E2E Test",
+                  "Process communication",
+                  "pytest-asyncio stdio tests"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pytest\nfrom mcp.types import CallToolResult\n\n@pytest.mark.asyncio\nasync def test_tool_call(mock_session):\n    result: CallToolResult = await mock_session.call_tool(\n        \"add_numbers\", {\"a\": 10, \"b\": 20}\n    )\n    assert not result.isError\n    assert result.content[0].text == \"30\""
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Always verify error response structures. Ensure missing or invalid parameters return JSON-RPC error code -32602 rather than throwing unhandled 500 exceptions."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use in-memory transports in CI suites?",
+                  "a": "They bypass OS process overhead, eliminating flaky timeouts and speeding up tests."
+                },
+                {
+                  "q": "What indicates a broken MCP tool contract?",
+                  "a": "Responses returning isError=True or JSON-RPC protocol error codes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Observability and CI Deployment",
+          "short": "Observability and Deploy",
+          "keywords": "tracing, OpenTelemetry, metrics, CI",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Production Observability and CI Deployment"
+            },
+            {
+              "type": "text",
+              "text": "Operating MCP servers at scale requires end-to-end tracing across model calls, JSON-RPC envelopes, and tool executions. Instrumenting transports with OpenTelemetry provides visibility into execution bottlenecks, error rates, and token usage, while CI/CD checks guard against backwards-incompatible contract breaks."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Distributed Tracing",
+                  "text": "Propagate W3C trace contexts from host requests through tool executions."
+                },
+                {
+                  "label": "Metric Collection",
+                  "text": "Track tool execution durations, error rates, and active SSE streams."
+                },
+                {
+                  "label": "Contract CI Checks",
+                  "text": "Run automated schema diffs on tools/list to block breaking API changes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric Name",
+                "Signal Tracked",
+                "Alert Target"
+              ],
+              "rows": [
+                [
+                  "mcp.tool.duration",
+                  "Tool latency in ms",
+                  "p95 > 2000ms"
+                ],
+                [
+                  "mcp.rpc.errors",
+                  "JSON-RPC error rate",
+                  "Errors > 2 percent"
+                ],
+                [
+                  "mcp.sse.streams",
+                  "Active open connections",
+                  "Saturation > 80 percent"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from opentelemetry import trace\n\ntracer = trace.get_tracer(\"mcp.server\")\n\nasync def run_traced_tool(name: str, args: dict):\n    with tracer.start_as_current_span(f\"mcp.{name}\") as span:\n        span.set_attribute(\"tool.name\", name)\n        result = await run_tool(name, args)\n        span.set_attribute(\"tool.error\", bool(result.isError))\n        return result"
+            },
+            {
+              "type": "callout",
+              "label": "Privacy Rule",
+              "text": "Never log raw tool inputs or secrets into trace spans. Mask sensitive parameters and scrub PII before sending telemetry to external monitoring platforms."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is distributed tracing necessary for MCP?",
+                  "a": "It identifies whether latency originates in the model, network, or tool execution."
+                },
+                {
+                  "q": "How should CI catch tool compatibility regressions?",
+                  "a": "By diffing generated tools/list JSON schemas against the latest production release."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "MCP and Agent Tools Guide",
+  "slug": "mcp-tools",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Local File Echo MCP Server",
+      "level": "Beginner",
+      "build": "Build a stdio MCP server in Python exposing read and echo tools using the official mcp SDK.",
+      "skills": "mcp SDK, stdio transport, FastMCP, tool schemas, JSON-RPC handling"
+    },
+    {
+      "name": "Database Query Resource Server",
+      "level": "Beginner",
+      "build": "Expose read-only SQLite tables as dynamic MCP resources with URI templates and MIME types.",
+      "skills": "MCP resources, URI templates, SQLite integration, schema definitions"
+    },
+    {
+      "name": "SSE Remote Tool Agent Bridge",
+      "level": "Intermediate",
+      "build": "Deploy an MCP server over Server-Sent Events transport with auth headers and timeout controls.",
+      "skills": "SSE transport, HTTP auth, network latency mitigation, async event loops"
+    },
+    {
+      "name": "MCP Client with Granular Tool Guard",
+      "level": "Intermediate",
+      "build": "Build a client orchestrator that inspects MCP tool calls, enforces schemas, and blocks unsafe writes.",
+      "skills": "MCP client runtime, tool authorization, AST validation, error handling"
+    },
+    {
+      "name": "Multi-Server MCP Testing Harness",
+      "level": "Advanced",
+      "build": "Create an integration test harness mocking flaky stdio and SSE servers with latency and schema chaos.",
+      "skills": "Chaos testing, pytest-asyncio, protocol verification, security sandboxing"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Define FastMCP Server and Tool",
+      "lang": "python",
+      "code": "from mcp.server.fastmcp import FastMCP\nmcp = FastMCP(\"DataService\")\n@mcp.tool()\ndef fetch_metric(metric: str) -> float:\n    \"\"\"Return latest numeric metric value.\"\"\"\n    return 42.0"
+    },
+    {
+      "heading": "Connect MCP Client over Stdio",
+      "lang": "python",
+      "code": "from mcp import ClientSession, StdioServerParameters\nfrom mcp.client.stdio import stdio_client\nparams = StdioServerParameters(command=\"python\", args=[\"srv.py\"])\nasync with stdio_client(params) as (read, write):\n    async with ClientSession(read, write) as session:\n        await session.initialize()"
+    },
+    {
+      "heading": "Declare Dynamic Resource URI",
+      "lang": "python",
+      "code": "from mcp.server.fastmcp import FastMCP\nmcp = FastMCP(\"DocService\")\n@mcp.resource(\"schema://{table_name}\")\ndef get_schema(table_name: str) -> str:\n    \"\"\"Return table DDL schema.\"\"\"\n    return f\"CREATE TABLE {table_name} (id INT);\""
+    },
+    {
+      "heading": "Host Configuration Schema",
+      "lang": "yaml",
+      "code": "mcpServers:\n  db_service:\n    command: \"python\"\n    args: [\"-m\", \"db_server\"]\n    env:\n      DB_PATH: \"/var/data/app.db\""
+    },
+    {
+      "heading": "Debug Server with MCP Inspector",
+      "lang": "bash",
+      "code": "# Install and launch MCP Inspector web UI\nnpx @modelcontextprotocol/inspector python server.py\n# Run inspector with custom env flags\nENVIRONMENT=staging \\\nnpx @modelcontextprotocol/inspector node build/index.js"
+    }
+  ]
+}
