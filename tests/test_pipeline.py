@@ -55,6 +55,10 @@ class PipelineTest(unittest.TestCase):
                 with Image.open(p) as img:
                     self.assertEqual((img.format, img.size), ("JPEG", (1080, 1350)))
                 self.assertLess(p.stat().st_size, 8_000_000)
+            pdf = render.save_pdf(paths, Path(tmp) / "guide.pdf")
+            raw = pdf.read_bytes()
+            self.assertTrue(raw.startswith(b"%PDF-"))
+            self.assertEqual(raw.count(b"/Type /Page\n") + raw.count(b"/Type /Page\r") + raw.count(b"/Type /Page "), 20)
 
     def test_generation_with_retry(self):
         fake = FakeGemini(bad_first_answer=True)

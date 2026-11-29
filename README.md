@@ -46,7 +46,9 @@ If the Zap fails or posts only 10, the publishing step has to change.
 ## Topics
 
 `topics.json` holds 24 topics (8 weeks). Add new ones at the end. `history.json`
-tracks the next one and only advances after the release is created.
+tracks the next one and only advances after the release is created. Each published
+release also saves its JSON spec in `posts/<tag>.json` and a combined 20-page PDF
+in `archive/<tag>.pdf`.
 
 ## Local use
 

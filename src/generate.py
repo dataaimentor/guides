@@ -431,14 +431,17 @@ def main() -> int:
     validate(spec)
 
     today = datetime.now(IST).strftime("%Y-%m-%d")
+    tag = f"guide-{today}-{spec['slug']}"
     pages = render.render(spec, OUT / "pages")
+    pdf_path = render.save_pdf(pages, OUT / f"{tag}.pdf")
     caption = caption_for(spec, topic)
     write_json(OUT / "spec.json", spec)
     (OUT / "caption.txt").write_text(caption, encoding="utf-8")
     write_json(OUT / "post.json", {
-        "date": today, "slug": spec["slug"], "tag": f"guide-{today}-{spec['slug']}",
-        "title": spec["title"], "pages": [str(p.relative_to(ROOT)) for p in pages]})
-    print(f"Rendered {len(pages)} pages for '{spec['title']}' into {OUT}")
+        "date": today, "slug": spec["slug"], "tag": tag,
+        "title": spec["title"], "pages": [str(p.relative_to(ROOT)) for p in pages],
+        "pdf": str(pdf_path.relative_to(ROOT))})
+    print(f"Rendered {len(pages)} pages and {pdf_path.name} for '{spec['title']}' into {OUT}")
     return 0
 
 

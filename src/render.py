@@ -467,3 +467,26 @@ def render(spec: dict, out_dir: Path) -> list[Path]:
         img.save(path, "JPEG", quality=92, subsampling=0)
         paths.append(path)
     return paths
+
+
+def save_pdf(page_paths: list[Path], pdf_path: Path) -> Path:
+    """Combine rendered page images into a single multi-page PDF."""
+    if not page_paths:
+        raise ValueError("no pages to combine into PDF")
+    pdf_path.parent.mkdir(parents=True, exist_ok=True)
+    images = []
+    try:
+        for p in page_paths:
+            with Image.open(p) as im:
+                images.append(im.convert("RGB"))
+        images[0].save(
+            pdf_path,
+            "PDF",
+            resolution=150.0,
+            save_all=True,
+            append_images=images[1:],
+        )
+    finally:
+        for im in images:
+            im.close()
+    return pdf_path
