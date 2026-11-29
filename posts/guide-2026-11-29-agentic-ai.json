@@ -1,0 +1,1153 @@
+{
+  "tagline": "Master autonomous AI agents from core loops to production",
+  "description": "A complete engineering roadmap to build reliable autonomous agents, from function calling and memory architectures to multi-agent swarms and production evaluation.",
+  "key_terms": [
+    [
+      "Function Calling",
+      "Structured output to trigger external software APIs"
+    ],
+    [
+      "ReAct Pattern",
+      "Interleaved reasoning traces and task-specific actions loop"
+    ],
+    [
+      "Semantic Memory",
+      "Long-term factual recall via vector database embeddings"
+    ],
+    [
+      "Task Decomposition",
+      "Breaking complex goals into manageable sub-tasks"
+    ],
+    [
+      "Agentic Swarm",
+      "Multiple autonomous agents collaborating via message passing"
+    ],
+    [
+      "Guardrails",
+      "Deterministic checks constraining model inputs and outputs"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Proficiency in Python programming and asynchronous network requests",
+      "Familiarity with foundational LLM APIs, prompts, and JSON data formats"
+    ],
+    "outcomes": [
+      "Build robust agent loops utilizing tool invocation and error handling",
+      "Implement multi-tiered memory systems using state graphs and vector stores",
+      "Orchestrate collaborative multi-agent architectures with distinct roles",
+      "Deploy production-grade guardrails, evaluation pipelines, and tracing"
+    ],
+    "how_to": [
+      "Implement every agent architecture from scratch before adopting frameworks",
+      "Test tool failure cases, network timeouts, and model hallucination paths",
+      "Benchmark execution traces with open-source observability frameworks"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core foundational loops, tools, and structured outputs",
+      "milestone": "Build a single-turn agent with schema validation and tool use",
+      "sections": [
+        {
+          "title": "Prompt-Based Decision Loops and ReAct",
+          "short": "ReAct loop mechanics",
+          "keywords": "reasoning, action, thought, observation",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Prompt-Based Decision Loops and ReAct"
+            },
+            {
+              "type": "text",
+              "text": "ReAct combines reasoning traces and actions. The model outputs a Thought, executes an Action, receives an external Observation, and iterates. This grounds decisions in real-time execution feedback rather than static model weights."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Grounding",
+                  "text": "Observations inject ground truth facts directly into context."
+                },
+                {
+                  "label": "Self-Correction",
+                  "text": "Failed actions inform the next reasoning step dynamically."
+                },
+                {
+                  "label": "Token Cost",
+                  "text": "Every step appends history, causing quadratic token growth."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "ReAct Loop",
+                  "High accuracy via tool feedback, but high latency."
+                ],
+                [
+                  "Direct Generation",
+                  "Minimal latency, but prone to hallucinations."
+                ],
+                [
+                  "Static Plan",
+                  "Predictable cost, but cannot handle dynamic errors."
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "messages = [{\"role\": \"user\", \"content\": query}]\nfor _ in range(max_steps):\n    res = client.chat.completions.create(\n        model=MODEL_NAME, messages=messages\n    )\n    msg = res.choices[0].message.content\n    messages.append({\"role\": \"assistant\", \"content\": msg})\n    if \"Final Answer:\" in msg:\n        break\n    obs = run_action(msg)\n    messages.append(\n        {\"role\": \"user\", \"content\": f\"Observation: {obs}\"}\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Allowing unbounded loops without a hard iteration limit causes runaway token consumption when tools return unexpected responses."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does ReAct alternate between reasoning and acting?",
+                  "a": "Reasoning tracks progress and plans next goals, while acting fetches facts from external environments."
+                },
+                {
+                  "q": "How do you stop an agent from repeating a failed action?",
+                  "a": "Feed descriptive error messages into the observation field so the model reasons about alternative parameters."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Structured Outputs and Schema Validation",
+          "short": "JSON mode and schemas",
+          "keywords": "pydantic, json schema, type safety, llm",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Structured Outputs and Schema Validation"
+            },
+            {
+              "type": "text",
+              "text": "Structured outputs force model responses into strict data contracts via schema definitions. Constrained sampling guarantees valid syntax, type safety, and direct ingestion into downstream code."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Grammar Masking",
+                  "text": "Disables tokens that violate schema rules during inference."
+                },
+                {
+                  "label": "Pydantic Models",
+                  "text": "Enforces type coercion, boundary checks, and default values."
+                },
+                {
+                  "label": "Deterministic ETL",
+                  "text": "Eliminates fragile regex extraction pipelines entirely."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Reliability"
+              ],
+              "rows": [
+                [
+                  "Structured Outputs",
+                  "100% schema match via token masking"
+                ],
+                [
+                  "JSON Mode",
+                  "Valid syntax but schema fields can drift"
+                ],
+                [
+                  "System Prompt Only",
+                  "High risk of markdown tags and parse errors"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pydantic import BaseModel\nclass Step(BaseModel):\n    thought: str\n    action: str\n    params: dict[str, str]\nres = client.beta.chat.completions.parse(\n    model=MODEL_NAME,\n    messages=[{\"role\": \"user\", \"content\": prompt}],\n    response_format=Step)\nstep = res.choices[0].message.parsed"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Provide field descriptions in Pydantic models. They serve as inline instructions that guide the model on value semantics."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does constrained decoding guarantee JSON syntax?",
+                  "a": "It masks out tokens at each step that violate the grammar of the provided schema."
+                },
+                {
+                  "q": "What is the difference between JSON mode and structured outputs?",
+                  "a": "JSON mode ensures valid JSON syntax, whereas structured outputs enforce exact schema keys and data types."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tool Definition and Function Calling",
+          "short": "Tool calling basics",
+          "keywords": "tool call, api integration, error check",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Tool Definition and Function Calling"
+            },
+            {
+              "type": "text",
+              "text": "Function calling lets models interact with external APIs by generating schema-compliant arguments. The hosting environment runs the code and returns observations, enabling agents to act on external systems."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Definition",
+                  "text": "JSON schemas define function signatures, types, and descriptions."
+                },
+                {
+                  "label": "Execution Boundary",
+                  "text": "Client runtime executes tools in isolation to protect system safety."
+                },
+                {
+                  "label": "Feedback Loop",
+                  "text": "Tool results and errors return as messages to continue the dialogue."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Function"
+              ],
+              "rows": [
+                [
+                  "LLM",
+                  "Selects tool and generates typed arguments"
+                ],
+                [
+                  "Client Runtime",
+                  "Validates permissions and invokes endpoint"
+                ],
+                [
+                  "Tool Message",
+                  "Returns serialized results to conversation"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "tool_spec = {\"type\": \"function\", \"function\": {\n    \"name\": \"lookup\", \"parameters\": {\n        \"type\": \"object\", \"properties\": {\n            \"q\": {\"type\": \"string\"}}, \"required\": [\"q\"]}}}\nres = client.chat.completions.create(\n    model=MODEL_NAME, messages=msgs, tools=[tool_spec])\ncall = res.choices[0].message.tool_calls[0]\nout = execute(call.function.name, call.function.arguments)"
+            },
+            {
+              "type": "callout",
+              "label": "Failure Mode",
+              "text": "Exposing destructive tools without confirmation or strict schema boundaries risks unrecoverable data modifications."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Does the LLM run tool code directly?",
+                  "a": "No, the model only generates parameter payloads. The client environment invokes the function."
+                },
+                {
+                  "q": "How should an agent handle tool execution errors?",
+                  "a": "Return the error string inside a tool message so the agent can adjust its arguments on the next step."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Deterministic Agent State Machines",
+          "short": "Finite state agents",
+          "keywords": "state machine, transitions, control flow",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Deterministic Agent State Machines"
+            },
+            {
+              "type": "text",
+              "text": "Deterministic state machines constrain agent execution by enforcing explicit states and transition rules. Instead of allowing autonomous routing, an FSM guarantees auditability and bounded execution paths."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "State Graphs",
+                  "text": "Nodes define distinct execution steps like Plan, Tool, and Review."
+                },
+                {
+                  "label": "Guarded Edges",
+                  "text": "Transitions require explicit validation criteria before advancing."
+                },
+                {
+                  "label": "Cycle Caps",
+                  "text": "Hard recursion limits stop infinite recovery and retry loops."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Design",
+                "Control Mechanism"
+              ],
+              "rows": [
+                [
+                  "Autonomous Agent",
+                  "LLM chooses next step freely"
+                ],
+                [
+                  "State Machine",
+                  "Explicit graph governs valid transitions"
+                ],
+                [
+                  "Static Pipeline",
+                  "Fixed sequence with no conditional loops"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "class AgentFSM:\n    def __init__(self):\n        self.state = \"PLAN\"\n    def step(self, outcome):\n        edges = {\n            (\"PLAN\", \"ok\"): \"EXEC\",\n            (\"EXEC\", \"ok\"): \"DONE\",\n            (\"EXEC\", \"fail\"): \"RETRY\"}\n        self.state = edges.get((self.state, outcome), \"FAIL\")"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Enforce authentication and approval steps as explicit transition gates before running mutating tool actions."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why wrap agent loops in a finite state machine?",
+                  "a": "To eliminate infinite loops and enforce hard security boundaries on action transitions."
+                },
+                {
+                  "q": "How are transitions triggered in an agent FSM?",
+                  "a": "By inspecting tool execution status or structured output schema flags deterministically."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "State persistence, memory types, and dynamic planning",
+      "milestone": "Construct stateful agents capable of dynamic task replanning",
+      "sections": [
+        {
+          "title": "Short-Term and Conversational Memory",
+          "short": "Windowed agent memory",
+          "keywords": "chat history, token budget, compaction",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Short-term memory manages conversational state inside the context window. Agents balance immediate recall against token exhaustion using sliding windows, pruning, and rolling summarization."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Sliding Window",
+                  "text": "Retains the last K turns. It has zero latency cost but drops early task constraints."
+                },
+                {
+                  "label": "Summary Buffer",
+                  "text": "Condenses older turns into a compact narrative, preserving core facts across long runs."
+                },
+                {
+                  "label": "Token Budgets",
+                  "text": "Assigns hard caps to system instructions, history, tool outputs, and response generation."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Latency Cost",
+                "Primary Risk"
+              ],
+              "rows": [
+                [
+                  "Sliding Window",
+                  "Zero",
+                  "Drops early instructions"
+                ],
+                [
+                  "Summary Buffer",
+                  "One LLM call",
+                  "Hallucinates or drops details"
+                ],
+                [
+                  "Token Pruning",
+                  "Rule-based",
+                  "Breaks tool call dependencies"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def prune_history(chat_history, max_turns=6):\n    system_prompt = chat_history[:1]\n    recent_turns = chat_history[-max_turns:]\n    return system_prompt + [\n        msg for msg in recent_turns if msg not in system_prompt\n    ]"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Trigger history summarization only when token counts cross 75 percent of the budget to avoid high API latency and cost on every turn."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does an unconstrained sliding window fail on long tasks?",
+                  "a": "It drops initial task rules and tool definitions as new turns arrive."
+                },
+                {
+                  "q": "What is the primary trade-off of memory summarization?",
+                  "a": "It saves tokens but adds LLM latency and risks losing precise details."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Long-Term Retrieval and Episodic Memory",
+          "short": "Vector store recall",
+          "keywords": "vector db, episodic recall, semantic rag",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Long-term memory persists agent experiences across sessions using vector databases and structured stores. It enables episodic recall of past trajectories and semantic retrieval of external knowledge to inform reasoning without retraining."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Episodic Recall",
+                  "text": "Indexes past execution traces to retrieve successful workflows as dynamic in-context examples."
+                },
+                {
+                  "label": "Semantic RAG",
+                  "text": "Retrieves factual documents via dense embeddings to ground reasoning on external data."
+                },
+                {
+                  "label": "Temporal Decay",
+                  "text": "Discounts older memory vectors to ensure stale state does not override recent updates."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Storage",
+                "Retrieval Signal"
+              ],
+              "rows": [
+                [
+                  "Episodic",
+                  "Vector DB",
+                  "Past trajectory similarity"
+                ],
+                [
+                  "Semantic",
+                  "Document store",
+                  "Dense semantic similarity"
+                ],
+                [
+                  "Procedural",
+                  "Code / Prompt",
+                  "Deterministic tool schemas"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def search_episodes(vector_db, query, score_threshold=0.8):\n    results = vector_db.similarity_search_with_score(\n        query, k=3, filter={\"success\": True}\n    )\n    return [\n        doc.page_content for doc, score in results\n        if score >= score_threshold\n    ]"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Retrieving unvalidated trajectories lets the agent repeat past failures. Always filter episodic memory by a success boolean metadata flag."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What distinguishes episodic memory from standard RAG?",
+                  "a": "Episodic memory stores past agent actions and results; RAG retrieves static domain knowledge."
+                },
+                {
+                  "q": "Why filter episodic memories by success status?",
+                  "a": "To prevent the agent from retrieving and repeating past failed execution traces."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Plan-and-Solve and Decomposition Methods",
+          "short": "Task decomposition",
+          "keywords": "hierarchical tasks, planning, subgoals",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Plan-and-Solve separates problem decomposition from execution. Instead of selecting tools greedily per step, an agent generates an explicit sequence of subgoals, executes them methodically, and dynamically revises remaining steps based on intermediate tool feedback."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Task Decomposition",
+                  "text": "Splits a complex multi-hop request into discrete, manageable subtasks before calling tools."
+                },
+                {
+                  "label": "Dynamic Replanning",
+                  "text": "Re-evaluates remaining plan steps after each tool output to handle unexpected responses."
+                },
+                {
+                  "label": "Dependency Tracking",
+                  "text": "Identifies sequential versus parallel subgoals, allowing independent steps to run concurrently."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Overhead",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "ReAct",
+                  "Low",
+                  "Infinite loops on complex goals"
+                ],
+                [
+                  "Plan-and-Solve",
+                  "Medium",
+                  "Stale subgoals on tool errors"
+                ],
+                [
+                  "Hierarchical",
+                  "High",
+                  "High token cost and orchestration lag"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def execute_plan(plan, executor_fn):\n    state = {}\n    for step in plan:\n        result = executor_fn(step, state)\n        if not result.get(\"ok\"):\n            return {\"error\": step, \"state\": state}\n        state[step[\"id\"]] = result[\"data\"]\n    return state"
+            },
+            {
+              "type": "callout",
+              "label": "Failure Mode",
+              "text": "Static execution without intermediate validation causes cascading failures when early subgoals return empty or unexpected payloads."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use Plan-and-Solve over pure ReAct loops?",
+                  "a": "It eliminates greedy decision traps by mapping task dependencies before executing expensive tools."
+                },
+                {
+                  "q": "When should an agent trigger a replanning step?",
+                  "a": "When a tool execution fails, returns empty results, or invalidates next-step assumptions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Self-Reflection and Error Recovery Loops",
+          "short": "Self-correcting loops",
+          "keywords": "reflexion, critique, retry logic, traces",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Self-reflection equips agents with evaluation loops that examine execution traces and produce verbal critiques. Instead of blindly retrying failed actions, the agent injects feedback into the prompt context to iteratively correct errors."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Reflexion",
+                  "text": "Transforms tool errors into verbal critiques that steer subsequent attempts."
+                },
+                {
+                  "label": "Grounding",
+                  "text": "Pairs LLM critique with deterministic linters and test suites to verify outputs."
+                },
+                {
+                  "label": "Halt Guards",
+                  "text": "Enforces strict retry limits and fallbacks to prevent infinite loops."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Validator",
+                "Latency",
+                "Best Used For"
+              ],
+              "rows": [
+                [
+                  "Schema/Parser",
+                  "Low",
+                  "Malformed JSON outputs"
+                ],
+                [
+                  "Compiler/Linter",
+                  "Low",
+                  "Code syntax and runtime bugs"
+                ],
+                [
+                  "LLM Critique",
+                  "High",
+                  "Semantic flaws and style issues"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def run_with_critique(agent, task, max_tries=3):\n    feedback = \"\"\n    for _ in range(max_tries):\n        out = agent.run(task, critique=feedback)\n        ok, err = agent.verify(out)\n        if ok:\n            return out\n        feedback = f\"Fix error: {err}\"\n    return None"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Unbounded reflection loops drain token budgets. Always enforce a hard retry threshold and pair LLM critique with deterministic test suites."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does Reflexion differ from simple retry loops?",
+                  "a": "It injects structured error feedback into the next prompt rather than repeating identical inputs."
+                },
+                {
+                  "q": "Why are deterministic checkers required in self-critique?",
+                  "a": "They provide objective pass/fail signals, preventing model confirmation bias."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Multi-agent systems, human oversight, and production",
+      "milestone": "Deploy scalable multi-agent systems with production guardrails",
+      "sections": [
+        {
+          "title": "Multi-Agent Collaboration and Swarms",
+          "short": "Multi-agent swarms",
+          "keywords": "agent swarms, role playing, routing",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Multi-agent collaboration divides complex goals across specialized workers. Rather than using one prompt for all tools, workers execute specific subtasks. Coordination occurs via routing or shared state, isolating context and reducing token bloat across extended decision chains."
+            },
+            {
+              "type": "heading",
+              "text": "Coordination Patterns"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Handoff Routing",
+                  "text": "Agents transfer execution context dynamically using triage functions."
+                },
+                {
+                  "label": "Shared State",
+                  "text": "Workers read and append to a centralized blackboard without direct links."
+                },
+                {
+                  "label": "Task Isolation",
+                  "text": "Worker contexts stay isolated, preventing downstream tool hallucination."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Strengths",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "Router Hub",
+                  "Predictable control",
+                  "Single point of failure"
+                ],
+                [
+                  "Peer Swarm",
+                  "Dynamic resolution",
+                  "Routing ping-pong loops"
+                ],
+                [
+                  "Hierarchy",
+                  "Strict boundaries",
+                  "High coordination delay"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def route_lead(state: dict) -> str:\n    score = state.get(\"score\", 0)\n    if score > 80:\n        return \"enterprise_closer\"\n    if score > 40:\n        return \"mid_market_rep\"\n    return \"nurture_bot\""
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Allowing cyclic transfers without a hop counter creates infinite routing loops that exhaust token budgets."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use multi-agent setups over one large agent?",
+                  "a": "Specialization isolates tool sets and context, preventing tool confusion and reducing token degradation."
+                },
+                {
+                  "q": "How do you break recursive agent loops?",
+                  "a": "Enforce a decrementing max-hop counter in state metadata and trigger fallback handlers at zero."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Consensus Protocols and Agent Negotiation",
+          "short": "Agent consensus logic",
+          "keywords": "voting, debate, conflict resolution",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Consensus mechanisms reconcile conflicting agent outputs into unified decisions using voting, arbiters, or debates. They trade latency and cost for reliability in high-stakes tasks where single-pass generation exhibits stochastic variance or subtle hallucinations."
+            },
+            {
+              "type": "heading",
+              "text": "Agreement Strategies"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Majority Voting",
+                  "text": "Sample multiple paths and select modal output using semantic matching."
+                },
+                {
+                  "label": "Judicial Arbiter",
+                  "text": "A judge agent evaluates proposals against an explicit policy rubric."
+                },
+                {
+                  "label": "Peer Debate",
+                  "text": "Agents critique each other to uncover factual errors before outputting."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Cost Tradeoff",
+                "Application"
+              ],
+              "rows": [
+                [
+                  "Voting",
+                  "Linear scaling",
+                  "Classification"
+                ],
+                [
+                  "Debate",
+                  "High token volume",
+                  "Logical deduction"
+                ],
+                [
+                  "Arbiter",
+                  "One extra call",
+                  "Compliance checks"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from collections import Counter\n\ndef resolve_majority(votes: list[str]) -> str:\n    tally = Counter(votes)\n    winner, count = tally.most_common(1)[0]\n    if count <= len(votes) // 2:\n        return \"escalate\"\n    return winner"
+            },
+            {
+              "type": "callout",
+              "label": "Trade-off Alert",
+              "text": "Debate does not guarantee truth. Misaligned agents often entrench flawed assumptions without external facts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When does majority voting fail?",
+                  "a": "It fails when errors are correlated, as shared prompt biases produce identical wrong answers."
+                },
+                {
+                  "q": "How does an arbiter break deadlocks?",
+                  "a": "It evaluates competing arguments against strict rules rather than counting unverified votes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Human-in-the-Loop Approval Workflows",
+          "short": "Human oversight checks",
+          "keywords": "interrupts, approval gate, auth scopes",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Human-in-the-loop patterns pause agent autonomy before irreversible actions execute. State machines yield control at high-risk boundaries, writing snapshots to durable queues. Operators inspect proposed side effects, modify payload arguments, and resume runs without restarting the workflow."
+            },
+            {
+              "type": "heading",
+              "text": "Boundary Enforcement"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "State Checkpoint",
+                  "text": "Serialize agent memory and graph position to disk for asynchronous resumption."
+                },
+                {
+                  "label": "Action Scoping",
+                  "text": "Classify actions by blast radius to isolate read queries from mutating writes."
+                },
+                {
+                  "label": "Payload Editing",
+                  "text": "Allow operators to modify proposed arguments in flight before execution."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Risk Tier",
+                "Intervention Type",
+                "Example Action"
+              ],
+              "rows": [
+                [
+                  "Low Tier",
+                  "Autonomous log",
+                  "Read account info"
+                ],
+                [
+                  "Mid Tier",
+                  "Post-hoc alert",
+                  "Export batch report"
+                ],
+                [
+                  "High Tier",
+                  "Synchronous gate",
+                  "Delete client data"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def execute_tool(action: str, payload: dict) -> dict:\n    if action in {\"transfer_funds\", \"drop_table\"}:\n        gate_id = queue_gate(action, payload)\n        return {\"status\": \"paused\", \"gate_id\": gate_id}\n    return run_local_tool(action, payload)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Persist state in durable storage before notifying reviewers so unexpected container crashes do not drop runs."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why avoid in-memory sleep for human approval?",
+                  "a": "Process restarts and timeouts kill active memory; external persistence guarantees reliable resumption."
+                },
+                {
+                  "q": "What context should an approval gate expose?",
+                  "a": "Proposed arguments, target system blast radius, previous reasoning steps, and diff of state changes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Security, Sandboxing, and Prompt Injections",
+          "short": "Agent security patterns",
+          "keywords": "sandboxing, jailbreaks, tool permission",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Tool-enabled agents introduce indirect prompt injection risks, where untrusted external data hijacks execution. Robust defenses require sandboxed runtimes, strict least-privilege tool capabilities, and deterministic policy checks that rigorously isolate system instructions from raw user data."
+            },
+            {
+              "type": "heading",
+              "text": "Defense in Depth"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Indirect Injection",
+                  "text": "Adversarial text in third-party data tricks models into unauthorized actions."
+                },
+                {
+                  "label": "Sandbox Isolation",
+                  "text": "Execute dynamic code in microVMs with read-only disks and disabled networking."
+                },
+                {
+                  "label": "Least Privilege",
+                  "text": "Issue scoped tokens with narrow access instead of admin-level credentials."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Vector",
+                "Primary Risk",
+                "Mitigation"
+              ],
+              "rows": [
+                [
+                  "Injection",
+                  "Prompt hijack",
+                  "Data separation boundary"
+                ],
+                [
+                  "Code Exec",
+                  "Host escape",
+                  "Ephemeral microVM sandbox"
+                ],
+                [
+                  "Tool Creep",
+                  "Exfiltration",
+                  "Scoped short-lived tokens"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import ipaddress\n\ndef safe_fetch(url: str, target_ip: str) -> None:\n    ip_obj = ipaddress.ip_address(target_ip)\n    if ip_obj.is_private or ip_obj.is_loopback:\n        raise PermissionError(\"SSRF attempt blocked\")\n    request_url(url)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Relying on system prompts to enforce safety limits fails; natural language constraints are easily bypassed."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is an indirect prompt injection?",
+                  "a": "Adversarial content in retrieved data that hijacks agent instructions to execute unauthorized tools."
+                },
+                {
+                  "q": "How do you block SSRF in agent tools?",
+                  "a": "Resolve DNS before calls, reject private IP ranges, and enforce strict domain allowlists."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Observability and Evaluation",
+          "short": "Evals and telemetry",
+          "keywords": "tracing, latency, unit eval, drift",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Operating production agents requires span-level observability and trajectory evaluation. Because agent graphs branch dynamically, teams must record distributed traces, tool latency, token usage, and drift using deterministic unit checks alongside model-based step graders."
+            },
+            {
+              "type": "heading",
+              "text": "Monitoring Pillars"
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Span Tracing",
+                  "text": "Record inputs, prompts, and latencies for each graph node and tool call."
+                },
+                {
+                  "label": "Trajectory Eval",
+                  "text": "Grade whether intermediate tool selections were optimal and policy compliant."
+                },
+                {
+                  "label": "Drift Detection",
+                  "text": "Track shifts in retry rates, tool calling errors, and average token costs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric",
+                "Target",
+                "Failure Indicator"
+              ],
+              "rows": [
+                [
+                  "Tool Accuracy",
+                  "> 98 percent",
+                  "Frequent tool retries"
+                ],
+                [
+                  "Latency p95",
+                  "< 3000 ms",
+                  "Context bloat stalls"
+                ],
+                [
+                  "Completion Rate",
+                  "> 95 percent",
+                  "Premature run aborts"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def log_step(span: dict, step_id: str, cost: float) -> None:\n    telemetry.record({\n        \"step\": step_id,\n        \"tokens\": span.get(\"total_tokens\", 0),\n        \"latency_ms\": span.get(\"duration_ms\", 0),\n        \"cost_usd\": cost\n    })"
+            },
+            {
+              "type": "callout",
+              "label": "Rule of Thumb",
+              "text": "Never evaluate agents only on final outputs; a flawed reasoning path that yields a lucky answer is still broken."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is trajectory evaluation?",
+                  "a": "Analyzing whether the intermediate tool calls and reasoning path followed authorized, optimal policies."
+                },
+                {
+                  "q": "How do you detect silent prompt degradation?",
+                  "a": "Track step retry spikes, schema parse errors, and semantic similarity against fixed benchmark sets."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Agentic AI Roadmap",
+  "slug": "agentic-ai",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Calculator and Search Tool Agent",
+      "level": "Beginner",
+      "build": "Build a ReAct loop using tool schemas to execute math operations and API web searches sequentially.",
+      "skills": "Function calling, ReAct pattern, JSON schema, error parsing, state tracking"
+    },
+    {
+      "name": "Conversational Agent with Memory Store",
+      "level": "Intermediate",
+      "build": "Create an agent with episodic buffer memory and semantic vector search over past session summaries.",
+      "skills": "Session state management, vector databases, context pruning, semantic recall"
+    },
+    {
+      "name": "Hierarchical Task Planning Agent",
+      "level": "Intermediate",
+      "build": "Construct an agent that decomposes user goals into a DAG of subtasks with validation.",
+      "skills": "DAG task planning, self-correction, schema validation, loop termination"
+    },
+    {
+      "name": "Multi-Agent Code Review Team",
+      "level": "Advanced",
+      "build": "Orchestrate specialized critic, coder, and tester agents communicating over a shared blackboard state.",
+      "skills": "Multi-agent coordination, message routing, role separation, consensus loops"
+    },
+    {
+      "name": "Production Agent Guardrail System",
+      "level": "Advanced",
+      "build": "Deploy an agent gateway with sandboxed tool runs, human-in-the-loop gates, and telemetry traces.",
+      "skills": "Docker sandboxing, OpenTelemetry, human-in-the-loop approval, eval benchmarks"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "OpenAI Tool Definition Schema",
+      "lang": "python",
+      "code": "tools = [{\"type\": \"function\", \"function\": {\n    \"name\": \"lookup_user\",\n    \"description\": \"Fetch user by ID\",\n    \"parameters\": {\"type\": \"object\", \"properties\": {\n        \"user_id\": {\"type\": \"string\"}},\n        \"required\": [\"user_id\"]}}}]"
+    },
+    {
+      "heading": "Deterministic Agent Execution Loop",
+      "lang": "python",
+      "code": "while step < max_steps:\n    r = client.chat.completions.create(model=MODEL_NAME, messages=m)\n    if not r.choices[0].message.tool_calls:\n        break\n    append_and_run_tools(m, r.choices[0].message.tool_calls)\n    step += 1"
+    },
+    {
+      "heading": "LangGraph State Machine Workflow",
+      "lang": "python",
+      "code": "from langgraph.graph import StateGraph, END\nwf = StateGraph(State)\nwf.add_node(\"agent\", call_model)\nwf.add_node(\"tools\", tool_node)\nwf.add_conditional_edges(\"agent\", should_continue, [\"tools\", END])\nwf.add_edge(\"tools\", \"agent\")"
+    },
+    {
+      "heading": "Episodic Memory Retrieval in pgvector",
+      "lang": "sql",
+      "code": "SELECT id, session_id, memory_text,\n       1 - (embedding <=> $1::vector) AS cosine_sim\nFROM agent_memories\nWHERE user_id = $2\nORDER BY cosine_sim DESC\nLIMIT 5;"
+    },
+    {
+      "heading": "Tool Authorization Policy Config",
+      "lang": "yaml",
+      "code": "tools:\n  - name: execute_sql_write\n    requires_approval: true\n    timeout_seconds: 15\n  - name: send_slack_message\n    rate_limit_per_minute: 10"
+    }
+  ]
+}

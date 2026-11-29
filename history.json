@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 3,
+  "next_topic_index": 4,
   "posted": [
     {
       "date": "2026-11-29",
@@ -15,6 +15,11 @@
       "date": "2026-11-29",
       "slug": "generative-ai-llm",
       "tag": "guide-2026-11-29-generative-ai-llm"
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "agentic-ai",
+      "tag": "guide-2026-11-29-agentic-ai"
     }
   ]
 }
