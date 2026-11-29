@@ -1,0 +1,1145 @@
+{
+  "tagline": "Master Modern Generative AI and LLM Systems Engineering",
+  "description": "From transformer architectures to production LLMOps, build, fine-tune, and deploy robust generative AI systems at enterprise scale.",
+  "key_terms": [
+    [
+      "Self-Attention",
+      "Mechanism computing contextual relevance between all tokens"
+    ],
+    [
+      "Tokenization",
+      "Converting raw text into discrete integer token sequences"
+    ],
+    [
+      "RAG",
+      "Augmenting prompts with retrieved external document chunks"
+    ],
+    [
+      "LoRA",
+      "Low-rank adaptation updating only small decomposed matrices"
+    ],
+    [
+      "RLHF",
+      "Aligning model behaviors using human preference feedback"
+    ],
+    [
+      "KV Cache",
+      "Storing prior key-value states to eliminate recomputation"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Proficiency in Python programming and basic deep learning concepts",
+      "Familiarity with PyTorch tensors and linear algebra fundamentals"
+    ],
+    "outcomes": [
+      "Design and implement production-grade RAG and agent architectures",
+      "Fine-tune open-weights models using LoRA and QLoRA efficiently",
+      "Optimize inference latency using quantization and KV caching tactics",
+      "Deploy and monitor multimodal LLM applications under real-world LLMOps"
+    ],
+    "how_to": [
+      "Implement core attention mechanisms from scratch before using libraries",
+      "Benchmark every optimization technique against baseline memory and speed",
+      "Build end-to-end projects with automated evaluation pipelines"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core foundations of language models and generation mechanics",
+      "milestone": "Build a working tokenizer and decoder-only model from scratch",
+      "sections": [
+        {
+          "title": "Tokenization and Embedding Representation",
+          "short": "Tokens and Embeddings",
+          "keywords": "BPE, WordPiece, embeddings, vectors",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Tokenization and Embedding Representation"
+            },
+            {
+              "type": "text",
+              "text": "Tokenization segments raw text into numerical token IDs using a fixed subword vocabulary. Subword algorithms compress sequence length while eliminating unknown tokens. Embedding lookup matrices then map these discrete IDs into dense vector spaces that capture syntactic and semantic geometric relationships."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Byte-Pair Encoding",
+                  "text": "Iteratively merges the most frequent byte or character pairs into unified vocabulary entries."
+                },
+                {
+                  "label": "WordPiece",
+                  "text": "Merges token pairs that maximize language model likelihood rather than raw co-occurrence frequency."
+                },
+                {
+                  "label": "Vocabulary Fallback",
+                  "text": "Byte-level fallbacks ensure unknown tokens are decomposed into raw bytes, eliminating OOV tokens."
+                },
+                {
+                  "label": "Vector Space",
+                  "text": "Maps token IDs into dense vectors where semantic relationships correspond to geometric proximity."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tokenizer",
+                "Merge Strategy",
+                "Vocabulary Size"
+              ],
+              "rows": [
+                [
+                  "Byte-Pair Encoding",
+                  "Frequency-based merges",
+                  "32k - 100k tokens"
+                ],
+                [
+                  "WordPiece",
+                  "Likelihood-based merges",
+                  "30k tokens typical"
+                ],
+                [
+                  "Byte-level BPE",
+                  "Raw byte fallback merges",
+                  "50k - 256k tokens"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from transformers import AutoTokenizer\n\ntokenizer = AutoTokenizer.from_pretrained(\"MODEL_NAME\")\ntokens = tokenizer.encode(\"Tokenization maps text to IDs.\")\ndecoded = [tokenizer.decode([t]) for t in tokens]\nprint(f\"Token IDs: {tokens}\")\nprint(f\"Decoded: {decoded}\")"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Assuming 1 token equals 1 word. In English, 1 token is roughly 0.75 words, but code and non-Latin scripts suffer higher token-to-word ratios, increasing cost and latency."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do modern LLMs use subword tokenizers instead of words?",
+                  "a": "They eliminate out-of-vocabulary tokens with a finite vocabulary size while keeping overall sequence lengths compact."
+                },
+                {
+                  "q": "How does WordPiece differ from Byte-Pair Encoding?",
+                  "a": "BPE merges pairs by raw co-occurrence frequency, whereas WordPiece selects merges that maximize training data likelihood under the model."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Transformer Architecture and Attention",
+          "short": "Attention Mechanisms",
+          "keywords": "self-attention, QKV, multi-head",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Transformer Architecture and Attention"
+            },
+            {
+              "type": "text",
+              "text": "The Transformer relies on scaled dot-product attention to dynamically route information across sequence positions. Queries, Keys, and Values are projected into multiple representation subspaces, enabling parallel contextualization across tokens followed by feedforward transformations and residual connections."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Scaled Dot-Product",
+                  "text": "Computes softmax(Q K^T / sqrt(d_k)) V to route information dynamically across sequence positions."
+                },
+                {
+                  "label": "Multi-Head Attention",
+                  "text": "Splits hidden state into multiple projection heads to capture diverse positional representations."
+                },
+                {
+                  "label": "Feedforward Block",
+                  "text": "Applies position-wise two-layer transformations with non-linear activation between attention steps."
+                },
+                {
+                  "label": "Layer Normalization",
+                  "text": "Pre-LN configurations stabilize residual signal propagation across deep architectures."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer Component",
+                "Compute Complexity",
+                "Primary Function"
+              ],
+              "rows": [
+                [
+                  "Self-Attention",
+                  "O(N^2) in sequence length",
+                  "Dynamic inter-token context"
+                ],
+                [
+                  "Feedforward Network",
+                  "O(N) in sequence length",
+                  "Token-wise representation"
+                ],
+                [
+                  "Positional Encoding",
+                  "O(N) memory and compute",
+                  "Injects sequence order"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import torch\nimport torch.nn.functional as F\n\ndef scaled_dot_product_attention(Q, K, V):\n    d_k = Q.size(-1)\n    scores = torch.matmul(Q, K.transpose(-2, -1)) / (d_k ** 0.5)\n    attn_weights = F.softmax(scores, dim=-1)\n    return torch.matmul(attn_weights, V)"
+            },
+            {
+              "type": "callout",
+              "label": "Architectural Bottleneck",
+              "text": "Full attention scales quadratically O(N^2) with sequence length, making long contexts computationally expensive without FlashAttention or selective sparse attention."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why scale dot products by the square root of d_k?",
+                  "a": "Large dimensions yield large dot products, pushing softmax into near-zero gradient regions; dividing by sqrt(d_k) preserves unit variance."
+                },
+                {
+                  "q": "What is the primary motivation for Multi-Head Attention?",
+                  "a": "It allows the model to jointly attend to information from different representation subspaces and positions simultaneously."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Decoder-Only Autoregressive Generation",
+          "short": "Text Generation",
+          "keywords": "causal mask, logits, sampling, top-p",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Decoder-Only Autoregressive Generation"
+            },
+            {
+              "type": "text",
+              "text": "Modern foundation models generate output sequentially one token at a time. A lower-triangular causal attention mask prevents current tokens from attending to future tokens. The resulting output embeddings pass to a final language model projection head to yield logits across the vocabulary for sampling."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Causal Masking",
+                  "text": "Sets upper-triangular attention scores to negative infinity to prevent attending to future tokens."
+                },
+                {
+                  "label": "Softmax Temperature",
+                  "text": "Divides logits by temperature scalar; higher values flatten distributions, increasing diversity."
+                },
+                {
+                  "label": "Top-k Truncation",
+                  "text": "Constrains token candidate selection strictly to the k highest-scoring probability outputs."
+                },
+                {
+                  "label": "Top-p Nucleus",
+                  "text": "Dynamically samples from the smallest token subset whose cumulative probability reaches p."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Decoding Strategy",
+                "Diversity Level",
+                "Failure Risk"
+              ],
+              "rows": [
+                [
+                  "Greedy Search",
+                  "Deterministic (lowest)",
+                  "Repetitive phrase loops"
+                ],
+                [
+                  "Top-k Sampling",
+                  "Moderate diversity",
+                  "Inflexible probability cutoff"
+                ],
+                [
+                  "Top-p (Nucleus)",
+                  "High and adaptive",
+                  "Occasional off-topic drift"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import torch\n\ndef sample_next_token(logits, temperature=0.7, top_p=0.9):\n    scaled = logits / temperature\n    probs = torch.softmax(scaled, dim=-1)\n    sorted_p, idxs = torch.sort(probs, descending=True)\n    cumulative = torch.cumsum(sorted_p, dim=-1)\n    sorted_p[cumulative - sorted_p > top_p] = 0.0\n    return idxs[torch.multinomial(sorted_p, 1)]"
+            },
+            {
+              "type": "callout",
+              "label": "Sampling Trade-off",
+              "text": "High temperature with unconstrained sampling causes hallucination and incoherence, while greedy search frequently leads to repetitive, deterministic degenerate loops."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is causal masking strictly necessary during training?",
+                  "a": "It stops tokens from attending to future positions, maintaining the autoregressive condition while training on full sequences in parallel."
+                },
+                {
+                  "q": "How does top-p sampling improve upon top-k sampling?",
+                  "a": "Top-p adapts the candidate pool dynamically based on confidence, avoiding flat over-inclusion or overly restrictive filtering."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Prompt Engineering and Context Windows",
+          "short": "Prompting Fundamentals",
+          "keywords": "few-shot, CoT, system prompts",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Prompt Engineering and Context Windows"
+            },
+            {
+              "type": "text",
+              "text": "Prompt engineering structures input text to guide model behavior without altering model weights. Performance depends on instruction clarity, contextual demonstrations, and context window management. Understanding attention behavior over long sequences prevents performance degradation across long documents."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Few-Shot In-Context",
+                  "text": "Demonstrations guide formatting and style directly in prompt context without changing model weights."
+                },
+                {
+                  "label": "Chain-of-Thought",
+                  "text": "Prompts explicit intermediate reasoning steps to boost multi-step logic and calculation accuracy."
+                },
+                {
+                  "label": "System Directive",
+                  "text": "Top-level framing establishes global behavioral bounds, safety boundaries, and tone constraints."
+                },
+                {
+                  "label": "Context Attention Bias",
+                  "text": "LLMs attend preferentially to tokens positioned at the extreme start and end of prompt spans."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Prompting Method",
+                "Inference Overhead",
+                "Primary Use Case"
+              ],
+              "rows": [
+                [
+                  "Zero-Shot",
+                  "Lowest token cost",
+                  "Standard classification"
+                ],
+                [
+                  "Few-Shot",
+                  "Moderate input cost",
+                  "Format alignment and style"
+                ],
+                [
+                  "Chain-of-Thought",
+                  "High generation cost",
+                  "Multi-step reasoning and math"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "prompt = (\n    \"System: You are a precise math assistant.\\n\"\n    \"Q: Roger has 5 balls. He buys 2 cans of 3 balls. Total?\\n\"\n    \"A: Roger starts with 5. 2 cans * 3 = 6. 5 + 6 = 11.\\n\"\n    \"Q: Jane has 10 apples. She gives 2 each to 3 friends. Left?\\n\"\n    \"A:\"\n)\nprint(prompt)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Position critical instructions and reference content at the start or end of prompts. Information in the middle suffers from attention degradation in long contexts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does Chain-of-Thought prompting improve task accuracy?",
+                  "a": "It breaks complex queries into intermediate generation steps, giving the model additional compute tokens before reaching the final answer."
+                },
+                {
+                  "q": "What explains the lost-in-the-middle context retrieval failure?",
+                  "a": "Transformer attention and positional embeddings disproportionately favor tokens located at the start and end of long input sequences."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Adaptation, retrieval, and alignment methodologies",
+      "milestone": "Deploy a domain-adapted RAG pipeline with fine-tuned weights",
+      "sections": [
+        {
+          "title": "Retrieval-Augmented Generation Architecture",
+          "short": "RAG Systems",
+          "keywords": "embeddings, vector DB, chunking, rerank",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Retrieval-Augmented Generation grounds LLMs on external data. A retriever finds relevant chunks in an index for a query, and the model uses them as context. This reduces hallucinations on private or changing data without retraining."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Chunking",
+                  "text": "Small chunks keep semantic focus. Large chunks retain context but can introduce noise."
+                },
+                {
+                  "label": "Vector Search",
+                  "text": "Dense embeddings indexed via HNSW enable fast sub-linear semantic similarity lookup."
+                },
+                {
+                  "label": "Reranking",
+                  "text": "Cross-encoders evaluate query-chunk pairs jointly, scoring relevance more accurately than bi-encoders."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Retriever",
+                "Latency",
+                "Quality"
+              ],
+              "rows": [
+                [
+                  "Bi-Encoder",
+                  "Fast (10ms)",
+                  "Broad recall"
+                ],
+                [
+                  "Cross-Encoder",
+                  "Slow (80ms)",
+                  "High precision"
+                ],
+                [
+                  "Hybrid BM25+Dense",
+                  "Medium (25ms)",
+                  "Balanced"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sentence_transformers import CrossEncoder\nmodel = CrossEncoder(\"MODEL_NAME\")\ndocs = [\"chunk text alpha\", \"chunk text beta\"]\npairs = [[\"what is rag?\", d] for d in docs]\nscores = model.predict(pairs)\nranked = [d for _, d in sorted(zip(scores, docs), reverse=True)]"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Feeding too many chunks to the LLM degrades attention over middle tokens, causing needle-in-a-haystack retrieval failure."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why combine dense search with sparse BM25 retrieval?",
+                  "a": "Dense search matches semantic concepts, while BM25 catches exact keyword matches like product IDs and acronyms."
+                },
+                {
+                  "q": "What is the function of a cross-encoder reranker?",
+                  "a": "It performs full self-attention over the query and chunk together to score relevance accurately."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Parameter-Efficient Fine-Tuning",
+          "short": "PEFT and LoRA",
+          "keywords": "LoRA, QLoRA, adapters, rank, alpha",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Parameter-Efficient Fine-Tuning trains only a fraction of model weights. Low-Rank Adaptation freezes base weights and adds low-rank trainable matrices, cutting GPU memory while matching full fine-tuning quality."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Low-Rank Matrices",
+                  "text": "Factoring updates into B times A with rank r << d reduces trainable parameters by up to 99 percent."
+                },
+                {
+                  "label": "Alpha Scaling",
+                  "text": "Alpha over r scales updates, keeping learning rate stable when experimenting with different rank values."
+                },
+                {
+                  "label": "QLoRA",
+                  "text": "Loads base weights in 4-bit NormalFloat and trains 16-bit LoRA adapters to maximize VRAM efficiency."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Params",
+                "VRAM"
+              ],
+              "rows": [
+                [
+                  "Full Tuning",
+                  "100%",
+                  "High"
+                ],
+                [
+                  "LoRA FP16",
+                  "<1%",
+                  "Medium"
+                ],
+                [
+                  "QLoRA 4-bit",
+                  "<1%",
+                  "Low"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from peft import LoraConfig, get_peft_model\ncfg = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    target_modules=[\"q_proj\", \"v_proj\"],\n    task_type=\"CAUSAL_LM\"\n)\nmodel = get_peft_model(base_model, cfg)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Apply LoRA to all linear layers instead of attention projection weights alone for better transfer performance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why set alpha proportional to rank r?",
+                  "a": "Scaling updates by alpha over r ensures gradient steps remain consistent when tuning rank."
+                },
+                {
+                  "q": "What is LoRA inference latency overhead?",
+                  "a": "Zero latency cost when adapters are merged into the base weights with merge_and_unload."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Model Alignment and Instruction Tuning",
+          "short": "Alignment and SFT",
+          "keywords": "SFT, DPO, RLHF, preference datasets",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Model alignment steers pretrained LLMs toward helpful and harmless behavior. Supervised Fine-Tuning trains models on curated demonstrations, while Direct Preference Optimization and RLHF align policy distributions to human preferences without degrading base capabilities."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "SFT Baseline",
+                  "text": "Trains on curated instruction-response pairs via standard cross-entropy loss."
+                },
+                {
+                  "label": "RLHF Pipeline",
+                  "text": "Optimizes a policy via PPO against a separate reward model constrained by KL divergence."
+                },
+                {
+                  "label": "DPO Approach",
+                  "text": "Derives the optimal policy directly from chosen and rejected pairs without a reward model."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Complexity",
+                "Reward Model"
+              ],
+              "rows": [
+                [
+                  "SFT",
+                  "Low",
+                  "No"
+                ],
+                [
+                  "RLHF (PPO)",
+                  "High",
+                  "Yes (Separate)"
+                ],
+                [
+                  "DPO",
+                  "Moderate",
+                  "Implicit"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from trl import DPOConfig, DPOTrainer\nconfig = DPOConfig(\n    learning_rate=5e-6, beta=0.1, output_dir=\"./dpo\"\n)\ntrainer = DPOTrainer(\n    model=model, ref_model=None,\n    args=config, train_dataset=dataset\n)\ntrainer.train()"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Setting the DPO beta parameter too high makes the policy overly conservative, while setting it too low causes rapid policy collapse and degenerate text."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does DPO eliminate the need for training a reward model?",
+                  "a": "DPO mathematically expresses the reward function through closed-form policy log-ratios relative to a reference model."
+                },
+                {
+                  "q": "What is the primary function of the KL penalty in RLHF?",
+                  "a": "It prevents the policy model from drifting too far from the reference model, avoiding reward hacking."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Evaluation and LLM Benchmarking",
+          "short": "Model Evaluation",
+          "keywords": "benchmarks, RAGAS, LLM-as-a-judge",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "LLM evaluation validates reasoning, knowledge, and generation safety. Because n-gram metrics miss semantic correctness, modern evaluation relies on standard benchmarks, RAGAS retrieval metrics, and LLM-as-a-judge pipelines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Standard Benchmarks",
+                  "text": "MMLU tests knowledge, GSM8K tests math reasoning, and HumanEval benchmarks code generation."
+                },
+                {
+                  "label": "RAGAS Framework",
+                  "text": "Quantifies retrieval and generation via faithfulness, context relevance, and answer relevancy."
+                },
+                {
+                  "label": "LLM-as-a-Judge",
+                  "text": "Uses capable judge LLMs with rubric prompts to score complex outputs and pairwise comparisons."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Target",
+                "Limitation"
+              ],
+              "rows": [
+                [
+                  "Static Benchmarks",
+                  "Knowledge",
+                  "Contamination"
+                ],
+                [
+                  "RAGAS Triad",
+                  "RAG Pipeline",
+                  "LLM Judge Bias"
+                ],
+                [
+                  "Pairwise Judge",
+                  "Response Quality",
+                  "Position Bias"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datasets import Dataset\nfrom ragas import evaluate\nfrom ragas.metrics import faithfulness, answer_relevancy\ndata = {\n    \"question\": [\"What is LoRA?\"],\n    \"contexts\": [[\"LoRA is low rank adaptation.\"]],\n    \"answer\": [\"LoRA trains low rank adapter matrices.\"]\n}\nds = Dataset.from_dict(data)\nscores = evaluate(ds, metrics=[faithfulness, answer_relevancy])"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Pairwise LLM evaluators suffer from position bias, systematically favoring the first candidate response."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does the RAGAS faithfulness metric measure?",
+                  "a": "It verifies that generated claims are grounded in retrieved context rather than hallucinated."
+                },
+                {
+                  "q": "How do you detect benchmark contamination?",
+                  "a": "Measure test set perplexity against unseen data and check canary GUID strings in training sets."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Inference acceleration, multimodal models, and LLMOps",
+      "milestone": "Serve scaled multimodal models with production LLMOps monitoring",
+      "sections": [
+        {
+          "title": "Inference Acceleration and KV Caching",
+          "short": "KV Caching and Speed",
+          "keywords": "vLLM, PagedAttention, flash-attention",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Autoregressive generation recalculates past keys and values unless cached. KV caching avoids recomputation, but memory scales with sequence length and batch size. Systems like vLLM apply PagedAttention to eliminate memory fragmentation and maximize serving throughput."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "PagedAttention",
+                  "text": "Manages KV caches as fixed virtual pages to remove fragmentation and enable memory sharing across requests."
+                },
+                {
+                  "label": "FlashAttention",
+                  "text": "Fuses attention operations into SRAM blocks, cutting memory reads and writes to speed up execution."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Target Bottleneck",
+                "Primary Benefit"
+              ],
+              "rows": [
+                [
+                  "KV Cache",
+                  "Recomputation",
+                  "Lower Latency"
+                ],
+                [
+                  "FlashAttention",
+                  "Memory Bandwidth",
+                  "Faster Execution"
+                ],
+                [
+                  "PagedAttention",
+                  "VRAM Fragmentation",
+                  "Higher Throughput"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from vllm import LLM, SamplingParams\nparams = SamplingParams(max_tokens=64)\nmodel = LLM(\n    model=\"MODEL_NAME\",\n    gpu_memory_utilization=0.9\n)\nres = model.generate([\"Hello\"], params)\nprint(res[0].outputs[0].text)"
+            },
+            {
+              "type": "callout",
+              "label": "Memory Waste",
+              "text": "Reserving worst-case memory per stream wastes over 60 percent of VRAM. Dynamic block allocation reclaims this space to run larger concurrent batch sizes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is LLM generation memory bandwidth bound?",
+                  "a": "Each token requires loading all weights and cached states from memory to compute a single output token."
+                },
+                {
+                  "q": "How does PagedAttention save VRAM?",
+                  "a": "It allocates cache in small non-contiguous pages, preventing wasted pre-allocated memory buffers."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Quantization and Model Compression",
+          "short": "Model Quantization",
+          "keywords": "AWQ, GPTQ, INT4, weight compression",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Quantization reduces precision from FP16 to INT8 or INT4, lowering GPU memory needs and bandwidth pressure. Post-training quantization methods like AWQ and GPTQ compress weights with minimal loss by protecting sensitive parameters or using second-order error compensation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "AWQ",
+                  "text": "Protects salient weights corresponding to large activation magnitudes through channel scaling before INT4 rounding."
+                },
+                {
+                  "label": "GPTQ",
+                  "text": "Applies approximate second-order error minimization layer by layer to adjust remaining weights as others quantize."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Quantization",
+                "Hardware Benefit"
+              ],
+              "rows": [
+                [
+                  "AWQ",
+                  "Weight INT4",
+                  "Memory Bandwidth"
+                ],
+                [
+                  "GPTQ",
+                  "Weight INT4",
+                  "Memory Footprint"
+                ],
+                [
+                  "SmoothQuant",
+                  "Weight/Act INT8",
+                  "Matrix Multiply Speed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from transformers import BitsAndBytesConfig\nfrom transformers import AutoModelForCausalLM\n\ncfg = BitsAndBytesConfig(load_in_4bit=True)\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"MODEL_NAME\",\n    quantization_config=cfg,\n    device_map=\"auto\"\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Outlier Protection",
+              "text": "Emergent outliers in activations cause severe perplexity spikes if clipped naively. Preserving outlier channels is essential to maintain zero-shot reasoning."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use weight-only quantization for LLM inference?",
+                  "a": "Generation is memory-bandwidth bound. INT4 weights halve memory bus traffic with minimal computational overhead."
+                },
+                {
+                  "q": "What distinguishes AWQ from naive RTN quantization?",
+                  "a": "AWQ inspects activation distributions to shield critical weight channels from quantization noise, preserving model accuracy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Multimodal Foundation Models",
+          "short": "Multimodal Systems",
+          "keywords": "vision-language, projection, CLIP",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Multimodal models connect vision encoders to causal language decoders. Vision backbones extract image patch tokens, which a projection layer maps into text embedding dimensions. The language model then processes visual and textual tokens jointly in its autoregressive context."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Vision Encoders",
+                  "text": "Pretrained backbones like CLIP convert raw image patches into high-level semantic representation vectors."
+                },
+                {
+                  "label": "Alignment Adapters",
+                  "text": "Linear layers or resampling networks map visual features into the language model token dimension."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Adapter",
+                "Architecture",
+                "Token Count"
+              ],
+              "rows": [
+                [
+                  "Linear",
+                  "Single Linear Layer",
+                  "1:1 Patch Tokens"
+                ],
+                [
+                  "MLP",
+                  "Two Linear + GELU",
+                  "1:1 Patch Tokens"
+                ],
+                [
+                  "Resampler",
+                  "Cross-Attention",
+                  "Fixed Latent Count"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import torch.nn as nn\n\nclass Projector(nn.Module):\n    def __init__(self, in_dim, out_dim):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(in_dim, out_dim),\n            nn.GELU(),\n            nn.Linear(out_dim, out_dim)\n        )"
+            },
+            {
+              "type": "callout",
+              "label": "Resolution Bottlenecks",
+              "text": "Aggressive downsampling destroys fine text and small objects. Using dynamic image grids preserves detail but increases context token load."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What role does the projection layer serve in VLMs?",
+                  "a": "It transforms visual encoder vectors into the exact hidden dimension used by the LLM embedding space."
+                },
+                {
+                  "q": "How do fixed query resamplers benefit LLMs?",
+                  "a": "They compress hundreds of image patches into a fixed number of tokens, capping context window consumption."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Autonomous Agents and Function Calling",
+          "short": "LLM Agents",
+          "keywords": "tool use, planning, ReAct, schemas",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Autonomous agents equip LLMs with planning and tool execution. Function calling uses schemas to constrain outputs for API integrations. Frameworks like ReAct interleave reasoning steps with tool actions, allowing models to inspect observations and dynamically recover from execution errors."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "ReAct Pattern",
+                  "text": "Alternates thought steps with tool actions and feedback, enabling self-correcting problem solving."
+                },
+                {
+                  "label": "JSON Schemas",
+                  "text": "Enforces strict type checks on model outputs to guarantee reliable external API calls."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Agent Pattern",
+                "Core Mechanism",
+                "Primary Failure"
+              ],
+              "rows": [
+                [
+                  "Zero-Shot Tool",
+                  "Direct schema call",
+                  "Hallucinated args"
+                ],
+                [
+                  "Plan and Solve",
+                  "Fixed step list",
+                  "Stale execution"
+                ],
+                [
+                  "ReAct Loop",
+                  "Thought-Action cycle",
+                  "Infinite looping"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "tools = [{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"lookup_user\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\"user_id\": {\"type\": \"integer\"}},\n            \"required\": [\"user_id\"]\n        }\n    }\n}]"
+            },
+            {
+              "type": "callout",
+              "label": "Execution Loops",
+              "text": "Agents often repeat failing tool calls indefinitely. Always enforce maximum iteration bounds and provide explicit error tracebacks in subsequent observation prompts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does function calling enforce schema compliance?",
+                  "a": "Constrained decoding masks invalid token logits at each step, ensuring generated outputs follow valid JSON schemas."
+                },
+                {
+                  "q": "What advantage does ReAct offer over static plans?",
+                  "a": "ReAct incorporates environment feedback after each action, allowing the agent to adapt if a tool call fails."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LLMOps, Observability, and Guardrails",
+          "short": "Production LLMOps",
+          "keywords": "tracing, guardrails, latency, cost",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Production LLM systems require observability, cost monitoring, and safety guardrails. Tracing tracks tokens, latency, and retrieval spans. Input and output guardrails block prompt injections, redact sensitive entities, and enforce policy rules before text reaches end users."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Tracing Spans",
+                  "text": "Records nested execution steps across retrievers and model calls to pinpoint latency and token bottlenecks."
+                },
+                {
+                  "label": "Guardrail Checks",
+                  "text": "Applies fast classification models and regex to stop jailbreaks, toxic speech, and sensitive data leakage."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Monitored Metric",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "Tracing",
+                  "Time to First Token",
+                  "Silent Pipeline Lag"
+                ],
+                [
+                  "Cost Monitor",
+                  "Token Consumption",
+                  "Runaway Billing"
+                ],
+                [
+                  "Guardrails",
+                  "Detection Rate",
+                  "Prompt Injection"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from opentelemetry import trace\n\ntracer = trace.get_tracer(\"llm\")\nwith tracer.start_as_current_span(\"call\") as s:\n    s.set_attribute(\"model\", \"MODEL_NAME\")\n    s.set_attribute(\"input_tokens\", 48)\n    s.set_attribute(\"output_tokens\", 16)"
+            },
+            {
+              "type": "callout",
+              "label": "Latency Overhead",
+              "text": "Synchronous guardrails add delay. Use lightweight classifiers or evaluate streaming outputs asynchronously to keep token generation responsive."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What metric best reflects responsiveness in streaming LLMs?",
+                  "a": "Time to first token captures the delay before generation starts, directly dictating perceived responsiveness."
+                },
+                {
+                  "q": "How do input guardrails mitigate prompt injections?",
+                  "a": "They classify inputs against adversarial patterns and isolate untrusted content before reaching the base model."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Generative AI and LLM Engineering",
+  "slug": "generative-ai-llm",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "RAG Document Search Engine",
+      "level": "Beginner",
+      "build": "Parse PDFs into chunks, compute vector embeddings, query FAISS index, and ground responses using an LLM.",
+      "skills": "ChromaDB or FAISS, OpenAI API, token chunking strategies, prompt engineering"
+    },
+    {
+      "name": "Multimodal Structured Data Extractor",
+      "level": "Intermediate",
+      "build": "Process images with a multimodal LLM to parse receipts into strict JSON schemas with confidence scores.",
+      "skills": "Multimodal APIs, base64 data encoding, Pydantic JSON schema validation, vision"
+    },
+    {
+      "name": "Hybrid Search RAG with Re-ranking",
+      "level": "Intermediate",
+      "build": "Combine dense vectors with BM25 lexical search using reciprocal rank fusion and a cross-encoder re-ranker.",
+      "skills": "BM25, vector search, cross-encoders, Reciprocal Rank Fusion, context windows"
+    },
+    {
+      "name": "PEFT QLoRA Instruction Tuner",
+      "level": "Advanced",
+      "build": "Quantize base weights to 4-bit NF4, train LoRA adapters on domain datasets, and merge for zero added latency.",
+      "skills": "Hugging Face PEFT, bitsandbytes, SFTTrainer, LoRA hyperparameters, loss curves"
+    },
+    {
+      "name": "Production vLLM Inference Gateway",
+      "level": "Advanced",
+      "build": "Deploy high-throughput inference engine with continuous batching, PagedAttention, and Prometheus telemetry.",
+      "skills": "vLLM, continuous batching, PagedAttention, Docker, latency profiling, LLMOps"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Token-Aware Text Chunking",
+      "lang": "python",
+      "code": "import tiktoken\nenc = tiktoken.get_encoding(\"cl100k_base\")\ntokens = enc.encode(\"Context string to segment safely.\")\nsize, step = 512, 462\nchunks = [tokens[i:i + size] for i in range(0, len(tokens), step)]\ndecoded = [enc.decode(c) for c in chunks]"
+    },
+    {
+      "heading": "QLoRA 4-Bit Training Configuration",
+      "lang": "python",
+      "code": "from peft import LoraConfig, get_peft_model\nfrom transformers import BitsAndBytesConfig\nbnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type=\"nf4\")\ncfg = LoraConfig(r=16, lora_alpha=32, task_type=\"CAUSAL_LM\")\nmodel = get_peft_model(quantized_base_model, cfg)\nmodel.print_trainable_parameters()"
+    },
+    {
+      "heading": "Enforcing Structured JSON Output",
+      "lang": "python",
+      "code": "from openai import OpenAI\nfrom pydantic import BaseModel\nclass Res(BaseModel): tag: str; score: float\nclient = OpenAI()\nres = client.beta.chat.completions.parse(\n    model=\"MODEL_NAME\", messages=msgs, response_format=Res)"
+    },
+    {
+      "heading": "vLLM Production Server Launch",
+      "lang": "bash",
+      "code": "python3 -m vllm.entrypoints.openai.api_server \\\n  --model MODEL_NAME \\\n  --tensor-parallel-size 2 \\\n  --max-model-len 8192 \\\n  --gpu-memory-utilization 0.90 \\\n  --enable-chunked-prefill"
+    },
+    {
+      "heading": "Reciprocal Rank Fusion for Hybrid Search",
+      "lang": "python",
+      "code": "def rrf(rankings, k=60):\n    scores = {}\n    for ranks in rankings:\n        for r, doc in enumerate(ranks):\n            scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + r)\n    return sorted(scores, key=scores.get, reverse=True)"
+    }
+  ]
+}
