@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Poppins'; src: url('../fonts/Poppins-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'JetBrainsMono'; src: url('../fonts/JetBrainsMono-Regular.ttf'); font-weight: 400; }
+
+  :root {
+    --bg: #F5F3EE;
+    --ink: #18181B;
+    --muted: #64748B;
+    --accent: #D97757;
+    --indigo: #5B32D6;
+    --card-bg: #FFFFFF;
+    --card-border: #E7E2D8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background-color: var(--bg);
+  }
+  .canvas.bg-cream_dots {
+    background-color: #F5F3EE;
+    background-image: radial-gradient(rgba(24, 24, 27, 0.12) 2px, transparent 2px);
+    background-size: 38px 38px;
+    color: #18181B;
+  }
+  .canvas.bg-brand_orange {
+    background-color: #D97757;
+    background-image: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.14) 0%, transparent 65%);
+    color: #FFFFFF;
+  }
+  .canvas.bg-brand_indigo {
+    background-color: #5B32D6;
+    background-image: radial-gradient(circle at 50% 42%, rgba(255,255,255,0.14) 0%, transparent 65%);
+    color: #FFFFFF;
+  }
+  .canvas.bg-dark_slate {
+    background-color: #141418;
+    background-image: radial-gradient(circle at 50% 35%, rgba(91, 50, 214, 0.22) 0%, transparent 62%);
+    color: #F8FAFC;
+  }
+
+  /* Top Zone: Dynamic 1-3 word captions with pill badges */
+  .caption-zone {
+    position: absolute;
+    top: 175px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    z-index: 20;
+    min-height: 110px;
+  }
+  .cap-word {
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .cap-pill {
+    font-size: 54px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    padding: 10px 30px;
+    border-radius: 22px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    line-height: 1.15;
+  }
+  .cap-pill.orange { background: #D97757; color: #FFFFFF; }
+  .cap-pill.indigo { background: #5B32D6; color: #FFFFFF; }
+  .cap-pill.white { background: #FFFFFF; color: #18181B; }
+  .cap-pill.dark { background: #18181B; color: #FFFFFF; }
+
+  /* Center Zone: Focal UI Mockup Card */
+  .center-zone {
+    position: absolute;
+    top: 345px;
+    left: 72px;
+    right: 72px;
+    height: 980px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+  }
+
+  .ui-card {
+    width: 100%;
+    background: #FFFFFF;
+    color: #18181B;
+    border-radius: 38px;
+    border: 2px solid rgba(24, 24, 27, 0.08);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.16), 0 6px 18px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+  }
+
+  /* 1. Browser Card */
+  .browser-bar {
+    background: #F1EFEA;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1.5px solid #E5E0D5;
+  }
+  .dots { display: flex; gap: 10px; }
+  .dots span { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+  .url-pill {
+    flex: 1;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    color: #475569;
+    text-align: center;
+  }
+  .browser-body { padding: 48px 46px 54px; }
+  .serif-title {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 56px;
+    font-weight: 700;
+    line-height: 1.12;
+    color: #18181B;
+    margin-bottom: 24px;
+  }
+  .browser-list { display: flex; flex-direction: column; gap: 18px; }
+  .browser-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 26px;
+    font-weight: 500;
+    color: #334155;
+    background: #F8F7F4;
+    padding: 18px 24px;
+    border-radius: 18px;
+    border-left: 6px solid #5B32D6;
+  }
+
+  /* 2. iMessage Chat Card */
+  .chat-card {
+    background: #FFFFFF;
+    padding: 36px 36px 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .chat-header {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+    color: #64748B;
+    padding-bottom: 16px;
+    border-bottom: 1.5px solid #F1F5F9;
+  }
+  .bubble {
+    max-width: 82%;
+    padding: 22px 28px;
+    border-radius: 28px;
+    font-size: 29px;
+    line-height: 1.32;
+    font-weight: 500;
+  }
+  .bubble.them {
+    align-self: flex-start;
+    background: #E9E9EB;
+    color: #18181B;
+    border-bottom-left-radius: 8px;
+  }
+  .bubble.me {
+    align-self: flex-end;
+    background: #007AFF;
+    color: #FFFFFF;
+    border-bottom-right-radius: 8px;
+  }
+
+  /* 3. Brand Splash */
+  .splash-box {
+    width: 100%;
+    text-align: center;
+    padding: 40px 24px;
+  }
+  .splash-kicker {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.88;
+    margin-bottom: 22px;
+  }
+  .splash-big {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 86px;
+    font-weight: 700;
+    line-height: 1.06;
+    color: #FFFFFF;
+  }
+  .splash-sub {
+    margin-top: 24px;
+    font-size: 30px;
+    font-weight: 500;
+    opacity: 0.92;
+  }
+
+  /* 4. Receipt / Value Breakdown Card */
+  .receipt-card { padding: 40px 42px 0; }
+  .receipt-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 24px;
+    border-bottom: 2px dashed #CBD5E1;
+  }
+  .receipt-brand { font-size: 32px; font-weight: 700; color: #18181B; }
+  .receipt-tag { font-size: 22px; font-weight: 600; color: #64748B; }
+  .receipt-rows {
+    padding: 26px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 27px;
+    font-weight: 500;
+    color: #334155;
+  }
+  .receipt-val {
+    font-family: 'JetBrainsMono', monospace;
+    font-weight: 700;
+    color: #18181B;
+  }
+  .receipt-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 24px;
+    border-top: 2px solid #E2E8F0;
+  }
+  .receipt-total-lbl { font-size: 32px; font-weight: 700; color: #18181B; }
+  .receipt-total-num {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 62px;
+    font-weight: 700;
+    color: #18181B;
+    position: relative;
+  }
+  .receipt-total-num.struck::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 52%;
+    height: 7px;
+    background: #D97757;
+    transform: rotate(-3deg);
+    border-radius: 4px;
+  }
+  .receipt-payoff {
+    margin: 0 -42px;
+    background: #D97757;
+    color: #FFFFFF;
+    padding: 28px 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .payoff-lbl { font-size: 34px; font-weight: 700; }
+  .payoff-val { font-size: 56px; font-weight: 700; font-family: 'JetBrainsMono', monospace; }
+
+  /* 5. Code Terminal Card */
+  .code-card {
+    background: #131624;
+    color: #F8FAFC;
+    border: 2px solid #2A304A;
+  }
+  .code-bar {
+    background: #1B2034;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid #2A304A;
+  }
+  .code-file { font-family: 'JetBrainsMono', monospace; font-size: 21px; color: #CBD5E1; }
+  .code-badge {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 16px;
+    font-weight: 700;
+    background: rgba(34, 197, 94, 0.16);
+    color: #4ADE80;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .code-body {
+    padding: 34px 32px;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 24px;
+    line-height: 1.65;
+    min-height: 440px;
+  }
+  .code-line { white-space: pre-wrap; min-height: 39px; }
+  .kw { color: #38BDF8; font-weight: 700; }
+  .str { color: #A3E635; }
+  .cmt { color: #94A3B8; }
+  .cursor {
+    display: inline-block;
+    width: 13px;
+    height: 25px;
+    background: #D97757;
+    vertical-align: middle;
+    margin-left: 3px;
+  }
+
+  /* 6. Lockscreen CTA */
+  .lock-wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    color: #FFFFFF;
+  }
+  .lock-clock {
+    font-size: 128px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .lock-date { font-size: 28px; font-weight: 500; opacity: 0.78; margin-top: -18px; }
+  .notif-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(18px);
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    border-radius: 32px;
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 24px 50px rgba(0,0,0,0.35);
+  }
+  .notif-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 20px;
+    border: 2px solid rgba(255,255,255,0.4);
+  }
+  .notif-title { font-size: 26px; font-weight: 700; color: #FFFFFF; }
+  .notif-body { font-size: 24px; color: #E2E8F0; margin-top: 4px; line-height: 1.3; }
+
+  /* Bottom-Right Zone: Animated DataAIMentor Character */
+  .avatar-zone {
+    position: absolute;
+    bottom: -8px;
+    right: 14px;
+    width: 450px;
+    height: 490px;
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.24));
+  }
+</style>
+</head>
+<body>
+<div class="canvas bg-cream_dots" id="root">
+  <div class="caption-zone" id="captionZone"></div>
+  <div class="center-zone" id="centerZone"></div>
+  <div class="avatar-zone" id="avatarZone"></div>
+</div>
+
+<script>
+  let REEL_SPEC = null;
+  let TIMINGS = [];
+  let LAST_BEAT = -1;
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+  function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+  function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+
+  function renderCharacterSVG(pose, mouthState, blink, bobY, headTilt) {
+    // Cel-shaded 2D SVG matching assets/logo.png:
+    // messy dark hair, black rectangular glasses, light stubble, dark hoodie with </> emblem
+    const eyeRy = blink ? 1.5 : 8.5;
+    let mouthPath = 'M 185 182 Q 205 194 226 180'; // smile
+    if (mouthState === 1) {
+      mouthPath = 'M 188 180 Q 205 192 223 180 Q 205 186 188 180 Z';
+    } else if (mouthState === 2) {
+      mouthPath = 'M 185 178 Q 205 202 225 178 Q 205 184 185 178 Z';
+    } else if (mouthState === 3) {
+      mouthPath = 'M 182 177 Q 205 206 228 177 Z';
+    }
+
+    // Pose-specific arms
+    let armsHtml = '';
+    if (pose === 'point') {
+      // Pointing up-left toward the UI card
+      armsHtml = `
+        <g>
+          <path d="M 122 280 L 42 195 L 70 176 L 142 252 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="52" cy="182" r="22" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+          <path d="M 46 172 L 16 138" stroke="#F3C299" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 46 172 L 16 138" stroke="#181824" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M 278 272 Q 315 320 302 390 L 258 390 Q 262 330 250 285 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
+      `;
+    } else if (pose === 'celebrate') {
+      // Double fist pump celebration
+      armsHtml = `
+        <path d="M 122 278 L 76 205 L 110 192 L 146 254 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="88" cy="192" r="23" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+        <path d="M 282 278 L 328 205 L 294 192 L 258 254 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="316" cy="192" r="23" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+      `;
+    } else if (pose === 'wave') {
+      // Waving open palm
+      armsHtml = `
+        <path d="M 122 276 L 62 212 L 96 196 L 144 252 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4" stroke-linejoin="round"/>
+        <ellipse cx="72" cy="188" rx="22" ry="27" transform="rotate(-18 72 188)" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+        <path d="M 278 272 Q 315 320 302 390 L 258 390 Q 262 330 250 285 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
+      `;
+    } else {
+      // Default explain gesture
+      armsHtml = `
+        <path d="M 122 278 Q 84 316 98 375 L 138 368 Q 126 322 146 286 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
+        <circle cx="106" cy="336" r="20" fill="#F3C299" stroke="#181824" stroke-width="3.5"/>
+        <path d="M 278 278 Q 318 318 300 375 L 262 368 Q 272 322 254 286 Z" fill="#1B1E2B" stroke="#0F111A" stroke-width="4"/>
+      `;
+    }
+
+    return `
+      <svg viewBox="0 0 400 430" width="100%" height="100%" style="transform: translateY(${bobY.toFixed(1)}px);">
+        <!-- Soft indigo aura circle echoing logo -->
+        <circle cx="205" cy="195" r="145" fill="#C4B5FD" fill-opacity="0.30"/>
+
+        <!-- Torso & Dark Navy Hoodie -->
+        <path d="M 105 430 L 116 285 Q 122 248 168 238 L 242 238 Q 288 248 294 285 L 305 430 Z"
+              fill="#1B1E2B" stroke="#0F111A" stroke-width="4.5" stroke-linejoin="round"/>
+        <!-- Hoodie collar & drawstrings -->
+        <path d="M 156 238 Q 205 272 254 238" fill="none" stroke="#2D334A" stroke-width="6" stroke-linecap="round"/>
+        <line x1="184" y1="258" x2="180" y2="322" stroke="#3B425E" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="226" y1="258" x2="230" y2="322" stroke="#3B425E" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Signature </> chest emblem from DataAIMentor logo -->
+        <text x="236" y="314" font-family="JetBrainsMono, monospace" font-size="26" font-weight="700" fill="#E2E8F0">&lt;/&gt;</text>
+
+        <!-- Neck -->
+        <rect x="182" y="206" width="46" height="44" rx="16" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
+
+        <!-- Animated Head -->
+        <g transform="rotate(${headTilt.toFixed(2)} 205 145)">
+          <!-- Ears -->
+          <ellipse cx="138" cy="154" rx="14" ry="22" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
+          <ellipse cx="272" cy="154" rx="14" ry="22" fill="#E8B084" stroke="#181824" stroke-width="3.5"/>
+
+          <!-- Face -->
+          <path d="M 142 125 Q 142 74 205 74 Q 268 74 268 125 L 265 170 Q 262 214 205 220 Q 148 214 145 170 Z"
+                fill="#F3C299" stroke="#181824" stroke-width="4"/>
+
+          <!-- Light stubble shading -->
+          <path d="M 152 175 Q 158 210 205 216 Q 252 210 258 175 Q 248 202 205 206 Q 162 202 152 175 Z"
+                fill="#5C4B43" fill-opacity="0.28"/>
+
+          <!-- Eyebrows -->
+          <path d="M 164 118 Q 178 112 192 117" fill="none" stroke="#141422" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 218 117 Q 232 112 246 118" fill="none" stroke="#141422" stroke-width="5.5" stroke-linecap="round"/>
+
+          <!-- Eyes -->
+          <ellipse cx="178" cy="138" rx="7.5" ry="${eyeRy}" fill="#1E1B2E"/>
+          <ellipse cx="232" cy="138" rx="7.5" ry="${eyeRy}" fill="#1E1B2E"/>
+          ${blink ? '' : '<circle cx="180" cy="135" r="2.4" fill="#FFFFFF"/><circle cx="234" cy="135" r="2.4" fill="#FFFFFF"/>'}
+
+          <!-- Signature Black Rectangular Glasses -->
+          <rect x="155" y="122" width="44" height="32" rx="7" fill="rgba(255,255,255,0.12)" stroke="#141422" stroke-width="5.5"/>
+          <rect x="211" y="122" width="44" height="32" rx="7" fill="rgba(255,255,255,0.12)" stroke="#141422" stroke-width="5.5"/>
+          <line x1="199" y1="136" x2="211" y2="136" stroke="#141422" stroke-width="5"/>
+          <line x1="142" y1="134" x2="155" y2="134" stroke="#141422" stroke-width="4.5"/>
+          <line x1="255" y1="134" x2="268" y2="134" stroke="#141422" stroke-width="4.5"/>
+
+          <!-- Nose -->
+          <path d="M 205 142 L 200 162 L 210 164" fill="none" stroke="#C68B5E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Lip-Synced Animated Mouth -->
+          <path d="${mouthPath}" fill="${mouthState > 0 ? '#7F1D1D' : 'none'}" stroke="#181824" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${mouthState >= 2 ? '<path d="M 190 180 Q 205 186 220 180" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' : ''}
+
+          <!-- Messy Dark Hair matching logo -->
+          <path d="M 134 140 Q 124 98 150 74 Q 142 52 174 52 Q 192 26 224 44 Q 254 28 264 62 Q 290 74 276 116 Q 284 134 270 144
+                   Q 264 102 240 94 Q 218 108 194 92 Q 168 108 152 96 Q 140 116 134 140 Z"
+                fill="#181824" stroke="#0F111A" stroke-width="3.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Dynamic Arms -->
+        ${armsHtml}
+      </svg>
+    `;
+  }
+
+  window.initReel = function(spec, timings) {
+    REEL_SPEC = spec;
+    TIMINGS = timings;
+    LAST_BEAT = -1;
+  };
+
+  function buildBeatMarkup(beat) {
+    const root = document.getElementById('root');
+    root.className = 'canvas bg-' + (beat.bg || 'cream_dots');
+
+    // Top 1-3 word captions with pill badges
+    const capZone = document.getElementById('captionZone');
+    const tokens = beat.caption_tokens || [{ text: beat.caption || '', pill: 'orange' }];
+    capZone.innerHTML = tokens.map(t => {
+      if (t.pill) {
+        return `<span class="cap-pill ${esc(t.pill)}">${esc(t.text)}</span>`;
+      }
+      const txtColor = (beat.bg === 'cream_dots' || !beat.bg) ? '#18181B' : '#FFFFFF';
+      return `<span class="cap-word" style="color:${txtColor};">${esc(t.text)}</span>`;
+    }).join('');
+
+    const cz = document.getElementById('centerZone');
+    if (beat.card_type === 'browser_card') {
+      const items = (beat.items || []).map(it => `<div class="browser-item">${esc(it)}</div>`).join('');
+      cz.innerHTML = `
+        <div class="ui-card" id="activeCard">
+          <div class="browser-bar">
+            <div class="dots">
+              <span style="background:#EF4444"></span>
+              <span style="background:#F59E0B"></span>
+              <span style="background:#22C55E"></span>
+            </div>
+            <div class="url-pill">${esc(beat.url || 'dataaimentor.ai/roadmap')}</div>
+          </div>
+          <div class="browser-body">
+            <div class="serif-title">${esc(beat.card_title)}</div>
+            <div class="browser-list">${items}</div>
+          </div>
+        </div>
+      `;
+    } else if (beat.card_type === 'chat_hook') {
+      const msgs = (beat.messages || []).map((m, i) => `
+        <div class="bubble ${m.from === 'me' ? 'me' : 'them'}" id="chat-msg-${i}">${esc(m.text)}</div>
+      `).join('');
+      cz.innerHTML = `
+        <div class="ui-card chat-card" id="activeCard">
+          <div class="chat-header">${esc(beat.chat_title || 'Data & AI Engineers')}</div>
+          ${msgs}
+        </div>
+      `;
+    } else if (beat.card_type === 'brand_splash') {
+      cz.innerHTML = `
+        <div class="splash-box" id="activeCard">
+          <div class="splash-kicker">${esc(beat.kicker || 'DATA AI MENTOR')}</div>
+          <div class="splash-big">${esc(beat.splash_title || '')}</div>
+          <div class="splash-sub">${esc(beat.splash_sub || '')}</div>
+        </div>
+      `;
+    } else if (beat.card_type === 'receipt_card') {
+      const rows = (beat.rows || []).map((r, i) => `
+        <div class="receipt-row" id="rec-row-${i}">
+          <span>${esc(r.label)}</span>
+          <span class="receipt-val">${esc(r.value)}</span>
+        </div>
+      `).join('');
+      cz.innerHTML = `
+        <div class="ui-card receipt-card" id="activeCard">
+          <div class="receipt-head">
+            <span class="receipt-brand">${esc(beat.receipt_title || 'AI Stack')}</span>
+            <span class="receipt-tag">${esc(beat.receipt_tag || 'Breakdown')}</span>
+          </div>
+          <div class="receipt-rows">${rows}</div>
+          <div class="receipt-total-row">
+            <span class="receipt-total-lbl">${esc(beat.total_label || 'Legacy Cost')}</span>
+            <span class="receipt-total-num" id="receiptTotal">${esc(beat.total_val || '$0')}</span>
+          </div>
+          <div class="receipt-payoff">
+            <span class="payoff-lbl">${esc(beat.payoff_label || 'With This Stack')}</span>
+            <span class="payoff-val">${esc(beat.payoff_val || 'FREE')}</span>
+          </div>
+        </div>
+      `;
+    } else if (beat.card_type === 'code_card') {
+      const lines = (beat.code || []).slice(0, 10);
+      const linesHtml = lines.map((_, i) => `<div class="code-line" id="code-line-${i}"></div>`).join('');
+      cz.innerHTML = `
+        <div class="ui-card code-card" id="activeCard">
+          <div class="code-bar">
+            <div class="dots">
+              <span style="background:#EF4444"></span>
+              <span style="background:#F59E0B"></span>
+              <span style="background:#22C55E"></span>
+            </div>
+            <div class="code-file">${esc(beat.filename || 'pipeline.py')}</div>
+            <div class="code-badge">${esc(beat.status || '200 OK')}</div>
+          </div>
+          <div class="code-body">${linesHtml}</div>
+        </div>
+      `;
+    } else if (beat.card_type === 'lockscreen_cta') {
+      cz.innerHTML = `
+        <div class="lock-wrap" id="activeCard">
+          <div class="lock-clock">7:30</div>
+          <div class="lock-date">Morning Guide Ready</div>
+          <div class="notif-card">
+            <img class="notif-avatar" src="../assets/logo.png" alt="DataAIMentor"/>
+            <div>
+              <div class="notif-title">${esc(beat.notif_title || 'DataAIMentor • now')}</div>
+              <div class="notif-body">${esc(beat.notif_body || 'Follow & comment ROADMAP for the 20-page PDF!')}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  }
+
+  window.renderAtTime = function(tSec) {
+    if (!REEL_SPEC || !TIMINGS.length) return;
+    let idx = TIMINGS.length - 1;
+    for (let i = 0; i < TIMINGS.length; i++) {
+      if (tSec < TIMINGS[i].end) { idx = i; break; }
+    }
+    const timing = TIMINGS[idx];
+    const beat = REEL_SPEC.beats[idx];
+    const localT = Math.max(0, tSec - timing.start);
+    const p = clamp01(localT / Math.max(0.1, timing.duration));
+
+    if (idx !== LAST_BEAT) {
+      LAST_BEAT = idx;
+      buildBeatMarkup(beat);
+    }
+
+    // Snappy entrance animation on caption & card
+    const enter = easeOutCubic(Math.min(1, localT / 0.18));
+    const capZone = document.getElementById('captionZone');
+    capZone.style.opacity = 0.2 + 0.8 * enter;
+    capZone.style.transform = `translateY(${(1 - enter) * -14}px) scale(${0.94 + 0.06 * enter})`;
+
+    const card = document.getElementById('activeCard');
+    if (card) {
+      card.style.opacity = 0.25 + 0.75 * enter;
+      card.style.transform = `translateY(${(1 - enter) * 20}px) scale(${0.96 + 0.04 * enter})`;
+    }
+
+    // Beat-specific internal animations
+    if (beat.card_type === 'chat_hook') {
+      const msgs = beat.messages || [];
+      msgs.forEach((_, i) => {
+        const el = document.getElementById(`chat-msg-${i}`);
+        if (!el) return;
+        const me = easeOutCubic((localT - i * 0.35) / 0.20);
+        el.style.opacity = me;
+        el.style.transform = `translateY(${(1 - me) * 16}px)`;
+      });
+    } else if (beat.card_type === 'receipt_card') {
+      const rows = beat.rows || [];
+      rows.forEach((_, i) => {
+        const el = document.getElementById(`rec-row-${i}`);
+        if (!el) return;
+        const re = easeOutCubic((localT - i * 0.14) / 0.18);
+        el.style.opacity = 0.2 + 0.8 * re;
+      });
+      const tot = document.getElementById('receiptTotal');
+      if (tot) {
+        tot.classList.toggle('struck', p > 0.45);
+      }
+    } else if (beat.card_type === 'code_card') {
+      const lines = (beat.code || []).slice(0, 10);
+      const totalChars = lines.reduce((acc, l) => acc + Math.max(1, l.length), 0);
+      const budget = Math.floor(clamp01(p * 1.15) * totalChars);
+      let rem = budget;
+      let cursorPlaced = false;
+      const blinkC = Math.floor(localT * 4) % 2 === 0;
+      const hi = (raw) => {
+        if (raw.trim().startsWith('#') || raw.trim().startsWith('--')) return `<span class="cmt">${esc(raw)}</span>`;
+        return esc(raw)
+          .replace(/('[^']*')/g, '<span class="str">$1</span>')
+          .replace(/\b(from|import|def|return|SELECT|FROM|WHERE|GROUP|BY|AS)\b/g, '<span class="kw">$1</span>');
+      };
+      lines.forEach((line, i) => {
+        const el = document.getElementById(`code-line-${i}`);
+        if (!el) return;
+        const len = Math.max(1, line.length);
+        if (rem >= len) {
+          el.innerHTML = line ? hi(line) : '&nbsp;';
+          rem -= len;
+        } else if (rem > 0 || !cursorPlaced) {
+          cursorPlaced = true;
+          el.innerHTML = hi(line.slice(0, Math.max(0, rem))) + (blinkC ? '<span class="cursor"></span>' : '');
+          rem = 0;
+        } else {
+          el.innerHTML = '&nbsp;';
+        }
+      });
+    }
+
+    // Animated DataAIMentor Character (lip-sync + blink + pose + bob)
+    const isSpeaking = localT < Math.max(0.2, timing.duration - 0.12);
+    const mouthCycle = isSpeaking ? (Math.floor(tSec * 12) % 4) : 0;
+    const blink = (tSec % 3.1) > 2.96;
+    const bobY = Math.sin(tSec * 4.5) * 4.5;
+    const headTilt = Math.sin(tSec * 2.2) * 2.0;
+    document.getElementById('avatarZone').innerHTML = renderCharacterSVG(
+      beat.pose || 'explain',
+      mouthCycle,
+      blink,
+      bobY,
+      headTilt
+    );
+  };
+</script>
+</body>
+</html>

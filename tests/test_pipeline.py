@@ -14,6 +14,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import generate  # noqa: E402
+import reel_audio  # noqa: E402
+import reel_generate  # noqa: E402
 import render  # noqa: E402
 
 SAMPLE = json.loads((ROOT / "sample" / "ai-data-engineering.json").read_text(encoding="utf-8"))
@@ -99,6 +101,15 @@ class PipelineTest(unittest.TestCase):
         for t in TOPICS:
             spec = dict(SAMPLE, title=t["title"])
             render.cover(spec)
+
+    def test_character_reel_spec_and_audio(self):
+        spec = reel_generate.build_character_reel_spec(TOPICS[0])
+        self.assertEqual(len(spec["beats"]), 6)
+        self.assertIn("Data A.I. Mentor", spec["beats"][-1]["narration"])
+        with tempfile.TemporaryDirectory() as tmp:
+            wav, timings = reel_audio.build_audio_track(spec["beats"], Path(tmp), use_tts=False)
+            self.assertTrue(wav.exists())
+            self.assertEqual(len(timings), 6)
 
 
 if __name__ == "__main__":
