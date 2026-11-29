@@ -1,10 +1,15 @@
 {
-  "next_topic_index": 1,
+  "next_topic_index": 2,
   "posted": [
     {
       "date": "2026-11-29",
       "slug": "ai-data-engineering",
       "tag": "guide-2026-11-29-ai-data-engineering"
+    },
+    {
+      "date": "2026-11-29",
+      "slug": "ai-engineering",
+      "tag": "guide-2026-11-29-ai-engineering"
     }
   ]
 }

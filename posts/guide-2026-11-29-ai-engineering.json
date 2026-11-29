@@ -1,0 +1,1108 @@
+{
+  "tagline": "From Python foundations to production AI systems and agents.",
+  "description": "Transition from core Python development and API integration into building, evaluating, and deploying production-ready retrieval systems and autonomous agents.",
+  "key_terms": [
+    [
+      "Token",
+      "Basic unit of text processed by language models."
+    ],
+    [
+      "Embeddings",
+      "Dense vector representations capturing semantic meaning."
+    ],
+    [
+      "RAG",
+      "Retrieval augmented generation combining search with LLMs."
+    ],
+    [
+      "Hallucination",
+      "Plausible sounding but factually incorrect model output."
+    ],
+    [
+      "Tool Calling",
+      "Enabling models to execute code or invoke external APIs."
+    ],
+    [
+      "Vector Database",
+      "Storage optimized for fast similarity search over vectors."
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic programming knowledge in any language, preferably Python.",
+      "Familiarity with web protocols, REST APIs, and basic terminal commands."
+    ],
+    "outcomes": [
+      "Build robust LLM applications using modern structured outputs and function calling.",
+      "Design scalable retrieval augmented generation pipelines with vector databases.",
+      "Implement multi-turn autonomous agents with persistent memory and tooling.",
+      "Evaluate, trace, and deploy reliable AI services to production environments."
+    ],
+    "how_to": [
+      "Code every section hands-on instead of reading passively.",
+      "Build portfolio projects that integrate real external APIs and databases.",
+      "Benchmark model performance and latency before moving to production."
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Foundations of Python, modern APIs, and prompt techniques.",
+      "milestone": "Build an interactive CLI tool communicating with external LLM APIs.",
+      "sections": [
+        {
+          "title": "Python Foundations for AI Engineers",
+          "short": "Asyncio, typing, and HTTP",
+          "keywords": "Python, asyncio, pydantic, httpx",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "AI engineering requires asynchronous I/O to manage network latency during token generation and strict data parsing for model outputs. Production runtimes rely on asyncio for concurrency, Pydantic for schemas, and HTTPX for pooling."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Asyncio",
+                  "text": "Manages hundreds of open connections waiting on model tokens without thread overhead."
+                },
+                {
+                  "label": "Pydantic",
+                  "text": "Enforces type contracts and parses raw JSON directly into validated objects."
+                },
+                {
+                  "label": "HTTPX",
+                  "text": "Provides connection reuse and native async support to reduce TLS handshakes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Paradigm",
+                "Primary Purpose"
+              ],
+              "rows": [
+                [
+                  "requests",
+                  "Sync",
+                  "Simple blocking prototypes"
+                ],
+                [
+                  "httpx",
+                  "Async/Sync",
+                  "Modern LLM clients with HTTP/2"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import httpx\nfrom pydantic import BaseModel\n\nclass Output(BaseModel):\n    summary: str\n\nasync def get_output(url: str) -> Output:\n    async with httpx.AsyncClient() as client:\n        res = await client.get(url)\n        return Output.model_validate_json(res.text)"
+            },
+            {
+              "type": "callout",
+              "label": "Event Loop Blocking",
+              "text": "Running time.sleep or synchronous SDK methods inside an async endpoint freezes the event loop, stopping all other concurrent user requests."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why choose HTTPX over Requests for LLM apps?",
+                  "a": "HTTPX supports async concurrency and persistent connection pools, preventing socket exhaustion during high-volume inference."
+                },
+                {
+                  "q": "What role does Pydantic serve in AI pipelines?",
+                  "a": "It validates and types irregular LLM JSON outputs, raising explicit errors when model responses violate expected schemas."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LLM APIs and Structured Outputs",
+          "short": "APIs and schema validation",
+          "keywords": "REST API, JSON mode, schemas, tokens",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "LLM APIs expose stateless REST endpoints that generate sequential tokens. Returning reliable structured data requires constrained decoding or schema enforcement rather than raw prompt steering to eliminate formatting failures."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Token Dynamics",
+                  "text": "Models generate text token by token via probabilities; stop sequences terminate generation."
+                },
+                {
+                  "label": "JSON Mode",
+                  "text": "Constrains the model to valid JSON syntax but does not guarantee schema key compliance."
+                },
+                {
+                  "label": "Schema Enforcement",
+                  "text": "Applies grammar-based logit masking to guarantee adherence to a predefined JSON schema."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Syntax Guarantee",
+                "Schema Adherence"
+              ],
+              "rows": [
+                [
+                  "Prompting",
+                  "Low",
+                  "No guarantee"
+                ],
+                [
+                  "JSON Mode",
+                  "Valid syntax",
+                  "Partial (keys can wander)"
+                ],
+                [
+                  "Strict Schema",
+                  "Valid syntax",
+                  "Complete via logit masks"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pydantic import BaseModel\n\nclass UserProfile(BaseModel):\n    name: str\n    age: int\n\nparams = {\n    \"model\": \"MODEL_NAME\",\n    \"response_format\": {\"type\": \"json_object\"}\n}"
+            },
+            {
+              "type": "callout",
+              "label": "JSON Mode Trap",
+              "text": "JSON mode guarantees valid RFC 8259 syntax, but the model can still hallucinate keys or omit mandatory fields unless constrained by a strict schema."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does constrained decoding ensure valid schema outputs?",
+                  "a": "It masks out tokens at each generation step that would violate the context-free grammar of the target JSON schema."
+                },
+                {
+                  "q": "What causes context window overflow during structured output?",
+                  "a": "Verbose schema definitions and long JSON keys consume prompt tokens, leaving fewer tokens for generation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Prompt Engineering and In-Context Learning",
+          "short": "Few-shot and system prompts",
+          "keywords": "Few-shot, system prompts, CoT, roles",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Prompt engineering guides LLMs using in-context learning without updating weights. Production prompts partition instructions, context, and few-shot examples across roles to control generation trajectories."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Role Separation",
+                  "text": "System prompts set policies; user prompts supply dynamic runtime context."
+                },
+                {
+                  "label": "Few-Shot Learning",
+                  "text": "In-context examples steer output format and reduce instruction ambiguity."
+                },
+                {
+                  "label": "Chain of Thought",
+                  "text": "Encourages intermediate reasoning steps to boost multi-step reasoning."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Token Cost",
+                "Best For"
+              ],
+              "rows": [
+                [
+                  "Zero-Shot",
+                  "Minimal",
+                  "Simple classification and summaries"
+                ],
+                [
+                  "Few-Shot",
+                  "Moderate",
+                  "Specific formats and rare edge cases"
+                ],
+                [
+                  "CoT",
+                  "High",
+                  "Multi-step logic and arithmetic"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "messages = [\n    {\"role\": \"system\", \"content\": \"Classify sentiment.\"},\n    {\"role\": \"user\", \"content\": \"Bad service -> Negative\"},\n    {\"role\": \"user\", \"content\": \"Great food ->\"}\n]\npayload = {\"model\": \"MODEL_NAME\", \"messages\": messages}"
+            },
+            {
+              "type": "callout",
+              "label": "Recency Bias",
+              "text": "Models disproportionately weight demonstrations placed near the end of the prompt, causing unexpected shifts in output classification."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does Chain of Thought reduce deduction errors?",
+                  "a": "It decomposes problems into sequential steps, giving the model tokens to attend over for subsequent logic."
+                },
+                {
+                  "q": "What is the downside of excessive few-shot examples?",
+                  "a": "They consume context budget, increase per-call token fees, and risk overfitting to prompt format."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Function Calling and Tool Integration",
+          "short": "External tools and execution",
+          "keywords": "Tools, schemas, error recovery, APIs",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Function calling connects models to external APIs by generating structured arguments from natural text. The model does not execute code; it emits a call schema that the host application runs and feeds back into context."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Tool Schema",
+                  "text": "JSON schemas describe function names, argument types, and purpose to the model."
+                },
+                {
+                  "label": "Client Execution",
+                  "text": "Host application runs the tool locally and passes the output back as a message."
+                },
+                {
+                  "label": "Error Feedback",
+                  "text": "Passing API error strings back into context allows the model to self-correct."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Phase",
+                "Executor",
+                "Action"
+              ],
+              "rows": [
+                [
+                  "Selection",
+                  "Model",
+                  "Chooses tool and populates arguments"
+                ],
+                [
+                  "Execution",
+                  "Runtime",
+                  "Invokes external endpoint or database"
+                ],
+                [
+                  "Synthesis",
+                  "Model",
+                  "Summarizes tool output for the user"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def get_tool_schema() -> dict:\n    return {\n        \"name\": \"fetch_weather\",\n        \"description\": \"Get current weather by city\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\"city\": {\"type\": \"string\"}},\n            \"required\": [\"city\"],\n        },\n    }"
+            },
+            {
+              "type": "callout",
+              "label": "Input Sanitization",
+              "text": "Never execute tool calls with raw model arguments directly in SQL queries or shell commands; always validate types to prevent prompt injection exploits."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Who executes the code during function calling?",
+                  "a": "The client application executes the code; the model only generates structured JSON containing the tool name and arguments."
+                },
+                {
+                  "q": "How can an agent self-heal from failed tool calls?",
+                  "a": "Send the error stack trace back as a tool response message, allowing the LLM to inspect the failure and emit corrected arguments."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Semantic search, embeddings, and context-aware systems.",
+      "milestone": "Deploy an end-to-end RAG pipeline using a vector database.",
+      "sections": [
+        {
+          "title": "Embeddings and Vector Representations",
+          "short": "Dense vectors and similarity",
+          "keywords": "Embeddings, cosine distance, chunks",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Embeddings map unstructured text into dense vectors in continuous semantic space. High-dimensional proximity reflects conceptual similarity, enabling semantic search and clustering beyond literal keyword matching."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Chunk Sizing",
+                  "text": "Small chunks preserve facts but lose context; large chunks dilute facts across unrelated topics."
+                },
+                {
+                  "label": "Chunk Overlap",
+                  "text": "A 10 to 20 percent overlap maintains boundary continuity between adjacent chunk windows."
+                },
+                {
+                  "label": "L2 Normalization",
+                  "text": "Unit length vectors let dot products equate to cosine similarity, speeding up matrix search."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric",
+                "Property",
+                "Optimal Use"
+              ],
+              "rows": [
+                [
+                  "Cosine",
+                  "Measures angle",
+                  "Varying text lengths"
+                ],
+                [
+                  "Dot Product",
+                  "Angle and scale",
+                  "Pre-normalized embeddings"
+                ],
+                [
+                  "Euclidean",
+                  "Absolute distance",
+                  "Fixed magnitude vectors"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from openai import OpenAI\nclient = OpenAI(api_key=\"API_KEY\")\nres = client.embeddings.create(\n    model=\"MODEL_NAME\",\n    input=\"semantic search\",\n    encoding_format=\"float\"\n)\nvec = res.data[0].embedding"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using unnormalized vectors with dot product distorts rankings toward longer chunks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why normalize embedding vectors?",
+                  "a": "It reduces cosine similarity to dot product, cutting math costs during queries."
+                },
+                {
+                  "q": "What causes semantic dilution?",
+                  "a": "Oversized chunks blend disparate topics into one vector, hurting retrieval."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vector Databases and Indexing",
+          "short": "Storage and ANN search",
+          "keywords": "Vector DB, HNSW, metadata filtering",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Vector databases store, index, and query embeddings efficiently. They execute approximate nearest neighbor searches across millions of vectors with low latency, balancing recall accuracy against search throughput."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "HNSW Graph",
+                  "text": "Builds multi-layer proximity graphs for logarithmic traversal, delivering high recall at high memory cost."
+                },
+                {
+                  "label": "IVF Index",
+                  "text": "Partitions vector space into Voronoi cells, searching only centroids closest to query vectors."
+                },
+                {
+                  "label": "Filtered Search",
+                  "text": "Pre-filtering applies metadata constraints first; post-filtering risks returning too few results."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Index Type",
+                "Build Speed",
+                "Query Latency"
+              ],
+              "rows": [
+                [
+                  "Flat",
+                  "Instant",
+                  "Very Slow"
+                ],
+                [
+                  "IVF",
+                  "Fast",
+                  "Medium"
+                ],
+                [
+                  "HNSW",
+                  "Slow",
+                  "Very Fast"
+                ],
+                [
+                  "SCaNN",
+                  "Medium",
+                  "Fast"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import chromadb\nclient = chromadb.Client()\ncoll = client.create_collection(\"docs\")\ncoll.add(\n    documents=[\"A\", \"B\"], ids=[\"1\", \"2\"],\n    metadatas=[{\"env\": \"prod\"}, {\"env\": \"dev\"}]\n)\nq = coll.query(query_texts=[\"A\"], where={\"env\": \"prod\"})"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trade-off",
+              "text": "HNSW maintains memory resident graphs that spike RAM usage by up to 1.5 times the raw vector footprint."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the danger of post-filtering in vector search?",
+                  "a": "Top k nearest vectors might get discarded by metadata filters, returning fewer records than requested."
+                },
+                {
+                  "q": "Why choose IVF over HNSW?",
+                  "a": "IVF requires significantly less RAM than HNSW, making it better for massive datasets on tight budgets."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Retrieval Augmented Generation Pipelines",
+          "short": "Naive and advanced RAG",
+          "keywords": "RAG, reranking, hybrid search, context",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Retrieval Augmented Generation grounds LLMs in external facts to minimize hallucinations. Robust pipelines merge sparse and dense retrieval, apply cross-encoder reranking, and order passages strategically."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Hybrid Search",
+                  "text": "Combines dense vectors and sparse BM25 matching using Reciprocal Rank Fusion for broad coverage."
+                },
+                {
+                  "label": "Cross-Encoder Rerank",
+                  "text": "Computes joint attention over query-document pairs, boosting relevance beyond bi-encoders."
+                },
+                {
+                  "label": "Context Ordering",
+                  "text": "Positions vital evidence near prompt edges to prevent LLM attention loss in the middle."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Retrieval Stage",
+                "Typical Latency",
+                "Primary Goal"
+              ],
+              "rows": [
+                [
+                  "Sparse BM25",
+                  "<10ms",
+                  "Keyword precision"
+                ],
+                [
+                  "Dense Vector",
+                  "<25ms",
+                  "Semantic similarity"
+                ],
+                [
+                  "Cross-Encoder",
+                  "50-200ms",
+                  "Fine candidate re-ranking"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import cohere\nco = cohere.Client(api_key=\"API_KEY\")\ndocs = [\"Refund window is 30 days\", \"Shipping takes 2 days\"]\nres = co.rerank(\n    model=\"MODEL_NAME\",\n    query=\"How long to get refund?\",\n    documents=docs,\n    top_n=1\n)\ntop_doc = docs[res.results[0].index]"
+            },
+            {
+              "type": "callout",
+              "label": "Attention Bias",
+              "text": "LLMs prioritize tokens at prompt boundaries; place highest-scoring context passages near the edges."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why combine dense vectors with BM25?",
+                  "a": "Dense catches synonyms; BM25 matches exact product codes, acronyms, and rare names."
+                },
+                {
+                  "q": "Why not use cross-encoders for the whole DB?",
+                  "a": "Cross-encoders require full cross-attention for every candidate, which is too slow for millions of items."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Context Management and Memory",
+          "short": "State and sliding windows",
+          "keywords": "Short-term memory, summarization, state",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Context management preserves dialogue history and agent state. Because expanding contexts increase latency and costs, architectures prune, summarize, and retrieve prior turns to stay within token budgets."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Sliding Buffer",
+                  "text": "Retains the most recent k messages verbatim, discarding older turns when the window limit is reached."
+                },
+                {
+                  "label": "Summary Memory",
+                  "text": "Periodically compresses past dialogue into a running synopsis to retain macro intent."
+                },
+                {
+                  "label": "Entity Memory",
+                  "text": "Extracts and stores user preferences and structured facts into a persistent profile store."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Memory Type",
+                "Token Growth",
+                "Information Loss"
+              ],
+              "rows": [
+                [
+                  "Sliding Buffer",
+                  "Bounded",
+                  "Loses older turns"
+                ],
+                [
+                  "Summary Memory",
+                  "Logarithmic",
+                  "Blurs fine details"
+                ],
+                [
+                  "Vector Memory",
+                  "Dynamic",
+                  "Loses conversation flow"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def trim_history(messages, max_k=4):\n    if len(messages) <= max_k:\n        return messages\n    system_ctx = messages[0]\n    recent = messages[-(max_k - 1):]\n    return [system_ctx] + recent"
+            },
+            {
+              "type": "callout",
+              "label": "Latency Pitfall",
+              "text": "Summarizing conversation on every single turn doubles latency and cost; trigger it only at token thresholds."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the primary drawback of sliding window memory?",
+                  "a": "It guarantees strict token limits but discards foundational context and user intent from earlier turns."
+                },
+                {
+                  "q": "When should vector retrieval manage memory?",
+                  "a": "When multi-session dialogues require recalling specific facts mentioned days or weeks earlier."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Autonomous agents, evaluation, and production deployment.",
+      "milestone": "Ship an observable, evaluated multi-agent workflow in production.",
+      "sections": [
+        {
+          "title": "Autonomous Agent Architectures",
+          "short": "ReAct, loops, and planning",
+          "keywords": "ReAct, planning, loops, reflection",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Autonomous agents combine an LLM with planning, memory, and tool execution loops. Instead of answering in a single pass, an agent iteratively generates thoughts, selects actions, observes tool outputs, and refines its trajectory until reaching a terminal state or stopping condition."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "ReAct Pattern",
+                  "text": "Interleaves reasoning traces with action execution to reduce hallucination and allow dynamic replanning."
+                },
+                {
+                  "label": "Plan and Solve",
+                  "text": "Decomposes a complex prompt into explicit sub-tasks before invoking execution tools sequentially."
+                },
+                {
+                  "label": "Reflection Loop",
+                  "text": "Evaluates past trajectory outputs against criteria to self-correct failed tool calls and errors."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Strengths",
+                "Weaknesses"
+              ],
+              "rows": [
+                [
+                  "ReAct",
+                  "Dynamic adaptation to tool errors",
+                  "High latency and token consumption"
+                ],
+                [
+                  "Plan and Solve",
+                  "Predictable structure and lower calls",
+                  "Brittle if initial plan is flawed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def agent_loop(query, tools, max_steps=5):\n    state = [{\"role\": \"user\", \"content\": query}]\n    for _ in range(max_steps):\n        action = llm.predict_action(state, tools)\n        if action.name == \"finish\":\n            return action.args[\"answer\"]\n        obs = tools[action.name](**action.args)\n        entry = {\"role\": \"tool\", \"content\": str(obs)}\n        state.append(entry)\n    return \"Step limit exceeded\""
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Failing to set hard step limits or loop detection, which causes runaway execution loops and sudden API cost spikes on failed tool calls."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is the ReAct loop superior to single-pass tool calling?",
+                  "a": "It lets the model inspect tool output and replan dynamically instead of assuming perfect execution."
+                },
+                {
+                  "q": "What is the primary failure mode of reflective agent loops?",
+                  "a": "Without external deterministic verifiers, models rationalize faulty reasoning repeatedly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Multi-Agent Systems and Orchestration",
+          "short": "Coordination and handoffs",
+          "keywords": "Multi-agent, handoffs, graphs, state",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Multi-agent systems partition domain complexity into specialized agents coordinated via structured communication topologies. Centralized orchestrators route tasks explicitly, while decentralized networks use direct handoffs across explicit graph states."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "State Graphs",
+                  "text": "Encode agent workflows as state machines where nodes execute tools and edges define conditional routing."
+                },
+                {
+                  "label": "Explicit Handoffs",
+                  "text": "Agents transfer control by returning target worker identifiers along with scoped conversation payloads."
+                },
+                {
+                  "label": "Shared Blackboard",
+                  "text": "Maintains global append-only state accessible to all sub-agents, avoiding context duplication."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Architecture",
+                "Control Flow",
+                "Best For"
+              ],
+              "rows": [
+                [
+                  "Supervisor",
+                  "Central hub routes to workers",
+                  "Deterministic pipeline routing"
+                ],
+                [
+                  "Peer-to-Peer",
+                  "Direct agent handoffs",
+                  "Open-ended exploratory workflows"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "class GraphState(dict):\n    messages: list\n    next_agent: str\n\ndef supervisor_node(state: GraphState) -> GraphState:\n    decision = llm.route(state[\"messages\"])\n    state[\"next_agent\"] = decision.agent\n    return state"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Pass pruned state subsets to downstream worker agents. Dumping complete global message history into worker prompts degrades tool accuracy."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When is a multi-agent system preferred over a single large agent?",
+                  "a": "When tools and instructions exceed context capacity or require isolated permissions."
+                },
+                {
+                  "q": "How do cyclical graphs prevent infinite message loops?",
+                  "a": "By enforcing explicit recursion limits and deterministic terminal predicates on node transitions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LLM Evaluation and Benchmarking",
+          "short": "RAG triples and assertions",
+          "keywords": "Evals, LLM-as-judge, Ragas, test sets",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "LLM evaluation systematically scores model outputs for accuracy, safety, and coherence. Production testing combines deterministic code assertions, retrieval-specific reference metrics, and structured LLM-as-a-judge pipelines anchored by standardized benchmark datasets."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Deterministic Tests",
+                  "text": "Evaluate regex conformance, JSON schema compliance, latency, and exact token matching."
+                },
+                {
+                  "label": "Ragas RAG Triad",
+                  "text": "Quantifies context relevance, faithfulness to context, and answer relevance to the input prompt."
+                },
+                {
+                  "label": "LLM-as-a-Judge",
+                  "text": "Uses capable models to grade outputs against rigorous criteria rubrics with explicit scoring scales."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Latency and Cost",
+                "Reliability"
+              ],
+              "rows": [
+                [
+                  "Unit Assertions",
+                  "Near zero",
+                  "High for syntax, low for semantics"
+                ],
+                [
+                  "LLM-as-a-Judge",
+                  "High monetary cost",
+                  "High for semantics, prone to position bias"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from ragas import evaluate\nfrom ragas.metrics import faithfulness\nfrom datasets import Dataset\n\ndata = {\n    \"question\": [q],\n    \"contexts\": [[ctx]],\n    \"answer\": [ans],\n}\ndataset = Dataset.from_dict(data)\nresult = evaluate(dataset, [faithfulness])\nassert result[\"faithfulness\"] >= 0.85"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running pairwise LLM judges without swapping order. Models display position bias, routinely favoring whichever completion is presented first."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do you mitigate self-enhancement bias in LLM evaluators?",
+                  "a": "Use a judge model from a different provider than the candidate model family."
+                },
+                {
+                  "q": "What does a high answer relevance but low faithfulness score imply?",
+                  "a": "The model answered user intent but hallucinated facts absent from retrieved documents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Observability, Tracing, and Guardrails",
+          "short": "Telemetry and safety checks",
+          "keywords": "Tracing, telemetry, guardrails, cost",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Observability provides visibility into production LLM applications via distributed tracing, token accounting, and runtime safety guardrails. Tracing monitors nested retrieval, prompts, and tool calls, while guardrails intercept policy violations before and after generation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Distributed Spans",
+                  "text": "Captures prompt payloads, completions, token usage, and latencies across chained invocations."
+                },
+                {
+                  "label": "Input Guardrails",
+                  "text": "Detects prompt injections, jailbreaks, and PII exposure before reaching the model."
+                },
+                {
+                  "label": "Output Guardrails",
+                  "text": "Validates schema integrity and blocks toxic, unauthorized, or out-of-scope completions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Implementation",
+                "Failure Action"
+              ],
+              "rows": [
+                [
+                  "Input Guard",
+                  "Classifier or Vector Check",
+                  "Block and return canned refusal"
+                ],
+                [
+                  "Output Guard",
+                  "Pydantic validator",
+                  "Trigger retry or mask offending tokens"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from guardrails import Guard\nfrom guardrails.hub import ToxicLanguage\n\nguard = Guard().use(ToxicLanguage, on_fail=\"fix\")\nraw_output = llm.generate(prompt)\nverified = guard.validate(raw_output)\nclean_text = verified.validated_output"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Implement prompt hashing and asynchronous telemetry logging. Synchronous trace exports directly add user-facing latency to every request."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the difference between TTFT and TPOT?",
+                  "a": "TTFT measures initial response wait time; TPOT measures time per subsequent token generated."
+                },
+                {
+                  "q": "Why apply regex or small classifiers before LLM-based guardrails?",
+                  "a": "LLM guards introduce severe latency and cost; fast filters reject 90% of bad inputs cheaply."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Deployment and Scaling",
+          "short": "Serving and rate limits",
+          "keywords": "FastAPI, streaming, caching, throughput",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Deploying LLM systems to production requires optimizing throughput, reducing time-to-first-token, and controlling API expenses. Architecture patterns include asynchronous server loops, server-sent event streaming, semantic caching, and dynamic model routing."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Streaming Responses",
+                  "text": "Emits tokens using Server-Sent Events to minimize perceived user latency during generation."
+                },
+                {
+                  "label": "Semantic Caching",
+                  "text": "Returns precomputed responses for queries that match previous embeddings within distance thresholds."
+                },
+                {
+                  "label": "Model Fallbacks",
+                  "text": "Routes simple queries to smaller, cheaper models, escalating to larger reasoning models on demand."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Primary Benefit",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "Semantic Cache",
+                  "Sub-10ms response time",
+                  "Stale responses if thresholds too loose"
+                ],
+                [
+                  "Batching",
+                  "High system throughput",
+                  "Increased individual request latency"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from fastapi import FastAPI\nfrom fastapi.responses import StreamingResponse\n\napp = FastAPI()\n\n@app.post(\"/chat\")\nasync def chat_endpoint(prompt: str):\n    generator = llm.astream(prompt)\n    return StreamingResponse(\n        generator, media_type=\"text/event-stream\"\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Setting semantic cache similarity thresholds too low, causing completely different user questions to receive identical incorrect answers."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does SSE streaming lower perceived user latency?",
+                  "a": "Users read initial tokens immediately rather than waiting for the complete generation."
+                },
+                {
+                  "q": "When should prompt caching be preferred over semantic caching?",
+                  "a": "When inputs share long static prefixes, such as system prompts or large documentation."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "AI Engineering Roadmap",
+  "slug": "ai-engineering",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Structured Data Extraction Pipeline",
+      "level": "Beginner",
+      "build": "Ingest messy customer support emails and output strict Pydantic JSON schemas via OpenAI function calling.",
+      "skills": "Python, OpenAI API, Pydantic, JSON schema validation, prompting"
+    },
+    {
+      "name": "Semantic Document Search Engine",
+      "level": "Beginner",
+      "build": "Chunk technical documentation, compute dense embeddings, index in ChromaDB, and run cosine similarity search.",
+      "skills": "ChromaDB, dense embeddings, chunking strategies, vector search, Python"
+    },
+    {
+      "name": "Hybrid RAG Pipeline with Reranking",
+      "level": "Intermediate",
+      "build": "Combine BM25 sparse keyword search and dense vector search, then reorder context with a cross-encoder model.",
+      "skills": "Hybrid search, BM25, cross-encoders, context filtering, RAG evaluation"
+    },
+    {
+      "name": "Self-Correcting SQL Database Agent",
+      "level": "Intermediate",
+      "build": "Construct an agent that inspects schemas, runs read-only SQL queries, and fixes syntax errors autonomously.",
+      "skills": "LangGraph, tool calling, database reflection, agentic error recovery"
+    },
+    {
+      "name": "LLM Gateway with Automated Evals",
+      "level": "Advanced",
+      "build": "Deploy a FastAPI proxy with token rate limits, fallback routing across providers, and DeepEval CI test runs.",
+      "skills": "FastAPI, rate limiting, provider fallback, DeepEval, telemetry"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Structured Output with Pydantic",
+      "lang": "python",
+      "code": "from openai import OpenAI\nfrom pydantic import BaseModel\nclass User(BaseModel): name: str; age: int\nclient = OpenAI()\nres = client.beta.chat.completions.parse(\n    model=\"MODEL_NAME\", response_format=User, messages=[])"
+    },
+    {
+      "heading": "Function Calling Definition",
+      "lang": "python",
+      "code": "tools = [{\"type\": \"function\", \"function\": {\n    \"name\": \"get_weather\",\n    \"description\": \"Fetch current temperature by city\",\n    \"parameters\": {\"type\": \"object\", \"properties\": {\n        \"city\": {\"type\": \"string\"}}, \"required\": [\"city\"]}\n}}]"
+    },
+    {
+      "heading": "pgvector Cosine Distance Query",
+      "lang": "sql",
+      "code": "SELECT id, content,\n       1 - (embedding <=> $1::vector) AS cosine_similarity\nFROM document_chunks\nWHERE metadata->>'tenant_id' = 'org_123'\nORDER BY embedding <=> $1::vector ASC\nLIMIT 5;"
+    },
+    {
+      "heading": "Deterministic Sampling Parameters",
+      "lang": "python",
+      "code": "params = {\n    \"model\": \"MODEL_NAME\",\n    \"temperature\": 0.0,\n    \"top_p\": 1.0, \"seed\": 42\n}\nres = client.chat.completions.create(messages=msgs, **params)"
+    },
+    {
+      "heading": "DeepEval Faithfulness Metric Run",
+      "lang": "python",
+      "code": "from deepeval.metrics import FaithfulnessMetric\nfrom deepeval.test_case import LLMTestCase\nmetric = FaithfulnessMetric(threshold=0.7, model=\"MODEL_NAME\")\ncase = LLMTestCase(input=\"Q\", actual_output=\"A\",\n                   retrieval_context=[\"Context text\"])\nmetric.measure(case)"
+    }
+  ]
+}
