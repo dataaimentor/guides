@@ -104,12 +104,12 @@ class PipelineTest(unittest.TestCase):
 
     def test_character_reel_spec_and_audio(self):
         spec = reel_generate.build_character_reel_spec(TOPICS[0])
-        self.assertEqual(len(spec["beats"]), 6)
+        self.assertEqual(len(spec["beats"]), 7)
         self.assertIn("Data A.I. Mentor", spec["beats"][-1]["narration"])
         with tempfile.TemporaryDirectory() as tmp:
             wav, timings = reel_audio.build_audio_track(spec["beats"], Path(tmp), use_tts=False)
             self.assertTrue(wav.exists())
-            self.assertEqual(len(timings), 6)
+            self.assertEqual(len(timings), 7)
 
 
 if __name__ == "__main__":

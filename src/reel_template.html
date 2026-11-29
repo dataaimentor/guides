@@ -53,11 +53,42 @@
   }
   .canvas.bg-dark_slate {
     background-color: #141418;
-    background-image: radial-gradient(circle at 50% 35%, rgba(91, 50, 214, 0.22) 0%, transparent 62%);
+    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 2px, transparent 2px);
+    background-size: 38px 38px;
     color: #F8FAFC;
   }
 
-  /* Top Zone: Dynamic 1-3 word captions with pill badges */
+  /* Persistent Top Terminal HUD Chrome */
+  .hud-bar {
+    position: absolute;
+    top: 92px;
+    left: 68px;
+    right: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    z-index: 22;
+  }
+  .hud-left { opacity: 0.72; }
+  .hud-right {
+    padding: 8px 18px;
+    border-radius: 10px;
+    background: rgba(217, 119, 87, 0.16);
+    border: 2px solid #D97757;
+    color: #D97757;
+  }
+  .canvas.bg-brand_indigo .hud-right,
+  .canvas.bg-brand_orange .hud-right {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+  }
+
+  /* Top Zone: Dynamic 1-5 word kinetic captions */
   .caption-zone {
     position: absolute;
     top: 175px;
@@ -67,15 +98,27 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 16px;
+    gap: 14px;
     z-index: 20;
     min-height: 110px;
   }
   .cap-word {
-    font-size: 56px;
+    font-size: 54px;
     font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.15;
+  }
+  .cap-serif {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 58px;
+    color: #D97757;
+    line-height: 1.1;
+  }
+  .canvas.bg-brand_indigo .cap-serif,
+  .canvas.bg-brand_orange .cap-serif {
+    color: #FDE68A;
   }
   .cap-pill {
     font-size: 54px;
@@ -108,11 +151,88 @@
     width: 100%;
     background: #FFFFFF;
     color: #18181B;
-    border-radius: 38px;
-    border: 2px solid rgba(24, 24, 27, 0.08);
-    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.16), 0 6px 18px rgba(0, 0, 0, 0.06);
+    border-radius: 34px;
+    border: 3px solid #18181B;
+    box-shadow: 12px 12px 0px rgba(24, 24, 27, 0.85);
     overflow: hidden;
   }
+
+  /* Split-Flap Mechanical Board */
+  .flap-card {
+    background: #18181B;
+    color: #F8FAFC;
+    padding: 40px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .flap-label {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    color: #94A3B8;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .flap-row {
+    background: #27272A;
+    border: 2px solid #3F3F46;
+    border-radius: 16px;
+    padding: 22px 28px;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+  }
+  .flap-row.highlight {
+    background: #D97757;
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+  }
+
+  /* Animated IG Comments Sheet CTA */
+  .comment-sheet {
+    background: #FFFFFF;
+    color: #18181B;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .comment-head {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 700;
+    padding-bottom: 14px;
+    border-bottom: 2px solid #E2E8F0;
+  }
+  .comment-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border-radius: 18px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+  }
+  .comment-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #5B32D6;
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .comment-user { font-size: 20px; font-weight: 700; color: #0F172A; }
+  .comment-txt { font-size: 24px; font-weight: 600; color: #D97757; font-family: 'JetBrainsMono', monospace; }
 
   /* 1. Browser Card */
   .browser-bar {
@@ -388,6 +508,10 @@
 </head>
 <body>
 <div class="canvas bg-cream_dots" id="root">
+  <div class="hud-bar">
+    <span class="hud-left" id="hudLeft">// 01 - HOOK</span>
+    <span class="hud-right" id="hudRight">STACK 0/4</span>
+  </div>
   <div class="caption-zone" id="captionZone"></div>
   <div class="center-zone" id="centerZone"></div>
   <div class="avatar-zone" id="avatarZone"></div>
@@ -530,16 +654,23 @@
     LAST_BEAT = -1;
   };
 
-  function buildBeatMarkup(beat) {
+  function buildBeatMarkup(beat, idx) {
     const root = document.getElementById('root');
     root.className = 'canvas bg-' + (beat.bg || 'cream_dots');
 
-    // Top 1-3 word captions with pill badges
+    // Persistent Top Terminal HUD
+    document.getElementById('hudLeft').textContent = beat.hud_left || `// 0${(idx ?? 0) + 1}`;
+    document.getElementById('hudRight').textContent = beat.hud_right || 'DATA & AI';
+
+    // Top 1-5 word kinetic captions with pill badges & italic serif keywords
     const capZone = document.getElementById('captionZone');
     const tokens = beat.caption_tokens || [{ text: beat.caption || '', pill: 'orange' }];
     capZone.innerHTML = tokens.map(t => {
       if (t.pill) {
         return `<span class="cap-pill ${esc(t.pill)}">${esc(t.text)}</span>`;
+      }
+      if (t.serif) {
+        return `<span class="cap-serif">${esc(t.text)}</span>`;
       }
       const txtColor = (beat.bg === 'cream_dots' || !beat.bg) ? '#18181B' : '#FFFFFF';
       return `<span class="cap-word" style="color:${txtColor};">${esc(t.text)}</span>`;
@@ -637,6 +768,37 @@
           </div>
         </div>
       `;
+    } else if (beat.card_type === 'split_flap') {
+      const flaps = (beat.flaps || []).slice(0, 4);
+      const flapsHtml = flaps.map((f, i) => `
+        <div class="flap-row" id="flap-row-${i}">
+          <span>${esc(f.left)}</span>
+          <span style="font-size:24px;opacity:0.85;">${esc(f.right || '')}</span>
+        </div>
+      `).join('');
+      cz.innerHTML = `
+        <div class="ui-card flap-card" id="activeCard">
+          <div class="flap-label">${esc(beat.flap_label || 'SYSTEM BOARD · LIVE')}</div>
+          ${flapsHtml}
+        </div>
+      `;
+    } else if (beat.card_type === 'comment_cta') {
+      const comments = (beat.comments || []).slice(0, 3);
+      const itemsHtml = comments.map((c, i) => `
+        <div class="comment-item" id="cmt-item-${i}">
+          <div class="comment-dot">${esc((c.user || 'U')[0].toUpperCase())}</div>
+          <div>
+            <div class="comment-user">${esc(c.user)}</div>
+            <div class="comment-txt">${esc(c.text)}</div>
+          </div>
+        </div>
+      `).join('');
+      cz.innerHTML = `
+        <div class="ui-card comment-sheet" id="activeCard">
+          <div class="comment-head">${esc(beat.sheet_title || 'Comments · Comment "' + (beat.keyword || 'GUIDE') + '"')}</div>
+          ${itemsHtml}
+        </div>
+      `;
     }
   }
 
@@ -653,7 +815,7 @@
 
     if (idx !== LAST_BEAT) {
       LAST_BEAT = idx;
-      buildBeatMarkup(beat);
+      buildBeatMarkup(beat, idx);
     }
 
     // Snappy entrance animation on caption & card
@@ -690,6 +852,25 @@
       if (tot) {
         tot.classList.toggle('struck', p > 0.45);
       }
+    } else if (beat.card_type === 'split_flap') {
+      const flaps = (beat.flaps || []).slice(0, 4);
+      const activeFlap = Math.min(flaps.length - 1, Math.floor(p * flaps.length));
+      flaps.forEach((_, i) => {
+        const el = document.getElementById(`flap-row-${i}`);
+        if (!el) return;
+        const fe = easeOutCubic((localT - i * 0.14) / 0.18);
+        el.style.opacity = 0.25 + 0.75 * fe;
+        el.classList.toggle('highlight', i === activeFlap);
+      });
+    } else if (beat.card_type === 'comment_cta') {
+      const comments = (beat.comments || []).slice(0, 3);
+      comments.forEach((_, i) => {
+        const el = document.getElementById(`cmt-item-${i}`);
+        if (!el) return;
+        const ce = easeOutCubic((localT - i * 0.25) / 0.20);
+        el.style.opacity = ce;
+        el.style.transform = `translateY(${(1 - ce) * 14}px)`;
+      });
     } else if (beat.card_type === 'code_card') {
       const lines = (beat.code || []).slice(0, 10);
       const totalChars = lines.reduce((acc, l) => acc + Math.max(1, l.length), 0);

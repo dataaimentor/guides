@@ -21,7 +21,7 @@ OUT = ROOT / "output"
 
 
 def build_character_reel_spec(topic: dict) -> dict:
-    """Build a fast-paced 7-beat character explainer storyboard for any guide topic."""
+    """Build a fast-paced 7-beat character explainer storyboard modeled on @itsflxkzy."""
     title = topic.get("title", "AI Data Engineering")
     slug = topic.get("slug", "ai-guide")
     scope = topic.get("scope", "Python, SQL, pipelines, RAG, and production AI systems")
@@ -34,42 +34,69 @@ def build_character_reel_spec(topic: dict) -> dict:
     beats = [
         {
             "bg": "cream_dots",
-            "pose": "explain",
+            "hud_left": "// 01 - HOOK",
+            "hud_right": "STACK 0/4",
+            "pose": "point",
             "caption_tokens": [
                 {"text": "Master", "pill": ""},
-                {"text": title.split()[0], "pill": "indigo"},
-                {"text": "Fast.", "pill": ""},
+                {"text": title.split()[0], "serif": True},
+                {"text": "Fast.", "pill": "orange"},
             ],
-            "narration": f"Everyone asks what you actually need to master {title} right now.",
+            "narration": f"Stop wasting months on random tutorials. Here is the real blueprint for {title}.",
+            "card_type": "split_flap",
+            "flap_label": "ROADMAP FLIPBOARD · LIVE",
+            "flaps": [
+                {"left": "RANDOM TUTORIALS", "right": "SKIP"},
+                {"left": p1.upper()[:18], "right": "LAYER 1"},
+                {"left": p2.upper()[:18], "right": "LAYER 2"},
+                {"left": f"{p3.upper()[:18]}", "right": "LIVE"},
+            ],
+        },
+        {
+            "bg": "dark_slate",
+            "hud_left": "// 02 - QUESTION",
+            "hud_right": "PART 1/4",
+            "pose": "explain",
+            "caption_tokens": [
+                {"text": "Where", "pill": ""},
+                {"text": "do you", "pill": ""},
+                {"text": "start?", "serif": True},
+            ],
+            "narration": f"Everyone asks where to actually start with {title} in production.",
             "card_type": "chat_hook",
             "chat_title": "Data & AI Engineers",
             "messages": [
-                {"from": "them", "text": f"Wait... where do I even start with {title}?"},
-                {"from": "me", "text": "Skip the 40-hour fluff. Here is the exact 4-layer stack."},
+                {"from": "them", "text": f"Wait... what actually matters in {title}?"},
+                {"from": "me", "text": "Only 4 core layers. Let me show you."},
             ],
         },
         {
             "bg": "brand_indigo",
+            "hud_left": "// 03 - SYSTEM",
+            "hud_right": "4 LAYERS",
             "pose": "point",
             "caption_tokens": [
                 {"text": "The", "pill": ""},
                 {"text": "4 Core", "pill": "white"},
-                {"text": "Layers", "pill": ""},
+                {"text": "Layers", "serif": True},
             ],
-            "narration": f"Instead of random tutorials, production engineers focus on four connected layers.",
+            "narration": "Production teams connect four clean layers instead of brittle scripts.",
             "card_type": "brand_splash",
-            "kicker": "DATA AI MENTOR • ROADMAP",
+            "kicker": "DATA AI MENTOR • BLUEPRINT",
             "splash_title": title,
             "splash_sub": f"{p1} → {p2} → {p3} → {p4}",
         },
         {
             "bg": "cream_dots",
+            "hud_left": "// 04 - STACK",
+            "hud_right": "PART 2/4",
             "pose": "point",
             "caption_tokens": [
                 {"text": "Inside", "pill": ""},
-                {"text": "The Stack", "pill": "orange"},
+                {"text": "the", "pill": ""},
+                {"text": "Architecture", "serif": True},
             ],
-            "narration": f"First, lock down {p1} and {p2} so your data is clean, typed, and reproducible.",
+            "narration": f"First lock down {p1} and {p2} with typed data contracts and clean schemas.",
             "card_type": "browser_card",
             "url": f"dataaimentor.ai/{slug}",
             "card_title": f"{title}: Core Blueprint",
@@ -80,14 +107,16 @@ def build_character_reel_spec(topic: dict) -> dict:
             ],
         },
         {
-            "bg": "cream_dots",
+            "bg": "dark_slate",
+            "hud_left": "// 05 - CODE",
+            "hud_right": "200 OK",
             "pose": "explain",
             "caption_tokens": [
                 {"text": "Real", "pill": ""},
-                {"text": "Production", "pill": "indigo"},
-                {"text": "Code", "pill": ""},
+                {"text": "Typed", "serif": True},
+                {"text": "Python", "pill": "indigo"},
             ],
-            "narration": "Then wire it cleanly in Python with schema validation and zero brittle glue code.",
+            "narration": "Then ship it in Python with strict validation and zero manual glue code.",
             "card_type": "code_card",
             "filename": f"{slug.replace('-', '_')[:16]}.py",
             "status": "200 OK · TYPED",
@@ -105,13 +134,15 @@ def build_character_reel_spec(topic: dict) -> dict:
         },
         {
             "bg": "cream_dots",
+            "hud_left": "// 06 - VALUE",
+            "hud_right": "COST $0",
             "pose": "celebrate",
             "caption_tokens": [
-                {"text": "Save", "pill": ""},
-                {"text": "6 Months", "pill": "orange"},
-                {"text": "Free.", "pill": "white"},
+                {"text": "Full", "pill": ""},
+                {"text": "20-Page", "serif": True},
+                {"text": "Free.", "pill": "orange"},
             ],
-            "narration": "We packed the entire 20-page architecture, code, and checklist into one free morning guide.",
+            "narration": "We packed the entire 20-page architecture, code, and checklist into today's free guide.",
             "card_type": "receipt_card",
             "receipt_title": "Morning Guide",
             "receipt_tag": "20 Pages",
@@ -126,16 +157,24 @@ def build_character_reel_spec(topic: dict) -> dict:
             "payoff_val": "$0.00",
         },
         {
-            "bg": "dark_slate",
+            "bg": "cream_dots",
+            "hud_left": "// 07 - CTA",
+            "hud_right": "COMMENT GUIDE",
             "pose": "wave",
             "caption_tokens": [
-                {"text": "Grab", "pill": ""},
-                {"text": "The Guide", "pill": "orange"},
+                {"text": "Comment", "pill": ""},
+                {"text": "\"GUIDE\"", "pill": "orange"},
+                {"text": "Below", "serif": True},
             ],
-            "narration": "Follow Data A.I. Mentor and swipe through today's full 20-page guide!",
-            "card_type": "lockscreen_cta",
-            "notif_title": "DataAIMentor • now",
-            "notif_body": f"Follow @dataaimentor & save '{title}'!",
+            "narration": "Follow Data A.I. Mentor and comment GUIDE below for the full 20-page roadmap!",
+            "card_type": "comment_cta",
+            "keyword": "GUIDE",
+            "sheet_title": 'Comments · Comment "GUIDE"',
+            "comments": [
+                {"user": "dev.arjun", "text": "GUIDE 🔥"},
+                {"user": "maya.ml", "text": "GUIDE please!"},
+                {"user": "kai.data", "text": "GUIDE"},
+            ],
         },
     ]
 
