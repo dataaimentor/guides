@@ -364,7 +364,11 @@ def generate_spec(topic: dict) -> dict:
                     raise ValueError(f"{meta['title']} does not fit on one page, shorten it ({exc})") from exc
 
         draft = ask(sections_prompt(topic, spec, index), check)
-        reviewed = ask(review_prompt(topic, draft["sections"]), check)
+        try:
+            reviewed = ask(review_prompt(topic, draft["sections"]), check)
+        except RuntimeError as exc:
+            print(f"Review pass fell back to validated draft ({exc})", file=sys.stderr)
+            reviewed = draft
         for meta, item in zip(phase["sections"], reviewed["sections"]):
             meta["blocks"] = item["blocks"]
 
