@@ -67,10 +67,8 @@ jobs:
           if [ "$(gh release view "$TAG" --json isDraft -q .isDraft 2>/dev/null || true)" = "true" ]; then
             gh release delete "$TAG" --yes
           fi
-          PAGES=(output/pages/page-*.jpg)
-          # Create published release atomically (no --draft) with reel.mp4 + up to 9 pages
-          # so Zapier never sees an untagged draft URL or exceeds Instagram's 10-media limit.
-          gh release create "$TAG" output/reel.mp4 "${PAGES[@]:0:9}" --title "$TITLE" --notes-file output/caption.txt
+          # Attach only reel.mp4 so Zapier's Publish Video step always gets the exact MP4 asset.
+          gh release create "$TAG" output/reel.mp4 --title "$TITLE" --notes-file output/caption.txt
 
       - name: Record progress
         if: env.PUBLISH == 'true'
