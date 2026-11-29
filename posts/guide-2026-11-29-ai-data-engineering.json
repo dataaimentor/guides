@@ -1,0 +1,1148 @@
+{
+  "tagline": "From Core Data Pipelines to Production Vector Lakehouses",
+  "description": "Master the progression from foundational SQL and Python pipelines to lakehouses, streaming, feature stores, and scalable vector indexing for enterprise AI systems.",
+  "key_terms": [
+    [
+      "Lakehouse",
+      "Architecture combining data lakes and relational warehouses"
+    ],
+    [
+      "Feature Store",
+      "Central repository for training and serving ML feature sets"
+    ],
+    [
+      "Vector Database",
+      "System optimized for storing and querying high-dim vectors"
+    ],
+    [
+      "Streaming Ingestion",
+      "Continuous processing of unbounded real-time event logs"
+    ],
+    [
+      "Embedding Pipeline",
+      "Automated workflow converting unstructured text into vectors"
+    ],
+    [
+      "Change Data Capture",
+      "Tracking row-level changes in operational databases reliably"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic programming familiarity with Python or another scripting language",
+      "Familiarity with foundational relational database concepts and basic queries"
+    ],
+    "outcomes": [
+      "Design robust batch and streaming data pipelines using open-source tools",
+      "Implement scalable Delta Lake or Iceberg architectures on cloud storage",
+      "Deploy low-latency feature stores and automated embedding ingestion pipelines"
+    ],
+    "how_to": [
+      "Follow each module progressively and build hands-on local containerized labs",
+      "Implement each concept against real datasets before moving to cloud deployments",
+      "Focus on failure modes such as schema evolution, data skew, and backpressure"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core foundations in Python, SQL, and pipeline design",
+      "milestone": "Build automated ETL pipelines ingesting structured data to SQL",
+      "sections": [
+        {
+          "title": "Python Data Structures and Systems Automation",
+          "short": "Python Engineering Basics",
+          "keywords": "Python, typing, asyncio, pandas, pytest",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Python automation in data engineering orchestrates file systems, APIs, and pipelines. Robust workflows rely on explicit type annotations for schema safety, generator iterables for memory-bounded processing, and asyncio to drive concurrent I/O operations across network endpoints."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Generators",
+                  "text": "Yield records lazily to stream payloads larger than RAM without memory spikes."
+                },
+                {
+                  "label": "Type Annotations",
+                  "text": "Validate schemas and contracts early using standard annotations and static analysis."
+                },
+                {
+                  "label": "Asyncio Concurrency",
+                  "text": "Overlap network requests to external APIs using a non-blocking event loop."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Paradigm",
+                "Primary Strength",
+                "Core Limitation"
+              ],
+              "rows": [
+                [
+                  "Generators",
+                  "O(1) memory iteration",
+                  "No random access indexing"
+                ],
+                [
+                  "Asyncio",
+                  "High I/O concurrency",
+                  "Blocks on CPU-heavy work"
+                ],
+                [
+                  "Multiprocess",
+                  "Bypasses Python GIL",
+                  "IPC serialization costs"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import asyncio\nfrom collections.abc import AsyncIterator\n\nasync def read_stream(n: int) -> AsyncIterator[dict]:\n    for i in range(n):\n        await asyncio.sleep(0.01)\n        yield {\"id\": i}\n\nasync def main() -> list[dict]:\n    return [r async for r in read_stream(5)]\n\nrecords = asyncio.run(main())"
+            },
+            {
+              "type": "callout",
+              "label": "Memory Bottleneck",
+              "text": "Loading full API payloads directly into memory triggers out-of-memory errors. Always yield chunked generators for unbounded datasets."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why prefer generators over lists in ingestion scripts?",
+                  "a": "Generators evaluate lazily, maintaining constant O(1) memory footprint regardless of total record count."
+                },
+                {
+                  "q": "When does asyncio offer no execution speedup?",
+                  "a": "Asyncio runs single-threaded. CPU-heavy tasks block the event loop, requiring multiprocessing instead."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Advanced SQL and Relational Modeling",
+          "short": "Relational Data Modeling",
+          "keywords": "PostgreSQL, indexing, DDL, DML, CTEs",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Relational modeling underpins structured warehouses. PostgreSQL uses physical schema design, targeted indexing, and Common Table Expressions to ensure ACID guarantees, fast analytical queries, and reliable data contracts."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Indexing",
+                  "text": "B-Tree for unique keys; BRIN for ordered append-only logs."
+                },
+                {
+                  "label": "CTE Semantics",
+                  "text": "Postgres 12+ inlines single-use non-recursive CTEs unless MATERIALIZED is specified."
+                },
+                {
+                  "label": "DDL Safety",
+                  "text": "Apply IF EXISTS and transaction blocks to prevent lock contention."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Index",
+                "Primary Use",
+                "Overhead"
+              ],
+              "rows": [
+                [
+                  "B-Tree",
+                  "High-cardinality equality",
+                  "High write cost"
+                ],
+                [
+                  "BRIN",
+                  "Sorted chronological logs",
+                  "Very low storage"
+                ],
+                [
+                  "GIN",
+                  "Array and JSONB containment",
+                  "Slow bulk inserts"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "WITH deduplicated AS (\n    SELECT user_id, event_time, payload,\n        ROW_NUMBER() OVER (\n            PARTITION BY user_id ORDER BY event_time DESC\n        ) AS rnk\n    FROM raw_events\n    WHERE event_date >= '2024-01-01'\n)\nSELECT user_id, event_time, payload\nFROM deduplicated\nWHERE rnk = 1;"
+            },
+            {
+              "type": "callout",
+              "label": "Over-Indexing Penalty",
+              "text": "Indexes accelerate point reads but degrade write throughput. Drop indexes during bulk backfills and recreate them post-load."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should BRIN be preferred over B-Tree?",
+                  "a": "Use BRIN on append-only tables sorted physically on disk, such as timestamps, reducing index size drastically."
+                },
+                {
+                  "q": "How does ROW_NUMBER deduplication optimize reads?",
+                  "a": "It sorts and partitions in O(N log N) time, avoiding quadratic O(N^2) correlated subqueries."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Batch ETL Pipeline Development",
+          "short": "Batch ETL Pipelines",
+          "keywords": "Airflow, Dagster, ETL, cron, extraction",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Batch ETL schedules data extraction, transformation, and loading. Orchestrators like Airflow and Dagster manage DAG execution, backfills, retries, and idempotency across lake and warehouse targets."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Idempotency",
+                  "text": "Re-runs for partition T cleanly overwrite rows without duplicates."
+                },
+                {
+                  "label": "Backfills",
+                  "text": "Reprocess historical dates deterministically without script edits."
+                },
+                {
+                  "label": "Lineage",
+                  "text": "Tracks upstream dependencies to downstream data assets."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Platform",
+                "Paradigm",
+                "Primary Value"
+              ],
+              "rows": [
+                [
+                  "Airflow",
+                  "Task DAG",
+                  "Extensive provider ecosystem"
+                ],
+                [
+                  "Dagster",
+                  "Asset graph",
+                  "Integrated lineage and testing"
+                ],
+                [
+                  "Cron",
+                  "Time trigger",
+                  "Zero infrastructure needed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datetime import datetime\nfrom airflow.decorators import dag, task\n\n@dag(schedule=\"@daily\", start_date=datetime(2024, 1, 1), catchup=False)\ndef etl_flow():\n    @task\n    def fetch() -> list[str]:\n        return [\"s3://bucket/part-0.parquet\"]\n    @task\n    def load(uris: list[str]) -> None:\n        pass\n    load(fetch())\n\netl = etl_flow()"
+            },
+            {
+              "type": "callout",
+              "label": "XCom Anti-Pattern",
+              "text": "Passing heavy payloads via metadata XComs degrades the database. Persist datasets to cloud storage and pass object URIs between tasks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is task idempotency critical in batch ETL?",
+                  "a": "It guarantees re-executing failed batch runs yields identical results without duplicate target rows."
+                },
+                {
+                  "q": "How does Dagster differ from Airflow?",
+                  "a": "Dagster structures workflows around data assets, while Airflow centers on task operational dependencies."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Quality and Testing Strategies",
+          "short": "Data Quality Validation",
+          "keywords": "Great Expectations, Soda, CI/CD, tests",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Data quality frameworks validate schemas, nulls, distributions, and freshness. Tools like Great Expectations and Soda run declarative assertions in CI/CD and batch pipelines, stopping bad records before downstream consumption."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Contract Testing",
+                  "text": "Enforce column nullability, value ranges, and types."
+                },
+                {
+                  "label": "Shift-Left CI",
+                  "text": "Run mock tests on PRs to catch schema drift before deploy."
+                },
+                {
+                  "label": "Circuit Breaker",
+                  "text": "Halt downstream tasks when critical assertions fail."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Framework",
+                "Mechanism",
+                "Best Scenario"
+              ],
+              "rows": [
+                [
+                  "Great Expectations",
+                  "Expectation Suites in Python",
+                  "Complex profiling and custom ETL"
+                ],
+                [
+                  "Soda Core",
+                  "Declarative SodaCL YAML",
+                  "Cross-engine SQL metric checks"
+                ],
+                [
+                  "dbt Tests",
+                  "SQL-based schema checks",
+                  "In-warehouse data transformations"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "checks for customer_orders:\n  - row_count > 0\n  - missing_count(customer_id) = 0\n  - duplicate_count(order_id) = 0\n  - freshness(created_at) < 24h\n  - schema:\n      fail:\n        when wrong column type:\n          order_id: integer\n          customer_id: integer"
+            },
+            {
+              "type": "callout",
+              "label": "Alert Fatigue",
+              "text": "Treating critical schema failures as soft warnings corrupts analytics. Set hard blocking failures on primary keys and schema contracts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the function of a data circuit breaker?",
+                  "a": "It aborts downstream jobs immediately when quality checks fail, preventing corrupt data from polluting consumption tables."
+                },
+                {
+                  "q": "Why apply shift-left testing in data pipelines?",
+                  "a": "It validates schema contracts inside CI pull requests, catching bugs and upstream drift before code reaches production."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Distributed computing, lakehouses, and streaming",
+      "milestone": "Deploy scalable lakehouse pipelines with streaming ingestion",
+      "sections": [
+        {
+          "title": "Distributed Computing with Apache Spark",
+          "short": "Apache Spark Engines",
+          "keywords": "PySpark, RDD, DataFrame, Catalyst, skew",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Distributed Computing with Apache Spark"
+            },
+            {
+              "type": "text",
+              "text": "Apache Spark processes distributed data across memory partitions using directed acyclic graphs. PySpark interfaces Python with the JVM runtime, translating operations into optimized plans via Catalyst and Tungsten engines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Catalyst Optimizer",
+                  "text": "Applies rule-based predicate pushdown and cost-based join reordering."
+                },
+                {
+                  "label": "Data Skew",
+                  "text": "Uneven key distribution leads to straggler tasks and worker executor failures."
+                },
+                {
+                  "label": "Shuffle Cost",
+                  "text": "Redistributing data across nodes consumes disk I/O and network bandwidth."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "API Layer",
+                "Data Representation",
+                "Optimization Engine"
+              ],
+              "rows": [
+                [
+                  "RDD",
+                  "Opaque Java objects",
+                  "Manual code tuning"
+                ],
+                [
+                  "DataFrame",
+                  "Typed rows with schema",
+                  "Catalyst and Tungsten"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import SparkSession\nfrom pyspark.sql.functions import broadcast\n\nspark = SparkSession.builder.appName(\"skew\").getOrCreate()\nevents = spark.read.parquet(\"s3://lake/events\")\nlookup = spark.read.parquet(\"s3://lake/lookup\")\njoined = events.join(broadcast(lookup), \"user_id\")\njoined.write.parquet(\"s3://lake/output\")"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Use broadcast joins for tables under 10MB to avoid shuffles. For skewed keys, salt values with random integer prefixes to balance partition sizing across executors."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What triggers out of memory errors in Spark joins?",
+                  "a": "Severe key skew sends too many records to one partition, overflowing executor JVM memory."
+                },
+                {
+                  "q": "How does predicate pushdown boost query speed?",
+                  "a": "It filters records at the storage layer before loading partitions into Spark memory."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Open Lakehouse Formats and Storage",
+          "short": "Lakehouse Architecture",
+          "keywords": "Delta Lake, Iceberg, parquet, ACID, S3",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Open Lakehouse Formats and Storage"
+            },
+            {
+              "type": "text",
+              "text": "Open lakehouse formats establish ACID guarantees, metadata manifests, and schema enforcement on top of object storage like Amazon S3. Formats such as Apache Iceberg and Delta Lake abstract columnar Parquet files into reliable relational tables."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "ACID Transactions",
+                  "text": "Snapshot isolation prevents dirty reads and ensures atomic multi-file commits."
+                },
+                {
+                  "label": "Hidden Partitioning",
+                  "text": "Iceberg handles date transforms without forcing consumers to query directory trees."
+                },
+                {
+                  "label": "File Compaction",
+                  "text": "Merges fragmented small files into target Parquet sizes between 128MB and 512MB."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Transaction Tracking",
+                "Key Feature"
+              ],
+              "rows": [
+                [
+                  "Apache Iceberg",
+                  "Tree of snapshot manifest lists",
+                  "Partition evolution without rewrites"
+                ],
+                [
+                  "Delta Lake",
+                  "Append-only JSON commit log and checkpoints",
+                  "Optimized Databricks and Spark engine write path"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from delta.tables import DeltaTable\nfrom pyspark.sql import SparkSession\n\nspark = SparkSession.builder.getOrCreate()\ntable = DeltaTable.forPath(spark, \"s3://lake/orders\")\ntable.delete(\"order_status = 'CANCELLED'\")\ntable.vacuum(168)\ntable.optimize().executeZOrderBy(\"customer_id\")"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Setting retention to zero during table VACUUM breaks running queries by deleting underlying Parquet files still referenced by active snapshot reader threads."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do raw Parquet folders fail ACID safety on S3?",
+                  "a": "Object stores lack native atomic directory renames, creating partial read states during concurrent writes."
+                },
+                {
+                  "q": "What performance benefit does Z-Ordering provide?",
+                  "a": "It clusters multidimensional attributes together to skip irrelevant Parquet row groups via min-max statistics."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Event Streaming and Ingestion Engines",
+          "short": "Real-Time Streaming",
+          "keywords": "Kafka, Redpanda, Flink, CDC, Debezium",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Event Streaming and Ingestion Engines"
+            },
+            {
+              "type": "text",
+              "text": "Event streaming platforms process continuous data feeds with sub-second latencies. Apache Kafka and Redpanda provide partitioned, immutable append-only commit logs for distributed messaging, while Apache Flink delivers stateful, exactly-once stream transformations."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Log Compaction",
+                  "text": "Retains the most recent record per message key to build fast state recovery caches."
+                },
+                {
+                  "label": "Change Data Capture",
+                  "text": "Debezium streams committed database transaction logs without locking source tables."
+                },
+                {
+                  "label": "Watermarking",
+                  "text": "Signals stream progress to handle out-of-order events across event-time windows."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technology",
+                "Processing Model",
+                "Primary Strength"
+              ],
+              "rows": [
+                [
+                  "Apache Kafka",
+                  "Log-centric pub-sub broker",
+                  "High-throughput durable data ingestion"
+                ],
+                [
+                  "Apache Flink",
+                  "True event-driven streaming",
+                  "Stateful complex event processing and joins"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE orders_cdc (\n  order_id INT,\n  user_id INT,\n  amount DECIMAL(10, 2),\n  event_time TIMESTAMP(3),\n  WATERMARK FOR event_time AS event_time - INTERVAL '5' SECOND\n) WITH (\n  'connector' = 'kafka',\n  'topic' = 'db.orders',\n  'format' = 'debezium-json'\n);"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trap",
+              "text": "Downstream bottlenecks trigger backpressure cascades across streaming operators, causing consumer group lag to spike and prolonging RocksDB state checkpointing."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the difference between event time and processing time?",
+                  "a": "Event time marks when the record was generated at source, while processing time is when the engine consumes it."
+                },
+                {
+                  "q": "How does CDC differ from SQL interval polling?",
+                  "a": "CDC reads database binary logs without querying tables, capturing row deletes and intermediate state changes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Transformation Workflows with dbt",
+          "short": "Data Transformation dbt",
+          "keywords": "dbt, Jinja, dimensional modeling, marts",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Transformation Workflows with dbt"
+            },
+            {
+              "type": "text",
+              "text": "The data build tool (dbt) structures modular SQL transformations directly inside cloud warehouses. Treating analytical code with software engineering rigor, dbt manages dependency graphs, Jinja macros, automated data testing, and dimensional data mart builds."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Staging Models",
+                  "text": "Standardizes naming, casts column datatypes, and cleans source data one-to-one."
+                },
+                {
+                  "label": "Dimensional Marts",
+                  "text": "Joins staged inputs into star schema fact and dimension tables ready for BI tools."
+                },
+                {
+                  "label": "Incremental Runs",
+                  "text": "Transforms only net-new records using watermark timestamps to control warehouse cost."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Materialization",
+                "Storage Footprint",
+                "Compute Profile"
+              ],
+              "rows": [
+                [
+                  "View",
+                  "Zero physical warehouse storage",
+                  "Runs full logic on every query"
+                ],
+                [
+                  "Incremental",
+                  "Persists tables with append or merge",
+                  "Processes only changed records"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{{ config(materialized='incremental', unique_key='order_id') }}\n\nSELECT\n  order_id,\n  customer_id,\n  amount,\n  updated_at\nFROM {{ ref('stg_orders') }}\n{% if is_incremental() %}\n  WHERE updated_at > (SELECT MAX(updated_at) FROM {{ this }})\n{% endif %}"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Enforce not-null and unique test constraints on primary keys in dbt YAML files. Failing to test primary keys introduces silent record duplication into reporting marts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does the ref function do in dbt models?",
+                  "a": "It resolves schema naming across environments and builds the directed acyclic graph for execution order."
+                },
+                {
+                  "q": "Why choose incremental materialization over view materialization?",
+                  "a": "Incremental logic avoids expensive full-table scans on billion-row datasets, reducing query compute and runtime."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Feature stores, embeddings, and vector systems for AI",
+      "milestone": "Operate production-grade vector and feature pipelines for AI",
+      "sections": [
+        {
+          "title": "Feature Stores for Machine Learning",
+          "short": "ML Feature Stores",
+          "keywords": "Feast, Hopsworks, point-in-time, online",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Feature Stores for Machine Learning"
+            },
+            {
+              "type": "text",
+              "text": "Feature stores centralize feature definitions, ingestion, and serving across training and inference. They ensure consistency between offline batch training sets and online low-latency inference systems, eliminating training-serving skew through point-in-time correct joins across temporal feature tables."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Online Store",
+                  "text": "Low-latency key-value databases like Redis or DynamoDB serve the latest feature vector for real-time model inference."
+                },
+                {
+                  "label": "Offline Store",
+                  "text": "Columnar systems like Snowflake or BigQuery store append-only historical features for point-in-time training set generation."
+                },
+                {
+                  "label": "Time Travel",
+                  "text": "Point-in-time joins align entity timestamps with feature timestamps to prevent data leakage during offline model training."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature Store Type",
+                "Storage Engine",
+                "Primary Use Case"
+              ],
+              "rows": [
+                [
+                  "Feast",
+                  "Redis + Snowflake",
+                  "Open-source feature serving"
+                ],
+                [
+                  "Hopsworks",
+                  "RonDB + Apache Hudi",
+                  "End-to-end platform with UI"
+                ],
+                [
+                  "Custom Store",
+                  "Cassandra + Parquet",
+                  "Tailored high-scale pipelines"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from feast import FeatureStore\nimport pandas as pd\n\nstore = FeatureStore(repo_path=\".\")\nentities = pd.DataFrame({\n    \"driver_id\": [1001, 1002],\n    \"timestamp\": pd.to_datetime([\"2025-01-01\", \"2025-01-02\"])\n})\ntraining_data = store.get_historical_features(\n    entity_df=entities,\n    features=[\"driver_stats:trips_completed\"]\n).to_df()"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Performing standard relational joins instead of as-of point-in-time joins causes target leakage by joining future feature updates to historical observation events."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is point-in-time correctness critical in feature stores?",
+                  "a": "It ensures historical training datasets only use feature values that were observable before the entity event timestamp, avoiding leakage."
+                },
+                {
+                  "q": "What causes training-serving skew in operational machine learning?",
+                  "a": "Discrepancies in transformation logic or stale features served online compared to features extracted offline for training."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Unstructured Data and Chunking Strategies",
+          "short": "Unstructured Processing",
+          "keywords": "parsing, tokenization, semantic chunking",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Unstructured Data and Chunking Strategies"
+            },
+            {
+              "type": "text",
+              "text": "Unstructured data ingestion transforms raw text, PDFs, and HTML into structured segments suitable for embedding and retrieval. Effective chunking balances semantic coherence against model context limits, ensuring that vector distance accurately reflects document relevance during downstream similarity search."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Document Parsing",
+                  "text": "Extracts raw text, tables, and hierarchical metadata while stripping layout artifacts from PDF, DOCX, and HTML sources."
+                },
+                {
+                  "label": "Recursive Chunking",
+                  "text": "Splits text by hierarchical separators such as double newlines, single newlines, and spaces until target size is reached."
+                },
+                {
+                  "label": "Semantic Chunking",
+                  "text": "Computes adjacent sentence embedding distances to place boundaries where semantic topic shifts cross a threshold."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Chunk Boundary",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "Fixed-size Token",
+                  "Exact token counts",
+                  "Fast but splits sentences"
+                ],
+                [
+                  "Recursive Character",
+                  "Paragraph and sentence",
+                  "Balanced context and speed"
+                ],
+                [
+                  "Semantic Boundary",
+                  "Cosine distance drop",
+                  "High quality but slow parsing"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from langchain_text_splitters import (\n    RecursiveCharacterTextSplitter\n)\n\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=512,\n    chunk_overlap=64,\n    separators=[\"\\n\\n\", \"\\n\", \". \", \" \"]\n)\nchunks = splitter.split_text(raw_document_text)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Always preserve parent document metadata and section headers inside chunk metadata dictionaries to allow hybrid filtering during retrieval."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is chunk overlap necessary when splitting documents?",
+                  "a": "Overlap prevents loss of semantic context when critical facts cross the boundary between two adjacent text segments."
+                },
+                {
+                  "q": "When should semantic chunking be preferred over recursive splitting?",
+                  "a": "When documents contain dense, fluctuating topics where fixed-size boundaries group unrelated propositions into a single chunk."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Scalable Embedding Generation Pipelines",
+          "short": "Embedding Pipelines",
+          "keywords": "batch inference, Ray, workers, backoff",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Scalable Embedding Generation Pipelines"
+            },
+            {
+              "type": "text",
+              "text": "Embedding generation pipelines convert text chunks into dense vectors at scale using distributed inference engines. Managing hardware utilization, token batching, and remote endpoint rate limits requires asynchronous workers, bounded thread pools, and resilient retry logic with exponential backoff."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Distributed Ray Actors",
+                  "text": "Stateful worker actors load model weights once into GPU memory to amortize initialization cost over millions of records."
+                },
+                {
+                  "label": "Dynamic Batching",
+                  "text": "Groups incoming strings into batches of similar token lengths to maximize tensor parallelism and eliminate wasted padding."
+                },
+                {
+                  "label": "Backpressure Control",
+                  "text": "Limits queue depths between ingestion sources and GPU pools to prevent memory exhaustion when parsing outpaces encoding."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Execution Model",
+                "Throughput Bottleneck",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "Remote API Calls",
+                  "HTTP latency and rate limits",
+                  "Worker starvation"
+                ],
+                [
+                  "Local Ray GPU Pool",
+                  "GPU VRAM capacity",
+                  "Out-of-memory crashes"
+                ],
+                [
+                  "Spark UDFs",
+                  "Python worker serialization",
+                  "JVM-Python IPC stalls"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import ray\n\n@ray.remote(num_gpus=1)\nclass BatchEmbedder:\n    def __init__(self):\n        from sentence_transformers import SentenceTransformer\n        self.model = SentenceTransformer(\"MODEL_NAME\")\n\n    def embed(self, texts: list[str]):\n        return self.model.encode(texts, batch_size=64)"
+            },
+            {
+              "type": "callout",
+              "label": "Production Tip",
+              "text": "Sort input text chunks by token length prior to distributed inference to prevent stragglers caused by severe sequence length variance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does dynamic batching reduce GPU inference latency?",
+                  "a": "It minimizes padding tokens across sequences in a batch, maximizing parallel matrix computations on actual content."
+                },
+                {
+                  "q": "What strategy handles API rate limit throttling during backfills?",
+                  "a": "Asynchronous workers paired with exponential backoff and randomized jitter to prevent thundering herd conditions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vector Database Storage and Indexing",
+          "short": "Vector Database Systems",
+          "keywords": "HNSW, IVFFlat, Milvus, Qdrant, pgvector",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Vector Database Storage and Indexing"
+            },
+            {
+              "type": "text",
+              "text": "Vector databases store dense embedding arrays and provide sub-second approximate nearest neighbor (ANN) retrieval over millions of records. Index selection governs the fundamental trade-off between search recall accuracy, query latency, index build time, and operational memory footprint."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "HNSW",
+                  "text": "Hierarchical Navigable Small World graphs offer high recall and rapid queries but require significant RAM overhead."
+                },
+                {
+                  "label": "IVFFlat",
+                  "text": "Inverted file index partitions space into Voronoi cells; delivers fast build times and low RAM but lower recall."
+                },
+                {
+                  "label": "Quantization",
+                  "text": "Scalar and product quantization compress vectors by 70 to 90 percent, trading minimal precision for massive RAM savings."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Vector Engine",
+                "Index Types",
+                "Primary Strength"
+              ],
+              "rows": [
+                [
+                  "Qdrant",
+                  "HNSW, Quantized",
+                  "Payload filtering and Rust speed"
+                ],
+                [
+                  "Milvus",
+                  "HNSW, IVF, DiskANN",
+                  "Distributed multi-million scale"
+                ],
+                [
+                  "pgvector",
+                  "HNSW, IVFFlat",
+                  "ACID joins within PostgreSQL"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE EXTENSION IF NOT EXISTS vector;\n\nCREATE TABLE documents (\n    id BIGSERIAL PRIMARY KEY,\n    content TEXT NOT NULL,\n    embedding vector(1536)\n);\n\nCREATE INDEX ON documents \nUSING hnsw (embedding vector_cosine_ops)\nWITH (m = 16, ef_construction = 64);"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running queries without warming HNSW graphs into memory causes severe IO latency spikes as random graph node walks hit disk storage."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the trade-off between HNSW and IVFFlat?",
+                  "a": "HNSW delivers higher recall and lower search latency at the cost of high memory usage and longer index build times."
+                },
+                {
+                  "q": "How does product quantization reduce vector store memory?",
+                  "a": "It splits high-dimensional vectors into sub-vectors and quantizes each into discrete centroids, saving significant bytes per row."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Real-Time RAG Retrieval Architectures",
+          "short": "Production RAG Pipelines",
+          "keywords": "hybrid search, reranking, monitoring",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Real-Time RAG Retrieval Architectures"
+            },
+            {
+              "type": "text",
+              "text": "Real-time Retrieval-Augmented Generation (RAG) pipelines combine sparse lexical matching and dense semantic retrieval to maximize grounding accuracy. Retrieved candidates undergo cross-encoder reranking and contextual filtering before injection into generative model context windows."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Hybrid Search",
+                  "text": "Combines BM25 keyword matching for exact terms with dense vector similarity to capture overall conceptual intent."
+                },
+                {
+                  "label": "Reciprocal Rank Fusion",
+                  "text": "Standardizes and merges disparate score distributions from keyword and vector retrieval paths without manual tuning."
+                },
+                {
+                  "label": "Cross-Encoder Rerank",
+                  "text": "Scores query-document pairs jointly to output high-precision relevance scores on top candidate chunks."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Retrieval Stage",
+                "Target Count",
+                "Latency Budget"
+              ],
+              "rows": [
+                [
+                  "Vector + BM25",
+                  "Top 50 to 100 candidates",
+                  "10 to 30 ms"
+                ],
+                [
+                  "Reranker Model",
+                  "Top 5 to 10 candidates",
+                  "50 to 150 ms"
+                ],
+                [
+                  "LLM Generation",
+                  "Single ground response",
+                  "500 to 2000 ms"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sentence_transformers import CrossEncoder\n\nreranker = CrossEncoder(\"MODEL_NAME\")\nquery = \"How does backpressure work?\"\nretrieved_docs = [\"Doc A content\", \"Doc B content\"]\n\npairs = [[query, doc] for doc in retrieved_docs]\nscores = reranker.predict(pairs)\nranked = sorted(zip(retrieved_docs, scores), key=lambda x: -x[1])"
+            },
+            {
+              "type": "callout",
+              "label": "Monitoring Tip",
+              "text": "Track context relevance, answer groundedness, and retrieval latency metrics continuously to identify embedding drift and context poisoning."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why combine BM25 keyword search with dense vector retrieval?",
+                  "a": "Vector search often misses exact alphanumeric codes, SKU numbers, or rare entities that BM25 matches with exact token frequency."
+                },
+                {
+                  "q": "What role does a cross-encoder play in RAG pipelines?",
+                  "a": "It applies full cross-attention across query and document tokens to rerank candidates with higher accuracy than bi-encoders."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "AI Data Engineering Roadmap",
+  "slug": "ai-data-engineering",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Automated SQL ETL for Analytics",
+      "level": "Beginner",
+      "build": "Extract Postgres transaction data, run SQL transformations, and load aggregated metrics into DuckDB.",
+      "skills": "Python, SQL, DuckDB, Pandas, ETL fundamentals"
+    },
+    {
+      "name": "Incremental Lakehouse with Delta Lake",
+      "level": "Intermediate",
+      "build": "Ingest CDC JSON logs, apply ACID merges to Delta tables, and optimize file layouts with compaction.",
+      "skills": "Delta Lake, PySpark, Lakehouse architecture, CDC"
+    },
+    {
+      "name": "RAG Vector Ingestion Pipeline",
+      "level": "Intermediate",
+      "build": "Chunk technical docs, compute vector embeddings using batch APIs, and upsert records into Qdrant.",
+      "skills": "Embeddings, Qdrant, Text Chunking, Python, Vector DBs"
+    },
+    {
+      "name": "Real-Time Streaming Feature Store",
+      "level": "Advanced",
+      "build": "Consume Kafka events, compute rolling aggregations, and sync online features to Redis and Feast.",
+      "skills": "Apache Kafka, Feast, Redis, Feature Engineering, Streaming"
+    },
+    {
+      "name": "End-to-End Multimodal AI Lakehouse",
+      "level": "Advanced",
+      "build": "Stream audio and text data, orchestrate Ray embedding jobs, and sync vectors with Delta Lake.",
+      "skills": "Ray, Delta Lake, Milvus, Orchestration, Distributed Compute"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "SQL Window Functions for ML Features",
+      "lang": "sql",
+      "code": "SELECT user_id, event_time,\n  AVG(amount) OVER (PARTITION BY user_id\n    ORDER BY event_time\n    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS rolling_avg\nFROM user_transactions;"
+    },
+    {
+      "heading": "PySpark Delta Lake Upsert Pattern",
+      "lang": "python",
+      "code": "from delta.tables import DeltaTable\ntarget = DeltaTable.forPath(spark, \"/data/users\")\ntarget.alias(\"t\").merge(\n    source.alias(\"s\"), \"t.id = s.id\"\n).whenMatchedUpdateAll().whenNotMatchedInsertAll().execute()"
+    },
+    {
+      "heading": "Batch Text Embeddings Pipeline",
+      "lang": "python",
+      "code": "from sentence_transformers import SentenceTransformer\nmodel = SentenceTransformer(\"MODEL_NAME\")\ntexts = [\"user query\", \"doc passage\"]\nvectors = model.encode(texts, batch_size=32,\n                       normalize_embeddings=True)"
+    },
+    {
+      "heading": "Streaming Kafka Consumer Loop",
+      "lang": "python",
+      "code": "from confluent_kafka import Consumer\nconf = {\"bootstrap.servers\": \"localhost:9092\", \"group.id\": \"g1\"}\nc = Consumer(conf)\nc.subscribe([\"telemetry\"])\nmsg = c.poll(1.0)\nif msg and not msg.error(): process(msg.value())"
+    },
+    {
+      "heading": "Feast Feature View Definition",
+      "lang": "python",
+      "code": "from feast import Field, FeatureView, Source\nfrom feast.types import Float32\nview = FeatureView(\n    name=\"user_stats\", source=Source(name=\"batch_source\"),\n    schema=[Field(name=\"ctr\", dtype=Float32)]\n)"
+    }
+  ]
+}
