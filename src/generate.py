@@ -87,10 +87,82 @@ def _parse_json_response(raw: str) -> dict:
     return json.loads(text)
 
 
+OSS_GITHUB_MODELS = (
+    "meta/llama-3.3-70b-instruct",
+    "meta/meta-llama-3.1-405b-instruct",
+    "deepseek/deepseek-v3",
+    "mistral-ai/mistral-large-2411",
+)
+OSS_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-70b-versatile")
+
+
+def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt: str, temperature: float) -> dict:
+    """Call an OpenAI-compatible open-source inference endpoint expecting JSON."""
+    skip: set[str] = set()
+    last = "no open-source model tried"
+    for wait in (0, 15, 45):
+        if wait:
+            time.sleep(wait)
+        for model in models:
+            if model in skip:
+                continue
+            payload = json.dumps({
+                "model": model,
+                "messages": [
+                    {"role": "system", "content": "You are a senior Data & AI technical author. Return strictly valid JSON with no markdown fences."},
+                    {"role": "user", "content": prompt},
+                ],
+                "temperature": temperature,
+                "response_format": {"type": "json_object"},
+                "max_tokens": 16384,
+            }).encode()
+            req = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=240) as resp:
+                    data = json.load(resp)
+                content = data["choices"][0]["message"]["content"]
+                return _parse_json_response(content)
+            except urllib.error.HTTPError as exc:
+                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                if exc.code in (401, 403):
+                    raise RuntimeError(last) from exc
+                if exc.code in (400, 404):
+                    skip.add(model)
+            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
+                last = f"{model}: {type(exc).__name__}: {exc}"
+            print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
+    raise RuntimeError(f"Open-source LLM failed: {last}")
+
+
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
+    """Generate structured JSON using free open-source models (GitHub Models / Groq) or Gemini fallback."""
+    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
+    if gh_token:
+        return _call_openai_compat(
+            "https://models.github.ai/inference/chat/completions",
+            gh_token,
+            OSS_GITHUB_MODELS,
+            prompt,
+            temperature,
+        )
+
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        return _call_openai_compat(
+            "https://api.groq.com/openai/v1/chat/completions",
+            groq_key,
+            OSS_GROQ_MODELS,
+            prompt,
+            temperature,
+        )
+
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("GEMINI_API_KEY is not set")
+        raise RuntimeError("Set GITHUB_TOKEN (for GitHub Models), GROQ_API_KEY, or GEMINI_API_KEY")
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
