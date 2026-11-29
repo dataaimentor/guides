@@ -73,6 +73,8 @@ class PipelineTest(unittest.TestCase):
     def test_caption_limits(self):
         caption = generate.caption_for(SAMPLE, {"hashtags": ["a", "b", "c", "d", "e", "f", "g"]})
         self.assertEqual(caption.count("#"), 5)
+        self.assertIn("Comment '", caption)
+        self.assertIn("PDF study guide right to your DMs", caption)
         self.assertLessEqual(len(caption), 2200)
 
     def test_rejects_broken_python_and_long_pages(self):
@@ -107,6 +109,8 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(len(spec["beats"]), 5)
         self.assertEqual(spec["beats"][-1]["type"], "cta_card")
         self.assertIn("Data A.I. Mentor", spec["beats"][-1]["narration"])
+        self.assertIn("Comment", spec["beats"][-1]["narration"])
+        self.assertIn("direct message you the full study guide PDF", spec["beats"][-1]["narration"])
         with tempfile.TemporaryDirectory() as tmp:
             wav, timings = reel_audio.build_audio_track(spec["beats"], Path(tmp), use_tts=False)
             self.assertTrue(wav.exists())

@@ -22,10 +22,31 @@ OUT = ROOT / "output"
 THEMES = ("royal_indigo", "terracotta_cream", "midnight_cyan", "emerald_paper")
 
 
+def derive_keyword(topic: dict) -> str:
+    """Derive a punchy, easy-to-type trigger keyword for comment automation."""
+    if topic.get("keyword"):
+        return topic["keyword"].upper().strip()
+    slug = (topic.get("slug") or "").lower()
+    if "agent" in slug:
+        return "AGENT"
+    if "data" in slug or "pipeline" in slug:
+        return "DATA"
+    if "rag" in slug or "vector" in slug:
+        return "RAG"
+    if "sql" in slug:
+        return "SQL"
+    if "mcp" in slug or "tool" in slug:
+        return "TOOLS"
+    if "llm" in slug or "genai" in slug:
+        return "AI"
+    return "ROADMAP"
+
+
 def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
     """Build a pure Data & AI 5-scene storyboard matching instagram-reels-engine."""
     title = topic.get("title", "AI Engineering Roadmap")
     slug = topic.get("slug", "ai-engineering")
+    keyword = derive_keyword(topic)
     scope = topic.get("scope", "Python, APIs, LLM apps, RAG, agents, evaluation and deployment")
     parts = [p.strip() for p in scope.split(",") if p.strip()]
     p1 = parts[0] if len(parts) > 0 else "Python & APIs"
@@ -112,17 +133,18 @@ def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
         {
             "type": "cta_card",
             "pose": "celebrate",
-            "headline": "MASTER DATA & AI.",
-            "accent_headline": "DAILY BREAKDOWNS.",
-            "narration": "Follow Data A.I. Mentor and save this guide for your Data and AI engineering roadmap!",
-            "subtitle": "FULL 20-PAGE GUIDE IN THIS POST",
+            "headline": "GET THE 20-PAGE PDF",
+            "accent_headline": f"COMMENT '{keyword}'.",
+            "narration": f"Want the complete 20-page guide? Comment {keyword} below and I will direct message you the full study guide PDF right now! Follow Data A.I. Mentor for more.",
+            "subtitle": "INSTANT DIRECT MESSAGE AUTOMATION",
             "footer": "DATA AI MENTOR · @DATAAIMENTOR",
-            "cta_title": "Follow @dataaimentor",
-            "cta_button": "FOLLOW @DATAAIMENTOR ->",
+            "cta_title": f'Comment "{keyword}" Below',
+            "cta_sub": "I will automatically DM you the complete 20-page guide PDF!",
+            "cta_button": f'COMMENT "{keyword}" ->',
             "takeaways": [
-                f"Lock down {p1} and strict data contracts first",
-                f"Combine {p2} with {p3} for grounded accuracy",
-                f"Gate every release with automated {p4}",
+                f"Comment '{keyword}' on this Reel right now",
+                "Get the 20-page PDF guide sent straight to your DMs",
+                "Save this reel and follow @dataaimentor",
             ],
         },
     ]

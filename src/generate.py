@@ -379,16 +379,37 @@ def generate_spec(topic: dict) -> dict:
 
 # ---------------------------------------------------------------- caption and files
 
+def derive_keyword(topic: dict) -> str:
+    if topic.get("keyword"):
+        return topic["keyword"].upper().strip()
+    slug = (topic.get("slug") or "").lower()
+    if "agent" in slug:
+        return "AGENT"
+    if "data" in slug or "pipeline" in slug:
+        return "DATA"
+    if "rag" in slug or "vector" in slug:
+        return "RAG"
+    if "sql" in slug:
+        return "SQL"
+    if "mcp" in slug or "tool" in slug:
+        return "TOOLS"
+    if "llm" in slug or "genai" in slug:
+        return "AI"
+    return "ROADMAP"
+
+
 def caption_for(spec: dict, topic: dict) -> str:
+    keyword = derive_keyword(topic)
     sections = [s["short"] for p in spec["phases"] for s in p["sections"]]
     hours = sum(render.phase_hours(p) for p in spec["phases"])
     tags = [re.sub(r"[^A-Za-z0-9]", "", t) for t in topic.get("hashtags", [])]
     tags = [f"#{t}" for t in tags if t][:MAX_HASHTAGS]
     body = "\n".join(f"{i}. {name}" for i, name in enumerate(sections, 1))
-    caption = (f"{spec['title']} ({spec['edition']})\n\n{spec['description']}\n\n"
+    caption = (f"💬 Comment '{keyword}' below and I'll send you the complete 20-page {spec['title']} PDF study guide right to your DMs!\n\n"
+               f"{spec['title']} ({spec['edition']})\n\n{spec['description']}\n\n"
                f"Inside: 13 topics, 5 projects, about {hours} study hours\n\n{body}\n\n"
-               f"Save it for quick revision and follow {render.HANDLE} for the next guide.\n"
-               f"Which section should we go deeper on? Tell us in the comments.\n\n{' '.join(tags)}")
+               f"📥 Comment '{keyword}' to get the free PDF sent to your direct messages!\n"
+               f"Save it for quick revision and follow {render.HANDLE} for daily Data & AI guides.\n\n{' '.join(tags)}")
     need(len(caption) <= 2200, "caption exceeds Instagram's 2,200 character limit")
     return caption
 
