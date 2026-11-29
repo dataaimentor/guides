@@ -397,6 +397,91 @@
   .pipe-title { font-size: 26px; font-weight: 700; color: var(--ink); }
   .pipe-detail { font-size: 20px; color: var(--muted); margin-top: 3px; }
 
+  /* Sticker pills & creative scenes: Myth vs Fact + Stat Spotlight */
+  .sticker-row {
+    display: flex;
+    gap: 14px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sticker-pill {
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--ink);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  }
+  .myth-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .myth-card {
+    background: var(--card);
+    border: 3px solid var(--border);
+    border-radius: 26px;
+    padding: 32px 34px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.09);
+  }
+  .myth-card.bad { border-color: #EF4444; background: #FEF2F2; }
+  .myth-card.good { border-color: #10B981; background: #ECFDF5; }
+  .myth-badge {
+    display: inline-block;
+    font-family: 'JetBrainsMono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .myth-card.bad .myth-badge { background: #FEE2E2; color: #B91C1C; }
+  .myth-card.good .myth-badge { background: #D1FAE5; color: #047857; }
+  .myth-text { font-size: 30px; font-weight: 700; color: #111827; line-height: 1.3; }
+  .myth-sub { font-size: 21px; color: #4B5563; margin-top: 10px; line-height: 1.35; }
+  .stat-wrap {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 22px;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 2.5px solid var(--border);
+    border-radius: 24px;
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.07);
+  }
+  .stat-card.active { border-color: var(--accent); transform: scale(1.03); }
+  .stat-emoji { font-size: 46px; margin-bottom: 10px; }
+  .stat-val { font-family: 'SpaceGrotesk', sans-serif; font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1.05; }
+  .stat-label { font-size: 20px; font-weight: 700; color: var(--ink); margin-top: 8px; }
+  .insight-banner {
+    background: var(--secondary-bg);
+    border: 2px solid var(--accent);
+    border-radius: 20px;
+    padding: 22px 28px;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: center;
+  }
+
   /* Same Big Logo Closing & Follow CTA as instagram-reels-engine */
   .cta-wrap {
     width: 100%;
@@ -658,12 +743,46 @@
       </div>
       <div class="intro-rule"></div>
       <div class="intro-sub">EXPLAINED IN 30 SECONDS</div>
+      <div class="sticker-row">
+        <span class="sticker-pill">🔥 20-PAGE PDF</span>
+        <span class="sticker-pill">🤖 REAL CODE</span>
+        <span class="sticker-pill">⚡ COMMENT TO GET</span>
+      </div>
     `;
   };
 
   function buildBeatMarkup(beat) {
     const stage = document.getElementById('stage');
-    if (beat.type === 'concept_cards') {
+    if (beat.type === 'myth_vs_fact') {
+      stage.innerHTML = `
+        <div class="myth-wrap">
+          <div class="myth-card bad" id="mythBad">
+            <div class="myth-badge">🚫 COMMON MYTH</div>
+            <div class="myth-text">${esc(beat.myth || '')}</div>
+            <div class="myth-sub">${esc(beat.myth_detail || '')}</div>
+          </div>
+          <div class="myth-card good" id="mythGood">
+            <div class="myth-badge">✅ PRODUCTION REALITY</div>
+            <div class="myth-text">${esc(beat.fact || '')}</div>
+            <div class="myth-sub">${esc(beat.fact_detail || '')}</div>
+          </div>
+        </div>
+      `;
+    } else if (beat.type === 'stat_spotlight') {
+      const stats = (beat.stats || []).slice(0, 4);
+      stage.innerHTML = `
+        <div class="stat-wrap">
+          <div class="stat-grid">${stats.map((s, i) => `
+            <div class="stat-card" id="stat-card-${i}">
+              <div class="stat-emoji">${esc(s.emoji || '🚀')}</div>
+              <div class="stat-val">${esc(s.value)}</div>
+              <div class="stat-label">${esc(s.label)}</div>
+            </div>
+          `).join('')}</div>
+          ${beat.insight ? `<div class="insight-banner">💡 ${esc(beat.insight)}</div>` : ''}
+        </div>
+      `;
+    } else if (beat.type === 'concept_cards') {
       const cards = (beat.cards || []).slice(0, 3);
       stage.innerHTML = `<div class="concept-wrap">${cards.map((c, i) => `
         <div class="concept-card" id="concept-card-${i}">
@@ -811,7 +930,22 @@
       avatarEl.innerHTML = renderCharacterSVG(beat.pose || 'point', mouthCycle, blink, bobY, headTilt);
     }
 
-    if (beat.type === 'concept_cards') {
+    if (beat.type === 'myth_vs_fact') {
+      const bad = document.getElementById('mythBad');
+      const good = document.getElementById('mythGood');
+      if (bad) bad.style.opacity = 0.25 + 0.75 * easeOutCubic(localT / 0.25);
+      if (good) good.style.opacity = 0.2 + 0.8 * easeOutCubic((localT - 0.35) / 0.30);
+    } else if (beat.type === 'stat_spotlight') {
+      const stats = (beat.stats || []).slice(0, 4);
+      const activeIdx = Math.min(stats.length - 1, Math.floor(p * stats.length));
+      stats.forEach((_, i) => {
+        const el = document.getElementById(`stat-card-${i}`);
+        if (!el) return;
+        const se = easeOutCubic((localT - i * 0.09) / 0.22);
+        el.style.opacity = 0.25 + 0.75 * se;
+        el.classList.toggle('active', i === activeIdx);
+      });
+    } else if (beat.type === 'concept_cards') {
       const cards = (beat.cards || []).slice(0, 3);
       const activeIdx = Math.min(cards.length - 1, Math.floor(p * cards.length));
       cards.forEach((_, i) => {
