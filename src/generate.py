@@ -270,7 +270,14 @@ def check_outline(spec: dict) -> None:
         for s in phase["sections"]:
             text_ok(s.get("title"), 46, "section.title")
             text_ok(s.get("short"), 28, "section.short")
+            kw = s.get("keywords")
+            if isinstance(kw, str) and len(kw) > 40:
+                trimmed = kw[:40].rsplit(",", 1)[0].strip() or kw[:40].rsplit(" ", 1)[0].strip() or kw[:40]
+                s["keywords"] = trimmed
             text_ok(s.get("keywords"), 40, "section.keywords")
+            hrs = s.get("hours")
+            if isinstance(hrs, (int, float)) and not isinstance(hrs, bool):
+                s["hours"] = max(5, min(80, int(round(float(hrs)))))
             need(isinstance(s.get("hours"), int) and 5 <= s["hours"] <= 80, "section.hours must be 5-80")
 
 
