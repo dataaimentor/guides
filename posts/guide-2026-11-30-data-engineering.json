@@ -1,0 +1,1170 @@
+{
+  "tagline": "Master Modern Data Systems from Ingestion to Production",
+  "description": "A complete journey through building resilient data pipelines, scalable storage layers, automated orchestration, and production quality frameworks.",
+  "key_terms": [
+    [
+      "Idempotency",
+      "Producing the same result regardless of execution count"
+    ],
+    [
+      "Data Lakehouse",
+      "Storage combining lake flexibility with warehouse ACID rules"
+    ],
+    [
+      "Change Data Capture",
+      "Streaming database row alterations to downstream consumers"
+    ],
+    [
+      "Backpressure",
+      "System throttling intake when processing buffers saturate"
+    ],
+    [
+      "Data Lineage",
+      "Tracking the lifecycle and origin of data transformations"
+    ],
+    [
+      "SLA and SLO",
+      "Service commitments and operational reliability targets"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic proficiency in Python programming and standard library modules.",
+      "Foundational knowledge of relational databases and SQL queries.",
+      "Familiarity with command line environments and version control."
+    ],
+    "outcomes": [
+      "Architect resilient batch and streaming pipelines handling high volume data.",
+      "Implement lakehouse table formats with ACID guarantees and time travel.",
+      "Deploy automated DAG orchestration with robust data quality checks.",
+      "Optimize compute cost, query latency, and infrastructure reliability."
+    ],
+    "how_to": [
+      "Follow hands-on lab exercises building real local pipelines before cloud rollout.",
+      "Analyze failure modes and implement replay strategies for broken ingestion jobs.",
+      "Benchmark query execution plans and partition layouts against realistic data."
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core foundations of SQL, Python, modeling, and storage",
+      "milestone": "Build your first batch ETL pipeline querying a relational database",
+      "sections": [
+        {
+          "title": "SQL and Relational Database Foundations",
+          "short": "Relational modeling and SQL",
+          "keywords": "PostgreSQL, DDL, DML, Indexes, Joins",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "SQL and Relational Database Foundations"
+            },
+            {
+              "type": "text",
+              "text": "Relational databases provide ACID transactions and structured schemas for operational workloads. In data engineering, SQL serves as the foundational interface for data extraction, schema definition, and transformation logic. Understanding query execution plans and index structures is essential to avoid I/O bottlenecks."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "B-Tree Indexes",
+                  "text": "Default index type; optimizes equality and range queries on high-cardinality columns via balanced trees."
+                },
+                {
+                  "label": "Execution Engine",
+                  "text": "Query planner chooses between nested loop, hash join, and merge join based on table size and statistics."
+                },
+                {
+                  "label": "Write Amplification",
+                  "text": "Every additional index degrades DML write throughput because index trees must be updated synchronously."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Join Type",
+                "Best Use Case",
+                "Memory Requirement"
+              ],
+              "rows": [
+                [
+                  "Nested Loop",
+                  "Small outer table with indexed inner table",
+                  "Low CPU cache"
+                ],
+                [
+                  "Hash Join",
+                  "Large unsorted tables with equality join",
+                  "High work_mem"
+                ],
+                [
+                  "Merge Join",
+                  "Pre-sorted inputs on equality condition",
+                  "Moderate temp space"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE INDEX idx_orders_date_cust ON orders (order_date, customer_id);\n\nEXPLAIN ANALYZE\nSELECT customer_id, COUNT(*) AS total_orders\nFROM orders\nWHERE order_date >= CURRENT_DATE - INTERVAL '30 days'\nGROUP BY customer_id;"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Neglecting foreign key indexes causes full table scans during parent-table deletes and slow nested loop joins during analytical aggregations."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does a hash join spill to disk?",
+                  "a": "When the build table hash table exceeds available work_mem, PostgreSQL writes partitions to temporary disk files, adding latency."
+                },
+                {
+                  "q": "What is the difference between WHERE and HAVING?",
+                  "a": "WHERE filters rows before aggregation occurs; HAVING filters grouped record aggregates produced by GROUP BY."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Python for Data Engineering and APIs",
+          "short": "Python ETL fundamentals",
+          "keywords": "Requests, Pydantic, Pandas, JSON, CSV",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Python for Data Engineering and APIs"
+            },
+            {
+              "type": "text",
+              "text": "Python bridges external interfaces and internal processing systems. Data engineers use Python for REST API ingestion, payload validation, and intermediate batch processing. Reliable pipelines isolate I/O boundaries, enforce strict typing schemas, and process streamed records without blowing memory limits."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Type Validation",
+                  "text": "Pydantic enforces strict parsing, casting strings to typed dates or floats at the ingestion boundary."
+                },
+                {
+                  "label": "Memory Management",
+                  "text": "Using generators and chunked responses prevents loading massive JSON payloads entirely into RAM."
+                },
+                {
+                  "label": "Rate Limiting",
+                  "text": "External APIs require exponential backoff with jitter to handle HTTP 429 and transient 5xx responses."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Primary Role",
+                "Limitation"
+              ],
+              "rows": [
+                [
+                  "Requests",
+                  "HTTP network calls with retry adapters",
+                  "Synchronous blocking I/O"
+                ],
+                [
+                  "Pydantic",
+                  "Runtime data contract validation",
+                  "CPU serialization overhead"
+                ],
+                [
+                  "Pandas",
+                  "In-memory tabular manipulation",
+                  "Single-core memory bound"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import requests\nfrom pydantic import BaseModel, PositiveInt\n\nclass Order(BaseModel):\n    order_id: PositiveInt\n    customer_id: int\n    amount: float\n\nres = requests.get('https://api.example.com/orders', timeout=10)\norders = [Order(**item) for item in res.json()]"
+            },
+            {
+              "type": "callout",
+              "label": "Production Gotcha",
+              "text": "Never call requests.get without an explicit timeout; hanging sockets lock worker threads indefinitely under network partition."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do you read a 50GB CSV file using Pandas without an OOM error?",
+                  "a": "Use the chunksize parameter in pandas.read_csv to process records sequentially as an iterator instead of loading all at once."
+                },
+                {
+                  "q": "What is the key advantage of Pydantic over standard Python dicts?",
+                  "a": "Pydantic performs deterministic schema parsing, validates types at runtime, and surfaces malformed payloads immediately."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Modeling: Normalized to Star Schema",
+          "short": "Dimensional modeling basics",
+          "keywords": "Kimball, Star Schema, 3NF, OLAP, DWH",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Modeling: Normalized to Star Schema"
+            },
+            {
+              "type": "text",
+              "text": "Operational databases favor Third Normal Form to minimize redundancy and prevent write anomalies. Analytical data warehouses adopt Kimball star schemas, prioritizing denormalized read-heavy aggregation speed, intuitive business navigation, and predictable join paths between facts and dimensions."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Fact Tables",
+                  "text": "Contain numeric metrics and foreign keys; structured at an explicit grain such as one row per receipt line item."
+                },
+                {
+                  "label": "Dimension Tables",
+                  "text": "Contain descriptive context and attributes; provide filtering and grouping criteria for analytical slice-and-dice."
+                },
+                {
+                  "label": "SCD Type 2",
+                  "text": "Tracks historical attribute evolution by adding new rows with start_date, end_date, and current flags."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Primary Goal",
+                "Join Complexity"
+              ],
+              "rows": [
+                [
+                  "3NF (OLTP)",
+                  "Eliminate redundancy and anomalies",
+                  "High, requires deep multi-table joins"
+                ],
+                [
+                  "Star Schema",
+                  "Fast analytics and simple queries",
+                  "Low, single-hop joins to fact"
+                ],
+                [
+                  "Snowflake",
+                  "Partially normalized dimensions",
+                  "Moderate, multi-level dimension joins"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE dim_customer (\n    customer_sk BIGINT PRIMARY KEY,\n    customer_id INT NOT NULL,\n    email VARCHAR(255),\n    valid_from TIMESTAMP NOT NULL,\n    valid_to TIMESTAMP,\n    is_current BOOLEAN NOT NULL\n);"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Always generate surrogate keys for dimensions to isolate analytical joins from source operational primary key mutations and reuse."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the defining rule of Kimball dimensional modeling?",
+                  "a": "Declare the grain of the fact table before choosing dimensions and facts to ensure metrics remain mathematically consistent."
+                },
+                {
+                  "q": "Why avoid snowflaking dimensions in modern warehouses?",
+                  "a": "Snowflaking adds query complexity and extra joins that degrade performance, while storage savings are negligible."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cloud Object Storage and File Formats",
+          "short": "Parquet and object storage",
+          "keywords": "S3, Parquet, Avro, Snappy, Partitions",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Cloud Object Storage and File Formats"
+            },
+            {
+              "type": "text",
+              "text": "Cloud object storage serves as the physical substrate of modern data lakes. Selecting the right serialization format dictates scan costs and query latency. Analytical engines utilize columnar storage to minimize data transfer, whereas row-oriented formats excel at append-heavy ingest logs."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Parquet",
+                  "text": "Columnar format with dictionary encoding and min/max statistics; allows projection and predicate pushdown."
+                },
+                {
+                  "label": "Avro",
+                  "text": "Row-based binary format embedding schema with data; optimal for Kafka pipelines and write-heavy workloads."
+                },
+                {
+                  "label": "Hive Partitioning",
+                  "text": "Directory layout by key values enabling query engines to prune irrelevant object paths before scanning."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Orientation",
+                "Primary Strength"
+              ],
+              "rows": [
+                [
+                  "Apache Parquet",
+                  "Columnar",
+                  "Analytical read speed and high compression ratio"
+                ],
+                [
+                  "Apache Avro",
+                  "Row-based",
+                  "Schema evolution and fast record append"
+                ],
+                [
+                  "ORC",
+                  "Columnar",
+                  "Optimized ACID transactional access in Hive engines"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pyarrow.parquet as pq\n\ntable = pq.read_table(\n    's3://bucket/data/',\n    columns=['user_id', 'total_cents'],\n    filters=[('country', '=', 'US')]\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Architecture Flaw",
+              "text": "Over-partitioning generates thousands of kilobyte-sized files, causing API rate limits and severe engine query planning latency."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is predicate pushdown in Parquet?",
+                  "a": "Engine inspects file metadata min/max statistics to skip reading entire row groups without decompressing page bytes."
+                },
+                {
+                  "q": "What is the recommended target file size in object storage?",
+                  "a": "Target 128MB to 512MB per file to balance parallel read distribution against metadata and open-file overhead."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Scalable transformation, orchestration, and lakehouses",
+      "milestone": "Deploy scheduled transformation DAGs on lakehouse storage engines",
+      "sections": [
+        {
+          "title": "Distributed Processing with Apache Spark",
+          "short": "Spark distributed compute",
+          "keywords": "PySpark, RDD, DataFrames, Catalyst",
+          "hours": 35,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Apache Spark is a unified distributed compute engine that executes data pipelines across clustered worker nodes. Spark loads datasets into memory via resilient distributed abstractions, planning operations as directed acyclic graphs before running them through the Catalyst optimizer and Tungsten execution engine."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Lazy Evaluation",
+                  "text": "Transformations record graph lineage without execution until an action forces physical plan compilation and compute."
+                },
+                {
+                  "label": "Narrow vs Wide",
+                  "text": "Narrow operations execute within one partition, while wide operations require expensive cluster-wide data shuffles."
+                },
+                {
+                  "label": "Catalyst Optimizer",
+                  "text": "Catalyst inspects DataFrame logic to perform predicate pushdown, projection pruning, and join reordering."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Abstraction",
+                "Type Safety",
+                "Optimization Engine"
+              ],
+              "rows": [
+                [
+                  "RDD",
+                  "Compile-time in JVM",
+                  "Unoptimized bytecode"
+                ],
+                [
+                  "DataFrame",
+                  "Runtime analysis",
+                  "Catalyst and Tungsten"
+                ],
+                [
+                  "Dataset",
+                  "Compile-time in JVM",
+                  "Catalyst with object overhead"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import SparkSession\nfrom pyspark.sql.functions import col, avg\n\nspark = SparkSession.builder.appName(\"AggDemo\").getOrCreate()\ndf = spark.read.parquet(\"s3://warehouse/events/\")\nres = (df.filter(col(\"status\") == \"ACTIVE\")\n         .groupBy(\"tenant_id\")\n         .agg(avg(\"latency\").alias(\"mean_lat\")))\nres.write.mode(\"overwrite\").parquet(\"s3://warehouse/summary/\")"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Calling collect on large DataFrames transfers all distributed data to the driver node, crashing it with an out-of-memory error. Export to object storage instead."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What causes data skew during wide transformations?",
+                  "a": "Uneven partition keys send disproportionate record volumes to one executor, bottlenecking stage completion."
+                },
+                {
+                  "q": "How does dynamic partition pruning improve read performance?",
+                  "a": "It filters partition scans at runtime by evaluating join conditions against broadcast dimension keys."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lakehouse Table Formats and Operations",
+          "short": "Delta Lake and Iceberg",
+          "keywords": "Delta Lake, Iceberg, ACID, Compaction",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Lakehouse table formats add metadata layers on top of Parquet files in object storage. Formats like Delta Lake and Apache Iceberg provide ACID transactions, schema evolution, and file pruning capabilities without requiring an external transactional database engine."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "ACID Guarantees",
+                  "text": "Concurrent reads and writes maintain serializability via snapshot isolation and atomic manifest or log commits."
+                },
+                {
+                  "label": "Time Travel",
+                  "text": "Historical versions remain queryable until maintenance cleans unreferenced files, allowing exact rollback."
+                },
+                {
+                  "label": "File Compaction",
+                  "text": "Small files from streaming ingestion merge into optimized sizes around 128 MB to 512 MB to cut metadata overhead."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Commit Mechanism",
+                "Partition Strategy"
+              ],
+              "rows": [
+                [
+                  "Delta Lake",
+                  "JSON transaction log",
+                  "Partition columns and Z-Order"
+                ],
+                [
+                  "Apache Iceberg",
+                  "Tree of manifest files",
+                  "Hidden partitioning and transforms"
+                ],
+                [
+                  "Apache Hudi",
+                  "Timeline file log",
+                  "Key-based indexing and bucketing"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from delta.tables import DeltaTable\n\ntable = DeltaTable.forPath(spark, \"s3://lake/silver_orders\")\n(table.alias(\"target\")\n .merge(source_df.alias(\"source\"), \"target.id = source.id\")\n .whenMatchedUpdateAll()\n .whenNotMatchedInsertAll()\n .execute())\ntable.optimize().executeCompaction()"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Run vacuum operations with explicit retention policies. Deleting active snapshots prematurely corrupts inflight concurrent queries that still read old files."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are lakehouse table formats superior to raw Parquet directories?",
+                  "a": "They eliminate partition directory scanning through snapshot manifests and prevent partial write corruptions."
+                },
+                {
+                  "q": "How does copy-on-write differ from merge-on-read?",
+                  "a": "Copy-on-write rewrites full data files on write, while merge-on-read writes delta files reconciled at query time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Pipeline Orchestration and Scheduling",
+          "short": "Workflow orchestration",
+          "keywords": "Airflow, DAGs, Celery, Sensors, Hooks",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Pipeline orchestrators schedule and supervise data workflows modeled as directed acyclic graphs. Apache Airflow separates task execution from scheduling logic, coordinating distributed workers while tracking lineage, status, and retry policies across external systems."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Idempotency",
+                  "text": "Rerunning any historical execution date must reproduce identical target data without creating duplicates."
+                },
+                {
+                  "label": "Celery vs Kubernetes",
+                  "text": "Celery uses persistent worker pools, whereas Kubernetes launches isolated, ephemeral pods per task."
+                },
+                {
+                  "label": "Sensors and Deferrals",
+                  "text": "Standard sensors consume worker slots while polling; deferrable operators release workers until triggered."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Function",
+                "Failure Impact"
+              ],
+              "rows": [
+                [
+                  "Scheduler",
+                  "Heartbeat and task queueing",
+                  "DAG execution halts entirely"
+                ],
+                [
+                  "Worker",
+                  "Task process execution",
+                  "Specific task retry triggered"
+                ],
+                [
+                  "Webserver",
+                  "UI status and controls",
+                  "Management UI unavailable"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\nfrom pendulum import datetime\n\n@dag(start_date=datetime(2024, 1, 1), schedule=\"@daily\", catchup=False)\ndef pipeline():\n    @task\n    def ingest():\n        return \"s3://raw/data.csv\"\n    @task\n    def transform(path: str):\n        return path.replace(\"raw\", \"stage\")\n    transform(ingest())\npipeline()"
+            },
+            {
+              "type": "callout",
+              "label": "Architecture Tip",
+              "text": "Keep top-level DAG parsing code lightweight. Avoid database queries or API calls in global file scope because the scheduler evaluates them every few seconds."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the difference between execution date and start date in Airflow?",
+                  "a": "start_date defines when scheduler coverage begins, whereas execution_date labels the specific data interval processed."
+                },
+                {
+                  "q": "Why should pipeline tasks avoid exchanging massive datasets through XCom?",
+                  "a": "XCom serializes payloads into the relational backend database, risking storage saturation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Transformation and Testing with dbt",
+          "short": "dbt modeling and tests",
+          "keywords": "dbt-core, Jinja, Seed, Snapshot, CI",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "dbt transforms raw data already loaded into analytical warehouses using modular SQL select statements. By combining Jinja templating with software engineering best practices, dbt handles model dependency graphs, incremental builds, automated testing, and environment promotions."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Ref Function",
+                  "text": "The ref macro interpolates environment schemas and compiles DAG order without hardcoding physical tables."
+                },
+                {
+                  "label": "Materializations",
+                  "text": "Models compile as ephemeral views, physical views, static tables, or state-aware incremental appends."
+                },
+                {
+                  "label": "Snapshots",
+                  "text": "Snapshots track type 2 slowly changing dimensions by timestamping updates on mutable source tables."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Materialization",
+                "Compute Cost",
+                "Query Latency"
+              ],
+              "rows": [
+                [
+                  "View",
+                  "Zero at build time",
+                  "High on complex downstream queries"
+                ],
+                [
+                  "Table",
+                  "High rebuild cost",
+                  "Low because data is precomputed"
+                ],
+                [
+                  "Incremental",
+                  "Lower rebuild cost on updates",
+                  "Low because table is precomputed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{{ config(materialized='incremental', unique_key='id') }}\n\nselect\n    id,\n    user_id,\n    total_cents,\n    updated_at\nfrom {{ source('shop', 'orders') }}\n{% if is_incremental() %}\nwhere updated_at > (select max(updated_at) from {{ this }})\n{% endif %}"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Never write raw table names in model from-clauses. Always use the source or ref macros so dbt constructs correct lineage graphs and isolates staging from production."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does dbt distinguish singular tests from generic tests?",
+                  "a": "Generic tests are reusable assertions in YAML; singular tests are custom SQL queries returning failing rows."
+                },
+                {
+                  "q": "What happens when an incremental build encounters schema evolution?",
+                  "a": "Without on_schema_change configuration, dbt ignores added columns or aborts on type mismatch."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Streaming, observability, quality, scale, and cost",
+      "milestone": "Operate fault-tolerant real-time systems with SLA tracking",
+      "sections": [
+        {
+          "title": "Streaming Ingestion with Apache Kafka",
+          "short": "Event streaming pipelines",
+          "keywords": "Kafka, Topics, Consumer Groups, CDC",
+          "hours": 35,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Streaming Ingestion with Apache Kafka"
+            },
+            {
+              "type": "text",
+              "text": "Apache Kafka is a distributed event log enabling high-throughput, fault-tolerant ingestion. Producers append events to partitioned topics, while consumer groups track progress using committed offsets. Change Data Capture streams row-level database changes into Kafka topics using connectors like Debezium."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Partitions",
+                  "text": "Scale horizontally; ordering is guaranteed only within a single partition, not globally."
+                },
+                {
+                  "label": "Consumer Groups",
+                  "text": "Distribute partition reads across workers; rebalancing happens when workers join or leave."
+                },
+                {
+                  "label": "Log Compaction",
+                  "text": "Retains only the latest record per key, turning a log into a durable key-value store."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Ordering",
+                "Throughput"
+              ],
+              "rows": [
+                [
+                  "Single Partition",
+                  "Strict Global",
+                  "Bottlenecked by single broker"
+                ],
+                [
+                  "Partitioned by Key",
+                  "Per-Key Order",
+                  "High; scales with partition count"
+                ],
+                [
+                  "Round-Robin",
+                  "No Order",
+                  "Maximized; evenly distributed"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from kafka import KafkaProducer\nimport json\n\nproducer = KafkaProducer(\n    bootstrap_servers=[\"localhost:9092\"],\n    key_serializer=lambda k: k.encode(\"utf-8\"),\n    value_serializer=lambda v: json.dumps(v).encode(\"utf-8\"),\n    acks=\"all\"\n)\nproducer.send(\"events\", key=\"u123\", value={\"action\": \"click\"})\nproducer.flush()"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Configuring acks=1 risks data loss if a leader broker crashes before replication. Production pipelines needing zero loss must use acks=all and min.insync.replicas=2."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens if consumer count exceeds partition count in a group?",
+                  "a": "Surplus consumers remain completely idle, as a partition can be consumed by at most one worker per group."
+                },
+                {
+                  "q": "Why use tombstone records in compacted Kafka topics?",
+                  "a": "A tombstone message has a null payload, signaling log compaction to permanently delete that key."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Real-Time Processing with Structured Streaming",
+          "short": "Stream processing engines",
+          "keywords": "Spark Streaming, Flink, Watermarks",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Real-Time Processing with Structured Streaming"
+            },
+            {
+              "type": "text",
+              "text": "Stream processing engines execute continuous computations on unbounded data feeds. Apache Spark Structured Streaming treats streams as continuously appended tables, while Apache Flink evaluates events individually. Both manage late-arriving events and pipeline state using watermarks and checkpointing."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Micro-batch vs Native",
+                  "text": "Spark default batches by time slices; Flink natively processes event by event."
+                },
+                {
+                  "label": "Watermarking",
+                  "text": "Defines threshold for dropping late events; advances based on observed event time."
+                },
+                {
+                  "label": "State Stores",
+                  "text": "RocksDB maintains state off-heap, preventing JVM garbage collection pauses on large windows."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Engine",
+                "Processing Model",
+                "Latency"
+              ],
+              "rows": [
+                [
+                  "Spark Micro-batch",
+                  "Small time-sliced batches",
+                  "100ms - 500ms"
+                ],
+                [
+                  "Spark Continuous",
+                  "Continuous record pipelining",
+                  "Sub-millisecond low state"
+                ],
+                [
+                  "Apache Flink",
+                  "True event-driven streaming",
+                  "1ms - 10ms with full state"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder.appName(\"Stream\").getOrCreate()\nevents = spark.readStream.format(\"kafka\") \\\n    .option(\"subscribe\", \"orders\").load()\nquery = events.withWatermark(\"timestamp\", \"10 minutes\") \\\n    .groupBy(\"store_id\", \"window\") \\\n    .count() \\\n    .writeStream.format(\"delta\") \\\n    .option(\"checkpointLocation\", \"/tmp/chk\") \\\n    .start(\"/delta/orders\")"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Always store checkpoints on durable cloud storage. Losing checkpoint files corrupts state tracking and requires re-processing the stream from earliest offsets."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does a watermark handle late-arriving records?",
+                  "a": "Records older than current event-time minus watermark delay are dropped from window aggregations."
+                },
+                {
+                  "q": "What role does checkpointing serve in streaming?",
+                  "a": "It writes stream offsets and state snapshots to storage to ensure exactly-once fault recovery."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Quality, Testing, and Contracts",
+          "short": "Quality rules and contracts",
+          "keywords": "Great Expectations, Soda, Schemas",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Quality, Testing, and Contracts"
+            },
+            {
+              "type": "text",
+              "text": "Data quality enforcement prevents silent downstream analytical failures. Frameworks like Great Expectations and Soda validate schema structure and distribution rules before ingestion. Data contracts formalize explicit API agreements between data producers and consumers to stop breaking changes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Shift-Left Testing",
+                  "text": "Run schema and integrity checks directly at the producer boundary before storage."
+                },
+                {
+                  "label": "Contract Enforcement",
+                  "text": "Fail continuous integration pipelines if producers alter column types or drop fields."
+                },
+                {
+                  "label": "Anomaly Detection",
+                  "text": "Track statistical drifts like null percentages and row counts alongside unit tests."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Validation Type",
+                "Scope",
+                "Execution Time"
+              ],
+              "rows": [
+                [
+                  "Data Contract",
+                  "Producer interface schema",
+                  "Pre-commit or Ingestion"
+                ],
+                [
+                  "Expectation Suite",
+                  "Dataset distribution rules",
+                  "Post-load stage"
+                ],
+                [
+                  "dbt Schema Test",
+                  "Table constraints & keys",
+                  "Transformation phase"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "version: 3\ndata_source: sales_postgres\nchecks for orders:\n  - row_count > 0\n  - missing_count(order_id) = 0\n  - invalid_count(status) = 0:\n      valid_values: [placed, shipped, delivered]\n  - schema:\n      fail:\n        when forbidden column: [credit_card_number]"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trap",
+              "text": "Relying solely on post-load testing allows corrupted rows into data lakes. Enforce hard blocking checks at ingestion to quarantine malformed records before landing."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the primary difference between a unit test and a data test?",
+                  "a": "Unit tests validate transformation code logic with fixed inputs; data tests validate dynamic properties of real inputs."
+                },
+                {
+                  "q": "What is a data contract in distributed architectures?",
+                  "a": "A versioned schema and semantic specification that producers guarantee not to break without deprecation."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Observability, Lineage, and FinOps",
+          "short": "Observability and FinOps",
+          "keywords": "OpenLineage, SLA, Alerts, Cloud Costs",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Observability, Lineage, and FinOps"
+            },
+            {
+              "type": "text",
+              "text": "Data observability monitors pipeline health using metrics, lineage, and logs to maintain service level agreements. OpenLineage tracks metadata dependencies across jobs. Cloud FinOps combines resource tagging and query optimization to prevent warehouse compute cost overruns."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Five Pillars",
+                  "text": "Track freshness, volume, distribution, schema changes, and pipeline lineage."
+                },
+                {
+                  "label": "OpenLineage Standard",
+                  "text": "Emits run events from Spark, Airflow, and dbt into catalogs like Marquez."
+                },
+                {
+                  "label": "FinOps Controls",
+                  "text": "Set compute auto-suspend timers, enforce partition filters, and cap warehouse scales."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Failure Mode",
+                "Observed Symptom",
+                "Remediation"
+              ],
+              "rows": [
+                [
+                  "Upstream Job Lag",
+                  "Freshness SLA breach",
+                  "Alert on source ingestion delay"
+                ],
+                [
+                  "Runaway Query",
+                  "High cloud credit burn",
+                  "Set hard query timeout limits"
+                ],
+                [
+                  "Silent Schema Drift",
+                  "Downstream job crash",
+                  "Auto-quarantine breaking changes"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT query_id, user_name, execution_time,\n       bytes_scanned, partitions_scanned, partitions_total\nFROM snowflake.account_usage.query_history\nWHERE execution_time > 60000\n  AND partitions_scanned > 1000\n  AND (partitions_scanned / partitions_total) > 0.8\nORDER BY execution_time DESC\nLIMIT 5;"
+            },
+            {
+              "type": "callout",
+              "label": "FinOps Rule",
+              "text": "Idle warehouse auto-suspend should be configured to 60 seconds on cloud warehouses. Leaving clusters idle for 10 minutes wastes up to 30 percent of compute budgets."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is column-level lineage and why does it matter?",
+                  "a": "It traces an individual column from source to reporting, identifying exact root causes when metrics break."
+                },
+                {
+                  "q": "How do you distinguish pipeline downtime from zero-volume anomalies?",
+                  "a": "Pipeline downtime halts job execution; zero-volume anomalies show successful job runs processing zero records."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Serving Layers and Query Engines",
+          "short": "Serving low-latency data",
+          "keywords": "Trino, ClickHouse, REST APIs, Cache",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Serving Layers and Query Engines"
+            },
+            {
+              "type": "text",
+              "text": "Data serving layers present processed data for interactive analytics, user-facing dashboards, and APIs. Distributed SQL engines such as Trino query across object storage, while columnar databases like ClickHouse deliver sub-second aggregations. In-memory caching layers reduce redundant compute load."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Separation of Compute",
+                  "text": "Trino decouples query execution from storage, federating across diverse systems."
+                },
+                {
+                  "label": "Embedded Analytics",
+                  "text": "ClickHouse and Pinot use co-located storage and vectorization for high concurrency."
+                },
+                {
+                  "label": "Caching Strategies",
+                  "text": "Redis or materialized views absorb repetitive analytical dashboard queries."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Engine",
+                "Architecture",
+                "Primary Use Case"
+              ],
+              "rows": [
+                [
+                  "Trino",
+                  "Decoupled compute",
+                  "Ad-hoc SQL across lakehouse tables"
+                ],
+                [
+                  "ClickHouse",
+                  "Coupled storage/compute",
+                  "Sub-second real-time metrics APIs"
+                ],
+                [
+                  "Redis",
+                  "In-memory key-value",
+                  "Sub-10ms point lookups & cache"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE order_metrics (\n    order_date Date,\n    store_id UInt32,\n    total_amount Decimal(10, 2),\n    order_count UInt32\n) ENGINE = SummingMergeTree((total_amount, order_count))\nPARTITION BY toYYYYMM(order_date)\nORDER BY (store_id, order_date);"
+            },
+            {
+              "type": "callout",
+              "label": "Latency Trade-off",
+              "text": "Federating queries across multiple sources via Trino saves ETL effort but increases latency. For customer-facing SLAs under 100ms, pre-aggregate into ClickHouse or Redis."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do lakehouse engines struggle with high-concurrency APIs?",
+                  "a": "Cloud storage metadata operations and parquet file opening introduce latency overheads unsuitable for thousands of QPS."
+                },
+                {
+                  "q": "What does SummingMergeTree do in ClickHouse?",
+                  "a": "It automatically collapses rows with identical sort keys by summing numeric columns during background merges."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Data Engineering Roadmap",
+  "slug": "data-engineering",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "REST API to Postgres ELT Pipeline",
+      "level": "Beginner",
+      "build": "Extract public API data with Python requests, load into PostgreSQL, and transform with basic SQL views.",
+      "skills": "Python, PostgreSQL, SQL DDL, REST APIs, Docker basics"
+    },
+    {
+      "name": "S3 Data Lake with DuckDB Analytics",
+      "level": "Beginner",
+      "build": "Land daily CSV files in Amazon S3, convert to Parquet, and run fast analytical queries via DuckDB.",
+      "skills": "AWS S3, DuckDB, Parquet columnar format, Python, SQL"
+    },
+    {
+      "name": "dbt and Snowflake Batch Warehouse",
+      "level": "Intermediate",
+      "build": "Model staging and mart layers using dbt Core on Snowflake with automated testing and documentation.",
+      "skills": "dbt Core, Snowflake, dimensional modeling, data testing, Git"
+    },
+    {
+      "name": "Airflow Orchestrated Medallion Lake",
+      "level": "Intermediate",
+      "build": "Build bronze, silver, and gold tiers using Apache Spark orchestrated by Apache Airflow with retries.",
+      "skills": "Apache Airflow, PySpark, Delta Lake, orchestration, data quality"
+    },
+    {
+      "name": "Real-Time CDC Pipeline with Kafka",
+      "level": "Advanced",
+      "build": "Stream PostgreSQL updates using Debezium into Kafka topics and process windowed counts with Flink.",
+      "skills": "Apache Kafka, Debezium CDC, Apache Flink, streaming architecture"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Idempotent SQL Merge Pattern",
+      "lang": "sql",
+      "code": "MERGE INTO target t USING staging s ON t.id = s.id\nWHEN MATCHED THEN\n  UPDATE SET val = s.val, updated_at = s.updated_at\nWHEN NOT MATCHED THEN\n  INSERT (id, val, updated_at) VALUES (s.id, s.val, s.updated_at);"
+    },
+    {
+      "heading": "Batch Convert CSV to Parquet DuckDB",
+      "lang": "python",
+      "code": "import duckdb\nduckdb.sql(\"\"\"\n  COPY (SELECT * FROM read_csv_auto('raw/*.csv'))\n  TO 'processed/data.parquet' (FORMAT PARQUET, COMPRESSION ZSTD)\n\"\"\")"
+    },
+    {
+      "heading": "Airflow Taskflow DAG with Retries",
+      "lang": "python",
+      "code": "from airflow.decorators import dag, task\nfrom datetime import datetime\n@dag(schedule=\"@daily\", start_date=datetime(2025, 1, 1), retries=3)\ndef run_etl():\n    @task\n    def process(): print(\"Ingesting data safely\")"
+    },
+    {
+      "heading": "dbt Schema Tests for Data Quality",
+      "lang": "yaml",
+      "code": "version: 2\nmodels:\n  - name: fct_orders\n    columns:\n      - name: order_id\n        tests: [unique, not_null]"
+    },
+    {
+      "heading": "Optimized PySpark Parquet Write",
+      "lang": "python",
+      "code": "df = spark.read.parquet(\"s3://lake/raw/\")\n(df.repartition(\"year\", \"month\")\n   .write.partitionBy(\"year\", \"month\")\n   .option(\"compression\", \"snappy\")\n   .mode(\"overwrite\")\n   .parquet(\"s3://lake/curated/\"))"
+    }
+  ]
+}
