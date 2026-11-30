@@ -4,7 +4,7 @@ Three times a week this repository writes a 20-page Data & AI guide with Gemini,
 renders it as dense 1080x1350 JPEG revision-handbook pages, and publishes a GitHub Release that Zapier
 posts to Instagram.
 
-Schedule: Monday, Wednesday, Friday at 7:30 AM IST (GitHub may start a few minutes late).
+Schedule: 10am, 4pm, 11pm daily
 
 ## Pages
 
