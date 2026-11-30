@@ -1,0 +1,1170 @@
+{
+  "tagline": "Architecting Scalable Analytical Data Models",
+  "description": "From relational normalisation to modern medallion lakehouse designs, master structured data schemas that scale analytical performance and maintain high data integrity.",
+  "key_terms": [
+    [
+      "Normalisation",
+      "Structuring tables to reduce redundancy and anomalies"
+    ],
+    [
+      "Fact Table",
+      "Central table containing numerical metrics and foreign keys"
+    ],
+    [
+      "Dimension Table",
+      "Context table providing attributes to slice and filter facts"
+    ],
+    [
+      "SCD",
+      "Patterns to track changing attribute values over time"
+    ],
+    [
+      "Data Vault",
+      "Detail-oriented, agile historical model for enterprise hubs"
+    ],
+    [
+      "Medallion Pattern",
+      "Multi-hop lakehouse design organising bronze, silver, gold"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic SQL proficiency including joins, aggregations, and subqueries",
+      "Familiarity with basic database concepts such as primary and foreign keys"
+    ],
+    "outcomes": [
+      "Design performant star and snowflake dimensional schemas for business intelligence",
+      "Implement robust Slowly Changing Dimension types to preserve analytical history",
+      "Construct scalable Data Vault 2.0 hubs, links, and satellites for enterprise pipelines",
+      "Build lakehouse medallion architectures balancing raw ingestion with curated marts"
+    ],
+    "how_to": [
+      "Model realistic business domains on paper before implementing database DDL",
+      "Profile query execution plans to identify bottlenecks caused by poor schema design",
+      "Validate entity integrity and historical accuracy using automated SQL assertions"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Relational foundations and core normalisation rules",
+      "milestone": "Design third-normal-form schemas for transactional systems",
+      "sections": [
+        {
+          "title": "Entity Relationship Modeling Fundamentals",
+          "short": "ER Diagrams and Entities",
+          "keywords": "ERD, entities, cardinality, keys",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Entity Relationship Modeling Fundamentals"
+            },
+            {
+              "type": "text",
+              "text": "Entity Relationship modeling defines domain entities, their attributes, and relationships. It enforces business rules using primary keys for unique row identification, foreign keys for referential integrity, and cardinality constraints to prevent invalid data associations."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Primary Key",
+                  "text": "Unique, non-null identifier ensuring row identity across transactions."
+                },
+                {
+                  "label": "Foreign Key",
+                  "text": "Maintains referential integrity by pointing to a valid candidate key."
+                },
+                {
+                  "label": "Cardinality",
+                  "text": "Expresses relationship ratios: one-to-one, one-to-many, or many-to-many."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Relationship",
+                "Design Pattern",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "One-to-Many",
+                  "FK in child table",
+                  "Orphan child rows"
+                ],
+                [
+                  "Many-to-Many",
+                  "Bridge junction table",
+                  "Cartesian duplicates"
+                ],
+                [
+                  "One-to-One",
+                  "FK with UNIQUE constraint",
+                  "Accidental multi-row link"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE org_unit (\n    unit_id INT PRIMARY KEY,\n    unit_name VARCHAR(50) NOT NULL\n);\nCREATE TABLE staff (\n    staff_id INT PRIMARY KEY,\n    unit_id INT REFERENCES org_unit(unit_id)\n);"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Placing foreign keys on parent entities prevents one-to-many relationships and restricts each parent row to at most one child reference."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why must foreign keys reference candidate keys?",
+                  "a": "To guarantee target rows resolve unambiguously without multi-match errors."
+                },
+                {
+                  "q": "When is a junction table strictly required?",
+                  "a": "When modeling many-to-many relationships without data duplication."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "First and Second Normal Forms",
+          "short": "1NF and 2NF Rules",
+          "keywords": "1NF, 2NF, atomicity, dependencies",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "First and Second Normal Forms"
+            },
+            {
+              "type": "text",
+              "text": "Normalization reduces data redundancy and prevents update anomalies. First Normal Form requires atomic column values and unique rows. Second Normal Form builds on 1NF by eliminating partial functional dependencies, requiring all non-key attributes to depend on the entire composite primary key."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "1NF Atomicity",
+                  "text": "Each column must hold single values; arrays and nested repeating groups are prohibited."
+                },
+                {
+                  "label": "2NF Dependency",
+                  "text": "No non-prime attribute may depend on a subset of a composite primary key."
+                },
+                {
+                  "label": "Candidate Key",
+                  "text": "Minimal superkey used to enforce uniqueness and evaluate dependency boundaries."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Normal Form",
+                "Core Requirement",
+                "Violation Risk"
+              ],
+              "rows": [
+                [
+                  "1NF",
+                  "Atomic values and unique rows",
+                  "Repeating groups and CSV values"
+                ],
+                [
+                  "2NF",
+                  "Full dependency on whole PK",
+                  "Update anomalies across partial keys"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE order_items (\n    order_id INT NOT NULL,\n    item_id INT NOT NULL,\n    quantity INT NOT NULL,\n    PRIMARY KEY (order_id, item_id)\n);\n-- Non-key item_name split into items table to satisfy 2NF"
+            },
+            {
+              "type": "callout",
+              "label": "Design Principle",
+              "text": "Tables with a single-column primary key in 1NF are automatically in 2NF because partial dependencies cannot exist without composite keys."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What failure occurs when 1NF is violated by comma-separated values?",
+                  "a": "Queries require regex parsing, full table scans, and index invalidation."
+                },
+                {
+                  "q": "How do you resolve a 2NF partial key dependency?",
+                  "a": "Extract dependent columns into a new table keyed by the partial subset."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Third Normal Form and BCNF",
+          "short": "3NF and BCNF Mastery",
+          "keywords": "3NF, BCNF, transitive dependencies",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Third Normal Form and BCNF"
+            },
+            {
+              "type": "text",
+              "text": "Third Normal Form removes transitive dependencies, ensuring non-prime attributes depend only on the primary key. Boyce-Codd Normal Form strengthens 3NF by requiring every determinant to be a candidate key, eliminating edge-case redundancies that occur when candidate keys overlap."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Transitive Link",
+                  "text": "Attribute A determines B, which determines C; C must move to its own relation."
+                },
+                {
+                  "label": "3NF Guarantee",
+                  "text": "Every non-key column is directly dependent on nothing but the key."
+                },
+                {
+                  "label": "BCNF Strictness",
+                  "text": "For every functional dependency X -> Y, X must be a candidate key."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Level",
+                "Target Dependency",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "3NF",
+                  "Non-key determining non-key",
+                  "Preserves functional dependencies"
+                ],
+                [
+                  "BCNF",
+                  "Non-candidate key determinant",
+                  "May require cross-table integrity checks"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "-- 3NF: department_name depends on dept_id, not emp_id\nCREATE TABLE departments (\n    dept_id INT PRIMARY KEY,\n    dept_name VARCHAR(50) NOT NULL\n);\nCREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    dept_id INT REFERENCES departments(dept_id)\n);"
+            },
+            {
+              "type": "callout",
+              "label": "Architecture Trade-off",
+              "text": "Decomposing to BCNF can break dependency preservation, forcing expensive cross-table assertion triggers to validate business rules."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What differentiates BCNF from standard 3NF?",
+                  "a": "BCNF forbids determinants that are not candidate keys, even for prime attributes."
+                },
+                {
+                  "q": "Why do OLTP systems rarely normalize past BCNF?",
+                  "a": "Higher forms introduce join overheads without yielding practical integrity gains."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "OLTP versus OLAP Workloads",
+          "short": "OLTP vs OLAP Architecture",
+          "keywords": "OLTP, OLAP, row store, column store",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "OLTP versus OLAP Workloads"
+            },
+            {
+              "type": "text",
+              "text": "Transactional OLTP systems optimize for rapid, atomic row operations using normalized row stores with index lookups. Analytical OLAP systems optimize for aggregated queries across millions of records using columnar storage, zone maps, and vectorized execution to maximize analytical read throughput."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Access Patterns",
+                  "text": "OLTP processes selective writes and lookups; OLAP executes large batch scans."
+                },
+                {
+                  "label": "Storage Layout",
+                  "text": "Row stores group tuples together; column stores pack column blocks for compression."
+                },
+                {
+                  "label": "Data Modeling",
+                  "text": "OLTP relies on 3NF schemas; OLAP favors dimensional star and snowflake schemas."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Dimension",
+                "OLTP Row Store",
+                "OLAP Column Store"
+              ],
+              "rows": [
+                [
+                  "Workload",
+                  "Point writes and updates",
+                  "Bulk analytical scans"
+                ],
+                [
+                  "Bottleneck",
+                  "Disk lock contention and IOPS",
+                  "Memory and network bandwidth"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "-- OLTP low-latency index seek\nSELECT balance, status\nFROM customer_accounts\nWHERE account_id = 42;\n-- OLAP columnar partition scan\nSELECT region, SUM(revenue)\nFROM sales_fact\nGROUP BY region;"
+            },
+            {
+              "type": "callout",
+              "label": "Common Pitfall",
+              "text": "Running ad-hoc analytical queries directly against primary OLTP databases exhausts connection pools, degrades write latency, and locks critical tables."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do column stores accelerate OLAP queries?",
+                  "a": "They skip unreferenced columns and compress repeated values for fast vectorized scans."
+                },
+                {
+                  "q": "When should an organization separate OLTP and OLAP?",
+                  "a": "When reporting queries degrade write latency or transaction SLAs on primary databases."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Dimensional modelling for analytical reporting",
+      "milestone": "Build star and snowflake schemas optimized for BI queries",
+      "sections": [
+        {
+          "title": "Kimball Dimensional Modeling Core",
+          "short": "Facts and Dimensions",
+          "keywords": "Kimball, facts, dimensions, bus matrix",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Kimball Dimensional Modeling Core"
+            },
+            {
+              "type": "text",
+              "text": "Kimball dimensional modeling structures analytical data around business processes. It uses fact tables with numeric measurements and dimension tables with descriptive context to deliver high query speed and intuitive reporting."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Process",
+                  "text": "Declare grain, pick dimensions, and identify facts from business processes."
+                },
+                {
+                  "label": "Bus Matrix",
+                  "text": "Maps processes against shared dimensions to align enterprise metrics."
+                },
+                {
+                  "label": "Conformed Dimension",
+                  "text": "Shared dimensions like Date or Customer ensuring cross-mart consistency."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Role",
+                "Trait"
+              ],
+              "rows": [
+                [
+                  "Fact Table",
+                  "Stores metrics",
+                  "Foreign keys to dimensions"
+                ],
+                [
+                  "Dimension",
+                  "Filters data",
+                  "Descriptive attributes"
+                ],
+                [
+                  "Bus Matrix",
+                  "Coordinates marts",
+                  "Conformed dimensions"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT\n  d.calendar_year,\n  p.category_name,\n  SUM(f.sales_amount) AS revenue\nFROM fact_sales f\nJOIN dim_date d ON f.date_key = d.date_key\nJOIN dim_product p ON f.product_key = p.product_key\nGROUP BY d.calendar_year, p.category_name;"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Design the bus matrix before building marts to prevent isolated silos and ensure consistent dimensions across teams."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are conformed dimensions critical?",
+                  "a": "They allow cross-process drilling by maintaining unified keys and attributes across marts."
+                },
+                {
+                  "q": "Name the four Kimball design steps.",
+                  "a": "Select the process, declare the grain, identify dimensions, and identify numeric facts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Star Schema and Snowflake Schema Design",
+          "short": "Star vs Snowflake",
+          "keywords": "star schema, snowflake, denormalization",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Star Schema and Snowflake Schema Design"
+            },
+            {
+              "type": "text",
+              "text": "Star schemas link a central fact table to denormalized dimensions. Snowflake schemas normalize those dimensions into tiered relational hierarchies. Star schemas prioritize fast analytical reads and query simplicity, whereas snowflake models reduce attribute redundancy at the cost of join overhead."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Denormalization",
+                  "text": "Stars flatten hierarchies into single tables to remove join overhead."
+                },
+                {
+                  "label": "Join Complexity",
+                  "text": "Snowflakes require multi-hop joins that degrade analytical performance."
+                },
+                {
+                  "label": "BI Usability",
+                  "text": "Stars provide cleaner semantic models for reporting tools to navigate."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Attribute",
+                "Star Schema",
+                "Snowflake Schema"
+              ],
+              "rows": [
+                [
+                  "Query Speed",
+                  "Fast with fewer joins",
+                  "Slower with multi-joins"
+                ],
+                [
+                  "Structure",
+                  "Denormalized dimensions",
+                  "Normalized hierarchies"
+                ],
+                [
+                  "ETL Writes",
+                  "Simple updates",
+                  "Complex chained updates"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT\n  p.brand_name,\n  SUM(f.quantity) AS total_units\nFROM fact_orders f\nJOIN dim_product p ON f.product_key = p.product_key\nGROUP BY p.brand_name;"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Snowflaking dimensions to save storage in modern columnar warehouses creates unnecessary query complexity with negligible storage savings."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When is a snowflake schema justified?",
+                  "a": "When dimension hierarchies are huge, sparse, or sourced directly from third-party normalized systems."
+                },
+                {
+                  "q": "Why do OLAP engines favor star schemas?",
+                  "a": "Single-level joins simplify execution plans and reduce data shuffling across cluster nodes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fact Table Granularity and Types",
+          "short": "Granularity and Fact Types",
+          "keywords": "grain, transaction fact, snapshot fact",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Fact Table Granularity and Types"
+            },
+            {
+              "type": "text",
+              "text": "Fact table granularity establishes what a single row represents in physical storage. Defining grain before modeling dimensions and measures prevents aggregate distortions. The three fundamental fact patterns are transaction facts, periodic snapshots, and accumulating snapshots."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Transaction Fact",
+                  "text": "Captures an event at a point in time; highest detail and insert-only."
+                },
+                {
+                  "label": "Periodic Snapshot",
+                  "text": "Measures cumulative status over a recurring timeframe like end-of-month."
+                },
+                {
+                  "label": "Accumulating Snapshot",
+                  "text": "Tracks progress through a multi-step lifecycle with multiple timestamps."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Fact Type",
+                "Grain",
+                "Write Pattern"
+              ],
+              "rows": [
+                [
+                  "Transaction",
+                  "One row per discrete event",
+                  "Append only"
+                ],
+                [
+                  "Periodic",
+                  "One row per entity per period",
+                  "Batch append"
+                ],
+                [
+                  "Accumulating",
+                  "One row per pipeline lifecycle",
+                  "In-place updates"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT\n  d.year_month,\n  f.account_id,\n  f.ending_balance\nFROM fact_monthly_balance f\nJOIN dim_date d ON f.date_key = d.date_key\nWHERE d.year_month = '2025-01';"
+            },
+            {
+              "type": "callout",
+              "label": "Grain Rule",
+              "text": "Never mix levels of granularity in the same fact table. Blending raw transactions and aggregate summaries produces double-counting errors in reports."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does an accumulating snapshot differ from a transaction fact?",
+                  "a": "It updates a single row across multiple milestones, whereas transaction facts are immutable event rows."
+                },
+                {
+                  "q": "Why must grain be declared first?",
+                  "a": "The declared grain strictly dictates which dimensions and numeric measures can validly attach to the table."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Slowly Changing Dimensions Types 1 to 3",
+          "short": "SCD Types 1, 2, and 3",
+          "keywords": "SCD1, SCD2, SCD3, surrogate keys",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Slowly Changing Dimensions Types 1 to 3"
+            },
+            {
+              "type": "text",
+              "text": "Slowly Changing Dimensions manage how descriptive attribute updates are handled over time. The strategy chosen dictates whether analytical queries overwrite existing records, preserve complete point-in-time historical audit trails, or retain prior states in secondary columns."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "SCD Type 1",
+                  "text": "Overwrites old values directly; preserves no history and simplifies code."
+                },
+                {
+                  "label": "SCD Type 2",
+                  "text": "Appends a new row per revision with surrogate keys and validity dates."
+                },
+                {
+                  "label": "SCD Type 3",
+                  "text": "Adds a previous-value column to track only the last historical state."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "History Tracked",
+                "Storage Cost"
+              ],
+              "rows": [
+                [
+                  "Type 1",
+                  "None (latest only)",
+                  "Zero extra rows"
+                ],
+                [
+                  "Type 2",
+                  "Full change history",
+                  "High row growth"
+                ],
+                [
+                  "Type 3",
+                  "Immediate prior state",
+                  "Additional column"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT\n  customer_sk,\n  customer_id,\n  state_code,\n  valid_from,\n  valid_to\nFROM dim_customer\nWHERE customer_id = 10482\n  AND is_current = TRUE;"
+            },
+            {
+              "type": "callout",
+              "label": "Surrogate Keys",
+              "text": "SCD Type 2 requires surrogate keys. Using natural business keys causes primary key collisions when inserting new versions of existing records."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you use SCD Type 1?",
+                  "a": "When correcting bad data or when tracking attribute changes offers no business value to analysts."
+                },
+                {
+                  "q": "How do fact tables reference SCD Type 2 dimensions?",
+                  "a": "Facts store the surrogate key valid at the moment the transaction event occurred."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Enterprise Data Vault and lakehouse medallion layers",
+      "milestone": "Deliver enterprise data vault models and curated lakehouse layers",
+      "sections": [
+        {
+          "title": "Advanced SCD Types and Hybrid Approaches",
+          "short": "SCD Types 4, 6, and Hybrids",
+          "keywords": "SCD4, SCD6, mini-dimensions, history",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Advanced SCD Types and Hybrid Patterns"
+            },
+            {
+              "type": "text",
+              "text": "SCD types 4, 6, and mini-dimensions handle high-frequency attribute updates without causing dimension table explosion. Type 4 uses separate history tables, Type 6 combines 1, 2, and 3, while mini-dimensions isolate rapidly changing or banded attributes into dedicated profile tables."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Type 4 Table",
+                  "text": "Base table keeps current state; a separate history table logs deltas with start and end timestamps."
+                },
+                {
+                  "label": "Type 6 Hybrid",
+                  "text": "Merges 1, 2, and 3. Preserves current value, historical rows, and flags for point-in-time queries."
+                },
+                {
+                  "label": "Mini-Dimension",
+                  "text": "Splits volatile attributes into discrete profile bands, joining directly to fact tables."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Best Use",
+                "Fact Impact"
+              ],
+              "rows": [
+                [
+                  "Type 4",
+                  "High-churn audit needs",
+                  "Joins base dimension"
+                ],
+                [
+                  "Type 6",
+                  "Current and past slices",
+                  "Joins on surrogate key"
+                ],
+                [
+                  "Mini-Dim",
+                  "Fast banded attributes",
+                  "Added foreign key on fact"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "INSERT INTO dim_customer_history\nSELECT id, tier, updated_at, CURRENT_TIMESTAMP\nFROM dim_customer WHERE id = 101;\nUPDATE dim_customer\nSET tier = 'Gold', updated_at = CURRENT_TIMESTAMP\nWHERE id = 101;"
+            },
+            {
+              "type": "callout",
+              "label": "Anti-Pattern Warning",
+              "text": "Never apply SCD 2 to rapidly updating attributes like account balances. Table volume expands rapidly, degrading analytical query joins."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When to choose SCD 4 over SCD 2?",
+                  "a": "Choose SCD 4 when most queries need current state, keeping the base table small and storing deltas in a dedicated history table."
+                },
+                {
+                  "q": "How does a mini-dimension stop bloat?",
+                  "a": "It groups volatile demographic ranges into small reference tables, linking directly to fact records via dedicated foreign keys."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Vault 2.0 Core Architecture",
+          "short": "Hubs, Links, and Satellites",
+          "keywords": "Data Vault, hubs, links, satellites",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Vault 2.0 Core Architecture"
+            },
+            {
+              "type": "text",
+              "text": "Data Vault 2.0 decouples business keys, relationships, and context into Hubs, Links, and Satellites. Deterministic hash keys replace sequences, enabling concurrent distributed loading without pipeline dependencies."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Hubs",
+                  "text": "Store unique business keys, load dates, record sources, and hash keys."
+                },
+                {
+                  "label": "Links",
+                  "text": "Model associations between Hubs, holding foreign hash keys and lineage."
+                },
+                {
+                  "label": "Satellites",
+                  "text": "Hold descriptive attributes, timestamps, and change detection hashes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Table Type",
+                "Primary Role",
+                "Design Rule"
+              ],
+              "rows": [
+                [
+                  "Hub",
+                  "Business key registry",
+                  "No descriptive context"
+                ],
+                [
+                  "Link",
+                  "Unit of work relation",
+                  "Connects two or more hubs"
+                ],
+                [
+                  "Satellite",
+                  "Context and change log",
+                  "Child of single hub or link"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE hub_customer (\n  hk_customer CHAR(32) PRIMARY KEY,\n  cust_id VARCHAR(50) NOT NULL,\n  load_dts TIMESTAMP NOT NULL,\n  rec_src VARCHAR(30) NOT NULL\n);\nCREATE TABLE sat_customer (\n  hk_customer CHAR(32) REFERENCES hub_customer(hk_customer),\n  load_dts TIMESTAMP NOT NULL,\n  hash_diff CHAR(32) NOT NULL,\n  name VARCHAR(100),\n  PRIMARY KEY (hk_customer, load_dts)\n);"
+            },
+            {
+              "type": "callout",
+              "label": "Hash Key Selection",
+              "text": "Use SHA-256 for large systems. MD5 is faster and uses less storage, but SHA-256 provides stronger collision resistance at multi-billion row scale."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use hash keys instead of sequences?",
+                  "a": "Hash keys allow independent parallel ingestion across platforms without locking tables or looking up central sequences."
+                },
+                {
+                  "q": "What is the role of hash diff in satellites?",
+                  "a": "It hashes all descriptive columns together to quickly compare and detect modified incoming rows."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Vault Point-in-Time and Bridge Tables",
+          "short": "PIT and Bridge Tables",
+          "keywords": "PIT tables, bridge tables, query marts",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Point-in-Time and Bridge Tables"
+            },
+            {
+              "type": "text",
+              "text": "Point-in-Time (PIT) and Bridge tables are derived performance structures in Data Vault. They pre-compute temporal joins across satellites and flatten link graphs, enabling low-latency queries when building dimensional star schemas."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "PIT Tables",
+                  "text": "Store valid satellite load timestamps per snapshot date, turning non-equi joins into fast equi-joins."
+                },
+                {
+                  "label": "Bridge Tables",
+                  "text": "Flatten multi-link associations into unified key maps for efficient fact table extraction."
+                },
+                {
+                  "label": "Regeneration",
+                  "text": "Both are ephemeral query-assist structures rebuilt directly from raw vault entities."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Structure",
+                "Focus",
+                "Join Strategy"
+              ],
+              "rows": [
+                [
+                  "PIT Table",
+                  "Time alignment",
+                  "Equi-join on load date"
+                ],
+                [
+                  "Bridge Table",
+                  "Link traversal",
+                  "Direct foreign key join"
+                ],
+                [
+                  "Info Mart",
+                  "Reporting access",
+                  "Star schema dimensions"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT p.hk_customer, n.name, t.tier\nFROM pit_customer p\nJOIN sat_cust_name n\n  ON p.hk_customer = n.hk_customer AND p.name_dts = n.load_dts\nJOIN sat_cust_tier t\n  ON p.hk_customer = t.hk_customer AND p.tier_dts = t.load_dts\nWHERE p.snap_dts = '2024-01-01';"
+            },
+            {
+              "type": "callout",
+              "label": "Direct Join Pitfall",
+              "text": "Never let BI tools join multiple raw satellites directly. The temporal subqueries produce massive nested loops that degrade database performance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do PIT tables speed up BI queries?",
+                  "a": "They store pre-matched load timestamps for snapshot dates, turning range lookups into fast equi-joins."
+                },
+                {
+                  "q": "Are PIT tables permanent source data?",
+                  "a": "No, they are disposable derived indexes fully rebuildable from Hubs and Satellites."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lakehouse Medallion Architecture",
+          "short": "Bronze, Silver, and Gold",
+          "keywords": "medallion, bronze, silver, gold, marts",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Lakehouse Medallion Architecture"
+            },
+            {
+              "type": "text",
+              "text": "The Medallion pattern structures lakehouse storage into Bronze, Silver, and Gold tiers. Open table formats add ACID guarantees and schema controls over object storage, unifying batch and streaming ingestion."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Bronze",
+                  "text": "Raw, append-only landing zone preserving source payloads and file lineage."
+                },
+                {
+                  "label": "Silver",
+                  "text": "Cleaned, typed, and deduplicated conformed data with enforced schemas."
+                },
+                {
+                  "label": "Gold",
+                  "text": "Business-level star schemas and aggregations built for low-latency BI."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tier",
+                "State",
+                "Consumers"
+              ],
+              "rows": [
+                [
+                  "Bronze",
+                  "Raw payloads",
+                  "Replay pipelines"
+                ],
+                [
+                  "Silver",
+                  "Cleaned, typed",
+                  "Data scientists"
+                ],
+                [
+                  "Gold",
+                  "Aggregated marts",
+                  "BI dashboards"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql.functions import current_timestamp\n\nbronze = spark.readStream.table(\"bronze_events\")\nsilver = (\n    bronze.filter(\"event_id IS NOT NULL\")\n    .dropDuplicates([\"event_id\"])\n    .withColumn(\"ingested_at\", current_timestamp())\n)\nsilver.writeStream.format(\"delta\").outputMode(\"append\").option(\n    \"checkpointLocation\", \"/chk/silver\"\n).toTable(\"silver_events\")"
+            },
+            {
+              "type": "callout",
+              "label": "Architectural Leak",
+              "text": "Never skip the Silver tier to build Gold models directly from Bronze. Bypassing conformance leads to duplicated cleaning logic and inconsistent BI metrics."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why keep raw records in Bronze?",
+                  "a": "It allows complete historical pipeline replays when downstream business rules change without touching source APIs."
+                },
+                {
+                  "q": "What is Silver layer main purpose?",
+                  "a": "It cleans, deduplicates, and validates data to establish a single enterprise source of truth."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Schema Evolution, Governance, and Testing",
+          "short": "Evolution and Governance",
+          "keywords": "schema evolution, dbt tests, governance",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Schema Evolution, Governance, and Testing"
+            },
+            {
+              "type": "text",
+              "text": "Governed platforms balance stability with agility. Schema enforcement blocks breaking changes, schema evolution accommodates additive updates, and automated tests validate integrity before downstream reporting."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Enforcement",
+                  "text": "Rejects writes with undeclared columns or bad types to prevent corruption."
+                },
+                {
+                  "label": "Evolution",
+                  "text": "Appends new nullable columns safely without rewriting historical data."
+                },
+                {
+                  "label": "dbt Tests",
+                  "text": "Asserts uniqueness, non-null values, and valid key relationships."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Benefit",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "Enforcement",
+                  "Guarantees consistency",
+                  "Halts on schema drift"
+                ],
+                [
+                  "Evolution",
+                  "Accepts new columns",
+                  "Can leak unvetted fields"
+                ],
+                [
+                  "dbt Tests",
+                  "Catches bad data early",
+                  "Increases job runtime"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "version: 2\nmodels:\n  - name: fct_orders\n    columns:\n      - name: order_id\n        tests:\n          - unique\n          - not_null\n      - name: cust_id\n        tests:\n          - relationships:\n              to: ref('dim_customers')\n              field: cust_id"
+            },
+            {
+              "type": "callout",
+              "label": "Deployment Rule",
+              "text": "Apply write-audit-publish patterns. Run integrity tests in staging before publishing data to Gold marts to keep broken pipelines isolated from dashboards."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Enforcement versus evolution?",
+                  "a": "Enforcement rejects mismatched schemas, while evolution updates the catalog to include new nullable columns automatically."
+                },
+                {
+                  "q": "Why run dbt relationship tests?",
+                  "a": "They validate that foreign keys exist in parent tables without relying on database-level constraints."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Data Modelling Masterclass",
+  "slug": "data-modelling",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Relational Retail Schema 3NF",
+      "level": "Beginner",
+      "build": "Normalise raw CSV sales orders into 1NF, 2NF, and 3NF tables using PostgreSQL with foreign key constraints.",
+      "skills": "Relational design, normalisation, primary keys, foreign keys, SQL DDL"
+    },
+    {
+      "name": "E-Commerce Star Schema Mart",
+      "level": "Beginner",
+      "build": "Build a Kimball star schema with FactSales and DimCustomer, DimProduct, DimDate to optimize analytic queries.",
+      "skills": "Dimensional modelling, surrogate keys, star schema, aggregation optimization"
+    },
+    {
+      "name": "Slowly Changing Dimensions Pipeline",
+      "level": "Intermediate",
+      "build": "Implement SCD Type 2 tracking customer address changes using SQL MERGE and effective date ranges in dbt.",
+      "skills": "SCD Type 2, dbt snapshot, historisation, surrogate keys, SQL MERGE"
+    },
+    {
+      "name": "Medallion Lakehouse on Databricks",
+      "level": "Intermediate",
+      "build": "Ingest raw logs into Bronze, deduplicate into Silver Delta tables, and aggregate into Gold mart tables.",
+      "skills": "Medallion architecture, Delta Lake, PySpark, data quality, data lakehouse"
+    },
+    {
+      "name": "Enterprise Data Vault 2.0 Store",
+      "level": "Advanced",
+      "build": "Construct Hubs, Links, and Satellites with hash keys to ingest raw source systems without breaking schema.",
+      "skills": "Data Vault 2.0, hub link satellite, hash keys, schema drift resilience"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "3NF vs Star Schema Trade-offs",
+      "lang": "text",
+      "code": "3NF reduces write anomalies and redundancy for high-throughput OLTP.\n3NF trade-off: Complex multi-table joins slow analytical reads.\nStar schema denormalises tables for fast reads and intuitive BI.\nStar trade-off: Redundant data increases storage and update cost.\nFailure mode: Direct BI queries on 3NF cause lockouts and timeouts.\nFailure mode: Updating dimension attributes in place corrupts history."
+    },
+    {
+      "heading": "Kimball Star Schema DDL",
+      "lang": "sql",
+      "code": "CREATE TABLE dim_customer (\n  customer_sk INT PRIMARY KEY, customer_id VARCHAR(32), name TEXT);\nCREATE TABLE fact_orders (\n  order_id INT PRIMARY KEY,\n  customer_sk INT REFERENCES dim_customer(customer_sk),\n  order_date DATE NOT NULL, net_amount NUMERIC(12, 2) NOT NULL\n);"
+    },
+    {
+      "heading": "SCD Type 2 dbt Snapshot Strategy",
+      "lang": "sql",
+      "code": "{% snapshot scd_customer %}\n{{ config(target_schema='snapshots', unique_key='id',\n          strategy='check', check_cols=['address', 'email']) }}\nSELECT id, full_name, address, email, updated_at\nFROM {{ source('raw', 'customers') }}\n{% endsnapshot %}"
+    },
+    {
+      "heading": "Data Vault 2.0 Hub and Link DDL",
+      "lang": "sql",
+      "code": "CREATE TABLE hub_customer (\n  hk_customer CHAR(32) PRIMARY KEY, customer_id VARCHAR(64),\n  load_date TIMESTAMP NOT NULL, record_source VARCHAR(32) NOT NULL);\nCREATE TABLE link_order_customer (\n  hk_order_cust CHAR(32) PRIMARY KEY,\n  hk_customer CHAR(32) REFERENCES hub_customer(hk_customer));"
+    },
+    {
+      "heading": "Medallion Pipeline in PySpark Delta",
+      "lang": "python",
+      "code": "bronze = spark.readStream.format(\"cloudFiles\").load(raw_path)\nsilver = bronze.dropDuplicates([\"id\"]).filter(\"amount > 0\")\nsilver.writeStream.format(\"delta\").saveAsTable(\"silver_orders\")\ngold = spark.table(\"silver_orders\").groupBy(\"date\").sum(\"amount\")\ngold.write.format(\"delta\").mode(\"overwrite\").saveAsTable(\"gold_mart\")"
+    }
+  ]
+}

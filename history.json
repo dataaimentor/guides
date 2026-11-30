@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 6,
+  "next_topic_index": 7,
   "posted": [
     {
       "date": "2026-11-29",
@@ -30,6 +30,11 @@
       "date": "2026-11-30",
       "slug": "data-engineering",
       "tag": "guide-2026-11-30-data-engineering"
+    },
+    {
+      "date": "2026-11-30",
+      "slug": "data-modelling",
+      "tag": "guide-2026-11-30-data-modelling"
     }
   ]
 }
