@@ -1,0 +1,1169 @@
+{
+  "tagline": "Production-grade pipelines from raw data to clean inputs.",
+  "description": "Master data profiling, cleansing, leakage prevention, and reproducible validation pipelines to reliably train and serve machine learning systems.",
+  "key_terms": [
+    [
+      "Data Profiling",
+      "Assessing data quality, distributions, and statistics."
+    ],
+    [
+      "Target Leakage",
+      "Using future or outcome data to train predictive models."
+    ],
+    [
+      "Imputation",
+      "Replacing missing data points with estimated values."
+    ],
+    [
+      "Exact Deduplication",
+      "Identifying and removing identical rows across schemas."
+    ],
+    [
+      "Data Contract",
+      "Formal agreement defining schema and semantic rules."
+    ],
+    [
+      "Pipeline Hermeticity",
+      "Ensuring identical outputs across deterministic runs."
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic familiarity with Python data structures and libraries like pandas.",
+      "Foundational understanding of core supervised machine learning concepts."
+    ],
+    "outcomes": [
+      "Diagnose structural defects and statistical drift before training.",
+      "Design leak-free transformation graphs for training and inference.",
+      "Automate validation rules and schema enforcement in pipelines.",
+      "Build deterministic, reproducible data preprocessing stages."
+    ],
+    "how_to": [
+      "Follow each section sequentially while executing the code patterns.",
+      "Implement the defensive validation checks on your own raw datasets.",
+      "Audit existing data pipelines for subtle leakage and join bugs."
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Foundational data exploration, cleaning, and filtering.",
+      "milestone": "Build an automated audit script that flags schema defects.",
+      "sections": [
+        {
+          "title": "Automated Data Profiling and Summaries",
+          "short": "Data Profiling Basics",
+          "keywords": "profiling, distributions, ydata, pandas",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Automated Data Profiling"
+            },
+            {
+              "type": "text",
+              "text": "Automated profiling evaluates column statistics, distribution shapes, and data integrity before downstream modeling. It flags skew, high cardinality, zero variance, and memory footprints without manual queries."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Quantiles",
+                  "text": "Percentiles reveal heavy tails and outliers that mean and variance hide."
+                },
+                {
+                  "label": "Collinearity",
+                  "text": "Correlation matrices reveal redundant features and target leakage early."
+                },
+                {
+                  "label": "Cardinality",
+                  "text": "Distinct ratios reveal whether columns are categorical or free text IDs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Throughput",
+                "Best Fit"
+              ],
+              "rows": [
+                [
+                  "ydata-profiling",
+                  "Moderate",
+                  "Ad hoc EDA and visual reports"
+                ],
+                [
+                  "polars describe",
+                  "High",
+                  "In-memory streaming summaries"
+                ],
+                [
+                  "great_expectations",
+                  "High",
+                  "Automated pipeline assertions"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\nfrom ydata_profiling import ProfileReport\n\ndf = pd.read_parquet(\"events.parquet\")\nreport = ProfileReport(df, minimal=True)\nreport.to_file(\"summary.html\")"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Risk",
+              "text": "Calculating pairwise correlations on wide datasets requires quadratic column comparisons and triggers memory exhaustion. Profile representative sub-samples instead."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you avoid generating automated HTML profile reports?",
+                  "a": "When processing high-throughput streaming jobs or datasets with tens of thousands of features that exceed RAM."
+                },
+                {
+                  "q": "What does high correlation among missing values indicate?",
+                  "a": "It indicates structural missingness where null values in one column depend directly on another column."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Type Standardization and Coercion",
+          "short": "Type Coercion and Parsing",
+          "keywords": "dtypes, categorical, parsing, dates",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Type Standardization and Coercion"
+            },
+            {
+              "type": "text",
+              "text": "Inconsistent dtypes cause silent math errors, memory inflation, and broken joins. Ingestion boundaries must cast raw data to explicit numeric, datetime, boolean, or category dtypes immediately."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Categorical Memory",
+                  "text": "Converting low-cardinality strings to categories reduces memory by up to 90 percent."
+                },
+                {
+                  "label": "Datetime Normalization",
+                  "text": "Explicitly enforce ISO 8601 format and normalize to UTC to avoid DST shifts."
+                },
+                {
+                  "label": "Boolean Mapping",
+                  "text": "Values like Y, N, True, and 0 require strict dictionary lookups."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Raw Data",
+                "Target Dtype",
+                "Primary Risk"
+              ],
+              "rows": [
+                [
+                  "String object",
+                  "category",
+                  "Unseen classes fail inference"
+                ],
+                [
+                  "Float with nulls",
+                  "Int64",
+                  "Legacy int casts crash on nulls"
+                ],
+                [
+                  "Mixed date text",
+                  "datetime64[ns, UTC]",
+                  "Ambiguous day-month parsing"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\n\ndf = pd.read_csv(\"events.csv\")\ndf[\"cost\"] = pd.to_numeric(df[\"cost\"], errors=\"coerce\")\ndf[\"tier\"] = df[\"tier\"].astype(\"category\")\ndf[\"created_at\"] = pd.to_datetime(\n    df[\"created_at\"], utc=True, format=\"ISO8601\"\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Silent Loss Trap",
+              "text": "Using errors=\"coerce\" replaces unparseable malformed strings with NaN. Always track and alert on the count of newly introduced nulls."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why did pandas introduce nullable integer dtypes like Int64?",
+                  "a": "Native numpy integer arrays cannot store NaN and silently convert the column to float64."
+                },
+                {
+                  "q": "What happens when unseen test strings are cast to a trained category dtype?",
+                  "a": "Unregistered categories are converted to NaN unless the categorical index is updated first."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Detecting and Handling Explicit Missingness",
+          "short": "Missing Value Handling",
+          "keywords": "nulls, MCAR, MAR, imputation, masks",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Detecting and Handling Missingness"
+            },
+            {
+              "type": "text",
+              "text": "Missing data stems from pipeline dropouts or skipped responses. Choosing drop versus imputation depends on identifying if nulls are Missing Completely at Random, Missing at Random, or Missing Not at Random."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Missing Types",
+                  "text": "MCAR permits simple dropping; MAR needs covariate conditioning; MNAR requires explicit absence modeling."
+                },
+                {
+                  "label": "Indicator Flags",
+                  "text": "Binary missingness indicators preserve informative absence signals for tree models."
+                },
+                {
+                  "label": "Split Leakage",
+                  "text": "Compute medians on training folds only, then broadcast them to validation and test folds."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Cause",
+                "Remedy"
+              ],
+              "rows": [
+                [
+                  "MCAR",
+                  "Random dropped packet",
+                  "Listwise drop or median fill"
+                ],
+                [
+                  "MAR",
+                  "Sensor failing in cold",
+                  "Iterative regression fill"
+                ],
+                [
+                  "MNAR",
+                  "High earners hide salary",
+                  "Binary flag and domain model"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.impute import SimpleImputer\n\nimputer = SimpleImputer(\n    strategy=\"median\",\n    add_indicator=True\n)\ntrain_clean = imputer.fit_transform(train_df)\ntest_clean = imputer.transform(test_df)"
+            },
+            {
+              "type": "callout",
+              "label": "Variance Distortion",
+              "text": "Median imputation shrinks standard deviation and inflates peak density. Always verify that feature variance remains preserved."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens if you drop rows with Missing Not at Random values?",
+                  "a": "It induces severe selection bias because discarded observations represent a distinct subpopulation."
+                },
+                {
+                  "q": "Why must missingness indicators accompany imputed values?",
+                  "a": "The indicator signals to the model that the value was absent, retaining the signal of missingness."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exact Row and Key Deduplication",
+          "short": "Deduplication Strategies",
+          "keywords": "drop_duplicates, primary keys, hashes",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Exact Row and Key Deduplication"
+            },
+            {
+              "type": "text",
+              "text": "Duplicates bias gradient descent, corrupt evaluation metrics, and leak records across splits. Pipeline sanitization must differentiate between verbatim row duplicates and primary key collisions with conflicting attributes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Full Duplicates",
+                  "text": "Verbatim rows usually stem from network retries and can be dropped safely."
+                },
+                {
+                  "label": "Key Collisions",
+                  "text": "Same ID with divergent attributes requires timestamp-based tie breaking."
+                },
+                {
+                  "label": "Hash Bucketing",
+                  "text": "Hashing key subsets enables linear-time deduping on massive out-of-core tables."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Detection",
+                "Resolution"
+              ],
+              "rows": [
+                [
+                  "Full Row",
+                  "All columns match",
+                  "Drop identical rows"
+                ],
+                [
+                  "Key Collision",
+                  "ID matches, values differ",
+                  "Sort by time and take last"
+                ],
+                [
+                  "Cross-Split",
+                  "ID in train and test",
+                  "Purge from test set"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\n\ndf = pd.read_parquet(\"events.parquet\")\ndf_sorted = df.sort_values(\n    by=[\"user_id\", \"updated_at\"]\n)\nclean_df = df_sorted.drop_duplicates(\n    subset=[\"user_id\"], keep=\"last\"\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Determinism Trap",
+              "text": "drop_duplicates with keep=\"last\" yields non-deterministic results unless you explicitly sort the data by a validated timestamp beforehand."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is arbitrary deduplication dangerous in temporal pipelines?",
+                  "a": "Retaining a random row rather than the newest state introduces stale values and lookahead bias."
+                },
+                {
+                  "q": "How do duplicate join keys distort downstream SQL aggregations?",
+                  "a": "Key duplicates cause Cartesian fan-out, inflating row counts and corrupting grouped sums and counts."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Advanced transformation, anomaly isolation, and linkage.",
+      "milestone": "Deliver a robust multi-table preprocessing pipeline.",
+      "sections": [
+        {
+          "title": "Fuzzy Matching and Entity Resolution",
+          "short": "Fuzzy Entity Resolution",
+          "keywords": "Levenshtein, blocking, record linkage",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Fuzzy Matching and Entity Resolution"
+            },
+            {
+              "type": "text",
+              "text": "Entity resolution links duplicate records across messy tables lacking shared foreign keys. Cross-comparison scales quadratically, requiring blocking to filter candidate pairs before scoring."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Levenshtein Distance",
+                  "text": "Counts edits needed to match strings. Sensitive to word transposition and token length differences."
+                },
+                {
+                  "label": "Standard Blocking",
+                  "text": "Partitions candidates by shared attributes like postal code to avoid evaluating impossible pairs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Comparison Scope",
+                "Time Complexity"
+              ],
+              "rows": [
+                [
+                  "Naive Cross-Join",
+                  "All row combinations",
+                  "O(N * M)"
+                ],
+                [
+                  "Canopy Clustering",
+                  "Metric space neighborhood",
+                  "O(N log N)"
+                ],
+                [
+                  "Sorted Neighborhood",
+                  "Sliding window on sorted key",
+                  "O(w * N)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import recordlinkage\n\nindexer = recordlinkage.Index()\nindexer.block('zip_code')\npairs = indexer.index(df_a, df_b)\n\ncomp = recordlinkage.Compare()\ncomp.string('name', 'name', method='jarowinkler', threshold=0.85)\nmatches = comp.compute(pairs, df_a, df_b)"
+            },
+            {
+              "type": "callout",
+              "label": "Quadratic Explosion",
+              "text": "Comparing two tables of 100,000 rows without blocking evaluates 10 billion pairs. Memory exhaustion occurs before any string distance metric finishes calculating."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is blocking mandatory before running Levenshtein distance?",
+                  "a": "Levenshtein is quadratic. Blocking prunes non-matches so string comparisons run only on small candidate subsets."
+                },
+                {
+                  "q": "When is Jaro-Winkler preferred over standard Levenshtein?",
+                  "a": "Jaro-Winkler emphasizes prefix agreements, making it ideal for human names containing trailing typos."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Statistical and Spatial Outlier Detection",
+          "short": "Outlier Isolation Rules",
+          "keywords": "IQR, z-score, Isolation Forest, LOF",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Statistical and Spatial Outlier Detection"
+            },
+            {
+              "type": "text",
+              "text": "Outlier detection isolates anomalies generated by distinct processes or noise. Univariate cuts flag tail extremes, while multivariate spatial models capture density drops without assuming normal shapes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "IQR and Z-Score",
+                  "text": "Z-score assumes Gaussian data and distorts with extreme values. IQR uses rank percentiles, resisting heavy-tail bias."
+                },
+                {
+                  "label": "Isolation Forest",
+                  "text": "Isolates points by random axis splits. Anomalies require fewer partitions, scaling efficiently to high dimensions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Detector",
+                "Data Distribution",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Z-Score",
+                  "Univariate normal",
+                  "O(N)"
+                ],
+                [
+                  "IQR Filtering",
+                  "Univariate non-parametric",
+                  "O(N log N)"
+                ],
+                [
+                  "Local Outlier Factor",
+                  "Multivariate density clusters",
+                  "O(N^2)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import numpy as np\nfrom sklearn.ensemble import IsolationForest\n\nq25, q75 = np.percentile(df['val'], [25, 75])\niqr = q75 - q25\niqr_mask = (df['val'] < q25 - 1.5 * iqr) | (df['val'] > q75 + 1.5 * iqr)\n\nclf = IsolationForest(contamination=0.01, random_state=42)\ndf['iso_outlier'] = clf.fit_predict(df[['val', 'lat', 'lon']]) == -1"
+            },
+            {
+              "type": "callout",
+              "label": "Leakage Trap",
+              "text": "Calculating IQR, mean, or Isolation Forest parameters across the full dataset leaks test distribution bounds. Compute statistics on training splits only."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When does Z-score fail compared to IQR for univariate filtering?",
+                  "a": "Extreme outliers inflate the sample mean and variance, masking true anomalies. IQR relies on medians and resists masking."
+                },
+                {
+                  "q": "Why use LOF instead of Isolation Forest for clustered data?",
+                  "a": "LOF compares local densities against neighbors, catching anomalies within sparse clusters that global tree splits miss."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Multi-Table Joins and Aggregation Bugs",
+          "short": "Join Correctness Audits",
+          "keywords": "fanout, outer joins, cardinalities",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Multi-Table Joins and Aggregation Bugs"
+            },
+            {
+              "type": "text",
+              "text": "Relational joins fail silently when cardinalities violate schema assumptions. Cartesians inflate numeric sums, while outer joins create nulls that distort downstream aggregations."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Cartesian Fanout",
+                  "text": "Non-unique keys convert one-to-many joins into many-to-many, duplicating rows and inflating sums."
+                },
+                {
+                  "label": "Outer Join Nulls",
+                  "text": "Unmatched left joins yield nulls. Aggregations drop them or distort calculations if cast as zero."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Join Issue",
+                "Failure Cause",
+                "Metric Impact"
+              ],
+              "rows": [
+                [
+                  "Fanout",
+                  "Non-unique join key",
+                  "Overstated sums"
+                ],
+                [
+                  "Drop",
+                  "Unmatched inner key",
+                  "Understated totals"
+                ],
+                [
+                  "Null skew",
+                  "Missing right key",
+                  "Biased averages"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "SELECT\n  o.customer_id,\n  COUNT(DISTINCT o.order_id) AS total_orders,\n  SUM(p.payment_amount) AS total_paid\nFROM orders o\nLEFT JOIN payments p ON o.order_id = p.order_id\nGROUP BY o.customer_id\nHAVING COUNT(p.payment_id) >= 1;"
+            },
+            {
+              "type": "callout",
+              "label": "Cardinality Rule",
+              "text": "Assert uniqueness on joining keys before merging tables. A duplicate key in dimension tables silently multiplies fact rows."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does joining orders to payments corrupt order-level sums?",
+                  "a": "Multiple payment records duplicate the order row, causing SUM(order_amount) to aggregate multiple times."
+                },
+                {
+                  "q": "How do you catch accidental fanout in batch pipelines?",
+                  "a": "Assert that output row counts match expected primary key counts after join operations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Feature Encoding and Categorical Binning",
+          "short": "Categorical Encoding",
+          "keywords": "target encoding, one-hot, rare labels",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Feature Encoding and Categorical Binning"
+            },
+            {
+              "type": "text",
+              "text": "Categorical encoding prepares discrete tokens for machine learning models. High cardinality creates sparsity in one-hot layouts, while target encoding risks target leakage."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Rare Label Grouping",
+                  "text": "Bins tail categories below a frequency threshold into an Other category to control dimension size."
+                },
+                {
+                  "label": "Target Smoothing",
+                  "text": "Blends small-sample category target averages with the overall dataset mean to curb overfitting."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Encoder",
+                "Optimal Cardinality",
+                "Overfitting Risk"
+              ],
+              "rows": [
+                [
+                  "One-Hot",
+                  "Low (under 15)",
+                  "Low"
+                ],
+                [
+                  "Ordinal",
+                  "Natural ranking",
+                  "Low"
+                ],
+                [
+                  "Target",
+                  "High (50+ levels)",
+                  "High without CV"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from category_encoders import TargetEncoder\n\ncounts = df['city'].value_counts(normalize=True)\ndf['city'] = df['city'].mask(df['city'].map(counts) < 0.02, 'Other')\n\nencoder = TargetEncoder(cols=['city'], smoothing=10.0)\ndf['city_enc'] = encoder.fit_transform(df[['city']], y_train)"
+            },
+            {
+              "type": "callout",
+              "label": "CV Target Leakage",
+              "text": "Target encoders must be fit inside training folds. Global encoding leaks target rates from holdout folds, artificially inflating cross-validation performance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why avoid one-hot encoding on high-cardinality features?",
+                  "a": "It creates sparse high-dimensional data, bloating memory and degrading tree partition search speeds."
+                },
+                {
+                  "q": "What does target encoding smoothing achieve for rare levels?",
+                  "a": "Smoothing pulls small-sample category averages toward the global target mean to curb label variance."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Leakage prevention, contract tests, and reproducibility.",
+      "milestone": "Deploy a leak-free, validated pipeline with locked seeds.",
+      "sections": [
+        {
+          "title": "Detecting and Preventing Target Leakage",
+          "short": "Target Leakage Audits",
+          "keywords": "data leakage, split order, pipelines",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Detecting and Preventing Target Leakage"
+            },
+            {
+              "type": "text",
+              "text": "Target leakage occurs when training features contain data unavailable at inference time. This leads to unrealistically high validation scores that collapse upon production deployment."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Feature Leakage",
+                  "text": "Using variables measured chronologically after the event being predicted."
+                },
+                {
+                  "label": "Fit Contamination",
+                  "text": "Fitting scalers or imputers on the full dataset before creating splits."
+                },
+                {
+                  "label": "Record Duplication",
+                  "text": "Shared or identical entities occurring across train and test partitions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Source",
+                "Root Cause",
+                "Prevention"
+              ],
+              "rows": [
+                [
+                  "Preprocessing",
+                  "Global fit calls",
+                  "Sklearn Pipeline"
+                ],
+                [
+                  "Temporal",
+                  "Random CV split",
+                  "Chronological split"
+                ],
+                [
+                  "Identifiers",
+                  "Leaky row keys",
+                  "Drop metadata columns"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.pipeline import Pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\n\npipe = Pipeline([\n    (\"scaler\", StandardScaler()),\n    (\"model\", Ridge())\n])\npipe.fit(X_train, y_train)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Calculate transformation parameters exclusively on training sets. Apply transform on test sets without refitting."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What metric outcome suggests data leakage?",
+                  "a": "Near-zero loss or near-perfect AUC during validation that deteriorates severely on out-of-time test batches."
+                },
+                {
+                  "q": "Why is random K-fold split invalid for temporal data?",
+                  "a": "It uses future information to predict past events, breaking real-world chronological causality."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Temporal Validation and Lookahead Prevention",
+          "short": "Temporal Split Design",
+          "keywords": "time series, walk-forward, lookahead",
+          "hours": 7,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Temporal Validation and Lookahead Prevention"
+            },
+            {
+              "type": "text",
+              "text": "Temporal validation maintains strict chronological order between training and evaluation splits, ensuring models never access features or targets generated after the decision cutoff."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Lookahead Bias",
+                  "text": "Calculating rolling aggregates with future records not yet ingested at inference."
+                },
+                {
+                  "label": "Expanding Window",
+                  "text": "Iteratively growing the training window while testing on subsequent periods."
+                },
+                {
+                  "label": "Sliding Window",
+                  "text": "Using a fixed-size historical window to capture changing environmental regimes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Split Strategy",
+                "Window Size",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Expanding",
+                  "Growing over time",
+                  "Higher training compute cost"
+                ],
+                [
+                  "Sliding",
+                  "Fixed historical size",
+                  "Discards older seasonal signals"
+                ],
+                [
+                  "Purged Walk-Forward",
+                  "Gapped sequence",
+                  "Requires larger total dataset"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.model_selection import TimeSeriesSplit\n\ntscv = TimeSeriesSplit(n_splits=5)\nfor train_idx, test_idx in tscv.split(df):\n    train = df.iloc[train_idx]\n    test = df.iloc[test_idx]\n    # Train model on past, evaluate on future"
+            },
+            {
+              "type": "callout",
+              "label": "Pipeline Latency",
+              "text": "Lag feature calculations must lag behind cutoff times by at least the maximum ingestion delay of your data platform."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is an embargo period in time series validation?",
+                  "a": "A temporal buffer placed after validation windows to prevent auto-correlated label leakage into subsequent folds."
+                },
+                {
+                  "q": "Why does standard shuffle split fail on sequential logs?",
+                  "a": "It leaks future trends and auto-regressive state into the training fold, yielding falsely optimistic accuracy."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Contracts and Automated Schema Tests",
+          "short": "Schema Contract Tests",
+          "keywords": "Great Expectations, Pandera, schemas",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Contracts and Automated Schema Tests"
+            },
+            {
+              "type": "text",
+              "text": "Data contracts formalize schema definitions and semantic constraints as executable code, catching malformed input batches before they contaminate downstream stores and models."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Invariants",
+                  "text": "Asserting exact column presence, expected nullability, and strict storage types."
+                },
+                {
+                  "label": "Statistical Bounds",
+                  "text": "Enforcing minimum, maximum, and categorical membership on feature inputs."
+                },
+                {
+                  "label": "Blocking Failures",
+                  "text": "Triggering pipeline halts and routing defective batches to quarantine storage."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Execution Layer",
+                "Primary Use Case"
+              ],
+              "rows": [
+                [
+                  "Pandera",
+                  "In-memory DataFrames",
+                  "Lightweight schema validation in Python"
+                ],
+                [
+                  "Great Expectations",
+                  "Warehouse batch pipelines",
+                  "Automated data quality suites for ELT"
+                ],
+                [
+                  "Pydantic",
+                  "Service boundary APIs",
+                  "Single payload validation at ingest"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandera as pa\nfrom pandera import Column, Check\n\nschema = pa.DataFrameSchema({\n    \"user_id\": Column(pa.Int64, nullable=False),\n    \"amount\": Column(pa.Float64, Check.greater_than(0))\n})\nvalidated = schema.validate(df)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Execute data contracts as automated CI gates on pull requests and as pre-merge validation checks in production pipelines."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do data contracts differ from database schema constraints?",
+                  "a": "Contracts validate statistical distributions across batches, not just static column types and uniqueness."
+                },
+                {
+                  "q": "What operational action is taken when a contract fails?",
+                  "a": "Halt the run, quarantine the batch, and alert the producing service owner immediately."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Drift Monitoring and Distributional Shifts",
+          "short": "Data Drift Detection",
+          "keywords": "covariate shift, KS test, Evidently",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Drift Monitoring and Distributional Shifts"
+            },
+            {
+              "type": "text",
+              "text": "Drift monitoring tracks statistical discrepancies between training baselines and live inference data, identifying performance degradation when schemas remain fully valid."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Covariate Shift",
+                  "text": "Input feature distributions P(X) shift over time while the mapping P(Y given X) stays constant."
+                },
+                {
+                  "label": "Concept Drift",
+                  "text": "The underlying relationship between inputs and targets P(Y given X) changes fundamentally."
+                },
+                {
+                  "label": "Prior Shift",
+                  "text": "The unconditional distribution of output labels P(Y) changes between environments."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool or Test",
+                "Evaluation Focus",
+                "Production Alert Trigger"
+              ],
+              "rows": [
+                [
+                  "KS test",
+                  "Continuous numerical drift",
+                  "p-value drops below 0.05"
+                ],
+                [
+                  "Evidently",
+                  "Automated distribution suites",
+                  "Drift ratio exceeds threshold"
+                ],
+                [
+                  "Population Stability",
+                  "Binned score distributions",
+                  "PSI score exceeds 0.25"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from scipy.stats import ks_2samp\n\ndef check_drift(baseline, current, alpha=0.05):\n    stat, p_val = ks_2samp(baseline, current)\n    return {\"drift_detected\": p_val < alpha, \"p_val\": p_val}"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Relying solely on p-values triggers false alarms at scale; use effect size metrics like PSI or Wasserstein distance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does high sample size degrade p-value drift tests?",
+                  "a": "Large samples detect trivial distribution shifts that do not harm inference accuracy."
+                },
+                {
+                  "q": "What is the primary operational mitigation for covariate shift?",
+                  "a": "Trigger pipeline retraining using fresh samples matching production distributions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Deterministic Runs and Pipeline Versioning",
+          "short": "Reproducible Pipelines",
+          "keywords": "DVC, lineage, seed locking, DAGs",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Deterministic Runs and Pipeline Versioning"
+            },
+            {
+              "type": "text",
+              "text": "Deterministic execution guarantees that identical source code, raw data, and configurations yield byte-for-byte reproducible datasets and artifacts across any compute environment."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Seed Locking",
+                  "text": "Pinning pseudo-random seeds across python, numpy, and framework environments."
+                },
+                {
+                  "label": "Lineage Tracking",
+                  "text": "Recording explicit cryptographic hashes for raw inputs, code, and artifacts."
+                },
+                {
+                  "label": "DAG Immutability",
+                  "text": "Designing transformation stages as stateless pure functions that run idempotently."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Version Tool",
+                "Integrity Guarantee"
+              ],
+              "rows": [
+                [
+                  "Source code",
+                  "Git",
+                  "Tracks commit hashes"
+                ],
+                [
+                  "Datasets",
+                  "DVC",
+                  "Tracks content md5 hashes"
+                ],
+                [
+                  "Environments",
+                  "Docker",
+                  "Locks pinned container digests"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import os, random\nimport numpy as np\n\ndef set_seed(seed=42):\n    random.seed(seed)\n    np.random.seed(seed)\n    os.environ[\"PYTHONHASHSEED\"] = str(seed)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Commit data pointer files (.dvc) directly to Git alongside pipeline definitions, keeping versioned data in lockstep with model code."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does multi-threaded execution often break reproducibility?",
+                  "a": "Asynchronous thread race conditions and non-deterministic floating-point summation orders cause slight variations."
+                },
+                {
+                  "q": "What is the core benefit of content-addressable storage in data pipelines?",
+                  "a": "It associates data versions with content hashes rather than file paths, preventing accidental mutation of historical inputs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Data Preparation Playbook",
+  "slug": "data-preparation",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Automated Tabular EDA and Profiling",
+      "level": "Beginner",
+      "build": "Ingest raw CSV data, compute missingness rates, and generate distribution reports with ydata-profiling.",
+      "skills": "Exploratory data analysis, schema validation, missing data profiling"
+    },
+    {
+      "name": "Entity Deduplication Pipeline",
+      "level": "Beginner",
+      "build": "Identify and resolve fuzzy duplicate customer records using string similarity metrics in recordlinkage.",
+      "skills": "Jaro-Winkler distance, blocking rules, record linkage, data deduplication"
+    },
+    {
+      "name": "Leak-Free Missing Value Imputer",
+      "level": "Intermediate",
+      "build": "Fit iterative imputers on training splits only and transform test sets within scikit-learn Pipeline objects.",
+      "skills": "Data leakage prevention, IterativeImputer, scikit-learn Pipeline design"
+    },
+    {
+      "name": "Robust Outlier Filter Engine",
+      "level": "Intermediate",
+      "build": "Detect multimodal anomalies using IsolationForest and robust z-scores; cap tails to avoid data loss.",
+      "skills": "IsolationForest, IQR clipping, distribution shifts, contamination tuning"
+    },
+    {
+      "name": "Reproducible Data Validation DAG",
+      "level": "Advanced",
+      "build": "Enforce strict column contracts, schema drift checks, and deterministic versioning using Great Expectations.",
+      "skills": "Data contract enforcement, Great Expectations, DVC, data drift monitoring"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Profile Missing Values and Cardinality",
+      "lang": "python",
+      "code": "import pandas as pd\ndf = pd.read_csv(\"dataset.csv\")\nnull_pct = df.isna().mean() * 100\ncardinality = df.nunique()\nreport = pd.DataFrame({\"null_%\": null_pct, \"unique\": cardinality})\nprint(report[report[\"null_%\"] > 0].sort_values(\"null_%\"))"
+    },
+    {
+      "heading": "Winsorize Outliers via IQR",
+      "lang": "python",
+      "code": "import numpy as np\nq25, q75 = df[\"val\"].quantile([0.25, 0.75])\niqr = q75 - q25\nlower, upper = q25 - 1.5 * iqr, q75 + 1.5 * iqr\ndf[\"val_clipped\"] = df[\"val\"].clip(lower=lower, upper=upper)"
+    },
+    {
+      "heading": "Window Deduplication in SQL",
+      "lang": "sql",
+      "code": "WITH ranked AS (\n  SELECT *, ROW_NUMBER() OVER (\n    PARTITION BY email ORDER BY updated_at DESC\n  ) AS rn FROM users\n)\nSELECT * FROM ranked WHERE rn = 1;"
+    },
+    {
+      "heading": "Leak-Free Imputation Pipeline",
+      "lang": "python",
+      "code": "from sklearn.pipeline import Pipeline\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.preprocessing import StandardScaler\npipe = Pipeline([(\"imp\", SimpleImputer(strategy=\"median\")),\n                 (\"scale\", StandardScaler())])\nX_train_proc = pipe.fit_transform(X_train)"
+    },
+    {
+      "heading": "Schema Contract Validation",
+      "lang": "python",
+      "code": "import pandera as pa\nschema = pa.DataFrameSchema({\n    \"age\": pa.Column(int, pa.Check.in_range(0, 120)),\n    \"income\": pa.Column(float, pa.Check.ge(0)),\n    \"status\": pa.Column(str, pa.Check.isin([\"A\", \"I\"]))})\nvalidated_df = schema.validate(df)"
+    }
+  ]
+}
