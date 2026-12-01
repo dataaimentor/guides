@@ -282,7 +282,9 @@ def _call(provider: Provider, model: str, prompt: str,
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
         preview = " ".join(body[:300].split())
-        provider_wide = exc.code in (401, 403, 429, 500, 502, 503, 504)
+        provider_wide = exc.code in (401, 403, 500, 502, 503, 504) or (
+            exc.code == 429 and provider.name != "groq"
+        )
         raise ProviderFailure(
             provider.name, model, f"HTTP {exc.code}: {preview}", provider_wide
         ) from exc
