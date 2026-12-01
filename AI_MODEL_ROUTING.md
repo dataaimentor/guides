@@ -5,6 +5,7 @@
 All guide-generation stages (outline, section writing, technical review and extras)
 use the same router. The workflow-failure guardian uses the same open-model pool.
 
+0. **Local Ollama (optional)** — when `OLLAMA_BASE_URL` is set, rotate across four local models by default: `qwen3:8b`, `qwen2.5-coder:7b`, `deepseek-r1:8b`, and `mistral:7b-instruct`. This is the only route that avoids hosted inference quotas; it requires a machine that stays online.
 1. **Groq free tier** — live-catalogue-checked allowlist:
    - `openai/gpt-oss-120b`
    - `openai/gpt-oss-20b`
@@ -38,10 +39,12 @@ Add these repository **Actions secrets**:
 | `CLOUDFLARE_API_TOKEN` | Cloudflare Workers AI token with AI Read/Run permissions |
 | `GEMINI_API_KEY` | Google AI Studio key for the final fallback only |
 
-Add these repository **Actions variables**:
+Add these repository **Actions variables** (the Ollama variables are optional):
 
 | Variable | Value / when to enable |
 |---|---|
+| `OLLAMA_BASE_URL` | Optional reachable Ollama OpenAI-compatible endpoint, e.g. `http://localhost:11434/v1` for local execution (not reachable from GitHub-hosted runners) |
+| `OLLAMA_MODELS` | Optional comma-separated local model overrides; leave blank for the four defaults |
 | `GROQ_FREE_TIER_ACK` | `true` only while the Groq account remains on its Free plan |
 | `CLOUDFLARE_FREE_TIER_ACK` | `true` only while the account remains on Workers Free |
 | `GEMINI_FREE_TIER_ACK` | `true` only when the key is on the Google AI Studio free tier |
