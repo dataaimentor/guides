@@ -85,7 +85,37 @@ free provider will always be available: free quotas, model availability and serv
 policies can change. If all enabled free providers are exhausted and the Gemini
 free-tier fallback is not enabled, generation fails closed instead of spending money.
 
+## Local Ollama setup
+
+For local execution on a developer machine, install Ollama and pull the four default
+models:
+
+```powershell
+ollama pull qwen3:8b
+ollama pull qwen2.5-coder:7b
+ollama pull deepseek-r1:8b
+ollama pull mistral:7b-instruct
+```
+
+Set `OLLAMA_BASE_URL=http://localhost:11434/v1` when running the generator locally.
+The router will rotate across all four local models before trying hosted providers.
+GitHub-hosted runners cannot reach your computer's localhost; scheduled cloud runs
+will therefore use the hosted free providers unless a secured, always-on Ollama
+endpoint or self-hosted runner is configured.
+
 For unlimited inference without external quotas, a local Ollama model on a machine
 that remains online is the longer-term option. A GitHub-hosted runner cannot access
 a developer's local GPU without a separately secured self-hosted runner or private
 inference endpoint.
+
+## Providers deliberately not enabled
+
+Hugging Face Inference Providers are not used for scheduled production generation: the
+published free-user allocation is only $0.10/month and additional usage is pay-as-you-go.
+That is not a dependable zero-cost operating budget. Other providers are added only
+when a stable free-tier allowance and explicit zero-cost model selection can be verified.
+
+Model weights and licenses are not identical concepts. The router uses open-weight
+families with published licenses; check each model's license before redistributing
+weights or derivative outputs. GPT-OSS, Qwen and Gemma include permissive releases;
+NVIDIA and other open-weight families may have their own model-specific terms.
