@@ -146,6 +146,24 @@ class PipelineTest(unittest.TestCase):
                 ["gemini-2.5-flash", "gemini-2.0-flash"],
             )
 
+    def test_generation_resumes_completed_checkpoint_without_llm_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            checkpoint = tmp / "generation-checkpoint.json"
+            spec = copy.deepcopy(SAMPLE)
+            spec.update(title=TOPICS[0]["title"], slug=TOPICS[0]["slug"], edition="2026")
+            checkpoint.write_text(json.dumps({
+                "topic_slug": TOPICS[0]["slug"],
+                "spec": spec,
+                "completed_phases": 3,
+            }))
+            with mock.patch.object(generate, "OUT", tmp), \
+                 mock.patch.object(generate, "CHECKPOINT", checkpoint), \
+                 mock.patch.object(generate, "call_gemini", side_effect=AssertionError("LLM call not expected")):
+                resumed = generate.generate_spec(TOPICS[0])
+            self.assertEqual(resumed["slug"], TOPICS[0]["slug"])
+            self.assertFalse(checkpoint.exists())
+
     def test_mark_posted_is_idempotent(self):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
