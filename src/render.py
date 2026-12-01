@@ -36,6 +36,53 @@ REPLACE = {"→": "->", "←": "<-", "↔": "<->", "⇒": "=>", "≥": ">=",
            "≤": "<=", "≠": "!=", "✓": "-", "✔": "-", "\t": "    "}
 
 
+def apply_document_theme(spec: dict) -> str:
+    """Apply a subject- and intensity-aware palette and font pairing to all guide pages."""
+    global INK, BODY, MUTED, RULE, PANEL, ACCENT, ACCENT_BG
+    subject = " ".join([
+        str(spec.get("title", "")), str(spec.get("tagline", "")),
+        str(spec.get("description", "")),
+        " ".join(str(p.get("name", "")) + " " + " ".join(
+            str(s.get("title", "")) + " " + str(s.get("keywords", ""))
+            for s in p.get("sections", [])
+        ) for p in spec.get("phases", [])),
+    ]).lower()
+
+    if any(word in subject for word in ("security", "cybersecurity", "privacy", "compliance", "threat", "incident", "zero trust")):
+        INK, BODY, MUTED = (42, 16, 20), (76, 35, 40), (132, 73, 76)
+        RULE, PANEL = (242, 198, 198), (255, 241, 240)
+        ACCENT, ACCENT_BG = (185, 28, 28), (254, 226, 226)
+        FILES["b"], FILES["m"] = "JetBrainsMono-Regular.ttf", "JetBrainsMono-Regular.ttf"
+        theme = "critical-red-mono"
+    elif any(word in subject for word in ("production", "architecture", "optimization", "observability", "streaming", "advanced", "agentic", "distributed")):
+        INK, BODY, MUTED = (8, 25, 43), (32, 53, 72), (91, 112, 132)
+        RULE, PANEL = (190, 224, 235), (235, 248, 252)
+        ACCENT, ACCENT_BG = (8, 145, 178), (207, 250, 254)
+        FILES["b"], FILES["m"] = "JetBrainsMono-Regular.ttf", "Poppins-Medium.ttf"
+        theme = "engineering-cyan-mono"
+    elif any(word in subject for word in ("llm", "rag", "agent", "generative ai", "genai", "foundation model", "machine learning")):
+        INK, BODY, MUTED = (20, 18, 48), (48, 43, 78), (104, 99, 137)
+        RULE, PANEL = (220, 214, 246), (244, 240, 255)
+        ACCENT, ACCENT_BG = (91, 50, 214), (240, 236, 253)
+        FILES["b"], FILES["m"] = "Poppins-Bold.ttf", "Poppins-Medium.ttf"
+        theme = "ai-indigo-editorial"
+    elif any(word in subject for word in ("cloud", "database", "sql", "warehouse", "data engineering", "pipeline", "etl")):
+        INK, BODY, MUTED = (37, 27, 23), (67, 52, 45), (126, 103, 91)
+        RULE, PANEL = (235, 216, 203), (250, 243, 236)
+        ACCENT, ACCENT_BG = (194, 83, 43), (255, 237, 213)
+        FILES["b"], FILES["m"] = "Poppins-Bold.ttf", "JetBrainsMono-Regular.ttf"
+        theme = "data-terracotta-mixed"
+    else:
+        INK, BODY, MUTED = (13, 35, 30), (43, 68, 60), (91, 119, 107)
+        RULE, PANEL = (205, 226, 215), (239, 248, 242)
+        ACCENT, ACCENT_BG = (15, 118, 110), (220, 252, 231)
+        FILES["b"], FILES["m"] = "Poppins-Bold.ttf", "Poppins-Medium.ttf"
+        theme = "learning-sage"
+    font.cache_clear()
+    _charset.cache_clear()
+    return theme
+
+
 class Overflow(Exception):
     """A page cannot fit even at the smallest readable size."""
 
@@ -459,6 +506,8 @@ def build_pages(spec: dict) -> list[Image.Image]:
 
 
 def render(spec: dict, out_dir: Path) -> list[Path]:
+    theme = apply_document_theme(spec)
+    print(f"Guide visual theme: {theme}")
     images = build_pages(spec)
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
