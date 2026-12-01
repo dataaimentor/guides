@@ -794,10 +794,10 @@
     const hookWords = hookSentence.split(/\s+/).filter(Boolean);
     const hook = hookWords.length > 9 ? hookWords.slice(0, 9).join(' ') + '…' : hookSentence;
     const title = String(spec.title || 'DATA & AI').trim();
-    document.getElementById('introCover').innerHTML = \`
-      <div class="cover-kicker">\${esc(spec.badge || 'DATA & AI')} · THE 30-SECOND BREAKDOWN</div>
-      <div class="cover-hook">\${esc(hook)}</div>
-      <div class="cover-title">\${esc(title)} — explained with practical engineering examples.</div>
+    document.getElementById('introCover').innerHTML = `
+      <div class="cover-kicker">${esc(spec.badge || 'DATA & AI')} · THE 30-SECOND BREAKDOWN</div>
+      <div class="cover-hook">${esc(hook)}</div>
+      <div class="cover-title">${esc(title)} — explained with practical engineering examples.</div>
       <svg class="cover-character" viewBox="0 0 760 900" role="img" aria-label="Anime-inspired data engineer mentor">
         <defs><radialGradient id="coverAura"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>
         <circle class="aura" cx="410" cy="430" r="330"/><circle cx="410" cy="430" r="260" fill="url(#coverAura)" opacity=".5"/>
@@ -817,7 +817,7 @@
         <path d="M550 725h76 M550 744h54" stroke="#8be9ff" stroke-width="6" stroke-linecap="round"/>
       </svg>
       <div class="cover-bottom"><strong>@DATAAIMENTOR</strong><span>LET'S BREAK IT DOWN →</span></div>
-    \`;
+    `;
 
   };
 
