@@ -24,6 +24,12 @@ class RouterTest(unittest.TestCase):
             {"id": "nvidia/nemotron-3.5-lightning:free",
              "pricing": {"prompt": "0", "completion": "0"},
              "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "recursive/flint-v1.0:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "nvidia/nemotron-3-ultra:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
             {"id": "nvidia/embed-model:free",
              "pricing": {"prompt": "0", "completion": "0"},
              "architecture": {"input_modalities": ["text"], "output_modalities": ["embedding"]}},
@@ -32,7 +38,9 @@ class RouterTest(unittest.TestCase):
             models = llm_router.discover_openrouter_free_models("key")
         self.assertEqual(models, [
             "nvidia/nemotron-3.5-lightning:free",
+            "recursive/flint-v1.0:free",
             "google/gemma-4-26b-a4b-it:free",
+            "nvidia/nemotron-3-ultra:free",
         ])
 
     def test_providers_require_free_tier_acknowledgements(self):
