@@ -131,7 +131,7 @@ SANITIZED WORKFLOW LOGS:
         f"**Patch decision:** {patch_required}\n\n**Reason:** {reason}\n",
     )
 
-    if category != "code_bug" or confidence < 0.85 or not patch_required:
+    if not patch_is_eligible(diagnosis):
         print(
             f"Self-heal stopped safely: category={category}, "
             f"confidence={confidence:.2f}, patch_required={patch_required}"
@@ -189,14 +189,53 @@ CURRENT ALLOWED SOURCE CONTEXT:
     print(f"Prepared a candidate patch for run {run_id}; tests and path guards are next.")
 
 
+def patch_paths(diff: str) -> set[str]:
+    """Parse and validate both sides of every file header in a text-only diff."""
+    paths = set()
+    if "GIT binary patch" in diff or "Binary files " in diff:
+        raise RuntimeError("Binary patches are not permitted")
+    if re.search(r"(?m)^(rename|copy) (from|to) ", diff):
+        raise RuntimeError("Rename and copy patches are not permitted")
+    if re.search(r"(?m)^(old|new) mode ", diff):
+        raise RuntimeError("File mode changes are not permitted")
+    for line in diff.splitlines():
+        if not (line.startswith("--- ") or line.startswith("+++ ")):
+            continue
+        raw = line[4:].split("\t", 1)[0].strip()
+        if raw == "/dev/null":
+            continue
+        if raw.startswith(("a/", "b/")):
+            raw = raw[2:]
+        path = Path(raw)
+        if path.is_absolute() or ".." in path.parts or str(path) in ("", "."):
+            raise RuntimeError(f"Unsafe patch path: {raw}")
+        normalized = path.as_posix()
+        if normalized not in ALLOWED:
+            raise RuntimeError(f"Patch contains disallowed path: {normalized}")
+        paths.add(normalized)
+    return paths
+
+
+def patch_is_eligible(diagnosis: dict) -> bool:
+    try:
+        confidence = float(diagnosis.get("confidence", 0) or 0)
+    except (TypeError, ValueError):
+        return False
+    return (
+        diagnosis.get("category") == "code_bug"
+        and diagnosis.get("patch_required") is True
+        and confidence >= 0.85
+    )
+
+
 def validate_patch() -> None:
     if not PATCH.exists():
         set_output("validated", "false")
         return
     diff = PATCH.read_text(encoding="utf-8")
-    paths = set(re.findall(r"^\+\+\+ b/(.+)$", diff, flags=re.MULTILINE))
-    if not paths or not paths.issubset(ALLOWED):
-        raise RuntimeError(f"Patch contains disallowed paths: {sorted(paths - ALLOWED)}")
+    paths = patch_paths(diff)
+    if not paths:
+        raise RuntimeError("Patch does not modify any allowlisted source or test file")
     if re.search(r"(?im)^\+.*\b(subprocess|os\.system|eval|exec)\b", diff):
         raise RuntimeError("Patch contains a prohibited execution primitive")
     before_test_count = 0
