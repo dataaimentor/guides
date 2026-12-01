@@ -153,6 +153,50 @@
   #root[data-theme="midnight_cyan"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(27,213,242,.62),transparent 48%),linear-gradient(145deg,#04151e,#07374a 55%,#080d1d); }
   #root[data-theme="sunset_gold"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(255,193,70,.68),transparent 48%),linear-gradient(145deg,#21130b,#543016 55%,#0d1020); }
 
+  /* AI-directed cover system: flat palette tokens and eight layout archetypes */
+  .intro-cover { position:absolute; inset:0; z-index:18; display:flex; overflow:hidden; isolation:isolate; padding:250px 72px 270px; color:var(--cover-ink); background:var(--cover-bg); font-family:'Inter',sans-serif; }
+  .intro-cover::before { content:""; position:absolute; inset:0; z-index:-1; opacity:.18; background-image:radial-gradient(var(--cover-accent) 2px,transparent 2px); background-size:34px 34px; mask-image:linear-gradient(120deg,black,transparent 75%); }
+  .cover-layout { position:relative; width:100%; min-height:100%; display:flex; flex-direction:column; z-index:2; }
+  .cover-kicker { font:700 30px 'JetBrainsMono',monospace; letter-spacing:.04em; padding:14px 22px; border:3px solid var(--cover-ink); border-radius:999px; width:fit-content; background:var(--cover-panel); color:var(--cover-ink); }
+  .cover-hook { max-width:930px; margin-top:42px; font:700 116px/.98 'SpaceGrotesk',sans-serif; letter-spacing:-.055em; text-transform:uppercase; color:var(--cover-ink); text-wrap:balance; }
+  .cover-hook .accent { color:var(--cover-accent); background:var(--cover-accent-bg); padding:0 .06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+  .cover-title { max-width:790px; margin-top:30px; font:600 34px/1.2 'Inter',sans-serif; color:var(--cover-ink); }
+  .cover-chip-row { display:flex; flex-wrap:wrap; gap:18px; margin-top:30px; }
+  .cover-chip { font:700 28px 'JetBrainsMono',monospace; border:3px solid var(--cover-ink); border-radius:16px; padding:12px 18px; background:var(--cover-panel); transform:rotate(-3deg); }
+  .cover-logo { width:280px; height:280px; object-fit:contain; border-radius:50%; border:12px solid #fff; background:#fff; box-shadow:18px 18px 0 var(--cover-accent); }
+  .cover-bottom { position:absolute; z-index:5; left:72px; right:72px; bottom:300px; display:flex; align-items:center; justify-content:space-between; color:var(--cover-ink); font:700 27px 'Inter',sans-serif; border-top:3px solid var(--cover-ink); padding-top:20px; }
+  .cover-extra { margin-top:34px; }
+  .cover-band { position:absolute; left:-90px; right:-90px; bottom:360px; height:270px; background:var(--cover-accent); transform:rotate(-4deg); z-index:0; }
+  .cover--centered_hero .cover-layout { align-items:center; text-align:center; }
+  .cover--centered_hero .cover-logo { width:320px; height:320px; margin:0 auto 10px; }
+  .cover--centered_hero .cover-hook { font-size:126px; max-width:900px; }
+  .cover--editorial_left .cover-layout { align-items:flex-start; text-align:left; }
+  .cover--editorial_left .cover-hook { font-size:142px; max-width:900px; }
+  .cover--editorial_left .cover-logo { position:absolute; left:0; bottom:20px; width:250px; height:250px; z-index:4; }
+  .cover--giant_number .cover-layout::before { content:"01"; font:700 350px/.8 'SpaceGrotesk',sans-serif; color:var(--cover-accent); }
+  .cover--giant_number .cover-hook { margin-top:15px; }
+  .cover--giant_number .cover-extra { background:var(--cover-panel); border:4px solid var(--cover-ink); border-radius:28px; padding:30px; font:600 30px/1.25 'JetBrainsMono',monospace; }
+  .cover--roadmap_timeline .cover-extra { border-left:8px solid var(--cover-accent); padding-left:34px; display:grid; gap:20px; }
+  .cover-roadmap-row { display:flex; align-items:center; gap:22px; font:700 36px 'SpaceGrotesk',sans-serif; }
+  .cover-roadmap-node { display:grid; place-items:center; width:58px; height:58px; border-radius:50%; background:var(--cover-accent); color:var(--cover-ink); border:3px solid var(--cover-ink); }
+  .cover--chat_question .cover-hook { background:var(--cover-panel); border:4px solid var(--cover-ink); border-radius:40px; padding:40px; box-shadow:18px 18px 0 var(--cover-accent); }
+  .cover--chat_question .cover-chip { flex:1 1 38%; text-align:center; transform:none; }
+  .cover--follow_cta .cover-layout { align-items:center; text-align:center; }
+  .cover--follow_cta .cover-hook { font-size:140px; }
+  .cover--follow_cta .cover-title { font-size:40px; }
+  .cover--versus_split::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,var(--cover-panel) 0 49.5%,var(--cover-accent) 50% 100%); opacity:.95; }
+  .cover--versus_split .cover-layout { align-items:center; text-align:center; }
+  .cover-versus-badge { display:grid; place-items:center; width:170px; height:170px; border-radius:50%; background:var(--cover-ink); color:var(--cover-bg); border:8px solid var(--cover-bg); font:700 70px 'SpaceGrotesk',sans-serif; margin:24px auto; }
+  .cover--face_poster .cover-layout { align-items:flex-start; text-align:left; }
+  .cover--face_poster .cover-logo { position:absolute; width:560px; height:560px; right:-5px; bottom:0; border-width:14px; box-shadow:24px 24px 0 var(--cover-accent); }
+  .cover--face_poster .cover-hook { max-width:650px; font-size:120px; z-index:4; }
+  #root[data-cover-palette="purple_night"] { --cover-bg:#14102B; --cover-ink:#EDE7FF; --cover-accent:#FBBF24; --cover-accent-bg:#7C3AED; --cover-panel:#2E1F5E; }
+  #root[data-cover-palette="teal_coral"] { --cover-bg:#FFF4E6; --cover-ink:#0B2B2A; --cover-accent:#E8472A; --cover-accent-bg:#2DD4BF; --cover-panel:#D7F8EF; }
+  #root[data-cover-palette="electric"] { --cover-bg:#0A1224; --cover-ink:#FFFFFF; --cover-accent:#C6FF3D; --cover-accent-bg:#2F6BFF; --cover-panel:#15294B; }
+  #root[data-cover-palette="sunset"] { --cover-bg:#2A0F2E; --cover-ink:#FFF1E6; --cover-accent:#FF4F8B; --cover-accent-bg:#FF9F43; --cover-panel:#4B1D4F; }
+  #root[data-cover-palette="mono_pop"] { --cover-bg:#FFE14D; --cover-ink:#111111; --cover-accent:#FF3B30; --cover-accent-bg:#FFFFFF; --cover-panel:#FFFFFF; }
+
+
   /* Same Headlines */
   .headline-wrap {
     position: absolute;
@@ -789,35 +833,47 @@
     LAST_BEAT = -1;
     applyTheme(spec.theme);
     document.getElementById('topicBadge').textContent = spec.badge || 'DATA & AI';
-    const rawHook = String(spec.beats?.[0]?.narration || spec.title || 'Master this concept');
-    const hookSentence = rawHook.split(/[.!?]/)[0].trim();
-    const hookWords = hookSentence.split(/\s+/).filter(Boolean);
-    const hook = hookWords.length > 9 ? hookWords.slice(0, 9).join(' ') + '…' : hookSentence;
-    const title = String(spec.title || 'DATA & AI').trim();
-    document.getElementById('introCover').innerHTML = `
-      <div class="cover-kicker">${esc(spec.badge || 'DATA & AI')} · THE 30-SECOND BREAKDOWN</div>
-      <div class="cover-hook">${esc(hook)}</div>
-      <div class="cover-title">${esc(title)} — explained with practical engineering examples.</div>
-      <svg class="cover-character" viewBox="0 0 760 900" role="img" aria-label="Anime-inspired data engineer mentor">
-        <defs><radialGradient id="coverAura"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>
-        <circle class="aura" cx="410" cy="430" r="330"/><circle cx="410" cy="430" r="260" fill="url(#coverAura)" opacity=".5"/>
-        <path class="hoodie" d="M170 900 Q175 690 250 625 L310 585 L500 585 L585 635 Q680 710 700 900Z"/>
-        <path class="skin" d="M315 540 L310 630 Q405 700 500 620 L485 520Z"/>
-        <path class="skin" d="M250 310 Q250 120 410 120 Q570 120 570 315 L550 465 Q520 575 410 590 Q300 570 270 465Z"/>
-        <path class="hair" d="M245 350 Q185 180 310 80 Q400 10 505 90 Q620 135 585 350 L550 270 L520 210 L485 265 L450 175 L410 245 L370 160 L340 260 L295 220Z"/>
-        <path fill="#171b2e" d="M270 345 Q300 285 345 305 Q375 320 390 350 Q350 340 330 370 Q300 365 270 390Z"/>
-        <path fill="#171b2e" d="M435 350 Q465 300 510 315 Q550 330 555 375 Q520 355 490 372 Q465 345 435 350Z"/>
-        <ellipse cx="345" cy="390" rx="19" ry="25" fill="#18263c"/><ellipse cx="485" cy="390" rx="19" ry="25" fill="#18263c"/>
-        <ellipse class="shine" cx="351" cy="382" rx="6" ry="8"/><ellipse class="shine" cx="491" cy="382" rx="6" ry="8"/>
-        <path d="M390 455 Q420 475 448 452" fill="none" stroke="#9d5260" stroke-width="8" stroke-linecap="round"/>
-        <path class="glasses" d="M292 365 Q330 335 380 360 L380 418 Q330 445 295 415Z M450 360 Q500 335 535 365 L532 415 Q495 445 450 418Z M380 380 Q415 360 450 380"/>
-        <path d="M345 610 Q410 660 485 610" fill="none" stroke="#6f8fca" stroke-width="12" stroke-linecap="round"/>
-        <path d="M560 670 L625 610 L680 680 L610 745Z" fill="var(--accent)" opacity=".85"/>
-        <rect x="530" y="695" width="118" height="72" rx="16" fill="#0a1328" stroke="#8be9ff" stroke-width="5" transform="rotate(-10 530 695)"/>
-        <path d="M550 725h76 M550 744h54" stroke="#8be9ff" stroke-width="6" stroke-linecap="round"/>
-      </svg>
-      <div class="cover-bottom"><strong>@DATAAIMENTOR</strong><span>LET'S BREAK IT DOWN →</span></div>
-    `;
+    const cover = spec.cover || {};
+    const archetype = cover.archetype || 'centered_hero';
+    const palette = cover.palette || 'purple_night';
+    const root = document.getElementById('root');
+    root.dataset.coverPalette = palette;
+    root.dataset.coverArchetype = archetype;
+    const hook = String(cover.hook || spec.title || '[YOUR HOOK]');
+    const accent = String(cover.accentWord || '');
+    const at = accent ? hook.toLowerCase().indexOf(accent.toLowerCase()) : -1;
+    const hookHtml = at >= 0
+      ? esc(hook.slice(0, at)) + '<span class="accent">' + esc(hook.slice(at, at + accent.length)) + '</span>' + esc(hook.slice(at + accent.length))
+      : esc(hook);
+    const chips = Array.isArray(cover.chips) ? cover.chips.slice(0, 2) : [];
+    const chipHtml = chips.map(x => '<span class="cover-chip">' + esc(x) + '</span>').join('');
+    const sceneTitles = (spec.beats || []).slice(0, 3).map((b, i) => String(b.headline || b.title || ('STEP ' + (i + 1))));
+    let extra = '';
+    if (archetype === 'giant_number') {
+      const code = (spec.beats || []).find(b => Array.isArray(b.code));
+      extra = '<div class="cover-extra">' + esc(code ? code.code.slice(0, 3).join('\n') : cover.supportLine || '') + '</div>';
+    } else if (archetype === 'roadmap_timeline') {
+      extra = '<div class="cover-extra">' + sceneTitles.map((x, i) => '<div class="cover-roadmap-row"><span class="cover-roadmap-node">' + (i + 1) + '</span><span>' + esc(x) + '</span></div>').join('') + '</div>';
+    } else if (archetype === 'chat_question') {
+      extra = '<div class="cover-extra cover-chip-row">' + (chipHtml || '<span class="cover-chip">COMMENT BELOW</span>') + '</div>';
+    } else if (archetype === 'versus_split') {
+      extra = '<div class="cover-versus-badge">VS</div><div class="cover-chip-row">' + sceneTitles.slice(0, 2).map(x => '<span class="cover-chip">' + esc(x) + '</span>').join('') + '</div>';
+    }
+    const coverMarkup = [
+      '<div class="cover-layout">',
+      '<div class="cover-kicker">' + esc(cover.tag || spec.badge || 'DATA AI MENTOR') + '</div>',
+      archetype === 'editorial_left' ? '<div class="cover-band"></div>' : '',
+      archetype === 'centered_hero' ? '<img class="cover-logo" src="../assets/logo.png" alt="Data AI Mentor logo">' : '',
+      '<div class="cover-hook">' + hookHtml + '</div>',
+      '<div class="cover-title">' + esc(cover.supportLine || spec.title || '[YOUR TOPIC]') + '</div>',
+      extra,
+      chipHtml && !['chat_question','versus_split'].includes(archetype) ? '<div class="cover-chip-row">' + chipHtml + '</div>' : '',
+      archetype !== 'centered_hero' ? '<img class="cover-logo" src="../assets/logo.png" alt="Data AI Mentor logo">' : '',
+      '</div>',
+      '<div class="cover-bottom"><strong>DATA AI MENTOR</strong><span>DATA | AI | CLOUD | CAREER</span></div>'
+    ].join('');
+    document.getElementById('introCover').className = 'intro-cover cover--' + archetype;
+    document.getElementById('introCover').innerHTML = coverMarkup;
 
   };
 
