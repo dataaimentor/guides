@@ -98,6 +98,16 @@ class PipelineTest(unittest.TestCase):
             reel_cover_director.record_history(path, override, "sql")
             self.assertEqual(reel_cover_director.load_history(path)[0]["slug"], "sql")
 
+    def test_cover_template_exposes_all_requested_archetypes_and_palette_tokens(self):
+        template = (ROOT / "src" / "reel_template.html").read_text(encoding="utf-8")
+        for archetype in reel_cover_director.ARCHETYPES:
+            self.assertIn("cover--" + archetype, template)
+        for palette in reel_cover_director.PALETTES:
+            self.assertIn('data-cover-palette="' + palette + '"', template)
+        self.assertIn('../assets/logo.png', template)
+        self.assertIn('cover-roadmap-row', template)
+        self.assertIn('cover-versus-badge', template)
+
     def test_cover_director_rejects_long_hooks_and_invalid_accent(self):
         base = {"archetype": "face_poster", "palette": "electric", "hook": "one two three four five six seven", "accentWord": "seven"}
         with self.assertRaises(ValueError):
