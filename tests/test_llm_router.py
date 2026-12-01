@@ -48,9 +48,24 @@ class RouterTest(unittest.TestCase):
              mock.patch.object(llm_router, "discover_openrouter_free_models",
                                return_value=["google/gemma-4-26b-a4b-it:free"]):
             providers = llm_router.configured_providers()
-        self.assertEqual([p.name for p in providers], ["groq", "cloudflare", "openrouter"])
+        self.assertEqual([p.name for p in providers], ["groq", "openrouter", "cloudflare"])
         self.assertGreaterEqual(len(providers[0].models), 3)
-        self.assertGreaterEqual(len(providers[1].models), 4)
+        self.assertGreaterEqual(len(providers[2].models), 4)
+
+    def test_provider_payload_uses_correct_completion_limit_field(self):
+        provider = llm_router.Provider(
+            "groq", "https://groq.test", "g", ("openai/gpt-oss-120b",),
+            {"Authorization": "Bearer g"},
+        )
+        captured = {}
+        def fake_request(url, headers, body, timeout=0):
+            captured.update(json.loads(body))
+            return {"choices": [{"message": {"content": '{"ok": true}'}}]}
+        with mock.patch.object(llm_router, "_json_request", side_effect=fake_request):
+            result = llm_router._call(provider, "openai/gpt-oss-120b", "prompt", 0.2, 1234)
+        self.assertEqual(result, '{"ok": true}')
+        self.assertEqual(captured["max_completion_tokens"], 1234)
+        self.assertNotIn("max_tokens", captured)
 
     def test_router_fails_over_to_next_provider(self):
         providers = [
