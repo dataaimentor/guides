@@ -127,6 +127,29 @@ class RouterTest(unittest.TestCase):
             llm_router.generate_json("two")
         self.assertEqual(seen, ["openai/gpt-oss-120b", "openai/gpt-oss-20b"])
 
+    def test_router_advances_to_remaining_models_after_failures(self):
+        provider = llm_router.Provider(
+            "groq", "https://groq.test", "g",
+            ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"),
+            {"Authorization": "Bearer g"},
+        )
+        seen = []
+        def fake_call(provider, model, prompt, temperature, max_tokens):
+            seen.append(model)
+            if model != "qwen/qwen3.8-27b":
+                raise llm_router.ProviderFailure(provider.name, model, "model unavailable")
+            return '{"ok": true}'
+        with mock.patch.object(llm_router, "configured_providers", return_value=[provider]), \
+             mock.patch.object(llm_router, "_call", side_effect=fake_call):
+            with self.assertRaises(llm_router.NoFreeProviderAvailable):
+                llm_router.generate_json("first")
+            self.assertEqual(llm_router.generate_json("second"), {"ok": True})
+        self.assertEqual(seen, [
+            "openai/gpt-oss-120b",
+            "openai/gpt-oss-20b",
+            "qwen/qwen3.8-27b",
+        ])
+
     def test_no_configured_provider_is_an_explicit_failure(self):
         with mock.patch.object(llm_router, "configured_providers", return_value=[]):
             with self.assertRaises(llm_router.NoFreeProviderAvailable):
