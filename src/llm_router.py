@@ -130,7 +130,8 @@ def discover_openrouter_free_models(key: str) -> list[str]:
 def configured_providers() -> list[Provider]:
     providers: list[Provider] = []
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if groq_key:
+    groq_free_ack = os.environ.get("GROQ_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
+    if groq_key and groq_free_ack:
         providers.append(Provider(
             "groq", "https://api.groq.com/openai/v1/chat/completions",
             groq_key, GROQ_MODELS,
