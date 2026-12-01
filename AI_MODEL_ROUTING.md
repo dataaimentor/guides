@@ -80,6 +80,14 @@ code, or itself. It does not auto-merge. Human review remains required before a 
 reaches `main`; this is intentional because model-generated code must not be allowed
 to silently rewrite production automation.
 
+## GitHub Actions compute
+
+This repository is public and the workflows use standard `ubuntu-latest` GitHub-hosted
+runners, not larger runners. GitHub documents standard hosted-runner usage in public
+repositories as free. Private repositories and larger runners have different billing
+rules, so do not change the repository visibility or runner labels without reviewing
+the current billing policy.
+
 ## Cost and availability guarantee
 
 The application does not call a paid model endpoint. This does not guarantee that a
