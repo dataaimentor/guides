@@ -70,6 +70,40 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(fake.calls, 9)  # 1 rejected + outline + 3 x (draft, review) + extras
         self.assertEqual(len(render.build_pages(spec)), 20)
 
+    def test_json_response_parser_accepts_fences_and_wrapped_object(self):
+        self.assertEqual(generate._parse_json_response('```json\n{"ok": true}\n```'), {"ok": True})
+        self.assertEqual(generate._parse_json_response('Result:\n{"ok": true}\nDone.'), {"ok": True})
+
+    def test_json_response_parser_rejects_empty_or_non_object(self):
+        for raw in ("", "   ", "not json", "[1, 2]"):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                generate._parse_json_response(raw)
+
+    def test_openai_compat_skips_empty_content_and_uses_next_model(self):
+        class Response:
+            status = 200
+            def __init__(self, body):
+                self.body = body
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return self.body.encode()
+
+        responses = [
+            Response(json.dumps({"choices": [{"message": {"content": ""}, "finish_reason": "stop"}],
+                                 "usage": {"completion_tokens": 0}})),
+            Response(json.dumps({"choices": [{"message": {"content": '{"ok": true}'},
+                                               "finish_reason": "stop"}]})),
+        ]
+        with mock.patch.object(generate.urllib.request, "urlopen", side_effect=responses), \
+             mock.patch.object(generate.time, "sleep"):
+            result = generate._call_openai_compat(
+                "https://example.test/chat/completions", "token",
+                ("model-empty", "model-good"), "prompt", 0.2)
+        self.assertEqual(result, {"ok": True})
+
     def test_caption_limits(self):
         caption = generate.caption_for(SAMPLE, {"hashtags": ["a", "b", "c", "d", "e", "f", "g"]})
         self.assertEqual(caption.count("#"), 5)
