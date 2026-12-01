@@ -23,7 +23,7 @@ SAMPLE = json.loads((ROOT / "sample" / "ai-data-engineering.json").read_text(enc
 TOPICS = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))["topics"]
 
 
-class FakeGemini:
+class FakeModelRouter:
     def __init__(self, bad_first_answer=False):
         self.phase = 0
         self.calls = 0
@@ -64,7 +64,7 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(raw.count(b"/Type /Page\n") + raw.count(b"/Type /Page\r") + raw.count(b"/Type /Page "), 20)
 
     def test_generation_with_retry(self):
-        fake = FakeGemini(bad_first_answer=True)
+        fake = FakeModelRouter(bad_first_answer=True)
         with mock.patch.object(generate, "call_gemini", fake):
             spec = generate.generate_spec(TOPICS[0])
         generate.validate(spec)
