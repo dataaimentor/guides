@@ -14,7 +14,7 @@ PALETTES = ("purple_night", "teal_coral", "electric", "sunset", "mono_pop")
 HISTORY_LIMIT = 5
 
 def _safe_text(value, limit=90):
-    return re.sub(r"\\s+", " ", str(value or "")).strip()[:limit]
+    return re.sub(r"\s+", " ", str(value or "")).strip()[:limit]
 
 def build_cover_prompt(topic: dict, reel_spec: dict, recent: list[dict]) -> str:
     from pathlib import Path
@@ -27,7 +27,7 @@ def build_cover_prompt(topic: dict, reel_spec: dict, recent: list[dict]) -> str:
         "existing_scene_types": [b.get("type", "") for b in reel_spec.get("beats", [])],
         "recent_cover_history": recent[-HISTORY_LIMIT:],
     }
-    return design_rules + "\\n\\nCURRENT REEL INPUT (preserve its existing teaching content):\\n" + json.dumps(source, ensure_ascii=False)
+    return design_rules + "\n\nCURRENT REEL INPUT (preserve its existing teaching content):\n" + json.dumps(source, ensure_ascii=False)
 
 def fallback_direction(topic: dict, reel_spec: dict) -> dict:
     title = _safe_text(reel_spec.get("title") or topic.get("title") or "[TOPIC]")
