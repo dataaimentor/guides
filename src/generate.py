@@ -420,10 +420,16 @@ def validate(spec: dict) -> None:
 # ---------------------------------------------------------------- prompts
 
 STYLE = """You are writing a detailed study guide for @dataaimentor on Instagram.
-Readers range from beginners to working engineers.
+Readers range from beginners to working engineers across the US, UK and other English-speaking markets.
+Write globally useful technical education, not content tied to one country's hiring market or slang.
 Rules:
 - Be technically accurate and specific. Explain the why, trade-offs and failure modes.
 - Use current, real APIs. Never invent functions, flags, products, statistics or prices.
+- Use clear international English, default to US technical spelling, and avoid region-specific idioms.
+- Use ISO 8601 dates and metric units where relevant; do not assume a local currency or country-specific service.
+- Prefer practical, reusable examples for working engineers; explain production consequences, not only definitions.
+- Across the wider editorial calendar, aim approximately for 45% hands-on tutorials, 25% production engineering,
+  20% AI engineering and 10% career/interview education. Keep each individual guide tightly focused on its topic.
 - Do not mention model version names; use a placeholder such as MODEL_NAME.
 - Never put real keys or secrets in code.
 - Plain ASCII punctuation. No emojis. No markdown syntax such as ** or backticks.
@@ -620,7 +626,9 @@ def caption_for(spec: dict, topic: dict) -> str:
     tags = [f"#{t}" for t in tags if t][:MAX_HASHTAGS]
     body = "\n".join(f"{i}. {name}" for i, name in enumerate(sections, 1))
     caption = (f"💬 Comment '{keyword}' below and I'll send you the complete 20-page {spec['title']} PDF study guide right to your DMs!\n\n"
-               f"{spec['title']} ({spec['edition']})\n\n{spec['description']}\n\n"
+               f"{spec['title']} ({spec['edition']})\n\n"
+               f"Practical {spec['title']} guide for data engineers, analytics engineers and AI engineers.\n"
+               f"{spec['description']}\n\n"
                f"Inside: 13 topics, 5 projects, about {hours} study hours\n\n{body}\n\n"
                f"📥 Comment '{keyword}' to get the free PDF sent to your direct messages!\n"
                f"Save it for quick revision and follow {render.HANDLE} for daily Data & AI guides.\n\n{' '.join(tags)}")
