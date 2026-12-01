@@ -42,14 +42,17 @@ OPENROUTER_PREFERRED = (
     "recursive/flint-v1.0:free",
     "google/gemma-4-26b-a4b-it:free",
     "google/gemma-4-31b-it:free",
-    "nvidia/nemotron-3-ultra:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
     "nvidia/nemotron-3.5-super-vl:free",
+    "baidu/ernie-5.5-flash-preview-20261110:free",
+    "liquid/lfm-3-1.7b-20261106:free",
 )
 
 # Restrict dynamic discovery to known open-weight model families. Pricing is
 # checked independently; a model must have a :free endpoint and $0 input/output.
 OPEN_MODEL_FAMILIES = (
     "nvidia/", "recursive/", "google/", "qwen/", "deepseek/", "mistralai/",
+    "baidu/", "liquid/",
 )
 
 _cursors: dict[str, int] = {}
