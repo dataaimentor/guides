@@ -463,7 +463,10 @@ def cheat_sheet(spec: dict) -> Page:
     blocks = []
     for item in spec["cheat_sheet"]:
         blocks += [{"type": "heading", "text": item["heading"]}, {"type": "code", "code": item["code"]}]
-    return flow(title_header("Cheat sheet"), blocks)
+    # Cheat sheets contain several independent code examples and can be
+    # denser than a section page. Preserve the 20-page design while trying
+    # a compact but still legible type scale before rejecting the content.
+    return flow(title_header("Cheat sheet"), blocks, sizes=range(27, 15, -1))
 
 
 def closing(spec: dict) -> Page:
