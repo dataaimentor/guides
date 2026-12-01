@@ -144,7 +144,7 @@ def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
         "pose": "explain",
         "headline": "LET'S BUILD",
         "accent_headline": "THIS IN PYTHON",
-        "narration": "Let's bring this into Python. Instead of blindly trusting what an AI model returns, we can define structured outputs, validate the response, and check whether the required information is actually present. This makes our applications much more predictable and easier to maintain.",
+        "narration": "Here's a simple Python pattern for safer AI outputs. Define the fields your application expects, constrain values like confidence, and add a check before using the result. That way, incomplete or low-confidence responses don't quietly move downstream.",
         "subtitle": "SEE THE CODE IN ACTION",
         "footer": "TYPED DATA & AI INTERFACES",
         "filename": f"{slug.replace('-', '_')[:16]}.py",
