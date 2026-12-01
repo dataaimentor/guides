@@ -210,9 +210,10 @@ jobs:
       - name: Record progress
         if: env.PUBLISH == 'true'
         run: |
-          # Rebase before copying generated binaries/docs into tracked paths. This
-          # avoids add/add conflicts when another commit reached main during rendering.
-          git pull --rebase origin main
+          set -euo pipefail
+          # Reel generation may update tracked cover_history.json. Do not pull
+          # while those changes are unstaged: stage and commit the complete
+          # generated state first, then rebase that commit onto the latest main.
           python src/generate.py --mark-posted
           TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
           PDF=$(python -c "import json; print(json.load(open('output/post.json'))['pdf'])")
@@ -226,6 +227,10 @@ jobs:
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
           git add history.json cover_history.json posts/ archive/ docs/
-          git commit -m "chore: record published guide and update web reader"
-          git pull --rebase
-          git push
+          if git diff --cached --quiet; then
+            echo "No repository progress changes to commit."
+          else
+            git commit -m "chore: record published guide and update web reader"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
