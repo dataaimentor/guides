@@ -27,8 +27,7 @@ TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
 IST = timezone(timedelta(hours=5, minutes=30))
-MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
+MODELS = [m.strip() for m in os.environ.get("GEMINI_MODEL", "").split(",") if m.strip()]
 MAX_HASHTAGS = 5
 ATTEMPTS = 3
 MIN_SECTION_CHARS = 1000
@@ -37,47 +36,31 @@ MIN_SECTION_CHARS = 1000
 # ---------------------------------------------------------------- Gemini
 
 def discover_models(key: str) -> list[str]:
-    """Discover available generateContent Gemini models for this API key, prioritized."""
-    candidates: list[str] = []
+    """Discover models enabled for this key; avoid stale model IDs."""
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models",
-        headers={"x-goog-api-key": key},
+        headers={"x-goog-api-key": key, "Accept": "application/json"},
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.load(resp)
-        for m in data.get("models", []):
-            if "generateContent" not in m.get("supportedGenerationMethods", []):
-                continue
-            name = m.get("name", "").removeprefix("models/")
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        candidates = []
+        for item in data.get("models", []):
+            name = item.get("name", "").removeprefix("models/")
             lower = name.lower()
-            if any(s in lower for s in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
+            if "generateContent" not in item.get("supportedGenerationMethods", []):
                 continue
-            if "gemini" in lower:
-                candidates.append(name)
+            if "gemini" not in lower or any(x in lower for x in ("embedding", "tts", "image", "live", "deprecated")):
+                continue
+            candidates.append(name)
     except Exception as exc:
-        print(f"Model discovery warning: {exc}", file=sys.stderr)
-
-    def rank(name: str) -> tuple[int, str]:
-        lower = name.lower()
-        if lower == "gemini-3.8-flash":
-            return (0, lower)
-        if "3." in lower and "flash" in lower:
-            return (1, lower)
-        if "flash" in lower:
-            return (2, lower)
-        if "3." in lower and "pro" in lower:
-            return (3, lower)
-        if "pro" in lower:
-            return (4, lower)
-        return (5, lower)
-
-    ordered = list(MODELS)
-    for c in sorted(set(candidates), key=rank):
-        if c not in ordered:
-            ordered.append(c)
-    return ordered[:10]
-
+        print(f"Gemini model discovery warning: {type(exc).__name__}: {exc}", file=sys.stderr)
+        candidates = []
+    candidates = sorted(set(candidates), key=lambda n: ("flash" not in n.lower(), "preview" in n.lower(), n.lower()))
+    if MODELS:
+        preferred = [m for m in MODELS if m in candidates]
+        candidates = preferred + [m for m in candidates if m not in preferred]
+    return candidates[:8] or ["gemini-2.5-flash"]
 
 def _parse_json_response(raw: str) -> dict:
     """Parse a JSON object, tolerating fences and harmless surrounding prose."""
@@ -124,170 +107,175 @@ def _parse_json_response(raw: str) -> dict:
     return value
 
 
-OSS_GITHUB_MODELS = (
-    "meta/llama-3.3-70b-instruct",
-    "meta/meta-llama-3.1-405b-instruct",
-    "deepseek/deepseek-v3",
-    "mistral-ai/mistral-large-2411",
+OSS_GROQ_MODELS = tuple(
+    model.strip() for model in os.environ.get(
+        "GROQ_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b"
+    ).split(",") if model.strip()
 )
-OSS_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-70b-versatile")
 
+def _response_preview(raw: str, limit: int = 240) -> str:
+    return " ".join(raw[:limit].split())
 
 def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt: str, temperature: float) -> dict:
-    """Call an OpenAI-compatible endpoint and diagnose unusable model responses."""
-    skip: set[str] = set()
-    last = "no open-source model tried"
-    for wait in (0, 15, 45):
-        if wait:
-            time.sleep(wait)
-        for model in models:
-            if model in skip:
-                continue
+    """Call an OpenAI-compatible provider with bounded retries and clear failures."""
+    if not models:
+        raise RuntimeError("No models configured for OpenAI-compatible provider")
+    last = "no model tried"
+    for model in models:
+        for attempt, wait in enumerate((0, 3, 10), start=1):
+            if wait:
+                time.sleep(wait)
             payload = json.dumps({
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": (
-                        "You are a senior Data & AI technical author. Return exactly one "
-                        "valid JSON object. Do not use markdown fences or surrounding prose."
-                    )},
+                    {"role": "system", "content": "Return exactly one valid JSON object."},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": temperature,
                 "max_tokens": 16384,
             }).encode()
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={
-                    "Content-Type": "application/json",
-                    "Accept": "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28",
-                    "User-Agent": "dataaimentor-guides/1.0",
-                    "Authorization": f"Bearer {key}",
-                },
-            )
+            req = urllib.request.Request(endpoint, data=payload, headers={
+                "Content-Type": "application/json", "Accept": "application/json",
+                "Authorization": f"Bearer {key}",
+                "User-Agent": "dataaimentor-guides/2.0",
+            })
             try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
-                    raw_body = resp.read().decode("utf-8", errors="replace")
-                if not raw_body.strip():
-                    raise ValueError("Provider returned an empty HTTP response body")
-                data = json.loads(raw_body)
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    status = getattr(resp, "status", 200)
+                    content_type = resp.headers.get("Content-Type", "")
+                    raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(
+                        f"Provider returned non-JSON HTTP {status}; "
+                        f"content_type={content_type!r}; "
+                        f"body_preview={_response_preview(raw)!r}"
+                    ) from exc
                 choices = data.get("choices") or []
                 if not choices:
-                    raise ValueError(f"Provider response has no choices; keys={list(data)[:12]}")
+                    raise RuntimeError(
+                        f"{model}: response has no choices; "
+                        f"provider_error={str(data.get('error', data))[:300]!r}"
+                    )
                 choice = choices[0]
                 message = choice.get("message") or {}
                 content = message.get("content")
                 if isinstance(content, list):
-                    content = "".join(
-                        part.get("text", "") for part in content
-                        if isinstance(part, dict) and part.get("type") in ("text", "output_text")
-                    )
-                finish = choice.get("finish_reason")
-                usage = data.get("usage") or {}
+                    content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
                 if not isinstance(content, str) or not content.strip():
-                    refusal = message.get("refusal")
-                    last = (
-                        f"{model}: empty message.content; finish_reason={finish!r}; "
-                        f"refusal={str(refusal)[:160]!r}; usage={usage}"
-                    )
-                    skip.add(model)
-                    print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
-                    continue
+                    last = f"{model}: empty content; finish_reason={choice.get('finish_reason')!r}"
+                    break
                 try:
                     return _parse_json_response(content)
                 except (ValueError, json.JSONDecodeError) as exc:
-                    last = (
-                        f"{model}: invalid JSON content ({type(exc).__name__}: {exc}); "
-                        f"content_chars={len(content)}; finish_reason={finish!r}; usage={usage}; "
-                        f"content_preview={content[:180]!r}"
-                    )
-                    # A malformed response is model/response-specific. Move to
-                    # the next model instead of spending all retries on it.
-                    skip.add(model)
+                    last = f"{model}: invalid generated JSON: {exc}; preview={_response_preview(content)!r}"
+                    break
             except urllib.error.HTTPError as exc:
-                body = exc.read().decode(errors="replace")[:500]
-                last = f"{model}: HTTP {exc.code} {body}"
+                body = exc.read().decode("utf-8", errors="replace")
+                last = f"{model}: HTTP {exc.code}; {_response_preview(body, 400)}"
                 if exc.code in (401, 403):
                     raise RuntimeError(last) from exc
-                if exc.code in (400, 404):
-                    skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
-                last = f"{model}: {type(exc).__name__}: {exc}"
-            print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
-        if len(skip) == len(models):
-            break
-    raise RuntimeError(f"Open-source LLM failed: {last}")
-
+                if exc.code in (400, 404, 422) or exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                    break
+                if attempt == 3:
+                    break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = f"{model}: network error {type(exc).__name__}: {exc}"
+                if attempt == 3:
+                    break
+            except RuntimeError:
+                raise
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                last = f"{model}: invalid provider response {type(exc).__name__}: {exc}"
+                break
+            print(f"LLM provider retry {attempt}/3 for {model}: {last}", file=sys.stderr)
+        print(f"LLM provider model unavailable - {last}", file=sys.stderr)
+    raise RuntimeError(f"OpenAI-compatible provider failed: {last}")
 
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Generate structured JSON using free open-source models (GitHub Models / Groq) with Gemini fallback."""
-    errors: list[str] = []
-
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if gh_token:
-        try:
-            return _call_openai_compat(
-                "https://models.github.ai/inference/chat/completions",
-                gh_token,
-                OSS_GITHUB_MODELS,
-                prompt,
-                temperature,
-            )
-        except Exception as exc:
-            errors.append(f"GitHubModels: {exc}")
-            print(f"GitHub Models unavailable, trying next provider: {exc}", file=sys.stderr)
-
+    """Use optional Groq first, then Gemini; GitHub Models has been retired."""
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
         try:
             return _call_openai_compat(
                 "https://api.groq.com/openai/v1/chat/completions",
-                groq_key,
-                OSS_GROQ_MODELS,
-                prompt,
-                temperature,
+                groq_key, OSS_GROQ_MODELS, prompt, temperature,
             )
         except Exception as exc:
-            errors.append(f"Groq: {exc}")
-            print(f"Groq unavailable, trying next provider: {exc}", file=sys.stderr)
-
+            print(f"Groq unavailable; falling back to Gemini: {type(exc).__name__}: {exc}", file=sys.stderr)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("All configured LLM providers failed: " + " | ".join(errors or ["No API token set"]))
+        raise RuntimeError("GEMINI_API_KEY is required when Groq is unavailable")
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
-                             "maxOutputTokens": 32768},
+        "generationConfig": {
+            "temperature": temperature, "responseMimeType": "application/json",
+            "maxOutputTokens": 32768,
+        },
     }).encode()
     models = discover_models(key)
-    skip: set[str] = set()
     last = "no model tried"
-    for wait in (0, 20, 60):
-        time.sleep(wait)
-        for model in models:
-            if model in skip:
-                continue
+    for model in models:
+        for attempt, wait in enumerate((0, 4, 12), start=1):
+            if wait:
+                time.sleep(wait)
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                data=payload, headers={
+                    "Content-Type": "application/json", "Accept": "application/json",
+                    "x-goog-api-key": key,
+                },
+            )
             try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
-                    data = json.load(resp)
-                parts = data["candidates"][0]["content"]["parts"]
-                return _parse_json_response("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    status = getattr(resp, "status", 200)
+                    content_type = resp.headers.get("Content-Type", "")
+                    raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(
+                        f"Gemini returned non-JSON HTTP {status}; content_type={content_type!r}; "
+                        f"body_preview={_response_preview(raw)!r}"
+                    ) from exc
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    feedback = data.get("promptFeedback") or {}
+                    last = f"{model}: no candidates; block_reason={feedback.get('blockReason')!r}"
+                    break
+                candidate = candidates[0]
+                parts = (candidate.get("content") or {}).get("parts") or []
+                content = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+                if not content.strip():
+                    last = f"{model}: empty content; finish_reason={candidate.get('finishReason')!r}"
+                    break
+                try:
+                    return _parse_json_response(content)
+                except (ValueError, json.JSONDecodeError) as exc:
+                    last = f"{model}: invalid generated JSON: {exc}; preview={_response_preview(content)!r}"
+                    break
             except urllib.error.HTTPError as exc:
-                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                body = exc.read().decode("utf-8", errors="replace")
+                last = f"{model}: HTTP {exc.code}; {_response_preview(body, 400)}"
                 if exc.code in (401, 403):
                     raise RuntimeError(last) from exc
-                if exc.code in (400, 404):
-                    skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
-                last = f"{model}: {type(exc).__name__}: {exc}"
-            print(f"Gemini attempt failed - {last}", file=sys.stderr)
-    raise RuntimeError(f"Gemini failed: {last}")
-
+                if exc.code in (400, 404, 422) or exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                    break
+                if attempt == 3:
+                    break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = f"{model}: network error {type(exc).__name__}: {exc}"
+                if attempt == 3:
+                    break
+            except RuntimeError:
+                raise
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                last = f"{model}: malformed Gemini response {type(exc).__name__}: {exc}"
+                break
+            print(f"Gemini retry {attempt}/3 for {model}: {last}", file=sys.stderr)
+        print(f"Gemini model unavailable - {last}", file=sys.stderr)
+    raise RuntimeError(f"Gemini failed across {len(models)} discovered model(s): {last}")
 
 # ---------------------------------------------------------------- validation
 
