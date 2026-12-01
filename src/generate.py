@@ -144,7 +144,7 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
             try:
                 with urllib.request.urlopen(req, timeout=180) as resp:
                     status = getattr(resp, "status", 200)
-                    content_type = resp.headers.get("Content-Type", "")
+                    content_type = getattr(resp, "headers", {}).get("Content-Type", "")
                     raw = resp.read().decode("utf-8", errors="replace")
                 try:
                     data = json.loads(raw)
