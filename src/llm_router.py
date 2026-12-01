@@ -54,17 +54,19 @@ OPEN_MODEL_FAMILIES = (
 
 _cursors: dict[str, int] = {}
 _cooldowns: dict[str, float] = {}
+_provider_cursor = 0
 _openrouter_cache: list[str] | None = None
 _groq_cache: list[str] | None = None
 
 
 class ProviderFailure(RuntimeError):
     def __init__(self, provider: str, model: str, message: str,
-                 provider_wide: bool = False):
+                 provider_wide: bool = False, status_code: int | None = None):
         super().__init__(f"{provider}/{model}: {message}")
         self.provider = provider
         self.model = model
         self.provider_wide = provider_wide
+        self.status_code = status_code
 
 
 class NoFreeProviderAvailable(RuntimeError):
@@ -287,7 +289,8 @@ def _call(provider: Provider, model: str, prompt: str,
             exc.code == 429 and provider.name != "groq"
         )
         raise ProviderFailure(
-            provider.name, model, f"HTTP {exc.code}: {preview}", provider_wide
+            provider.name, model, f"HTTP {exc.code}: {preview}",
+            provider_wide, status_code=exc.code,
         ) from exc
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
         raise ProviderFailure(
@@ -320,23 +323,27 @@ def _call(provider: Provider, model: str, prompt: str,
 
 def _generate(prompt: str, temperature: float, max_tokens: int,
               want_json: bool) -> str | dict:
+    global _provider_cursor
     providers = configured_providers()
     failures = []
     if not providers:
         raise NoFreeProviderAvailable(
-            "No free open-model provider configured. Set GROQ_API_KEY, "
-            "OPENROUTER_API_KEY, or Cloudflare free-tier credentials."
+            "No free open-model provider configured. Set OLLAMA_BASE_URL, "
+            "GROQ_API_KEY, OPENROUTER_API_KEY, or Cloudflare free-tier credentials."
         )
 
+    # Round-robin across configured providers so free capacity is shared instead
+    # of exhausting one provider while leaving the others unused.
+    provider_start = _provider_cursor % len(providers)
+    ordered = providers[provider_start:] + providers[:provider_start]
     now = time.monotonic()
-    for provider in providers:
+    for provider in ordered:
         if _cooldowns.get(provider.name, 0) > now:
             failures.append(f"{provider.name}: provider cooldown active")
             continue
         start = _cursors.get(provider.name, 0) % len(provider.models)
         # Two model attempts per provider keeps quota use bounded. Failed
-        # attempts advance the cursor so the next stage reaches the remaining
-        # models instead of getting stuck retrying the same first pair.
+        # attempts advance the cursor so later stages reach the remaining models.
         attempts = min(2, len(provider.models))
         attempted = 0
         for offset in range(attempts):
@@ -347,6 +354,7 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
                 content = _call(provider, model, prompt, temperature, max_tokens)
                 result = _parse_json(content) if want_json else content.strip()
                 _cursors[provider.name] = (index + 1) % len(provider.models)
+                _provider_cursor = (providers.index(provider) + 1) % len(providers)
                 print(
                     f"LLM selected provider={provider.name} model={model}",
                     file=sys.stderr,
@@ -356,7 +364,12 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
                 failures.append(str(exc))
                 print(f"Open-model fallback: {exc}", file=sys.stderr)
                 if exc.provider_wide:
-                    cooldown = 600 if "HTTP 401" in str(exc) or "HTTP 403" in str(exc) else 45
+                    if exc.status_code in (401, 403):
+                        cooldown = 3600
+                    elif exc.status_code == 429 and provider.name in ("openrouter", "cloudflare"):
+                        cooldown = 12 * 60 * 60
+                    else:
+                        cooldown = 60
                     _cooldowns[provider.name] = time.monotonic() + cooldown
                     break
                 continue
@@ -369,6 +382,7 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
                 )
                 continue
         _cursors[provider.name] = (start + attempted) % len(provider.models)
+    _provider_cursor = (provider_start + 1) % len(providers)
     summary = " | ".join(failures[-12:])
     raise NoFreeProviderAvailable(
         f"All configured free open-model providers failed: {summary}"
@@ -389,8 +403,9 @@ def generate_text(prompt: str, temperature: float = 0.1,
 
 
 def reset_state_for_tests() -> None:
-    global _openrouter_cache, _groq_cache
+    global _openrouter_cache, _groq_cache, _provider_cursor
     _cursors.clear()
     _cooldowns.clear()
+    _provider_cursor = 0
     _openrouter_cache = None
     _groq_cache = None
