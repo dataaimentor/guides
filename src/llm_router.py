@@ -1,0 +1,330 @@
+"""Zero-cost open-weight LLM router for Data AI Mentor.
+
+Routing order: Groq free tier -> Cloudflare Workers AI free allocation ->
+OpenRouter :free models -> Gemini fallback (handled by generate.py).
+
+Only explicitly free endpoints are used. No paid model IDs are permitted.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from typing import Any
+
+GROQ_MODELS = (
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+)
+
+CLOUDFLARE_MODELS = (
+    "@cf/openai/gpt-oss-120b",
+    "@cf/openai/gpt-oss-20b",
+    "@cf/qwen/qwen3.8-27b",
+    "@cf/google/gemma-4-26b-a4b-it",
+    "@cf/google/gemma-4-31b-it",
+)
+
+OPENROUTER_PREFERRED = (
+    "nvidia/nemotron-3.5-lightning:free",
+    "recursive/flint-v1.0:free",
+    "google/gemma-4-26b-a4b-it:free",
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3-ultra:free",
+    "nvidia/nemotron-3.5-super-vl:free",
+)
+
+# Restrict dynamic discovery to known open-weight model families. Pricing is
+# checked independently; a model must have a :free endpoint and $0 input/output.
+OPEN_MODEL_FAMILIES = (
+    "nvidia/", "recursive/", "google/", "qwen/", "deepseek/", "mistralai/",
+)
+
+_cursors: dict[str, int] = {}
+_openrouter_cache: list[str] | None = None
+
+
+class ProviderFailure(RuntimeError):
+    def __init__(self, provider: str, model: str, message: str,
+                 provider_wide: bool = False):
+        super().__init__(f"{provider}/{model}: {message}")
+        self.provider = provider
+        self.model = model
+        self.provider_wide = provider_wide
+
+
+class NoFreeProviderAvailable(RuntimeError):
+    """No configured zero-cost provider could complete the request."""
+
+
+@dataclass(frozen=True)
+class Provider:
+    name: str
+    endpoint: str
+    key: str
+    models: tuple[str, ...]
+    headers: dict[str, str]
+    kind: str = "openai"
+
+
+def _json_request(url: str, headers: dict[str, str], body: bytes | None = None,
+                  timeout: int = 25) -> dict[str, Any]:
+    req = urllib.request.Request(url, data=body, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        raw = response.read().decode("utf-8", errors="replace")
+    return json.loads(raw)
+
+
+def discover_openrouter_free_models(key: str) -> list[str]:
+    """Discover currently available free endpoints; never select paid models."""
+    global _openrouter_cache
+    if _openrouter_cache is not None:
+        return list(_openrouter_cache)
+    headers = {
+        "Authorization": f"Bearer {key}",
+        "Accept": "application/json",
+        "User-Agent": "dataaimentor-guides/2.0",
+    }
+    try:
+        data = _json_request("https://openrouter.ai/api/v1/models", headers, timeout=20)
+        available = []
+        for item in data.get("data", []):
+            model_id = str(item.get("id", ""))
+            pricing = item.get("pricing") or {}
+            architecture = item.get("architecture") or {}
+            input_modes = architecture.get("input_modalities") or ["text"]
+            output_modes = architecture.get("output_modalities") or ["text"]
+            prompt_price = float(pricing.get("prompt", 1) or 0)
+            completion_price = float(pricing.get("completion", 1) or 0)
+            if not model_id.endswith(":free"):
+                continue
+            if prompt_price != 0 or completion_price != 0:
+                continue
+            if not any(model_id.startswith(prefix) for prefix in OPEN_MODEL_FAMILIES):
+                continue
+            if "text" not in input_modes or "text" not in output_modes:
+                continue
+            if "embedding" in model_id.lower() or "rerank" in model_id.lower():
+                continue
+            available.append(model_id)
+        ordered = [m for m in OPENROUTER_PREFERRED if m in available]
+        ordered.extend(sorted(m for m in set(available) if m not in ordered))
+        _openrouter_cache = ordered[:12]
+    except Exception as exc:
+        print(
+            f"OpenRouter free-model discovery unavailable: {type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
+        # These are all explicit :free IDs; an unavailable ID will be skipped
+        # by the normal 404/model fallback path. Never fall back to a paid slug.
+        _openrouter_cache = list(OPENROUTER_PREFERRED)
+    return list(_openrouter_cache)
+
+
+def configured_providers() -> list[Provider]:
+    providers: list[Provider] = []
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    if groq_key:
+        providers.append(Provider(
+            "groq", "https://api.groq.com/openai/v1/chat/completions",
+            groq_key, GROQ_MODELS,
+            {"Authorization": f"Bearer {groq_key}"},
+        ))
+
+    cf_key = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    # This explicit acknowledgement prevents accidentally enabling usage on a
+    # paid Workers plan, where consumption above the free allowance is billed.
+    cf_free_ack = os.environ.get("CLOUDFLARE_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
+    if cf_key and cf_account and cf_free_ack:
+        providers.append(Provider(
+            "cloudflare",
+            f"https://api.cloudflare.com/client/v4/accounts/{cf_account}/ai/v1/chat/completions",
+            cf_key, CLOUDFLARE_MODELS,
+            {"Authorization": f"Bearer {cf_key}"},
+        ))
+
+    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if or_key:
+        models = discover_openrouter_free_models(or_key)
+        if models:
+            providers.append(Provider(
+                "openrouter", "https://openrouter.ai/api/v1/chat/completions",
+                or_key, tuple(models),
+                {
+                    "Authorization": f"Bearer {or_key}",
+                    "HTTP-Referer": "https://github.com/dataaimentor/guides",
+                    "X-Title": "Data AI Mentor",
+                },
+            ))
+    return providers
+
+
+def _parse_json(raw: str) -> dict:
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
+        text = re.sub(r"\s*```$", "", text)
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError:
+        start = text.find("{")
+        if start < 0:
+            raise ValueError("Model response contained no JSON object")
+        depth = 0
+        quoted = escaped = False
+        end = None
+        for i in range(start, len(text)):
+            char = text[i]
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    quoted = False
+            elif char == '"':
+                quoted = True
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        if end is None:
+            raise ValueError("Model response contained incomplete JSON")
+        value = json.loads(text[start:end])
+    if not isinstance(value, dict):
+        raise ValueError("Model response must be a JSON object")
+    return value
+
+
+def _call(provider: Provider, model: str, prompt: str,
+          temperature: float, max_tokens: int) -> str:
+    payload = json.dumps({
+        "model": model,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are an expert technical assistant. Follow the user instructions "
+                    "exactly. For JSON tasks, return exactly one JSON object."
+                ),
+            },
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }).encode()
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "dataaimentor-guides/2.0",
+        **provider.headers,
+    }
+    try:
+        data = _json_request(provider.endpoint, headers, payload, timeout=180)
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")
+        preview = " ".join(body[:300].split())
+        provider_wide = exc.code in (401, 403, 429, 500, 502, 503, 504)
+        raise ProviderFailure(
+            provider.name, model, f"HTTP {exc.code}: {preview}", provider_wide
+        ) from exc
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+        raise ProviderFailure(
+            provider.name, model, f"{type(exc).__name__}: {exc}"
+        ) from exc
+
+    choices = data.get("choices") or []
+    if not choices:
+        raise ProviderFailure(
+            provider.name, model, f"no choices in response: {str(data)[:250]}"
+        )
+    choice = choices[0]
+    message = choice.get("message") or {}
+    content = message.get("content")
+    if isinstance(content, list):
+        content = "".join(
+            part.get("text", "") for part in content if isinstance(part, dict)
+        )
+    if not isinstance(content, str) or not content.strip():
+        raise ProviderFailure(
+            provider.name, model,
+            f"empty content; finish_reason={choice.get('finish_reason')!r}",
+        )
+    return content
+
+
+def _generate(prompt: str, temperature: float, max_tokens: int,
+              want_json: bool) -> str | dict:
+    providers = configured_providers()
+    failures = []
+    if not providers:
+        raise NoFreeProviderAvailable(
+            "No free open-model provider configured. Set GROQ_API_KEY, "
+            "OPENROUTER_API_KEY, or Cloudflare free-tier credentials."
+        )
+
+    for provider in providers:
+        start = _cursors.get(provider.name, 0) % len(provider.models)
+        # Two model attempts per provider keeps quota use bounded. The cursor
+        # rotates after each successful call, distributing stages across models.
+        attempts = min(2, len(provider.models))
+        for offset in range(attempts):
+            index = (start + offset) % len(provider.models)
+            model = provider.models[index]
+            try:
+                content = _call(provider, model, prompt, temperature, max_tokens)
+                result = _parse_json(content) if want_json else content.strip()
+                _cursors[provider.name] = (index + 1) % len(provider.models)
+                print(
+                    f"LLM selected provider={provider.name} model={model}",
+                    file=sys.stderr,
+                )
+                return result
+            except ProviderFailure as exc:
+                failures.append(str(exc))
+                print(f"Open-model fallback: {exc}", file=sys.stderr)
+                if exc.provider_wide:
+                    break
+                continue
+            except (ValueError, json.JSONDecodeError) as exc:
+                failures.append(f"{provider.name}/{model}: invalid JSON: {exc}")
+                print(
+                    f"Open-model JSON rejected; trying another model "
+                    f"provider={provider.name} model={model}: {exc}",
+                    file=sys.stderr,
+                )
+                continue
+    summary = " | ".join(failures[-12:])
+    raise NoFreeProviderAvailable(
+        f"All configured free open-model providers failed: {summary}"
+    )
+
+
+def generate_json(prompt: str, temperature: float = 0.4,
+                  max_tokens: int = 16384) -> dict:
+    result = _generate(prompt, temperature, max_tokens, want_json=True)
+    assert isinstance(result, dict)
+    return result
+
+
+def generate_text(prompt: str, temperature: float = 0.1,
+                  max_tokens: int = 8192) -> str:
+    result = _generate(prompt, temperature, max_tokens, want_json=False)
+    assert isinstance(result, str)
+    return result
+
+
+def reset_state_for_tests() -> None:
+    global _openrouter_cache
+    _cursors.clear()
+    _openrouter_cache = None
