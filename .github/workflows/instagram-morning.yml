@@ -75,7 +75,7 @@ jobs:
         run: python src/generate.py
 
       - name: Preserve checkpoint if generation fails
-        if: always() && steps.generate.outcome == 'failure'
+        if: always() && (steps.generate.outcome == 'failure' || steps.generate.outcome == 'cancelled')
         uses: actions/upload-artifact@v4
         with:
           name: generation-checkpoint
