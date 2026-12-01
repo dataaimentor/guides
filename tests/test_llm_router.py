@@ -1,4 +1,5 @@
 """Unit tests for the zero-cost multi-provider LLM router."""
+import json
 import os
 import sys
 import unittest
