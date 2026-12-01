@@ -220,7 +220,18 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(caption.count("#"), 5)
         self.assertIn("Comment '", caption)
         self.assertIn("PDF study guide right to your DMs", caption)
+        self.assertIn("Practical AI Data Engineering Roadmap guide for data engineers", caption)
         self.assertLessEqual(len(caption), 2200)
+
+    def test_global_audience_generation_guidance(self):
+        self.assertIn("across the US, UK and other English-speaking markets", generate.STYLE)
+        self.assertIn("45% hands-on tutorials", generate.STYLE)
+        self.assertIn("primary audience is globally English-speaking", reel_generate.apply_narration_script.__doc__ or "")
+
+    def test_global_schedule_uses_three_utc_slots(self):
+        workflow = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
+        for cron in ('"0 9 * * *"', '"0 14 * * *"', '"30 17 * * *"'):
+            self.assertIn(cron, workflow)
 
     def test_rejects_broken_python_and_long_pages(self):
         spec = copy.deepcopy(SAMPLE)
