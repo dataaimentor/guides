@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import generate  # noqa: E402
 import reel_audio  # noqa: E402
+import reel_cover_director  # noqa: E402
 import reel_generate  # noqa: E402
 import render  # noqa: E402
 
@@ -49,6 +50,73 @@ class FakeGemini:
 
 
 class PipelineTest(unittest.TestCase):
+    def test_cover_director_prompt_contains_reference_style_bible_and_source_context(self):
+        prompt = reel_cover_director.build_cover_prompt(
+            {"title": "SQL for Data Engineers", "scope": "queries and pipelines"},
+            {"title": "SQL for Data Engineers", "beats": [{"narration": "Stop learning SQL the wrong way.", "type": "concept_cards"}]},
+            [{"archetype": "editorial_left", "palette": "teal_coral"}],
+        )
+        self.assertIn("Purple Night", prompt)
+        self.assertIn("Teal Coral Cream", prompt)
+        self.assertIn("SQL for Data Engineers", prompt)
+        self.assertIn("recent_cover_history", prompt)
+
+    def test_cover_director_validates_and_enforces_last_five_variety(self):
+        direction = {
+            "archetype": "centered_hero", "palette": "purple_night",
+            "hook": "Stop learning SQL", "accentWord": "SQL",
+            "tag": "REEL 01", "supportLine": "Learn with practical examples.",
+            "chips": ["SQL", "DATA"], "layoutNote": "Keep logo in crop.",
+        }
+        validated = reel_cover_director.validate_direction(direction)
+        history = [
+            {"archetype": a, "palette": p}
+            for a, p in [
+                ("centered_hero", "purple_night"),
+                ("editorial_left", "teal_coral"),
+                ("giant_number", "electric"),
+                ("roadmap_timeline", "sunset"),
+                ("chat_question", "purple_night"),
+            ]
+        ]
+        varied = reel_cover_director.enforce_variety(validated, history)
+        self.assertNotIn(varied["archetype"], {x["archetype"] for x in history})
+        self.assertNotIn(varied["palette"], {x["palette"] for x in history})
+        self.assertEqual(len(varied["chips"]), 2)
+
+    def test_cover_director_manual_override_and_history_round_trip(self):
+        direction = reel_cover_director.fallback_direction(
+            {"title": "SQL for Data Engineers"}, {"title": "SQL for Data Engineers"}
+        )
+        override = reel_cover_director.enforce_variety(
+            direction, [], {"archetype": "versus_split", "palette": "mono_pop"}
+        )
+        self.assertEqual(override["archetype"], "versus_split")
+        self.assertEqual(override["palette"], "mono_pop")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cover_history.json"
+            reel_cover_director.record_history(path, override, "sql")
+            self.assertEqual(reel_cover_director.load_history(path)[0]["slug"], "sql")
+
+    def test_cover_template_exposes_all_requested_archetypes_and_palette_tokens(self):
+        template = (ROOT / "src" / "reel_template.html").read_text(encoding="utf-8")
+        for archetype in reel_cover_director.ARCHETYPES:
+            self.assertIn("cover--" + archetype, template)
+        for palette in reel_cover_director.PALETTES:
+            self.assertIn('data-cover-palette="' + palette + '"', template)
+        self.assertIn('../assets/logo.png', template)
+        self.assertIn('cover-roadmap-row', template)
+        self.assertIn('cover-versus-badge', template)
+
+    def test_cover_director_rejects_long_hooks_and_invalid_accent(self):
+        base = {"archetype": "face_poster", "palette": "electric", "hook": "one two three four five six seven", "accentWord": "seven"}
+        with self.assertRaises(ValueError):
+            reel_cover_director.validate_direction(base)
+        base["hook"] = "Stop learning SQL"
+        base["accentWord"] = "Python"
+        with self.assertRaises(ValueError):
+            reel_cover_director.validate_direction(base)
+
     def test_sample_renders_twenty_jpegs_in_order(self):
         with tempfile.TemporaryDirectory() as tmp:
             paths = render.render(SAMPLE, Path(tmp))

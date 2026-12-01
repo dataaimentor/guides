@@ -127,10 +127,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Render Character Explainer Reel with Microsoft Edge Neural TTS
+      - name: Render Character Explainer Reel with AI-directed cover and Microsoft Edge Neural TTS
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REEL_COVER_ARCHETYPE: ${{ vars.REEL_COVER_ARCHETYPE || 'auto' }}
+          REEL_COVER_PALETTE: ${{ vars.REEL_COVER_PALETTE || 'auto' }}
+          REEL_COVER_SAFE_ZONE: ${{ vars.REEL_COVER_SAFE_ZONE || 'false' }}
         run: python src/reel_generate.py
 
       - name: Validate every release artifact before publishing
@@ -170,6 +173,20 @@ jobs:
             echo "- Publishing: no later publishing step runs after an earlier step fails."
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Persist cover variety history without publishing
+        if: env.PUBLISH != 'true'
+        run: |
+          git pull --rebase origin main
+          git add cover_history.json
+          if ! git diff --cached --quiet; then
+            git config user.name "dataaimentor-bot"
+            git config user.email "dataaimentor-bot@users.noreply.github.com"
+            git commit -m "chore: record generated reel cover direction"
+            git push
+          else
+            echo "Cover history unchanged."
+          fi
+
       - name: Create GitHub Release (triggers Zapier)
         if: env.PUBLISH == 'true'
         env:
@@ -208,7 +225,7 @@ jobs:
           python src/build_site.py
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add history.json posts/ archive/ docs/
+          git add history.json cover_history.json posts/ archive/ docs/
           git commit -m "chore: record published guide and update web reader"
           git pull --rebase
           git push
