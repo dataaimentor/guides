@@ -72,7 +72,7 @@ def generate_json_with_fallback(prompt: str) -> dict:
             f"{type(open_model_error).__name__}: {open_model_error}"
         )
         import generate as guide_generator
-        return guide_generator.call_gemini(prompt, temperature=0.0)
+        return guide_generator.call_gemini_fallback(prompt, temperature=0.0)
 
 
 def generate_patch_with_fallback(prompt: str) -> str:
@@ -84,7 +84,7 @@ def generate_patch_with_fallback(prompt: str) -> str:
             f"{type(open_model_error).__name__}: {open_model_error}"
         )
         import generate as guide_generator
-        result = guide_generator.call_gemini(
+        result = guide_generator.call_gemini_fallback(
             prompt + "\n\nReturn a JSON object with one string field named patch. "
             "The patch field must contain only a unified git diff or NO_SAFE_PATCH.",
             temperature=0.0,
