@@ -389,7 +389,7 @@ class PipelineTest(unittest.TestCase):
         with mock.patch.object(render, "flow", side_effect=fail_first_then_delegate):
             page = render.cheat_sheet(spec)
         self.assertIsNotNone(page.img)
-        self.assertGreaterEqual(calls["count"], 2)
+        self.assertEqual(calls["count"], 1)  # fallback draws fixed cards without calling flow again
 
     def test_all_pages_are_buildable_for_overdense_cheat_sheet(self):
         spec = copy.deepcopy(SAMPLE)
