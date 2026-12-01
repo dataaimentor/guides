@@ -14,6 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reel_render  # noqa: E402
+import generate as guide_generator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "topics.json"
@@ -40,6 +41,101 @@ def derive_keyword(topic: dict) -> str:
     if "llm" in slug or "genai" in slug:
         return "AI"
     return "ROADMAP"
+
+
+
+
+def choose_theme(topic: dict, topic_index: int = 0) -> str:
+    """Choose a visual identity from subject matter and intensity, not rotation."""
+    text = f"{topic.get('title', '')} {topic.get('scope', '')}".lower()
+    if any(word in text for word in ("security", "cybersecurity", "privacy", "compliance", "threat", "incident", "zero trust")):
+        return "signal_red"
+    if any(word in text for word in ("production", "architecture", "optimization", "observability", "streaming", "advanced", "agentic")):
+        return "midnight_cyan"
+    if any(word in text for word in ("llm", "rag", "agent", "generative ai", "genai", "foundation model")):
+        return "royal_indigo"
+    if any(word in text for word in ("cloud", "database", "sql", "warehouse", "data engineering", "pipeline")):
+        return "terracotta_cream"
+    if any(word in text for word in ("beginner", "fundamental", "basics", "introduction", "python", "data preparation")):
+        return "emerald_paper"
+    return THEMES[topic_index % len(THEMES)]
+
+
+def _guide_source_notes(guide_spec: dict) -> str:
+    """Extract concise facts and examples from the guide for the Reel scriptwriter."""
+    notes = [
+        f"Title: {guide_spec.get('title', '')}",
+        f"Tagline: {guide_spec.get('tagline', '')}",
+        f"Description: {guide_spec.get('description', '')}",
+    ]
+    for phase in guide_spec.get("phases", []):
+        for section in phase.get("sections", []):
+            notes.append(f"Section: {section.get('title', '')}")
+            for block in section.get("blocks", [])[:4]:
+                kind = block.get("type")
+                if kind in ("text", "heading", "callout"):
+                    notes.append(str(block.get("text", block.get("label", "")))[:260])
+                elif kind == "bullets":
+                    notes.extend(str(item.get("text", ""))[:180] for item in block.get("items", [])[:3])
+                elif kind == "table":
+                    notes.append(json.dumps(block, ensure_ascii=False)[:300])
+                elif kind == "code":
+                    notes.append("Example code: " + str(block.get("code", ""))[:280])
+            if len("\n".join(notes)) > 5200:
+                return "\n".join(notes)[:5200]
+    return "\n".join(notes)[:5200]
+
+
+def apply_narration_script(reel_spec: dict, guide_spec: dict | None) -> None:
+    """Write a short, conversational teaching script grounded in the generated guide."""
+    if not guide_spec:
+        reel_spec["narration_mode"] = "built-in-fallback"
+        return
+    scene_briefs = []
+    for beat in reel_spec.get("beats", []):
+        visible = {k: v for k, v in beat.items() if k not in ("narration", "pose", "footer")}
+        scene_briefs.append(visible)
+    prompt = f"""You are the voiceover writer for Data AI Mentor, a practical engineering educator.
+Write exactly {len(scene_briefs)} spoken narration segments for one Instagram Reel.
+The viewer should feel a friendly senior engineer is explaining something at a whiteboard,
+not reading a slide or reciting marketing copy.
+
+SOURCE NOTES FROM THE GUIDE (treat these as the factual source):
+{_guide_source_notes(guide_spec)}
+
+THE VISUAL SCENES IN ORDER:
+{json.dumps(scene_briefs, ensure_ascii=False)[:6200]}
+
+RULES:
+- Return exactly one JSON object: {{"narrations": ["...", "..."]}} with one string per scene.
+- Aim for 20-34 spoken words per scene and 120-160 words total.
+- Open with a specific curiosity hook, not "Want to understand..." or "Here's something..."
+- Explain WHY a concept matters, then make it concrete with a relatable engineering example.
+- Do not read headlines, bullets, table cells, or code verbatim.
+- For the code_terminal scene, explain the purpose of the code and what failure it prevents.
+  Explain the important lines in plain English; never invent code that is not shown.
+- Use natural contractions, short sentences, and conversational transitions. Avoid repeated
+  openers such as "So", "Here's", "Before", or "Let's".
+- The final scene must naturally invite the viewer to comment the exact keyword shown in the CTA.
+- No fake statistics, claims, guarantees, or facts absent from the source notes.
+- Make each scene add a new idea; do not repeat the same explanation in different words.
+"""
+    try:
+        result = guide_generator.call_gemini(prompt, temperature=0.62)
+        narrations = result.get("narrations")
+        if not isinstance(narrations, list) or len(narrations) != len(scene_briefs):
+            raise ValueError("scriptwriter returned the wrong number of narration segments")
+        cleaned = [str(item).strip() for item in narrations]
+        counts = [len(item.split()) for item in cleaned]
+        if any(not item or count < 14 or count > 42 for item, count in zip(cleaned, counts)):
+            raise ValueError(f"scriptwriter narration lengths are outside bounds: {counts}")
+        for beat, narration in zip(reel_spec["beats"], cleaned):
+            beat["narration"] = narration
+        reel_spec["narration_mode"] = "guide-grounded-scriptwriter"
+        print(f"Generated conversational narration: {sum(counts)} words across {len(counts)} scenes")
+    except Exception as exc:
+        reel_spec["narration_mode"] = "built-in-fallback"
+        print(f"Conversational scriptwriter unavailable; using built-in narration: {type(exc).__name__}: {exc}", file=sys.stderr)
 
 
 def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
@@ -201,7 +297,7 @@ def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
         "slug": slug,
         "title": title,
         "badge": badges[topic_index % len(badges)],
-        "theme": THEMES[topic_index % len(THEMES)],
+        "theme": choose_theme(topic, topic_index),
         "beats": beats,
     }
 
@@ -216,11 +312,14 @@ def next_topic() -> tuple[int, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-tts", action="store_true", help="skip edge-tts and use procedural timing")
+    parser.add_argument("--no-tts", action="store_true", help="skip local Kokoro TTS and use procedural timing")
     args = parser.parse_args()
 
     idx, topic = next_topic()
     spec = build_character_reel_spec(topic, topic_index=idx)
+    guide_path = OUT / "spec.json"
+    guide_spec = json.loads(guide_path.read_text(encoding="utf-8")) if guide_path.exists() else None
+    apply_narration_script(spec, guide_spec)
     mp4, cover, info = reel_render.render_reel(spec, OUT, use_tts=not args.no_tts)
     (OUT / "reel_spec.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     print(f"Rendered {info['duration_sec']}s Data & AI Reel ({info['frames']} frames) into {mp4}")
