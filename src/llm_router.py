@@ -35,7 +35,6 @@ CLOUDFLARE_MODELS = (
     "@cf/openai/gpt-oss-20b",
     "@cf/qwen/qwen3.8-27b",
     "@cf/google/gemma-4-26b-a4b-it",
-    "@cf/google/gemma-4-31b-it",
 )
 
 OPENROUTER_PREFERRED = (
