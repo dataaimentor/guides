@@ -113,7 +113,7 @@ def _response_preview(raw: str, limit: int = 240) -> str:
     return " ".join(raw[:limit].split())
 
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Try free open-weight providers first; Gemini is the final free-tier fallback."""
+    """Try free open-weight models first; Gemini is the final free-tier fallback."""
     try:
         import llm_router
         return llm_router.generate_json(prompt, temperature=temperature)
@@ -125,6 +125,11 @@ def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
             f"{type(exc).__name__}: {exc}",
             file=sys.stderr,
         )
+    return call_gemini_fallback(prompt, temperature)
+
+
+def call_gemini_fallback(prompt: str, temperature: float = 0.4) -> dict:
+    """Call only the final Gemini free-tier provider; do not retry open models."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     free_ack = os.environ.get("GEMINI_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
     if not key or not free_ack:
