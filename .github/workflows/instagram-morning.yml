@@ -45,7 +45,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/dataaimentor/kokoro
-          key: kokoro-v1.0-${{ runner.os }}-am-michael
+          key: kokoro-v1.1-${{ runner.os }}-am-michael
 
       - run: pip install -r requirements.txt
 
@@ -89,7 +89,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Render fast-paced Character Explainer Reel (1.4x-1.5x)
+      - name: Render Character Explainer Reel with local Kokoro voice
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/reel_generate.py
 
       - name: Save pages for review
