@@ -32,7 +32,7 @@ class RouterTest(unittest.TestCase):
             {"id": "recursive/flint-v1.0:free",
              "pricing": {"prompt": "0", "completion": "0"},
              "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
-            {"id": "nvidia/nemotron-3-ultra:free",
+            {"id": "nvidia/nemotron-3-ultra-550b-a55b:free",
              "pricing": {"prompt": "0", "completion": "0"},
              "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
             {"id": "nvidia/embed-model:free",
