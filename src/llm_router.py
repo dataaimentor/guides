@@ -227,7 +227,7 @@ def _parse_json(raw: str) -> dict:
 
 def _call(provider: Provider, model: str, prompt: str,
           temperature: float, max_tokens: int) -> str:
-    payload = json.dumps({
+    payload = {
         "model": model,
         "messages": [
             {
@@ -240,7 +240,7 @@ def _call(provider: Provider, model: str, prompt: str,
             {"role": "user", "content": prompt},
         ],
         "temperature": temperature,
-    })
+    }
     if provider.name == "groq":
         payload["max_completion_tokens"] = max_tokens
     else:
