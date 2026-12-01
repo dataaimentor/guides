@@ -52,8 +52,9 @@ Add these repository **Actions variables** (the Ollama variables are optional):
 Do not upgrade these accounts to paid tiers or attach paid billing if the requirement
 is a strict zero-spend setup. Cloudflare's published free allocation is 10,000
 Neurons per day; requests stop at the free limit on Workers Free. Groq and OpenRouter
-also enforce provider-specific free-tier limits. OpenRouter free models currently
-have a 50-request/day cap for free accounts (20 requests/minute). These are quotas,
+also enforce provider-specific free-tier limits. OpenRouter free variants currently
+have a 50-request/day cap for free accounts (20 requests/minute), and failed attempts
+count toward the daily cap. Free endpoints may log prompts. These are quotas,
 not unlimited capacity, and providers can change them.
 
 If an account is on a paid plan, leave its acknowledgement variable unset. The
@@ -120,3 +121,10 @@ Model weights and licenses are not identical concepts. The router uses open-weig
 families with published licenses; check each model's license before redistributing
 weights or derivative outputs. GPT-OSS, Qwen and Gemma include permissive releases;
 NVIDIA and other open-weight families may have their own model-specific terms.
+
+## Data handling
+
+Only send public, non-confidential guide content through free hosted model endpoints.
+Some free model providers retain prompts or use them to improve their services. The
+failure guardian redacts common API-token formats before sharing logs, but redaction
+cannot guarantee removal of every possible personal or confidential value.
