@@ -601,7 +601,23 @@ def read_json(path: Path) -> dict:
 
 
 def write_json(path: Path, data) -> None:
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    """Atomically replace JSON files so cancelled runners cannot truncate them."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    temp_name = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temp_name = handle.name
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, path)
+    finally:
+        if temp_name and os.path.exists(temp_name):
+            os.unlink(temp_name)
 
 
 def next_topic() -> dict:
@@ -613,10 +629,20 @@ def next_topic() -> dict:
 
 
 def mark_posted() -> None:
+    """Idempotently record a release; reruns must never advance history twice."""
     meta = read_json(OUT / "post.json")
     history = read_json(HISTORY)
-    history["next_topic_index"] += 1
-    history["posted"].append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    posted = history.setdefault("posted", [])
+    if any(item.get("tag") == meta["tag"] for item in posted):
+        print(f"History already contains {meta['tag']}; no change.")
+        return
+    posted.append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    topics = read_json(TOPICS)["topics"]
+    topic_index = next(
+        (i for i, item in enumerate(topics) if item["slug"] == meta["slug"]),
+        history.get("next_topic_index", 0),
+    )
+    history["next_topic_index"] = max(history.get("next_topic_index", 0), topic_index + 1)
     write_json(HISTORY, history)
 
 
