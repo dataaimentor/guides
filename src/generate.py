@@ -408,6 +408,7 @@ def check_extras(spec: dict) -> None:
         text_ok(item.get("heading"), 40, "cheat.heading")
         check_code(item, "cheat sheet", 8)
     try:
+        render.apply_document_theme(spec)
         render.cheat_sheet(spec)
     except render.Overflow as exc:
         raise ValueError(f"cheat sheet does not fit on one page: {exc}") from exc
