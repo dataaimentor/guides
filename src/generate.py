@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -26,9 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
+CHECKPOINT = OUT / "generation-checkpoint.json"
 IST = timezone(timedelta(hours=5, minutes=30))
-MODELS = [m.strip() for m in os.environ.get(
-    "GEMINI_MODEL", "gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash").split(",") if m.strip()]
+MODELS = [m.strip() for m in os.environ.get("GEMINI_MODEL", "").split(",") if m.strip()]
 MAX_HASHTAGS = 5
 ATTEMPTS = 3
 MIN_SECTION_CHARS = 1000
@@ -37,47 +38,31 @@ MIN_SECTION_CHARS = 1000
 # ---------------------------------------------------------------- Gemini
 
 def discover_models(key: str) -> list[str]:
-    """Discover available generateContent Gemini models for this API key, prioritized."""
-    candidates: list[str] = []
+    """Discover models enabled for this key; avoid stale model IDs."""
     req = urllib.request.Request(
         "https://generativelanguage.googleapis.com/v1beta/models",
-        headers={"x-goog-api-key": key},
+        headers={"x-goog-api-key": key, "Accept": "application/json"},
     )
     try:
         with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.load(resp)
-        for m in data.get("models", []):
-            if "generateContent" not in m.get("supportedGenerationMethods", []):
-                continue
-            name = m.get("name", "").removeprefix("models/")
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        candidates = []
+        for item in data.get("models", []):
+            name = item.get("name", "").removeprefix("models/")
             lower = name.lower()
-            if any(s in lower for s in ("embedding", "tts", "image", "live", "cyber", "aqa", "robotics", "computer-use")):
+            if "generateContent" not in item.get("supportedGenerationMethods", []):
                 continue
-            if "gemini" in lower:
-                candidates.append(name)
+            if "gemini" not in lower or any(x in lower for x in ("embedding", "tts", "image", "live", "deprecated")):
+                continue
+            candidates.append(name)
     except Exception as exc:
-        print(f"Model discovery warning: {exc}", file=sys.stderr)
-
-    def rank(name: str) -> tuple[int, str]:
-        lower = name.lower()
-        if lower == "gemini-3.8-flash":
-            return (0, lower)
-        if "3." in lower and "flash" in lower:
-            return (1, lower)
-        if "flash" in lower:
-            return (2, lower)
-        if "3." in lower and "pro" in lower:
-            return (3, lower)
-        if "pro" in lower:
-            return (4, lower)
-        return (5, lower)
-
-    ordered = list(MODELS)
-    for c in sorted(set(candidates), key=rank):
-        if c not in ordered:
-            ordered.append(c)
-    return ordered[:10]
-
+        print(f"Gemini model discovery warning: {type(exc).__name__}: {exc}", file=sys.stderr)
+        candidates = []
+    candidates = sorted(set(candidates), key=lambda n: ("flash" not in n.lower(), "preview" in n.lower(), tuple(-int(v) for v in re.findall(r"\d+", n)), n.lower()))
+    if MODELS:
+        preferred = [m for m in MODELS if m in candidates]
+        candidates = preferred + [m for m in candidates if m not in preferred]
+    return candidates[:8] or ["gemini-2.5-flash"]
 
 def _parse_json_response(raw: str) -> dict:
     """Parse a JSON object, tolerating fences and harmless surrounding prose."""
@@ -124,170 +109,175 @@ def _parse_json_response(raw: str) -> dict:
     return value
 
 
-OSS_GITHUB_MODELS = (
-    "meta/llama-3.3-70b-instruct",
-    "meta/meta-llama-3.1-405b-instruct",
-    "deepseek/deepseek-v3",
-    "mistral-ai/mistral-large-2411",
+OSS_GROQ_MODELS = tuple(
+    model.strip() for model in os.environ.get(
+        "GROQ_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b"
+    ).split(",") if model.strip()
 )
-OSS_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-70b-versatile")
 
+def _response_preview(raw: str, limit: int = 240) -> str:
+    return " ".join(raw[:limit].split())
 
 def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt: str, temperature: float) -> dict:
-    """Call an OpenAI-compatible endpoint and diagnose unusable model responses."""
-    skip: set[str] = set()
-    last = "no open-source model tried"
-    for wait in (0, 15, 45):
-        if wait:
-            time.sleep(wait)
-        for model in models:
-            if model in skip:
-                continue
+    """Call an OpenAI-compatible provider with bounded retries and clear failures."""
+    if not models:
+        raise RuntimeError("No models configured for OpenAI-compatible provider")
+    last = "no model tried"
+    for model in models:
+        for attempt, wait in enumerate((0, 3, 10), start=1):
+            if wait:
+                time.sleep(wait)
             payload = json.dumps({
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": (
-                        "You are a senior Data & AI technical author. Return exactly one "
-                        "valid JSON object. Do not use markdown fences or surrounding prose."
-                    )},
+                    {"role": "system", "content": "Return exactly one valid JSON object."},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": temperature,
                 "max_tokens": 16384,
             }).encode()
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={
-                    "Content-Type": "application/json",
-                    "Accept": "application/vnd.github+json",
-                    "X-GitHub-Api-Version": "2022-11-28",
-                    "User-Agent": "dataaimentor-guides/1.0",
-                    "Authorization": f"Bearer {key}",
-                },
-            )
+            req = urllib.request.Request(endpoint, data=payload, headers={
+                "Content-Type": "application/json", "Accept": "application/json",
+                "Authorization": f"Bearer {key}",
+                "User-Agent": "dataaimentor-guides/2.0",
+            })
             try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
-                    raw_body = resp.read().decode("utf-8", errors="replace")
-                if not raw_body.strip():
-                    raise ValueError("Provider returned an empty HTTP response body")
-                data = json.loads(raw_body)
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    status = getattr(resp, "status", 200)
+                    content_type = getattr(resp, "headers", {}).get("Content-Type", "")
+                    raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(
+                        f"Provider returned non-JSON HTTP {status}; "
+                        f"content_type={content_type!r}; "
+                        f"body_preview={_response_preview(raw)!r}"
+                    ) from exc
                 choices = data.get("choices") or []
                 if not choices:
-                    raise ValueError(f"Provider response has no choices; keys={list(data)[:12]}")
+                    raise RuntimeError(
+                        f"{model}: response has no choices; "
+                        f"provider_error={str(data.get('error', data))[:300]!r}"
+                    )
                 choice = choices[0]
                 message = choice.get("message") or {}
                 content = message.get("content")
                 if isinstance(content, list):
-                    content = "".join(
-                        part.get("text", "") for part in content
-                        if isinstance(part, dict) and part.get("type") in ("text", "output_text")
-                    )
-                finish = choice.get("finish_reason")
-                usage = data.get("usage") or {}
+                    content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
                 if not isinstance(content, str) or not content.strip():
-                    refusal = message.get("refusal")
-                    last = (
-                        f"{model}: empty message.content; finish_reason={finish!r}; "
-                        f"refusal={str(refusal)[:160]!r}; usage={usage}"
-                    )
-                    skip.add(model)
-                    print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
-                    continue
+                    last = f"{model}: empty content; finish_reason={choice.get('finish_reason')!r}"
+                    break
                 try:
                     return _parse_json_response(content)
                 except (ValueError, json.JSONDecodeError) as exc:
-                    last = (
-                        f"{model}: invalid JSON content ({type(exc).__name__}: {exc}); "
-                        f"content_chars={len(content)}; finish_reason={finish!r}; usage={usage}; "
-                        f"content_preview={content[:180]!r}"
-                    )
-                    # A malformed response is model/response-specific. Move to
-                    # the next model instead of spending all retries on it.
-                    skip.add(model)
+                    last = f"{model}: invalid generated JSON: {exc}; preview={_response_preview(content)!r}"
+                    break
             except urllib.error.HTTPError as exc:
-                body = exc.read().decode(errors="replace")[:500]
-                last = f"{model}: HTTP {exc.code} {body}"
+                body = exc.read().decode("utf-8", errors="replace")
+                last = f"{model}: HTTP {exc.code}; {_response_preview(body, 400)}"
                 if exc.code in (401, 403):
                     raise RuntimeError(last) from exc
-                if exc.code in (400, 404):
-                    skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
-                last = f"{model}: {type(exc).__name__}: {exc}"
-            print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
-        if len(skip) == len(models):
-            break
-    raise RuntimeError(f"Open-source LLM failed: {last}")
-
+                if exc.code in (400, 404, 422) or exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                    break
+                if attempt == 3:
+                    break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = f"{model}: network error {type(exc).__name__}: {exc}"
+                if attempt == 3:
+                    break
+            except RuntimeError:
+                raise
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                last = f"{model}: invalid provider response {type(exc).__name__}: {exc}"
+                break
+            print(f"LLM provider retry {attempt}/3 for {model}: {last}", file=sys.stderr)
+        print(f"LLM provider model unavailable - {last}", file=sys.stderr)
+    raise RuntimeError(f"OpenAI-compatible provider failed: {last}")
 
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Generate structured JSON using free open-source models (GitHub Models / Groq) with Gemini fallback."""
-    errors: list[str] = []
-
-    gh_token = os.environ.get("GITHUB_TOKEN", "").strip()
-    if gh_token:
-        try:
-            return _call_openai_compat(
-                "https://models.github.ai/inference/chat/completions",
-                gh_token,
-                OSS_GITHUB_MODELS,
-                prompt,
-                temperature,
-            )
-        except Exception as exc:
-            errors.append(f"GitHubModels: {exc}")
-            print(f"GitHub Models unavailable, trying next provider: {exc}", file=sys.stderr)
-
+    """Use optional Groq first, then Gemini; GitHub Models has been retired."""
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
         try:
             return _call_openai_compat(
                 "https://api.groq.com/openai/v1/chat/completions",
-                groq_key,
-                OSS_GROQ_MODELS,
-                prompt,
-                temperature,
+                groq_key, OSS_GROQ_MODELS, prompt, temperature,
             )
         except Exception as exc:
-            errors.append(f"Groq: {exc}")
-            print(f"Groq unavailable, trying next provider: {exc}", file=sys.stderr)
-
+            print(f"Groq unavailable; falling back to Gemini: {type(exc).__name__}: {exc}", file=sys.stderr)
     key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not key:
-        raise RuntimeError("All configured LLM providers failed: " + " | ".join(errors or ["No API token set"]))
+        raise RuntimeError("GEMINI_API_KEY is required when Groq is unavailable")
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": temperature, "responseMimeType": "application/json",
-                             "maxOutputTokens": 32768},
+        "generationConfig": {
+            "temperature": temperature, "responseMimeType": "application/json",
+            "maxOutputTokens": 32768,
+        },
     }).encode()
     models = discover_models(key)
-    skip: set[str] = set()
     last = "no model tried"
-    for wait in (0, 20, 60):
-        time.sleep(wait)
-        for model in models:
-            if model in skip:
-                continue
+    for model in models:
+        for attempt, wait in enumerate((0, 4, 12), start=1):
+            if wait:
+                time.sleep(wait)
             req = urllib.request.Request(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                data=payload, headers={
+                    "Content-Type": "application/json", "Accept": "application/json",
+                    "x-goog-api-key": key,
+                },
+            )
             try:
-                with urllib.request.urlopen(req, timeout=240) as resp:
-                    data = json.load(resp)
-                parts = data["candidates"][0]["content"]["parts"]
-                return _parse_json_response("".join(p.get("text", "") for p in parts if not p.get("thought")))
+                with urllib.request.urlopen(req, timeout=180) as resp:
+                    status = getattr(resp, "status", 200)
+                    content_type = resp.headers.get("Content-Type", "")
+                    raw = resp.read().decode("utf-8", errors="replace")
+                try:
+                    data = json.loads(raw)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError(
+                        f"Gemini returned non-JSON HTTP {status}; content_type={content_type!r}; "
+                        f"body_preview={_response_preview(raw)!r}"
+                    ) from exc
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    feedback = data.get("promptFeedback") or {}
+                    last = f"{model}: no candidates; block_reason={feedback.get('blockReason')!r}"
+                    break
+                candidate = candidates[0]
+                parts = (candidate.get("content") or {}).get("parts") or []
+                content = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+                if not content.strip():
+                    last = f"{model}: empty content; finish_reason={candidate.get('finishReason')!r}"
+                    break
+                try:
+                    return _parse_json_response(content)
+                except (ValueError, json.JSONDecodeError) as exc:
+                    last = f"{model}: invalid generated JSON: {exc}; preview={_response_preview(content)!r}"
+                    break
             except urllib.error.HTTPError as exc:
-                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                body = exc.read().decode("utf-8", errors="replace")
+                last = f"{model}: HTTP {exc.code}; {_response_preview(body, 400)}"
                 if exc.code in (401, 403):
                     raise RuntimeError(last) from exc
-                if exc.code in (400, 404):
-                    skip.add(model)
-            except (urllib.error.URLError, TimeoutError, KeyError, IndexError, json.JSONDecodeError) as exc:
-                last = f"{model}: {type(exc).__name__}: {exc}"
-            print(f"Gemini attempt failed - {last}", file=sys.stderr)
-    raise RuntimeError(f"Gemini failed: {last}")
-
+                if exc.code in (400, 404, 422) or exc.code not in (408, 425, 429, 500, 502, 503, 504):
+                    break
+                if attempt == 3:
+                    break
+            except (urllib.error.URLError, TimeoutError) as exc:
+                last = f"{model}: network error {type(exc).__name__}: {exc}"
+                if attempt == 3:
+                    break
+            except RuntimeError:
+                raise
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                last = f"{model}: malformed Gemini response {type(exc).__name__}: {exc}"
+                break
+            print(f"Gemini retry {attempt}/3 for {model}: {last}", file=sys.stderr)
+        print(f"Gemini model unavailable - {last}", file=sys.stderr)
+    raise RuntimeError(f"Gemini failed across {len(models)} discovered model(s): {last}")
 
 # ---------------------------------------------------------------- validation
 
@@ -313,7 +303,7 @@ def check_code(item: dict, where: str, max_lines: int) -> None:
     need(isinstance(code, str) and code.strip() != "", f"{where}: empty code")
     lines = code.rstrip().split("\n")
     need(len(lines) <= max_lines, f"{where}: {len(lines)} code lines, maximum {max_lines}")
-    need(max(map(len, lines)) <= 74, f"{where}: a code line exceeds 74 characters")
+    need(max(map(len, lines)) <= 70, f"{where}: a code line exceeds 70 characters")
     if str(item.get("lang", "")).lower() == "python":
         check_python(code, where)
 
@@ -459,6 +449,12 @@ def ask(prompt: str, check) -> dict:
                     "and remove repetition. Preserve the required block types, technical accuracy, "
                     "and the exact number and order of sections. Do not merely repeat the previous answer."
                 )
+            elif "code line exceeds" in reason:
+                feedback = (
+                    f"\n\nYour previous answer was rejected: {reason}. "
+                    "Rewrite every code example with lines no longer than 60 characters. "
+                    "Use shorter expressions and line breaks; preserve valid syntax and structure."
+                )
             else:
                 feedback = (
                     f"\n\nYour previous answer was rejected: {reason}. "
@@ -497,7 +493,8 @@ a definition (text), key points (bullets), a comparison or decision table, one c
 of 6-10 lines, a "callout" (label such as "Common Mistake" or "Best Practice"), and last a
 "revise" block with 2-3 interview-style questions and short answers. Include numbers or rules
 of thumb only when they are accurate. No filler, no repetition across sections.
-Code: at most 16 lines, 70 characters per line, runnable or clearly labelled pseudocode,
+Code: at most 16 lines, maximum 68 characters per line (never exceed 70),
+runnable or clearly labelled pseudocode,
 with lang "python", "sql", "bash", "yaml" or "text".
 Block shapes (numbers are maximum characters):
 {{"type":"text","text":"320"}} {{"type":"heading","text":"50"}}
@@ -531,34 +528,66 @@ Return the corrected {{"sections":[...]}} with exactly {len(sections)} entries."
 
 
 def generate_spec(topic: dict) -> dict:
-    spec = ask(outline_prompt(topic), check_outline)
-    spec.update(title=topic["title"], slug=topic["slug"], edition=str(datetime.now(IST).year))
+    """Generate with durable phase checkpoints so interrupted runs can resume."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    spec = None
+    if CHECKPOINT.exists():
+        try:
+            checkpoint = read_json(CHECKPOINT)
+            candidate = checkpoint.get("spec")
+            if checkpoint.get("topic_slug") == topic["slug"] and isinstance(candidate, dict):
+                check_outline(candidate)
+                spec = candidate
+                print(f"Resuming {topic['slug']} from saved generation checkpoint", file=sys.stderr)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"Ignoring invalid generation checkpoint: {exc}", file=sys.stderr)
+    if spec is None:
+        spec = ask(outline_prompt(topic), check_outline)
+        spec.update(title=topic["title"], slug=topic["slug"], edition=str(datetime.now(IST).year))
+        write_json(CHECKPOINT, {"topic_slug": topic["slug"], "spec": spec, "completed_phases": 0})
 
     for index, phase in enumerate(spec["phases"]):
-        def check(result, phase=phase):
+        if all(isinstance(section.get("blocks"), list) for section in phase["sections"]):
+            continue
+
+        def check(result, phase=phase, index=index):
             items = result["sections"]
             need(len(items) == len(phase["sections"]), f"need {len(phase['sections'])} sections")
             for meta, item in zip(phase["sections"], items):
                 check_blocks(item["blocks"], meta["title"])
-                # Render the page now so an over-long section is rewritten, not lost.
                 number = sum(render.SECTIONS_PER_PHASE[:index]) + 1
                 header = render.section_header(index + 1, phase, number, meta, True)
                 try:
                     render.flow(header, item["blocks"])
                 except render.Overflow as exc:
-                    raise ValueError(f"{meta['title']} does not fit on one page, shorten it ({exc})") from exc
+                    raise ValueError(
+                        f"{meta['title']} does not fit on one page, shorten it ({exc})"
+                    ) from exc
 
         draft = ask(sections_prompt(topic, spec, index), check)
         try:
             reviewed = ask(review_prompt(topic, draft["sections"]), check)
         except RuntimeError as exc:
-            print(f"Review pass fell back to validated draft ({exc})", file=sys.stderr)
+            print(
+                f"Review pass failed; using validated draft for phase {index + 1}: {exc}",
+                file=sys.stderr,
+            )
             reviewed = draft
         for meta, item in zip(phase["sections"], reviewed["sections"]):
             meta["blocks"] = item["blocks"]
+        write_json(CHECKPOINT, {
+            "topic_slug": topic["slug"], "spec": spec, "completed_phases": index + 1
+        })
+        print(f"Checkpoint saved after phase {index + 1}/3", file=sys.stderr)
 
-    extras = ask(extras_prompt(topic), check_extras)
-    spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
+    if not (
+        isinstance(spec.get("projects"), list)
+        and isinstance(spec.get("cheat_sheet"), list)
+    ):
+        extras = ask(extras_prompt(topic), check_extras)
+        spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
+    validate(spec)
+    CHECKPOINT.unlink(missing_ok=True)
     return spec
 
 
@@ -604,7 +633,23 @@ def read_json(path: Path) -> dict:
 
 
 def write_json(path: Path, data) -> None:
-    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    """Atomically replace JSON files so cancelled runners cannot truncate them."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+    temp_name = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            "w", encoding="utf-8", dir=path.parent,
+            prefix=f".{path.name}.", suffix=".tmp", delete=False,
+        ) as handle:
+            temp_name = handle.name
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temp_name, path)
+    finally:
+        if temp_name and os.path.exists(temp_name):
+            os.unlink(temp_name)
 
 
 def next_topic() -> dict:
@@ -616,10 +661,20 @@ def next_topic() -> dict:
 
 
 def mark_posted() -> None:
+    """Idempotently record a release; reruns must never advance history twice."""
     meta = read_json(OUT / "post.json")
     history = read_json(HISTORY)
-    history["next_topic_index"] += 1
-    history["posted"].append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    posted = history.setdefault("posted", [])
+    if any(item.get("tag") == meta["tag"] for item in posted):
+        print(f"History already contains {meta['tag']}; no change.")
+        return
+    posted.append({"date": meta["date"], "slug": meta["slug"], "tag": meta["tag"]})
+    topics = read_json(TOPICS)["topics"]
+    topic_index = next(
+        (i for i, item in enumerate(topics) if item["slug"] == meta["slug"]),
+        history.get("next_topic_index", 0),
+    )
+    history["next_topic_index"] = max(history.get("next_topic_index", 0), topic_index + 1)
     write_json(HISTORY, history)
 
 

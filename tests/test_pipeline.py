@@ -104,6 +104,117 @@ class PipelineTest(unittest.TestCase):
                 ("model-empty", "model-good"), "prompt", 0.2)
         self.assertEqual(result, {"ok": True})
 
+    def test_call_gemini_never_uses_retired_github_models_endpoint(self):
+        class Response:
+            status = 200
+            headers = {"Content-Type": "application/json"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"candidates": [{
+                    "content": {"parts": [{"text": '{"ok": true}'}]},
+                    "finishReason": "STOP",
+                }]}).encode()
+
+        request_urls = []
+        def fake_urlopen(request, timeout=0):
+            request_urls.append(request.full_url)
+            return Response()
+
+        with mock.patch.dict("os.environ", {
+            "GITHUB_TOKEN": "must-not-be-used",
+            "GROQ_API_KEY": "",
+            "GEMINI_API_KEY": "test-key",
+        }), mock.patch.object(generate, "discover_models", return_value=["gemini-2.5-flash"]), \
+             mock.patch.object(generate.urllib.request, "urlopen", side_effect=fake_urlopen):
+            self.assertEqual(generate.call_gemini("prompt"), {"ok": True})
+        self.assertEqual(len(request_urls), 1)
+        self.assertTrue(request_urls[0].startswith(
+            "https://generativelanguage.googleapis.com/"
+        ))
+        self.assertFalse(any("models.github.ai" in url for url in request_urls))
+
+    def test_openai_compat_fails_fast_on_non_json_provider_response(self):
+        class Response:
+            status = 200
+            headers = {"Content-Type": "text/plain"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b"OK"
+
+        with mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()) as request:
+            with self.assertRaisesRegex(RuntimeError, "non-JSON HTTP 200"):
+                generate._call_openai_compat(
+                    "https://example.test/chat/completions",
+                    "token", ("model-a", "model-b"), "prompt", 0.2,
+                )
+        self.assertEqual(request.call_count, 1)
+
+    def test_discovery_uses_only_models_returned_by_google(self):
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"models": [
+                    {"name": "models/gemini-2.0-flash",
+                     "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/text-embedding-004",
+                     "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-2.5-flash",
+                     "supportedGenerationMethods": ["generateContent"]},
+                ]}).encode()
+
+        with mock.patch.object(generate, "MODELS", ["retired-model"]), \
+             mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()):
+            self.assertEqual(
+                generate.discover_models("test-key"),
+                ["gemini-2.5-flash", "gemini-2.0-flash"],
+            )
+
+    def test_generation_resumes_completed_checkpoint_without_llm_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            checkpoint = tmp / "generation-checkpoint.json"
+            spec = copy.deepcopy(SAMPLE)
+            spec.update(title=TOPICS[0]["title"], slug=TOPICS[0]["slug"], edition="2026")
+            checkpoint.write_text(json.dumps({
+                "topic_slug": TOPICS[0]["slug"],
+                "spec": spec,
+                "completed_phases": 3,
+            }))
+            with mock.patch.object(generate, "OUT", tmp), \
+                 mock.patch.object(generate, "CHECKPOINT", checkpoint), \
+                 mock.patch.object(generate, "call_gemini", side_effect=AssertionError("LLM call not expected")):
+                resumed = generate.generate_spec(TOPICS[0])
+            self.assertEqual(resumed["slug"], TOPICS[0]["slug"])
+            self.assertFalse(checkpoint.exists())
+
+    def test_mark_posted_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "output"
+            out.mkdir()
+            (out / "post.json").write_text(json.dumps({
+                "date": "2026-12-01", "slug": TOPICS[0]["slug"],
+                "tag": "guide-2026-12-01-idempotent",
+            }))
+            history = tmp / "history.json"
+            history.write_text(json.dumps({"next_topic_index": 0, "posted": []}))
+            with mock.patch.object(generate, "HISTORY", history), \
+                 mock.patch.object(generate, "OUT", out):
+                generate.mark_posted()
+                generate.mark_posted()
+            saved = json.loads(history.read_text())
+            self.assertEqual(saved["next_topic_index"], 1)
+            self.assertEqual(len(saved["posted"]), 1)
+
     def test_caption_limits(self):
         caption = generate.caption_for(SAMPLE, {"hashtags": ["a", "b", "c", "d", "e", "f", "g"]})
         self.assertEqual(caption.count("#"), 5)
