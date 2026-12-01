@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
-THEMES = ("royal_indigo", "terracotta_cream", "midnight_cyan", "emerald_paper")
+THEMES = ("royal_indigo", "terracotta_cream", "midnight_cyan", "emerald_paper", "signal_red", "sunset_gold")
 
 
 def derive_keyword(topic: dict) -> str:
@@ -46,19 +46,28 @@ def derive_keyword(topic: dict) -> str:
 
 
 def choose_theme(topic: dict, topic_index: int = 0) -> str:
-    """Choose a visual identity from subject matter and intensity, not rotation."""
+    """Select a topic-aware palette while rotating variants to avoid repetitive feeds."""
     text = f"{topic.get('title', '')} {topic.get('scope', '')}".lower()
+    variants = {
+        "security": ("signal_red", "sunset_gold"),
+        "advanced": ("midnight_cyan", "royal_indigo"),
+        "ai": ("royal_indigo", "midnight_cyan"),
+        "data": ("terracotta_cream", "sunset_gold"),
+        "beginner": ("emerald_paper", "royal_indigo"),
+    }
     if any(word in text for word in ("security", "cybersecurity", "privacy", "compliance", "threat", "incident", "zero trust")):
-        return "signal_red"
-    if any(word in text for word in ("production", "architecture", "optimization", "observability", "streaming", "advanced", "agentic")):
-        return "midnight_cyan"
-    if any(word in text for word in ("llm", "rag", "agent", "generative ai", "genai", "foundation model")):
-        return "royal_indigo"
-    if any(word in text for word in ("cloud", "database", "sql", "warehouse", "data engineering", "pipeline")):
-        return "terracotta_cream"
-    if any(word in text for word in ("beginner", "fundamental", "basics", "introduction", "python", "data preparation")):
-        return "emerald_paper"
-    return THEMES[topic_index % len(THEMES)]
+        family = variants["security"]
+    elif any(word in text for word in ("production", "architecture", "optimization", "observability", "streaming", "advanced", "agentic")):
+        family = variants["advanced"]
+    elif any(word in text for word in ("llm", "rag", "agent", "generative ai", "genai", "foundation model")):
+        family = variants["ai"]
+    elif any(word in text for word in ("cloud", "database", "sql", "warehouse", "data engineering", "pipeline")):
+        family = variants["data"]
+    elif any(word in text for word in ("beginner", "fundamental", "basics", "introduction", "python", "data preparation")):
+        family = variants["beginner"]
+    else:
+        return THEMES[topic_index % len(THEMES)]
+    return family[topic_index % len(family)]
 
 
 def _guide_source_notes(guide_spec: dict) -> str:
