@@ -2,7 +2,6 @@ name: Offline pipeline tests
 
 on:
   push:
-    branches: [main]
   pull_request:
     branches: [main]
 
