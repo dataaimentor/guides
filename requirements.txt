@@ -1,5 +1,5 @@
 Pillow>=10.1
 fonttools>=4.40
 playwright>=1.48
-edge-tts>=6.1.19
+kokoro-onnx==0.6.1\nsoundfile>=0.12
 imageio-ffmpeg>=0.5.1
