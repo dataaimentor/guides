@@ -48,6 +48,7 @@ OPEN_MODEL_FAMILIES = (
 
 _cursors: dict[str, int] = {}
 _openrouter_cache: list[str] | None = None
+_groq_cache: list[str] | None = None
 
 
 class ProviderFailure(RuntimeError):
@@ -79,6 +80,22 @@ def _json_request(url: str, headers: dict[str, str], body: bytes | None = None,
     with urllib.request.urlopen(req, timeout=timeout) as response:
         raw = response.read().decode("utf-8", errors="replace")
     return json.loads(raw)
+
+
+def discover_groq_open_models(key: str) -> list[str]:
+    """Use the provider's live catalogue, but only our reviewed open-model allowlist."""
+    global _groq_cache
+    if _groq_cache is not None:
+        return list(_groq_cache)
+    headers = {"Authorization": f"Bearer {key}", "Accept": "application/json"}
+    try:
+        data = _json_request("https://api.groq.com/openai/v1/models", headers, timeout=20)
+        active = {item.get("id") for item in data.get("data", [])}
+        _groq_cache = [model for model in GROQ_MODELS if model in active]
+    except Exception as exc:
+        print(f"Groq model discovery unavailable: {type(exc).__name__}: {exc}", file=sys.stderr)
+        _groq_cache = list(GROQ_MODELS)
+    return list(_groq_cache)
 
 
 def discover_openrouter_free_models(key: str) -> list[str]:
@@ -132,25 +149,16 @@ def configured_providers() -> list[Provider]:
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     groq_free_ack = os.environ.get("GROQ_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
     if groq_key and groq_free_ack:
-        providers.append(Provider(
-            "groq", "https://api.groq.com/openai/v1/chat/completions",
-            groq_key, GROQ_MODELS,
-            {"Authorization": f"Bearer {groq_key}"},
-        ))
+        models = discover_groq_open_models(groq_key)
+        if models:
+            providers.append(Provider(
+                "groq", "https://api.groq.com/openai/v1/chat/completions",
+                groq_key, tuple(models),
+                {"Authorization": f"Bearer {groq_key}"},
+            ))
 
-    cf_key = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    # This explicit acknowledgement prevents accidentally enabling usage on a
-    # paid Workers plan, where consumption above the free allowance is billed.
-    cf_free_ack = os.environ.get("CLOUDFLARE_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
-    if cf_key and cf_account and cf_free_ack:
-        providers.append(Provider(
-            "cloudflare",
-            f"https://api.cloudflare.com/client/v4/accounts/{cf_account}/ai/v1/chat/completions",
-            cf_key, CLOUDFLARE_MODELS,
-            {"Authorization": f"Bearer {cf_key}"},
-        ))
-
+    # OpenRouter :free variants are explicitly $0. Keep this ahead of
+    # Workers AI to conserve the daily free neuron allocation.
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if or_key:
         models = discover_openrouter_free_models(or_key)
@@ -164,8 +172,18 @@ def configured_providers() -> list[Provider]:
                     "X-Title": "Data AI Mentor",
                 },
             ))
-    return providers
 
+    cf_key = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    cf_account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    cf_free_ack = os.environ.get("CLOUDFLARE_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
+    if cf_key and cf_account and cf_free_ack:
+        providers.append(Provider(
+            "cloudflare",
+            f"https://api.cloudflare.com/client/v4/accounts/{cf_account}/ai/v1/chat/completions",
+            cf_key, CLOUDFLARE_MODELS,
+            {"Authorization": f"Bearer {cf_key}"},
+        ))
+    return providers
 
 def _parse_json(raw: str) -> dict:
     text = raw.strip()
@@ -222,8 +240,12 @@ def _call(provider: Provider, model: str, prompt: str,
             {"role": "user", "content": prompt},
         ],
         "temperature": temperature,
-        "max_tokens": max_tokens,
-    }).encode()
+    })
+    if provider.name == "groq":
+        payload["max_completion_tokens"] = max_tokens
+    else:
+        payload["max_tokens"] = max_tokens
+    payload = json.dumps(payload).encode()
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
@@ -326,6 +348,7 @@ def generate_text(prompt: str, temperature: float = 0.1,
 
 
 def reset_state_for_tests() -> None:
-    global _openrouter_cache
+    global _openrouter_cache, _groq_cache
     _cursors.clear()
     _openrouter_cache = None
+    _groq_cache = None
