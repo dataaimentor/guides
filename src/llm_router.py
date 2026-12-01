@@ -294,13 +294,17 @@ def _call(provider: Provider, model: str, prompt: str,
             provider.name, model, f"{type(exc).__name__}: {exc}"
         ) from exc
 
-    choices = data.get("choices") or []
-    if not choices:
+    if not isinstance(data, dict):
+        raise ProviderFailure(provider.name, model, "response body was not a JSON object")
+    choices = data.get("choices")
+    if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
         raise ProviderFailure(
-            provider.name, model, f"no choices in response: {str(data)[:250]}"
+            provider.name, model, f"response has no valid choices: {str(data)[:250]}"
         )
     choice = choices[0]
     message = choice.get("message") or {}
+    if not isinstance(message, dict):
+        raise ProviderFailure(provider.name, model, "choice.message was not an object")
     content = message.get("content")
     if isinstance(content, list):
         content = "".join(
