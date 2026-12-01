@@ -53,6 +53,8 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_FREE_TIER_ACK: ${{ vars.CLOUDFLARE_FREE_TIER_ACK }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FREE_TIER_ACK: ${{ vars.GEMINI_FREE_TIER_ACK }}
         run: python src/self_heal.py diagnose
 
       # Deliberately runs with no GitHub or LLM API secrets in its environment.
