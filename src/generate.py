@@ -58,7 +58,7 @@ def discover_models(key: str) -> list[str]:
     except Exception as exc:
         print(f"Gemini model discovery warning: {type(exc).__name__}: {exc}", file=sys.stderr)
         candidates = []
-    candidates = sorted(set(candidates), key=lambda n: ("flash" not in n.lower(), "preview" in n.lower(), tuple(-int(v) for v in re.findall(r"\\d+", n)), n.lower()))
+    candidates = sorted(set(candidates), key=lambda n: ("flash" not in n.lower(), "preview" in n.lower(), tuple(-int(v) for v in re.findall(r"\d+", n)), n.lower()))
     if MODELS:
         preferred = [m for m in MODELS if m in candidates]
         candidates = preferred + [m for m in candidates if m not in preferred]
