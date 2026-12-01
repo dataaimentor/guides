@@ -22,9 +22,10 @@ use the same router. The workflow-failure guardian uses the same open-model pool
 4. **Gemini** — final fallback only. Gemini is proprietary, not open source. It is
    disabled unless an explicit free-tier acknowledgement is configured.
 
-The router rotates successful requests across each provider's model pool, limits
-per-call fallback attempts, skips unavailable models, and never substitutes a paid
-OpenRouter model for a failed `:free` endpoint.
+The router round-robins normal requests across configured providers and rotates
+models within each provider. It limits per-call fallback attempts, cools down providers
+that hit account-wide limits, and never substitutes a paid OpenRouter model for a
+failed `:free` endpoint.
 
 ## Required GitHub configuration
 
