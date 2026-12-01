@@ -43,6 +43,8 @@ class RouterTest(unittest.TestCase):
             "CLOUDFLARE_FREE_TIER_ACK": "true",
         }
         with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(llm_router, "discover_groq_open_models",
+                               return_value=list(llm_router.GROQ_MODELS)), \
              mock.patch.object(llm_router, "discover_openrouter_free_models",
                                return_value=["google/gemma-4-26b-a4b-it:free"]):
             providers = llm_router.configured_providers()
