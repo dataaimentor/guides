@@ -196,19 +196,25 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
     raise RuntimeError(f"OpenAI-compatible provider failed: {last}")
 
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Use optional Groq first, then Gemini; GitHub Models has been retired."""
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if groq_key:
-        try:
-            return _call_openai_compat(
-                "https://api.groq.com/openai/v1/chat/completions",
-                groq_key, OSS_GROQ_MODELS, prompt, temperature,
-            )
-        except Exception as exc:
-            print(f"Groq unavailable; falling back to Gemini: {type(exc).__name__}: {exc}", file=sys.stderr)
+    """Try free open-weight providers first; Gemini is the final free-tier fallback."""
+    try:
+        import llm_router
+        return llm_router.generate_json(prompt, temperature=temperature)
+    except llm_router.NoFreeProviderAvailable as exc:
+        print(f"All open-model providers exhausted: {exc}", file=sys.stderr)
+    except Exception as exc:
+        print(
+            f"Open-model router failed; trying final Gemini fallback: "
+            f"{type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY is required when Groq is unavailable")
+    free_ack = os.environ.get("GEMINI_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
+    if not key or not free_ack:
+        raise RuntimeError(
+            "No free open-model provider succeeded. Configure a free provider and "
+            "set GEMINI_FREE_TIER_ACK=true only for a Google AI Studio free-tier key."
+        )
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
