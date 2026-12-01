@@ -590,11 +590,25 @@ def generate_spec(topic: dict) -> dict:
         })
         print(f"Checkpoint saved after phase {index + 1}/3", file=sys.stderr)
 
-    if not (
-        isinstance(spec.get("projects"), list)
-        and isinstance(spec.get("cheat_sheet"), list)
-    ):
-        extras = ask(extras_prompt(topic), check_extras)
+    def check_generated_extras(result):
+        candidate = dict(spec)
+        candidate.update(result)
+        check_extras(candidate)
+
+    # Validate extras even when resuming a checkpoint. If an earlier run
+    # checkpointed a page that overflows, regenerate the extras instead of
+    # failing repeatedly on the same persisted invalid content.
+    try:
+        check_extras(spec)
+    except (ValueError, KeyError, TypeError, AttributeError) as exc:
+        prompt = extras_prompt(topic)
+        if "does not fit on one page" in str(exc) or "page content does not fit" in str(exc):
+            prompt += (
+                "\n\nThe previous cheat sheet overflowed its single page. "
+                "Use substantially shorter headings and code examples; "
+                "keep each example to at most 4 short lines."
+            )
+        extras = ask(prompt, check_generated_extras)
         spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
     validate(spec)
     CHECKPOINT.unlink(missing_ok=True)
