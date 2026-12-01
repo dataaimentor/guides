@@ -105,8 +105,8 @@ jobs:
             exit 0
           fi
 
-          ARTIFACTS=$(gh run view "$RUN_ID" --json artifacts --jq '.artifacts[].name')
-          if ! printf '%s\\n' "$ARTIFACTS" | grep -qx 'generation-checkpoint'; then
+          ARTIFACTS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[].name')
+          if ! printf '%s\n' "$ARTIFACTS" | grep -qx 'generation-checkpoint'; then
             echo "Previous run $RUN_ID has no generation-checkpoint artifact; starting fresh."
             exit 0
           fi
