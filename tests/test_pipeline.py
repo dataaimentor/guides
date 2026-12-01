@@ -331,13 +331,6 @@ class PipelineTest(unittest.TestCase):
         spec = copy.deepcopy(SAMPLE)
         spec["cheat_sheet"] = [
             {"heading": f"Topic {i}", "lang": "text",
-             "code": "\\n".join([f"Example line {n}" for n in range(8)])}
-            for i in range(5)
-        ]
-        # Long but schema-valid cheat sheets must be rejected by generation
-        # validation, not discovered only after the expensive render pipeline.
-        spec["cheat_sheet"] = [
-            {"heading": f"Topic {i}", "lang": "text",
              "code": "\\n".join(["A deliberately long example line " * 2 for _ in range(8)])}
             for i in range(5)
         ]
