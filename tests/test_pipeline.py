@@ -127,6 +127,7 @@ class PipelineTest(unittest.TestCase):
             "GITHUB_TOKEN": "must-not-be-used",
             "GROQ_API_KEY": "",
             "GEMINI_API_KEY": "test-key",
+            "GEMINI_FREE_TIER_ACK": "true",
         }), mock.patch.object(generate, "discover_models", return_value=["gemini-2.5-flash"]), \
              mock.patch.object(generate.urllib.request, "urlopen", side_effect=fake_urlopen):
             self.assertEqual(generate.call_gemini("prompt"), {"ok": True})
