@@ -326,5 +326,25 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(spec["narration_mode"], "built-in-fallback")
         self.assertEqual([b["narration"] for b in spec["beats"]], original)
 
+
+    def test_cheat_sheet_layout_is_validated_before_render(self):
+        spec = copy.deepcopy(SAMPLE)
+        spec["cheat_sheet"] = [
+            {"heading": f"Topic {i}", "lang": "text",
+             "code": "\n".join(["x" * 65 for _ in range(8)])}
+            for i in range(5)
+        ]
+        with mock.patch.object(generate.render, "cheat_sheet",
+                               side_effect=render.Overflow("page content does not fit; shorten it")):
+            with self.assertRaisesRegex(ValueError, "cheat sheet does not fit on one page"):
+                generate.check_extras(spec)
+
+    def test_workflow_master_publish_switch_cannot_be_bypassed(self):
+        workflow = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
+        self.assertIn("vars.AUTO_PUBLISH == 'true'", workflow)
+        self.assertIn("vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || inputs.publish)", workflow)
+        self.assertNotIn("PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}", workflow)
+
+
 if __name__ == "__main__":
     unittest.main()
