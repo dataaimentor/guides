@@ -1,0 +1,92 @@
+"""Unit tests for the zero-cost multi-provider LLM router."""
+import os
+import unittest
+from unittest import mock
+
+import llm_router
+
+
+class RouterTest(unittest.TestCase):
+    def setUp(self):
+        llm_router.reset_state_for_tests()
+
+    def test_openrouter_discovery_accepts_only_free_open_text_models(self):
+        response = {"data": [
+            {"id": "google/gemma-4-26b-a4b-it:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "google/gemma-4-paid",
+             "pricing": {"prompt": "0.1", "completion": "0.2"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "meta-llama/closed-model:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "nvidia/nemotron-3.5-lightning:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]}},
+            {"id": "nvidia/embed-model:free",
+             "pricing": {"prompt": "0", "completion": "0"},
+             "architecture": {"input_modalities": ["text"], "output_modalities": ["embedding"]}},
+        ]}
+        with mock.patch.object(llm_router, "_json_request", return_value=response):
+            models = llm_router.discover_openrouter_free_models("key")
+        self.assertEqual(models, [
+            "nvidia/nemotron-3.5-lightning:free",
+            "google/gemma-4-26b-a4b-it:free",
+        ])
+
+    def test_providers_require_free_tier_acknowledgements(self):
+        env = {
+            "GROQ_API_KEY": "g", "GROQ_FREE_TIER_ACK": "true",
+            "OPENROUTER_API_KEY": "o",
+            "CLOUDFLARE_API_TOKEN": "c", "CLOUDFLARE_ACCOUNT_ID": "id",
+            "CLOUDFLARE_FREE_TIER_ACK": "true",
+        }
+        with mock.patch.dict(os.environ, env, clear=True), \
+             mock.patch.object(llm_router, "discover_openrouter_free_models",
+                               return_value=["google/gemma-4-26b-a4b-it:free"]):
+            providers = llm_router.configured_providers()
+        self.assertEqual([p.name for p in providers], ["groq", "cloudflare", "openrouter"])
+        self.assertGreaterEqual(len(providers[0].models), 3)
+        self.assertGreaterEqual(len(providers[1].models), 4)
+
+    def test_router_fails_over_to_next_provider(self):
+        providers = [
+            llm_router.Provider("groq", "https://groq.test", "g",
+                                ("openai/gpt-oss-120b", "openai/gpt-oss-20b"),
+                                {"Authorization": "Bearer g"}),
+            llm_router.Provider("cloudflare", "https://cf.test", "c",
+                                ("@cf/openai/gpt-oss-120b",),
+                                {"Authorization": "Bearer c"}),
+        ]
+        with mock.patch.object(llm_router, "configured_providers", return_value=providers), \
+             mock.patch.object(llm_router, "_call", side_effect=[
+                 llm_router.ProviderFailure("groq", "openai/gpt-oss-120b", "429", True),
+                 '{"ok": true}',
+             ]):
+            self.assertEqual(llm_router.generate_json("prompt"), {"ok": True})
+
+    def test_router_rotates_models_after_success(self):
+        provider = llm_router.Provider(
+            "groq", "https://groq.test", "g",
+            ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"),
+            {"Authorization": "Bearer g"},
+        )
+        seen = []
+        def fake_call(provider, model, prompt, temperature, max_tokens):
+            seen.append(model)
+            return '{"ok": true}'
+        with mock.patch.object(llm_router, "configured_providers", return_value=[provider]), \
+             mock.patch.object(llm_router, "_call", side_effect=fake_call):
+            llm_router.generate_json("one")
+            llm_router.generate_json("two")
+        self.assertEqual(seen, ["openai/gpt-oss-120b", "openai/gpt-oss-20b"])
+
+    def test_no_configured_provider_is_an_explicit_failure(self):
+        with mock.patch.object(llm_router, "configured_providers", return_value=[]):
+            with self.assertRaises(llm_router.NoFreeProviderAvailable):
+                llm_router.generate_json("prompt")
+
+
+if __name__ == "__main__":
+    unittest.main()
