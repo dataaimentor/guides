@@ -169,7 +169,7 @@ def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
         "pose": "celebrate",
         "headline": "WANT THE COMPLETE",
         "accent_headline": "LEARNING GUIDE?",
-        "narration": f"Want to learn this topic step by step? I've put together a complete 20-page PDF guide covering the fundamentals, practical concepts, real-world applications, and interview preparation. Just comment {keyword} below, and I'll send the guide straight to your DMs. Follow Data AI Mentor for more practical Data and AI content!",
+        "narration": f"Want to go deeper and learn this properly? I've created a complete 20-page guide with practical explanations, real-world examples, and interview preparation. Comment the keyword below, and I'll send the PDF directly to your DMs. And follow Data AI Mentor for more hands-on Data and AI lessons!",
         "subtitle": "GET YOUR FREE PDF GUIDE",
         "footer": "DATA AI MENTOR · @DATAAIMENTOR",
         "cta_title": f'💬 Comment "{keyword}" Below',
