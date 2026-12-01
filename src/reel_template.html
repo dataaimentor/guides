@@ -875,8 +875,8 @@
       extra,
       chipHtml && !['chat_question','versus_split'].includes(archetype) ? '<div class="cover-chip-row">' + chipHtml + '</div>' : '',
       archetype !== 'centered_hero' ? '<img class="cover-logo" src="../assets/logo.png" alt="Data AI Mentor logo">' : '',
-      cover.showSafeZone ? '<div class="cover-safe-zone"></div>' : '',
       '</div>',
+      cover.showSafeZone ? '<div class="cover-safe-zone"></div>' : '',
       '<div class="cover-bottom"><strong>DATA AI MENTOR</strong><span>DATA | AI | CLOUD | CAREER</span></div>'
     ].join('');
     document.getElementById('introCover').className = 'intro-cover cover--' + archetype;
