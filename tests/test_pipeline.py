@@ -76,7 +76,7 @@ class PipelineTest(unittest.TestCase):
                 ("editorial_left", "teal_coral"),
                 ("giant_number", "electric"),
                 ("roadmap_timeline", "sunset"),
-                ("chat_question", "mono_pop"),
+                ("chat_question", "purple_night"),
             ]
         ]
         varied = reel_cover_director.enforce_variety(validated, history)
