@@ -1,0 +1,1169 @@
+{
+  "tagline": "Master Python for scalable data engineering pipelines",
+  "description": "From core control flow to concurrent data pipelines, learn the full software engineering stack required to build, test, and deploy resilient data systems.",
+  "key_terms": [
+    [
+      "Generator",
+      "Memory-efficient iterator yielding values one at a time"
+    ],
+    [
+      "Type Hints",
+      "Annotations specifying expected data types for validation"
+    ],
+    [
+      "GIL",
+      "Global interpreter lock limiting thread execution in CPython"
+    ],
+    [
+      "Pandas DataFrame",
+      "Two-dimensional tabular data structure with labeled axes"
+    ],
+    [
+      "Context Manager",
+      "Object managing runtime resources via enter and exit methods"
+    ],
+    [
+      "Pytest Fixture",
+      "Reusable setup and teardown function for unit tests"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic understanding of programming logic and command line usage",
+      "Familiarity with foundational relational database and SQL concepts"
+    ],
+    "outcomes": [
+      "Write production-grade, typed Python code for extract and load jobs",
+      "Transform large datasets using pandas and memory-efficient iterators",
+      "Implement unit tests, packaging, and CI validation for data tools",
+      "Design concurrent and parallel data extraction workflows safely"
+    ],
+    "how_to": [
+      "Complete coding exercises sequentially in your local development shell",
+      "Profile memory and execution time on real-world sample data files",
+      "Build and package an end-to-end data pipeline project from scratch"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core language syntax, data structures, and file ingestion",
+      "milestone": "Build a script to parse, clean, and validate raw text files",
+      "sections": [
+        {
+          "title": "Python Setup and Core Data Structures",
+          "short": "Setup and data structures",
+          "keywords": "venv, lists, dicts, tuples, sets",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Virtual environments isolate package dependencies per runtime. Core Python collections offer specific complexity trade-offs: lists allow dynamic indexing, dictionaries and sets provide O(1) hash lookups, and tuples offer immutable, low-overhead records."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "venv",
+                  "text": "Isolates site-packages per project to prevent version conflicts in deployment."
+                },
+                {
+                  "label": "dict",
+                  "text": "Insertion-ordered hash table; primary choice for keyed lookups and mapping."
+                },
+                {
+                  "label": "set",
+                  "text": "Unordered unique collection; enables O(1) membership tests and deduplication."
+                },
+                {
+                  "label": "tuple",
+                  "text": "Immutable sequence; consumes less memory than lists and acts as hashable keys."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Lookup",
+                "Primary Use"
+              ],
+              "rows": [
+                [
+                  "list",
+                  "O(n)",
+                  "Ordered staging buffers"
+                ],
+                [
+                  "dict",
+                  "O(1) avg",
+                  "Dimension map lookups"
+                ],
+                [
+                  "set",
+                  "O(1) avg",
+                  "Duplicate ID filtering"
+                ],
+                [
+                  "tuple",
+                  "O(n)",
+                  "Fixed record structures"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "seen_ids = set()\ndeduped = []\nfor uid, status in [(\"1\", \"OK\"), (\"2\", \"FAIL\"), (\"1\", \"OK\")]:\n    if uid not in seen_ids:\n        seen_ids.add(uid)\n        deduped.append((uid, status))\nmapping = dict(deduped)"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Trap",
+              "text": "Checking membership with 'in' on a list takes O(n) time. In a loop over m items, this degrades to O(m * n). Convert lookup keys to a set first."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are tuples valid dictionary keys while lists are not?",
+                  "a": "Tuples are immutable and produce fixed hashes. Mutable lists cannot ensure stable hashes in hash buckets."
+                },
+                {
+                  "q": "What is the memory trade-off between lists and sets?",
+                  "a": "Sets allocate spare buckets for hash collision management, using significantly more memory than dense lists."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Control Flow and Functional Patterns",
+          "short": "Control flow and functions",
+          "keywords": "loops, comprehensions, lambda, map",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Control flow directs data filtering and transformation. Comprehensions offer C-level speed for collection construction. Functional tools like map and filter stream lazy evaluations, while lambdas define lightweight inline logic."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "comprehensions",
+                  "text": "C-optimized collection builders; faster than manual append loops."
+                },
+                {
+                  "label": "generator expr",
+                  "text": "Lazy evaluation pattern; processes single items to conserve RAM."
+                },
+                {
+                  "label": "map and filter",
+                  "text": "Yields iterators; ideal for chaining memory-efficient transforms."
+                },
+                {
+                  "label": "lambda",
+                  "text": "Inline anonymous callables; best reserved for key extractors."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Construct",
+                "Memory",
+                "Best Use Case"
+              ],
+              "rows": [
+                [
+                  "for loop",
+                  "Stateful",
+                  "I/O writes and complex branching"
+                ],
+                [
+                  "list comp",
+                  "Eager",
+                  "Direct in-memory reshaping"
+                ],
+                [
+                  "gen expr",
+                  "Lazy",
+                  "Large stream processing"
+                ],
+                [
+                  "map/filter",
+                  "Lazy",
+                  "Functional iterator chains"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "records = [{\"id\": 1, \"val\": 10}, {\"id\": 2, \"val\": -5}]\npositive = [r for r in records if r[\"val\"] > 0]\nscaled = {\n    r[\"id\"]: r[\"val\"] * 2\n    for r in positive\n}\nsorted_items = sorted(scaled.items(), key=lambda kv: kv[1])"
+            },
+            {
+              "type": "callout",
+              "label": "Memory Alert",
+              "text": "List comprehensions instantiate full lists immediately in RAM. Use generator expressions with parentheses to stream oversized datasets without exhaustion."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are list comprehensions faster than explicit for loops?",
+                  "a": "They invoke internal C bytecode instructions that bypass repeated Python attribute lookups for list.append."
+                },
+                {
+                  "q": "When should generator expressions replace list comprehensions?",
+                  "a": "When datasets exceed available memory, streaming items one by one avoids out-of-memory errors."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "File Handling, CSV, and JSON Ingestion",
+          "short": "File IO, CSV, and JSON",
+          "keywords": "open, csv, json, path, os, io",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "File ingestion is the core of data extraction. Python provides pathlib, csv, and json to parse structured files. Robust pipelines stream records iteratively to avoid out-of-memory failures."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "pathlib.Path",
+                  "text": "Object-oriented, cross-platform file paths replacing os.path."
+                },
+                {
+                  "label": "csv.DictReader",
+                  "text": "Streams delimited files into row dicts without loading whole files."
+                },
+                {
+                  "label": "json.load",
+                  "text": "Reads an open file descriptor and deserializes the full document into memory."
+                },
+                {
+                  "label": "io.StringIO",
+                  "text": "In-memory string buffer behaving like a standard file handle."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Read Mode",
+                "RAM Cost"
+              ],
+              "rows": [
+                [
+                  "csv.reader",
+                  "Streaming row",
+                  "O(1) per row"
+                ],
+                [
+                  "csv.DictReader",
+                  "Streaming dict",
+                  "O(1) per row"
+                ],
+                [
+                  "json.load",
+                  "Full document",
+                  "O(file size)"
+                ],
+                [
+                  "NDJSON loop",
+                  "Streaming JSON",
+                  "O(1) per row"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pathlib import Path\nimport csv\n\nsource = Path(\"data/raw_metrics.csv\")\nwith source.open(mode=\"r\", encoding=\"utf-8\") as f:\n    reader = csv.DictReader(f)\n    for record in reader:\n        metric_id = record[\"metric_id\"]\n        value = float(record[\"value\"])"
+            },
+            {
+              "type": "callout",
+              "label": "Encoding Best Practice",
+              "text": "Always pass encoding='utf-8' explicitly to open(). Default platform encodings can silently corrupt characters or trigger runtime UnicodeDecodeError."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is NDJSON preferred over standard JSON arrays for data lakes?",
+                  "a": "NDJSON can be streamed line by line, enabling distributed processing without buffering the full file in memory."
+                },
+                {
+                  "q": "What advantage does pathlib offer over os.path in pipeline scripts?",
+                  "a": "Pathlib provides cross-platform objects that combine file path operations, checks, and reads into a clean API."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Error Handling and Resource Contexts",
+          "short": "Exceptions and contexts",
+          "keywords": "try, except, finally, with statement",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Deterministic resource cleanup ensures pipeline stability. Context managers guarantee connection teardown with the with statement. Structured try-except blocks isolate malformed rows and manage transient network errors cleanly."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "with statement",
+                  "text": "Guarantees resource release via __enter__ and __exit__."
+                },
+                {
+                  "label": "except Exception",
+                  "text": "Catches operational errors without masking exit signals."
+                },
+                {
+                  "label": "else clause",
+                  "text": "Runs only on try success; separates success-only steps."
+                },
+                {
+                  "label": "finally clause",
+                  "text": "Runs unconditionally; ensures clean state teardown."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Block",
+                "Trigger Condition",
+                "ETL Purpose"
+              ],
+              "rows": [
+                [
+                  "try",
+                  "Immediate entry",
+                  "Risky network/file I/O"
+                ],
+                [
+                  "except",
+                  "Exception raised",
+                  "Dead-letter logging and retry"
+                ],
+                [
+                  "else",
+                  "No errors raised",
+                  "Commit valid transactions"
+                ],
+                [
+                  "finally",
+                  "Always runs",
+                  "Release locks and connections"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def process_record(payload: dict) -> bool:\n    try:\n        val = int(payload[\"val\"])\n    except (KeyError, ValueError) as err:\n        log_dead_letter(payload, str(err))\n        return False\n    else:\n        persist(val)\n        return True"
+            },
+            {
+              "type": "callout",
+              "label": "Antipattern Warning",
+              "text": "Never use bare except: statements. They catch BaseException, swallowing termination signals and masking bugs while creating zombie pipeline processes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What distinguishes bare except from except Exception?",
+                  "a": "Bare except catches BaseException, masking termination signals. except Exception catches operational errors while permitting system exits."
+                },
+                {
+                  "q": "Why use the else block in try-except statements?",
+                  "a": "It limits the try block scope, ensuring exceptions in downstream actions are not erroneously attributed to the guarded code."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Type systems, REST APIs, tabular data, and test suites",
+      "milestone": "Ingest API records into pandas and test the ETL logic",
+      "sections": [
+        {
+          "title": "Type Annotations and Pydantic Schemas",
+          "short": "Typing and Pydantic",
+          "keywords": "typing, pydantic, mypy, validation",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Type annotations document interface contracts statically, while Pydantic enforces runtime data parsing and schema validation. In production pipelines, static typing catches logic bugs during linting, whereas runtime validation guards ingestion boundaries against malformed records from untrusted external sources."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Static Checking",
+                  "text": "Mypy verifies annotated code ahead of runtime to prevent attribute errors and invalid function signatures."
+                },
+                {
+                  "label": "Runtime Parsing",
+                  "text": "Pydantic coerces compatible types like parsing ISO date strings into native datetime objects upon model instantiation."
+                },
+                {
+                  "label": "Schema Export",
+                  "text": "Models generate standardized JSON Schema specifications for API documentation and contract testing."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Mechanism",
+                "Evaluation Phase",
+                "Error Timing"
+              ],
+              "rows": [
+                [
+                  "Python typing",
+                  "Static linting",
+                  "Pre-commit or CI"
+                ],
+                [
+                  "Pydantic BaseModel",
+                  "Runtime ingestion",
+                  "Execution boundary"
+                ],
+                [
+                  "dataclasses",
+                  "Runtime initialization",
+                  "No type enforcement"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datetime import datetime\nfrom pydantic import BaseModel, Field\n\nclass Event(BaseModel):\n    event_id: str\n    user_id: int\n    timestamp: datetime\n    payload: dict = Field(default_factory=dict)\n\nraw = {\"event_id\": \"e1\", \"user_id\": \"42\",\n       \"timestamp\": \"2026-03-30T10:00:00Z\"}\nrecord = Event.model_validate(raw)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Relying solely on typing hints without Pydantic in ingest jobs. Standard type hints are ignored at runtime and will not catch dirty data entering your data lake."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use Pydantic instead of standard dataclasses for data ingest?",
+                  "a": "Dataclasses do not enforce types at runtime, whereas Pydantic parses and coerces inbound payloads or raises validation errors."
+                },
+                {
+                  "q": "What happens if a field cannot be coerced to the schema type?",
+                  "a": "Pydantic raises a ValidationError with exact details identifying the failed field and the failed constraint."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "REST APIs and HTTP Client Resilience",
+          "short": "HTTP clients and APIs",
+          "keywords": "requests, httpx, retries, pagination",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Extracting data from remote REST endpoints requires defensive networking. Robust HTTP pipelines implement structured backoff schedules, finite socket timeouts, connection pooling, and deterministic pagination tracking to process large result sets without process failure or rate limit starvation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Socket Timeouts",
+                  "text": "Always pass connect and read timeouts explicitly to avoid blocking worker threads indefinitely on hung sockets."
+                },
+                {
+                  "label": "Exponential Backoff",
+                  "text": "Retry transient 429 and 5xx responses using randomized exponential backoff intervals to prevent thundering herds."
+                },
+                {
+                  "label": "Cursor Pagination",
+                  "text": "Favor opaque cursor tokens over numerical offset paging to avoid skipped or duplicated records across ingest runs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Status Code",
+                "Pipeline Action",
+                "Retry Strategy"
+              ],
+              "rows": [
+                [
+                  "429 Too Many Requests",
+                  "Backoff and wait",
+                  "Honor Retry-After header"
+                ],
+                [
+                  "503 Service Unavailable",
+                  "Transient failure",
+                  "Exponential jitter retry"
+                ],
+                [
+                  "400 Bad Request",
+                  "Drop to dead-letter",
+                  "Do not retry payload"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import httpx\nfrom tenacity import retry, stop_after_attempt, wait_exponential\n\n@retry(stop=stop_after_attempt(3),\n       wait=wait_exponential(multiplier=1, min=2, max=10))\ndef fetch_page(client: httpx.Client, url: str) -> dict:\n    timeout = httpx.Timeout(connect=3.0, read=10.0)\n    resp = client.get(url, timeout=timeout)\n    resp.raise_for_status()\n    return resp.json()"
+            },
+            {
+              "type": "callout",
+              "label": "Production Warning",
+              "text": "Unbounded offset pagination can degrade upstream relational databases. Prefer cursor or keyset pagination for tables exceeding ten thousand rows."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why should HTTP client timeouts always specify separate connect and read values?",
+                  "a": "A separate connect timeout detects dropped gateways quickly, while read timeouts accommodate large batch response transfers."
+                },
+                {
+                  "q": "What is the primary risk of retrying HTTP 500 errors without jitter?",
+                  "a": "Synchronized client retry spikes can overwhelm recovering origin servers in a distributed thundering herd failure."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tabular Data Processing with Pandas",
+          "short": "Pandas data processing",
+          "keywords": "dataframe, series, groupby, merge",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Pandas provides vectorized structures for structured dataset manipulation in memory. High-performance pipeline stages avoid row-by-row Python iteration, leveraging columnar operations, appropriate dtypes, and relational transforms such as aggregations, splits, and joins to process analytic workloads efficiently."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Vectorization",
+                  "text": "Operate directly on Series objects to utilize internal C-level SIMD loops rather than manual row loops."
+                },
+                {
+                  "label": "Memory Footprint",
+                  "text": "Downcast numeric datatypes to int32 or float32 and convert low-cardinality text columns to category types."
+                },
+                {
+                  "label": "Split-Apply-Combine",
+                  "text": "Groupby operations partition data logically to execute aggregations without materializing intermediate tables."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Mechanism",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "apply(lambda)",
+                  "Row iteration in Python",
+                  "High CPU overhead"
+                ],
+                [
+                  "Series arithmetic",
+                  "Columnar C vectorization",
+                  "Optimal performance"
+                ],
+                [
+                  "merge(how=left)",
+                  "Hash join on indices",
+                  "Memory intensive"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\n\ndef clean_orders(df: pd.DataFrame) -> pd.DataFrame:\n    df[\"order_date\"] = pd.to_datetime(df[\"order_date\"])\n    df[\"status\"] = df[\"status\"].astype(\"category\")\n    summary = (\n        df.groupby(\"status\", observed=True)[\"amount\"]\n        .agg([\"count\", \"sum\"])\n        .reset_index()\n    )\n    return summary"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Trap",
+              "text": "Using iterrows() or itertuples() creates significant object allocation overhead. Always construct calculations using built-in vectorized Series operations."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the memory advantage of using categorical dtypes in Pandas?",
+                  "a": "Categoricals map duplicate strings to integer codes and a single string lookup table, dramatically reducing RAM usage."
+                },
+                {
+                  "q": "When should DataFrame chunksize iteration be used during ingestion?",
+                  "a": "When processing files larger than available system memory to stream batches sequentially into storage sinks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Automated Testing with Pytest",
+          "short": "Pytest and test suites",
+          "keywords": "pytest, fixtures, mocking, coverage",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Automated pipeline testing with Pytest validates data transformations and input-output boundaries before deployment. By pairing parameterized unit checks with modular fixtures and network isolation, test suites ensure that edge conditions, schema drifts, and schema nullabilities are caught deterministically."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Test Fixtures",
+                  "text": "Supply reusable, clean state such as in-memory database handles or mocked staging files across test modules."
+                },
+                {
+                  "label": "Parameterization",
+                  "text": "Run identical test logic across diverse input arrays and expected outputs with pytest.mark.parametrize."
+                },
+                {
+                  "label": "External Mocking",
+                  "text": "Isolate pipeline code from remote cloud dependencies using mock objects or dedicated socket interception."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Test Pattern",
+                "Target Scope",
+                "Isolation Level"
+              ],
+              "rows": [
+                [
+                  "Unit transform test",
+                  "Pure transform functions",
+                  "Zero network or IO"
+                ],
+                [
+                  "Fixture integration",
+                  "Database adapters",
+                  "Local ephemeral container"
+                ],
+                [
+                  "Contract test",
+                  "Schema boundary",
+                  "Synthetic mock payloads"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pytest\n\ndef normalize_phone(raw: str) -> str:\n    digits = [c for c in raw if c.isdigit()]\n    return \"\".join(digits)[-10:]\n\n@pytest.mark.parametrize(\"input_val,expected\", [\n    (\"+1 (555) 019-2834\", \"5550192834\"),\n    (\"555-019-2834\", \"5550192834\"),\n])\ndef test_normalize_phone(input_val, expected):\n    assert normalize_phone(input_val) == expected"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Never query live production databases during automated test runs. Use deterministic synthetic records generated inside fixtures to ensure reproducible builds."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is fixture scoping like session or module critical for data tests?",
+                  "a": "Session fixtures allow expensive setup tasks like starting an ephemeral test database to run only once per test suite."
+                },
+                {
+                  "q": "How does mocking network endpoints improve pipeline continuous integration?",
+                  "a": "It eliminates transient network flakiness, rate limiting risks, and the need for cloud authentication credentials during CI runs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Packaging, concurrency, performance, and optimization",
+      "milestone": "Deploy a high-throughput, packaged concurrent data pipeline",
+      "sections": [
+        {
+          "title": "Generators and Memory Optimization",
+          "short": "Generators and memory",
+          "keywords": "yield, itertools, memory profiling",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Generators and Memory Optimization"
+            },
+            {
+              "type": "text",
+              "text": "Generators evaluate expressions lazily using the yield keyword, returning one record at a time. This keeps memory usage constant when streaming multi-gigabyte datasets through extraction and transformation steps."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Constant Memory",
+                  "text": "RAM usage remains O(1) regardless of total records processed."
+                },
+                {
+                  "label": "Stream Pipelines",
+                  "text": "Generator chains delay work until downstream consumers request rows."
+                },
+                {
+                  "label": "Itertools Utility",
+                  "text": "Tools like islice and batched chunk streams without list allocations."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "RAM Usage",
+                "Access Mode"
+              ],
+              "rows": [
+                [
+                  "Generator",
+                  "O(1) constant",
+                  "Single pass"
+                ],
+                [
+                  "List Comprehension",
+                  "O(N) linear",
+                  "Random access"
+                ],
+                [
+                  "itertools.batched",
+                  "O(batch size)",
+                  "Chunked stream"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import itertools\n\ndef read_log(path):\n    with open(path, \"r\", encoding=\"utf-8\") as f:\n        for line in f:\n            yield line.strip()\n\nstream = read_log(\"events.log\")\nerrors = (x for x in stream if \"ERROR\" in x)\nbatches = itertools.batched(errors, 500)"
+            },
+            {
+              "type": "callout",
+              "label": "Single Consumption",
+              "text": "Generators exhaust after one traversal. A second iteration yields nothing unless reconstructed or duplicated with itertools.tee."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use generators for ETL ingestion?",
+                  "a": "They stream data with O(1) RAM usage, preventing out-of-memory errors on massive files."
+                },
+                {
+                  "q": "What does calling next() on an exhausted generator raise?",
+                  "a": "Python raises a StopIteration exception to signal the sequence is finished."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Multithreading and Multiprocessing",
+          "short": "Threads and processes",
+          "keywords": "concurrent.futures, gil, cpu bounds",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Multithreading and Multiprocessing"
+            },
+            {
+              "type": "text",
+              "text": "The Global Interpreter Lock (GIL) limits Python bytecode execution to one thread at a time. Use multithreading for IO-bound tasks that yield the GIL during IO waits, and multiprocessing to bypass the GIL across CPU cores for heavy parsing and computation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "GIL Limitation",
+                  "text": "CPU-bound threads run sequentially on a single interpreter core."
+                },
+                {
+                  "label": "Process Isolation",
+                  "text": "Processes bypass the GIL with independent process memory spaces."
+                },
+                {
+                  "label": "Pool Interfaces",
+                  "text": "concurrent.futures provides uniform thread and process abstractions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Paradigm",
+                "Target Workload",
+                "Memory Model"
+              ],
+              "rows": [
+                [
+                  "Threads",
+                  "IO-bound network/disk",
+                  "Shared memory"
+                ],
+                [
+                  "Processes",
+                  "CPU-bound parsing",
+                  "Isolated memory"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from concurrent.futures import ProcessPoolExecutor\n\ndef parse_row(line):\n    return line.strip().split(\",\")\n\nif __name__ == \"__main__\":\n    data = [\"a,1,2026\", \"b,2,2026\"]\n    with ProcessPoolExecutor(max_workers=4) as pool:\n        parsed = list(pool.map(parse_row, data))"
+            },
+            {
+              "type": "callout",
+              "label": "Pickle Overhead",
+              "text": "Multiprocessing serializes arguments across IPC pipes. Sending large objects between processes creates severe memory and serialization bottlenecks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does multithreading fail to accelerate CPU-bound tasks in Python?",
+                  "a": "The GIL allows only one thread to execute Python bytecode at any given moment."
+                },
+                {
+                  "q": "When should you choose multiprocessing over multithreading?",
+                  "a": "Choose multiprocessing for CPU-intensive data transformations to utilize multiple cores."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Asynchronous IO for High-Throughput IO",
+          "short": "Async IO pipelines",
+          "keywords": "asyncio, aiohttp, tasks, event loop",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Asynchronous IO for High-Throughput IO"
+            },
+            {
+              "type": "text",
+              "text": "Asynchronous IO uses a single-threaded cooperative event loop to schedule thousands of concurrent network operations without OS thread overhead. Coroutines yield execution at await points, enabling high-throughput API extraction and webhook handling."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Event Loop",
+                  "text": "One thread polls socket states without OS thread switching."
+                },
+                {
+                  "label": "Cooperative Yield",
+                  "text": "The await keyword pauses work until IO completes."
+                },
+                {
+                  "label": "Rate Limiting",
+                  "text": "asyncio.Semaphore bounds concurrent requests to downstream APIs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Model",
+                "Switching Mechanism",
+                "Ideal Workload"
+              ],
+              "rows": [
+                [
+                  "asyncio",
+                  "Cooperative coroutines",
+                  "High-volume HTTP calls"
+                ],
+                [
+                  "threading",
+                  "Preemptive OS threads",
+                  "IO with blocking SDKs"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import asyncio\nimport aiohttp\n\nasync def fetch(s, url):\n    async with s.get(url) as resp:\n        return resp.status\n\nasync def fetch_all(urls):\n    async with aiohttp.ClientSession() as s:\n        return await asyncio.gather(*(fetch(s, u) for u in urls))"
+            },
+            {
+              "type": "callout",
+              "label": "Blocking Call Pitfall",
+              "text": "Running synchronous calls like time.sleep or requests.get inside a coroutine freezes the entire event loop for all tasks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use asyncio instead of threads for massive API extraction?",
+                  "a": "It eliminates thread stack memory and context switches, managing thousands of open sockets in one thread."
+                },
+                {
+                  "q": "How do you limit concurrent connections in asyncio?",
+                  "a": "Wrap network requests in an asyncio.Semaphore context to enforce an upper concurrency limit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Python Packaging and CLI Construction",
+          "short": "Packaging and CLI tools",
+          "keywords": "pyproject.toml, wheels, click, pip",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Python Packaging and CLI Construction"
+            },
+            {
+              "type": "text",
+              "text": "Modern packaging standardizes dependencies, build systems, and metadata inside pyproject.toml under PEP 621. Distributing packages as wheels guarantees fast, reproducible environment setup, while tools like Click build clean CLI interfaces for batch data pipelines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "pyproject.toml",
+                  "text": "Declarative file for build systems and dependencies."
+                },
+                {
+                  "label": "Wheel Archives",
+                  "text": "Pre-built distribution files ensuring fast installs."
+                },
+                {
+                  "label": "Click Framework",
+                  "text": "Binds CLI flags and types cleanly to Python functions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Artifact",
+                "Primary Function",
+                "Standard"
+              ],
+              "rows": [
+                [
+                  "pyproject.toml",
+                  "Project metadata and dependencies",
+                  "PEP 621"
+                ],
+                [
+                  "Wheel package",
+                  "Pre-built distribution artifact",
+                  "PEP 427"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import click\n\n@click.command()\n@click.option(\"--env\", default=\"dev\", help=\"Target environment\")\n@click.option(\"--limit\", default=1000, type=int)\ndef run(env, limit):\n    click.echo(f\"Starting ETL: env={env} limit={limit}\")\n\nif __name__ == \"__main__\":\n    run()"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Declare CLI entry points under project.scripts in pyproject.toml to install command-line tools into your environment path."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why prefer wheels over source distributions during deployment?",
+                  "a": "Wheels require no compilation on deployment servers, speeding up pipeline provisioning."
+                },
+                {
+                  "q": "What role does [project.scripts] play in pyproject.toml?",
+                  "a": "It registers CLI executables linked directly to Python function entry points."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Profiling, Cython, and Vectorization",
+          "short": "Profiling and speed",
+          "keywords": "cprofile, numpy, numba, vectorization",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Profiling, Numba, and Vectorization"
+            },
+            {
+              "type": "text",
+              "text": "Optimizing pipelines requires profiling bottlenecks before restructuring code. Profiling with cProfile isolates runtime hotspots, while replacing row loops with NumPy vectorization or Numba JIT compilation executes numerical logic at native C speed."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "cProfile",
+                  "text": "Isolates function call counts and runtime hotspots without guessing."
+                },
+                {
+                  "label": "Vectorization",
+                  "text": "Replaces interpreted row loops with SIMD array operations in C."
+                },
+                {
+                  "label": "Numba JIT",
+                  "text": "Compiles typed numerical Python loops into machine code via LLVM."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Speedup Range",
+                "Ideal Use Case"
+              ],
+              "rows": [
+                [
+                  "NumPy vectorization",
+                  "10x to 100x",
+                  "Array transformations"
+                ],
+                [
+                  "Numba JIT",
+                  "20x to 200x",
+                  "Iterative numerical loops"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import numpy as np\nfrom numba import njit\n\n@njit\ndef filter_and_sum(arr, min_val):\n    total = 0.0\n    for val in arr:\n        if val > min_val:\n            total += val * 1.5\n    return total"
+            },
+            {
+              "type": "callout",
+              "label": "Measurement First",
+              "text": "Always profile before optimizing. Vectorization introduces memory and cognitive complexity that hurts maintainability if applied to non-critical code paths."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do you identify pipeline bottlenecks using cProfile?",
+                  "a": "Run python -m cProfile -s tottime script.py to sort functions by their internal runtime."
+                },
+                {
+                  "q": "Why are vectorized NumPy operations faster than standard Python loops?",
+                  "a": "NumPy runs precompiled C loops over contiguous memory without interpreter overhead."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Python for Data Engineers",
+  "slug": "python-data",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "REST API to Parquet Ingest Pipeline",
+      "level": "Beginner",
+      "build": "Poll a public REST API, validate JSON payload structure, and write partitioned Parquet files to disk.",
+      "skills": "Requests, Pydantic, PyArrow, file I/O, error handling"
+    },
+    {
+      "name": "Event Log Deduplication Tool",
+      "level": "Beginner",
+      "build": "Stream JSON logs line by line, deduplicate records via hashing, and generate daily error metrics.",
+      "skills": "Generators, hashlib, typing, logging, pytest"
+    },
+    {
+      "name": "Pandas Memory Optimizer Library",
+      "level": "Intermediate",
+      "build": "Downcast numeric types, categorize strings, and process chunked CSVs to prevent OOM errors.",
+      "skills": "Pandas chunking, memory profiling, pyproject.toml packaging"
+    },
+    {
+      "name": "Async API Scraper and Rate Limiter",
+      "level": "Intermediate",
+      "build": "Extract paginated data from rate-limited endpoints concurrently using token bucket backoff algorithms.",
+      "skills": "asyncio, aiohttp, tenacity, typing.Protocol, pytest-asyncio"
+    },
+    {
+      "name": "Multiprocess Parquet Transformer",
+      "level": "Advanced",
+      "build": "Process terabyte-scale Parquet batches across CPU pools with IPC queues and graceful worker shutdown.",
+      "skills": "multiprocessing, concurrent.futures, PyArrow compute, IPC"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Type Safe Ingestion with Pydantic",
+      "lang": "python",
+      "code": "from datetime import datetime\nfrom pydantic import BaseModel, Field\n\nclass Event(BaseModel):\n    user_id: int = Field(gt=0)\n    created_at: datetime"
+    },
+    {
+      "heading": "Pandas Low Memory Batch Processing",
+      "lang": "python",
+      "code": "import pandas as pd\n\nchunk_iter = pd.read_csv(\"raw.csv\", chunksize=10000)\nfor chunk in chunk_iter:\n    clean = chunk.dropna(subset=[\"id\"]).astype({\"id\": \"int64\"})\n    clean.to_parquet(\"clean.parquet\", mode=\"append\", index=False)"
+    },
+    {
+      "heading": "Concurrent Network Calls",
+      "lang": "python",
+      "code": "from concurrent.futures import ThreadPoolExecutor\nimport requests\n\nwith ThreadPoolExecutor(max_workers=8) as pool:\n    fn = lambda u: requests.get(u, timeout=5.0).json()\n    records = list(pool.map(fn, urls))"
+    },
+    {
+      "heading": "Pipeline Unit Testing with Pytest",
+      "lang": "python",
+      "code": "import pytest\nimport pandas as pd\n\ndef test_transformation():\n    raw = pd.DataFrame({\"amt\": [10.5, None, 20.0]})\n    res = raw.fillna({\"amt\": 0.0}).query(\"amt > 0\")\n    assert len(res) == 2 and res[\"amt\"].sum() == 30.5"
+    },
+    {
+      "heading": "PEP 621 pyproject.toml Dependencies",
+      "lang": "text",
+      "code": "[build-system]\nrequires = [\"setuptools>=61.0\", \"wheel\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\ndependencies = [\"pandas>=2.0.0\", \"pyarrow>=14.0.0\"]"
+    }
+  ]
+}
