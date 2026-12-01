@@ -103,6 +103,41 @@ def write_report(title: str, body: str) -> None:
     REPORT.write_text(f"# {title}\n\n{body.strip()}\n", encoding="utf-8")
 
 
+def deterministic_diagnosis(logs: str) -> dict:
+    """Classify common operational failures even when every model provider is down."""
+    lower = logs.lower()
+    rules = (
+        (("429", "rate limit", "resource_exhausted", "quota exceeded"),
+         "rate_limit", "Provider quota or rate limit reached"),
+        (("gemini_api_key", "groq_api_key", "openrouter_api_key", "secret not found"),
+         "missing_secret", "A required provider secret or free-tier acknowledgement is missing"),
+        (("git rebase", "could not apply", "merge conflict", "non-fast-forward"),
+         "git_conflict", "Repository synchronization or rebase conflict"),
+        (("page content does not fit", "does not fit on one page", "render.overflow"),
+         "rendering", "Generated content exceeded a page layout constraint"),
+        (("playwright", "chromium", "browser_type.launch"),
+         "rendering", "Browser installation or rendering dependency failed"),
+        (("failed (failures=", "assertionerror", "traceback", "syntaxerror"),
+         "test_regression", "Python test or runtime exception occurred"),
+        (("http 500", "http 502", "http 503", "http 504", "timed out", "network error"),
+         "provider_outage", "An upstream provider or network service failed"),
+    )
+    for needles, category, summary in rules:
+        if any(needle in lower for needle in needles):
+            return {
+                "category": category, "confidence": 0.72,
+                "patch_required": False, "summary": summary,
+                "root_cause": "Deterministic log-pattern diagnosis; confirm with full run logs.",
+                "reason": "No autonomous code patch is appropriate for this operational failure.",
+            }
+    return {
+        "category": "unknown", "confidence": 0.35,
+        "patch_required": False, "summary": "Failure could not be classified deterministically",
+        "root_cause": "Insufficient diagnostic evidence.",
+        "reason": "No safe patch can be justified without a functioning model diagnosis.",
+    }
+
+
 def diagnose() -> None:
     run_id = os.environ.get("FAILED_RUN_ID", "").strip()
     if not run_id.isdigit():
@@ -139,9 +174,14 @@ SANITIZED WORKFLOW LOGS:
     try:
         diagnosis = generate_json_with_fallback(classification_prompt)
     except Exception as exc:
+        diagnosis = deterministic_diagnosis(logs)
         write_report(
-            "Failure diagnosis could not run",
-            f"Run: {run_id}\n\nFree model router unavailable: {type(exc).__name__}: {exc}\n",
+            f"Workflow failure diagnosis — run {run_id}",
+            f"**Category:** {diagnosis['category']}\n\n"
+            f"**Summary:** {diagnosis['summary']}\n\n"
+            f"**Likely cause:** {diagnosis['root_cause']}\n\n"
+            f"**Model diagnosis unavailable:** {type(exc).__name__}: {exc}\n\n"
+            "No code was changed. The failure was recorded for human review.",
         )
         set_output("patch_ready", "false")
         return
