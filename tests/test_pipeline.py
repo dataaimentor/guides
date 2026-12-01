@@ -104,6 +104,67 @@ class PipelineTest(unittest.TestCase):
                 ("model-empty", "model-good"), "prompt", 0.2)
         self.assertEqual(result, {"ok": True})
 
+    def test_openai_compat_fails_fast_on_non_json_provider_response(self):
+        class Response:
+            status = 200
+            headers = {"Content-Type": "text/plain"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return b"OK"
+
+        with mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()) as request:
+            with self.assertRaisesRegex(RuntimeError, "non-JSON HTTP 200"):
+                generate._call_openai_compat(
+                    "https://example.test/chat/completions",
+                    "token", ("model-a", "model-b"), "prompt", 0.2,
+                )
+        self.assertEqual(request.call_count, 1)
+
+    def test_discovery_uses_only_models_returned_by_google(self):
+        class Response:
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"models": [
+                    {"name": "models/gemini-2.0-flash",
+                     "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/text-embedding-004",
+                     "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-2.5-flash",
+                     "supportedGenerationMethods": ["generateContent"]},
+                ]}).encode()
+
+        with mock.patch.object(generate, "MODELS", ["retired-model"]), \
+             mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()):
+            self.assertEqual(
+                generate.discover_models("test-key"),
+                ["gemini-2.5-flash", "gemini-2.0-flash"],
+            )
+
+    def test_mark_posted_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            out = tmp / "output"
+            out.mkdir()
+            (out / "post.json").write_text(json.dumps({
+                "date": "2026-12-01", "slug": TOPICS[0]["slug"],
+                "tag": "guide-2026-12-01-idempotent",
+            }))
+            history = tmp / "history.json"
+            history.write_text(json.dumps({"next_topic_index": 0, "posted": []}))
+            with mock.patch.object(generate, "HISTORY", history), \
+                 mock.patch.object(generate, "OUT", out):
+                generate.mark_posted()
+                generate.mark_posted()
+            saved = json.loads(history.read_text())
+            self.assertEqual(saved["next_topic_index"], 1)
+            self.assertEqual(len(saved["posted"]), 1)
+
     def test_caption_limits(self):
         caption = generate.caption_for(SAMPLE, {"hashtags": ["a", "b", "c", "d", "e", "f", "g"]})
         self.assertEqual(caption.count("#"), 5)
