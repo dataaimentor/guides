@@ -115,10 +115,13 @@ def discover_openrouter_free_models(key: str) -> list[str]:
             model_id = str(item.get("id", ""))
             pricing = item.get("pricing") or {}
             architecture = item.get("architecture") or {}
-            input_modes = architecture.get("input_modalities") or ["text"]
-            output_modes = architecture.get("output_modalities") or ["text"]
-            prompt_price = float(pricing.get("prompt", 1) or 0)
-            completion_price = float(pricing.get("completion", 1) or 0)
+            input_modes = architecture.get("input_modalities") or []
+            output_modes = architecture.get("output_modalities") or []
+            try:
+                prompt_price = float(pricing["prompt"])
+                completion_price = float(pricing["completion"])
+            except (KeyError, TypeError, ValueError):
+                continue
             if not model_id.endswith(":free"):
                 continue
             if prompt_price != 0 or completion_price != 0:
