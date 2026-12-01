@@ -62,7 +62,7 @@ def discover_models(key: str) -> list[str]:
     if MODELS:
         preferred = [m for m in MODELS if m in candidates]
         candidates = preferred + [m for m in candidates if m not in preferred]
-    return candidates[:8] or ["gemini-2.5-flash"]
+    return candidates[:4] or ["gemini-2.5-flash"]
 
 def _parse_json_response(raw: str) -> dict:
     """Parse a JSON object, tolerating fences and harmless surrounding prose."""
