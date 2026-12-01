@@ -528,34 +528,66 @@ Return the corrected {{"sections":[...]}} with exactly {len(sections)} entries."
 
 
 def generate_spec(topic: dict) -> dict:
-    spec = ask(outline_prompt(topic), check_outline)
-    spec.update(title=topic["title"], slug=topic["slug"], edition=str(datetime.now(IST).year))
+    """Generate with durable phase checkpoints so interrupted runs can resume."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    spec = None
+    if CHECKPOINT.exists():
+        try:
+            checkpoint = read_json(CHECKPOINT)
+            candidate = checkpoint.get("spec")
+            if checkpoint.get("topic_slug") == topic["slug"] and isinstance(candidate, dict):
+                check_outline(candidate)
+                spec = candidate
+                print(f"Resuming {topic['slug']} from saved generation checkpoint", file=sys.stderr)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"Ignoring invalid generation checkpoint: {exc}", file=sys.stderr)
+    if spec is None:
+        spec = ask(outline_prompt(topic), check_outline)
+        spec.update(title=topic["title"], slug=topic["slug"], edition=str(datetime.now(IST).year))
+        write_json(CHECKPOINT, {"topic_slug": topic["slug"], "spec": spec, "completed_phases": 0})
 
     for index, phase in enumerate(spec["phases"]):
-        def check(result, phase=phase):
+        if all(isinstance(section.get("blocks"), list) for section in phase["sections"]):
+            continue
+
+        def check(result, phase=phase, index=index):
             items = result["sections"]
             need(len(items) == len(phase["sections"]), f"need {len(phase['sections'])} sections")
             for meta, item in zip(phase["sections"], items):
                 check_blocks(item["blocks"], meta["title"])
-                # Render the page now so an over-long section is rewritten, not lost.
                 number = sum(render.SECTIONS_PER_PHASE[:index]) + 1
                 header = render.section_header(index + 1, phase, number, meta, True)
                 try:
                     render.flow(header, item["blocks"])
                 except render.Overflow as exc:
-                    raise ValueError(f"{meta['title']} does not fit on one page, shorten it ({exc})") from exc
+                    raise ValueError(
+                        f"{meta['title']} does not fit on one page, shorten it ({exc})"
+                    ) from exc
 
         draft = ask(sections_prompt(topic, spec, index), check)
         try:
             reviewed = ask(review_prompt(topic, draft["sections"]), check)
         except RuntimeError as exc:
-            print(f"Review pass fell back to validated draft ({exc})", file=sys.stderr)
+            print(
+                f"Review pass failed; using validated draft for phase {index + 1}: {exc}",
+                file=sys.stderr,
+            )
             reviewed = draft
         for meta, item in zip(phase["sections"], reviewed["sections"]):
             meta["blocks"] = item["blocks"]
+        write_json(CHECKPOINT, {
+            "topic_slug": topic["slug"], "spec": spec, "completed_phases": index + 1
+        })
+        print(f"Checkpoint saved after phase {index + 1}/3", file=sys.stderr)
 
-    extras = ask(extras_prompt(topic), check_extras)
-    spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
+    if not (
+        isinstance(spec.get("projects"), list)
+        and isinstance(spec.get("cheat_sheet"), list)
+    ):
+        extras = ask(extras_prompt(topic), check_extras)
+        spec["projects"], spec["cheat_sheet"] = extras["projects"], extras["cheat_sheet"]
+    validate(spec)
+    CHECKPOINT.unlink(missing_ok=True)
     return spec
 
 
