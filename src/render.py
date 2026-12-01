@@ -463,10 +463,30 @@ def cheat_sheet(spec: dict) -> Page:
     blocks = []
     for item in spec["cheat_sheet"]:
         blocks += [{"type": "heading", "text": item["heading"]}, {"type": "code", "code": item["code"]}]
-    # Cheat sheets contain several independent code examples and can be
-    # denser than a section page. Preserve the 20-page design while trying
-    # a compact but still legible type scale before rejecting the content.
-    return flow(title_header("Cheat sheet"), blocks, sizes=range(27, 15, -1))
+    # A generated cheat sheet must never fail only at final rendering.
+    # Try progressively denser typography, then use a deterministic compact
+    # representation of the same five examples as a final layout fallback.
+    try:
+        return flow(title_header("Cheat sheet"), blocks, sizes=range(27, 11, -1))
+    except Overflow as original:
+        compact = []
+        for item in spec["cheat_sheet"]:
+            heading = str(item["heading"]).strip()[:28]
+            lines = [line.rstrip() for line in str(item["code"]).splitlines() if line.strip()]
+            # Keep the useful first lines and the final executable lines; cap
+            # each example so it remains legible and the subject is preserved.
+            if len(lines) > 4:
+                lines = lines[:2] + ["# ..."] + lines[-1:]
+            compact.extend([
+                {"type": "heading", "text": heading},
+                {"type": "code", "code": "\\n".join(lines[:5])},
+            ])
+        try:
+            return flow(title_header("Cheat sheet"), compact, sizes=range(20, 12, -1))
+        except Overflow as exc:
+            raise Overflow(
+                f"cheat sheet overflow after compact fallback; original={original}; fallback={exc}"
+            ) from exc
 
 
 def closing(spec: dict) -> Page:
