@@ -2,6 +2,7 @@
 
 import copy
 import json
+import inspect
 import shutil
 import sys
 import tempfile
@@ -226,7 +227,7 @@ class PipelineTest(unittest.TestCase):
     def test_global_audience_generation_guidance(self):
         self.assertIn("across the US, UK and other English-speaking markets", generate.STYLE)
         self.assertIn("45% hands-on tutorials", generate.STYLE)
-        self.assertIn("primary audience is globally English-speaking", reel_generate.apply_narration_script.__doc__ or "")
+        self.assertIn("primary audience is globally English-speaking", inspect.getsource(reel_generate.apply_narration_script))
 
     def test_global_schedule_uses_three_utc_slots(self):
         workflow = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
