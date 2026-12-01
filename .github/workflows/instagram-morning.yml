@@ -44,12 +44,6 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Cache local Kokoro voice model
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/dataaimentor/kokoro
-          key: kokoro-v1.1-${{ runner.os }}-am-michael
-
       - name: Install dependencies with bounded network retries
         run: |
           set -euo pipefail
@@ -133,7 +127,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-      - name: Render Character Explainer Reel with local Kokoro voice
+      - name: Render Character Explainer Reel with Microsoft Edge Neural TTS
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -158,7 +152,6 @@ jobs:
           path: |
             output/
             *.log
-            /home/runner/.cache/dataaimentor/kokoro/
           if-no-files-found: warn
           retention-days: 14
 

@@ -27,14 +27,7 @@ jobs:
         run: pip install -r requirements.txt
       - name: Run offline regression suite
         run: python -m unittest discover -s tests -v
-
-      - name: Cache Kokoro model for real TTS smoke test
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/dataaimentor/kokoro
-          key: kokoro-v1.1-smoke-${{ runner.os }}-am-michael
-
-      - name: Smoke-test real Kokoro speech synthesis
+      - name: Smoke-test Microsoft Edge Neural speech synthesis
         run: |
           python - <<'PY'
           import tempfile
@@ -43,17 +36,15 @@ jobs:
           import sys
           sys.path.insert(0, "src")
           import reel_audio
-          tts = reel_audio.load_kokoro()
-          audio, sample_rate = tts.create(
-              "A production data pipeline needs validation before it sends records downstream.",
-              voice="am_michael", speed=1.0, lang="en-us",
-          )
-          assert sample_rate == 24000, sample_rate
-          assert len(audio) > sample_rate, len(audio)
           with tempfile.TemporaryDirectory() as tmp:
-              path = Path(tmp) / "kokoro-smoke.wav"
-              sf.write(path, audio, sample_rate, subtype="PCM_16")
-              check, rate = sf.read(path)
-              assert rate == sample_rate and len(check) > sample_rate
-          print(f"Kokoro smoke test passed: {len(audio)/sample_rate:.2f}s of speech at {sample_rate} Hz")
+              path = Path(tmp) / "edge-smoke.wav"
+              duration = reel_audio._synthesize_edge(
+                  "A production data pipeline validates every record before sending it downstream.",
+                  path,
+                  reel_audio.EDGE_VOICES[0],
+              )
+              audio, sample_rate = sf.read(path)
+              assert sample_rate == 44100, sample_rate
+              assert duration > 1.0 and len(audio) > sample_rate
+          print(f"Edge TTS smoke test passed: {duration:.2f}s using {reel_audio.EDGE_VOICES[0]}")
           PY

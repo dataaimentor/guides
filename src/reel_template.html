@@ -98,55 +98,60 @@
     letter-spacing: 0.05em;
   }
 
-  /* Same Minimal Cover Intro as instagram-reels-engine */
+  /* Standalone cinematic anime-style hook cover */
   .intro-cover {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 76px;
-    z-index: 18;
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:flex-start; text-align:left; padding:150px 66px 110px;
+    overflow:hidden; isolation:isolate; z-index:18; color:#fff;
+    background:radial-gradient(ellipse at 78% 42%,color-mix(in srgb,var(--accent) 70%,transparent),transparent 46%),linear-gradient(145deg,#080d1d 0%,#111a35 52%,#080d1d 100%);
   }
-  .intro-pill {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--secondary);
-    background: var(--secondary-bg);
-    border: 1.5px solid var(--accent-soft);
-    padding: 10px 24px;
-    border-radius: 999px;
-    letter-spacing: 0.08em;
-    margin-bottom: 40px;
+  .intro-cover::before {
+    content:""; position:absolute; inset:0; z-index:-1; opacity:.34;
+    background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
+    background-size:54px 54px; mask-image:linear-gradient(135deg,black,transparent 85%);
   }
-  .intro-title {
-    font-family: var(--display-font);
-    font-size: 80px;
-    font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-    color: var(--ink);
-    max-width: 920px;
+  .intro-cover::after {
+    content:""; position:absolute; width:980px; height:980px; right:-430px; top:360px;
+    border:2px solid rgba(255,255,255,.14); border-radius:50%;
+    box-shadow:0 0 0 44px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025); z-index:-1;
   }
-  .intro-title-accent { color: var(--accent); }
-  .intro-rule {
-    width: 110px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--accent);
-    margin: 42px auto 34px;
+  .cover-kicker {
+    display:inline-flex; align-items:center; gap:12px; width:fit-content;
+    padding:13px 20px; border:1px solid rgba(255,255,255,.28); border-radius:999px;
+    background:rgba(255,255,255,.10); backdrop-filter:blur(14px); color:#fff;
+    font:700 19px 'JetBrainsMono',monospace; letter-spacing:.12em; text-transform:uppercase;
   }
-  .intro-sub {
-    font-family: 'JetBrainsMono', monospace;
-    font-size: 22px;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    text-transform: uppercase;
+  .cover-kicker::before { content:""; width:10px; height:10px; border-radius:50%; background:var(--accent); box-shadow:0 0 18px var(--accent); }
+  .cover-hook {
+    position:relative; z-index:3; max-width:890px; margin-top:52px;
+    font:800 84px/1.02 'SpaceGrotesk',sans-serif; letter-spacing:-.055em;
+    text-transform:uppercase; color:#fff; text-wrap:balance; text-shadow:0 12px 34px rgba(0,0,0,.35);
   }
+  .cover-title { position:relative; z-index:3; margin-top:28px; max-width:690px; color:rgba(255,255,255,.78); font:500 28px/1.35 'Poppins',sans-serif; }
+  .cover-bottom {
+    position:absolute; z-index:5; left:66px; right:66px; bottom:84px;
+    display:flex; align-items:center; justify-content:space-between; color:rgba(255,255,255,.82);
+    font:700 17px 'JetBrainsMono',monospace; letter-spacing:.12em; text-transform:uppercase;
+  }
+  .cover-bottom strong { color:#fff; }
+  .cover-character {
+    position:absolute; z-index:2; width:790px; height:930px; right:-120px; bottom:48px;
+    filter:drop-shadow(0 34px 50px rgba(0,0,0,.55)); transform-origin:50% 90%;
+    animation:coverFloat 4s ease-in-out infinite;
+  }
+  .cover-character .aura { fill:var(--accent); opacity:.22; }
+  .cover-character .hair { fill:#171b2e; stroke:#8ba4d8; stroke-width:7; }
+  .cover-character .skin { fill:#f4c9ae; }
+  .cover-character .hoodie { fill:#182b51; stroke:#4f78b9; stroke-width:8; }
+  .cover-character .glasses { fill:none; stroke:#101827; stroke-width:13; }
+  .cover-character .shine { fill:#fff; opacity:.8; }
+  @keyframes coverFloat { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-18px) rotate(1deg)} }
+  #root[data-theme="signal_red"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(255,65,83,.62),transparent 48%),linear-gradient(145deg,#170912,#321323 55%,#090b18); }
+  #root[data-theme="emerald_paper"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(39,205,153,.58),transparent 48%),linear-gradient(145deg,#061c1a,#103c38 55%,#07131f); }
+  #root[data-theme="terracotta_cream"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(255,139,75,.65),transparent 48%),linear-gradient(145deg,#201018,#492333 55%,#0d1020); }
+  #root[data-theme="royal_indigo"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(133,105,255,.68),transparent 48%),linear-gradient(145deg,#0b0a24,#251a54 55%,#090d20); }
+  #root[data-theme="midnight_cyan"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(27,213,242,.62),transparent 48%),linear-gradient(145deg,#04151e,#07374a 55%,#080d1d); }
+  #root[data-theme="sunset_gold"] .intro-cover { background:radial-gradient(ellipse at 78% 42%,rgba(255,193,70,.68),transparent 48%),linear-gradient(145deg,#21130b,#543016 55%,#0d1020); }
 
   /* Same Headlines */
   .headline-wrap {
@@ -665,6 +670,13 @@
       '--secondary': '#9A3412', '--secondary-bg': '#FFEDD5',
       '--card-bg': '#FFFFFF', '--card-border': '#F2C9C9',
       '--sub-bg': '#241015', '--sub-text': '#FFFFFF', '--display-font': 'JetBrainsMono, monospace'
+    },
+    sunset_gold: {
+      '--bg': '#FFF8E9', '--grid': 'rgba(180, 83, 9, 0.07)', '--ink': '#271508', '--muted': '#76543A',
+      '--accent': '#F59E0B', '--accent-text': '#241407', '--accent-soft': 'rgba(245, 158, 11, 0.24)',
+      '--secondary': '#BE185D', '--secondary-bg': '#FCE7F3',
+      '--card-bg': '#FFFEFA', '--card-border': '#F2D7AE',
+      '--sub-bg': '#271508', '--sub-text': '#FFFFFF', '--display-font': 'Poppins, sans-serif'
     }
   };
 
@@ -678,6 +690,7 @@
     const theme = THEMES[name] || THEMES.royal_indigo;
     const root = document.documentElement;
     Object.entries(theme).forEach(([k, v]) => root.style.setProperty(k, v));
+    document.getElementById('root').dataset.theme = name || 'royal_indigo';
   }
 
   function esc(str) {
@@ -776,23 +789,36 @@
     LAST_BEAT = -1;
     applyTheme(spec.theme);
     document.getElementById('topicBadge').textContent = spec.badge || 'DATA & AI';
-    const words = String(spec.title || '').trim().split(/\s+/);
-    const splitAt = Math.max(1, Math.ceil(words.length / 2));
-    const line1 = words.slice(0, splitAt).join(' ');
-    const line2 = words.slice(splitAt).join(' ');
+    const rawHook = String(spec.beats?.[0]?.narration || spec.title || 'Master this concept');
+    const hookSentence = rawHook.split(/[.!?]/)[0].trim();
+    const hookWords = hookSentence.split(/\s+/).filter(Boolean);
+    const hook = hookWords.length > 9 ? hookWords.slice(0, 9).join(' ') + '…' : hookSentence;
+    const title = String(spec.title || 'DATA & AI').trim();
     document.getElementById('introCover').innerHTML = `
-      <div class="intro-pill">${esc(spec.badge || 'DATA & AI')}</div>
-      <div class="intro-title">
-        ${esc(line1)}${line2 ? `<br><span class="intro-title-accent">${esc(line2)}</span>` : ''}
-      </div>
-      <div class="intro-rule"></div>
-      <div class="intro-sub">EXPLAINED IN 30 SECONDS</div>
-      <div class="sticker-row">
-        <span class="sticker-pill">🔥 20-PAGE PDF</span>
-        <span class="sticker-pill">🤖 REAL CODE</span>
-        <span class="sticker-pill">⚡ COMMENT TO GET</span>
-      </div>
+      <div class="cover-kicker">${esc(spec.badge || 'DATA & AI')} · THE 30-SECOND BREAKDOWN</div>
+      <div class="cover-hook">${esc(hook)}</div>
+      <div class="cover-title">${esc(title)} — explained with practical engineering examples.</div>
+      <svg class="cover-character" viewBox="0 0 760 900" role="img" aria-label="Anime-inspired data engineer mentor">
+        <defs><radialGradient id="coverAura"><stop offset="0" stop-color="white" stop-opacity=".5"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient></defs>
+        <circle class="aura" cx="410" cy="430" r="330"/><circle cx="410" cy="430" r="260" fill="url(#coverAura)" opacity=".5"/>
+        <path class="hoodie" d="M170 900 Q175 690 250 625 L310 585 L500 585 L585 635 Q680 710 700 900Z"/>
+        <path class="skin" d="M315 540 L310 630 Q405 700 500 620 L485 520Z"/>
+        <path class="skin" d="M250 310 Q250 120 410 120 Q570 120 570 315 L550 465 Q520 575 410 590 Q300 570 270 465Z"/>
+        <path class="hair" d="M245 350 Q185 180 310 80 Q400 10 505 90 Q620 135 585 350 L550 270 L520 210 L485 265 L450 175 L410 245 L370 160 L340 260 L295 220Z"/>
+        <path fill="#171b2e" d="M270 345 Q300 285 345 305 Q375 320 390 350 Q350 340 330 370 Q300 365 270 390Z"/>
+        <path fill="#171b2e" d="M435 350 Q465 300 510 315 Q550 330 555 375 Q520 355 490 372 Q465 345 435 350Z"/>
+        <ellipse cx="345" cy="390" rx="19" ry="25" fill="#18263c"/><ellipse cx="485" cy="390" rx="19" ry="25" fill="#18263c"/>
+        <ellipse class="shine" cx="351" cy="382" rx="6" ry="8"/><ellipse class="shine" cx="491" cy="382" rx="6" ry="8"/>
+        <path d="M390 455 Q420 475 448 452" fill="none" stroke="#9d5260" stroke-width="8" stroke-linecap="round"/>
+        <path class="glasses" d="M292 365 Q330 335 380 360 L380 418 Q330 445 295 415Z M450 360 Q500 335 535 365 L532 415 Q495 445 450 418Z M380 380 Q415 360 450 380"/>
+        <path d="M345 610 Q410 660 485 610" fill="none" stroke="#6f8fca" stroke-width="12" stroke-linecap="round"/>
+        <path d="M560 670 L625 610 L680 680 L610 745Z" fill="var(--accent)" opacity=".85"/>
+        <rect x="530" y="695" width="118" height="72" rx="16" fill="#0a1328" stroke="#8be9ff" stroke-width="5" transform="rotate(-10 530 695)"/>
+        <path d="M550 725h76 M550 744h54" stroke="#8be9ff" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <div class="cover-bottom"><strong>@DATAAIMENTOR</strong><span>LET'S BREAK IT DOWN →</span></div>
     `;
+
   };
 
   function buildBeatMarkup(beat) {

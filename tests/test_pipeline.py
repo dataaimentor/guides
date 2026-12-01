@@ -275,31 +275,44 @@ class PipelineTest(unittest.TestCase):
 
 
 
-    def test_kokoro_failure_switches_entire_reel_to_edge_voice(self):
+    def test_edge_tts_is_the_only_voice_engine_and_stays_consistent_per_reel(self):
         beats = [{"narration": "First explanation."}, {"narration": "Second explanation."}]
         with tempfile.TemporaryDirectory() as tmp:
-            def fake_edge(text, path):
+            calls = []
+            def fake_edge(text, path, voice):
+                calls.append(voice)
                 path.write_bytes(b"edge-audio")
                 return 2.0
-            with mock.patch.object(reel_audio, "load_kokoro", side_effect=RuntimeError("model unavailable")), \
-                 mock.patch.object(reel_audio, "_synthesize_edge", side_effect=fake_edge) as edge:
+            with mock.patch.object(reel_audio, "_synthesize_edge", side_effect=fake_edge):
                 durations = reel_audio._synthesize_reel_beats(beats, Path(tmp))
             self.assertEqual(durations, [2.0, 2.0])
-            self.assertEqual(edge.call_count, 2)
+            self.assertEqual(calls, [reel_audio.EDGE_VOICES[0]] * 2)
             self.assertTrue((Path(tmp) / "beat_0.wav").exists())
             self.assertTrue((Path(tmp) / "beat_1.wav").exists())
+        source = inspect.getsource(reel_audio)
+        self.assertNotIn("kokoro", source.lower())
+        self.assertIn("Microsoft Edge TTS", source)
 
-    def test_edge_fallback_failure_stops_instead_of_publishing_silent_reel(self):
-        beats = [{"narration": "Important explanation."}]
+    def test_edge_voice_failover_switches_voice_for_the_whole_reel(self):
+        beats = [{"narration": "First explanation."}, {"narration": "Second explanation."}]
         with tempfile.TemporaryDirectory() as tmp:
-            with mock.patch.object(reel_audio, "load_kokoro", side_effect=RuntimeError("model unavailable")), \
-                 mock.patch.object(reel_audio, "_synthesize_edge", side_effect=RuntimeError("network unavailable")):
-                with self.assertRaisesRegex(RuntimeError, "network unavailable"):
-                    reel_audio._synthesize_reel_beats(beats, Path(tmp))
+            calls = []
+            def fake_edge(text, path, voice):
+                calls.append(voice)
+                if voice == reel_audio.EDGE_VOICES[0]:
+                    raise RuntimeError("first voice unavailable")
+                path.write_bytes(b"edge-audio")
+                return 2.0
+            with mock.patch.object(reel_audio, "_synthesize_edge", side_effect=fake_edge):
+                durations = reel_audio._synthesize_reel_beats(beats, Path(tmp))
+            self.assertEqual(durations, [2.0, 2.0])
+            self.assertEqual(calls, [reel_audio.EDGE_VOICES[0], reel_audio.EDGE_VOICES[1], reel_audio.EDGE_VOICES[1]])
 
     def test_reel_theme_selection_tracks_topic_intensity(self):
         self.assertEqual(reel_generate.choose_theme({"title": "Cloud Security", "scope": "privacy and compliance"}), "signal_red")
+        self.assertEqual(reel_generate.choose_theme({"title": "Cloud Security", "scope": "privacy and compliance"}, 1), "sunset_gold")
         self.assertEqual(reel_generate.choose_theme({"title": "Production Architecture", "scope": "advanced observability"}), "midnight_cyan")
+        self.assertEqual(reel_generate.choose_theme({"title": "Production Architecture", "scope": "advanced observability"}, 1), "royal_indigo")
         self.assertEqual(reel_generate.choose_theme({"title": "RAG for LLM Apps", "scope": "vector search"}), "royal_indigo")
         self.assertEqual(reel_generate.choose_theme({"title": "SQL Data Warehouse", "scope": "cloud pipelines"}), "terracotta_cream")
         self.assertEqual(reel_generate.choose_theme({"title": "Python Fundamentals", "scope": "beginner basics"}), "emerald_paper")
