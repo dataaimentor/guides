@@ -67,6 +67,22 @@ class RouterTest(unittest.TestCase):
         self.assertEqual(captured["max_completion_tokens"], 1234)
         self.assertNotIn("max_tokens", captured)
 
+    def test_optional_ollama_pool_has_four_local_models(self):
+        with mock.patch.dict(os.environ, {
+            "OLLAMA_BASE_URL": "http://localhost:11434/v1",
+            "OLLAMA_MODELS": "",
+            "GROQ_API_KEY": "",
+            "OPENROUTER_API_KEY": "",
+            "CLOUDFLARE_API_TOKEN": "",
+        }, clear=True):
+            providers = llm_router.configured_providers()
+        self.assertEqual(providers[0].name, "ollama")
+        self.assertEqual(len(providers[0].models), 4)
+        self.assertEqual(
+            providers[0].endpoint,
+            "http://localhost:11434/v1/chat/completions",
+        )
+
     def test_router_fails_over_to_next_provider(self):
         providers = [
             llm_router.Provider("groq", "https://groq.test", "g",
