@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
+CHECKPOINT = OUT / "generation-checkpoint.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 MODELS = [m.strip() for m in os.environ.get("GEMINI_MODEL", "").split(",") if m.strip()]
 MAX_HASHTAGS = 5
@@ -301,7 +303,7 @@ def check_code(item: dict, where: str, max_lines: int) -> None:
     need(isinstance(code, str) and code.strip() != "", f"{where}: empty code")
     lines = code.rstrip().split("\n")
     need(len(lines) <= max_lines, f"{where}: {len(lines)} code lines, maximum {max_lines}")
-    need(max(map(len, lines)) <= 74, f"{where}: a code line exceeds 74 characters")
+    need(max(map(len, lines)) <= 70, f"{where}: a code line exceeds 70 characters")
     if str(item.get("lang", "")).lower() == "python":
         check_python(code, where)
 
@@ -485,7 +487,8 @@ a definition (text), key points (bullets), a comparison or decision table, one c
 of 6-10 lines, a "callout" (label such as "Common Mistake" or "Best Practice"), and last a
 "revise" block with 2-3 interview-style questions and short answers. Include numbers or rules
 of thumb only when they are accurate. No filler, no repetition across sections.
-Code: at most 16 lines, 70 characters per line, runnable or clearly labelled pseudocode,
+Code: at most 16 lines, maximum 68 characters per line (never exceed 70),
+runnable or clearly labelled pseudocode,
 with lang "python", "sql", "bash", "yaml" or "text".
 Block shapes (numbers are maximum characters):
 {{"type":"text","text":"320"}} {{"type":"heading","text":"50"}}
