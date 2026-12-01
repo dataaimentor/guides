@@ -14,12 +14,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import reel_render  # noqa: E402
+import reel_cover_director  # noqa: E402
 import generate as guide_generator  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = ROOT / "topics.json"
 HISTORY = ROOT / "history.json"
 OUT = ROOT / "output"
+COVER_HISTORY = ROOT / "cover_history.json"
 THEMES = ("royal_indigo", "terracotta_cream", "midnight_cyan", "emerald_paper", "signal_red", "sunset_gold")
 
 
@@ -333,7 +335,23 @@ def main() -> int:
     guide_path = OUT / "spec.json"
     guide_spec = json.loads(guide_path.read_text(encoding="utf-8")) if guide_path.exists() else None
     apply_narration_script(spec, guide_spec)
+    cover_history = reel_cover_director.load_history(COVER_HISTORY)
+    overrides = {
+        "archetype": os.environ.get("REEL_COVER_ARCHETYPE", "auto").strip(),
+        "palette": os.environ.get("REEL_COVER_PALETTE", "auto").strip(),
+    }
+    overrides = {k: v for k, v in overrides.items() if v and v != "auto"}
+    cover_direction = reel_cover_director.generate_cover_direction(
+        topic, spec, guide_generator.call_gemini, cover_history, overrides
+    )
+    spec["cover"] = cover_direction
+    theme_map = {
+        "purple_night": "royal_indigo", "teal_coral": "emerald_paper",
+        "electric": "midnight_cyan", "sunset": "sunset_gold", "mono_pop": "signal_red",
+    }
+    spec["theme"] = theme_map[cover_direction["palette"]]
     mp4, cover, info = reel_render.render_reel(spec, OUT, use_tts=not args.no_tts)
+    reel_cover_director.record_history(COVER_HISTORY, cover_direction, spec["slug"])
     (OUT / "reel_spec.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     print(f"Rendered {info['duration_sec']}s Data & AI Reel ({info['frames']} frames) into {mp4}")
     return 0
