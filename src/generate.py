@@ -377,7 +377,21 @@ def ask(prompt: str, check) -> dict:
             return result
         except (ValueError, KeyError, TypeError, AttributeError) as exc:
             print(f"Rejected answer {attempt}/{ATTEMPTS}: {exc}", file=sys.stderr)
-            feedback = f"\n\nYour previous answer was rejected: {exc}. Return a corrected full answer."
+            reason = str(exc)
+            if "does not fit on one page" in reason or "page content does not fit" in reason:
+                feedback = (
+                    f"\n\nYour previous answer was rejected because a page overflowed: {reason}. "
+                    "Rewrite the FULL response with substantially shorter page content. "
+                    "Reduce the text and table content by at least 25 percent, use shorter code, "
+                    "and remove repetition. Preserve the required block types, technical accuracy, "
+                    "and the exact number and order of sections. Do not merely repeat the previous answer."
+                )
+            else:
+                feedback = (
+                    f"\n\nYour previous answer was rejected: {reason}. "
+                    "Return a corrected full answer that fixes every validation error while "
+                    "preserving the required structure and exact number of items."
+                )
     raise RuntimeError("Gemini could not produce a valid answer")
 
 
