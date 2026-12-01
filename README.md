@@ -1,54 +1,45 @@
-# Instagram Morning Guides (@dataaimentor)
+# Instagram Daily Guides & Reels (@dataaimentor)
 
-Three times a week this repository writes a 20-page Data & AI guide with Gemini,
-renders it as dense 1080x1350 JPEG revision-handbook pages, and publishes a GitHub Release that Zapier
-posts to Instagram.
+This repository generates a 20-page Data & AI study guide and a short explainer Reel with Gemini and local Kokoro TTS. When publishing is enabled, it creates a GitHub Release that triggers the existing Zapier publishing flow.
 
-Schedule: 10am, 4pm, 11pm daily
+## Global posting schedule
 
-## Pages
+Three posts are scheduled every day:
 
-| Page | Content |
-|---|---|
-| 1 | Cover |
-| 2 | Contents |
-| 3 | About this guide and key terms |
-| 4-16 | 13 topics with table, code, tip and quick-revision Q&A: Beginner (4), Intermediate (4), Advanced (5) |
-| 17 | Project roadmap |
-| 18 | Learning roadmap |
-| 19 | Cheat sheet |
-| 20 | Logo, save and follow (logo: `assets/logo.png`, also on the cover) |
+| UTC cron | India (IST) | UK winter (GMT) | US Eastern winter (EST) | Audience window |
+|---|---:|---:|---:|---|
+| 00 09 * * * | 2:30 PM | 9:00 AM | 4:00 AM | UK morning |
+| 00 14 * * * | 7:30 PM | 2:00 PM | 9:00 AM | US morning + UK afternoon |
+| 30 17 * * * | 11:00 PM | 5:30 PM | 12:30 PM | US midday + UK evening |
+
+The workflow uses fixed UTC cron times. UK and US local times move by one hour when daylight-saving time changes; the US and UK change clocks on different dates. Recheck the local-time table during March and October/November. This is a two-to-three-week test schedule, not a claim that these are universally optimal times.
+
+Scheduled publishing remains gated by the existing repository variable `AUTO_PUBLISH=true`. Manual preview and publish behavior is unchanged.
+
+## Audience strategy
+
+See [Global audience growth plan](docs/GLOBAL_AUDIENCE_GROWTH.md) for the editorial mix, Reel/caption guidance, measurement plan and review cadence. Use [the weekly analytics template](analytics/instagram_weekly_metrics_template.csv) to record Instagram Insights.
+
+## Existing pipeline
+
+- 20-page guide rendered as 1080x1350 JPEG pages and a PDF.
+- Short vertical explainer Reel with guide-grounded narration.
+- Kokoro-ONNX is the primary local voice; Microsoft Edge TTS is emergency fallback only.
+- A GitHub Release is created only when publishing is enabled. The existing Zapier Release trigger and Instagram publishing action remain unchanged.
+- Preview runs create artifacts only and do not create a Release or publish to Instagram.
 
 ## Setup
 
-1. Upload all files, including the hidden `.github` folder, to the `main` branch. Keep the repository public.
-2. Settings > Secrets and variables > Actions > **Secrets**: add `GEMINI_API_KEY`.
-   Secrets are per repository, so the one in `instagram_handle` is not shared.
-3. Settings > Actions > General > Workflow permissions: **Read and write**.
-4. **Preview:** Actions > Instagram Morning Guide > Run workflow, publish **off**.
-   Download the `guide-preview` artifact and read all 20 pages.
-5. **Zap:** create a new 2-step Zap (leave the evening one as it is).
-   - Trigger: GitHub > New Release, repository `instagram_handle_morning`
-   - Action: Instagram for Business > Publish Photo(s), account `@dataaimentor`
-   - Media: the release assets' download URLs. Caption: release body.
-6. **Test:** run the workflow with publish **on**. This posts publicly.
-   Check that Instagram shows 20 pages in order.
-7. **Go live:** Settings > Secrets and variables > Actions > **Variables**: add
-   `AUTO_PUBLISH` = `true`. Delete it to pause.
+1. Keep the repository public and ensure Actions has read/write workflow permissions.
+2. Add `GEMINI_API_KEY` and, if used, `GROQ_API_KEY` as Actions secrets.
+3. Preview from Actions with `publish=false`; inspect the guide and Reel artifacts.
+4. Keep the existing Zapier GitHub Release trigger connected to this repository and the existing Instagram publishing action.
+5. Test a manual publish only when you intend to post publicly.
+6. Set repository variable `AUTO_PUBLISH=true` to enable scheduled publishing. Delete or set it to another value to pause.
 
-## The 20-page limit
+## Topics and history
 
-Meta's publishing API documents a maximum of 20 carousel items
-(https://developers.facebook.com/documentation/instagram-platform/content-publishing).
-Whether Zapier's action passes all 20 is not confirmed, so check it in step 6.
-If the Zap fails or posts only 10, the publishing step has to change.
-
-## Topics
-
-`topics.json` holds 24 topics (8 weeks). Add new ones at the end. `history.json`
-tracks the next one and only advances after the release is created. Each published
-release also saves its JSON spec in `posts/<tag>.json` and a combined 20-page PDF
-in `archive/<tag>.pdf`.
+`topics.json` holds the topic queue. `history.json` tracks the next topic and advances only after the release is created. Each published release saves its JSON spec in `posts/<tag>.json` and a PDF in `archive/<tag>.pdf`.
 
 ## Local use
 
@@ -58,9 +49,4 @@ in `archive/<tag>.pdf`.
 
 ## Accuracy
 
-Gemini drafts each phase, reviews it in a second pass, and code checks page fit,
-lengths and Python syntax. None of this proves the content is correct. Review
-previews regularly.
-
-Optional: set `GEMINI_MODEL` (comma separated, tried in order).
-Fonts: Poppins and JetBrains Mono, SIL Open Font License (see `fonts/`).
+The generator drafts and reviews guide content and checks code, lengths and layout. These checks do not guarantee factual accuracy; review previews regularly.

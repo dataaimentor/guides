@@ -1,10 +1,12 @@
-name: Instagram Daily Guide & Reel (10am, 4pm, 11pm IST)
+name: Instagram Daily Guide & Reel (2:30pm, 7:30pm, 11pm IST)
 
 on:
   schedule:
-    # 13:30 UTC = 7:00 PM IST daily (12h apart from 7:00 AM reels, zero clash)
-    - cron: "30 4 * * *"
-    - cron: "30 10 * * *"
+    # 09:00 UTC = 2:30 PM IST = 9:00 AM UK (GMT) = 4:00 AM US Eastern (EST)
+    - cron: "0 9 * * *"
+    # 14:00 UTC = 7:30 PM IST = 2:00 PM UK (GMT) = 9:00 AM US Eastern (EST)
+    - cron: "0 14 * * *"
+    # 17:30 UTC = 11:00 PM IST = 5:30 PM UK (GMT) = 12:30 PM US Eastern (EST)
     - cron: "30 17 * * *"
   workflow_dispatch:
     inputs:

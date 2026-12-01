@@ -98,7 +98,11 @@ def apply_narration_script(reel_spec: dict, guide_spec: dict | None) -> None:
     prompt = f"""You are the voiceover writer for Data AI Mentor, a practical engineering educator.
 Write exactly {len(scene_briefs)} spoken narration segments for one Instagram Reel.
 The viewer should feel a friendly senior engineer is explaining something at a whiteboard,
-not reading a slide or reciting marketing copy.
+not reading a slide or reciting marketing copy. The primary audience is globally English-speaking
+data and AI engineers, with a focus on viewers in the US and UK.
+Use clear international English, default to US technical spelling, and avoid local slang,
+country-specific salary claims, local currencies or assumptions about one country's job market.
+The first spoken line must create specific curiosity immediately; keep examples useful worldwide.
 
 SOURCE NOTES FROM THE GUIDE (treat these as the factual source):
 {_guide_source_notes(guide_spec)}
@@ -109,7 +113,7 @@ THE VISUAL SCENES IN ORDER:
 RULES:
 - Return exactly one JSON object: {{"narrations": ["...", "..."]}} with one string per scene.
 - Aim for 20-34 spoken words per scene and 120-160 words total.
-- Open with a specific curiosity hook, not "Want to understand..." or "Here's something..."
+- Open with a specific curiosity hook in the first 1-2 seconds, not "Want to understand..." or "Here's something..."
 - Explain WHY a concept matters, then make it concrete with a relatable engineering example.
 - Do not read headlines, bullets, table cells, or code verbatim.
 - For the code_terminal scene, explain the purpose of the code and what failure it prevents.
