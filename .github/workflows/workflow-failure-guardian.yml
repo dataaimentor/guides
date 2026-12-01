@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows:
       - Instagram Daily Guide & Reel (10am, 4pm, 11pm IST)
+      - Offline pipeline tests
     types: [completed]
     branches: [main]
 
