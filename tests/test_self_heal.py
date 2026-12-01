@@ -41,6 +41,20 @@ class SelfHealSafetyTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self_heal.patch_paths("rename from src/generate.py\nrename to src/llm_router.py\n")
 
+    def test_deterministic_diagnosis_identifies_quota_and_never_patches(self):
+        result = self_heal.deterministic_diagnosis(
+            "HTTP 429 resource_exhausted: rate limit exceeded"
+        )
+        self.assertEqual(result["category"], "rate_limit")
+        self.assertFalse(result["patch_required"])
+
+    def test_deterministic_diagnosis_identifies_render_overflow(self):
+        result = self_heal.deterministic_diagnosis(
+            "ValueError: section does not fit on one page"
+        )
+        self.assertEqual(result["category"], "rendering")
+        self.assertFalse(result["patch_required"])
+
     def test_redaction_removes_secret_values_and_bearer_tokens(self):
         with mock.patch.dict(os.environ, {"GROQ_API_KEY": "test-secret-key-12345"}, clear=True):
             value = self_heal.redact(
