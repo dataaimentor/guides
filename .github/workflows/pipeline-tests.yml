@@ -28,6 +28,57 @@ jobs:
       - name: Run offline regression suite
         run: python -m unittest discover -s tests -v
 
+      - name: Smoke-test Microsoft Edge Neural speech synthesis
+        run: |
+          python - <<'PY'
+          import tempfile
+          from pathlib import Path
+          import soundfile as sf
+          import sys
+          sys.path.insert(0, "src")
+          import reel_audio
+          with tempfile.TemporaryDirectory() as tmp:
+              path = Path(tmp) / "edge-smoke.wav"
+              duration = reel_audio._synthesize_edge(
+                  "A production data pipeline validates every record before sending it downstream.",
+                  path,
+                  reel_audio.EDGE_VOICES[0],
+              )
+              audio, sample_rate = sf.read(path)
+              assert sample_rate == 44100, sample_rate
+              assert duration > 1.0 and len(audio) > sample_rate
+          print(f"Edge TTS smoke test passed: {duration:.2f}s using {reel_audio.EDGE_VOICES[0]}")
+          PY
+name: Offline pipeline tests
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run offline regression suite
+        run: python -m unittest discover -s tests -v
+
       - name: Cache Kokoro model for real TTS smoke test
         uses: actions/cache@v4
         with:
