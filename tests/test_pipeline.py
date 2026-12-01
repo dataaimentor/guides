@@ -346,5 +346,25 @@ class PipelineTest(unittest.TestCase):
         self.assertNotIn("PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}", workflow)
 
 
+    def test_pipeline_has_bounded_automatic_recovery_and_failure_diagnostics(self):
+        workflow = (ROOT / ".github" / "workflows" / "pipeline-recovery.yml").read_text(encoding="utf-8")
+        main = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
+        self.assertIn("run_attempt < 3", workflow)
+        self.assertIn("gh run rerun", workflow)
+        self.assertIn("run_attempt >= 3", workflow)
+        self.assertIn("failed-run-diagnostics", main)
+        self.assertIn("Write failure summary", main)
+        self.assertNotIn("continue-on-error: true", main)
+        self.assertNotIn("|| true", main.split("Restore checkpoint from the previous interrupted run", 1)[1].split("Write and render the next guide", 1)[0])
+
+    def test_release_artifact_validation_runs_before_release_creation(self):
+        workflow = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
+        validator = ROOT / "src" / "validate_outputs.py"
+        self.assertTrue(validator.is_file())
+        self.assertIn("python src/validate_outputs.py", workflow)
+        self.assertLess(workflow.index("python src/validate_outputs.py"),
+                        workflow.index("Create GitHub Release (triggers Zapier)"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -50,31 +50,72 @@ jobs:
           path: ~/.cache/dataaimentor/kokoro
           key: kokoro-v1.1-${{ runner.os }}-am-michael
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies with bounded network retries
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if python -m pip install --retries 5 --timeout 30 -r requirements.txt; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Dependency installation failed (attempt $attempt/3); retrying in $((attempt * 10))s."
+              sleep $((attempt * 10))
+            fi
+          done
+          echo "::error::Dependency installation failed after three attempts."
+          exit 1
 
       - name: Install headless Chromium for Character Reel rendering
-        run: python -m playwright install chromium --with-deps
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if python -m playwright install chromium --with-deps; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Chromium installation failed (attempt $attempt/3); retrying."
+              sleep $((attempt * 10))
+            fi
+          done
+          echo "::error::Chromium installation failed after three attempts."
+          exit 1
 
       - name: Test the pipeline
         run: python -m unittest discover -s tests -v
 
       - name: Restore checkpoint from the previous interrupted run
-        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           mkdir -p output
           PREVIOUS=$(gh run list --workflow instagram-morning.yml \
             --branch "$GITHUB_REF_NAME" --limit 10 \
             --json databaseId,conclusion \
             --jq '[.[] | select((.databaseId | tostring) != env.GITHUB_RUN_ID)][0] // empty')
-          if [ -n "$PREVIOUS" ]; then
-            CONCLUSION=$(echo "$PREVIOUS" | jq -r '.conclusion // ""')
-            RUN_ID=$(echo "$PREVIOUS" | jq -r '.databaseId')
-            if [ "$CONCLUSION" = "failure" ] || [ "$CONCLUSION" = "cancelled" ]; then
-              gh run download "$RUN_ID" --name generation-checkpoint --dir output || true
-            fi
+          if [ -z "$PREVIOUS" ]; then
+            echo "No previous workflow run; starting a fresh generation."
+            exit 0
           fi
+
+          CONCLUSION=$(echo "$PREVIOUS" | jq -r '.conclusion // ""')
+          RUN_ID=$(echo "$PREVIOUS" | jq -r '.databaseId')
+          if [ "$CONCLUSION" != "failure" ] && [ "$CONCLUSION" != "cancelled" ]; then
+            echo "Previous run $RUN_ID concluded $CONCLUSION; no checkpoint restore needed."
+            exit 0
+          fi
+
+          ARTIFACTS=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[].name')
+          if ! printf '%s\n' "$ARTIFACTS" | grep -qx 'generation-checkpoint'; then
+            echo "Previous run $RUN_ID has no generation-checkpoint artifact; starting fresh."
+            exit 0
+          fi
+
+          echo "Restoring generation checkpoint from run $RUN_ID."
+          gh run download "$RUN_ID" --name generation-checkpoint --dir output
+          test -s output/generation-checkpoint.json
+          python -m json.tool output/generation-checkpoint.json >/dev/null
+          echo "Checkpoint restored and JSON-validated."
 
       - name: Write and render the next guide
         id: generate
@@ -98,11 +139,43 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/reel_generate.py
 
+      - name: Validate every release artifact before publishing
+        run: python src/validate_outputs.py
+
       - name: Save pages for review
         uses: actions/upload-artifact@v4
         with:
           name: guide-preview
           path: output/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Preserve diagnostics on failure
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-run-diagnostics
+          path: |
+            output/
+            *.log
+            /home/runner/.cache/dataaimentor/kokoro/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Write failure summary
+        if: failure() || cancelled()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "## Pipeline did not complete"
+            echo
+            echo "- Run: $RUN_URL"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- Event: $GITHUB_EVENT_NAME"
+            echo "- Recovery: the bounded recovery workflow will retry failed jobs up to two additional attempts."
+            echo "- Publishing: no later publishing step runs after an earlier step fails."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Create GitHub Release (triggers Zapier)
         if: env.PUBLISH == 'true'
