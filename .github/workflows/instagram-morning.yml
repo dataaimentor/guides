@@ -32,6 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Sync the branch after acquiring the workflow concurrency lock so queued runs
+      # generate from the latest history.json and do not reuse an already-published topic.
+      - name: Sync latest repository state
+        run: git pull --rebase origin main
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -83,6 +88,9 @@ jobs:
       - name: Record progress
         if: env.PUBLISH == 'true'
         run: |
+          # Rebase before copying generated binaries/docs into tracked paths. This
+          # avoids add/add conflicts when another commit reached main during rendering.
+          git pull --rebase origin main
           python src/generate.py --mark-posted
           TAG=$(python -c "import json; print(json.load(open('output/post.json'))['tag'])")
           PDF=$(python -c "import json; print(json.load(open('output/post.json'))['pdf'])")
