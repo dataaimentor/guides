@@ -355,7 +355,7 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("failed-run-diagnostics", main)
         self.assertIn("Write failure summary", main)
         self.assertNotIn("continue-on-error: true", main)
-        self.assertNotIn("gh run download", main.split("Restore checkpoint from the previous interrupted run", 1)[1].split("Write and render the next guide", 1)[0] + " || true")
+        self.assertNotIn("|| true", main.split("Restore checkpoint from the previous interrupted run", 1)[1].split("Write and render the next guide", 1)[0])
 
     def test_release_artifact_validation_runs_before_release_creation(self):
         workflow = (ROOT / ".github" / "workflows" / "instagram-morning.yml").read_text(encoding="utf-8")
