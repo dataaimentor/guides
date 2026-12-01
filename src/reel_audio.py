@@ -1,10 +1,12 @@
-"""Local Kokoro-ONNX voiceover and procedural ambient mixer.
+"""Kokoro-primary voiceover with Microsoft Edge TTS emergency fallback.
 
-The model and voice bundle are downloaded once into the runner cache. No hosted
-text-to-speech API, API key, or paid voice service is used.
+Kokoro runs locally and is the default. If model loading or any beat synthesis
+fails, the entire Reel switches to Edge TTS so narration never mixes voices.
+Edge is a network-dependent emergency fallback, not the primary path.
 """
 from __future__ import annotations
 
+import asyncio
 import math
 import os
 import struct
@@ -37,6 +39,9 @@ FALLBACK_VOICES = tuple(
     ).split(",") if v.strip()
 )
 VOICE_SPEED = min(1.25, max(0.85, float(os.environ.get("REEL_VOICE_SPEED", "1.08"))))
+EDGE_VOICES = tuple(v.strip() for v in os.environ.get(
+    "REEL_EDGE_VOICES", "en-US-GuyNeural,en-GB-RyanNeural"
+).split(",") if v.strip())
 
 
 def ffmpeg_exe() -> str:
@@ -160,6 +165,76 @@ def _synthesize_kokoro(tts, text: str, out_wav: Path) -> float:
     raise RuntimeError("Kokoro failed for all configured voices: " + " | ".join(errors))
 
 
+def _synthesize_edge(text: str, out_wav: Path) -> float:
+    """Emergency cloud TTS fallback; try US English first, then UK English."""
+    import edge_tts
+
+    spoken = _normalize_tts_text(text)
+    errors = []
+    for voice in EDGE_VOICES:
+        mp3_path = out_wav.with_suffix(".edge.mp3")
+        try:
+            async def save_audio():
+                await edge_tts.Communicate(spoken, voice=voice).save(str(mp3_path))
+
+            asyncio.run(save_audio())
+            if not mp3_path.exists() or mp3_path.stat().st_size < 1024:
+                raise RuntimeError("Edge TTS returned an empty audio file")
+            subprocess.run(
+                [ffmpeg_exe(), "-y", "-i", str(mp3_path), "-ar", str(SAMPLE_RATE),
+                 "-ac", "1", "-c:a", "pcm_s16le", str(out_wav)],
+                check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+            )
+            duration = float(sf.info(out_wav).duration)
+            if duration < 1.0:
+                raise RuntimeError(f"Edge TTS audio is unexpectedly short ({duration:.2f}s)")
+            print(f"Emergency voice fallback: Edge TTS ({voice})")
+            return duration
+        except Exception as exc:
+            errors.append(f"{voice}: {type(exc).__name__}: {exc}")
+        finally:
+            mp3_path.unlink(missing_ok=True)
+    raise RuntimeError("Kokoro failed and Edge TTS fallback also failed: " + " | ".join(errors))
+
+
+def _synthesize_reel_beats(beats: list[dict], work_dir: Path) -> list[float]:
+    """Use Kokoro for every beat, or switch the complete Reel to Edge on any failure."""
+    staging = work_dir / "kokoro_staging"
+    staging.mkdir(parents=True, exist_ok=True)
+    try:
+        tts = load_kokoro()
+        durations = []
+        for idx, beat in enumerate(beats):
+            path = staging / f"beat_{idx}.wav"
+            duration = _synthesize_kokoro(tts, beat.get("narration", ""), path)
+            if duration < 1.0:
+                raise RuntimeError(f"Kokoro voiceover beat {idx} is unexpectedly short ({duration:.2f}s)")
+            durations.append(duration)
+        for idx in range(len(beats)):
+            (staging / f"beat_{idx}.wav").replace(work_dir / f"beat_{idx}.wav")
+        print("Voice engine: local Kokoro-ONNX")
+        return durations
+    except Exception as kokoro_error:
+        print(
+            f"Kokoro unavailable ({type(kokoro_error).__name__}: {kokoro_error}); "
+            "switching the complete Reel to Edge TTS emergency fallback.",
+            flush=True,
+        )
+        for path in staging.glob("*.wav"):
+            path.unlink(missing_ok=True)
+        durations = []
+        for idx, beat in enumerate(beats):
+            durations.append(_synthesize_edge(
+                beat.get("narration", ""), work_dir / f"beat_{idx}.wav"
+            ))
+        return durations
+    finally:
+        try:
+            staging.rmdir()
+        except OSError:
+            pass
+
+
 def build_audio_track(
     beats: list[dict],
     work_dir: Path,
@@ -173,7 +248,7 @@ def build_audio_track(
     concat_inputs: list[Path] = []
     cursor = 0.0
     gap = 0.18
-    tts = load_kokoro() if use_tts else None
+    spoken_durations = _synthesize_reel_beats(beats, work_dir) if use_tts else []
 
     if intro_sec > 0:
         intro_wav = work_dir / "intro_silence.wav"
@@ -185,10 +260,7 @@ def build_audio_track(
         narration = beat.get("narration", "").strip()
         beat_wav = work_dir / f"beat_{idx}.wav"
         if use_tts and narration:
-            dur = _synthesize_kokoro(tts, narration, beat_wav)
-            # Keep a natural pause between thoughts, but never truncate speech.
-            if dur < 1.0:
-                raise RuntimeError(f"Voiceover beat {idx} is unexpectedly short ({dur:.2f}s)")
+            dur = spoken_durations[idx]
         else:
             words = max(4, len(narration.split()))
             dur = max(1.4, round(words / 2.8, 2))
