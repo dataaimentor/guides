@@ -133,6 +133,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REEL_COVER_ARCHETYPE: ${{ vars.REEL_COVER_ARCHETYPE || 'auto' }}
           REEL_COVER_PALETTE: ${{ vars.REEL_COVER_PALETTE || 'auto' }}
+          REEL_COVER_SAFE_ZONE: ${{ vars.REEL_COVER_SAFE_ZONE || 'false' }}
         run: python src/reel_generate.py
 
       - name: Validate every release artifact before publishing
