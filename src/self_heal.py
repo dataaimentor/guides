@@ -63,6 +63,35 @@ def redact(text: str) -> str:
     return text
 
 
+def generate_json_with_fallback(prompt: str) -> dict:
+    try:
+        return llm_router.generate_json(prompt, temperature=0.0, max_tokens=1800)
+    except Exception as open_model_error:
+        print(
+            f"Self-heal open-model pool exhausted; trying final Gemini fallback: "
+            f"{type(open_model_error).__name__}: {open_model_error}"
+        )
+        import generate as guide_generator
+        return guide_generator.call_gemini(prompt, temperature=0.0)
+
+
+def generate_patch_with_fallback(prompt: str) -> str:
+    try:
+        return llm_router.generate_text(prompt, temperature=0.0, max_tokens=10000)
+    except Exception as open_model_error:
+        print(
+            f"Self-heal open-model patch pool exhausted; trying final Gemini fallback: "
+            f"{type(open_model_error).__name__}: {open_model_error}"
+        )
+        import generate as guide_generator
+        result = guide_generator.call_gemini(
+            prompt + "\n\nReturn a JSON object with one string field named patch. "
+            "The patch field must contain only a unified git diff or NO_SAFE_PATCH.",
+            temperature=0.0,
+        )
+        return str(result.get("patch", ""))
+
+
 def get_failure_logs(run_id: str) -> str:
     result = run(["gh", "run", "view", run_id, "--log"], check=False, timeout=120)
     raw = result.stdout + "\n" + result.stderr
@@ -108,7 +137,7 @@ SANITIZED WORKFLOW LOGS:
 {logs}
 """
     try:
-        diagnosis = llm_router.generate_json(classification_prompt, temperature=0.0, max_tokens=1800)
+        diagnosis = generate_json_with_fallback(classification_prompt)
     except Exception as exc:
         write_report(
             "Failure diagnosis could not run",
@@ -169,7 +198,7 @@ CURRENT ALLOWED SOURCE CONTEXT:
 {''.join(context)}
 """
     try:
-        diff = llm_router.generate_text(patch_prompt, temperature=0.0, max_tokens=10000)
+        diff = generate_patch_with_fallback(patch_prompt)
     except Exception as exc:
         write_report(
             f"Failure diagnosis — run {run_id}",
