@@ -179,6 +179,18 @@
     right: 60px;
     height: 980px;
     z-index: 10;
+    transform-origin: center center;
+    will-change: opacity, transform;
+  }
+  .scene-outgoing {
+    position: absolute; top: 425px; left: 60px; right: 60px; height: 980px;
+    z-index: 11; pointer-events: none; transform-origin: center center;
+    will-change: opacity, transform;
+  }
+  .avatar-outgoing {
+    position: absolute; bottom: -10px; right: 12px; width: 310px; height: 340px;
+    z-index: 26; pointer-events: none; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.22));
+    will-change: opacity, transform;
   }
 
   .card {
@@ -366,6 +378,7 @@
     gap: 20px;
   }
   .pipe-card {
+    position: relative;
     background: var(--card-bg);
     border: 2px solid var(--card-border);
     border-radius: 26px;
@@ -374,6 +387,11 @@
     align-items: center;
     gap: 22px;
     box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+  }
+  .pipe-card:not(:last-child)::after {
+    content: ""; position: absolute; left: 58px; bottom: -22px; width: 4px; height: 22px;
+    border-radius: 999px; background: linear-gradient(to bottom, var(--accent), var(--accent-soft));
+    transform-origin: top center;
   }
   .pipe-card.active {
     border-color: var(--accent);
@@ -642,6 +660,8 @@
   let REEL_SPEC = null;
   let TIMINGS = [];
   let LAST_BEAT = -1;
+  let OUTGOING_STAGE = null;
+  let OUTGOING_AVATAR = null;
 
   function applyTheme(name) {
     const theme = THEMES[name] || THEMES.royal_indigo;
@@ -657,6 +677,19 @@
   }
   function clamp01(v) { return Math.max(0, Math.min(1, v)); }
   function easeOutCubic(t) { return 1 - Math.pow(1 - clamp01(t), 3); }
+  function setEntrance(el, progress, offset = 18, active = false) {
+    if (!el) return;
+    const e = easeOutCubic(progress);
+    const scale = (0.97 + 0.03 * e) * (active ? 1.015 : 1);
+    el.style.opacity = String(0.12 + 0.88 * e);
+    el.style.transform = `translate3d(0, ${((1 - e) * offset).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+  }
+  function removeOutgoingLayers() {
+    if (OUTGOING_STAGE) OUTGOING_STAGE.remove();
+    if (OUTGOING_AVATAR) OUTGOING_AVATAR.remove();
+    OUTGOING_STAGE = null;
+    OUTGOING_AVATAR = null;
+  }
 
   function renderCharacterSVG(pose, mouthState, blink, bobY, headTilt) {
     const eyeRy = blink ? 1.5 : 8.5;
@@ -905,6 +938,28 @@
     const p = clamp01(localT / Math.max(0.1, timing.duration));
 
     if (idx !== LAST_BEAT) {
+      removeOutgoingLayers();
+      if (LAST_BEAT >= 0) {
+        const root = document.getElementById('root');
+        const oldStage = stageEl.cloneNode(true);
+        oldStage.removeAttribute('id');
+        oldStage.classList.add('scene-outgoing');
+        oldStage.style.display = 'block';
+        oldStage.style.opacity = '1';
+        oldStage.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        root.appendChild(oldStage);
+        OUTGOING_STAGE = oldStage;
+        if (avatarEl.style.display !== 'none' && avatarEl.innerHTML) {
+          const oldAvatar = avatarEl.cloneNode(true);
+          oldAvatar.removeAttribute('id');
+          oldAvatar.classList.add('avatar-outgoing');
+          oldAvatar.style.display = 'block';
+          oldAvatar.style.opacity = '1';
+          oldAvatar.style.transform = 'scale(1)';
+          root.appendChild(oldAvatar);
+          OUTGOING_AVATAR = oldAvatar;
+        }
+      }
       LAST_BEAT = idx;
       document.getElementById('headlineMain').textContent = beat.headline || '';
       document.getElementById('headlineAccent').textContent = beat.accent_headline || '';
@@ -913,15 +968,37 @@
       buildBeatMarkup(beat);
     }
 
-    const enter = easeOutCubic(Math.min(1, localT / 0.22));
-    headEl.style.opacity = 0.3 + 0.7 * enter;
-    headEl.style.transform = `translateY(${(1 - enter) * 12}px)`;
+    const transitionProgress = clamp01(localT / 0.40);
+    const transitionEase = easeOutCubic(transitionProgress);
+    stageEl.style.opacity = String(transitionEase);
+    stageEl.style.transform = `translate3d(0, ${((1 - transitionEase) * 18).toFixed(2)}px, 0) scale(${(0.975 + 0.025 * transitionEase).toFixed(4)})`;
+    headEl.style.opacity = String(transitionEase);
+    headEl.style.transform = `translate3d(0, ${((1 - transitionEase) * 16).toFixed(2)}px, 0)`;
+    const headlineMain = document.getElementById('headlineMain');
+    const headlineAccent = document.getElementById('headlineAccent');
+    if (headlineMain) headlineMain.style.opacity = String(easeOutCubic(localT / 0.30));
+    if (headlineAccent) headlineAccent.style.opacity = String(easeOutCubic((localT - 0.07) / 0.32));
+    subEl.style.opacity = String(easeOutCubic((localT - 0.12) / 0.30));
+    subEl.style.transform = `translate3d(0, ${((1 - easeOutCubic((localT - 0.12) / 0.30)) * 12).toFixed(2)}px, 0)`;
+    if (OUTGOING_STAGE) {
+      OUTGOING_STAGE.style.opacity = String(1 - transitionEase);
+      OUTGOING_STAGE.style.transform = `translate3d(0, ${(-10 * transitionEase).toFixed(2)}px, 0) scale(${(1.015 - 0.015 * transitionEase).toFixed(4)})`;
+      if (localT >= 0.40) { OUTGOING_STAGE.remove(); OUTGOING_STAGE = null; }
+    }
+    if (OUTGOING_AVATAR) {
+      OUTGOING_AVATAR.style.opacity = String(1 - transitionEase);
+      OUTGOING_AVATAR.style.transform = `translate3d(0, ${(-5 * transitionEase).toFixed(2)}px, 0) scale(${(1 - 0.015 * transitionEase).toFixed(4)})`;
+      if (localT >= 0.40) { OUTGOING_AVATAR.remove(); OUTGOING_AVATAR = null; }
+    }
 
     // Show animated logo character on explanation scenes (hide on final big-logo CTA)
     if (beat.type === 'cta_card') {
       avatarEl.style.display = 'none';
+      avatarEl.style.opacity = '0';
     } else {
       avatarEl.style.display = 'block';
+      avatarEl.style.opacity = String(transitionEase);
+      avatarEl.style.transform = `translate3d(0, ${((1 - transitionEase) * 8).toFixed(2)}px, 0) scale(${(0.985 + 0.015 * transitionEase).toFixed(4)})`;
       const isSpeaking = localT < Math.max(0.2, timing.duration - 0.12);
       const mouthCycle = isSpeaking ? (Math.floor(tSec * 12) % 4) : 0;
       const blink = (tSec % 3.1) > 2.96;
@@ -933,8 +1010,8 @@
     if (beat.type === 'myth_vs_fact') {
       const bad = document.getElementById('mythBad');
       const good = document.getElementById('mythGood');
-      if (bad) bad.style.opacity = 0.25 + 0.75 * easeOutCubic(localT / 0.25);
-      if (good) good.style.opacity = 0.2 + 0.8 * easeOutCubic((localT - 0.35) / 0.30);
+      setEntrance(bad, localT / 0.28, 22);
+      setEntrance(good, (localT - 0.34) / 0.32, 22);
     } else if (beat.type === 'stat_spotlight') {
       const stats = (beat.stats || []).slice(0, 4);
       const activeIdx = Math.min(stats.length - 1, Math.floor(p * stats.length));
@@ -942,8 +1019,11 @@
         const el = document.getElementById(`stat-card-${i}`);
         if (!el) return;
         const se = easeOutCubic((localT - i * 0.09) / 0.22);
-        el.style.opacity = 0.25 + 0.75 * se;
-        el.classList.toggle('active', i === activeIdx);
+        const isActive = i === activeIdx;
+        setEntrance(el, (localT - i * 0.11) / 0.30, 20, isActive);
+        el.classList.toggle('active', isActive);
+        const emoji = el.querySelector('.stat-emoji');
+        if (emoji) emoji.style.transform = `scale(${(0.88 + 0.12 * easeOutCubic((localT - i * 0.11) / 0.30)).toFixed(3)})`;
       });
     } else if (beat.type === 'concept_cards') {
       const cards = (beat.cards || []).slice(0, 3);
@@ -952,18 +1032,27 @@
         const el = document.getElementById(`concept-card-${i}`);
         if (!el) return;
         const ce = easeOutCubic((localT - i * 0.10) / 0.22);
-        el.style.opacity = 0.25 + 0.75 * ce;
-        el.classList.toggle('active', i === activeIdx);
+        const isActive = i === activeIdx;
+        setEntrance(el, (localT - i * 0.12) / 0.30, 20, isActive);
+        el.classList.toggle('active', isActive);
+        const icon = el.querySelector('.concept-icon');
+        if (icon) {
+          const iconProgress = easeOutCubic((localT - i * 0.12 - 0.06) / 0.26);
+          icon.style.transform = `scale(${(0.88 + 0.12 * iconProgress).toFixed(3)}) rotate(${((1 - iconProgress) * -4).toFixed(2)}deg)`;
+        }
       });
     } else if (beat.type === 'comparison_table') {
       const rows = (beat.rows || []).slice(0, 4);
       const activeIdx = Math.min(rows.length - 1, Math.floor(p * rows.length));
+      const compHead = stageEl.querySelector('.comp-head');
+      setEntrance(compHead, localT / 0.28, 14);
       rows.forEach((_, i) => {
         const el = document.getElementById(`comp-row-${i}`);
         if (!el) return;
         const re = easeOutCubic((localT - i * 0.08) / 0.20);
-        el.style.opacity = 0.3 + 0.7 * re;
-        el.classList.toggle('active', i === activeIdx);
+        const isActive = i === activeIdx;
+        setEntrance(el, (localT - i * 0.10) / 0.28, 16, isActive);
+        el.classList.toggle('active', isActive);
       });
     } else if (beat.type === 'pipeline_flow') {
       const steps = (beat.steps || []).slice(0, 4);
@@ -972,11 +1061,15 @@
         const el = document.getElementById(`pipe-card-${i}`);
         if (!el) return;
         const pe = easeOutCubic((localT - i * 0.08) / 0.22);
-        el.style.opacity = 0.3 + 0.7 * pe;
-        el.classList.toggle('active', i === activeIdx);
+        const isActive = i === activeIdx;
+        setEntrance(el, (localT - i * 0.12) / 0.30, 18, isActive);
+        el.classList.toggle('active', isActive);
+        const num = el.querySelector('.pipe-num');
+        if (num) num.style.transform = `scale(${(0.92 + 0.08 * easeOutCubic((localT - i * 0.12) / 0.30)).toFixed(3)})`;
       });
     } else if (beat.type === 'code_terminal') {
       const lines = (beat.code || []).slice(0, 10);
+      setEntrance(document.getElementById('termBox'), localT / 0.32, 18);
       const totalChars = lines.reduce((acc, l) => acc + Math.max(1, l.length), 0);
       const budget = Math.floor(clamp01(p * 1.18) * totalChars);
       let rem = budget;
@@ -1005,11 +1098,18 @@
       });
     } else if (beat.type === 'cta_card') {
       const items = (beat.takeaways || []).slice(0, 3);
+      const logo = document.querySelector('.cta-logo');
+      const ctaTitle = document.querySelector('.cta-box-title');
+      const ctaSub = document.querySelector('.cta-box-sub');
+      const ctaHero = document.getElementById('ctaBox');
+      setEntrance(ctaHero, localT / 0.34, 18);
+      setEntrance(logo, (localT - 0.04) / 0.32, 14);
+      setEntrance(ctaTitle, (localT - 0.12) / 0.30, 12);
+      setEntrance(ctaSub, (localT - 0.18) / 0.30, 10);
       items.forEach((_, i) => {
         const row = document.getElementById(`takeaway-${i}`);
         if (!row) return;
-        const re = easeOutCubic((localT - i * 0.12) / 0.24);
-        row.style.opacity = 0.25 + 0.75 * re;
+        setEntrance(row, (localT - 0.16 - i * 0.13) / 0.28, 14);
       });
       const box = document.getElementById('ctaBox');
       const pill = document.getElementById('ctaPill');
@@ -1021,6 +1121,7 @@
       cursor.style.top = `${bh * 0.88 - cp * (bh * 0.14)}px`;
       cursor.style.transform = `scale(${(p > 0.65 && p < 0.84) ? 0.86 : 1.0})`;
       pill.classList.toggle('hovered', p >= 0.60);
+      pill.style.transform = `scale(${(p > 0.65 && p < 0.84) ? 0.97 : (p >= 0.60 ? 1.015 : 1)})`;
     }
   };
 </script>
