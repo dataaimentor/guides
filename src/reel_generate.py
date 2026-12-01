@@ -345,6 +345,7 @@ def main() -> int:
     cover_direction = reel_cover_director.generate_cover_direction(
         topic, spec, guide_generator.call_gemini, cover_history, overrides
     )
+    cover_direction["showSafeZone"] = os.environ.get("REEL_COVER_SAFE_ZONE", "false").lower() in ("1", "true", "yes")
     spec["cover"] = cover_direction
     theme_map = {
         "purple_night": "royal_indigo", "teal_coral": "emerald_paper",
