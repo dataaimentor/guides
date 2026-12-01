@@ -50,10 +50,35 @@ jobs:
           path: ~/.cache/dataaimentor/kokoro
           key: kokoro-v1.1-${{ runner.os }}-am-michael
 
-      - run: pip install -r requirements.txt
+      - name: Install dependencies with bounded network retries
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if python -m pip install --retries 5 --timeout 30 -r requirements.txt; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Dependency installation failed (attempt $attempt/3); retrying in $((attempt * 10))s."
+              sleep $((attempt * 10))
+            fi
+          done
+          echo "::error::Dependency installation failed after three attempts."
+          exit 1
 
       - name: Install headless Chromium for Character Reel rendering
-        run: python -m playwright install chromium --with-deps
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if python -m playwright install chromium --with-deps; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Chromium installation failed (attempt $attempt/3); retrying."
+              sleep $((attempt * 10))
+            fi
+          done
+          echo "::error::Chromium installation failed after three attempts."
+          exit 1
 
       - name: Test the pipeline
         run: python -m unittest discover -s tests -v
@@ -113,6 +138,9 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python src/reel_generate.py
+
+      - name: Validate every release artifact before publishing
+        run: python src/validate_outputs.py
 
       - name: Save pages for review
         uses: actions/upload-artifact@v4
