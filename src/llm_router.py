@@ -53,6 +53,7 @@ OPEN_MODEL_FAMILIES = (
 )
 
 _cursors: dict[str, int] = {}
+_cooldowns: dict[str, float] = {}
 _openrouter_cache: list[str] | None = None
 _groq_cache: list[str] | None = None
 
@@ -323,14 +324,21 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
             "OPENROUTER_API_KEY, or Cloudflare free-tier credentials."
         )
 
+    now = time.monotonic()
     for provider in providers:
+        if _cooldowns.get(provider.name, 0) > now:
+            failures.append(f"{provider.name}: provider cooldown active")
+            continue
         start = _cursors.get(provider.name, 0) % len(provider.models)
-        # Two model attempts per provider keeps quota use bounded. The cursor
-        # rotates after each successful call, distributing stages across models.
+        # Two model attempts per provider keeps quota use bounded. Failed
+        # attempts advance the cursor so the next stage reaches the remaining
+        # models instead of getting stuck retrying the same first pair.
         attempts = min(2, len(provider.models))
+        attempted = 0
         for offset in range(attempts):
             index = (start + offset) % len(provider.models)
             model = provider.models[index]
+            attempted = offset + 1
             try:
                 content = _call(provider, model, prompt, temperature, max_tokens)
                 result = _parse_json(content) if want_json else content.strip()
@@ -344,6 +352,8 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
                 failures.append(str(exc))
                 print(f"Open-model fallback: {exc}", file=sys.stderr)
                 if exc.provider_wide:
+                    cooldown = 600 if "HTTP 401" in str(exc) or "HTTP 403" in str(exc) else 45
+                    _cooldowns[provider.name] = time.monotonic() + cooldown
                     break
                 continue
             except (ValueError, json.JSONDecodeError) as exc:
@@ -354,11 +364,11 @@ def _generate(prompt: str, temperature: float, max_tokens: int,
                     file=sys.stderr,
                 )
                 continue
+        _cursors[provider.name] = (start + attempted) % len(provider.models)
     summary = " | ".join(failures[-12:])
     raise NoFreeProviderAvailable(
         f"All configured free open-model providers failed: {summary}"
     )
-
 
 def generate_json(prompt: str, temperature: float = 0.4,
                   max_tokens: int = 16384) -> dict:
@@ -377,5 +387,6 @@ def generate_text(prompt: str, temperature: float = 0.1,
 def reset_state_for_tests() -> None:
     global _openrouter_cache, _groq_cache
     _cursors.clear()
+    _cooldowns.clear()
     _openrouter_cache = None
     _groq_cache = None
