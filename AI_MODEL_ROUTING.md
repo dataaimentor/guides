@@ -19,7 +19,6 @@ use the same router. The workflow-failure guardian uses the same open-model pool
    - `@cf/openai/gpt-oss-20b`
    - `@cf/qwen/qwen3.8-27b`
    - `@cf/google/gemma-4-26b-a4b-it`
-   - `@cf/google/gemma-4-31b-it`
 4. **Gemini** — final fallback only. Gemini is proprietary, not open source. It is
    disabled unless an explicit free-tier acknowledgement is configured.
 
