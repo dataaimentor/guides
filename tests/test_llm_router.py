@@ -1,9 +1,13 @@
 """Unit tests for the zero-cost multi-provider LLM router."""
 import os
+import sys
 import unittest
+from pathlib import Path
 from unittest import mock
 
-import llm_router
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import llm_router  # noqa: E402
 
 
 class RouterTest(unittest.TestCase):
