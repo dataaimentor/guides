@@ -263,6 +263,28 @@ class PipelineTest(unittest.TestCase):
 
 
 
+    def test_kokoro_failure_switches_entire_reel_to_edge_voice(self):
+        beats = [{"narration": "First explanation."}, {"narration": "Second explanation."}]
+        with tempfile.TemporaryDirectory() as tmp:
+            def fake_edge(text, path):
+                path.write_bytes(b"edge-audio")
+                return 2.0
+            with mock.patch.object(reel_audio, "load_kokoro", side_effect=RuntimeError("model unavailable")), \
+                 mock.patch.object(reel_audio, "_synthesize_edge", side_effect=fake_edge) as edge:
+                durations = reel_audio._synthesize_reel_beats(beats, Path(tmp))
+            self.assertEqual(durations, [2.0, 2.0])
+            self.assertEqual(edge.call_count, 2)
+            self.assertTrue((Path(tmp) / "beat_0.wav").exists())
+            self.assertTrue((Path(tmp) / "beat_1.wav").exists())
+
+    def test_edge_fallback_failure_stops_instead_of_publishing_silent_reel(self):
+        beats = [{"narration": "Important explanation."}]
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(reel_audio, "load_kokoro", side_effect=RuntimeError("model unavailable")), \
+                 mock.patch.object(reel_audio, "_synthesize_edge", side_effect=RuntimeError("network unavailable")):
+                with self.assertRaisesRegex(RuntimeError, "network unavailable"):
+                    reel_audio._synthesize_reel_beats(beats, Path(tmp))
+
     def test_reel_theme_selection_tracks_topic_intensity(self):
         self.assertEqual(reel_generate.choose_theme({"title": "Cloud Security", "scope": "privacy and compliance"}), "signal_red")
         self.assertEqual(reel_generate.choose_theme({"title": "Production Architecture", "scope": "advanced observability"}), "midnight_cyan")
