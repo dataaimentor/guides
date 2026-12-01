@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 8,
+  "next_topic_index": 9,
   "posted": [
     {
       "date": "2026-11-29",
@@ -40,6 +40,11 @@
       "date": "2026-12-01",
       "slug": "data-preparation",
       "tag": "guide-2026-12-01-data-preparation"
+    },
+    {
+      "date": "2026-12-01",
+      "slug": "sql",
+      "tag": "guide-2026-12-01-sql"
     }
   ]
 }
