@@ -17,6 +17,13 @@ import urllib.request
 from dataclasses import dataclass
 from typing import Any
 
+OLLAMA_DEFAULT_MODELS = (
+    "qwen3:8b",
+    "qwen2.5-coder:7b",
+    "deepseek-r1:8b",
+    "mistral:7b-instruct",
+)
+
 GROQ_MODELS = (
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
@@ -149,6 +156,21 @@ def discover_openrouter_free_models(key: str) -> list[str]:
 
 def configured_providers() -> list[Provider]:
     providers: list[Provider] = []
+    ollama_url = os.environ.get("OLLAMA_BASE_URL", "").strip()
+    if ollama_url:
+        if not ollama_url.endswith("/chat/completions"):
+            ollama_url = ollama_url.rstrip("/")
+            ollama_url += "/chat/completions" if ollama_url.endswith("/v1") else "/v1/chat/completions"
+        ollama_models = tuple(
+            model.strip() for model in os.environ.get(
+                "OLLAMA_MODELS", ",".join(OLLAMA_DEFAULT_MODELS)
+            ).split(",") if model.strip()
+        )
+        if ollama_models:
+            providers.append(Provider(
+                "ollama", ollama_url, "ollama", ollama_models,
+                {"Authorization": "Bearer ollama"},
+            ))
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     groq_free_ack = os.environ.get("GROQ_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
     if groq_key and groq_free_ack:
