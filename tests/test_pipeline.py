@@ -366,5 +366,41 @@ class PipelineTest(unittest.TestCase):
                         workflow.index("Create GitHub Release (triggers Zapier)"))
 
 
+    def test_cheat_sheet_final_render_has_compact_fallback(self):
+        spec = copy.deepcopy(SAMPLE)
+        spec["cheat_sheet"] = [
+            {"heading": f"Extended Topic {i}", "lang": "python",
+             "code": "\\n".join([
+                 "from very_long_module_name import " + ("LongSymbolName" * 3),
+                 "def build_enterprise_grade_pipeline_component():",
+                 "    return validate_every_input_and_every_output_before_shipping()",
+                 "    # Detailed explanation that may not fit in compact layout",
+                 "    return True",
+             ])}
+            for i in range(5)
+        ]
+        original_flow = render.flow
+        calls = {"count": 0}
+        def fail_first_then_delegate(header, blocks, sizes=range(27, 19, -1)):
+            calls["count"] += 1
+            if calls["count"] == 1:
+                raise render.Overflow("synthetic page overflow")
+            return original_flow(header, blocks, sizes=sizes)
+        with mock.patch.object(render, "flow", side_effect=fail_first_then_delegate):
+            page = render.cheat_sheet(spec)
+        self.assertIsNotNone(page.img)
+        self.assertEqual(calls["count"], 1)  # fallback draws fixed cards without calling flow again
+
+    def test_all_pages_are_buildable_for_overdense_cheat_sheet(self):
+        spec = copy.deepcopy(SAMPLE)
+        spec["cheat_sheet"] = [
+            {"heading": f"Topic {i}", "lang": "python",
+             "code": "\\n".join(["x = " + ("very_long_identifier_" * 4) for _ in range(8)])}
+            for i in range(5)
+        ]
+        pages = render.build_pages(spec)
+        self.assertEqual(len(pages), 20)
+
+
 if __name__ == "__main__":
     unittest.main()

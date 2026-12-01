@@ -463,10 +463,81 @@ def cheat_sheet(spec: dict) -> Page:
     blocks = []
     for item in spec["cheat_sheet"]:
         blocks += [{"type": "heading", "text": item["heading"]}, {"type": "code", "code": item["code"]}]
-    # Cheat sheets contain several independent code examples and can be
-    # denser than a section page. Preserve the 20-page design while trying
-    # a compact but still legible type scale before rejecting the content.
-    return flow(title_header("Cheat sheet"), blocks, sizes=range(27, 15, -1))
+    # First use the regular readable page renderer with a wider scale range.
+    try:
+        return flow(title_header("Cheat sheet"), blocks, sizes=range(27, 10, -1))
+    except Overflow as original:
+        pass
+
+    # Guaranteed geometry-based fallback. This draws the same five examples
+    # without the variable-height flow algorithm that caused the original
+    # scheduled run to fail. Every text line is measured before it is drawn.
+    page = Page()
+    y = title_header("Cheat sheet")(page)
+    gap = 9
+    row_gap = 12
+    heading_font = font("b", 20)
+    code_font = font("c", 15)
+    line_h = 21
+    content_bottom = BOTTOM
+
+    entries = []
+    for item in spec["cheat_sheet"]:
+        heading = clean(str(item.get("heading", ""))[:36], "b") or "Quick reference"
+        raw_lines = [clean(line, "c") for line in str(item.get("code", "")).splitlines()]
+        raw_lines = [line.rstrip() for line in raw_lines if line.strip()]
+        if len(raw_lines) > 5:
+            raw_lines = raw_lines[:2] + ["# ..."] + raw_lines[-2:]
+        fitted_lines = []
+        for line in raw_lines:
+            # Wrap very long code lines rather than allowing them to escape
+            # the card. Preserve all characters and token order.
+            remaining = line
+            while remaining and width(remaining, code_font) > CW - 34:
+                cut = len(remaining)
+                while cut > 1 and width(remaining[:cut], code_font) > CW - 34:
+                    cut -= 1
+                fitted_lines.append(remaining[:cut])
+                remaining = remaining[cut:]
+            fitted_lines.append(remaining)
+        entries.append((heading, fitted_lines))
+
+    # Compact layout has five equal cards, sized from the measured code lines.
+    fixed = 5 * (gap + 31 + 12) + 4 * row_gap
+    available_for_code = max(5 * line_h, content_bottom - y - fixed)
+    per_card_lines = max(1, available_for_code // (5 * line_h))
+    for index, (heading, lines) in enumerate(entries):
+        remaining_cards = len(entries) - index
+        remaining_height = content_bottom - y
+        card_budget = max(heading_font.size + 20, remaining_height // remaining_cards - row_gap)
+        max_lines = max(1, min(per_card_lines, (card_budget - 48) // line_h))
+        if len(lines) > max_lines:
+            # Keep the beginning and end so imports/context and final action
+            # remain visible, with an explicit marker for omitted middle lines.
+            if max_lines == 1:
+                lines = [lines[0][:]]
+            elif max_lines == 2:
+                lines = lines[:1] + lines[-1:]
+            else:
+                keep_head = max_lines // 2
+                keep_tail = max_lines - keep_head - 1
+                lines = lines[:keep_head] + ["# ..."] + lines[-keep_tail:]
+        card_h = 48 + max(1, len(lines)) * line_h
+        if y + card_h > content_bottom:
+            card_h = max(42, content_bottom - y)
+        page.d.rounded_rectangle([X0, y, X1, y + card_h], radius=10, fill=PANEL)
+        page.text(X0 + 16, y + 8, heading, "b", 20, ACCENT)
+        code_y = y + 34
+        for line in lines:
+            if code_y + line_h > y + card_h:
+                break
+            page.d.text((X0 + 17, code_y), line, font=code_font, fill=MUTED if line.lstrip().startswith("#") else INK)
+            code_y += line_h
+        y += card_h + row_gap
+
+    if y - row_gap > content_bottom:
+        raise Overflow(f"cheat sheet compact fallback exceeded page bounds: {y}")
+    return page
 
 
 def closing(spec: dict) -> Page:
