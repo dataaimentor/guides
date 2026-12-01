@@ -42,10 +42,10 @@ class RouterTest(unittest.TestCase):
         with mock.patch.object(llm_router, "_json_request", return_value=response):
             models = llm_router.discover_openrouter_free_models("key")
         self.assertEqual(models, [
+            "nvidia/nemotron-3-ultra-550b-a55b:free",
             "nvidia/nemotron-3.5-lightning:free",
-            "recursive/flint-v1.0:free",
             "google/gemma-4-26b-a4b-it:free",
-            "nvidia/nemotron-3-ultra:free",
+            "recursive/flint-v1.0:free",
         ])
 
     def test_providers_require_free_tier_acknowledgements(self):
