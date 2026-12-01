@@ -449,6 +449,12 @@ def ask(prompt: str, check) -> dict:
                     "and remove repetition. Preserve the required block types, technical accuracy, "
                     "and the exact number and order of sections. Do not merely repeat the previous answer."
                 )
+            elif "code line exceeds" in reason:
+                feedback = (
+                    f"\n\nYour previous answer was rejected: {reason}. "
+                    "Rewrite every code example with lines no longer than 60 characters. "
+                    "Use shorter expressions and line breaks; preserve valid syntax and structure."
+                )
             else:
                 feedback = (
                     f"\n\nYour previous answer was rejected: {reason}. "
