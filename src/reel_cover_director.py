@@ -107,4 +107,4 @@ def record_history(path: Path, direction: dict, slug: str) -> None:
     history = load_history(path)
     history.append({"slug": slug, "archetype": direction["archetype"], "palette": direction["palette"]})
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(history[-50:], indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(history[-50:], indent=2) + "\n", encoding="utf-8")
