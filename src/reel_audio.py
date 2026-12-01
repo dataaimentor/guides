@@ -24,11 +24,11 @@ MODEL_DIR = Path(os.environ.get(
 ))
 MODEL_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/"
-    "model-files-v1.0/kokoro-v1.0.onnx"
+    "model-files-v1.1/kokoro-v1.0.onnx"
 )
 VOICES_URL = (
     "https://github.com/thewh1teagle/kokoro-onnx/releases/download/"
-    "model-files-v1.0/voices-v1.0.bin"
+    "model-files-v1.1/voices-v1.0.bin"
 )
 VOICE = os.environ.get("REEL_VOICE", "am_michael")
 FALLBACK_VOICES = tuple(
