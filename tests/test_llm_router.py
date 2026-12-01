@@ -128,6 +128,26 @@ class RouterTest(unittest.TestCase):
             llm_router.generate_json("two")
         self.assertEqual(seen, ["openai/gpt-oss-120b", "openai/gpt-oss-20b"])
 
+    def test_router_round_robins_across_providers(self):
+        providers = [
+            llm_router.Provider("groq", "https://groq.test", "g", ("g1", "g2", "g3"),
+                                {"Authorization": "Bearer g"}),
+            llm_router.Provider("openrouter", "https://or.test", "o", ("o1", "o2", "o3", "o4"),
+                                {"Authorization": "Bearer o"}),
+            llm_router.Provider("cloudflare", "https://cf.test", "c", ("c1", "c2", "c3", "c4"),
+                                {"Authorization": "Bearer c"}),
+        ]
+        seen = []
+        def fake_call(provider, model, prompt, temperature, max_tokens):
+            seen.append(provider.name)
+            return '{"provider": "' + provider.name + '"}'
+        with mock.patch.object(llm_router, "configured_providers", return_value=providers), \
+             mock.patch.object(llm_router, "_call", side_effect=fake_call):
+            self.assertEqual(llm_router.generate_json("1")["provider"], "groq")
+            self.assertEqual(llm_router.generate_json("2")["provider"], "openrouter")
+            self.assertEqual(llm_router.generate_json("3")["provider"], "cloudflare")
+        self.assertEqual(seen, ["groq", "openrouter", "cloudflare"])
+
     def test_router_advances_to_remaining_models_after_failures(self):
         provider = llm_router.Provider(
             "groq", "https://groq.test", "g",
