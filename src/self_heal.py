@@ -305,8 +305,14 @@ def validate_patch() -> None:
     paths = patch_paths(diff)
     if not paths:
         raise RuntimeError("Patch does not modify any allowlisted source or test file")
-    if re.search(r"(?im)^\+.*\b(subprocess|os\.system|eval|exec)\b", diff):
-        raise RuntimeError("Patch contains a prohibited execution primitive")
+    if re.search(
+        r"(?im)^\+.*\b(subprocess|os\.system|socket|requests|httpx|eval|exec|"
+        r"pickle|base64|smtplib|ftplib)\b",
+        diff,
+    ):
+        raise RuntimeError("Patch contains a prohibited execution or exfiltration primitive")
+    if re.search(r"(?m)^-\s+def test_", diff):
+        raise RuntimeError("Patch may not delete existing regression tests")
     before_test_count = 0
     for rel in ("tests/test_pipeline.py", "tests/test_llm_router.py"):
         path = ROOT / rel
@@ -320,6 +326,8 @@ def validate_patch() -> None:
     changed = set(run(["git", "diff", "--name-only"]).stdout.splitlines())
     if not changed or not changed.issubset(ALLOWED):
         raise RuntimeError(f"Applied patch changed disallowed files: {sorted(changed - ALLOWED)}")
+    if not (changed & {"src/generate.py", "src/llm_router.py"}):
+        raise RuntimeError("Patch changed tests only; a production source fix is required")
     after_test_count = 0
     for rel in ("tests/test_pipeline.py", "tests/test_llm_router.py"):
         path = ROOT / rel
