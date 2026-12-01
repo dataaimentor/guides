@@ -262,5 +262,35 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(len(timings), 5)
 
 
+
+    def test_reel_theme_selection_tracks_topic_intensity(self):
+        self.assertEqual(reel_generate.choose_theme({"title": "Cloud Security", "scope": "privacy and compliance"}), "signal_red")
+        self.assertEqual(reel_generate.choose_theme({"title": "Production Architecture", "scope": "advanced observability"}), "midnight_cyan")
+        self.assertEqual(reel_generate.choose_theme({"title": "RAG for LLM Apps", "scope": "vector search"}), "royal_indigo")
+        self.assertEqual(reel_generate.choose_theme({"title": "SQL Data Warehouse", "scope": "cloud pipelines"}), "terracotta_cream")
+        self.assertEqual(reel_generate.choose_theme({"title": "Python Fundamentals", "scope": "beginner basics"}), "emerald_paper")
+
+    def test_reel_scriptwriter_uses_guide_grounded_conversation(self):
+        spec = reel_generate.build_character_reel_spec(TOPICS[0], topic_index=0)
+        narrations = [
+            "Imagine a service receives an incomplete response. The application should catch that before the bad data reaches another system.",
+            "Think of this stage as a checkpoint. Each component validates its input, performs one job, and passes a predictable result forward.",
+            "A prototype may work once, but production traffic exposes missing fields, slow calls, and unreliable context. Those failures need explicit checks.",
+            "The model can return text, but the application needs structured fields. This schema constrains confidence and requires sources before downstream code trusts the answer.",
+            "The full guide includes practical examples and interview revision. Comment the keyword shown here and the matching PDF will be sent to your DMs.",
+        ]
+        source = {"title": "Example", "tagline": "Learn it", "description": "A practical guide", "phases": []}
+        with mock.patch.object(reel_generate.guide_generator, "call_gemini", return_value={"narrations": narrations}):
+            reel_generate.apply_narration_script(spec, source)
+        self.assertEqual(spec["narration_mode"], "guide-grounded-scriptwriter")
+        self.assertEqual([b["narration"] for b in spec["beats"]], narrations)
+
+    def test_reel_scriptwriter_falls_back_without_guide_source(self):
+        spec = reel_generate.build_character_reel_spec(TOPICS[0], topic_index=0)
+        original = [b["narration"] for b in spec["beats"]]
+        reel_generate.apply_narration_script(spec, None)
+        self.assertEqual(spec["narration_mode"], "built-in-fallback")
+        self.assertEqual([b["narration"] for b in spec["beats"]], original)
+
 if __name__ == "__main__":
     unittest.main()
