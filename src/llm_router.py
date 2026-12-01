@@ -162,8 +162,9 @@ def configured_providers() -> list[Provider]:
             ollama_url = ollama_url.rstrip("/")
             ollama_url += "/chat/completions" if ollama_url.endswith("/v1") else "/v1/chat/completions"
         ollama_models = tuple(
-            model.strip() for model in os.environ.get(
-                "OLLAMA_MODELS", ",".join(OLLAMA_DEFAULT_MODELS)
+            model.strip() for model in (
+                os.environ.get("OLLAMA_MODELS", "").strip()
+                or ",".join(OLLAMA_DEFAULT_MODELS)
             ).split(",") if model.strip()
         )
         if ollama_models:
