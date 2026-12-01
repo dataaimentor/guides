@@ -25,12 +25,13 @@ concurrency:
 
 jobs:
   guide:
-    # Scheduled runs stay off until the repository variable AUTO_PUBLISH is "true".
-    if: github.event_name == 'workflow_dispatch' || vars.AUTO_PUBLISH == 'true'
+    # The repository variable is the master kill switch for every publish path.
+    # Manual dispatch may preview with publish=false, but cannot bypass the switch.
+    if: vars.AUTO_PUBLISH == 'true' || (github.event_name == 'workflow_dispatch' && inputs.publish == false)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+      PUBLISH: ${{ vars.AUTO_PUBLISH == 'true' && (github.event_name == 'schedule' || inputs.publish) }}
     steps:
       - uses: actions/checkout@v4
 
