@@ -1,7 +1,7 @@
 """Zero-cost open-weight LLM router for Data AI Mentor.
 
-Routing order: Groq free tier -> Cloudflare Workers AI free allocation ->
-OpenRouter :free models -> Gemini fallback (handled by generate.py).
+Routing order: local Ollama -> Groq free tier -> OpenRouter :free models ->
+Cloudflare Workers AI free allocation -> Gemini fallback (handled by generate.py).
 
 Only explicitly free endpoints are used. No paid model IDs are permitted.
 """
