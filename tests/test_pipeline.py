@@ -331,7 +331,7 @@ class PipelineTest(unittest.TestCase):
         spec = copy.deepcopy(SAMPLE)
         spec["cheat_sheet"] = [
             {"heading": f"Topic {i}", "lang": "text",
-             "code": "\\n".join(["A deliberately long example line " * 2 for _ in range(8)])}
+             "code": "\n".join(["A deliberately long example line " * 2 for _ in range(8)])}
             for i in range(5)
         ]
         with mock.patch.object(generate.render, "cheat_sheet",
