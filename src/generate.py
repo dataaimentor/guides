@@ -80,11 +80,48 @@ def discover_models(key: str) -> list[str]:
 
 
 def _parse_json_response(raw: str) -> dict:
+    """Parse a JSON object, tolerating fences and harmless surrounding prose."""
+    if not isinstance(raw, str) or not raw.strip():
+        raise ValueError("Model returned empty message.content")
     text = raw.strip()
     if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
+        text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
         text = re.sub(r"\s*```$", "", text)
-    return json.loads(text)
+    try:
+        value = json.loads(text)
+    except json.JSONDecodeError:
+        # Some compatible endpoints ignore the JSON-only instruction and wrap
+        # the object in prose. Extract one balanced object without truncating
+        # braces that appear inside quoted strings.
+        start = text.find("{")
+        if start < 0:
+            raise ValueError("Model response contained no JSON object")
+        depth, quoted, escaped, end = 0, False, False, None
+        for index in range(start, len(text)):
+            char = text[index]
+            if quoted:
+                if escaped:
+                    escaped = False
+                elif char == "\\":
+                    escaped = True
+                elif char == '"':
+                    quoted = False
+                continue
+            if char == '"':
+                quoted = True
+            elif char == "{":
+                depth += 1
+            elif char == "}":
+                depth -= 1
+                if depth == 0:
+                    end = index + 1
+                    break
+        if end is None:
+            raise ValueError("Model response contained an incomplete JSON object")
+        value = json.loads(text[start:end])
+    if not isinstance(value, dict):
+        raise ValueError("Model response JSON must be an object")
+    return value
 
 
 OSS_GITHUB_MODELS = (
@@ -97,7 +134,7 @@ OSS_GROQ_MODELS = ("llama-3.3-70b-versatile", "llama-3.1-70b-versatile")
 
 
 def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt: str, temperature: float) -> dict:
-    """Call an OpenAI-compatible open-source inference endpoint expecting JSON."""
+    """Call an OpenAI-compatible endpoint and diagnose unusable model responses."""
     skip: set[str] = set()
     last = "no open-source model tried"
     for wait in (0, 15, 45):
@@ -109,11 +146,13 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
             payload = json.dumps({
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": "You are a senior Data & AI technical author. Return strictly valid JSON with no markdown fences."},
+                    {"role": "system", "content": (
+                        "You are a senior Data & AI technical author. Return exactly one "
+                        "valid JSON object. Do not use markdown fences or surrounding prose."
+                    )},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": temperature,
-                "response_format": {"type": "json_object"},
                 "max_tokens": 16384,
             }).encode()
             req = urllib.request.Request(
@@ -131,12 +170,44 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
                 with urllib.request.urlopen(req, timeout=240) as resp:
                     raw_body = resp.read().decode("utf-8", errors="replace")
                 if not raw_body.strip():
-                    raise ValueError(f"Empty HTTP {resp.status} response from {endpoint}")
+                    raise ValueError("Provider returned an empty HTTP response body")
                 data = json.loads(raw_body)
-                content = data["choices"][0]["message"]["content"]
-                return _parse_json_response(content)
+                choices = data.get("choices") or []
+                if not choices:
+                    raise ValueError(f"Provider response has no choices; keys={list(data)[:12]}")
+                choice = choices[0]
+                message = choice.get("message") or {}
+                content = message.get("content")
+                if isinstance(content, list):
+                    content = "".join(
+                        part.get("text", "") for part in content
+                        if isinstance(part, dict) and part.get("type") in ("text", "output_text")
+                    )
+                finish = choice.get("finish_reason")
+                usage = data.get("usage") or {}
+                if not isinstance(content, str) or not content.strip():
+                    refusal = message.get("refusal")
+                    last = (
+                        f"{model}: empty message.content; finish_reason={finish!r}; "
+                        f"refusal={str(refusal)[:160]!r}; usage={usage}"
+                    )
+                    skip.add(model)
+                    print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
+                    continue
+                try:
+                    return _parse_json_response(content)
+                except (ValueError, json.JSONDecodeError) as exc:
+                    last = (
+                        f"{model}: invalid JSON content ({type(exc).__name__}: {exc}); "
+                        f"content_chars={len(content)}; finish_reason={finish!r}; usage={usage}; "
+                        f"content_preview={content[:180]!r}"
+                    )
+                    # A malformed response is model/response-specific. Move to
+                    # the next model instead of spending all retries on it.
+                    skip.add(model)
             except urllib.error.HTTPError as exc:
-                last = f"{model}: HTTP {exc.code} {exc.read().decode(errors='replace')[:300]}"
+                body = exc.read().decode(errors="replace")[:500]
+                last = f"{model}: HTTP {exc.code} {body}"
                 if exc.code in (401, 403):
                     raise RuntimeError(last) from exc
                 if exc.code in (400, 404):
@@ -144,6 +215,8 @@ def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt
             except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
                 last = f"{model}: {type(exc).__name__}: {exc}"
             print(f"Open-source LLM attempt failed - {last}", file=sys.stderr)
+        if len(skip) == len(models):
+            break
     raise RuntimeError(f"Open-source LLM failed: {last}")
 
 
