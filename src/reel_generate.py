@@ -125,18 +125,18 @@ def build_character_reel_spec(topic: dict, topic_index: int = 0) -> dict:
     stat_scene = {
         "type": "stat_spotlight",
         "pose": "point",
-        "headline": "WHAT REALLY",
-        "accent_headline": "MATTERS",
-        "narration": "But how do you know whether your implementation is actually good? Don't just look at whether it works. Measure its performance, accuracy, latency, and cost. Because a system that works in a demo isn't automatically ready for production.",
-        "subtitle": "MEASURE WHAT MATTERS",
+        "headline": "TRACK THESE",
+        "accent_headline": "FOUR SIGNALS",
+        "narration": "Before calling an AI system production-ready, track four things: input quality, response accuracy, latency, and cost. These signals help you spot problems early and understand where your system needs improvement.",
+        "subtitle": "FOUR SIGNALS TO TRACK",
         "footer": "DATA AI MENTOR · METRICS",
         "stats": [
-            {"emoji": "⚡", "value": "4.2x", "label": "Faster Responses"},
-            {"emoji": "🎯", "value": "99.1%", "label": "Schema Accuracy"},
-            {"emoji": "💰", "value": "-68%", "label": "Token Cost Saved"},
-            {"emoji": "🛡️", "value": "0", "label": "Silent Failures"},
+            {"emoji": "📥", "value": "01", "label": "Input Quality"},
+            {"emoji": "🎯", "value": "02", "label": "Response Accuracy"},
+            {"emoji": "⚡", "value": "03", "label": "Latency"},
+            {"emoji": "💰", "value": "04", "label": "Cost"},
         ],
-        "insight": f"Master {p1} & {p4} to ship confident AI systems.",
+        "insight": "Track all four before calling an AI system production-ready.",
     }
 
     code_scene = {
