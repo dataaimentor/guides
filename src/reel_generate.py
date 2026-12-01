@@ -325,7 +325,7 @@ def next_topic() -> tuple[int, dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-tts", action="store_true", help="skip local Kokoro TTS and use procedural timing")
+    parser.add_argument("--no-tts", action="store_true", help="skip Edge TTS and use procedural timing")
     args = parser.parse_args()
 
     idx, topic = next_topic()
