@@ -2,6 +2,7 @@ name: Offline pipeline tests
 
 on:
   push:
+    branches: [main]
   pull_request:
     branches: [main]
 
@@ -9,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pipeline-tests-${{ github.ref }}
+  group: pipeline-tests-${{ github.event.pull_request.head.ref || github.ref }}
   cancel-in-progress: true
 
 jobs:
