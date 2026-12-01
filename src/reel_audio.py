@@ -38,7 +38,7 @@ def _write_silence_wav(out_wav: Path, duration_sec: float) -> None:
         wf.setnchannels(1)
         wf.setsampwidth(2)
         wf.setframerate(SAMPLE_RATE)
-        wf.writeframes(b"\\x00\\x00" * n_samples)
+        wf.writeframes(b"\x00\x00" * n_samples)
 
 
 def generate_ambient_bed(duration_sec: float, out_wav: Path) -> Path:
