@@ -159,6 +159,12 @@
   .cover-layout { position:relative; width:100%; min-height:100%; display:flex; flex-direction:column; z-index:2; }
   .cover-kicker { font:700 30px 'JetBrainsMono',monospace; letter-spacing:.04em; padding:14px 22px; border:3px solid var(--cover-ink); border-radius:999px; width:fit-content; background:var(--cover-panel); color:var(--cover-ink); }
   .cover-hook { max-width:930px; margin-top:42px; font:700 116px/.98 'SpaceGrotesk',sans-serif; letter-spacing:-.055em; text-transform:uppercase; color:var(--cover-ink); text-wrap:balance; }
+  .cover-safe-zone { position:absolute; inset:240px 0 240px; z-index:20; border-top:3px dashed #FF3B30; border-bottom:3px dashed #FF3B30; pointer-events:none; }
+  .cover-safe-zone::after { content:"3:4 SAFE AREA"; position:absolute; top:8px; left:16px; padding:8px 12px; background:#FF3B30; color:#fff; font:700 20px 'JetBrainsMono',monospace; }
+  .cover-hook .accent { display:inline-block; animation:coverAccentPop .58s cubic-bezier(.2,1.6,.35,1) both; }
+  .cover-logo { animation:coverLogoPop .55s cubic-bezier(.2,1.5,.35,1) both; }
+  @keyframes coverAccentPop { from { transform:scale(.55); opacity:.3; } to { transform:scale(1); opacity:1; } }
+  @keyframes coverLogoPop { from { transform:scale(.72) rotate(-8deg); opacity:.4; } to { transform:scale(1) rotate(0); opacity:1; } }
   .cover-hook .accent { color:var(--cover-accent); background:var(--cover-accent-bg); padding:0 .06em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
   .cover-title { max-width:790px; margin-top:30px; font:600 34px/1.2 'Inter',sans-serif; color:var(--cover-ink); }
   .cover-chip-row { display:flex; flex-wrap:wrap; gap:18px; margin-top:30px; }
@@ -869,6 +875,7 @@
       extra,
       chipHtml && !['chat_question','versus_split'].includes(archetype) ? '<div class="cover-chip-row">' + chipHtml + '</div>' : '',
       archetype !== 'centered_hero' ? '<img class="cover-logo" src="../assets/logo.png" alt="Data AI Mentor logo">' : '',
+      cover.showSafeZone ? '<div class="cover-safe-zone"></div>' : '',
       '</div>',
       '<div class="cover-bottom"><strong>DATA AI MENTOR</strong><span>DATA | AI | CLOUD | CAREER</span></div>'
     ].join('');
