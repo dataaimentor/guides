@@ -72,4 +72,4 @@ jobs:
           Automatic retries are intentionally capped. Publishing is not force-skipped and invalid output must not be released.
           EOF
           )
-          gh issue create --title "$TITLE" --body "$BODY" --label "bug"
+          gh issue create --title "$TITLE" --body "$BODY"
