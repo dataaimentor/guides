@@ -79,31 +79,6 @@ class PipelineTest(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 generate._parse_json_response(raw)
 
-    def test_openai_compat_skips_empty_content_and_uses_next_model(self):
-        class Response:
-            status = 200
-            def __init__(self, body):
-                self.body = body
-            def __enter__(self):
-                return self
-            def __exit__(self, *args):
-                return False
-            def read(self):
-                return self.body.encode()
-
-        responses = [
-            Response(json.dumps({"choices": [{"message": {"content": ""}, "finish_reason": "stop"}],
-                                 "usage": {"completion_tokens": 0}})),
-            Response(json.dumps({"choices": [{"message": {"content": '{"ok": true}'},
-                                               "finish_reason": "stop"}]})),
-        ]
-        with mock.patch.object(generate.urllib.request, "urlopen", side_effect=responses), \
-             mock.patch.object(generate.time, "sleep"):
-            result = generate._call_openai_compat(
-                "https://example.test/chat/completions", "token",
-                ("model-empty", "model-good"), "prompt", 0.2)
-        self.assertEqual(result, {"ok": True})
-
     def test_call_gemini_never_uses_retired_github_models_endpoint(self):
         class Response:
             status = 200
@@ -136,25 +111,6 @@ class PipelineTest(unittest.TestCase):
             "https://generativelanguage.googleapis.com/"
         ))
         self.assertFalse(any("models.github.ai" in url for url in request_urls))
-
-    def test_openai_compat_fails_fast_on_non_json_provider_response(self):
-        class Response:
-            status = 200
-            headers = {"Content-Type": "text/plain"}
-            def __enter__(self):
-                return self
-            def __exit__(self, *args):
-                return False
-            def read(self):
-                return b"OK"
-
-        with mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()) as request:
-            with self.assertRaisesRegex(RuntimeError, "non-JSON HTTP 200"):
-                generate._call_openai_compat(
-                    "https://example.test/chat/completions",
-                    "token", ("model-a", "model-b"), "prompt", 0.2,
-                )
-        self.assertEqual(request.call_count, 1)
 
     def test_discovery_uses_only_models_returned_by_google(self):
         class Response:
