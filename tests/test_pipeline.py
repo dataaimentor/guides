@@ -1,4 +1,4 @@
-"""Offline tests: a fake Gemini replays the sample guide, so no API key is needed."""
+"""Offline tests: a fake model router replays the sample guide without API calls."""
 
 import copy
 import json
@@ -14,6 +14,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import generate  # noqa: E402
+import llm_router  # noqa: E402
 import reel_audio  # noqa: E402
 import reel_generate  # noqa: E402
 import render  # noqa: E402
@@ -78,6 +79,15 @@ class PipelineTest(unittest.TestCase):
         for raw in ("", "   ", "not json", "[1, 2]"):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 generate._parse_json_response(raw)
+
+    def test_call_gemini_uses_open_router_before_gemini(self):
+        with mock.patch.object(llm_router, "generate_json", return_value={"provider": "open"}), \
+             mock.patch.object(generate, "call_gemini_fallback",
+                               side_effect=AssertionError("Gemini must remain last")):
+            self.assertEqual(
+                generate.call_gemini("prompt"),
+                {"provider": "open"},
+            )
 
     def test_call_gemini_never_uses_retired_github_models_endpoint(self):
         class Response:
