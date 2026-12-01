@@ -1,0 +1,284 @@
+"""Constrained workflow-failure diagnosis and self-healing agent.
+
+The agent may propose source/test patches, but it cannot change workflows,
+publishing, releases, Reel/audio code, credentials, or this agent itself.
+Patches are applied and tested without API/GitHub secrets before a bot branch
+is committed and a pull request is opened. Nothing is auto-merged.
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import llm_router  # noqa: E402
+
+ALLOWED = {
+    "src/generate.py",
+    "src/llm_router.py",
+    "tests/test_pipeline.py",
+    "tests/test_llm_router.py",
+}
+REPORT = ROOT / "self-heal-report.md"
+PATCH = ROOT / "self-heal.patch"
+RESULT = ROOT / "self-heal-result.json"
+
+
+def run(command: list[str], *, check: bool = True, timeout: int = 900) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        command, cwd=ROOT, text=True, capture_output=True,
+        check=check, timeout=timeout,
+    )
+
+
+def set_output(name: str, value: str) -> None:
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(f"{name}={value}\n")
+
+
+def redact(text: str) -> str:
+    patterns = (
+        (r"gh[pousr]_[A-Za-z0-9_]{20,}", "[REDACTED_GITHUB_TOKEN]"),
+        (r"sk-or-v1-[A-Za-z0-9_-]{20,}", "[REDACTED_OPENROUTER_KEY]"),
+        (r"AIza[0-9A-Za-z_-]{30,}", "[REDACTED_GOOGLE_KEY]"),
+        (r"(?i)(authorization\s*:\s*bearer\s+)\S+", r"\1[REDACTED]"),
+        (r"(?i)(api[_ -]?key\s*[=:]\s*)\S+", r"\1[REDACTED]"),
+    )
+    for pattern, replacement in patterns:
+        text = re.sub(pattern, replacement, text)
+    for name in (
+        "GROQ_API_KEY", "OPENROUTER_API_KEY", "CLOUDFLARE_API_TOKEN",
+        "GEMINI_API_KEY", "GH_TOKEN", "GITHUB_TOKEN",
+    ):
+        value = os.environ.get(name, "")
+        if len(value) >= 8:
+            text = text.replace(value, "[REDACTED_SECRET]")
+    return text
+
+
+def get_failure_logs(run_id: str) -> str:
+    result = run(["gh", "run", "view", run_id, "--log"], check=False, timeout=120)
+    raw = result.stdout + "\n" + result.stderr
+    cleaned = redact(raw)
+    return cleaned[-18000:]
+
+
+def write_report(title: str, body: str) -> None:
+    REPORT.write_text(f"# {title}\n\n{body.strip()}\n", encoding="utf-8")
+
+
+def diagnose() -> None:
+    run_id = os.environ.get("FAILED_RUN_ID", "").strip()
+    if not run_id.isdigit():
+        raise RuntimeError("FAILED_RUN_ID must be the numeric failed GitHub Actions run ID")
+    logs = get_failure_logs(run_id)
+    if not logs.strip():
+        write_report("Failure diagnosis unavailable", f"Could not retrieve logs for run {run_id}.")
+        set_output("patch_ready", "false")
+        return
+
+    classification_prompt = f"""
+You are the diagnostic agent for a production content-generation pipeline.
+Classify the failed GitHub Actions run using only the sanitized logs below.
+Do not assume every failure is a code defect.
+
+Return one JSON object with:
+category: one of code_bug, provider_outage, rate_limit, missing_secret,
+external_service, rendering, test_regression, git_conflict, unknown
+confidence: number from 0 to 1
+patch_required: boolean
+summary: short factual summary
+root_cause: most likely cause, clearly label uncertainty
+reason: why a code patch is or is not appropriate
+
+Set patch_required=true ONLY for a reproducible code defect in one of these files:
+{sorted(ALLOWED)}
+Never recommend changes to workflow files, publishing, release logic, Reel/audio,
+credentials, secrets, schedules, or external services. Rate limits, missing keys,
+provider outages, account limits and transient failures are not code defects.
+
+SANITIZED WORKFLOW LOGS:
+{logs}
+"""
+    try:
+        diagnosis = llm_router.generate_json(classification_prompt, temperature=0.0, max_tokens=1800)
+    except Exception as exc:
+        write_report(
+            "Failure diagnosis could not run",
+            f"Run: {run_id}\n\nFree model router unavailable: {type(exc).__name__}: {exc}\n",
+        )
+        set_output("patch_ready", "false")
+        return
+
+    category = str(diagnosis.get("category", "unknown"))
+    confidence = float(diagnosis.get("confidence", 0) or 0)
+    patch_required = diagnosis.get("patch_required") is True
+    summary = str(diagnosis.get("summary", "No summary supplied"))
+    root_cause = str(diagnosis.get("root_cause", "Not established"))
+    reason = str(diagnosis.get("reason", "No reason supplied"))
+
+    write_report(
+        f"Workflow failure diagnosis — run {run_id}",
+        f"**Category:** {category}\n\n**Confidence:** {confidence:.2f}\n\n"
+        f"**Summary:** {summary}\n\n**Likely cause:** {root_cause}\n\n"
+        f"**Patch decision:** {patch_required}\n\n**Reason:** {reason}\n",
+    )
+
+    if category != "code_bug" or confidence < 0.85 or not patch_required:
+        print(
+            f"Self-heal stopped safely: category={category}, "
+            f"confidence={confidence:.2f}, patch_required={patch_required}"
+        )
+        set_output("patch_ready", "false")
+        return
+
+    context = []
+    for rel in ("src/llm_router.py", "src/generate.py", "tests/test_llm_router.py", "tests/test_pipeline.py"):
+        path = ROOT / rel
+        if path.exists():
+            source = path.read_text(encoding="utf-8")
+            context.append(f"\n--- {rel} ---\n{source[:18000]}")
+    patch_prompt = f"""
+You are proposing a minimal repair for a verified code defect.
+Return ONLY a unified git diff. No markdown fences, explanations, or shell commands.
+
+Strict rules:
+- Modify only these exact paths: {sorted(ALLOWED)}
+- Never change GitHub Actions workflows, release/publish logic, Reel/audio, schedules,
+  credentials, environment secrets, or this self-healing agent.
+- Do not delete, weaken, skip, or reduce existing tests.
+- Do not add network calls, subprocess execution, shell commands, eval, exec, or
+  dynamic code loading.
+- Make the smallest deterministic fix supported by the logs.
+- If no safe patch can be justified, return exactly: NO_SAFE_PATCH
+
+DIAGNOSIS:
+{json.dumps(diagnosis, ensure_ascii=False)}
+
+SANITIZED FAILURE LOGS:
+{logs}
+
+CURRENT ALLOWED SOURCE CONTEXT:
+{''.join(context)}
+"""
+    try:
+        diff = llm_router.generate_text(patch_prompt, temperature=0.0, max_tokens=10000)
+    except Exception as exc:
+        write_report(
+            f"Failure diagnosis — run {run_id}",
+            REPORT.read_text(encoding="utf-8")
+            + f"\n\nPatch generation unavailable: {type(exc).__name__}: {exc}\n",
+        )
+        set_output("patch_ready", "false")
+        return
+    diff = diff.strip()
+    diff = re.sub(r"^\x60{3}(?:diff)?\s*", "", diff)
+    diff = re.sub(r"\s*\x60{3}$", "", diff)
+    if not diff or diff == "NO_SAFE_PATCH" or len(diff) > 40000:
+        set_output("patch_ready", "false")
+        return
+    PATCH.write_text(diff + "\n", encoding="utf-8")
+    set_output("patch_ready", "true")
+    print(f"Prepared a candidate patch for run {run_id}; tests and path guards are next.")
+
+
+def validate_patch() -> None:
+    if not PATCH.exists():
+        set_output("validated", "false")
+        return
+    diff = PATCH.read_text(encoding="utf-8")
+    paths = set(re.findall(r"^\+\+\+ b/(.+)$", diff, flags=re.MULTILINE))
+    if not paths or not paths.issubset(ALLOWED):
+        raise RuntimeError(f"Patch contains disallowed paths: {sorted(paths - ALLOWED)}")
+    if re.search(r"(?im)^\+.*\b(subprocess|os\.system|eval|exec)\b", diff):
+        raise RuntimeError("Patch contains a prohibited execution primitive")
+    before_test_count = 0
+    for rel in ("tests/test_pipeline.py", "tests/test_llm_router.py"):
+        path = ROOT / rel
+        if path.exists():
+            before_test_count += len(re.findall(r"^\s+def test_", path.read_text(encoding="utf-8"), re.MULTILINE))
+
+    checked = run(["git", "apply", "--check", str(PATCH)], check=False)
+    if checked.returncode:
+        raise RuntimeError(f"Patch does not apply cleanly: {checked.stderr[-3000:]}")
+    run(["git", "apply", str(PATCH)])
+    changed = set(run(["git", "diff", "--name-only"]).stdout.splitlines())
+    if not changed or not changed.issubset(ALLOWED):
+        raise RuntimeError(f"Applied patch changed disallowed files: {sorted(changed - ALLOWED)}")
+    after_test_count = 0
+    for rel in ("tests/test_pipeline.py", "tests/test_llm_router.py"):
+        path = ROOT / rel
+        if path.exists():
+            after_test_count += len(re.findall(r"^\s+def test_", path.read_text(encoding="utf-8"), re.MULTILINE))
+    if after_test_count < before_test_count:
+        raise RuntimeError("Patch removed or reduced the existing regression test suite")
+
+    run(["git", "diff", "--check"])
+    run([sys.executable, "-m", "compileall", "-q", "src", "tests"])
+    tests = run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"], timeout=1200)
+    (ROOT / "self-heal-test.log").write_text(
+        redact(tests.stdout + "\n" + tests.stderr), encoding="utf-8"
+    )
+    RESULT.write_text(json.dumps({
+        "validated": True,
+        "changed_files": sorted(changed),
+        "test_count": after_test_count,
+        "test_result": "passed",
+    }, indent=2), encoding="utf-8")
+    set_output("validated", "true")
+    print(f"Candidate patch passed {after_test_count} test methods and compile checks.")
+
+
+def commit_pull_request() -> None:
+    run_id = os.environ.get("FAILED_RUN_ID", "").strip()
+    result = json.loads(RESULT.read_text(encoding="utf-8"))
+    if not result.get("validated"):
+        raise RuntimeError("Refusing to commit a patch that did not pass validation")
+    changed = result["changed_files"]
+    branch = f"self-heal/run-{run_id}"
+    run(["git", "switch", "-c", branch])
+    run(["git", "config", "user.name", "dataaimentor-self-heal[bot]"])
+    run(["git", "config", "user.email", "dataaimentor-self-heal[bot]@users.noreply.github.com"])
+    run(["git", "add", "--", *changed])
+    run(["git", "commit", "-m", f"fix: self-heal workflow failure run {run_id}"])
+    run(["git", "push", "origin", branch], timeout=120)
+    report = REPORT.read_text(encoding="utf-8")
+    body = (
+        f"Automated repair proposal for failed workflow run [{run_id}]"
+        f"(https://github.com/{os.environ.get('GITHUB_REPOSITORY')}/actions/runs/{run_id}).\n\n"
+        f"{report}\n\n"
+        f"**Validation:** {result['test_count']} existing test methods passed; "
+        "compileall and git diff checks passed.\n\n"
+        "This PR was created by the constrained self-healing agent. It is not auto-merged; "
+        "please review the diff before merging."
+    )
+    pr = run([
+        "gh", "pr", "create",
+        "--base", "main", "--head", branch,
+        "--title", f"Self-heal failed workflow run {run_id}",
+        "--body", body,
+    ], timeout=120)
+    print(pr.stdout.strip())
+
+
+def main() -> None:
+    if len(sys.argv) != 2 or sys.argv[1] not in {"diagnose", "validate", "commit"}:
+        raise SystemExit("Usage: python src/self_heal.py diagnose|validate|commit")
+    action = sys.argv[1]
+    if action == "diagnose":
+        diagnose()
+    elif action == "validate":
+        validate_patch()
+    else:
+        commit_pull_request()
+
+
+if __name__ == "__main__":
+    main()
