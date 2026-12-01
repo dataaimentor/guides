@@ -104,6 +104,38 @@ class PipelineTest(unittest.TestCase):
                 ("model-empty", "model-good"), "prompt", 0.2)
         self.assertEqual(result, {"ok": True})
 
+    def test_call_gemini_never_uses_retired_github_models_endpoint(self):
+        class Response:
+            status = 200
+            headers = {"Content-Type": "application/json"}
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+            def read(self):
+                return json.dumps({"candidates": [{
+                    "content": {"parts": [{"text": '{"ok": true}'}]},
+                    "finishReason": "STOP",
+                }]}).encode()
+
+        request_urls = []
+        def fake_urlopen(request, timeout=0):
+            request_urls.append(request.full_url)
+            return Response()
+
+        with mock.patch.dict("os.environ", {
+            "GITHUB_TOKEN": "must-not-be-used",
+            "GROQ_API_KEY": "",
+            "GEMINI_API_KEY": "test-key",
+        }), mock.patch.object(generate, "discover_models", return_value=["gemini-2.5-flash"]), \
+             mock.patch.object(generate.urllib.request, "urlopen", side_effect=fake_urlopen):
+            self.assertEqual(generate.call_gemini("prompt"), {"ok": True})
+        self.assertEqual(len(request_urls), 1)
+        self.assertTrue(request_urls[0].startswith(
+            "https://generativelanguage.googleapis.com/"
+        ))
+        self.assertFalse(any("models.github.ai" in url for url in request_urls))
+
     def test_openai_compat_fails_fast_on_non_json_provider_response(self):
         class Response:
             status = 200
