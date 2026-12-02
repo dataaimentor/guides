@@ -1,0 +1,1144 @@
+{
+  "tagline": "Distributed batch and stream processing with PySpark",
+  "description": "Master distributed data engineering with PySpark from core architecture and query optimization to production scale tuning and stream processing.",
+  "key_terms": [
+    [
+      "Driver",
+      "The process running main that creates SparkSession."
+    ],
+    [
+      "Executor",
+      "Worker process executing tasks and caching data."
+    ],
+    [
+      "Shuffle",
+      "Redistributing data across partitions over network."
+    ],
+    [
+      "Narrow Dependency",
+      "Child partition depends on one parent partition."
+    ],
+    [
+      "Wide Dependency",
+      "Child partition depends on multiple parent partitions."
+    ],
+    [
+      "Catalyst Optimizer",
+      "Engine optimizing queries into physical execution plans."
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic Python proficiency including collections and functions",
+      "Fundamental SQL skills including joins and aggregations"
+    ],
+    "outcomes": [
+      "Design robust batch and real-time streaming data pipelines",
+      "Diagnose and resolve data skew, spilling, and shuffle bottlenecks",
+      "Optimize Catalyst logical plans and memory allocation in clusters"
+    ],
+    "how_to": [
+      "Work through code exercises on local or cloud Spark clusters",
+      "Inspect physical query plans using the explain method",
+      "Analyze job execution metrics via the Spark UI event timeline"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core Spark architecture, DataFrames, and basic transforms",
+      "milestone": "Write Spark jobs using DataFrames and understand the execution model",
+      "sections": [
+        {
+          "title": "Spark Architecture and SparkSession Setup",
+          "short": "Architecture and Setup",
+          "keywords": "driver, executor, cluster, session",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Apache Spark uses a master-worker design where a Driver program coordinates tasks across worker Executors. The SparkSession provides the unified entry point for cluster configuration, DataFrame APIs, and distributed runtime management."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Driver Node",
+                  "text": "Schedules tasks, translates code into physical execution stages, and tracks cluster job status."
+                },
+                {
+                  "label": "Executors",
+                  "text": "Run assigned tasks, store cached partitions, and report task metrics back to the driver."
+                },
+                {
+                  "label": "Cluster Manager",
+                  "text": "Allocates node compute resources via Kubernetes, YARN, or standalone cluster infrastructure."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Role",
+                "Primary Function",
+                "Key Risk"
+              ],
+              "rows": [
+                [
+                  "Driver",
+                  "Job orchestration and DAG scheduling",
+                  "Out of memory via collect()"
+                ],
+                [
+                  "Executor",
+                  "Task execution and partition caching",
+                  "GC pause or disk spill"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import SparkSession\n\nspark = SparkSession.builder \\\n    .appName(\"Pipeline\") \\\n    .config(\"spark.executor.memory\", \"4g\") \\\n    .config(\"spark.executor.cores\", \"4\") \\\n    .getOrCreate()"
+            },
+            {
+              "type": "callout",
+              "label": "Production Rule",
+              "text": "Limit executors to 4-5 CPU cores each. Allocating more than 5 cores per executor degrades disk throughput and leads to severe JVM garbage collection pauses."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the consequence if the Spark driver crashes?",
+                  "a": "The entire application terminates because the driver holds metadata, DAG state, and task coordination."
+                },
+                {
+                  "q": "What is the purpose of SparkSession.builder.getOrCreate()?",
+                  "a": "It returns an existing active SparkSession if present or constructs a new one using specified configurations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "DataFrame Basics and Core Transformations",
+          "short": "DataFrames and Transforms",
+          "keywords": "dataframe, select, filter, schema",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A PySpark DataFrame is an immutable, distributed collection of rows organized into named columns. Backed by Catalyst optimization, DataFrames enforce schemas at runtime, validating types and optimizing physical plan execution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema",
+                  "text": "Explicit StructType schemas prevent slow driver inference passes over large files."
+                },
+                {
+                  "label": "Projection",
+                  "text": "select and withColumn build new DataFrames without mutating original datasets."
+                },
+                {
+                  "label": "Filtering",
+                  "text": "filter drops non-matching rows early, enabling predicate pushdown to storage."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Operation",
+                "Shuffle Cost"
+              ],
+              "rows": [
+                [
+                  "withColumn",
+                  "Narrow projection",
+                  "Zero shuffle"
+                ],
+                [
+                  "filter",
+                  "Narrow predicate",
+                  "Zero shuffle"
+                ],
+                [
+                  "drop",
+                  "Schema prune",
+                  "Zero shuffle"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql.functions import col, when\n\nraw = spark.read.schema(\"id INT, status STRING\").json(\"raw/\")\nactive = raw.filter(col(\"status\") == \"active\")\nres = active.withColumn(\n    \"flag\", when(col(\"id\") > 100, 1).otherwise(0)\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Rule",
+              "text": "Avoid chaining multiple withColumn calls in loops. Each invocation reconstructs the analyzer tree; use a single select statement with multiple column aliases instead."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why avoid inferSchema in production pipelines?",
+                  "a": "inferSchema triggers an extra full read pass over data to discover types, doubling job I/O overhead."
+                },
+                {
+                  "q": "Are DataFrame filter and where operations different?",
+                  "a": "No, where is an alias for filter with identical execution mechanics and Catalyst optimization."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lazy Evaluation and Spark Execution Plans",
+          "short": "Lazy Evaluation and Plans",
+          "keywords": "dag, action, transformation, lineage",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Spark delays execution until an action is called. Transformations define a Directed Acyclic Graph (DAG) of logical lineage. This enables Catalyst to combine operations, eliminate dead code, and prune unneeded columns before physical execution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Transformations",
+                  "text": "Define data pipelines lazily without triggering execution."
+                },
+                {
+                  "label": "Actions",
+                  "text": "Force computation and return results or write to storage."
+                },
+                {
+                  "label": "Lineage Graph",
+                  "text": "Tracks parent-child RDD dependencies to allow node failure recovery."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Examples",
+                "Cluster Impact"
+              ],
+              "rows": [
+                [
+                  "Narrow",
+                  "filter, select",
+                  "No data movement between partitions"
+                ],
+                [
+                  "Wide",
+                  "groupBy, join",
+                  "Requires network shuffle across nodes"
+                ],
+                [
+                  "Action",
+                  "count, write",
+                  "Triggers DAG scheduling and computation"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "df = spark.read.parquet(\"events.parquet\")\nplan = df.filter(df[\"cost\"] > 10).groupBy(\"geo\").count()\n\n# Inspect physical plan without computing\nplan.explain(mode=\"simple\")\n\n# Action triggers actual execution\ntotal = plan.count()"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trap",
+              "text": "Running count or show repeatedly in debugging re-evaluates the entire DAG from source storage each time unless intermediate frames are explicitly cached."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does Spark use lazy evaluation?",
+                  "a": "It enables query optimization across the entire DAG, minimizing data scans, intermediate stages, and unnecessary network transfers."
+                },
+                {
+                  "q": "What defines a wide transformation?",
+                  "a": "A wide transformation requires data from multiple partitions across the network, creating a shuffle stage boundary."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reading and Writing Common File Formats",
+          "short": "File Input and Output",
+          "keywords": "parquet, csv, json, orc, partitionby",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Spark integrates with columnar formats like Parquet and ORC as well as row-oriented text formats like CSV and JSON. Columnar storage supports metadata-driven predicate pushdown and column projection, drastically cutting disk I/O and network transfer times across analytical workloads."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Columnar Formats",
+                  "text": "Parquet and ORC embed column statistics, enabling projection and predicate pushdown."
+                },
+                {
+                  "label": "Text Formats",
+                  "text": "CSV and JSON require parsing row by row, missing block-skipping optimizations."
+                },
+                {
+                  "label": "Partitioning",
+                  "text": "partitionBy splits data into subfolders, pruning whole directories during reads."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Type",
+                "Pushdown Support"
+              ],
+              "rows": [
+                [
+                  "Parquet",
+                  "Columnar",
+                  "High via min/max statistics"
+                ],
+                [
+                  "ORC",
+                  "Columnar",
+                  "High via stripe metadata"
+                ],
+                [
+                  "CSV",
+                  "Row text",
+                  "None; scans entire file"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "reader = spark.read.option(\"header\", \"true\")\nevents_df = reader.csv(\"raw_events/\")\n\nwriter = events_df.write.mode(\"overwrite\")\nwriter.partitionBy(\"event_date\", \"country\") \\\n    .parquet(\"curated_events/\")"
+            },
+            {
+              "type": "callout",
+              "label": "Small Files Trap",
+              "text": "Avoid partitioning by high-cardinality columns. Creating thousands of tiny files overloads storage metadata and slows subsequent reader queries."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is Parquet preferred over CSV for Spark workloads?",
+                  "a": "Parquet stores data columnarly with min/max statistics, skipping unread columns and unneeded row groups."
+                },
+                {
+                  "q": "What is the danger of over-partitioning with partitionBy?",
+                  "a": "It generates thousands of tiny files, creating massive metadata overhead on object stores and hurting I/O."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Joins, shuffle mechanics, partitioning, and aggregation",
+      "milestone": "Build scalable multi-table join and aggregation data pipelines",
+      "sections": [
+        {
+          "title": "Aggregations and Built-in Window Functions",
+          "short": "Aggregations and Windows",
+          "keywords": "groupby, agg, window, rank, lead",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Aggregations summarize distributed rows by key. Window functions compute metrics across row frames while preserving individual record identity, enabling running totals, offsets, and rankings without self-joins."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Hash Aggregation",
+                  "text": "Aggregates keys in memory buffers, spilling to disk only when memory limits are exceeded."
+                },
+                {
+                  "label": "Window Framing",
+                  "text": "Controls boundaries via partitionBy for grouping and rowsBetween for row frame sizing."
+                },
+                {
+                  "label": "Offset Functions",
+                  "text": "lead and lag access succeeding or preceding rows directly inside the window frame."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Frame Scope",
+                "Shuffle Type"
+              ],
+              "rows": [
+                [
+                  "groupBy / agg",
+                  "Full group key",
+                  "Hash exchange"
+                ],
+                [
+                  "dense_rank",
+                  "Ordered window",
+                  "Partition exchange"
+                ],
+                [
+                  "lag / lead",
+                  "Offset window",
+                  "Partition exchange"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import Window, functions as F\n\nwin = Window.partitionBy(\"dept\").orderBy(F.col(\"sal\").desc())\ndf_ranked = df.withColumn(\"rnk\", F.dense_rank().over(win)) \\\n              .withColumn(\"prev\", F.lag(\"sal\", 1).over(win))\ndf_agg = df.groupBy(\"dept\").agg(F.max(\"sal\").alias(\"top\"))"
+            },
+            {
+              "type": "callout",
+              "label": "Unbounded Window Risk",
+              "text": "Omitting partitionBy forces all data into a single executor partition, causing severe data skew and out-of-memory failures on large tables."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does dense_rank differ from rank during ties?",
+                  "a": "rank skips subsequent ranks after ties, while dense_rank maintains continuous numbering without gaps."
+                },
+                {
+                  "q": "Why use agg() instead of direct grouped calculations?",
+                  "a": "agg() allows multiple distinct aggregations and aliases in a single traversal pass over grouped partitions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Join Strategies and Execution Mechanics",
+          "short": "Join Strategies",
+          "keywords": "broadcast, sort merge, hash join",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Spark selects join strategies using table sizes, join conditions, and memory. The physical join operator determines whether data moves across nodes via network broadcast, two-sided shuffle, or local hash table."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Broadcast Hash",
+                  "text": "Transfers the small table to all workers, bypassing shuffle exchanges for tables below 10MB."
+                },
+                {
+                  "label": "Sort Merge",
+                  "text": "Standard join for large tables. Shuffles keys across nodes, sorts them, and merges streams."
+                },
+                {
+                  "label": "Shuffle Hash",
+                  "text": "Shuffles both datasets and builds an in-memory hash map. Bypasses sorting when memory permits."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Data Size",
+                "Shuffle Cost"
+              ],
+              "rows": [
+                [
+                  "Broadcast",
+                  "One table <= 10MB",
+                  "None (broadcast)"
+                ],
+                [
+                  "Sort Merge",
+                  "Large datasets",
+                  "High (two-sided)"
+                ],
+                [
+                  "Shuffle Hash",
+                  "Fits memory partition",
+                  "High (two-sided)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import functions as F\n\n# Force broadcast join to eliminate shuffle overhead\njoined_df = orders.join(\n    F.broadcast(stores),\n    orders[\"store_id\"] == stores[\"id\"],\n    \"inner\"\n).drop(\"id\")"
+            },
+            {
+              "type": "callout",
+              "label": "Driver OOM Risk",
+              "text": "Broadcasting tables larger than driver memory causes driver crashes. Ensure dimension datasets comfortably fit driver memory before hinting."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When does Spark choose Sort Merge over Shuffle Hash?",
+                  "a": "When join keys are sortable and table partitions exceed memory thresholds for building hash maps."
+                },
+                {
+                  "q": "Which property sets automatic broadcast thresholds?",
+                  "a": "spark.sql.autoBroadcastJoinThreshold, defaulting to 10MB. Set to -1 to disable broadcasting."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Partitioning and Shuffle Fundamentals",
+          "short": "Shuffle and Partitioning",
+          "keywords": "repartition, coalesce, exchange",
+          "hours": 7,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Partitioning dictates parallelism across executor cores. Shuffling redistributes rows across network boundaries during wide transformations, creating serialization, disk I/O, and network overhead."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Shuffle Exchange",
+                  "text": "Writes intermediate map files to disk before downstream tasks fetch them over the network."
+                },
+                {
+                  "label": "repartition",
+                  "text": "Performs full shuffle to distribute rows evenly or hash-partition on specific columns."
+                },
+                {
+                  "label": "coalesce",
+                  "text": "Merges adjacent partitions without shuffling. Can only decrease partition counts."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Shuffle Cost",
+                "Primary Goal"
+              ],
+              "rows": [
+                [
+                  "repartition(n)",
+                  "Full shuffle",
+                  "Fix skew or increase parallelism"
+                ],
+                [
+                  "repartition(col)",
+                  "Full shuffle",
+                  "Co-locate data by partition key"
+                ],
+                [
+                  "coalesce(n)",
+                  "No shuffle",
+                  "Merge small output files"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Balance partitions before expensive transformations\ndf_shuffled = raw_df.repartition(200, \"region_id\")\n\n# Reduce partition count without shuffling before write\ndf_shuffled.filter(\"active = true\") \\\n           .coalesce(10) \\\n           .write.parquet(\"hdfs:///data/output/\")"
+            },
+            {
+              "type": "callout",
+              "label": "Target Size Rule",
+              "text": "Aim for 100MB to 200MB per partition in memory. Excess partitions cause task scheduling latency; oversized partitions trigger disk spills."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why can coalesce degrade upstream task parallelism?",
+                  "a": "Spark pushes coalesce upstream, collapsing prior stages into fewer parallel tasks than available cores."
+                },
+                {
+                  "q": "What sets default shuffle partition counts in SQL?",
+                  "a": "spark.sql.shuffle.partitions sets it to 200 by default. Adjust to match dataset scale."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Caching and Storage Levels",
+          "short": "Caching and Persistence",
+          "keywords": "cache, persist, storagelevel, memory",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Caching saves computed DataFrames in executor memory or disk across actions. It prevents repeating costly transformation lineages when multiple downstream queries read identical intermediate datasets."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "cache vs persist",
+                  "text": "cache() uses MEMORY_AND_DISK in SQL. persist() allows choosing custom StorageLevel values."
+                },
+                {
+                  "label": "Serialization",
+                  "text": "Serialized formats shrink memory footprint and GC pressure at the cost of CPU serialization overhead."
+                },
+                {
+                  "label": "LRU Eviction",
+                  "text": "Executors drop least recently used blocks when tasks require memory for join or shuffle buffers."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Level",
+                "Space Footprint",
+                "CPU Overhead"
+              ],
+              "rows": [
+                [
+                  "MEMORY_ONLY",
+                  "High (objects)",
+                  "Minimal"
+                ],
+                [
+                  "MEMORY_AND_DISK",
+                  "High (spills)",
+                  "Low to moderate"
+                ],
+                [
+                  "MEMORY_ONLY_SER",
+                  "Low (serialized)",
+                  "Moderate (decode)"
+                ],
+                [
+                  "DISK_ONLY",
+                  "Lowest (disk)",
+                  "High (I/O latency)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.storage import StorageLevel\n\n# Cache intermediate branch used by multiple actions\ndf_cached = raw_df.filter(\"active = true\") \\\n                  .persist(StorageLevel.MEMORY_AND_DISK)\ncount = df_cached.count()\nsummary = df_cached.groupBy(\"status\").count().collect()\ndf_cached.unpersist()"
+            },
+            {
+              "type": "callout",
+              "label": "Memory Hygiene",
+              "text": "Always call unpersist() when done. Abandoned cache blocks starve execution memory, forcing later transformations to spill to disk."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should caching a DataFrame be avoided?",
+                  "a": "When accessed only once, or when recomputing lineage takes less time than writing cache blocks."
+                },
+                {
+                  "q": "How does DataFrame cache() differ from RDD cache()?",
+                  "a": "DataFrame cache uses MEMORY_AND_DISK with columnar compression; RDD cache defaults to MEMORY_ONLY."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Skew mitigation, cluster tuning, and streaming systems",
+      "milestone": "Deploy tuned streaming pipelines and resolve production bottlenecks",
+      "sections": [
+        {
+          "title": "Diagnosing and Resolving Data Skew",
+          "short": "Handling Data Skew",
+          "keywords": "skew, salting, aqe, broadcast hint",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Data skew occurs when partition sizes vary disproportionately, causing straggler tasks that throttle stage completion while other executors sit idle."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Task Stragglers",
+                  "text": "Spark UI shows 99th percentile task duration vastly exceeding the median."
+                },
+                {
+                  "label": "Memory Pressure",
+                  "text": "Skewed keys cause executor OutOfMemory errors and disk spilling."
+                },
+                {
+                  "label": "AQE Skew Join",
+                  "text": "Adaptive Query Execution splits skewed partitions automatically."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Best Use Case",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Broadcast Join",
+                  "One side fits in memory",
+                  "Driver memory footprint"
+                ],
+                [
+                  "Key Salting",
+                  "Large-to-large join skew",
+                  "Increases shuffle volume"
+                ],
+                [
+                  "AQE Skew Join",
+                  "Dynamic runtime skew",
+                  "Only supports shuffle joins"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import functions as F\n# Salt skewed key using 8 random buckets\ndf_salted = df_large.withColumn(\n    \"salt\", F.floor(F.rand() * 8).cast(\"int\")\n)\ndf_lookup = df_dim.withColumn(\"salt\", F.explode(\n    F.array([F.lit(i) for i in range(8)])\n))\njoined = df_salted.join(\n    df_lookup, on=[\"key\", \"salt\"]\n).drop(\"salt\")"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trap",
+              "text": "Salting replicates lookup rows across salt buckets. Keep salt cardinality minimal to prevent explosive shuffle volume."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do you detect data skew in the Spark UI?",
+                  "a": "Look at the Stages tab: max task runtime is far higher than the median, and shuffle read sizes are heavily concentrated."
+                },
+                {
+                  "q": "When does Adaptive Query Execution fix skew?",
+                  "a": "When spark.sql.adaptive.skewJoin.enabled is true, Spark splits partitions exceeding skew thresholds into sub-partitions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Catalyst Optimizer and Adaptive Execution",
+          "short": "Catalyst and AQE Tuning",
+          "keywords": "catalyst, aqe, cost based optimizer",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Catalyst transforms queries into physical execution plans through analysis, logical optimization, physical planning, and code generation. Adaptive Query Execution updates plans dynamically."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Analysis Phase",
+                  "text": "Resolves relations and data types against the catalog."
+                },
+                {
+                  "label": "Rule-Based Opt",
+                  "text": "Pushes predicates down and prunes unused columns."
+                },
+                {
+                  "label": "Cost-Based Opt",
+                  "text": "Uses table statistics to select physical join types."
+                },
+                {
+                  "label": "Adaptive Execution",
+                  "text": "Re-optimizes shuffle partitions and join types at runtime."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Static Optimization",
+                "Adaptive Execution"
+              ],
+              "rows": [
+                [
+                  "Partition Sizing",
+                  "Fixed partition count",
+                  "Dynamically coalesced"
+                ],
+                [
+                  "Join Selection",
+                  "Based on static stats",
+                  "Switches to broadcast"
+                ],
+                [
+                  "Skew Handling",
+                  "Requires manual salting",
+                  "Splits skewed partitions"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Enable Adaptive Query Execution and CBO\nspark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")\nspark.conf.set(\n    \"spark.sql.adaptive.coalescePartitions.enabled\", \"true\"\n)\nspark.conf.set(\"spark.sql.cbo.enabled\", \"true\")\nspark.sql(\"ANALYZE TABLE orders COMPUTE STATISTICS\")"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Keep AQE enabled on Spark 3.x. It mitigates overpartitioning by coalescing shuffle partitions and converting sort-merge joins to broadcast joins."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is predicate pushdown in Catalyst?",
+                  "a": "It moves filters closer to the data source, reducing disk I/O and network transfer by discarding non-matching rows early."
+                },
+                {
+                  "q": "Why is AQE better than static cost-based optimization?",
+                  "a": "Static estimates drift after transformations, whereas AQE uses accurate intermediate shuffle file sizes to replan subsequent stages."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Memory Management and Executor Tuning",
+          "short": "Memory and Cluster Tuning",
+          "keywords": "heap, offheap, overhead, gc tuning",
+          "hours": 9,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Spark executor memory is divided into on-heap and off-heap memory, split between execution memory for shuffles, storage memory for cached datasets, and user memory for custom user structures."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Unified Memory",
+                  "text": "Shared dynamically between execution and cached data."
+                },
+                {
+                  "label": "Overhead Memory",
+                  "text": "Off-heap buffer for JVM overhead, PySpark, and netty."
+                },
+                {
+                  "label": "Garbage Collection",
+                  "text": "Heaps over 32 GB trigger long stop-the-world pauses."
+                },
+                {
+                  "label": "Core Allocation",
+                  "text": "Allocate 4 to 5 cores per executor for optimal I/O."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Parameter",
+                "Default Setting",
+                "Tuning Guidance"
+              ],
+              "rows": [
+                [
+                  "spark.executor.memory",
+                  "1g",
+                  "Target 16g to 28g per pod"
+                ],
+                [
+                  "spark.executor.cores",
+                  "1",
+                  "Set to 4 or 5 for balance"
+                ],
+                [
+                  "spark.executor.memoryOverhead",
+                  "max(384m, 10% mem)",
+                  "Raise to 20% for PySpark"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Submit configuration for a PySpark job on 20 workers\nspark-submit \\\n  --executor-memory 24g \\\n  --executor-cores 4 \\\n  --num-executors 20 \\\n  --conf spark.executor.memoryOverhead=5g \\\n  --conf spark.memory.fraction=0.6 \\\n  --conf spark.memory.storageFraction=0.5 \\\n  pipeline.py"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Assigning more than 5 cores per executor causes HDFS and S3 throughput bottlenecks, while single giant heaps trigger severe JVM garbage collection pauses."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What causes PySpark worker OutOfMemory errors?",
+                  "a": "Python workers run outside JVM heap; insufficient spark.executor.memoryOverhead leads cluster managers to kill the container."
+                },
+                {
+                  "q": "How does Spark arbitrate execution and storage memory?",
+                  "a": "Execution can evict cached blocks when memory is tight, but storage cannot evict active execution memory used in shuffles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Structured Streaming Engine Fundamentals",
+          "short": "Structured Streaming",
+          "keywords": "streaming, watermark, checkpoint",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Structured Streaming is a stream-processing engine built on Catalyst and SQL, treating live data as an append-only unbounded table with incremental micro-batch execution and stateful processing."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Watermarking",
+                  "text": "Defines event-time thresholds to drop late arrivals."
+                },
+                {
+                  "label": "Checkpointing",
+                  "text": "Stores write-ahead logs and state for recovery."
+                },
+                {
+                  "label": "State Store",
+                  "text": "Maintains running aggregation state across batches."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Output Mode",
+                "Stateful Aggregation",
+                "Watermark Required"
+              ],
+              "rows": [
+                [
+                  "Append",
+                  "Supported with watermark",
+                  "Yes (drops late records)"
+                ],
+                [
+                  "Update",
+                  "Emits updated keys only",
+                  "Optional (cleans state)"
+                ],
+                [
+                  "Complete",
+                  "Emits full state table",
+                  "No (retains all state)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import functions as F\n\nstream = (spark.readStream.format(\"kafka\")\n    .option(\"kafka.bootstrap.servers\", \"broker:9092\")\n    .option(\"subscribe\", \"telemetry\").load()\n    .withWatermark(\"ts\", \"10 minutes\")\n    .groupBy(\"device_id\", F.window(\"ts\", \"10 minutes\")).count()\n    .writeStream.format(\"delta\")\n    .outputMode(\"append\")\n    .option(\"checkpointLocation\", \"/lake/chk\").start())"
+            },
+            {
+              "type": "callout",
+              "label": "Production Rule",
+              "text": "Never modify streaming queries on an existing checkpoint path. Incompatible schema or state modifications cause fatal deserialization errors."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is watermarking needed for append mode aggregations?",
+                  "a": "Append mode cannot output a finalized window until the watermark advances past the window end, guaranteeing no more rows will arrive."
+                },
+                {
+                  "q": "What data does the checkpoint directory store?",
+                  "a": "It writes WAL offset files, metadata schemas, and state store snapshots required for exactly-once recovery upon executor restarts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Monitoring and Spark UI Debugging",
+          "short": "Monitoring and Spark UI",
+          "keywords": "spark ui, event log, spill, metrics",
+          "hours": 7,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The Spark UI and History Server reveal production bottlenecks across stages, scheduling delays, memory spills, and task stragglers using execution timelines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Event Logs",
+                  "text": "Serialized stage histories for post-run post-mortems."
+                },
+                {
+                  "label": "Disk Spill",
+                  "text": "Data swapped to disk when partitions exceed memory."
+                },
+                {
+                  "label": "GC Time Ratio",
+                  "text": "GC pauses over 10 percent signal memory thrashing."
+                },
+                {
+                  "label": "Shuffle Skew",
+                  "text": "Wide variance in shuffle read bytes points to skew."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric Symptom",
+                "Underlying Cause",
+                "Actionable Fix"
+              ],
+              "rows": [
+                [
+                  "Spill (Memory)",
+                  "Partition exceeds heap",
+                  "Increase shuffle partitions"
+                ],
+                [
+                  "Executor Lost",
+                  "Off-heap buffer exhausted",
+                  "Raise memoryOverhead"
+                ],
+                [
+                  "Scheduler Delay",
+                  "Driver overhead, tiny tasks",
+                  "Coalesce input files"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pyspark.sql import SparkSession\n\n# Configure logging and metrics at startup\nspark = (SparkSession.builder\n    .appName(\"TelemetryPipeline\")\n    .config(\"spark.eventLog.enabled\", \"true\")\n    .config(\"spark.eventLog.dir\", \"s3a://logs/spark\")\n    .config(\"spark.ui.prometheus.enabled\", \"true\")\n    .getOrCreate())"
+            },
+            {
+              "type": "callout",
+              "label": "Diagnostic Tip",
+              "text": "Differentiate Spill Memory from Spill Disk. Memory spill is uncompressed data size in RAM; disk spill is compressed data written to executor scratch disk."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does high GC time relative to compute indicate?",
+                  "a": "The JVM is thrashing while reclaiming short-lived objects. Reduce executor heap size or tune G1GC occupancy parameters."
+                },
+                {
+                  "q": "How do you isolate straggler tasks in the Spark UI?",
+                  "a": "Check the Task Metrics distribution in the Stage view; a 99th percentile far higher than the median confirms skewed stragglers."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Apache Spark and PySpark",
+  "slug": "apache-spark",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Log File Session Analyzer",
+      "level": "Beginner",
+      "build": "Ingest raw web server logs, parse timestamps, and compute daily active users and top endpoints.",
+      "skills": "PySpark DataFrame API, schema definition, aggregations, window functions"
+    },
+    {
+      "name": "E-Commerce Parquet ETL Pipeline",
+      "level": "Intermediate",
+      "build": "Clean retail transaction records, filter invalid rows, and write Snappy Parquet partitioned by date.",
+      "skills": "PySpark transformations, Parquet storage, partition pruning, null handling"
+    },
+    {
+      "name": "Salting Technique for Skewed Joins",
+      "level": "Intermediate",
+      "build": "Resolve data skew in seller sales data using broadcast joins and salted key distributions.",
+      "skills": "Shuffle tuning, broadcast joins, salting keys, Spark UI diagnosis"
+    },
+    {
+      "name": "Streaming Fraud Detector",
+      "level": "Advanced",
+      "build": "Process financial events via Structured Streaming with watermarking and tumbling window metrics.",
+      "skills": "Structured Streaming, event-time watermarking, stateful aggregations"
+    },
+    {
+      "name": "Production Memory & AQE Tuning",
+      "level": "Advanced",
+      "build": "Benchmark AQE, tune executor memory overhead, and eliminate out-of-memory errors on terabyte datasets.",
+      "skills": "AQE, memory management, garbage collection tuning, shuffle partition sizing"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "DataFrame Aggregations and Windowing",
+      "lang": "python",
+      "code": "from pyspark.sql import functions as F, Window\nw = Window.partitionBy(\"dept_id\").orderBy(F.col(\"salary\").desc())\ndf_ranked = df.withColumn(\"rank\", F.dense_rank().over(w))\nsummary = df_ranked.groupBy(\"dept_id\").agg(F.avg(\"salary\"))\nsummary.show(5)"
+    },
+    {
+      "heading": "Broadcast Join for Small Tables",
+      "lang": "python",
+      "code": "from pyspark.sql.functions import broadcast\n# Broadcast eliminates shuffle exchange on small dataset\njoined = large_df.join(broadcast(small_df), \"user_id\", \"inner\")\njoined.explain(\"simple\")\njoined.write.mode(\"overwrite\").parquet(\"/data/output\")"
+    },
+    {
+      "heading": "Salting Skewed Keys to Fix Spill",
+      "lang": "python",
+      "code": "import pyspark.sql.functions as F\ns = F.concat(\"k\", F.lit(\"_\"), F.floor(F.rand() * 4))\ndf1 = df_a.withColumn(\"salt\", s)\nrep = F.explode(F.sequence(F.lit(0), F.lit(3)))\ndf2 = df_b.withColumn(\"salt\", F.concat(\"k\", F.lit(\"_\"), rep))\nout = df1.join(df2, \"salt\").drop(\"salt\")"
+    },
+    {
+      "heading": "Adaptive Query Execution Config",
+      "lang": "python",
+      "code": "conf = spark.conf.set\nconf(\"spark.sql.adaptive.enabled\", \"true\")\nconf(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")\nconf(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")\nconf(\"spark.sql.adaptive.advisoryPartitionSizeInBytes\", \"134217728\")\nconf(\"spark.sql.autoBroadcastJoinThreshold\", \"10485760\")"
+    },
+    {
+      "heading": "Watermarking in Structured Streaming",
+      "lang": "python",
+      "code": "s = stream_df.withWatermark(\"event_time\", \"10 minutes\")\ncounts = s.groupBy(F.window(\"event_time\", \"5 mins\"), \"id\").count()\nq = (counts.writeStream.outputMode(\"append\")\n     .format(\"parquet\").option(\"checkpointLocation\", \"/chk\")\n     .start(\"/data/sink\"))"
+    }
+  ]
+}

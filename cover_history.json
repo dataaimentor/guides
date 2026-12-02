@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "slug": "apache-spark",
+    "archetype": "editorial_left",
+    "palette": "teal_coral"
+  }
+]
