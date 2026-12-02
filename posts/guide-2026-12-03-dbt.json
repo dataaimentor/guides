@@ -1,0 +1,1133 @@
+{
+  "tagline": "Build reliable transformation pipelines with modern dbt",
+  "description": "Master analytics engineering from fundamental SQL models and ref functions to automated testing, incremental builds, Jinja macros, and robust CI/CD pipelines.",
+  "key_terms": [
+    [
+      "DAG",
+      "Directed acyclic graph showing lineage and model order"
+    ],
+    [
+      "ref function",
+      "Resolves table dependencies and generates valid SQL targets"
+    ],
+    [
+      "Incremental Model",
+      "Transforms only new or modified data to reduce compute costs"
+    ],
+    [
+      "Snapshot",
+      "Captures historical state changes over time using SCD Type 2"
+    ],
+    [
+      "Macro",
+      "Reusable Jinja code snippet that generates dynamic SQL logic"
+    ],
+    [
+      "Generic Test",
+      "Parameterized assertion checking columns for data integrity"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Working knowledge of standard SQL queries and relational database concepts",
+      "Basic familiarity with terminal commands and Git version control workflows"
+    ],
+    "outcomes": [
+      "Design modular dimensional models using staging, intermediate, and marts layers",
+      "Implement incremental models and SCD Type 2 snapshots to track business history",
+      "Write custom Jinja macros and reusable schema tests to enforce data quality",
+      "Automate model runs and documentation generation within continuous integration"
+    ],
+    "how_to": [
+      "Clone practical repositories and execute dbt commands against a local warehouse",
+      "Inspect compiled SQL in the target folder to understand framework mechanics",
+      "Write unit and data tests before committing transformations to version control"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core dbt concepts, project layout, models, and ref links",
+      "milestone": "Build a running dbt project with staging models and dependencies",
+      "sections": [
+        {
+          "title": "dbt Architecture and Setup",
+          "short": "Project Setup",
+          "keywords": "cli, dbt_project, profiles, adapters",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "dbt compiles declarative SQL and Jinja templates into warehouse-native DDL and DML. Operating as the transformation T in ELT, dbt delegates all compute to the target warehouse while managing project configurations, credentials, environments, and target schemas via local project and profile manifests."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Project Manifest",
+                  "text": "The dbt_project.yml file establishes model paths, configurations, versioning, and naming rules."
+                },
+                {
+                  "label": "Adapter Layer",
+                  "text": "Database-specific adapters translate abstract dbt primitives into target SQL dialects."
+                },
+                {
+                  "label": "Profile Isolation",
+                  "text": "The profiles.yml file decouples warehouse auth credentials from shared Git repositories."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Configuration Target",
+                "File Location",
+                "Primary Purpose"
+              ],
+              "rows": [
+                [
+                  "Project Settings",
+                  "dbt_project.yml",
+                  "Model configs, paths, and package vars"
+                ],
+                [
+                  "Connection Profiles",
+                  "profiles.yml",
+                  "Warehouse credentials and target schemas"
+                ],
+                [
+                  "Model Properties",
+                  "models/*.yml",
+                  "Documentation, schemas, and data tests"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "name: analytics_hub\nversion: '1.0.0'\nconfig-version: 2\nprofile: warehouse_profile\nmodel-paths: ['models']\nmodels:\n  analytics_hub:\n    staging:\n      +materialized: view"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Storing profiles.yml inside the project Git directory exposes database credentials. Keep profiles in the default ~/.dbt/ home directory."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does dbt keep profiles.yml isolated from the project root?",
+                  "a": "To prevent accidental commits of database credentials to Git and to allow developers to use separate targets."
+                },
+                {
+                  "q": "What is the primary role of a dbt adapter?",
+                  "a": "It translates generic dbt macros and commands into dialect-specific SQL executed directly by the warehouse engine."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building Models and Materializations",
+          "short": "SQL Models",
+          "keywords": "view, table, ephemeral, select logic",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Model materializations determine how dbt persists transformation logic in the warehouse. Choosing the right materialization balances execution cost, storage requirements, query latency, and pipeline runtimes across operational staging layers, shared dimension models, and reporting marts."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "View Strategy",
+                  "text": "Re-executes the underlying query on read. Zero storage footprint with zero data stale time."
+                },
+                {
+                  "label": "Table Strategy",
+                  "text": "Writes query results as a physical table using an atomic create-and-swap mechanism."
+                },
+                {
+                  "label": "Ephemeral Strategy",
+                  "text": "Injects the transformation query as a common table expression directly into downstream models."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Materialization",
+                "Storage Cost",
+                "Downstream Query Cost"
+              ],
+              "rows": [
+                [
+                  "view",
+                  "None",
+                  "High (recomputes per read)"
+                ],
+                [
+                  "table",
+                  "Standard table storage",
+                  "Low (reads physical scan)"
+                ],
+                [
+                  "ephemeral",
+                  "None (no database object)",
+                  "Depends on parent query complexity"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{{ config(\n    materialized='table',\n    sort='order_date',\n    dist='customer_id'\n) }}\n\nselect\n    order_id,\n    customer_id,\n    order_date,\n    gross_amount\nfrom {{ ref('stg_orders') }}"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Use views for lightweight staging transformations and tables for heavily queried downstream marts to minimize user query latency."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you prefer a view over a table materialization?",
+                  "a": "When raw source data changes constantly, compute overhead is small, or storage costs must be minimized."
+                },
+                {
+                  "q": "What is a major trade-off of ephemeral models?",
+                  "a": "They cannot be queried directly for interactive debugging and duplicate compute if referenced by multiple models."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lineage with Sources and Ref",
+          "short": "Sources and Refs",
+          "keywords": "ref, source, dag, lineage graph",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Lineage tracking in dbt replaces hardcoded warehouse object paths with relationship functions. By referencing raw sources with the source function and upstream models with the ref function, dbt automatically constructs a directed acyclic graph to orchestrate builds in strict dependency order."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "source Macro",
+                  "text": "Maps physical ingestion tables declared in schema files to staging models while tracking freshness."
+                },
+                {
+                  "label": "ref Macro",
+                  "text": "Resolves target environment prefixes and determines the execution topology of downstream models."
+                },
+                {
+                  "label": "DAG Construction",
+                  "text": "Enables parallel independent execution and selective sub-graph executions via CLI flags."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Macro",
+                "Target Reference",
+                "Environment Resolution"
+              ],
+              "rows": [
+                [
+                  "source()",
+                  "Raw ingested tables",
+                  "Fixed database and schema defined in YAML"
+                ],
+                [
+                  "ref()",
+                  "Transformed dbt models",
+                  "Dynamic based on active target profile schema"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "with source_data as (\n    select * from {{ source('raw_store', 'orders') }}\n),\ncleaned_data as (\n    select\n        id as order_id,\n        user_id as customer_id,\n        total_cents / 100.0 as total_amount\n    from source_data\n)\nselect * from cleaned_data"
+            },
+            {
+              "type": "callout",
+              "label": "Pipeline Anti-Pattern",
+              "text": "Hardcoding schema.table paths inside model SQL breaks multi-environment isolation and disconnects the model from the execution DAG."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens when you run dbt build with model selection flags?",
+                  "a": "dbt evaluates the DAG to execute and test only specified models and their upstream or downstream dependencies."
+                },
+                {
+                  "q": "Why is the source macro critical for data freshness monitoring?",
+                  "a": "It enables dbt source freshness checks based on loaded_at_field metadata declared in the source configuration."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Foundational Data Testing",
+          "short": "Schema Tests",
+          "keywords": "unique, not null, accepted values, fk",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Data testing in dbt validates data integrity by compiling assertions into SQL queries that return violating rows. If an assertion query returns zero records, the test passes. Foundational tests run against declared columns to catch schema violations and contract drift before production consumption."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "unique",
+                  "text": "Groups by column and validates that no identifier has an aggregation count greater than one."
+                },
+                {
+                  "label": "not_null",
+                  "text": "Verifies that zero records contain missing or null values in critical dimensions."
+                },
+                {
+                  "label": "accepted_values",
+                  "text": "Asserts that categorical attributes match an explicit list of allowed string or numeric values."
+                },
+                {
+                  "label": "relationships",
+                  "text": "Guarantees referential integrity by joining foreign keys to parent surrogate primary keys."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Test Type",
+                "Failure Condition",
+                "Production Impact"
+              ],
+              "rows": [
+                [
+                  "unique",
+                  "Duplicate values exist",
+                  "Fan-out errors and inflated metrics on join"
+                ],
+                [
+                  "not_null",
+                  "Null values present",
+                  "Broken group-by aggregations and UI blanks"
+                ],
+                [
+                  "relationships",
+                  "Orphan keys found",
+                  "Missing records in inner-join mart pipelines"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "version: 2\nmodels:\n  - name: stg_orders\n    columns:\n      - name: order_id\n        data_tests:\n          - unique\n          - not_null\n      - name: status\n        data_tests:\n          - accepted_values:\n              values: ['placed', 'shipped', 'returned']"
+            },
+            {
+              "type": "callout",
+              "label": "Production Triage",
+              "text": "Configure severity thresholds to warn on acceptable edge-case counts while blocking pipeline deployment on critical primary key failures."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does dbt evaluate whether a generic test passes or fails?",
+                  "a": "It compiles a query selecting invalid records; if the query returns one or more rows, the test fails."
+                },
+                {
+                  "q": "What is the difference between warn and error severity in tests?",
+                  "a": "Warn logs an alert but continues execution, whereas error halts downstream execution of dependent DAG models."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Dimensional modeling layers, snapshots, and documentation",
+      "milestone": "Implement staging and mart layers with automated documentation",
+      "sections": [
+        {
+          "title": "Staging, Intermediate, and Mart Layers",
+          "short": "Layered Modeling",
+          "keywords": "staging, marts, dimensions, facts",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Layered Modeling Architecture"
+            },
+            {
+              "type": "text",
+              "text": "Analytics engineering organizes transformations into modular tiers. Staging cleans and standardizes raw data 1-to-1. Intermediate models isolate complex joins and business rules. Marts expose dimensional facts and dimensions for BI tools."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Staging layer",
+                  "text": "Applies renaming and casts without changing raw table granularity."
+                },
+                {
+                  "label": "Intermediate layer",
+                  "text": "Encapsulates multi-table joins and transformations shared downstream."
+                },
+                {
+                  "label": "Mart layer",
+                  "text": "Structures entities into star-schema facts and dimensions for BI."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Granularity",
+                "Consumer"
+              ],
+              "rows": [
+                [
+                  "Staging",
+                  "1-to-1 with raw source",
+                  "Internal dbt models"
+                ],
+                [
+                  "Intermediate",
+                  "Transitional logic grain",
+                  "Downstream marts"
+                ],
+                [
+                  "Marts",
+                  "Conformed fact or dim",
+                  "BI tools and users"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "with source as (\n    select * from {{ ref('stg_orders') }}\n),\naggregated as (\n    select\n        customer_id,\n        count(order_id) as total_orders\n    from source\n    group by 1\n)\nselect * from aggregated"
+            },
+            {
+              "type": "callout",
+              "label": "Anti-Pattern",
+              "text": "Never query staging tables from BI tools or join raw tables across sources inside staging models. Keep staging strictly 1-to-1 with raw sources."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why keep staging 1-to-1 with raw source tables?",
+                  "a": "It isolates source schema changes to one model and prevents logic duplication."
+                },
+                {
+                  "q": "When should intermediate models be tables instead of views?",
+                  "a": "Materialize as tables only when query runtimes bottleneck downstream marts."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Tracking Changes with Snapshots",
+          "short": "SCD Type 2 Snapshots",
+          "keywords": "snapshots, scd2, check, timestamp",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "SCD Type 2 Snapshots"
+            },
+            {
+              "type": "text",
+              "text": "Snapshots implement Slowly Changing Dimensions Type 2 over mutable operational sources. dbt persists historical record states by creating and updating validity timestamps, letting analysts reconstruct accurate point-in-time dimensions without relying on operational audit logs."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Timestamp strategy",
+                  "text": "Evaluates an updated-at column to detect record changes efficiently."
+                },
+                {
+                  "label": "Check strategy",
+                  "text": "Computes a row hash across configured columns when timestamps are absent."
+                },
+                {
+                  "label": "Metadata fields",
+                  "text": "Appends dbt_valid_from and dbt_valid_to to define row validity spans."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Requirement",
+                "Best For"
+              ],
+              "rows": [
+                [
+                  "timestamp",
+                  "Updated-at column",
+                  "High-volume operational databases"
+                ],
+                [
+                  "check",
+                  "Column list",
+                  "Sources lacking reliable timestamps"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{% snapshot orders_snapshot %}\n{{\n    config(\n        target_schema='snapshots',\n        unique_key='id',\n        strategy='timestamp',\n        updated_at='updated_at'\n    )\n}}\nselect * from {{ source('shop', 'orders') }}\n{% endsnapshot %}"
+            },
+            {
+              "type": "callout",
+              "label": "Production Alert",
+              "text": "Do not use check_cols='all' on tables subject to migrations; unexpected new columns invalidate prior row hashes and cause artificial historical versions."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How is the currently active record identified in a snapshot?",
+                  "a": "The current record has a null dbt_valid_to value, while historical rows have timestamps."
+                },
+                {
+                  "q": "Why prefer the timestamp strategy over check?",
+                  "a": "Timestamp checks compare a single date field rather than hashing wide rows."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Singular Tests and Custom Assertions",
+          "short": "Custom Data Tests",
+          "keywords": "singular tests, validation, sql rules",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Singular Data Quality Tests"
+            },
+            {
+              "type": "text",
+              "text": "Singular tests are bespoke SQL queries stored in the tests directory that enforce project-specific business rules. Unlike generic schema tests, a singular test fails whenever the query returns one or more rows. An empty result set signifies that all defined integrity constraints passed successfully."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Zero-row rule",
+                  "text": "The test passes if and only if the executed query returns zero rows."
+                },
+                {
+                  "label": "Cross-model validation",
+                  "text": "Assesses consistency across separate models, such as parent-child totals."
+                },
+                {
+                  "label": "Severity config",
+                  "text": "Allows setting severity to warn or error based on operational impact."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Test Type",
+                "Configuration",
+                "Primary Use"
+              ],
+              "rows": [
+                [
+                  "Generic",
+                  "YAML files",
+                  "Uniqueness, nulls, and accepted values"
+                ],
+                [
+                  "Singular",
+                  "SQL files",
+                  "Complex cross-table validation logic"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "-- tests/assert_total_payments_positive.sql\nselect\n    order_id,\n    sum(payment_amount) as total_paid\nfrom {{ ref('stg_payments') }}\ngroup by 1\nhaving sum(payment_amount) < 0"
+            },
+            {
+              "type": "callout",
+              "label": "Debugging Rule",
+              "text": "When a singular test fails, run the compiled query from target/compiled in your SQL editor to inspect the failing records directly."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What query result triggers a failure in a singular test?",
+                  "a": "Any result containing at least one row triggers a test failure in dbt."
+                },
+                {
+                  "q": "When should a singular test be refactored into a generic test?",
+                  "a": "Refactor when the assertion logic needs to be reused across multiple models."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Documentation and Model Descriptions",
+          "short": "Catalog and Docs",
+          "keywords": "dbt docs, schema yml, doc blocks",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Documentation and Doc Blocks"
+            },
+            {
+              "type": "text",
+              "text": "dbt provides automated documentation combining schema YAML files, Markdown doc blocks, and DAG metadata. Running dbt docs generate compiles these sources into an interactive site containing column descriptions, test coverage, and interactive lineage graphs for technical and business stakeholders."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "YAML descriptions",
+                  "text": "Provides column and table context alongside testing definitions."
+                },
+                {
+                  "label": "Doc blocks",
+                  "text": "Markdown files using doc tags for long, reusable column explanations."
+                },
+                {
+                  "label": "Lineage graph",
+                  "text": "Renders upstream sources and downstream dependents automatically."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Documentation Method",
+                "Format",
+                "Best Use"
+              ],
+              "rows": [
+                [
+                  "Schema YAML",
+                  "Inline text",
+                  "Short, unique column definitions"
+                ],
+                [
+                  "Doc Block",
+                  "Markdown tags",
+                  "Shared definitions and metric formulas"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "version: 2\n\nmodels:\n  - name: fct_orders\n    description: \"{{ doc('orders_table_doc') }}\"\n    columns:\n      - name: order_id\n        description: Primary key for all customer orders.\n        tests:\n          - unique\n          - not_null"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Use doc blocks for critical metric definitions like revenue or active users so that formula updates propagate automatically to all referencing models."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Which two commands generate and preview the documentation site?",
+                  "a": "Run dbt docs generate to build the catalog, then dbt docs serve to view it."
+                },
+                {
+                  "q": "Why use doc blocks instead of inline YAML strings?",
+                  "a": "Doc blocks support rich Markdown and eliminate repetitive definitions."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Incremental builds, Jinja macros, packages, and CI pipelines",
+      "milestone": "Deploy production CI workflows with optimized incremental models",
+      "sections": [
+        {
+          "title": "Incremental Models and Optimization",
+          "short": "Incremental Builds",
+          "keywords": "incremental, is_incremental, merge",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Incremental models process only new or changed records since the last run. By referencing the destination relation, dbt compiles DML statements to merge updates or append rows, reducing warehouse compute costs and execution times on large tables."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Unique Key",
+                  "text": "Guides merge operations to update matching rows and insert new ones."
+                },
+                {
+                  "label": "Lookback Window",
+                  "text": "Uses date offsets to absorb late-arriving events caused by pipeline lag."
+                },
+                {
+                  "label": "Full Refresh",
+                  "text": "Rebuilds the table completely when schemas or business logic shift."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Best For",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "merge",
+                  "Updating dimensions",
+                  "Higher compute cost"
+                ],
+                [
+                  "append",
+                  "Immutable event logs",
+                  "No deduplication"
+                ],
+                [
+                  "insert_overwrite",
+                  "Partitioned fact tables",
+                  "Requires partitioned tables"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{{ config(\n    materialized='incremental',\n    unique_key='event_id'\n) }}\nselect\n    event_id, event_time, user_id, status\nfrom {{ ref('stg_events') }}\n{% if is_incremental() %}\n    where event_time >= (\n        select max(event_time) - interval '3 day'\n        from {{ this }}\n    )\n{% endif %}"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Filtering with max timestamp without an offset drops delayed events."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When does is_incremental() evaluate to false?",
+                  "a": "When the table does not exist yet or --full-refresh is passed."
+                },
+                {
+                  "q": "Why use unique_key with merge?",
+                  "a": "It allows dbt to match existing records for update operations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Jinja Templating and Custom Macros",
+          "short": "Macros and Jinja",
+          "keywords": "jinja, macros, control flow, loops",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Jinja is the templating engine inside dbt that transforms static SQL into dynamic code. Macros act as reusable functions, abstracting complex analytical patterns, DRYing up repetitive statements, and handling control flow logic like loops and conditionals at compile time."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Compile vs Run",
+                  "text": "Jinja executes entirely during compilation before the SQL query hits the database."
+                },
+                {
+                  "label": "Control Flow",
+                  "text": "Conditionals and loops generate repetitive SQL fragments across many columns or values."
+                },
+                {
+                  "label": "Context Variables",
+                  "text": "Provides target profile, invocation args, and schema metadata to the model."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tag Syntax",
+                "Purpose",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "{% ... %}",
+                  "Control flow statements",
+                  "{% for col in cols %}"
+                ],
+                [
+                  "{{ ... }}",
+                  "Expression evaluation",
+                  "{{ ref('orders') }}"
+                ],
+                [
+                  "{# ... #}",
+                  "Jinja-only comments",
+                  "{# Model documentation #}"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "{% macro pivot_statuses(column_name, values) %}\n    {% for val in values %}\n        sum(case when {{ column_name }} = '{{ val }}'\n            then 1 else 0 end) as total_{{ val }}\n        {%- if not loop.last %},{% endif -%}\n    {% endfor %}\n{% endmacro %}"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Keep macros modular and pure; avoid embedding warehouse-specific DDL unless wrapped in an adapter dispatch pattern."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the difference between execute and compile mode in Jinja?",
+                  "a": "The execute variable is true only when running queries, preventing parse-time macro crashes."
+                },
+                {
+                  "q": "Why use adapter.dispatch inside custom macros?",
+                  "a": "It enables dbt to route macro execution to database-specific implementations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Managing External Packages",
+          "short": "dbt Packages",
+          "keywords": "packages yml, dbt_utils, hub",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "dbt packages are modular dbt projects that distribute reusable macros, tests, and models. Managed via packages.yml, they import community-standard tooling like dbt-utils or vendor-specific transformation models directly into your project lineage and compiler context."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Installation",
+                  "text": "The dbt deps command downloads specified packages into the dbt_packages directory."
+                },
+                {
+                  "label": "Namespacing",
+                  "text": "Prefix macro calls with package names to prevent collision with local project macros."
+                },
+                {
+                  "label": "Version Pinning",
+                  "text": "Fix versions or minor bounds to prevent unexpected upstream breaking changes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Package",
+                "Primary Role",
+                "Common Macro or Model"
+              ],
+              "rows": [
+                [
+                  "dbt-utils",
+                  "Generic tests and SQL utilities",
+                  "generate_surrogate_key"
+                ],
+                [
+                  "dbt-expectations",
+                  "Great Expectations test parity",
+                  "expect_column_values_to_be_in_set"
+                ],
+                [
+                  "fivetran/stripe",
+                  "Pre-built source staging models",
+                  "stg_stripe__charges"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "packages:\n  - package: dbt-labs/dbt_utils\n    version: 1.3.0\n  - package: calogica/dbt_expectations\n    version: 0.10.4\n  - git: https://github.com/org/shared-utils.git\n    revision: v1.2.0"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using unpinned package versions in production introduces silent breaking changes when package authors release major updates."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Where does dbt install external dependencies?",
+                  "a": "Into the dbt_packages folder, which should be included in your .gitignore file."
+                },
+                {
+                  "q": "How do you override an external package macro locally?",
+                  "a": "Create a macro with the identical name in your local project macro folder."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Continuous Integration with Slim CI",
+          "short": "Slim CI Pipelines",
+          "keywords": "state modified, git, ci cd, defer",
+          "hours": 7,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Slim CI accelerates continuous integration workflows by compiling and running only modified models and their downstream dependencies. By comparing the pull request state against a production manifest artifact, CI pipelines avoid expensive, redundant full-warehouse runs."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "State Modified",
+                  "text": "Selector state:modified identifies models with altered code, config, or tests."
+                },
+                {
+                  "label": "Deferral",
+                  "text": "The --defer flag directs upstream dependencies to production tables instead of rebuilding."
+                },
+                {
+                  "label": "Downstream Plus",
+                  "text": "Using state:modified+ ensures tests and models that consume altered data also run."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "CLI Flag",
+                "Function",
+                "Operational Impact"
+              ],
+              "rows": [
+                [
+                  "--select state:modified",
+                  "Runs changed nodes only",
+                  "Minimizes CI compute runtime"
+                ],
+                [
+                  "--defer --state path",
+                  "Points refs to prod relations",
+                  "Avoids building upstream tables"
+                ],
+                [
+                  "--favor-state",
+                  "Prefers state over target schema",
+                  "Ignores stale development tables"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Download prior run artifacts\naws s3 cp s3://bucket/manifest.json ./production-artifacts/\ndbt build \\\n  --select state:modified+ \\\n  --defer \\\n  --state ./production-artifacts \\\n  --target ci"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Download manifest.json from your latest successful production run in cloud storage before executing dbt build in pull requests."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What file is required by dbt to resolve the state flag?",
+                  "a": "The manifest.json artifact generated during an earlier compile or production run."
+                },
+                {
+                  "q": "Why run dbt build instead of dbt run in Slim CI?",
+                  "a": "dbt build executes models, tests, seeds, and snapshots in dependency order together."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Operations and Monitoring",
+          "short": "Prod Orchestration",
+          "keywords": "artifacts, run results, logging, sla",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Production dbt operations require automated scheduling, structured metadata observability, and deterministic alerting. By analyzing machine-readable JSON artifacts generated during runs, data teams monitor warehouse health, enforce SLA compliance, and isolate pipeline failures before downstream consumers are affected."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Run Results",
+                  "text": "run_results.json captures per-node execution status, run times, and failure messages."
+                },
+                {
+                  "label": "Source Freshness",
+                  "text": "dbt source freshness alerts engineers when upstream ingestion tables stop updating."
+                },
+                {
+                  "label": "Manifest Metadata",
+                  "text": "manifest.json stores project topology, documentation, and configured column constraints."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Artifact File",
+                "Contents",
+                "Monitoring Utility"
+              ],
+              "rows": [
+                [
+                  "run_results.json",
+                  "Node status and run durations",
+                  "SLA tracking and error alerting"
+                ],
+                [
+                  "sources.json",
+                  "Source table loaded timestamps",
+                  "Stale upstream ingestion checks"
+                ],
+                [
+                  "manifest.json",
+                  "Full graph lineage and configs",
+                  "Impact analysis and state comparison"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import json\n\nwith open(\"target/run_results.json\") as f:\n    data = json.load(f)\n\nfailures = [\n    r[\"unique_id\"] for r in data[\"results\"]\n    if r[\"status\"] in (\"error\", \"fail\")\n]\nif failures:\n    raise SystemExit(f\"Pipeline failed: {failures}\")"
+            },
+            {
+              "type": "callout",
+              "label": "Production Pitfall",
+              "text": "Relying on exit codes alone misses soft failures; inspect test severity warnings and source freshness reports on every run."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do you check for ingestion delays before model execution?",
+                  "a": "Execute dbt source freshness and assert loaded_at_field timestamps against max_loaded_at thresholds."
+                },
+                {
+                  "q": "What information does run_results.json record on failure?",
+                  "a": "The compiled SQL, full adapter error message, execution duration, and unique node identifier."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "dbt Analytics Engineering",
+  "slug": "dbt",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "E-Commerce Staging Pipeline",
+      "level": "Beginner",
+      "build": "Clean raw e-commerce tables into staging views using source declarations, aliases, and column renaming.",
+      "skills": "dbt sources, staging models, ref function, basic schema tests"
+    },
+    {
+      "name": "Type 2 SCD Customer Dimension",
+      "level": "Intermediate",
+      "build": "Track historical record updates in customer accounts over time using dbt snapshot blocks and timestamp logic.",
+      "skills": "dbt snapshots, SCD Type 2, check strategy, dbt test"
+    },
+    {
+      "name": "Clickstream Incremental Event Mart",
+      "level": "Intermediate",
+      "build": "Process large event tables efficiently using is_incremental filters, unique keys, and merge strategies.",
+      "skills": "Incremental models, merge strategies, performance optimization"
+    },
+    {
+      "name": "Cross-Database Dynamic Pivot Macro",
+      "level": "Advanced",
+      "build": "Build a Jinja macro querying column metadata dynamically to pivot dynamic tags into tabular columns.",
+      "skills": "Jinja macros, dbt context, run_query, dynamic SQL generation"
+    },
+    {
+      "name": "Slim CI Pipeline Automation",
+      "level": "Advanced",
+      "build": "Configure pull request CI using state deferral to run only modified models and downstream dependencies.",
+      "skills": "CI/CD automation, state deferral, slim CI, dbt build --select"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Source Reference and Staging View",
+      "lang": "sql",
+      "code": "select\n  id as order_id,\n  user_id,\n  status\nfrom {{ source('ecom', 'orders') }}\nwhere status != 'deleted'"
+    },
+    {
+      "heading": "Incremental Model Lookback Logic",
+      "lang": "sql",
+      "code": "{{ config(materialized='incremental', unique_key='event_id') }}\nselect * from {{ ref('stg_events') }}\n{% if is_incremental() %}\n  where event_time >= (select max(event_time) from {{ this }})\n  - interval '3 day'\n{% endif %}"
+    },
+    {
+      "heading": "Model Tests and Column Metadata",
+      "lang": "yaml",
+      "code": "version: 2\nmodels:\n  - name: fct_orders\n    columns:\n      - name: order_id\n        tests: [not_null, unique]"
+    },
+    {
+      "heading": "Type 2 SCD Snapshot Strategy",
+      "lang": "sql",
+      "code": "{% snapshot orders_snapshot %}\n{{ config(target_schema='snapshots', unique_key='id',\n          strategy='timestamp', updated_at='updated_at') }}\nselect * from {{ source('ecom', 'orders') }}\n{% endsnapshot %}"
+    },
+    {
+      "heading": "Slim CI Deferral Execution",
+      "lang": "bash",
+      "code": "# Execute modified nodes against production manifest state\ndbt build \\\n  --select state:modified+ \\\n  --defer \\\n  --state path/to/prod/artifacts"
+    }
+  ]
+}

@@ -8,5 +8,10 @@
     "slug": "databricks-lakehouse",
     "archetype": "centered_hero",
     "palette": "purple_night"
+  },
+  {
+    "slug": "dbt",
+    "archetype": "face_poster",
+    "palette": "electric"
   }
 ]
