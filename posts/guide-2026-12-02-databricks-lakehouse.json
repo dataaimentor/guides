@@ -1,0 +1,1108 @@
+{
+  "tagline": "Master the Databricks Lakehouse from Zero to Production",
+  "description": "Build reliable data platforms using Delta Lake, Unity Catalog, medallion architecture, declarative pipelines, and cost-efficient cluster tuning.",
+  "key_terms": [
+    [
+      "Delta Lake",
+      "ACID storage layer on open Apache Parquet files"
+    ],
+    [
+      "Unity Catalog",
+      "Unified governance layer for data and AI assets"
+    ],
+    [
+      "Medallion Design",
+      "Curated layers moving from bronze to silver to gold"
+    ],
+    [
+      "Lakeflow Pipelines",
+      "Declarative framework for streaming and batch data"
+    ],
+    [
+      "Liquid Clustering",
+      "Dynamic data clustering replacing traditional partitioning"
+    ],
+    [
+      "Databricks Jobs",
+      "Orchestrator for multi-task data and ML workflows"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic understanding of SQL queries, data tables, and foundational Python scripting",
+      "Familiarity with cloud computing concepts such as object storage and virtual compute"
+    ],
+    "outcomes": [
+      "Architect governed lakehouse storage with Delta Lake and Unity Catalog access controls",
+      "Implement robust medallion pipelines using Lakeflow Spark declarative patterns",
+      "Orchestrate multi-task DAGs and optimize cluster costs with spot instances",
+      "Debug skew, liquid clustering, and photon engine performance bottlenecks"
+    ],
+    "how_to": [
+      "Work through hands-on notebook exercises against small cloud datasets",
+      "Implement real schemas with Unity Catalog three-level namespace governance",
+      "Profile production query plans using the Databricks execution timeline"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core architecture, Delta ACID features, and notebook basics",
+      "milestone": "Query Delta tables and write managed data with Python and SQL",
+      "sections": [
+        {
+          "title": "Lakehouse Architecture and Platform Basics",
+          "short": "Lakehouse Foundations",
+          "keywords": "lakehouse, parquet, storage, compute",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A lakehouse couples the low cost and open formats of object storage with the ACID transactions, governance, and indexing of an enterprise data warehouse. Compute clusters detach completely from object stores such as S3, ADLS Gen2, and GCS, scaling independently while querying identical underlying files."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Decoupled Layers",
+                  "text": "Compute scales on demand while storage remains on cloud object storage using open formats."
+                },
+                {
+                  "label": "Metadata Acceleration",
+                  "text": "Transaction logs avoid expensive cloud object listing operations by tracking files directly."
+                },
+                {
+                  "label": "Workload Unification",
+                  "text": "Streaming, batch processing, SQL analytics, and machine learning operate on one single copy of data."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Data Lake",
+                "Lakehouse"
+              ],
+              "rows": [
+                [
+                  "Transactions",
+                  "None or eventual",
+                  "ACID via transaction log"
+                ],
+                [
+                  "Metadata",
+                  "Directory scans",
+                  "Log-based file manifests"
+                ],
+                [
+                  "Data Mutation",
+                  "Rewrite entire partitions",
+                  "File-level merge and delete"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE inventory (\n  item_id INT,\n  sku STRING,\n  quantity INT\n)\nUSING delta\nLOCATION 'abfss://data@account.dfs.core.windows.net/inventory';"
+            },
+            {
+              "type": "callout",
+              "label": "Architecture Rule",
+              "text": "Never point multiple independent write workloads to the same external path without Unity Catalog coordination, or log concurrency conflicts will degrade write throughput."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why do traditional object store data lakes fail on concurrent writes?",
+                  "a": "Object storage lacks POSIX file locking, leading to partial writes, race conditions, and corrupted reads during concurrent updates."
+                },
+                {
+                  "q": "How does a lakehouse eliminate directory listing overhead?",
+                  "a": "Queries read the transaction log to identify valid data files instead of executing costly recursive object storage LIST operations."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Delta Lake Fundamentals and ACID Operations",
+          "short": "Delta Lake ACID Core",
+          "keywords": "delta log, acid, atomicity, commits",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Delta Lake brings ACID transactions to Apache Parquet via an ordered commit log located in the _delta_log directory. Writers attempt optimistic concurrency control by generating atomic JSON commit files, resolving conflicts before updating the pointer, while readers access snapshots deterministically."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Single Source of Truth",
+                  "text": "The transaction log dictates current table state; files not referenced in the log are ignored."
+                },
+                {
+                  "label": "Checkpoint Compaction",
+                  "text": "Every 10 commits, Delta writes a Parquet checkpoint to collapse log replay time."
+                },
+                {
+                  "label": "Optimistic Concurrency",
+                  "text": "Writers verify if underlying files changed during execution; if not, the commit succeeds."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Mechanism",
+                "Impact on Files"
+              ],
+              "rows": [
+                [
+                  "INSERT",
+                  "Append",
+                  "Adds new Parquet files"
+                ],
+                [
+                  "UPDATE",
+                  "Copy-on-write",
+                  "Writes new files and marks old files tombstoned"
+                ],
+                [
+                  "VACUUM",
+                  "Purge",
+                  "Permanently deletes unreferenced tombstoned files"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "MERGE INTO target_orders AS t\nUSING staged_updates AS s\nON t.order_id = s.order_id\nWHEN MATCHED THEN\n  UPDATE SET t.status = s.status, t.updated_at = s.updated_at\nWHEN NOT MATCHED THEN\n  INSERT *;"
+            },
+            {
+              "type": "callout",
+              "label": "Production Hazard",
+              "text": "Running VACUUM with a retention threshold below 168 hours can crash active queries reading earlier snapshots. Always retain at least 7 days in production environments."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens under the hood when a Delta record is updated?",
+                  "a": "Delta rewrites the target Parquet file with updated values, commits the new path to the log, and adds a tombstone for the old file."
+                },
+                {
+                  "q": "How does Delta Lake guarantee atomicity during write failures?",
+                  "a": "Uncommitted Parquet files are never written into the commit JSON log, rendering them invisible to readers until committed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Unity Catalog Object Model and Namespaces",
+          "short": "Unity Catalog Basics",
+          "keywords": "catalogs, schemas, volumes, tables",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unity Catalog delivers unified data and AI governance across workspaces using a three-level namespace: catalog.schema.table. It decouples identity and access management from underlying cloud storage accounts, allowing centralized permissions on tables, views, volumes, and ML models from one control plane."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Three-Level Hierarchy",
+                  "text": "Objects resolve via catalog.schema.asset, separating environments, business domains, and entities."
+                },
+                {
+                  "label": "Storage Credentials",
+                  "text": "Managed identities authenticate to cloud storage directly, removing the need for cluster keys."
+                },
+                {
+                  "label": "Volumes for Files",
+                  "text": "Provides governance endpoints for unstructured data, models, and checkpoint directories."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Object Type",
+                "Storage Path",
+                "Governance"
+              ],
+              "rows": [
+                [
+                  "Managed Table",
+                  "Managed by Unity Catalog",
+                  "Fully automated file lifecycle"
+                ],
+                [
+                  "External Table",
+                  "Custom cloud URI",
+                  "Schema governed; files kept on drop"
+                ],
+                [
+                  "Volume",
+                  "Managed or external path",
+                  "File-level POSIX and SQL access"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE CATALOG finance_prod;\nCREATE SCHEMA finance_prod.payroll;\nCREATE TABLE finance_prod.payroll.salaries (\n  employee_id STRING,\n  amount_usd DECIMAL(12, 2)\n);\nGRANT SELECT ON TABLE finance_prod.payroll.salaries TO auditors;"
+            },
+            {
+              "type": "callout",
+              "label": "Security Mistake",
+              "text": "Do not mix storage credentials across production and development catalogs. Bind separate credentials to separate external locations to prevent cross-catalog data leakage."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the key difference between managed and external tables?",
+                  "a": "Dropping a managed table deletes both metadata and raw cloud files. Dropping an external table deletes only the metadata record."
+                },
+                {
+                  "q": "Why use Volumes instead of external tables for raw assets?",
+                  "a": "Volumes provide governance and access audits for unstructured files like images, audio, and raw text without tabular schemas."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Medallion Architecture Foundations",
+          "short": "Medallion Data Design",
+          "keywords": "bronze, silver, gold, ingestion",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The Medallion architecture refines data quality through bronze, silver, and gold logical stages. Raw inputs enter bronze with minimal alteration, silver filters validation failures and conforms business logic, and gold aggregates curated dimensions and metrics optimized for reporting and analytics."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Bronze Raw Capture",
+                  "text": "Appends raw events with ingestion timestamps and source metadata without rejecting malformed rows."
+                },
+                {
+                  "label": "Silver Conformance",
+                  "text": "Cleanses, deduplicates, and validates schemas to provide an enterprise-wide single version of truth."
+                },
+                {
+                  "label": "Gold Business Value",
+                  "text": "Pre-computes analytical metrics, star schemas, and dimension models for direct consumer queries."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Target Latency",
+                "Primary Audience"
+              ],
+              "rows": [
+                [
+                  "Bronze",
+                  "Seconds to minutes",
+                  "Data engineering and replay pipelines"
+                ],
+                [
+                  "Silver",
+                  "Near real-time or batch",
+                  "Data engineers and data scientists"
+                ],
+                [
+                  "Gold",
+                  "Scheduled or streaming",
+                  "BI analysts and dashboard users"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE OR REPLACE TABLE silver_orders AS\nSELECT\n  order_id,\n  customer_id,\n  CAST(order_timestamp AS TIMESTAMP) AS ordered_at,\n  amount\nFROM bronze_raw_orders\nWHERE order_id IS NOT NULL AND amount > 0;"
+            },
+            {
+              "type": "callout",
+              "label": "Design Principle",
+              "text": "Never bypass silver to build gold tables directly from bronze. Skipping intermediate cleansing duplicates validation logic and causes reporting divergence across pipelines."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why preserve unmodified payload structures in the bronze layer?",
+                  "a": "Storing raw source data guarantees full lineage and enables total historical reprocessing if downstream schema definitions fail or change."
+                },
+                {
+                  "q": "Where should business surrogate keys and deduplication occur?",
+                  "a": "Silver handles deduplication and conforming keys so downstream gold aggregates operate solely on validated business entities."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Governance, pipeline engineering, and orchestration",
+      "milestone": "Deploy governed multi-table pipelines orchestrated with Jobs",
+      "sections": [
+        {
+          "title": "Data Ingestion with Auto Loader",
+          "short": "Auto Loader Ingestion",
+          "keywords": "cloudfiles, streaming, schema drift",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Ingestion with Auto Loader"
+            },
+            {
+              "type": "text",
+              "text": "Auto Loader uses the cloudFiles source to load files incrementally from object storage. It automatically detects new files through directory listing or cloud notification queues, supporting streaming and scheduled batch runs with schema evolution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Evolution",
+                  "text": "Detects new attributes automatically and stores malformed records in a rescued data column."
+                },
+                {
+                  "label": "Discovery Modes",
+                  "text": "Supports directory scans for moderate volumes and cloud event queues like SNS or SQS for high-volume file streams."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Mode",
+                "Best For",
+                "Mechanism"
+              ],
+              "rows": [
+                [
+                  "Listing",
+                  "Under 1M files",
+                  "Lexicographical scan"
+                ],
+                [
+                  "Notification",
+                  "Over 1M files",
+                  "Cloud event queues"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "df = (spark.readStream\n    .format(\"cloudFiles\")\n    .option(\"cloudFiles.format\", \"json\")\n    .option(\"cloudFiles.schemaLocation\", \"/tmp/schema\")\n    .load(\"s3://landing/events/\"))\n(df.writeStream\n    .format(\"delta\")\n    .option(\"checkpointLocation\", \"/tmp/cp\")\n    .toTable(\"bronze.events\"))"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Set schemaLocation on persistent storage to prevent stream failure during restarts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use file notification mode over directory listing?",
+                  "a": "Notification mode prevents slow object storage listing API calls as the total file count grows into millions."
+                },
+                {
+                  "q": "What does the rescued data column preserve?",
+                  "a": "It saves unparsed or schema-mismatched fields as JSON, ensuring bad rows are never discarded silently."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Declarative Lakeflow Pipelines",
+          "short": "Lakeflow Pipelines",
+          "keywords": "dlt, expectations, streaming tables",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Declarative Lakeflow Pipelines"
+            },
+            {
+              "type": "text",
+              "text": "Delta Live Tables powers declarative Lakeflow pipelines. Engineers define data transformations and quality constraints in SQL or Python. The runtime manages dependency graphs, incremental state checkpoints, and cluster compute automatically."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Streaming Tables",
+                  "text": "Consume append-only data streams and maintain offsets to guarantee exactly-once processing."
+                },
+                {
+                  "label": "Materialized Views",
+                  "text": "Compute query transformations incrementally or by full refresh on a defined update schedule."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Action",
+                "Violation Result",
+                "Intended Use"
+              ],
+              "rows": [
+                [
+                  "expect",
+                  "Logs error metric",
+                  "Audit and telemetry"
+                ],
+                [
+                  "expect or drop",
+                  "Discards record",
+                  "Data cleansing"
+                ],
+                [
+                  "expect or fail",
+                  "Halts execution",
+                  "Regulatory compliance"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import dlt\n\n@dlt.table\n@dlt.expect_or_drop(\"valid_id\", \"id IS NOT NULL\")\ndef silver_orders():\n    return (\n        dlt.read_stream(\"bronze_orders\")\n        .filter(\"status = 'COMPLETED'\")\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Reading non-append sources with read_stream causes runtime failures because streaming tables cannot reconcile historical record mutations."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you use Streaming Tables instead of Materialized Views?",
+                  "a": "Use Streaming Tables for append-only streaming ingestion; use Materialized Views when logic involves joins and stateful aggregations."
+                },
+                {
+                  "q": "How do expectations differ from standard SQL WHERE filters?",
+                  "a": "Expectations record data quality metrics directly into the pipeline event log rather than silently discarding records without metrics."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Fine-Grained Governance in Unity Catalog",
+          "short": "Unity Catalog Security",
+          "keywords": "row filters, column masks, grants",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Fine-Grained Governance in Unity Catalog"
+            },
+            {
+              "type": "text",
+              "text": "Unity Catalog enforces access control across the lakehouse. Beyond object grants on catalogs and schemas, it delivers granular row-level and column-level security using user-defined functions without requiring separate duplicated tables."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Row Filters",
+                  "text": "SQL functions returning boolean values that hide rows at query time using session context like is_account_group_member."
+                },
+                {
+                  "label": "Column Masks",
+                  "text": "Functions that redact or mask sensitive fields dynamically depending on the querying identity privileges."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Security Control",
+                "Target Scope",
+                "Runtime Evaluation"
+              ],
+              "rows": [
+                [
+                  "Row Filter",
+                  "Row records",
+                  "Evaluates boolean predicate"
+                ],
+                [
+                  "Column Mask",
+                  "Column values",
+                  "Modifies returned projection"
+                ],
+                [
+                  "Object Grant",
+                  "Container/Table",
+                  "Verifies catalog ACL privileges"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE FUNCTION mask_email(val STRING)\nRETURNS STRING\nRETURN IF(is_account_group_member('pii_team'),\n          val,\n          'REDACTED');\n\nALTER TABLE customers ALTER COLUMN email\nSET MASK mask_email;"
+            },
+            {
+              "type": "callout",
+              "label": "Security Risk",
+              "text": "Row filters and column masks do not apply to table owners or metastore admins; always test security rules with non-admin accounts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do dynamic column masks prevent data duplication?",
+                  "a": "They transform data on read execution based on session identity, eliminating the need to maintain scrubbed duplicate tables."
+                },
+                {
+                  "q": "What privileges are needed to query a secured table?",
+                  "a": "Users need USE CATALOG on the catalog, USE SCHEMA on the parent schema, and SELECT on the target table."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Databricks Jobs and Task Orchestration",
+          "short": "Databricks Workflows",
+          "keywords": "jobs, dags, alerts, repair runs",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Databricks Jobs and Task Orchestration"
+            },
+            {
+              "type": "text",
+              "text": "Databricks Workflows orchestrates production pipelines using multi-task Jobs. Tasks execute notebooks, scripts, pipelines, or SQL queries arranged as directed acyclic graphs with automated dependency resolution and error recovery."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Task Values",
+                  "text": "Pass dynamic parameters between dependent tasks using the taskValues API without writing to storage."
+                },
+                {
+                  "label": "Repair and Run",
+                  "text": "Re-execute only failed tasks and downstream dependencies, saving compute costs on failed pipeline runs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Mechanism",
+                "Operational Value"
+              ],
+              "rows": [
+                [
+                  "Repair Run",
+                  "Partial replay",
+                  "Skips successful tasks"
+                ],
+                [
+                  "Job Clusters",
+                  "Ephemeral VM provisioning",
+                  "Lowers DBU consumption rate"
+                ],
+                [
+                  "System Alerts",
+                  "Webhook and email hooks",
+                  "Identifies SLA violations"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "resources:\n  jobs:\n    daily_etl:\n      name: daily_ingest\n      tasks:\n        - task_key: run_etl\n          job_cluster_key: worker_pool\n          notebook_task:\n            notebook_path: /jobs/etl"
+            },
+            {
+              "type": "callout",
+              "label": "Cost Optimization",
+              "text": "Always execute production jobs on ephemeral Job Clusters or Serverless Compute to avoid the higher billing tier of All-Purpose clusters."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the key benefit of a Repair Run?",
+                  "a": "It re-executes only failed and downstream tasks while keeping outputs of successful tasks, cutting recovery time and compute usage."
+                },
+                {
+                  "q": "How do dynamic task values differ from job parameters?",
+                  "a": "Parameters are static inputs provided at launch, while task values are computed dynamically by upstream tasks during execution."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Performance tuning, compute optimization, and cost controls",
+      "milestone": "Diagnose query bottlenecks and optimize production run costs",
+      "sections": [
+        {
+          "title": "Delta Performance and Liquid Clustering",
+          "short": "Liquid Clustering",
+          "keywords": "z-order, clustering, vacuum, optimize",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Liquid Clustering replaces partitioning and Z-Order with flexible data layout optimization. Z-Order requires rewriting entire partitions during compaction. Liquid Clustering clusters new data incrementally and allows changing clustering keys without rewriting historic files."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Dynamic Keys",
+                  "text": "Cluster keys can be modified with ALTER TABLE without restructuring the table directory hierarchy."
+                },
+                {
+                  "label": "Incremental Runs",
+                  "text": "OPTIMIZE clusters only newly added files, lowering compute time compared to full-table Z-Order."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Z-Order",
+                "Liquid Clustering"
+              ],
+              "rows": [
+                [
+                  "Key Updates",
+                  "Full rewrite needed",
+                  "Instant metadata change"
+                ],
+                [
+                  "Write Amplification",
+                  "High on small batches",
+                  "Low and incremental"
+                ],
+                [
+                  "Partition Pruning",
+                  "Static folder hierarchy",
+                  "Dynamic file-level skips"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "sql",
+              "code": "CREATE TABLE sales_events (\n  customer_id STRING,\n  event_time TIMESTAMP,\n  amount DECIMAL(10,2)\n)\nUSING DELTA\nCLUSTER BY (customer_id, event_time);\n\nOPTIMIZE sales_events;"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running VACUUM with zero retention breaks active concurrent readers that rely on earlier Delta snapshots."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why choose Liquid Clustering over traditional partitioning?",
+                  "a": "It eliminates partition skew, avoids small-file proliferation, and lets you change clustering keys without rewriting data."
+                },
+                {
+                  "q": "How does VACUUM interact with OPTIMIZE operations?",
+                  "a": "OPTIMIZE creates compacted files; VACUUM permanently deletes the superseded source files once retention expires."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Spark Engine Internals and Photon Execution",
+          "short": "Photon Engine Internals",
+          "keywords": "photon, vectorization, shuffle, skew",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Photon is a vectorized native query engine written in C++ that replaces JVM Tungsten execution. It executes columnar operations directly in CPU cache using SIMD instructions. Photon accelerates scans, hash joins, and aggregations, while Spark Catalyst handles query planning."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Vectorized SIMD",
+                  "text": "Processes data in contiguous CPU register arrays, avoiding JVM garbage collection and instruction cache misses."
+                },
+                {
+                  "label": "Adaptive Execution",
+                  "text": "AQE dynamically coalesces shuffle partitions and mitigates data skew by splitting skewed partitions at runtime."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "JVM Tungsten",
+                "Photon Engine"
+              ],
+              "rows": [
+                [
+                  "Language",
+                  "Java and Scala bytecode",
+                  "Native optimized C++"
+                ],
+                [
+                  "Memory Model",
+                  "JVM heap and off-heap",
+                  "Strict native off-heap"
+                ],
+                [
+                  "Optimal Workload",
+                  "Custom Scala UDFs and RDDs",
+                  "SQL and DataFrame math"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "spark.conf.set(\n    \"spark.sql.adaptive.enabled\",\n    \"true\"\n)\nspark.conf.set(\n    \"spark.sql.adaptive.skewJoin.enabled\",\n    \"true\"\n)\nspark.conf.set(\n    \"spark.databricks.photon.enabled\",\n    \"true\"\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Pitfall",
+              "text": "Photon cannot accelerate arbitrary Python user-defined functions because execution must serialize rows back into Python runtime processes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does AQE mitigate shuffle partition skew?",
+                  "a": "AQE inspects runtime shuffle statistics and splits skewed partitions into smaller slices read in parallel."
+                },
+                {
+                  "q": "What queries gain the least performance boost from Photon?",
+                  "a": "Workloads dominated by non-vectorized Python UDFs, complex custom RDD operations, or external network I/O bottlenecks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Change Data Capture with Delta Live Tables",
+          "short": "Delta Change Data Capture",
+          "keywords": "scd type 2, apply changes, merge",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Delta Live Tables provides the APPLY CHANGES API to streamline change data capture into Lakehouse tables. Developers declare primary keys, sequencing logic, and SCD Type 1 or Type 2 tracking, replacing fragile manual MERGE statements while automatically handling out-of-order event streams."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Out of Order Handling",
+                  "text": "The sequence_by argument uses timestamps or monotonic IDs to reject obsolete updates arriving after newer events."
+                },
+                {
+                  "label": "Type 2 Dimensioning",
+                  "text": "stored_as_scd_type=2 generates valid_from, valid_to, and is_current tracking fields automatically."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Dimension Strategy",
+                "SCD Type 1",
+                "SCD Type 2"
+              ],
+              "rows": [
+                [
+                  "Data Retention",
+                  "Overwrites in place",
+                  "Appends version records"
+                ],
+                [
+                  "Row Multiplicity",
+                  "One row per primary key",
+                  "Multiple rows over time"
+                ],
+                [
+                  "Query Target",
+                  "Latest state queries",
+                  "Historical point-in-time"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import dlt\n\ndlt.apply_changes(\n    target=\"dim_customers\",\n    source=\"customers_cdc_clean\",\n    keys=[\"customer_id\"],\n    sequence_by=\"event_timestamp\",\n    stored_as_scd_type=\"2\"\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Sequence Key Rule",
+              "text": "The sequence_by column must be strictly increasing. Duplicate sequence numbers for a key cause non-deterministic updates during compaction."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use APPLY CHANGES INTO instead of manual MERGE queries?",
+                  "a": "It prevents race conditions, handles out-of-order data, and automatically generates valid_to and is_current columns."
+                },
+                {
+                  "q": "What happens when a delete record arrives in DLT CDC?",
+                  "a": "DLT sets the valid_to timestamp in SCD Type 2 to close the record, or physically deletes the row in SCD Type 1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Compute Sizing and Cluster Cost Control",
+          "short": "Cluster Cost Control",
+          "keywords": "spot instances, autoscaling, dbu",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Databricks costs combine Databricks Units (DBU) and cloud VM fees. Controlling spend requires matching cluster lifecycles to workload profiles, eliminating idle all-purpose compute, and establishing strict autoscaling limits for batch jobs."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Job Clusters",
+                  "text": "Run batch pipelines on isolated job compute to avoid paying higher interactive DBU rates."
+                },
+                {
+                  "label": "Spot Workers",
+                  "text": "Allocate spot instances for workers and on-demand instances for the driver to survive node preemption."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Attribute",
+                "Job Compute",
+                "All-Purpose"
+              ],
+              "rows": [
+                [
+                  "DBU Cost",
+                  "Standard base rate",
+                  "Roughly 2x job rate"
+                ],
+                [
+                  "Lifecycle",
+                  "Shuts down when done",
+                  "Relies on idle timeouts"
+                ],
+                [
+                  "Workload",
+                  "Production pipelines",
+                  "Interactive notebooks"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "json",
+              "code": "{\n  \"cluster_name\": \"prod_batch_etl\",\n  \"node_type_id\": \"i3.xlarge\",\n  \"driver_node_type_id\": \"m5.xlarge\",\n  \"autoscale\": {\n    \"min_workers\": 2,\n    \"max_workers\": 8\n  },\n  \"spark_conf\": {\n    \"spark.sql.shuffle.partitions\": \"auto\"\n  }\n}"
+            },
+            {
+              "type": "callout",
+              "label": "Cost Anti-Pattern",
+              "text": "Allowing all-purpose development clusters to stay running without auto-termination creates huge unmonitored DBU expenses."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why must driver nodes run on on-demand instances?",
+                  "a": "Spot reclamation of a driver destroys the SparkContext, failing the job, while lost spot workers can be replaced."
+                },
+                {
+                  "q": "When is autoscaling inefficient for batch ETL?",
+                  "a": "Autoscaling adds spin-up latency; steady, predictable pipelines run faster and cheaper on fixed-size clusters."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production CI/CD with Asset Bundles",
+          "short": "Databricks Asset Bundles",
+          "keywords": "dab, gitops, cli, environments",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Databricks Asset Bundles (DAB) provide Infrastructure as Code for the lakehouse. Bundles define jobs, pipelines, and resources in declarative YAML. Engineers track bundles in Git, validate resources locally, and deploy across dev, staging, and prod via the CLI."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Target Overrides",
+                  "text": "Targets define environment-specific variables, compute settings, and catalogs without duplicate asset code."
+                },
+                {
+                  "label": "Local Validation",
+                  "text": "The validate command verifies resource schemas and references before deploying changes to remote workspaces."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Aspect",
+                "Asset Bundles",
+                "Legacy API Scripts"
+              ],
+              "rows": [
+                [
+                  "Definition",
+                  "Declarative YAML",
+                  "Imperative REST calls"
+                ],
+                [
+                  "Environments",
+                  "Native target separation",
+                  "Custom parsing logic"
+                ],
+                [
+                  "Validation",
+                  "Local schema verification",
+                  "Runtime failure on deploy"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "bundle:\n  name: telemetry_pipeline\ntargets:\n  dev:\n    mode: development\n    default: true\n  prod:\n    mode: production\n    workspace:\n      host: https://prod-ws.cloud"
+            },
+            {
+              "type": "callout",
+              "label": "Identity Best Practice",
+              "text": "Deploy production bundles using service principals rather than individual user identities to guarantee continuous pipeline ownership."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does dev mode protect production workflows during development?",
+                  "a": "Dev mode prepends user prefixes to resource names and pauses scheduled triggers to prevent accidental execution."
+                },
+                {
+                  "q": "What is the primary role of databricks bundle validate?",
+                  "a": "It verifies YAML syntax, variable replacements, and workspace resource definitions before any deployment occurs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Databricks Lakehouse Guide",
+  "slug": "databricks-lakehouse",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Medallion Architecture Batch Ingestion",
+      "level": "Beginner",
+      "build": "Ingest raw JSON into Delta bronze, clean records into silver, and compute aggregate metrics in gold tables.",
+      "skills": "PySpark, Delta Lake, ACID transactions, data modeling, medallion architecture"
+    },
+    {
+      "name": "Unity Catalog Governance Framework",
+      "level": "Beginner",
+      "build": "Configure a 3-level namespace with catalogs, schemas, tables, and grant fine-grained column row permissions.",
+      "skills": "Unity Catalog, SQL grants, row-level security, column masking, audit logs"
+    },
+    {
+      "name": "Delta Live Tables Streaming Pipeline",
+      "level": "Intermediate",
+      "build": "Build an end-to-end declarative pipeline using DLT expectations for data quality validation and CDC upserts.",
+      "skills": "Delta Live Tables, streaming tables, materialized views, expectations"
+    },
+    {
+      "name": "Databricks Workflows CDC Pipeline",
+      "level": "Intermediate",
+      "build": "Orchestrate multi-task Databricks Workflows executing MERGE INTO operations with error retry handling.",
+      "skills": "Databricks Jobs, task orchestration, Delta MERGE, CDC, idempotent pipelines"
+    },
+    {
+      "name": "Lakehouse Performance Optimizer",
+      "level": "Advanced",
+      "build": "Benchmark and tune clusters using Liquid Clustering, predictive I/O, file pruning, and Photon engine.",
+      "skills": "Liquid clustering, OPTIMIZE, VACUUM, Photon engine, cost management"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Optimize and Vacuum Delta Tables",
+      "lang": "sql",
+      "code": "OPTIMIZE main.silver.events\nWHERE event_date >= current_date() - INTERVAL 7 DAYS\nZORDER BY (user_id, event_type);\nSET spark.databricks.delta.vacuum.parallelDelete.enabled = true;\nVACUUM main.silver.events RETAIN 168 HOURS;"
+    },
+    {
+      "heading": "Liquid Clustering Table Definition",
+      "lang": "sql",
+      "code": "CREATE TABLE main.silver.transactions (\n  tx_id STRING, user_id STRING, amount DECIMAL(10,2)\n) USING DELTA\nCLUSTER BY (user_id);\nOPTIMIZE main.silver.transactions;"
+    },
+    {
+      "heading": "Delta Live Tables with Expectations",
+      "lang": "python",
+      "code": "import dlt\nfrom pyspark.sql.functions import col\n@dlt.table\n@dlt.expect_or_drop(\"valid_id\", \"user_id IS NOT NULL\")\ndef silver_users():\n    return dlt.read_stream(\"bronze_users\").filter(col(\"active\"))"
+    },
+    {
+      "heading": "Unity Catalog Dynamic Data Masking",
+      "lang": "sql",
+      "code": "CREATE FUNCTION main.default.mask_email(email STRING)\nRETURN IF(is_account_group_member('auditors'), email, 'REDACTED');\nALTER TABLE main.silver.customers\nALTER COLUMN email\nSET MASK main.default.mask_email;"
+    },
+    {
+      "heading": "Idempotent CDC Upsert with Merge",
+      "lang": "sql",
+      "code": "MERGE INTO main.silver.accounts AS target\nUSING staging_updates AS source\nON target.account_id = source.account_id\nWHEN MATCHED AND source.is_deleted = true THEN DELETE\nWHEN MATCHED THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *;"
+    }
+  ]
+}

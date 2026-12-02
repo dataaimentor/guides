@@ -3,5 +3,10 @@
     "slug": "apache-spark",
     "archetype": "editorial_left",
     "palette": "teal_coral"
+  },
+  {
+    "slug": "databricks-lakehouse",
+    "archetype": "centered_hero",
+    "palette": "purple_night"
   }
 ]

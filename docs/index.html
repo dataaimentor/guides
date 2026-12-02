@@ -77,19 +77,19 @@
     </div>
     <div class="hero-card">
       <span class="hero-badge" id="heroBadge">⚡ LATEST RELEASE · 20 HIGH-YIELD PAGES</span>
-      <h1 class="hero-title" id="heroTitle">Apache Spark and PySpark</h1>
+      <h1 class="hero-title" id="heroTitle">Databricks Lakehouse Guide</h1>
       <p class="hero-desc">Includes production architecture diagrams, clean Python implementations &amp; best practices.</p>
       <a href="./latest.pdf" download class="btn-main" id="heroDownload">📥 Download 20-Page PDF</a>
       <a href="./latest.pdf" target="_blank" class="btn-secondary" id="heroPreview">👁️ Preview Online in Browser</a>
     </div>
-    <div class="section-title" id="vaultHeading">All Study Guides (11)</div>
-    <div class="guides-list" id="guidesList"><div class="guide-item" data-kw="roadmap" data-slug="apache-spark">
+    <div class="section-title" id="vaultHeading">All Study Guides (12)</div>
+    <div class="guides-list" id="guidesList"><div class="guide-item" data-kw="data" data-slug="databricks-lakehouse">
           <div class="guide-meta">
-            <span class="guide-badge">20 PAGES · #ROADMAP</span>
-            <h3 class="guide-name">Apache Spark and PySpark</h3>
+            <span class="guide-badge">20 PAGES · #DATA</span>
+            <h3 class="guide-name">Databricks Lakehouse Guide</h3>
             <span class="guide-size">3.7 MB · Full Architecture &amp; Code</span>
           </div>
-          <a href="./guide-2026-12-02-apache-spark.pdf" download class="btn-download-sm">Download ↓</a>
+          <a href="./guide-2026-12-02-databricks-lakehouse.pdf" download class="btn-download-sm">Download ↓</a>
         </div>
 <div class="guide-item" data-kw="data" data-slug="python-data">
           <div class="guide-meta">
@@ -98,6 +98,14 @@
             <span class="guide-size">3.6 MB · Full Architecture &amp; Code</span>
           </div>
           <a href="./guide-2026-12-02-python-data.pdf" download class="btn-download-sm">Download ↓</a>
+        </div>
+<div class="guide-item" data-kw="roadmap" data-slug="apache-spark">
+          <div class="guide-meta">
+            <span class="guide-badge">20 PAGES · #ROADMAP</span>
+            <h3 class="guide-name">Apache Spark and PySpark</h3>
+            <span class="guide-size">3.7 MB · Full Architecture &amp; Code</span>
+          </div>
+          <a href="./guide-2026-12-02-apache-spark.pdf" download class="btn-download-sm">Download ↓</a>
         </div>
 <div class="guide-item" data-kw="sql" data-slug="sql">
           <div class="guide-meta">
@@ -179,7 +187,7 @@
     const q = new URLSearchParams(window.location.search).get('guide');
     if (q) {
       const kw = q.toLowerCase().trim();
-      const guides = [{"tag": "guide-2026-12-02-apache-spark", "slug": "apache-spark", "keyword": "roadmap", "title": "Apache Spark and PySpark", "size_mb": "3.7 MB"}, {"tag": "guide-2026-12-02-python-data", "slug": "python-data", "keyword": "data", "title": "Python for Data Engineers", "size_mb": "3.6 MB"}, {"tag": "guide-2026-12-01-sql", "slug": "sql", "keyword": "sql", "title": "SQL for Data Engineers", "size_mb": "3.7 MB"}, {"tag": "guide-2026-12-01-data-preparation", "slug": "data-preparation", "keyword": "data", "title": "Data Preparation Playbook", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-30-mcp-tools", "slug": "mcp-tools", "keyword": "tools", "title": "MCP and Agent Tools Guide", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-30-data-modelling", "slug": "data-modelling", "keyword": "data", "title": "Data Modelling Masterclass", "size_mb": "3.6 MB"}, {"tag": "guide-2026-11-30-data-engineering", "slug": "data-engineering", "keyword": "data", "title": "Data Engineering Roadmap", "size_mb": "3.8 MB"}, {"tag": "guide-2026-11-29-generative-ai-llm", "slug": "generative-ai-llm", "keyword": "ai", "title": "Generative AI and LLM Engineering", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-29-ai-engineering", "slug": "ai-engineering", "keyword": "roadmap", "title": "AI Engineering Roadmap", "size_mb": "3.6 MB"}, {"tag": "guide-2026-11-29-ai-data-engineering", "slug": "ai-data-engineering", "keyword": "data", "title": "AI Data Engineering Roadmap", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-29-agentic-ai", "slug": "agentic-ai", "keyword": "agent", "title": "Agentic AI Roadmap", "size_mb": "3.6 MB"}];
+      const guides = [{"tag": "guide-2026-12-02-databricks-lakehouse", "slug": "databricks-lakehouse", "keyword": "data", "title": "Databricks Lakehouse Guide", "size_mb": "3.7 MB"}, {"tag": "guide-2026-12-02-python-data", "slug": "python-data", "keyword": "data", "title": "Python for Data Engineers", "size_mb": "3.6 MB"}, {"tag": "guide-2026-12-02-apache-spark", "slug": "apache-spark", "keyword": "roadmap", "title": "Apache Spark and PySpark", "size_mb": "3.7 MB"}, {"tag": "guide-2026-12-01-sql", "slug": "sql", "keyword": "sql", "title": "SQL for Data Engineers", "size_mb": "3.7 MB"}, {"tag": "guide-2026-12-01-data-preparation", "slug": "data-preparation", "keyword": "data", "title": "Data Preparation Playbook", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-30-mcp-tools", "slug": "mcp-tools", "keyword": "tools", "title": "MCP and Agent Tools Guide", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-30-data-modelling", "slug": "data-modelling", "keyword": "data", "title": "Data Modelling Masterclass", "size_mb": "3.6 MB"}, {"tag": "guide-2026-11-30-data-engineering", "slug": "data-engineering", "keyword": "data", "title": "Data Engineering Roadmap", "size_mb": "3.8 MB"}, {"tag": "guide-2026-11-29-generative-ai-llm", "slug": "generative-ai-llm", "keyword": "ai", "title": "Generative AI and LLM Engineering", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-29-ai-engineering", "slug": "ai-engineering", "keyword": "roadmap", "title": "AI Engineering Roadmap", "size_mb": "3.6 MB"}, {"tag": "guide-2026-11-29-ai-data-engineering", "slug": "ai-data-engineering", "keyword": "data", "title": "AI Data Engineering Roadmap", "size_mb": "3.7 MB"}, {"tag": "guide-2026-11-29-agentic-ai", "slug": "agentic-ai", "keyword": "agent", "title": "Agentic AI Roadmap", "size_mb": "3.6 MB"}];
       const match = guides.find(g => g.keyword === kw || g.slug === kw);
       if (match) {
         document.getElementById('heroBadge').textContent = '📥 REQUESTED PDF · 20 PAGES';

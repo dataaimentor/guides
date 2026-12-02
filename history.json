@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 11,
+  "next_topic_index": 12,
   "posted": [
     {
       "date": "2026-11-29",
@@ -55,6 +55,11 @@
       "date": "2026-12-02",
       "slug": "apache-spark",
       "tag": "guide-2026-12-02-apache-spark"
+    },
+    {
+      "date": "2026-12-02",
+      "slug": "databricks-lakehouse",
+      "tag": "guide-2026-12-02-databricks-lakehouse"
     }
   ]
 }
