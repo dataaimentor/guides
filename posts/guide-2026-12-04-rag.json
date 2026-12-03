@@ -1,0 +1,1169 @@
+{
+  "tagline": "Build and scale enterprise retrieval augmented generation",
+  "description": "Master end-to-end RAG architecture from document ingestion and hybrid retrieval to reranking, hallucination mitigation, and robust production telemetry.",
+  "key_terms": [
+    [
+      "Chunking",
+      "Splitting source documents into smaller semantic units"
+    ],
+    [
+      "Embedding",
+      "Vector representation capturing semantic meaning of text"
+    ],
+    [
+      "Hybrid Search",
+      "Combining sparse keyword queries with dense vector search"
+    ],
+    [
+      "Reranking",
+      "Rescoring initial search results using a cross-encoder"
+    ],
+    [
+      "Grounding",
+      "Anchoring model outputs strictly to retrieved context"
+    ],
+    [
+      "Faithfulness",
+      "Evaluation metric measuring alignment with reference data"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Proficiency in Python and basic understanding of REST APIs",
+      "Familiarity with foundational machine learning and NLP concepts"
+    ],
+    "outcomes": [
+      "Design optimized chunking and ingestion pipelines for complex data",
+      "Implement hybrid vector and keyword search with cross-encoder rerankers",
+      "Evaluate retrieval accuracy and model grounding using automated frameworks",
+      "Deploy scalable RAG infrastructure with caching and telemetry"
+    ],
+    "how_to": [
+      "Implement code exercises locally using vector databases and Python",
+      "Benchmark retrieval metrics across diverse document types and queries",
+      "Analyze failure modes and iteratively refine retrieval strategies"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core retrieval mechanics and vector database setup",
+      "milestone": "Build a working RAG prototype using simple vector search",
+      "sections": [
+        {
+          "title": "Introduction to Retrieval Systems",
+          "short": "RAG Architecture",
+          "keywords": "architecture, context window, prompts",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Core Retrieval Architecture"
+            },
+            {
+              "type": "text",
+              "text": "Retrieval-Augmented Generation (RAG) grounds language models on external knowledge bases. Rather than relying on parametric weights, the system fetches relevant document segments via search and injects them into the prompt context at inference time."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Knowledge cutoffs",
+                  "text": "Models hallucinate on domain facts absent from pretraining data."
+                },
+                {
+                  "label": "Context budget",
+                  "text": "Excessive context dilutes attention and increases query cost."
+                },
+                {
+                  "label": "Decoupled updates",
+                  "text": "Databases update immediately without fine-tuning weights."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Knowledge Freshness",
+                "Compute Cost"
+              ],
+              "rows": [
+                [
+                  "Prompt Stuffing",
+                  "Real-time",
+                  "High per request"
+                ],
+                [
+                  "Fine-Tuning",
+                  "Static at training",
+                  "High upfront"
+                ],
+                [
+                  "Standard RAG",
+                  "Real-time",
+                  "Moderate per query"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def build_rag_prompt(query: str, docs: list[str]) -> str:\n    context = \"\\n---\\n\".join(docs)\n    return (\n        \"Context information:\\n\"\n        f\"{context}\\n\\n\"\n        f\"User Query: {query}\\n\"\n        \"Answer strictly using the provided context.\"\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Enforce strict fallback instructions directing the model to state when context lacks sufficient evidence."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why choose RAG over fine-tuning for dynamic data?",
+                  "a": "Fine-tuning bakes static facts into weights, while RAG fetches real-time updates at query time without expensive retraining."
+                },
+                {
+                  "q": "What is the lost in the middle phenomenon?",
+                  "a": "Models attend to information at the start or end of context more reliably than facts placed in the middle."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Document Ingestion and Parsing",
+          "short": "Data Ingestion",
+          "keywords": "pdf parsing, markdown, clean text",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Ingestion and Parsing Pipelines"
+            },
+            {
+              "type": "text",
+              "text": "Raw enterprise files like PDFs and HTML must become clean text. Parsing removes layout artifacts, extracts tables, and preserves reading order so embeddings receive coherent content."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Layout extraction",
+                  "text": "Multi-column docs need bounding boxes to avoid horizontal cross-reading."
+                },
+                {
+                  "label": "Table structure",
+                  "text": "Convert tables into Markdown or HTML to preserve row-column ties."
+                },
+                {
+                  "label": "Artifact removal",
+                  "text": "Strip headers, footers, and page numbers to eliminate token noise."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Parsing Method",
+                "Primary Risk"
+              ],
+              "rows": [
+                [
+                  "Scanned PDF",
+                  "OCR and layout models",
+                  "High character error rate"
+                ],
+                [
+                  "Native PDF",
+                  "DOM stream extraction",
+                  "Scrambled column order"
+                ],
+                [
+                  "HTML Pages",
+                  "DOM pruning and tags",
+                  "Boilerplate injection"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from pypdf import PdfReader\n\ndef extract_clean_text(pdf_path: str) -> list[str]:\n    reader = PdfReader(pdf_path)\n    cleaned_pages = []\n    for page in reader.pages:\n        raw_text = page.extract_text() or \"\"\n        cleaned_pages.append(\" \".join(raw_text.split()))\n    return cleaned_pages"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using naive line-by-line extractors on multi-column layouts merges adjacent columns horizontally, permanently garbling the semantic text flow."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why convert extracted tables into Markdown syntax?",
+                  "a": "Markdown explicitly encodes row and column boundaries, allowing models to interpret structured numerical relationships."
+                },
+                {
+                  "q": "What causes text extraction failures in native PDFs?",
+                  "a": "Non-standard font encodings and disorderly PDF content streams can output gibberish despite visible text."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Chunking Strategies and Trade-offs",
+          "short": "Text Chunking",
+          "keywords": "fixed size, semantic split, overlap",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Text Chunking and Segmentation"
+            },
+            {
+              "type": "text",
+              "text": "Chunking divides documents into discrete passages for vector retrieval. Chunk size balances search precision with context depth. Segment overlap preserves boundary continuity, ensuring facts split across adjacent windows retain necessary meaning."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Fixed token split",
+                  "text": "Slices text at fixed intervals; fast but severs sentences mid-thought."
+                },
+                {
+                  "label": "Recursive split",
+                  "text": "Splits by paragraphs, then sentences, preserving natural grammar."
+                },
+                {
+                  "label": "Semantic split",
+                  "text": "Measures embedding distance across sentences to place semantic splits."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Size",
+                "Best Use Case"
+              ],
+              "rows": [
+                [
+                  "Small",
+                  "128-256 tokens",
+                  "Specific fact retrieval"
+                ],
+                [
+                  "Medium",
+                  "512-1024 tokens",
+                  "General document synthesis"
+                ],
+                [
+                  "Parent-Child",
+                  "Hierarchical",
+                  "Precise search, full context"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def sliding_chunk(\n    tokens: list[str], chunk_size: int, overlap: int\n) -> list[list[str]]:\n    step = chunk_size - overlap\n    return [\n        tokens[i : i + chunk_size]\n        for i in range(0, len(tokens), step)\n        if tokens[i : i + chunk_size]\n    ]"
+            },
+            {
+              "type": "callout",
+              "label": "Rule of Thumb",
+              "text": "Set chunk overlap between 10% and 20% of total chunk size. Less than 10% risks contextual loss, while over 20% causes vector index bloat."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is fixed-character chunking bad for technical text?",
+                  "a": "It splits words and code expressions mid-character, corrupting syntactic meaning and degrading embedding vectors."
+                },
+                {
+                  "q": "How does parent-child chunking improve RAG performance?",
+                  "a": "It indexes small child chunks for granular vector matching, but supplies the larger parent block to the model for context."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vector Embeddings and Indexes",
+          "short": "Vector Storage",
+          "keywords": "embeddings, cosine similarity, index",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Vector Spaces and Index Structures"
+            },
+            {
+              "type": "text",
+              "text": "Vector embeddings transform text into dense numeric vectors where semantic similarity is measured geometrically. Approximate nearest neighbor (ANN) indexes accelerate vector searches over large datasets, trading slight recall loss for sub-millisecond query latency."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Cosine similarity",
+                  "text": "Evaluates angle between vectors, ignoring magnitude differences."
+                },
+                {
+                  "label": "Dot product",
+                  "text": "Measures angle and magnitude; equals cosine when normalized."
+                },
+                {
+                  "label": "HNSW graphs",
+                  "text": "Navigable small-world graphs providing logarithmic search times."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Index Type",
+                "Search Latency",
+                "Memory Overhead"
+              ],
+              "rows": [
+                [
+                  "Flat Index",
+                  "O(N) exhaustive",
+                  "Zero overhead"
+                ],
+                [
+                  "IVF Index",
+                  "O(sqrt N) clustered",
+                  "Low centroid table"
+                ],
+                [
+                  "HNSW Graph",
+                  "O(log N) traversal",
+                  "High link storage"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import numpy as np\n\ndef cosine_similarity(v1: np.ndarray, v2: np.ndarray) -> float:\n    dot_product = np.dot(v1, v2)\n    norms = np.linalg.norm(v1) * np.linalg.norm(v2)\n    if norms == 0.0:\n        return 0.0\n    return float(dot_product / norms)"
+            },
+            {
+              "type": "callout",
+              "label": "Production Warning",
+              "text": "Always use the identical embedding model and dimension for both query and stored documents. Mismatched models generate incompatible vector geometries."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When is dot product identical to cosine similarity?",
+                  "a": "Dot product equals cosine similarity when both embedding vectors are normalized to unit length of 1.0."
+                },
+                {
+                  "q": "What trade-off does HNSW parameter M govern?",
+                  "a": "A higher M increases graph connectivity and retrieval recall, but increases memory usage and index build times."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Advanced retrieval techniques and precision reranking",
+      "milestone": "Deploy hybrid search pipelines with cross-encoder rerankers",
+      "sections": [
+        {
+          "title": "Hybrid Search with Sparse and Dense Retrieval",
+          "short": "Hybrid Retrieval",
+          "keywords": "bm25, dense vectors, reciprocal rank",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Hybrid search combines sparse lexical search with dense vector embeddings to maximize retrieval recall. While dense models capture conceptual intent, sparse engines excel at exact token matches, specialized terminology, serial numbers, and rare entities that dense embeddings frequently dilute."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Sparse Retrieval",
+                  "text": "Calculates term frequencies to guarantee exact keyword matches on unique identifiers."
+                },
+                {
+                  "label": "Dense Retrieval",
+                  "text": "Embeds semantic intent into continuous vectors for conceptual similarity."
+                },
+                {
+                  "label": "Rank Fusion",
+                  "text": "Merges disparate rankings with Reciprocal Rank Fusion or weighted convex combinations."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Primary Strength",
+                "Common Failure Mode"
+              ],
+              "rows": [
+                [
+                  "BM25",
+                  "Exact keyword precision",
+                  "Vocabulary mismatch"
+                ],
+                [
+                  "Dense",
+                  "Semantic understanding",
+                  "Rare technical tokens"
+                ],
+                [
+                  "Hybrid",
+                  "Balances recall and type",
+                  "Added query latency"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def rrf(dense_ids, sparse_ids, k=60):\n    scores = {}\n    for r, doc in enumerate(dense_ids):\n        scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + r + 1)\n    for r, doc in enumerate(sparse_ids):\n        scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + r + 1)\n    return sorted(scores, key=scores.get, reverse=True)"
+            },
+            {
+              "type": "callout",
+              "label": "Score Calibration",
+              "text": "Linear score fusion requires complex normalization across scales. Reciprocal Rank Fusion bypasses calibration by using ordinal positions."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does dense retrieval fail on part numbers or error codes?",
+                  "a": "Vector embeddings compress inputs into shared semantic spaces, smoothing away distinct character sequences needed for exact matching."
+                },
+                {
+                  "q": "What is the primary function of parameter k in RRF?",
+                  "a": "Parameter k dampens top-rank bias, preventing single high-scoring outliers from overwhelming results from the other retrieval list."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cross-Encoder Reranking Techniques",
+          "short": "Result Reranking",
+          "keywords": "cross encoders, reranking, precision",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Cross-encoders evaluate query-document pairs jointly within a single transformer pass with full self-attention. While bi-encoders quickly retrieve candidates from vector indexes, cross-encoders serve as precision rerankers over top candidate pools to score relevance accurately."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Full Cross-Attention",
+                  "text": "Allows query tokens to interact with all document tokens directly."
+                },
+                {
+                  "label": "Two-Stage Pipeline",
+                  "text": "Pulls 50 candidates via vector search, reranking down to 5 chunks."
+                },
+                {
+                  "label": "Compute Overhead",
+                  "text": "Demands forward passes at query time, ruling out full corpus scans."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Compute Step",
+                "Latency"
+              ],
+              "rows": [
+                [
+                  "Bi-Encoder",
+                  "Offline index",
+                  "< 15 ms"
+                ],
+                [
+                  "Cross-Encoder",
+                  "Online per pair",
+                  "50-150 ms"
+                ],
+                [
+                  "ColBERT",
+                  "Hybrid token index",
+                  "20-40 ms"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sentence_transformers import CrossEncoder\n\nmodel = CrossEncoder(\"MODEL_NAME\")\npairs = [[query, doc] for doc in candidates]\nscores = model.predict(pairs)\nranked = [doc for doc, _ in sorted(zip(candidates, scores),\n          key=lambda x: x[1], reverse=True)]"
+            },
+            {
+              "type": "callout",
+              "label": "Latency Budget",
+              "text": "Limit reranking pools to 50 candidates. Larger candidate sets trigger tail latency spikes that violate real-time conversational SLAs."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are cross-encoders unsuitable for first-stage retrieval?",
+                  "a": "They require joint inference on every query-document pair, making full scans across large corpora computationally intractable."
+                },
+                {
+                  "q": "How does reranking improve context quality for the generator?",
+                  "a": "It pushes relevant passages to top ranks, raising precision at k and filtering distractors before prompt construction."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Query Transformation and Expansion",
+          "short": "Query Rewriting",
+          "keywords": "hyde, multi-query, decomposition",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Raw user queries are often brief, conversational, or vocabulary-mismatched with indexed passages. Query transformation rewrites, expands, or decomposes inputs into targeted search prompts, bridging the gap between user intent and corpus embeddings."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "HyDE Generation",
+                  "text": "Generates a pseudo-answer whose embedding aligns with corpus passages."
+                },
+                {
+                  "label": "Multi-Query Expansion",
+                  "text": "Generates paraphrased queries to bypass single-phrasing blind spots."
+                },
+                {
+                  "label": "Query Decomposition",
+                  "text": "Breaks complex questions into distinct sub-tasks run in parallel."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Mechanism",
+                "Best Use Case"
+              ],
+              "rows": [
+                [
+                  "HyDE",
+                  "Pseudo-answer vector",
+                  "Abstract queries"
+                ],
+                [
+                  "Multi-Query",
+                  "Paraphrased variants",
+                  "Synonym gaps"
+                ],
+                [
+                  "Decomposition",
+                  "Sub-question breakdown",
+                  "Multi-hop reasoning"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def split_query(client, query):\n    prompt = f\"Decompose into 3 search queries:\\n{query}\"\n    res = client.chat.completions.create(\n        model=\"MODEL_NAME\",\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n        temperature=0.0,\n    )\n    return res.choices[0].message.content.split(\"\\n\")"
+            },
+            {
+              "type": "callout",
+              "label": "Hallucination Risk",
+              "text": "HyDE can hallucinate facts that steer embeddings off-target. Avoid HyDE for precise numeric queries or strict code searches."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you use query decomposition instead of multi-query?",
+                  "a": "Use decomposition when questions require synthesizing independent facts across different documents."
+                },
+                {
+                  "q": "What is the main downside of LLM-driven query rewriting?",
+                  "a": "It adds an extra inference step, introducing 200 to 500 ms of latency before retrieval begins."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Context Compression and Selection",
+          "short": "Context Curation",
+          "keywords": "compression, prompt limits, tokens",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Stuffing raw retrieved passages into prompts wastes token budgets, raises cost, and triggers lost-in-the-middle degradation. Context compression selects salient sentences and reorders evidence so only high-signal tokens reach the generator."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Token Reduction",
+                  "text": "Prunes boilerplate to lower prompt fees and inference latency."
+                },
+                {
+                  "label": "Lost-in-the-Middle",
+                  "text": "Places key facts at prompt edges where attention is strongest."
+                },
+                {
+                  "label": "Extractive Pruning",
+                  "text": "Scores sentences to drop noise without generative LLM calls."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Compute Overhead",
+                "Primary Risk"
+              ],
+              "rows": [
+                [
+                  "Extractive",
+                  "Low (embeddings)",
+                  "Choppy syntax"
+                ],
+                [
+                  "Summarizer",
+                  "High (generation)",
+                  "Hallucination"
+                ],
+                [
+                  "Rerank & Cut",
+                  "Minimal (metadata)",
+                  "Dropped nuance"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def extract_salient(text, score_fn, min_score=0.7):\n    sentences = [s.strip() for s in text.split(\".\") if s.strip()]\n    scored = [(s, score_fn(s)) for s in sentences]\n    kept = [s for s, sc in scored if sc >= min_score]\n    return \". \".join(kept) + \".\" if kept else \"\""
+            },
+            {
+              "type": "callout",
+              "label": "Position Bias",
+              "text": "Models recall information at the start and end of prompts better than in the middle. Place highest-priority evidence at context boundaries."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What causes the lost-in-the-middle effect in long prompts?",
+                  "a": "Transformer attention degrades in the center of long sequences, prioritizing tokens located at prompt boundaries."
+                },
+                {
+                  "q": "Why choose extractive compression over LLM summarization?",
+                  "a": "Extractive pruning preserves exact source phrasing at minimal latency without introducing hallucinated claims."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Evaluation, grounding, and production scaling",
+      "milestone": "Operate resilient RAG systems with automated evaluation",
+      "sections": [
+        {
+          "title": "Automated RAG Evaluation Frameworks",
+          "short": "Evaluation Metrics",
+          "keywords": "faithfulness, answer relevance, hit",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Automated RAG Evaluation"
+            },
+            {
+              "type": "text",
+              "text": "Automated RAG evaluation scores retrieval precision and generation fidelity using model judges and heuristics. It isolates whether generation errors stem from missing source chunks or generative drift."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Faithfulness",
+                  "text": "Verifies that claims in the output map directly to retrieved context."
+                },
+                {
+                  "label": "Answer Relevancy",
+                  "text": "Ensures the generated reply directly resolves the user prompt."
+                },
+                {
+                  "label": "Hit Rate",
+                  "text": "Measures the fraction of queries where ground truth chunks appear in top-k."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric",
+                "Failure Mode",
+                "Remediation"
+              ],
+              "rows": [
+                [
+                  "Faithfulness",
+                  "Hallucinated facts",
+                  "Tighten system prompt"
+                ],
+                [
+                  "Context Recall",
+                  "Omitted evidence",
+                  "Increase k or chunk size"
+                ],
+                [
+                  "Answer Relevancy",
+                  "Evasive commentary",
+                  "Improve instruction tune"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from ragas import evaluate\nfrom ragas.metrics import faithfulness, answer_relevancy\n\nresults = evaluate(\n    dataset=eval_dataset,\n    metrics=[faithfulness, answer_relevancy],\n    raise_exceptions=False\n)\nprint(results.to_pandas().head())"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using LLM judges without human spot checks risks blind spots from judge verbosity bias and token position bias."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the primary difference between faithfulness and answer relevancy?",
+                  "a": "Faithfulness measures whether generated claims match retrieved context, whereas answer relevancy measures query match."
+                },
+                {
+                  "q": "How does context recall differ from hit rate?",
+                  "a": "Hit rate checks if any reference chunk was found, while recall measures the share of total facts retrieved."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Grounding and Hallucination Mitigation",
+          "short": "Output Grounding",
+          "keywords": "citations, guardrails, hallucinations",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Grounding and Hallucination Mitigation"
+            },
+            {
+              "type": "text",
+              "text": "Grounding forces model responses to rely strictly on verified context. Mitigation prevents fabrications and misattributions through constrained prompting, citation enforcement, and output guardrails."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Citation Mapping",
+                  "text": "Requires the model to attach chunk references to every factual assertion."
+                },
+                {
+                  "label": "Negative Rejection",
+                  "text": "Instructs the system to explicitly decline answering if context is absent."
+                },
+                {
+                  "label": "Guardrail Filtering",
+                  "text": "Validates final outputs against retrieved chunks via deterministic parsing."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Mechanism",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Citations",
+                  "Token-level chunk IDs",
+                  "Higher output tokens"
+                ],
+                [
+                  "Refusals",
+                  "Negative prompt bounds",
+                  "Risk of false refusal"
+                ],
+                [
+                  "Guardrails",
+                  "Secondary check pass",
+                  "Additional latency"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "def make_prompt(query, docs):\n    ctx = \"\\n\".join(f\"[{i}] {d}\" for i, d in enumerate(docs))\n    return (\n        \"Answer only using provided citations [id]. \"\n        f\"Say 'Unknown' if absent.\\n{ctx}\\nQuery: {query}\"\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Enforce structured JSON output for citations so downstream code can programmatically cross-check chunk span IDs."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why are inline citations better than end-of-text source lists?",
+                  "a": "Inline citations link individual claims to chunk IDs for fast automated verification."
+                },
+                {
+                  "q": "What triggers false refusal in grounded prompts?",
+                  "a": "Overly restrictive instructions that reject valid paraphrases not matching verbatim text."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Semantic Caching and Cost Reduction",
+          "short": "Semantic Caching",
+          "keywords": "cache hit, latency, cost control",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Semantic Caching and Cost Reduction"
+            },
+            {
+              "type": "text",
+              "text": "Semantic caching intercepts queries by matching embedding similarity against stored requests. When similarity exceeds a threshold, the cache serves the stored answer, bypassing retriever calls and LLM inference to reduce latency and cost."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Similarity Threshold",
+                  "text": "The metric boundary dictating if a query sufficiently matches a cached item."
+                },
+                {
+                  "label": "Cache Invalidation",
+                  "text": "Time-to-live or event-driven triggers that prune stale domain responses."
+                },
+                {
+                  "label": "Hit Rate Optimization",
+                  "text": "Normalizing user prompts before embedding to increase reuse across queries."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Advantage",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Exact Key",
+                  "Zero false positives",
+                  "Low hit rate"
+                ],
+                [
+                  "Semantic Vector",
+                  "High hit frequency",
+                  "Risk of fuzzy mismatch"
+                ],
+                [
+                  "Prefix Cache",
+                  "Reduces prompt cost",
+                  "Platform dependent"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from gptcache import cache\nfrom gptcache.manager import get_data_manager\nfrom gptcache.similarity_evaluation.distance import (\n    SearchDistanceEvaluation\n)\n\ncache.init(\n    data_manager=get_data_manager(),\n    similarity_evaluation=SearchDistanceEvaluation(0.88)\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Setting similarity thresholds too loosely serves answers from distinct queries, causing subtle factual errors."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does semantic caching differ from exact-match caching?",
+                  "a": "Semantic caching matches meaning via embedding distance rather than identical raw prompt text strings."
+                },
+                {
+                  "q": "How do you avoid serving stale cached answers after updates?",
+                  "a": "Attach document version hashes or short TTLs to cached embeddings and invalidate on write events."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Vector Database Scaling and Operations",
+          "short": "Database Scaling",
+          "keywords": "clustering, sharding, hnsw, filtering",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Vector Database Scaling and Operations"
+            },
+            {
+              "type": "text",
+              "text": "Scaling vector databases requires balancing latency, recall, and RAM. Systems use approximate nearest neighbor graphs like HNSW, horizontal sharding, and metadata filtering to maintain sub-50ms retrieval across tens of millions of high-dimensional vectors."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "HNSW Graphing",
+                  "text": "Builds multi-layer graphs for fast search at the cost of high memory usage."
+                },
+                {
+                  "label": "Sharding",
+                  "text": "Partitions vector collections across nodes to scale ingestion and storage."
+                },
+                {
+                  "label": "Filtered Search",
+                  "text": "Applies payload predicates alongside vector traversal to prune candidates."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Index Type",
+                "Recall Speed",
+                "Memory Usage"
+              ],
+              "rows": [
+                [
+                  "HNSW",
+                  "Ultra fast",
+                  "High"
+                ],
+                [
+                  "IVF-PQ",
+                  "Fast",
+                  "Low"
+                ],
+                [
+                  "Flat",
+                  "Slow",
+                  "Minimal"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from qdrant_client import QdrantClient, models\n\nclient = QdrantClient(host=\"localhost\", port=6333)\nclient.create_collection(\n    collection_name=\"kb\",\n    vectors_config=models.VectorParams(\n        size=768, distance=models.Distance.COSINE\n    ),\n    hnsw_config=models.HnswConfigDiff(m=16, ef_construct=100),\n    shard_number=2\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Post-filtering vector results can return fewer than k items. Apply single-stage filtered vector search instead."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does the ef_search parameter control in HNSW indexes?",
+                  "a": "It controls the dynamic candidate list size during query time, trading search latency for recall accuracy."
+                },
+                {
+                  "q": "Why use scalar quantization on high-dimensional vectors?",
+                  "a": "Quantization compresses 32-bit floats to 8-bit ints, reducing memory footprint by up to 75% with low recall loss."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Observability and Continuous Monitoring",
+          "short": "Telemetry and Ops",
+          "keywords": "tracing, drift, logging, error rates",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Observability and Continuous Monitoring"
+            },
+            {
+              "type": "text",
+              "text": "Production RAG requires telemetry across retrieval, reranking, and generation. Monitoring tracks operational vitals like latency and token costs alongside semantic metrics like retrieval drift and grounding degradation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Span Tracing",
+                  "text": "Records latency and payloads across pipeline stages to isolate bottlenecks."
+                },
+                {
+                  "label": "Drift Tracking",
+                  "text": "Identifies shifts in embedding spaces and user query distributions."
+                },
+                {
+                  "label": "Failure Auditing",
+                  "text": "Captures empty context returns, rate limits, and schema violations."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Key Metric",
+                "Threshold"
+              ],
+              "rows": [
+                [
+                  "Retriever",
+                  "Hit rate at k",
+                  "Drops under 0.85"
+                ],
+                [
+                  "Generator",
+                  "Groundedness",
+                  "Score below 0.80"
+                ],
+                [
+                  "System",
+                  "P95 latency",
+                  "Exceeds 1500ms"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from opentelemetry import trace\n\ntracer = trace.get_tracer(\"rag.pipeline\")\n\nwith tracer.start_as_current_span(\"rag_turn\") as span:\n    span.set_attribute(\"query\", user_query)\n    chunks = retriever.invoke(user_query)\n    span.set_attribute(\"chunk_count\", len(chunks))\n    output = generator.invoke(user_query, chunks)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Correlate trace IDs across retriever logs and LLM calls so engineers can reproduce specific failed queries offline."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why decouple retrieval monitoring from generation monitoring?",
+                  "a": "Separation pinpoints whether errors stem from context omissions or model hallucination."
+                },
+                {
+                  "q": "How is semantic drift detected without labeled answers?",
+                  "a": "By tracking cosine distance shifts between live query embeddings and a baseline centroid."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "RAG Engineering Masterclass",
+  "slug": "rag",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Document QA CLI with Dense Retrieval",
+      "level": "Beginner",
+      "build": "Build a CLI that loads Markdown files, splits by tokens, embeds vectors, and answers user questions.",
+      "skills": "Token chunking, dense vector retrieval, prompt templates, cosine similarity"
+    },
+    {
+      "name": "Semantic Search with Hybrid Scoring",
+      "level": "Intermediate",
+      "build": "Combine BM25 keyword matching with dense embeddings using Reciprocal Rank Fusion for technical docs.",
+      "skills": "BM25 sparse search, vector indexing, Reciprocal Rank Fusion, query parsing"
+    },
+    {
+      "name": "Two-Stage Pipeline with Cross-Encoder",
+      "level": "Intermediate",
+      "build": "Retrieve top 50 candidates via ANN vector search, then reorder to top 5 using a cross-encoder model.",
+      "skills": "Approximate nearest neighbors, cross-encoder reranking, latency profiling"
+    },
+    {
+      "name": "RAG Triad Automated Evaluation Suite",
+      "level": "Advanced",
+      "build": "Implement an offline evaluation harness computing context relevance, groundedness, and answer relevance.",
+      "skills": "RAG Triad metrics, synthetic test generation, LLM-as-a-judge, CI/CD gates"
+    },
+    {
+      "name": "Production RAG with Semantic Caching",
+      "level": "Advanced",
+      "build": "Deploy an async RAG API with Redis semantic caching, dynamic chunking, and Prometheus metric exporters.",
+      "skills": "Semantic cache invalidation, async pipelines, observability, rate limiting"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Recursive Character Text Splitting",
+      "lang": "python",
+      "code": "from langchain_text_splitters import RecursiveCharacterTextSplitter\nsplitter = RecursiveCharacterTextSplitter(\n    chunk_size=500, chunk_overlap=100,\n    separators=[\"\\n\\n\", \"\\n\", \" \", \"\"]\n)\nchunks = splitter.split_text(raw_document)"
+    },
+    {
+      "heading": "Reciprocal Rank Fusion Algorithm",
+      "lang": "python",
+      "code": "def rrf(dense_ids, sparse_ids, k=60):\n    scores = {}\n    for ranks in (dense_ids, sparse_ids):\n        for r, doc in enumerate(ranks):\n            scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + r + 1)\n    return sorted(scores, key=scores.get, reverse=True)"
+    },
+    {
+      "heading": "Cross-Encoder Candidate Reranking",
+      "lang": "python",
+      "code": "from sentence_transformers import CrossEncoder\nmodel = CrossEncoder(\"CROSS_ENCODER_MODEL\")\npairs = [[query, doc] for doc in candidate_docs]\nscores = model.predict(pairs)\nranked = sorted(zip(scores, candidate_docs), reverse=True)\ntop_docs = [doc for _, doc in ranked[:5]]"
+    },
+    {
+      "heading": "Strict Grounding Prompt Template",
+      "lang": "text",
+      "code": "Answer the user question strictly using only the provided context.\nIf the answer cannot be found in the context, reply: Not found.\nDo not extrapolate or use outside knowledge. Cite chunk IDs.\nContext:\n{context_blocks}\nQuestion: {query}"
+    },
+    {
+      "heading": "RAG Evaluation Metric Calculation",
+      "lang": "python",
+      "code": "from ragas import evaluate\nfrom ragas.metrics import faithfulness, answer_relevancy\nfrom datasets import Dataset\ndata = Dataset.from_dict({\"question\": [q], \"contexts\": [[c]],\n                          \"answer\": [a]})\nresults = evaluate(data, metrics=[faithfulness, answer_relevancy])"
+    }
+  ]
+}

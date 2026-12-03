@@ -23,5 +23,10 @@
     "slug": "kafka-streaming",
     "archetype": "roadmap_timeline",
     "palette": "mono_pop"
+  },
+  {
+    "slug": "rag",
+    "archetype": "chat_question",
+    "palette": "teal_coral"
   }
 ]
