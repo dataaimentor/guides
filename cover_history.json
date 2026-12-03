@@ -18,5 +18,10 @@
     "slug": "airflow",
     "archetype": "giant_number",
     "palette": "sunset"
+  },
+  {
+    "slug": "kafka-streaming",
+    "archetype": "roadmap_timeline",
+    "palette": "mono_pop"
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 14,
+  "next_topic_index": 15,
   "posted": [
     {
       "date": "2026-11-29",
@@ -70,6 +70,11 @@
       "date": "2026-12-03",
       "slug": "airflow",
       "tag": "guide-2026-12-03-airflow"
+    },
+    {
+      "date": "2026-12-03",
+      "slug": "kafka-streaming",
+      "tag": "guide-2026-12-03-kafka-streaming"
     }
   ]
 }

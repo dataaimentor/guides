@@ -1,0 +1,1143 @@
+{
+  "tagline": "Build resilient event-driven systems with Apache Kafka",
+  "description": "From core publish-subscribe concepts to exactly-once stream processing and cluster operations, master real-time data streaming patterns for production systems.",
+  "key_terms": [
+    [
+      "Topic Partition",
+      "Ordered, append-only log sequence for horizontal scale"
+    ],
+    [
+      "Consumer Group",
+      "Coordinated worker pool sharing partition reads"
+    ],
+    [
+      "Schema Registry",
+      "Central repository enforcing contract compatibility"
+    ],
+    [
+      "Idempotent Producer",
+      "Producer write deduplication preventing duplicates"
+    ],
+    [
+      "Watermark",
+      "Stream processing metric tracking event-time progress"
+    ],
+    [
+      "Rebalance Protocol",
+      "Mechanism redistributing partitions across consumers"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Familiarity with distributed systems and basic networking concepts",
+      "Basic programming knowledge in Java, Python, or Go"
+    ],
+    "outcomes": [
+      "Design horizontally scalable topic partition strategies for high throughput",
+      "Implement robust schema evolution policies using Schema Registry",
+      "Configure idempotent and transactional processing for exactly-once guarantees",
+      "Operate, monitor, and tune Kafka clusters under heavy production load"
+    ],
+    "how_to": [
+      "Follow practical exercises using local Docker containers and CLI tools",
+      "Inspect lag and consumer rebalances with metrics and monitoring dashboards",
+      "Write production producer and consumer code handling edge-case failures"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core log concepts, brokers, topics, and initial client code",
+      "milestone": "Build working producers and consumers with verified offsets",
+      "sections": [
+        {
+          "title": "Event Streaming and Append-Only Log Models",
+          "short": "The Distributed Log",
+          "keywords": "commit log, event stream, throughput",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "An event stream is an unbounded sequence of immutable events recorded in arrival order. Kafka implements this with an append-only commit log on disk. Messages persist sequentially, allowing deterministic replays and shifting consumption state to client offset pointers."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Sequential IO",
+                  "text": "Sequential disk writes minimize drive head movements and match memory throughput."
+                },
+                {
+                  "label": "Immutability",
+                  "text": "Events are never modified in place, maintaining strict auditability."
+                },
+                {
+                  "label": "Decoupled Reads",
+                  "text": "Consumers maintain isolated cursors without altering shared storage."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Feature",
+                "Message Queue",
+                "Append-Only Log"
+              ],
+              "rows": [
+                [
+                  "Consumption",
+                  "Destructive read",
+                  "Non-destructive read"
+                ],
+                [
+                  "State",
+                  "Broker tracks per message",
+                  "Consumer tracks offset"
+                ],
+                [
+                  "Replay",
+                  "Unsupported once read",
+                  "Replay any past window"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Append immutable event to sequential disk log\nwith open(\"events.log\", mode=\"a\", encoding=\"utf-8\") as log:\n    event_record = '{\"event_id\": 101, \"status\": \"CONFIRMED\"}\\n'\n    log.write(event_record)\n    log.flush()\n    # Log pointer advances linearly without rewriting past data"
+            },
+            {
+              "type": "callout",
+              "label": "Performance Reality",
+              "text": "Sequential IO combined with OS page cache and zero-copy transfers allows disk logs to saturate 10 Gbps network interfaces without memory bottleneck."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is an append-only log faster than random database writes?",
+                  "a": "It eliminates disk head seeks and index reorganization, utilizing continuous linear block allocation."
+                },
+                {
+                  "q": "How do multiple teams consume the same topic at different speeds?",
+                  "a": "Each consumer tracks its own offset independently; log reading is non-destructive."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Brokers, Topics, and Partition Architecture",
+          "short": "Topics and Partitions",
+          "keywords": "partitioning, broker, parallelism",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A topic is a logical channel divided into partitions, which are the fundamental unit of parallelism. Brokers store partitions across cluster nodes. Partitioning enables horizontal scale by allowing concurrent writes and isolated reads without distributed locks."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Strict Ordering",
+                  "text": "Order is guaranteed strictly within a partition, not topic-wide."
+                },
+                {
+                  "label": "Key Hashing",
+                  "text": "Messages with identical keys route to the same partition via hashing."
+                },
+                {
+                  "label": "Parallel Units",
+                  "text": "The partition count sets the ceiling for consumer parallelism."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Mechanism",
+                "Trade-Off"
+              ],
+              "rows": [
+                [
+                  "Keyed",
+                  "Murmur2 hash of key",
+                  "Guarantees order; risks key skew"
+                ],
+                [
+                  "Round-Robin",
+                  "Even cyclic spread",
+                  "Balanced load; loses per-key order"
+                ],
+                [
+                  "Custom",
+                  "User partitioner logic",
+                  "Flexible; adds client complexity"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Producer\n\nproducer = Producer({\"bootstrap.servers\": \"localhost:9092\"})\n# Records with the same key route to the same partition\nproducer.produce(\"orders\", key=b\"user_10\", value=b\"item_added\")\nproducer.flush()"
+            },
+            {
+              "type": "callout",
+              "label": "Partition Skew",
+              "text": "High-cardinality keys distribute evenly, but heavy tenant keys create hot partitions. Salt keys with random suffixes if total key ordering is unnecessary."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is ordering not guaranteed across different partitions?",
+                  "a": "Cross-partition ordering requires global synchronization, which eliminates the throughput benefits of distributed brokers."
+                },
+                {
+                  "q": "Can consumer count exceed partition count in a group?",
+                  "a": "Yes, but excess consumers remain idle because a partition allows only one consumer per group at a time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building Resilient Producers with ACKs",
+          "short": "Producer Foundations",
+          "keywords": "producer, acks, batching, retries",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Producers batch records in memory to optimize network throughput. Durability depends on acknowledgment (acks) settings, retries, and in-sync replicas (ISR). Choosing the right combination balances write latency against message loss risks during broker failure."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Acks Levels",
+                  "text": "acks=0 sends without waiting; acks=1 waits for leader; acks=-1 waits for all ISR."
+                },
+                {
+                  "label": "Batching",
+                  "text": "linger.ms delays transmission to pack more bytes into batch.size buffers."
+                },
+                {
+                  "label": "Idempotence",
+                  "text": "enable.idempotence prevents duplicate writes from retries via sequence IDs."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "acks",
+                "Latency",
+                "Durability Guarantee"
+              ],
+              "rows": [
+                [
+                  "0",
+                  "Lowest",
+                  "No guarantee; data lost if broker fails"
+                ],
+                [
+                  "1",
+                  "Medium",
+                  "Leader persisted; lost if leader dies un-replicated"
+                ],
+                [
+                  "all (-1)",
+                  "Highest",
+                  "Fully durable when min.insync.replicas ack"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Producer\n\nproducer = Producer({\n    \"bootstrap.servers\": \"localhost:9092\",\n    \"acks\": \"all\",\n    \"retries\": 5,\n    \"enable.idempotence\": True,\n    \"linger.ms\": 10,\n})"
+            },
+            {
+              "type": "callout",
+              "label": "Production Trap",
+              "text": "Setting acks=all does not guarantee durability if min.insync.replicas is set to 1. An ISR of 1 allows single-node commits that vanish if that broker crashes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What does min.insync.replicas enforce when acks=all?",
+                  "a": "It sets the minimum number of replicas that must acknowledge the write before the producer receives a success signal."
+                },
+                {
+                  "q": "How does enable.idempotence prevent duplicate records?",
+                  "a": "The broker tracks a Producer ID and sequence number per partition, deduplicating retried messages automatically."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Consumer Fundamentals and Offset Commits",
+          "short": "Consumer Offsets",
+          "keywords": "consumer poll, offset commit, lag",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A Kafka consumer polls broker partitions and tracks progress via committed offsets in __consumer_offsets. Offset commit timing governs whether processing achieves at-most-once or at-least-once delivery, dictating recovery behavior after unexpected worker crashes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Poll Loop",
+                  "text": "poll(timeout) fetches batches, manages heartbeats, and detects liveness."
+                },
+                {
+                  "label": "Auto-Commit",
+                  "text": "Periodic commits can advance offsets before business processing completes."
+                },
+                {
+                  "label": "Manual Commit",
+                  "text": "Committing after processing prevents silent message drops on failure."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Failure Impact",
+                "Semantic"
+              ],
+              "rows": [
+                [
+                  "Auto-commit",
+                  "May drop records if worker crashes mid-task",
+                  "At-most-once"
+                ],
+                [
+                  "Manual sync",
+                  "Duplicate processing on uncommitted crash",
+                  "At-least-once"
+                ],
+                [
+                  "Manual async",
+                  "Fast non-blocking; requires custom retry",
+                  "At-least-once"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Consumer\n\nconsumer = Consumer({\n    \"bootstrap.servers\": \"localhost:9092\",\n    \"group.id\": \"event_group\",\n    \"enable.auto.commit\": False,\n})\nconsumer.subscribe([\"events\"])\nwhile True:\n    msg = consumer.poll(timeout=1.0)\n    if msg and not msg.error():\n        # Process event before advancing committed offset\n        handle_event(msg.value())\n        consumer.commit(asynchronous=False)"
+            },
+            {
+              "type": "callout",
+              "label": "Consumer Lag",
+              "text": "Consumer lag measures how many records remain unread. Rising lag signals that consumer throughput is lower than producer ingestion rate, requiring scale-out."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does enable.auto.commit risk message loss?",
+                  "a": "Offsets advance on a timer; if the process crashes mid-batch, skipped records are never re-delivered."
+                },
+                {
+                  "q": "When should commitAsync be preferred over commitSync?",
+                  "a": "Use commitAsync for higher throughput when occasional duplicate processing on failure is acceptable."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Consumer groups, delivery guarantees, and schemas",
+      "milestone": "Handle rebalances, enforce schemas, and ensure message delivery",
+      "sections": [
+        {
+          "title": "Consumer Groups and Rebalance Protocols",
+          "short": "Consumer Rebalances",
+          "keywords": "consumer group, rebalance, assignor",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "A consumer group coordinates multiple consumer instances to read from a topic in parallel. Partitions are divided exclusively among members. When a consumer joins or leaves, Kafka triggers a rebalance. Modern clusters use cooperative rebalancing to migrate only affected partitions without stopping active consumers."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Group Coordinator",
+                  "text": "A broker managing group membership, heartbeats, and offset commits via the internal offsets topic."
+                },
+                {
+                  "label": "Partition Assignor",
+                  "text": "Client-side algorithm determining partition distribution, such as Range, RoundRobin, or CooperativeSticky."
+                },
+                {
+                  "label": "Heartbeat Thread",
+                  "text": "Sends background pulses to the coordinator to signal health independently of record processing loops."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Protocol",
+                "Stop The World",
+                "Partition Reassignment"
+              ],
+              "rows": [
+                [
+                  "Eager Rebalance",
+                  "Yes, revokes all partitions",
+                  "All partitions reallocated"
+                ],
+                [
+                  "Cooperative Sticky",
+                  "No, active work continues",
+                  "Only migrated partitions shift"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Consumer\n\nconf = {\n    'bootstrap.servers': 'broker1:9092',\n    'group.id': 'order-processors',\n    'partition.assignment.strategy': 'cooperative-sticky',\n    'enable.auto.commit': False,\n    'max.poll.interval.ms': 300000\n}\nconsumer = Consumer(conf)\nconsumer.subscribe(['orders.v1'])"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Heavy record processing exceeding max.poll.interval.ms causes the coordinator to assume the consumer died, triggering cascading rebalance storms."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens when consumers in a group outnumber topic partitions?",
+                  "a": "Excess consumers remain idle and process zero records until an active member fails."
+                },
+                {
+                  "q": "Why is CooperativeStickyAssignor preferred over Eager assignors?",
+                  "a": "It avoids revoking untouched partitions, eliminating cluster-wide processing freezes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Delivery Semantics and Idempotence",
+          "short": "Delivery Guarantees",
+          "keywords": "at-least-once, idempotent, dedupe",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Delivery semantics define message durability guarantees across distributed boundaries. At-least-once is the default mode, risking duplicates on retries. Enabling idempotent producers eliminates duplicate writes within a single session by attaching sequence numbers to records, preventing network-induced duplicates."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "At-Most-Once",
+                  "text": "Offsets committed before processing. Records may be lost if consumer crashes, but duplicates never occur."
+                },
+                {
+                  "label": "At-Least-Once",
+                  "text": "Offsets committed after processing. Ensures zero data loss, but network retries create duplicates."
+                },
+                {
+                  "label": "Producer Idempotence",
+                  "text": "Brokers track Producer ID and monotonically increasing sequence numbers per partition to discard duplicate write requests."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Guarantee",
+                "Data Loss Risk",
+                "Duplicate Risk"
+              ],
+              "rows": [
+                [
+                  "At-Most-Once",
+                  "Possible on crash",
+                  "None"
+                ],
+                [
+                  "At-Least-Once",
+                  "Zero with persistent disk",
+                  "Possible on retries"
+                ],
+                [
+                  "Idempotent Producer",
+                  "Zero with acks=all",
+                  "None within producer session"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka import Producer\n\nconf = {\n    'bootstrap.servers': 'broker1:9092',\n    'enable.idempotence': True,\n    'acks': 'all',\n    'retries': 10000000,\n    'max.in.flight.requests.per.connection': 5\n}\nproducer = Producer(conf)"
+            },
+            {
+              "type": "callout",
+              "label": "Production Fact",
+              "text": "Producer idempotence guarantees deduplication only across single-producer sessions. Cross-partition deduplication requires transactions."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does Kafka track idempotent writes without persistent storage overhead?",
+                  "a": "Brokers retain the latest sequence numbers in-memory and write them to replication logs."
+                },
+                {
+                  "q": "What happens if max.in.flight exceeds 5 with idempotence enabled?",
+                  "a": "The producer config validation fails on startup because message ordering cannot be guaranteed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Schema Management with Avro and Protobuf",
+          "short": "Schema Governance",
+          "keywords": "schema registry, avro, protobuf",
+          "hours": 8,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Schema management protects streaming pipelines from breaking changes. Instead of sending field names with every message, Confluent Schema Registry stores schemas centrally. Producers send a 5-byte header containing a schema ID followed by serialized binary data, dramatically reducing network and storage overhead."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Wire Format",
+                  "text": "Magic byte (0x00) followed by a 4-byte Schema ID, then the serialized binary payload."
+                },
+                {
+                  "label": "Backward Compatibility",
+                  "text": "New schema can read data written by old schema. New fields must specify default values."
+                },
+                {
+                  "label": "Forward Compatibility",
+                  "text": "Old schema can read data written by new schema. Deleted fields must have had defaults."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Format",
+                "Schema Enforcement",
+                "Payload Overhead"
+              ],
+              "rows": [
+                [
+                  "JSON",
+                  "Optional via JSON Schema",
+                  "High (strings and field keys)"
+                ],
+                [
+                  "Avro",
+                  "Strict via Schema Registry",
+                  "Minimal (compact binary payload)"
+                ],
+                [
+                  "Protobuf",
+                  "Strict with field numbers",
+                  "Minimal (tagged binary payload)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from confluent_kafka.schema_registry import SchemaRegistryClient\nfrom confluent_kafka.schema_registry.avro import AvroSerializer\n\nsr_client = SchemaRegistryClient({'url': 'http://registry:8081'})\nwith open('order.avsc', 'r') as f:\n    schema_str = f.read()\nserializer = AvroSerializer(sr_client, schema_str)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Enforce BACKWARD or FULL compatibility in production CI pipelines before deploying producer code to prevent consumer deserialization crashes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does Kafka avoid embedding Avro schemas directly in message payloads?",
+                  "a": "Schemas add kilobytes of overhead per message, wasting bandwidth; a 4-byte ID suffices."
+                },
+                {
+                  "q": "What breaks when an engineer adds a mandatory field without a default value?",
+                  "a": "Backward compatibility fails because consumers using the new schema cannot deserialize old records lacking the field."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Kafka Connect for Source and Sink Pipelines",
+          "short": "Kafka Connect",
+          "keywords": "connectors, cdc, sinks, sources",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Kafka Connect is a distributed framework for integrating Kafka with external databases, key-value stores, and file systems without custom code. Source connectors ingest data into Kafka topics, while Sink connectors stream topic data into downstream systems like search engines or analytics data lakes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Connectors and Tasks",
+                  "text": "Connectors define integration configuration; tasks execute data partition reading and writing in parallel."
+                },
+                {
+                  "label": "Transforms (SMT)",
+                  "text": "Single Message Transforms mutate, filter, or rename individual fields in flight before writing."
+                },
+                {
+                  "label": "Converters",
+                  "text": "Serializers that convert between internal Connect data formats and external bytes like Avro or JSON."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Type",
+                "Direction",
+                "Common Examples"
+              ],
+              "rows": [
+                [
+                  "Source Connector",
+                  "External to Kafka",
+                  "Debezium CDC, JDBC Source, MQTT"
+                ],
+                [
+                  "Sink Connector",
+                  "Kafka to External",
+                  "Elasticsearch, Snowflake, S3 Sink"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "json",
+              "code": "{\n  \"name\": \"s3-sink-orders\",\n  \"config\": {\n    \"connector.class\": \"io.confluent.connect.s3.S3SinkConnector\",\n    \"tasks.max\": \"4\",\n    \"topics\": \"orders.v1\",\n    \"s3.bucket.name\": \"analytics-lake\",\n    \"storage.class\": \"io.confluent.connect.s3.storage.S3Storage\"\n  }\n}"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running Standalone mode in production exposes pipelines to single-node failures. Always deploy Distributed mode for auto-rebalancing tasks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the primary architectural difference between a Connector and a Task?",
+                  "a": "A Connector manages pipeline configuration and work division; Tasks do the actual data I/O."
+                },
+                {
+                  "q": "How does Debezium capture database modifications without query polling?",
+                  "a": "It reads directly from database transaction logs (such as Postgres WAL or MySQL binlog)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Stream processing, transactions, and cluster operations",
+      "milestone": "Deploy scalable stream processing with production reliability",
+      "sections": [
+        {
+          "title": "Stateful Streaming with Kafka Streams",
+          "short": "Kafka Streams Basics",
+          "keywords": "topology, state store, ktable",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Stateful Streaming Architecture"
+            },
+            {
+              "type": "text",
+              "text": "Kafka Streams is a client library for building real-time applications where state is maintained across incoming records. It processes events via an internal Directed Acyclic Graph called a topology. State stores keep intermediate aggregations locally, backed durably by remote append-only changelog topics."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "KStream vs KTable",
+                  "text": "KStream models unbounded facts as inserts. KTable models a changelog view where incoming keys act as upserts or deletes."
+                },
+                {
+                  "label": "RocksDB State Stores",
+                  "text": "Embedded key-value engines hold state off-heap per task, avoiding garbage collection pauses during large aggregations."
+                },
+                {
+                  "label": "Fault Recovery",
+                  "text": "On task migration, local state rebuilds from partition changelogs. Standby replicas can be enabled for faster failover."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Abstraction",
+                "Semantics",
+                "Partitioning"
+              ],
+              "rows": [
+                [
+                  "KStream",
+                  "Every record is an independent event",
+                  "Partitioned by message key"
+                ],
+                [
+                  "KTable",
+                  "Primary-key table view with updates",
+                  "Co-partitioned with input topic"
+                ],
+                [
+                  "GlobalKTable",
+                  "Full copy of all topic partitions",
+                  "Populated fully on every node"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Python pseudocode representing a stateful streams pipeline\nbuilder = StreamBuilder()\norders = builder.stream(\"orders\")\ncounts = (\n    orders.group_by_key()\n    .window_by(TumblingWindow(minutes=5))\n    .count(state_store=\"order_counts\")\n)\ncounts.to_stream().to_topic(\"order_aggregates\")"
+            },
+            {
+              "type": "callout",
+              "label": "Production Sizing",
+              "text": "Never assign RocksDB unbounded heap or memory. Set block cache and write buffer limits explicitly in RocksDBConfigSetter to prevent memory exhaustion and container eviction."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why must joined streams be co-partitioned?",
+                  "a": "Co-partitioning ensures keys with identical hashes reside on the same broker partition and map to the exact same stream processing task."
+                },
+                {
+                  "q": "How does a stateful task recover after a container crash?",
+                  "a": "It reads its dedicated Kafka changelog topic from offset zero or uses standby state replicas to resume processing with minimal delay."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Windowing, Watermarks, and Out-of-Order Data",
+          "short": "Windowing and Time",
+          "keywords": "event time, watermarks, tumbling",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Time Semantics, Windows, and Watermarks"
+            },
+            {
+              "type": "text",
+              "text": "Streaming systems rely on time definitions to bin continuous logs into bounded intervals. In distributed architectures, arrival order at the broker does not match occurrence order at the source. Systems must differentiate ingestion clock from generation clock to avoid inaccurate aggregations."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Event vs Ingestion Time",
+                  "text": "Event time uses client timestamps. Ingestion time uses broker write clocks. Processing time uses the local node clock."
+                },
+                {
+                  "label": "Watermarks",
+                  "text": "Monotonically increasing metrics tracking stream completeness to determine when all data for a time window has arrived."
+                },
+                {
+                  "label": "Grace Periods",
+                  "text": "Configurable intervals allowing late data updates to intermediate window stores before final window closure and purge."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Window Type",
+                "Boundaries",
+                "Primary Use Case"
+              ],
+              "rows": [
+                [
+                  "Tumbling",
+                  "Fixed size, non-overlapping",
+                  "Hourly rolling revenue calculation"
+                ],
+                [
+                  "Hopping",
+                  "Fixed size, overlapping interval",
+                  "Moving averages over trailing hours"
+                ],
+                [
+                  "Session",
+                  "Dynamic size based on inactivity",
+                  "User interaction and website tracking"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Handling event-time tumbling windows with late arrival grace\nwindowed = (\n    stream.group_by_key()\n    .windowed_by(\n        TimeWindows.of_size_with_no_grace(minutes=10)\n        .grace(minutes=2)\n    )\n    .reduce(reducer_func, materialized_as=\"hourly_store\")\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Out of Order Risk",
+              "text": "Data arriving after the grace period expires is dropped by default. Monitor dropped-records metrics to verify whether network delays require widening window grace periods."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What causes stream processing watermarks to stall?",
+                  "a": "An idle partition without incoming events prevents the watermark from progressing across multi-partition consumer assignment topologies."
+                },
+                {
+                  "q": "Why is processing time inadvisable for backfilling data?",
+                  "a": "Historical records will be stamped with the current system time, distorting window distributions and rendering historical trends invalid."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Exactly-Once Semantics and Transactions",
+          "short": "Transactional Streams",
+          "keywords": "eos, transactional producer, commit",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Transactional Processing and EOS"
+            },
+            {
+              "type": "text",
+              "text": "Kafka delivers Exactly-Once Semantics (EOS) within stream processing by coordinating producer writes and consumer offset commits inside atomic transactions. If any step fails, the coordinator aborts the batch, ensuring downstream consumers set to read_committed observe zero duplicate records or partial state."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Transaction Coordinator",
+                  "text": "A broker module managing state transitions recorded inside the internal immutable topic __transaction_state."
+                },
+                {
+                  "label": "Transactional ID",
+                  "text": "A persistent identifier assigned to a producer across restarts, fencing out zombie instances using producer epochs."
+                },
+                {
+                  "label": "Isolation Level",
+                  "text": "Consumers configured with isolation.level=read_committed skip aborted messages and pause at the Last Stable Offset."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Delivery Model",
+                "Duplicate Risk",
+                "Latency Overhead"
+              ],
+              "rows": [
+                [
+                  "At-Most-Once",
+                  "No duplicates, data loss possible",
+                  "Lowest (acks=0, commit first)"
+                ],
+                [
+                  "At-Least-Once",
+                  "Duplicates possible, no loss",
+                  "Low (re-delivers on failure)"
+                ],
+                [
+                  "Exactly-Once",
+                  "Zero duplicates within Kafka",
+                  "Moderate (two-phase commit)"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "# Python Kafka transactional producer workflow\nproducer.init_transactions()\ntry:\n    producer.begin_transaction()\n    producer.send(\"events\", key=k1, value=v1)\n    producer.send_offsets_to_transaction(offsets, consumer_group)\n    producer.commit_transaction()\nexcept KafkaError:\n    producer.abort_transaction()"
+            },
+            {
+              "type": "callout",
+              "label": "Zombie Fencing",
+              "text": "When a stalled producer resumes, the coordinator rejects its writes with a ProducerFencedException because its epoch was incremented by the active producer instance."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the role of marker messages in Kafka transactions?",
+                  "a": "Commit or abort control markers are written to partition logs to inform read-committed consumers whether to deliver or skip batches."
+                },
+                {
+                  "q": "Does Kafka EOS extend to external third-party databases?",
+                  "a": "No. Kafka transactions cover Kafka topics only; external sinks require two-phase commits or idempotent write strategies."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cluster Architecture, KRaft, and Replication",
+          "short": "KRaft and Replication",
+          "keywords": "kraft, isr, quorum, high availability",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "KRaft Consensus and Partition Replication"
+            },
+            {
+              "type": "text",
+              "text": "Modern Kafka clusters use the KRaft event-driven consensus protocol to manage metadata internally, replacing external ZooKeeper dependencies. Replication guarantees durability across brokers using an In-Sync Replicas model, where partition leaders replicate log segments to followers before acknowledging writes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Metadata Quorum",
+                  "text": "A specialized group of controller nodes maintains an in-memory metadata log replicated via the Raft consensus algorithm."
+                },
+                {
+                  "label": "In-Sync Replicas (ISR)",
+                  "text": "Followers that actively replicate the leader log within replica.lag.time.max.ms; only ISR members are eligible leaders."
+                },
+                {
+                  "label": "High Watermark",
+                  "text": "The highest log offset replicated across all current ISR members, establishing the visibility boundary for consumers."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Setting",
+                "Recommended Value",
+                "Impact on Reliability"
+              ],
+              "rows": [
+                [
+                  "replication.factor",
+                  "3",
+                  "Tolerates 2 broker failures without loss"
+                ],
+                [
+                  "min.insync.replicas",
+                  "2",
+                  "Rejects writes if active ISR count < 2"
+                ],
+                [
+                  "unclean.leader.elect",
+                  "false",
+                  "Prevents out-of-sync nodes taking over"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Generate cluster ID and format storage for KRaft controller\nKAFKA_CLUSTER_ID=$(bin/kafka-storage.sh random-cluster-id)\n\nbin/kafka-storage.sh format \\\n  -t $KAFKA_CLUSTER_ID \\\n  -c config/kraft/server.properties\n\nbin/kafka-server-start.sh config/kraft/server.properties"
+            },
+            {
+              "type": "callout",
+              "label": "Availability Trade-off",
+              "text": "If broker failures cause the active ISR count to drop below min.insync.replicas, producers with acks=all receive NotEnoughReplicasException, trading availability for durability."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is KRaft faster than ZooKeeper during partition leader failover?",
+                  "a": "KRaft controllers store cluster metadata directly in memory, eliminating slow external watch notifications and bulk metadata syncs."
+                },
+                {
+                  "q": "What happens when unclean leader election is set to true?",
+                  "a": "Out-of-sync replicas can become leaders, restoring write availability but permanently losing un-replicated historical offsets."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Monitoring, Lag Tuning, and Production Ops",
+          "short": "Operations and Tuning",
+          "keywords": "lag, jmx metrics, capacity planning",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Lag Monitoring and Cluster Operations"
+            },
+            {
+              "type": "text",
+              "text": "Operational health in streaming depends on tracking consumer lag, broker disk throughput, and network saturations. Consumer lag indicates the distance between the log end offset and current consumer commit positions. Unchecked lag degrades service Level Objectives and exhausts message retention policies."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Consumer Lag",
+                  "text": "The metric LogEndOffset minus CurrentOffset; growth signals insufficient partition concurrency or downstream backpressure."
+                },
+                {
+                  "label": "JMX Key Metrics",
+                  "text": "UnderReplicatedPartitions, OfflinePartitionsCount, and BytesInPerSec serve as primary signals for cluster saturation."
+                },
+                {
+                  "label": "Page Cache Saturation",
+                  "text": "Kafka relies on the Linux OS page cache. Read requests falling back to physical disk reads cause severe latency spikes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Symptom",
+                "Root Cause",
+                "Operational Fix"
+              ],
+              "rows": [
+                [
+                  "High Consumer Lag",
+                  "Slow consumer processing",
+                  "Increase partitions and consumer tasks"
+                ],
+                [
+                  "Under-Replicated Partitions",
+                  "Disk stall or broker failure",
+                  "Verify network and restart failed node"
+                ],
+                [
+                  "High CPU Utilization",
+                  "Compression or rebalancing",
+                  "Enable batching and tune linger.ms"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Inspect real-time lag across consumer groups using admin CLI\nbin/kafka-consumer-groups.sh \\\n  --bootstrap-server localhost:9092 \\\n  --describe \\\n  --group order-processor-group\n\n# Look for: CURRENT-OFFSET, LOG-END-OFFSET, LAG"
+            },
+            {
+              "type": "callout",
+              "label": "Capacity Rule",
+              "text": "Ensure network interfaces can handle replication traffic (replication factor x produce rate) plus consumer fan-out demand without saturating network bandwidth."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does adding consumers not reduce lag if partitions equal consumer count?",
+                  "a": "Kafka allows only one consumer per consumer group per partition. Additional instances sit idle without assigned partitions."
+                },
+                {
+                  "q": "What is the danger of setting retention.ms too low during outages?",
+                  "a": "Slow or stopped consumers will experience data loss if unread log segments expire and are purged by the broker cleaner thread."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Kafka and Real Time Streaming",
+  "slug": "kafka-streaming",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Single-Node Event Logger Pipeline",
+      "level": "Beginner",
+      "build": "Spin up a local broker, publish JSON application events, and consume them into a log sink.",
+      "skills": "Kafka CLI, Producer and Consumer APIs, topic creation, partition basics"
+    },
+    {
+      "name": "Schema Registry Contract Validator",
+      "level": "Beginner",
+      "build": "Register Avro schemas, serialize user events via Confluent Schema Registry, and block breaking changes.",
+      "skills": "Avro schemas, schema compatibility checks, serialization, producer safety"
+    },
+    {
+      "name": "Multi-Worker Consumer Group Service",
+      "level": "Intermediate",
+      "build": "Scale consumers horizontally across partitions, manage offset commits manually, and handle rebalances.",
+      "skills": "Consumer groups, partition rebalance, offset management, backpressure"
+    },
+    {
+      "name": "Real-Time Anomaly Detection Stream",
+      "level": "Intermediate",
+      "build": "Process payment telemetry with Faust or Kafka Streams to detect velocity spikes in sliding windows.",
+      "skills": "Stream processing, tumbling windows, stateful aggregations, deduplication"
+    },
+    {
+      "name": "Idempotent Exactly-Once Ingestion",
+      "level": "Advanced",
+      "build": "Configure transactional producers and read_committed consumers to deliver exactly-once state across sinks.",
+      "skills": "Transactional API, exactly-once semantics, failure recovery, idempotence"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Create Partitioned Topic via CLI",
+      "lang": "bash",
+      "code": "kafka-topics.sh --bootstrap-server localhost:9092 \\\n  --create --topic telemetry.events \\\n  --partitions 6 \\\n  --replication-factor 3 \\\n  --config min.insync.replicas=2"
+    },
+    {
+      "heading": "Idempotent Producer Config",
+      "lang": "python",
+      "code": "from confluent_kafka import Producer\nconf = {\n    'bootstrap.servers': 'localhost:9092',\n    'enable.idempotence': True,\n    'acks': 'all',\n    'retries': 5\n}\np = Producer(conf)"
+    },
+    {
+      "heading": "At-Least-Once Manual Commit Consumer",
+      "lang": "python",
+      "code": "from confluent_kafka import Consumer\nconf = {'bootstrap.servers': 'localhost:9092',\n        'group.id': 'proc-grp', 'enable.auto.commit': False}\nc = Consumer(conf)\nc.subscribe(['telemetry.events'])\nmsg = c.poll(timeout=1.0)\nif msg and not msg.error(): c.commit(msg, asynchronous=False)"
+    },
+    {
+      "heading": "Hopping Window Aggregation in ksqlDB",
+      "lang": "sql",
+      "code": "CREATE TABLE txn_rate AS\n  SELECT account_id, COUNT(*) AS txn_count\n  FROM transactions\n  WINDOW HOPPING (SIZE 1 MINUTE, ADVANCE BY 10 SECONDS)\n  GROUP BY account_id\n  EMIT CHANGES;"
+    },
+    {
+      "heading": "Inspect Consumer Group Lag",
+      "lang": "bash",
+      "code": "kafka-consumer-groups.sh \\\n  --bootstrap-server localhost:9092 \\\n  --describe \\\n  --group proc-grp"
+    }
+  ]
+}
