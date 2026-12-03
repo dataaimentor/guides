@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apache Airflow Orchestration · Data AI Mentor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D1117; --card: #161B22; --border: #30363D;
+      --ink: #F0F6FC; --muted: #8B949E; --accent: #58A6FF; --green: #3FB950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg); color: var(--ink); padding: 16px;
+      display: flex; justify-content: center; min-height: 100vh;
+    }
+    .container { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 20px; padding: 16px 0 40px; }
+    .header { display: flex; align-items: center; gap: 14px; }
+    .logo { width: 54px; height: 54px; border-radius: 50%; border: 2px solid var(--accent); }
+    .brand-title { font-size: 20px; font-weight: 800; }
+    .brand-sub { font-size: 13px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .hero-card {
+      background: linear-gradient(180deg, #1C2333 0%, var(--card) 100%);
+      border: 1px solid var(--border); border-radius: 22px; padding: 28px 22px;
+      text-align: center; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+    }
+    .hero-badge {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      background: rgba(63, 185, 80, 0.22); color: var(--green);
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero-title { font-size: 25px; font-weight: 800; line-height: 1.25; margin-bottom: 10px; color: #FFF; }
+    .hero-desc { font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+    .btn-main {
+      width: 100%; background: #238636; color: #FFF; font-size: 17px; font-weight: 700;
+      padding: 16px 24px; border-radius: 14px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 8px 20px rgba(63, 185, 80, 0.25);
+    }
+    .btn-secondary {
+      width: 100%; margin-top: 10px; background: transparent; color: var(--accent);
+      border: 1px solid var(--border); font-size: 14px; font-weight: 600;
+      padding: 12px; border-radius: 12px; text-decoration: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px; }
+    .footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="../logo.png" alt="Data AI Mentor" class="logo" />
+      <div>
+        <div class="brand-title">Data AI Mentor</div>
+        <div class="brand-sub">@dataaimentor · Requested PDF Guide</div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span class="hero-badge">📥 20-PAGE PDF · 3.6 MB</span>
+      <h1 class="hero-title">Apache Airflow Orchestration</h1>
+      <p class="hero-desc">Your requested study guide with production architecture, clean Python code &amp; best practices.</p>
+      <a href="../guide-2026-12-03-airflow.pdf" download class="btn-main">📥 Download 20-Page PDF</a>
+      <a href="../guide-2026-12-03-airflow.pdf" target="_blank" class="btn-secondary">👁️ Preview Online in Browser</a>
+    </div>
+    <div class="footer">
+      Follow <a href="https://instagram.com/dataaimentor" target="_blank">@dataaimentor</a> on Instagram for daily guides.
+    </div>
+  </div>
+</body>
+</html>

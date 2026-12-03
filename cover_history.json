@@ -13,5 +13,10 @@
     "slug": "dbt",
     "archetype": "face_poster",
     "palette": "electric"
+  },
+  {
+    "slug": "airflow",
+    "archetype": "giant_number",
+    "palette": "sunset"
   }
 ]

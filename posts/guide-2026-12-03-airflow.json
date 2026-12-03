@@ -1,0 +1,1133 @@
+{
+  "tagline": "Master resilient data pipelines with modern Apache Airflow",
+  "description": "From your first directed acyclic graph to production-grade orchestration with sensors, data assets, dynamic task mapping, and automated CI/CD deployments.",
+  "key_terms": [
+    [
+      "DAG",
+      "Directed acyclic graph defining execution order of tasks."
+    ],
+    [
+      "TaskInstance",
+      "Specific run of a task for a given data interval."
+    ],
+    [
+      "Sensor",
+      "Operator that pauses until an external condition is met."
+    ],
+    [
+      "Asset",
+      "Data dependency replacing time-based DAG scheduling."
+    ],
+    [
+      "Backfill",
+      "Running past DAG instances across a historical date range."
+    ],
+    [
+      "XCom",
+      "Cross-communication mechanism to share small task metadata."
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Proficiency in Python including functions, decorators, and basic package management.",
+      "Familiarity with relational databases, SQL queries, and basic Docker containers."
+    ],
+    "outcomes": [
+      "Design, schedule, and monitor production-ready DAGs using the TaskFlow API.",
+      "Implement robust retry policies, alerting callbacks, and resilient sensors.",
+      "Orchestrate event-driven architectures with Airflow assets and datasets.",
+      "Test, containerize, and deploy Airflow with production executors."
+    ],
+    "how_to": [
+      "Build local pipelines via Docker Compose and iterate using the standalone CLI.",
+      "Write unit tests for DAG integrity and custom operators using pytest.",
+      "Simulate backfills and pipeline failures to test recovery mechanisms."
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core architecture, DAG design, and task scheduling basics.",
+      "milestone": "Author and execute basic scheduled DAGs with the TaskFlow API.",
+      "sections": [
+        {
+          "title": "Airflow Architecture and Core Components",
+          "short": "Architecture and Components",
+          "keywords": "scheduler, webserver, worker, metadata",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow is a distributed workflow orchestrator using Directed Acyclic Graphs. Its architecture decouples DAG authoring, state persistence, execution coordination, and worker execution."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Scheduler",
+                  "text": "Monitors DAG files, evaluates triggers, and dispatches tasks to the executor."
+                },
+                {
+                  "label": "Metadata DB",
+                  "text": "Central RDBMS storing execution states, task statuses, credentials, and XComs."
+                },
+                {
+                  "label": "Executor and Workers",
+                  "text": "Pulls queued tasks and runs operator logic across distributed workers."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Role",
+                "Primary Function",
+                "Failure Impact"
+              ],
+              "rows": [
+                [
+                  "Scheduler",
+                  "Evaluates triggers and DAG state",
+                  "New tasks pause; active tasks run"
+                ],
+                [
+                  "Database",
+                  "Persists system metadata and XCom",
+                  "Entire platform halts immediately"
+                ],
+                [
+                  "Workers",
+                  "Runs assigned operator processes",
+                  "Failing task triggers retry policy"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Check database readiness\nairflow db check\n\n# Validate scheduler heartbeats\nairflow jobs check --job-type SchedulerJob\n\n# Inspect cluster processes\nairflow info"
+            },
+            {
+              "type": "callout",
+              "label": "Scheduler Starvation",
+              "text": "Do not run API queries or heavy parsing at top-level DAG script scope. The scheduler parses files every few seconds, causing scheduling lag."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What occurs if the scheduler process dies while tasks run?",
+                  "a": "Active tasks finish on workers, but successor tasks cannot schedule until the scheduler recovers."
+                },
+                {
+                  "q": "Why can the webserver run in read-only mode in production?",
+                  "a": "It only reads and writes metadata DB state; it never schedules or executes workflow code directly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Authoring DAGs with the TaskFlow API",
+          "short": "DAG Authoring and TaskFlow",
+          "keywords": "dag decorator, task decorator, xcom",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The TaskFlow API simplifies DAG authoring via @dag and @task decorators. It wires task dependencies and serializes return values into XComs, eliminating operator boilerplate."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "@task Decorator",
+                  "text": "Converts a Python function into an Airflow operator with typed inputs."
+                },
+                {
+                  "label": "Implicit Wiring",
+                  "text": "Defines task dependencies directly through downstream function calls."
+                },
+                {
+                  "label": "Automatic XCom",
+                  "text": "Serializes task returns into XCom and deserializes them on ingestion."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Paradigm",
+                "Data Passing",
+                "Code Style"
+              ],
+              "rows": [
+                [
+                  "Classic",
+                  "Explicit xcom_pull calls",
+                  "Subclasses and operators"
+                ],
+                [
+                  "TaskFlow",
+                  "Automatic function returns",
+                  "Decorated pure Python"
+                ],
+                [
+                  "Hybrid",
+                  "Uses task.output attribute",
+                  "Mixed functional style"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\nfrom pendulum import datetime\n\n@dag(schedule=None, start_date=datetime(2025, 1, 1))\ndef pipeline():\n    @task\n    def fetch(): return [10, 20]\n    @task\n    def total(x): return sum(x)\n    total(fetch())\npipeline()"
+            },
+            {
+              "type": "callout",
+              "label": "XCom Size Limit",
+              "text": "XCom values reside in the metadata DB. Storing large DataFrames causes severe DB latency. Pass object storage URI references instead."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does TaskFlow determine upstream task execution order?",
+                  "a": "Passing the return value of one task into another creates an implicit upstream dependency edge."
+                },
+                {
+                  "q": "How can a classic operator feed data into a TaskFlow task?",
+                  "a": "Reference the operator output property and supply it as an argument to the decorated task function."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Scheduling Logic and Data Intervals",
+          "short": "Scheduling Data Intervals",
+          "keywords": "cron, data interval, logical date",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow runs DAGs on completed data intervals rather than at the start time. A daily DAG runs at the end of its defined period to process accumulated data. Understanding logical dates prevents common off-by-one scheduling defects."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Data Interval",
+                  "text": "The time window between data_interval_start and data_interval_end covering the processed data."
+                },
+                {
+                  "label": "Logical Date",
+                  "text": "Identifies the nominal start of the data interval; legacy Airflow versions referred to this as execution_date."
+                },
+                {
+                  "label": "Trigger Time",
+                  "text": "The earliest instant a DAG run can execute, occurring at data_interval_end plus schedule lag."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Expression",
+                "Cadence",
+                "First Run Moment"
+              ],
+              "rows": [
+                [
+                  "@daily",
+                  "Midnight to midnight",
+                  "End of day one (Day 2 at 00:00:00)"
+                ],
+                [
+                  "@hourly",
+                  "Top of every hour",
+                  "End of hour one (Day 1 at 01:00:00)"
+                ],
+                [
+                  "Cron: 0 12 * * *",
+                  "Every day at noon",
+                  "Next day at 12:00:00 UTC"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\nfrom pendulum import datetime\n\n@dag(schedule=\"@daily\", start_date=datetime(2025, 1, 1))\ndef daily_etl():\n    @task\n    def process_window(**context):\n        start = context[\"data_interval_start\"]\n        end = context[\"data_interval_end\"]\n    process_window()\ndaily_etl()"
+            },
+            {
+              "type": "callout",
+              "label": "Execution Date Trap",
+              "text": "execution_date does not mean the moment the task is running. It marks the start of the data interval. Use data_interval_start to avoid semantic confusion."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When does a DAG with start_date Jan 1 and @daily schedule run?",
+                  "a": "It triggers at midnight on Jan 2, after the full 24-hour interval for Jan 1 has completely closed."
+                },
+                {
+                  "q": "Why did Airflow replace execution_date with data intervals?",
+                  "a": "To explicitly distinguish between window start, window end, and the actual wall-clock trigger time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Connections, Variables, and Secrets",
+          "short": "Connections and Secrets",
+          "keywords": "connection hooks, airflow variables",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow manages external credentials and runtime parameters via Connections and Variables. Hook abstractions consume Connections to establish authenticated sessions with external databases, APIs, and cloud services without embedding credentials in DAG scripts."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Connections",
+                  "text": "Store hostnames, ports, login credentials, and JSON extras for external service authentication."
+                },
+                {
+                  "label": "Variables",
+                  "text": "Key-value configuration items stored globally in the metadata DB for environment parameters."
+                },
+                {
+                  "label": "Secret Backends",
+                  "text": "Redirect credential lookups directly to systems like HashiCorp Vault or AWS Secrets Manager."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Storage",
+                "Intended Use",
+                "Retrieval Method"
+              ],
+              "rows": [
+                [
+                  "Connection",
+                  "Database and API credentials",
+                  "BaseHook.get_connection()"
+                ],
+                [
+                  "Variable",
+                  "Global configuration flags",
+                  "Variable.get()"
+                ],
+                [
+                  "Secret Backend",
+                  "Externalized secure secrets",
+                  "Dynamic fallback lookup"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import task\nfrom airflow.hooks.base import BaseHook\nfrom airflow.models import Variable\n\n@task\ndef query_warehouse():\n    conn = BaseHook.get_connection(\"postgres_dw\")\n    retries = Variable.get(\"retries\", default_var=3)\n    return f\"{conn.host}:{conn.port}\""
+            },
+            {
+              "type": "callout",
+              "label": "Top-Level Variable Trap",
+              "text": "Calling Variable.get() or BaseHook at top-level DAG script scope queries the metadata DB during every scheduler parse loop. Always access them inside task bodies."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why should you avoid querying Variables in top-level DAG code?",
+                  "a": "The scheduler parses DAG files every few seconds; top-level queries saturate metadata database connections."
+                },
+                {
+                  "q": "What is the benefit of configuring an external Secret Backend?",
+                  "a": "It keeps sensitive credentials out of the Airflow metadata DB and aligns with central enterprise vault audits."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Operational resilience, retries, sensors, and dependencies.",
+      "milestone": "Deploy resilient pipelines with custom retries, hooks, and sensors.",
+      "sections": [
+        {
+          "title": "Failure Handling, Retries, and Callbacks",
+          "short": "Retries and Callbacks",
+          "keywords": "retries, retry delay, sla, callbacks",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow manages transient faults and terminal states using retries and callbacks. Tasks support backoffs, retry limits, and automated alerting hooks for failures, retries, and SLA breaches without requiring manual operator intervention."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Exponential Backoff",
+                  "text": "Multiplies retry_delay progressively to ease pressure on downstream APIs during outages."
+                },
+                {
+                  "label": "State Callbacks",
+                  "text": "Invokes Python functions on failure, retry, or success, receiving task instance context."
+                },
+                {
+                  "label": "SLA Tracking",
+                  "text": "Tracks completion deadlines calculated relative to the start of the data interval."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Callback",
+                "Trigger Condition",
+                "Scope"
+              ],
+              "rows": [
+                [
+                  "on_failure_callback",
+                  "Terminal task failure",
+                  "Task or DAG"
+                ],
+                [
+                  "on_retry_callback",
+                  "Failed try with retries left",
+                  "Task or DAG"
+                ],
+                [
+                  "sla_miss_callback",
+                  "Run breaches SLA window",
+                  "DAG level"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datetime import timedelta\nfrom airflow.decorators import task\n\ndef notify_failure(context):\n    task_id = context[\"task\"].task_id\n    print(f\"Task failed: {task_id}\")\n\n@task(\n    retries=3,\n    retry_delay=timedelta(minutes=2),\n    on_failure_callback=notify_failure,\n)\ndef extract_data():\n    return [1, 2, 3]"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Keep callbacks lightweight; blocking HTTP requests in callbacks stall executor worker processes and delay task state synchronization."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do callbacks access raised errors?",
+                  "a": "The context dictionary provides an exception key containing the error object."
+                },
+                {
+                  "q": "How does execution_timeout differ from sla?",
+                  "a": "Timeout kills a running task; SLA only generates an alert when breached."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Sensors and External Triggers",
+          "short": "Sensors and Triggers",
+          "keywords": "sensor, poke, reschedule, trigger",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Sensors pause pipeline progress until an external condition evaluates to true, such as a file arriving in storage or an upstream table partition completing. Selecting the appropriate sensor execution mode prevents worker queue starvation and system-wide task deadlocks."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Poke Mode",
+                  "text": "Holds worker slots continuously while re-checking criteria at poke_interval seconds."
+                },
+                {
+                  "label": "Reschedule Mode",
+                  "text": "Releases worker slots between evaluations by entering up_for_reschedule state."
+                },
+                {
+                  "label": "Deferrable Mode",
+                  "text": "Yields execution to the Triggerer daemon using asynchronous Python asyncio loops."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Mode",
+                "Worker Slot",
+                "Best Use Case"
+              ],
+              "rows": [
+                [
+                  "poke",
+                  "Occupied constantly",
+                  "Fast checks under 60 seconds"
+                ],
+                [
+                  "reschedule",
+                  "Freed between checks",
+                  "Wait times exceeding 5 minutes"
+                ],
+                [
+                  "deferrable",
+                  "Freed completely",
+                  "High-volume external event streams"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datetime import timedelta\nfrom airflow.sensors.filesystem import FileSensor\n\nwait_for_file = FileSensor(\n    task_id=\"wait_for_file\",\n    filepath=\"/opt/airflow/data/input.csv\",\n    mode=\"reschedule\",\n    poke_interval=60,\n    timeout=timedelta(hours=2).total_seconds(),\n)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running long checks in poke mode exhausts worker slots, preventing independent downstream tasks from acquiring execution capacity."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens when a sensor exceeds its timeout?",
+                  "a": "AirflowSensorTimeout is raised, failing the task unless soft_fail is set to True."
+                },
+                {
+                  "q": "Why choose deferrable operators over reschedule mode?",
+                  "a": "A single triggerer process monitors thousands of tasks without scheduler polling overhead."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Historical Backfills and Catchup Runs",
+          "short": "Backfills and Catchup",
+          "keywords": "catchup, backfill cli, re-run tasks",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow schedules DAG runs across explicit historical intervals. When catchup is enabled, the scheduler launches runs for all past intervals between start_date and the current time. Dedicated CLI backfills permit controlled execution over bounded historical windows."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "catchup Flag",
+                  "text": "DAG argument triggering automatic creation of unexecuted historical intervals."
+                },
+                {
+                  "label": "CLI Backfill",
+                  "text": "Command-line tool to run deterministic historical execution windows on demand."
+                },
+                {
+                  "label": "Idempotency",
+                  "text": "Pipeline design ensuring repeated runs for a logical_date produce identical data."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Approach",
+                "Trigger Mechanism",
+                "Concurrency Control"
+              ],
+              "rows": [
+                [
+                  "catchup=True",
+                  "Scheduler automatic",
+                  "Controlled by max_active_runs"
+                ],
+                [
+                  "CLI backfill",
+                  "Manual terminal command",
+                  "Controlled by max_active_tasks"
+                ],
+                [
+                  "Task clear",
+                  "UI or CLI task reset",
+                  "Follows pool slot restrictions"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "airflow dags backfill \\\n    --start-date 2025-01-01 \\\n    --end-date 2025-01-07 \\\n    --rerun-failed-tasks \\\n    --reset-dagruns \\\n    --delay-on-limit 0.5 \\\n    core_etl_pipeline"
+            },
+            {
+              "type": "callout",
+              "label": "Operational Risk",
+              "text": "Enabling catchup=True with an old start_date without max_active_runs can overwhelm external databases with concurrent connections."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do idempotent pipelines handle backfills safely?",
+                  "a": "They overwrite target partitions keyed by logical_date rather than appending rows."
+                },
+                {
+                  "q": "What is the purpose of the --reset-dagruns CLI flag?",
+                  "a": "It deletes existing DAG runs within the date range so backfill can execute cleanly."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Dynamic Task Mapping at Runtime",
+          "short": "Dynamic Task Mapping",
+          "keywords": "expand, partial, dynamic pipelines",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Dynamic Task Mapping enables Airflow to create task instances at runtime based on upstream results. Using expand and partial methods in the TaskFlow API, workflows scale dynamically to process arbitrary file lists, database partitions, or parameter dictionaries without manual DAG edits."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "expand Method",
+                  "text": "Generates one mapped task instance for every element in a passed collection."
+                },
+                {
+                  "label": "partial Method",
+                  "text": "Supplies invariant parameters shared across every mapped task instance."
+                },
+                {
+                  "label": "Map Indexes",
+                  "text": "Assigns each instance a zero-based map_index for isolated logging and retries."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Mapping Method",
+                "Input Type",
+                "Instance Behavior"
+              ],
+              "rows": [
+                [
+                  "expand()",
+                  "Upstream list or dict",
+                  "Spawns one task per element"
+                ],
+                [
+                  "partial()",
+                  "Static keyword arguments",
+                  "Applies constant args to all"
+                ],
+                [
+                  "expand_kwargs()",
+                  "List of argument dicts",
+                  "Unpacks multiple dynamic kwargs"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\n\n@dag(schedule=None)\ndef dynamic_pipeline():\n    @task\n    def get_batches():\n        return [10, 20, 30]\n\n    @task\n    def process_batch(source: str, batch_id: int):\n        return f\"{source}_{batch_id}\"\n\n    batches = get_batches()\n    process_batch.partial(source=\"s3\").expand(\n        batch_id=batches\n    )"
+            },
+            {
+              "type": "callout",
+              "label": "Scaling Limit",
+              "text": "Avoid expanding collections into tens of thousands of tasks; metadata generation can stress scheduler databases and degrade UI responsiveness."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What value identifies individual dynamic task instances?",
+                  "a": "A unique map_index integer identifies each instance position within the mapped array."
+                },
+                {
+                  "q": "How do regular downstream tasks consume mapped outputs?",
+                  "a": "Downstream tasks receive all mapped instance outputs aggregated into a standard Python list."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Data assets, testing, scaling executors, and CI/CD.",
+      "milestone": "Manage high-scale production Airflow with asset-driven pipelines.",
+      "sections": [
+        {
+          "title": "Data-Driven Orchestration with Assets",
+          "short": "Airflow Assets",
+          "keywords": "assets, datasets, event-driven DAGs",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow assets decouple producer and consumer pipelines by triggering execution upon data readiness rather than fixed cron clocks. Upstream tasks declare written assets via outlets, allowing consumers to evaluate dependency expressions without polling sensors or hardcoded cross-DAG coupling."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "URI Matching",
+                  "text": "Assets use standard URIs like s3://lake/users to connect producer and consumer tasks."
+                },
+                {
+                  "label": "Asset Logic",
+                  "text": "Consumers combine assets with bitwise operators to model AND and OR dependencies."
+                },
+                {
+                  "label": "Blast Radius",
+                  "text": "Downstream failures do not block producers, isolating organizational dependencies."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Trigger",
+                "Coupling",
+                "Trade-off"
+              ],
+              "rows": [
+                [
+                  "Cron",
+                  "None",
+                  "Ignores delays and risks dry runs"
+                ],
+                [
+                  "Sensor",
+                  "Tight",
+                  "Consumes worker slots while polling"
+                ],
+                [
+                  "Asset",
+                  "Loose",
+                  "Requires uniform storage URI schemas"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.assets import Asset\nfrom airflow.decorators import dag, task\n\nraw = Asset(\"s3://warehouse/users.parquet\")\n\n@dag(schedule=[raw], dag_id=\"sync_users\")\ndef pipeline():\n    @task\n    def load():\n        return \"Loaded fresh partition\"\n    load()\npipeline()"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Emitting an asset outlet before confirming record counts can trigger downstream DAGs on empty or malformed files."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What happens if a task with an asset outlet fails?",
+                  "a": "The update event is skipped, preventing downstream consumer execution."
+                },
+                {
+                  "q": "How do you trigger a consumer when both of two assets update?",
+                  "a": "Use a bitwise AND expression between assets as the schedule parameter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Unit Testing DAGs and CI Validation",
+          "short": "Testing DAGs and CI",
+          "keywords": "dag validation, pytest, mocked hooks",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Unit testing Airflow DAGs catches syntax errors, cycles, and missing configs before merging. Automated CI suites instantiate the DagBag to detect import regressions, assert retry policies across pipelines, and mock external service hooks to validate custom operator logic offline."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "DagBag Validation",
+                  "text": "Detects parsing failures, import errors, and cycle dependencies across all repository DAGs."
+                },
+                {
+                  "label": "Policy Enforcement",
+                  "text": "Asserts standard configurations like retries, SLA limits, and alerting callbacks."
+                },
+                {
+                  "label": "Hook Mocking",
+                  "text": "Mocks remote cloud APIs with pytest fixtures to test operator logic without real credentials."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Layer",
+                "Validates",
+                "Method"
+              ],
+              "rows": [
+                [
+                  "Integrity",
+                  "Parsing and cycles",
+                  "DagBag import assertions"
+                ],
+                [
+                  "Structure",
+                  "Retries and timeouts",
+                  "DAG default_args inspections"
+                ],
+                [
+                  "Logic",
+                  "Task data transformations",
+                  "Mocked Hook execute tests"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.models import DagBag\n\ndef test_dag_integrity():\n    bag = DagBag(dag_folder=\"dags/\", include_examples=False)\n    assert not bag.import_errors, bag.import_errors\n    dag = bag.get_dag(\"sync_users\")\n    assert dag is not None\n    assert dag.default_args.get(\"retries\", 0) >= 2\ntest_dag_integrity()"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Pass include_examples=False to DagBag in CI to prevent scanning standard Airflow examples."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why test DagBag import errors in CI?",
+                  "a": "It detects broken Python imports and cycles before files reach the scheduler."
+                },
+                {
+                  "q": "How do you test operators without external services?",
+                  "a": "Patch the underlying Airflow Hook using pytest unittest.mock fixtures."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Celery and Kubernetes Executors",
+          "short": "Production Executors",
+          "keywords": "celery executor, k8s executor, queue",
+          "hours": 6,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Executors control task execution. CeleryExecutor pushes tasks to persistent worker daemons via brokers like Redis. KubernetesExecutor launches an ephemeral pod per task, trading pod startup overhead for elastic scaling and dependency isolation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Celery Warm Workers",
+                  "text": "Avoids container boot delays, making it ideal for frequent, short-lived tasks."
+                },
+                {
+                  "label": "K8s Isolation",
+                  "text": "Provides custom Docker images, memory bounds, and CPU requests per task."
+                },
+                {
+                  "label": "Broker Overhead",
+                  "text": "Celery requires running and monitoring an external queue such as Redis or RabbitMQ."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Executor",
+                "Latency",
+                "Isolation"
+              ],
+              "rows": [
+                [
+                  "Celery",
+                  "Sub-second",
+                  "Shared OS worker process"
+                ],
+                [
+                  "Kubernetes",
+                  "10 to 30s",
+                  "Dedicated pod boundary"
+                ],
+                [
+                  "CeleryK8s",
+                  "Hybrid",
+                  "Queue-based allocation"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\n\n@dag(schedule=None, dag_id=\"routed_work\")\ndef routed_work():\n    @task(queue=\"kubernetes\")\n    def heavy_job(): return \"Runs in pod\"\n    @task(queue=\"default\")\n    def fast_job(): return \"Runs on worker\"\n    heavy_job() >> fast_job()\nrouted_work()"
+            },
+            {
+              "type": "callout",
+              "label": "Operational Trade-off",
+              "text": "Pod creation latency on Kubernetes can bottleneck pipelines containing thousands of quick, fine-grained tasks."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you choose CeleryExecutor over KubernetesExecutor?",
+                  "a": "For high-volume, sub-second tasks where pod boot overhead slows down SLAs."
+                },
+                {
+                  "q": "How does CeleryKubernetesExecutor divide task workloads?",
+                  "a": "Tasks assigned to the kubernetes queue spawn pods; remaining tasks use Celery."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Performance Tuning and Pool Governance",
+          "short": "Performance and Pools",
+          "keywords": "pools, parallelism, max active runs",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Airflow performance requires tuning concurrency settings and slot pools. Without pool governance and run limits, unexpected backfills saturate worker nodes, exhaust database connection limits, and slow scheduler heartbeat intervals."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Slot Pools",
+                  "text": "Limit concurrent tasks targeting shared databases to prevent connection exhaustion."
+                },
+                {
+                  "label": "Run Throttling",
+                  "text": "Set max_active_runs to stop backfills from launching dozens of runs at once."
+                },
+                {
+                  "label": "Parse Frequency",
+                  "text": "Tune min_file_process_interval so the scheduler avoids parsing static files constantly."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Setting",
+                "Level",
+                "Risk if Misconfigured"
+              ],
+              "rows": [
+                [
+                  "parallelism",
+                  "Global",
+                  "Exhausts global worker concurrency"
+                ],
+                [
+                  "max_active_runs",
+                  "Per DAG",
+                  "Floods queues during backfill bursts"
+                ],
+                [
+                  "pool slots",
+                  "Shared",
+                  "Crashes downstream database connections"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from airflow.decorators import dag, task\n\n@dag(schedule=\"@daily\", dag_id=\"governed\", max_active_runs=1)\ndef governed():\n    @task(pool=\"dw_cluster\", pool_slots=2)\n    def query_warehouse():\n        return \"Runs within allocated pool slots\"\n    query_warehouse()\ngoverned()"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running database queries at top-level DAG scope forces the scheduler to execute them on every parse loop, starving workers."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why configure max_active_runs on scheduled batch DAGs?",
+                  "a": "It prevents backfills from spawning too many simultaneous DAG runs."
+                },
+                {
+                  "q": "How do Airflow pools safeguard external systems?",
+                  "a": "They cap the concurrent task slots allowed to query that system."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production Deployment and Monitoring",
+          "short": "Deploy and Monitor",
+          "keywords": "helm, otel, logging, health check",
+          "hours": 5,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Production Airflow deployments rely on container orchestration, health probes, remote logging, and telemetry. Teams run the official Helm chart on Kubernetes, stream task logs to object storage, and export OpenTelemetry metrics to detect scheduler stalls and worker saturation."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Helm Architecture",
+                  "text": "Deploys schedulers, triggerers, and webservers with Kubernetes probes and pgBouncer pooling."
+                },
+                {
+                  "label": "OpenTelemetry",
+                  "text": "Exports scheduler heartbeat, DAG parse duration, and executor task slots to monitoring backends."
+                },
+                {
+                  "label": "Remote Logging",
+                  "text": "Uploads task logs to cloud storage so logs persist after worker pods terminate."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Signal",
+                "Endpoint / Metric",
+                "Alert Trigger"
+              ],
+              "rows": [
+                [
+                  "Health",
+                  "GET /health",
+                  "Scheduler or web service dead"
+                ],
+                [
+                  "Heartbeat",
+                  "scheduler_heartbeat",
+                  "Metastore lag or locked loop"
+                ],
+                [
+                  "Parse Time",
+                  "dag_processing.last_duration",
+                  "Spike in DAG file parse time"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "config:\n  metrics:\n    otel_on: \"True\"\n    otel_host: \"otel-collector.monitoring\"\n    otel_port: \"4318\"\n  logging:\n    remote_logging: \"True\"\n    remote_base_log_folder: \"s3://prod-logs\""
+            },
+            {
+              "type": "callout",
+              "label": "Production Warning",
+              "text": "Without remote logging enabled, task logs vanish as soon as ephemeral worker pods shut down."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does Kubernetes detect a dead scheduler process?",
+                  "a": "Via the /health HTTP endpoint or scheduler heartbeat checks."
+                },
+                {
+                  "q": "Why is remote logging necessary with KubernetesExecutor?",
+                  "a": "Worker pods terminate on completion, deleting local container logs."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Apache Airflow Orchestration",
+  "slug": "airflow",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Daily FX Ingestion Pipeline",
+      "level": "Beginner",
+      "build": "Build a TaskFlow DAG fetching daily FX rates, cleaning payload values, and loading into SQLite.",
+      "skills": "TaskFlow API, Cron scheduling, XCom serialization, SQLite"
+    },
+    {
+      "name": "S3 Object Arrival Sensor Pipeline",
+      "level": "Beginner",
+      "build": "Implement S3KeySensor with poke mode to detect incoming CSV files, triggering data validation tasks.",
+      "skills": "S3KeySensor, Airflow Connections, Task dependencies, Soft fail"
+    },
+    {
+      "name": "Data-Aware Asset ELT Pipeline",
+      "level": "Intermediate",
+      "build": "Synchronize producer and consumer pipelines using Dataset URI triggers without tight coupling.",
+      "skills": "Airflow Datasets, Data-aware scheduling, Producer-consumer DAGs"
+    },
+    {
+      "name": "Resilient API Extractor with Backoff",
+      "level": "Intermediate",
+      "build": "Implement exponential backoff retries, SLA miss alerts, and dead-letter queues across ingestion tasks.",
+      "skills": "Retry callbacks, Exponential backoff, SLA misses, Error handling"
+    },
+    {
+      "name": "CI/CD DAG Integrity Test Suite",
+      "level": "Advanced",
+      "build": "Automate DagBag import tests in pytest and execute scheduled multi-month CLI backfills with concurrency.",
+      "skills": "DagBag unit testing, pytest, Airflow CLI backfills, Concurrency"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "TaskFlow API DAG Definition",
+      "lang": "python",
+      "code": "from airflow.decorators import dag, task\nfrom datetime import datetime\n@dag(schedule=\"0 0 * * *\", start_date=datetime(2024, 1, 1))\ndef etl():\n    @task\n    def fetch(): return {\"status\": \"ok\"}"
+    },
+    {
+      "heading": "Task Retries and Backoff Config",
+      "lang": "python",
+      "code": "from datetime import timedelta\nargs = {\"retries\": 3, \"retry_exponential_backoff\": True,\n        \"retry_delay\": timedelta(minutes=5),\n        \"max_retry_delay\": timedelta(hours=1)}\n@task(default_args=args, on_failure_callback=send_alert)\ndef run_query(): pass"
+    },
+    {
+      "heading": "Data-Aware Scheduling with Assets",
+      "lang": "python",
+      "code": "from airflow.datasets import Dataset\nfrom airflow.decorators import task\ns3_data = Dataset(\"s3://bucket/data.parquet\")\n@task(outlets=[s3_data])\ndef produce(): pass\n# Downstream: @dag(schedule=[s3_data])"
+    },
+    {
+      "heading": "CLI Task Testing and Backfill",
+      "lang": "bash",
+      "code": "# Test a single task without metadata DB dependency\nairflow tasks test example_dag process_data 2024-01-01\n# Run backfill over historical date window\nairflow dags backfill -s 2024-01-01 -e 2024-01-07 example_dag\n# Clear task instance errors to trigger rerun\nairflow tasks clear -d -s 2024-01-01 -e 2024-01-02 example_dag"
+    },
+    {
+      "heading": "DAG Integrity Unit Test",
+      "lang": "python",
+      "code": "from airflow.models import DagBag\ndef test_no_import_errors():\n    dag_bag = DagBag(dag_folder=\"dags/\", include_examples=False)\n    assert len(dag_bag.import_errors) == 0, dag_bag.import_errors\n    for dag_id, dag in dag_bag.dags.items():\n        assert len(dag.tasks) > 0, f\"{dag_id} has no tasks\""
+    }
+  ]
+}
