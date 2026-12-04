@@ -38,5 +38,10 @@
     "slug": "mlops-llmops",
     "archetype": "centered_hero",
     "palette": "purple_night"
+  },
+  {
+    "slug": "machine-learning",
+    "archetype": "face_poster",
+    "palette": "electric"
   }
 ]

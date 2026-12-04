@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 18,
+  "next_topic_index": 19,
   "posted": [
     {
       "date": "2026-11-29",
@@ -90,6 +90,11 @@
       "date": "2026-12-04",
       "slug": "mlops-llmops",
       "tag": "guide-2026-12-04-mlops-llmops"
+    },
+    {
+      "date": "2026-12-05",
+      "slug": "machine-learning",
+      "tag": "guide-2026-12-05-machine-learning"
     }
   ]
 }

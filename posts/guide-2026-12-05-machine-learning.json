@@ -1,0 +1,1181 @@
+{
+  "tagline": "Foundations to production machine learning engineering",
+  "description": "A structured technical pathway covering statistical foundations, classical models, feature pipelines, rigorous validation, and scalable inference architecture.",
+  "key_terms": [
+    [
+      "Loss Function",
+      "Mathematical metric measuring model error on predictions."
+    ],
+    [
+      "Gradient Descent",
+      "Iterative optimization method updating parameters via slope."
+    ],
+    [
+      "Data Leakage",
+      "Accidental inclusion of test signals during training phase."
+    ],
+    [
+      "Overfitting",
+      "High variance state where model memorizes training noise."
+    ],
+    [
+      "Drift Detection",
+      "Monitoring shifts in input distribution or target concepts."
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Basic proficiency in Python programming including data structures.",
+      "Introductory linear algebra, calculus, and probability concepts."
+    ],
+    "outcomes": [
+      "Design, train, and diagnose supervised and unsupervised ML models.",
+      "Implement leak-free data preprocessing and feature engineering.",
+      "Validate models reliably using appropriate domain metrics.",
+      "Deploy scalable inference pipelines with drift monitoring."
+    ],
+    "how_to": [
+      "Implement algorithms from scratch once before using frameworks.",
+      "Profile failure modes on dirty data rather than clean benchmarks.",
+      "Build end-to-end projects with production test harnesses."
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Core mathematics, data analysis, and basic models",
+      "milestone": "Build and evaluate baseline linear models on structured datasets",
+      "sections": [
+        {
+          "title": "Applied Linear Algebra and Calculus",
+          "short": "Matrix math and derivatives",
+          "keywords": "vectors, matrices, gradients, chain rule",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Applied Linear Algebra and Calculus"
+            },
+            {
+              "type": "text",
+              "text": "Machine learning models parameterize data spaces using vectors and linear maps, updating parameters through partial derivatives. Matrix transformations project observations between coordinate systems, while multivariate calculus determines how changes in high-dimensional weights influence downstream scalar loss."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Matrix Rank",
+                  "text": "Determines the true dimensionality of feature span. Deficient rank causes collinearity and non-invertible covariance matrices."
+                },
+                {
+                  "label": "Eigen Decomposition",
+                  "text": "Identifies orthogonal axes of maximum variance, forming the mathematical foundation of principal component analysis."
+                },
+                {
+                  "label": "The Chain Rule",
+                  "text": "Enables automatic differentiation by propagating local Jacobians backward from final loss through nested functional layers."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Operation",
+                "Input Shapes",
+                "Primary ML Usage"
+              ],
+              "rows": [
+                [
+                  "Inner Product",
+                  "(N,), (N,)",
+                  "Feature projection and kernel similarity"
+                ],
+                [
+                  "Matrix Multiply",
+                  "(M, K), (K, N)",
+                  "Dense layer forward pass transformation"
+                ],
+                [
+                  "Outer Product",
+                  "(M,), (N,)",
+                  "Covariance calculation and rank-1 updates"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import numpy as np\n\nX = np.array([[1.0, 2.0], [3.0, 4.0]])\nw = np.array([0.5, -0.5])\ny_true = np.array([1.0, 0.0])\n\ny_pred = X @ w\nerror = y_pred - y_true\ngradient = (2 / len(X)) * (X.T @ error)\nw_updated = w - 0.01 * gradient"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Confusing element-wise multiplication with matrix dot products leads to silent broadcasting bugs that distort dimensions without throwing immediate runtime errors."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is positive semi-definiteness required for covariance matrices?",
+                  "a": "It ensures non-negative variance for all feature combinations, guaranteeing convex surfaces with well-defined global minima."
+                },
+                {
+                  "q": "What does a zero determinant signify in an input data matrix?",
+                  "a": "It indicates linearly dependent columns, meaning redundant features exist and the matrix has no unique mathematical inverse."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Probability and Descriptive Statistics",
+          "short": "Distributions and testing",
+          "keywords": "distributions, Bayes rule, hypothesis",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Probability and Descriptive Statistics"
+            },
+            {
+              "type": "text",
+              "text": "Probability quantifies data-generating uncertainty, while statistics extracts properties from finite samples. Supervised training maximizes likelihood under assumed probability distributions, making metric selection and statistical significance testing essential for validating model divergence from random baselines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Central Tendency",
+                  "text": "Mean is sensitive to outliers; median minimizes absolute errors and remains robust on skewed operational distributions."
+                },
+                {
+                  "label": "Bayes Rule",
+                  "text": "Updates hypothesis probability via prior beliefs and likelihood evidence, balancing domain knowledge with observed data."
+                },
+                {
+                  "label": "Hypothesis Testing",
+                  "text": "P-values under null hypotheses prevent deploying spurious patterns, while power analysis guards against false negatives."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Distribution",
+                "Support",
+                "Typical ML Context"
+              ],
+              "rows": [
+                [
+                  "Gaussian",
+                  "Real numbers",
+                  "Residual errors and weight initialization"
+                ],
+                [
+                  "Bernoulli",
+                  "Values 0 or 1",
+                  "Binary classification target probabilities"
+                ],
+                [
+                  "Poisson",
+                  "Non-negative integers",
+                  "Count-based event arrival modeling"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import scipy.stats as stats\n\nctrl = [0.12, 0.15, 0.11, 0.14, 0.13]\ntrt = [0.16, 0.18, 0.15, 0.17, 0.19]\n\nt_stat, p_val = stats.ttest_ind(ctrl, trt, equal_var=False)\nsignificant = p_val < 0.05"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Always evaluate statistical power alongside sample size before running online A/B tests to ensure minimum detectable effects are practically meaningful."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the key difference between PDF and PMF?",
+                  "a": "A PMF returns discrete probabilities, while a continuous PDF gives density values that must be integrated over an interval."
+                },
+                {
+                  "q": "When does the Central Limit Theorem fail in production systems?",
+                  "a": "It fails for heavy-tailed distributions with infinite variance, such as Pareto-distributed network traffic or financial shocks."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Data Manipulation and Exploratory Analysis",
+          "short": "EDA and data cleaning",
+          "keywords": "pandas, numpy, outliers, visualization",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Data Manipulation and Exploratory Analysis"
+            },
+            {
+              "type": "text",
+              "text": "Exploratory data analysis transforms raw observational tables into structured, anomaly-free inputs. Inspecting distributions, missing value patterns, and feature interactions exposes selection bias and data drift before features reach training pipelines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Missingness Mechanisms",
+                  "text": "Data missing completely at random permits imputation; data missing not at random introduces bias if dropped naively."
+                },
+                {
+                  "label": "Vectorized Processing",
+                  "text": "Batch SIMD array operations in NumPy and Pandas avoid Python interpreter overhead and reduce execution latency."
+                },
+                {
+                  "label": "Outlier Detection",
+                  "text": "Interquartile range thresholds isolate skewed records without imposing parametric normal assumptions on distributions."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Robustness",
+                "Primary Trade-off"
+              ],
+              "rows": [
+                [
+                  "Z-Score Cutoff",
+                  "Low",
+                  "Distorted by extreme values in small sets"
+                ],
+                [
+                  "IQR Fencing",
+                  "High",
+                  "Ignores multivariate relationship nuances"
+                ],
+                [
+                  "Isolation Forest",
+                  "Very High",
+                  "Requires tuning contamination parameters"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import pandas as pd\n\ndf = pd.DataFrame({'val': [10, 12, 11, 100, 13]})\nq1 = df['val'].quantile(0.25)\nq3 = df['val'].quantile(0.75)\niqr = q3 - q1\n\nclean_df = df[(df['val'] >= q1 - 1.5 * iqr) &\n              (df['val'] <= q3 + 1.5 * iqr)]"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Calculating imputation statistics across the entire dataset before splitting causes data leakage from test partitions into training features."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use median imputation over mean imputation for financial logs?",
+                  "a": "Financial data is right-skewed; the median reflects central tendency without being distorted by rare, extreme transactions."
+                },
+                {
+                  "q": "How does memory footprint differ between float64 and float32 in Pandas?",
+                  "a": "Float32 halves RAM usage compared to float64 with negligible precision loss, avoiding out-of-memory crashes during batch loads."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Classical Linear Models and Optimization",
+          "short": "Regression and gradients",
+          "keywords": "linear regression, logistic, SGD, loss",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Classical Linear Models and Optimization"
+            },
+            {
+              "type": "text",
+              "text": "Linear and logistic models estimate relationship coefficients through convex optimization. By pairing explicit loss formulations with regularized gradient descent, these algorithms deliver interpretable, low-latency baselines for tabular prediction and real-time scorecards."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Convex Loss Landscapes",
+                  "text": "Squared error and cross-entropy yield single global minima for linear forms, guaranteeing convergence under proper schedules."
+                },
+                {
+                  "label": "L1 vs L2 Shrinkage",
+                  "text": "L1 drives non-informative weights to zero for feature selection; L2 shrinks weights evenly to stabilize collinear matrices."
+                },
+                {
+                  "label": "Optimization Engines",
+                  "text": "Stochastic gradient descent updates parameters per mini-batch, scaling smoothly to datasets too large for main memory."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Model",
+                "Loss Objective",
+                "Target Domain"
+              ],
+              "rows": [
+                [
+                  "OLS Regression",
+                  "Mean Squared Error",
+                  "Continuous unbounded outputs"
+                ],
+                [
+                  "Ridge / Lasso",
+                  "MSE + Penalty Term",
+                  "Multicollinear continuous features"
+                ],
+                [
+                  "Logistic Classifier",
+                  "Binary Cross-Entropy",
+                  "Calibrated class probabilities"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.linear_model import SGDClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import make_pipeline\n\npipe = make_pipeline(\n    StandardScaler(),\n    SGDClassifier(loss='log_loss', penalty='l2', alpha=1e-4)\n)\npipe.fit(X_train, y_train)\nprobs = pipe.predict_proba(X_test)[:, 1]"
+            },
+            {
+              "type": "callout",
+              "label": "Production Tip",
+              "text": "Gradient descent fails without uniform feature scaling; features with massive absolute ranges dominate weight updates and stall convergence."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is the normal equation rarely used for large datasets?",
+                  "a": "Computing and inverting X.T @ X scales cubically with feature count and linearly with rows, making SGD far more scalable."
+                },
+                {
+                  "q": "How do you interpret a logistic regression weight of 0.40?",
+                  "a": "A one-unit increase in the feature multiplies the odds of the positive outcome by exp(0.40), or about 1.49, holding others fixed."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Tree ensembles, clustering, and feature workflows",
+      "milestone": "Develop validated non-linear pipelines on tabular data",
+      "sections": [
+        {
+          "title": "Tree-Based Models and Ensemble Methods",
+          "short": "Random forests and boosting",
+          "keywords": "decision trees, XGBoost, LightGBM",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Tree-Based Models and Ensemble Methods"
+            },
+            {
+              "type": "text",
+              "text": "Tree ensembles combine decision trees to balance bias and variance. Bagging averages decorrelated deep trees to cut variance. Boosting trains shallow trees sequentially on loss residuals to cut bias."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Random Forest",
+                  "text": "Aggregates bootstrapped trees with random feature subsets to lower variance."
+                },
+                {
+                  "label": "XGBoost",
+                  "text": "Regularized gradient boosting using second-order gradients and exact or histogram splits."
+                },
+                {
+                  "label": "LightGBM",
+                  "text": "Leaf-wise splits and histogram binning for fast training on large tabular datasets."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Model",
+                "Split",
+                "Primary Trade-off"
+              ],
+              "rows": [
+                [
+                  "Random Forest",
+                  "Level-wise",
+                  "Memory heavy, minimal tuning"
+                ],
+                [
+                  "XGBoost",
+                  "Depth-wise",
+                  "Accurate, slow on wide datasets without histogram mode"
+                ],
+                [
+                  "LightGBM",
+                  "Leaf-wise",
+                  "Extremely fast, prone to small-data overfit"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import lightgbm as lgb\nfrom sklearn.datasets import make_classification\n\nX, y = make_classification(n_samples=500, n_features=10)\nds = lgb.Dataset(X, label=y)\nparams = {\"objective\": \"binary\", \"learning_rate\": 0.05}\nmodel = lgb.train(params, ds, num_boost_round=50)\npreds = model.predict(X)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using deep trees in boosting. Boosters require shallow learners (depth 3 to 6); deep trees overfit early residuals."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why randomize feature selection at each tree split?",
+                  "a": "It decorrelates individual trees so variance drops upon averaging."
+                },
+                {
+                  "q": "What is the key advantage of LightGBM histogram binning?",
+                  "a": "It buckets continuous values into discrete bins, cutting memory and split evaluation time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Unsupervised Learning and Dimensionality",
+          "short": "Clustering and PCA",
+          "keywords": "k-means, PCA, t-SNE, embeddings",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Unsupervised Learning and Dimensionality"
+            },
+            {
+              "type": "text",
+              "text": "Unsupervised methods uncover latent structures in unlabeled data. Dimensionality reduction compresses wide feature spaces to eliminate multicollinearity, speed up training, and visualize complex manifolds."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "K-Means",
+                  "text": "Partitions data into k spherical clusters by minimizing inertia."
+                },
+                {
+                  "label": "PCA",
+                  "text": "Finds orthogonal axes of maximal variance via singular value decomposition."
+                },
+                {
+                  "label": "t-SNE",
+                  "text": "Nonlinear manifold projection suited for visualization, not feature pipelines."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Method",
+                "Type",
+                "Primary Use"
+              ],
+              "rows": [
+                [
+                  "K-Means",
+                  "Clustering",
+                  "Vector quantization, customer grouping"
+                ],
+                [
+                  "PCA",
+                  "Linear reduction",
+                  "Denoising, pipeline dimensionality reduction"
+                ],
+                [
+                  "t-SNE",
+                  "Manifold",
+                  "Qualitative 2D and 3D visual exploration"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.decomposition import PCA\nfrom sklearn.cluster import KMeans\nfrom sklearn.preprocessing import StandardScaler\n\nX_scaled = StandardScaler().fit_transform(X)\npca = PCA(n_components=2)\nX_proj = pca.fit_transform(X_scaled)\nkmeans = KMeans(n_clusters=3, n_init=10, random_state=42)\nclusters = kmeans.fit_predict(X_proj)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Skipping standardization before PCA. Features with large variances dominate the principal components solely due to scale."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why avoid t-SNE for feature pipelines?",
+                  "a": "It lacks a parametric mapping function to transform new, unseen test instances."
+                },
+                {
+                  "q": "How do you determine optimal clusters in K-Means?",
+                  "a": "Identify the inertia inflection point with the elbow method or evaluate silhouette scores."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Feature Engineering and Data Preprocessing",
+          "short": "Encoding and scaling",
+          "keywords": "imputation, scaling, one-hot, target",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Feature Engineering and Data Preprocessing"
+            },
+            {
+              "type": "text",
+              "text": "Feature engineering converts raw data into informative model inputs. Sound preprocessing resolves missingness and scales numeric features while preventing data leakage across train and test splits."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Imputation",
+                  "text": "Median for skewed values, mode for categories. Use indicator flags if absence is informative."
+                },
+                {
+                  "label": "Scaling",
+                  "text": "StandardScaler for Gaussian inputs; RobustScaler for outliers; MinMaxScaler for bounded ranges."
+                },
+                {
+                  "label": "Encoding",
+                  "text": "One-hot for low cardinality; target encoding with regularization for high cardinality categories."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Best For",
+                "Leakage Risk"
+              ],
+              "rows": [
+                [
+                  "One-Hot",
+                  "Low cardinality (<10)",
+                  "None (unsupervised)"
+                ],
+                [
+                  "Target Encoding",
+                  "High cardinality (>20)",
+                  "High (needs out-of-fold)"
+                ],
+                [
+                  "RobustScaler",
+                  "Data with extreme outliers",
+                  "None if fit on train only"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\n\npreprocessor = ColumnTransformer([\n    (\"num\", StandardScaler(), [\"age\", \"fare\"]),\n    (\"cat\", OneHotEncoder(drop=\"first\"), [\"embarked\"])\n])\nX_proc = preprocessor.fit_transform(df)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Fit transformers solely on training folds. Fitting on full datasets leaks test statistics into training, producing over-optimistic validation metrics."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When should you use target encoding over one-hot?",
+                  "a": "When cardinality is high, avoiding huge sparse feature matrices."
+                },
+                {
+                  "q": "Why compute target encodings out-of-fold?",
+                  "a": "To prevent label leakage and severe overfitting on training splits."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Model Evaluation and Cross-Validation",
+          "short": "Metrics and validation",
+          "keywords": "ROC-AUC, F1, stratified CV, leakage",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Model Evaluation and Cross-Validation"
+            },
+            {
+              "type": "text",
+              "text": "Validation schemes quantify generalization error. Metrics must reflect class imbalance and real costs, while splitting strategies must mirror production dependencies to avoid data leakage."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Stratified K-Fold",
+                  "text": "Maintains label class proportions across folds, vital for imbalanced datasets."
+                },
+                {
+                  "label": "ROC-AUC",
+                  "text": "Measures ranking across thresholds; insensitive to class prevalence shifts."
+                },
+                {
+                  "label": "Precision-Recall",
+                  "text": "PR-AUC and F1 isolate performance on the minority positive class."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Target Context",
+                "Vulnerability"
+              ],
+              "rows": [
+                [
+                  "ROC-AUC",
+                  "Balanced or ranked tasks",
+                  "Misleading on rare classes"
+                ],
+                [
+                  "PR-AUC / F1",
+                  "Severe imbalance (fraud)",
+                  "Sensitive to tuned threshold"
+                ],
+                [
+                  "GroupKFold",
+                  "Grouped entities (users)",
+                  "Higher fold variance"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.ensemble import RandomForestClassifier\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nclf = RandomForestClassifier(max_depth=5, random_state=42)\nscores = cross_val_score(clf, X, y, cv=cv, scoring=\"roc_auc\")\nprint(\"Mean ROC-AUC:\", scores.mean())"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Using random K-Fold on time-series or grouped records. Shuffling across time or user IDs leaks future and identity signals into validation."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why prefer PR-AUC over ROC-AUC on rare fraud cases?",
+                  "a": "PR-AUC ignores true negatives, highlighting false alarms and missed frauds."
+                },
+                {
+                  "q": "What is data leakage in cross-validation?",
+                  "a": "Fitting preprocessing steps on full data prior to splitting into folds."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "Neural networks, MLOps, and production systems",
+      "milestone": "Deploy and monitor robust ML services with automated CI/CD",
+      "sections": [
+        {
+          "title": "Neural Networks and Deep Learning Basics",
+          "short": "MLP and backpropagation",
+          "keywords": "perceptrons, backprop, PyTorch, relu",
+          "hours": 30,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Deep Learning Fundamentals"
+            },
+            {
+              "type": "text",
+              "text": "Neural networks process input vectors through layered linear transformations paired with non-linear activation functions. Backpropagation applies the calculus chain rule to compute loss gradients for weight optimization."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Activation",
+                  "text": "ReLU avoids vanishing gradients; Sigmoid outputs probabilities."
+                },
+                {
+                  "label": "Backpropagation",
+                  "text": "Propagates errors backward to calculate parameter gradients."
+                },
+                {
+                  "label": "Optimization",
+                  "text": "Adam scales learning rates per parameter to accelerate convergence."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Function",
+                "Failure Mode"
+              ],
+              "rows": [
+                [
+                  "ReLU",
+                  "Non-linear zero gating",
+                  "Dying neurons from zero gradient"
+                ],
+                [
+                  "Sigmoid",
+                  "Probabilistic squashing",
+                  "Gradient saturation at tails"
+                ],
+                [
+                  "Adam",
+                  "Adaptive momentum",
+                  "Premature convergence in ravines"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import torch\nimport torch.nn as nn\n\nnet = nn.Sequential(\n    nn.Linear(20, 64),\n    nn.ReLU(),\n    nn.Linear(64, 1)\n)\nloss_fn = nn.MSELoss()\nopt = torch.optim.Adam(net.parameters(), lr=1e-3)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Omitting optimizer.zero_grad() causes PyTorch to accumulate gradients across successive iterations, leading to erratic divergence."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why does ReLU cause dying neurons?",
+                  "a": "Negative inputs produce a zero gradient, permanently halting parameter updates."
+                },
+                {
+                  "q": "How does backprop use the chain rule?",
+                  "a": "It decomposes total loss derivatives into products of local layer gradients."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Hyperparameter Tuning and Model Diagnostics",
+          "short": "Tuning and error analysis",
+          "keywords": "Optuna, bias-variance, learning curves",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Diagnostics and Hyperparameter Search"
+            },
+            {
+              "type": "text",
+              "text": "Model diagnostics isolate underfitting (high bias) from overfitting (high variance) using validation learning curves. Hyperparameter optimization balances search efficiency and resource usage across parameter surfaces."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "High Bias",
+                  "text": "Low train and validation scores; resolve by adding capacity."
+                },
+                {
+                  "label": "High Variance",
+                  "text": "Validation lags training; resolve using regularization or data."
+                },
+                {
+                  "label": "Bayesian Search",
+                  "text": "Models loss response to query promising parameters iteratively."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Symptom",
+                "Root Cause",
+                "Action"
+              ],
+              "rows": [
+                [
+                  "Wide train-val gap",
+                  "Overfitting / Variance",
+                  "Add dropout or L2 regularizer"
+                ],
+                [
+                  "Low plateau both sets",
+                  "Underfitting / Bias",
+                  "Enlarge network or add features"
+                ],
+                [
+                  "Oscillating loss",
+                  "Instability",
+                  "Reduce step size or increase batch"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import optuna\n\ndef objective(trial):\n    lr = trial.suggest_float(\n        \"lr\", 1e-4, 1e-1, log=True\n    )\n    depth = trial.suggest_int(\"max_depth\", 3, 9)\n    return train_eval(lr=lr, depth=depth)\n\nstudy = optuna.create_study(direction=\"maximize\")\nstudy.optimize(objective, n_trials=30)"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Use early pruning algorithms such as MedianPruner in Optuna to stop unpromising trials early, reducing compute overhead by over 50 percent."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How do learning curves expose high bias?",
+                  "a": "Training and validation scores converge together early at poor performance levels."
+                },
+                {
+                  "q": "Why select Bayesian tuning over grid search?",
+                  "a": "It uses past evaluations to prioritize high-probability parameter subspaces."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Inference Serving and API Design",
+          "short": "Model serving APIs",
+          "keywords": "FastAPI, ONNX, latency, batching",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Model Serving and Latency Engineering"
+            },
+            {
+              "type": "text",
+              "text": "Serving machine learning in production requires optimizing computational graphs, controlling memory allocation, and designing asynchronous APIs that handle concurrent traffic while meeting strict tail-latency budgets."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Runtime Engines",
+                  "text": "ONNX Runtime fuses operations to accelerate CPU and GPU passes."
+                },
+                {
+                  "label": "Dynamic Batching",
+                  "text": "Groups incoming requests to maximize hardware execution density."
+                },
+                {
+                  "label": "Decoupled Design",
+                  "text": "Separates payload validation from intensive inference execution."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Pattern",
+                "Primary Benefit",
+                "Operational Trade-off"
+              ],
+              "rows": [
+                [
+                  "REST Endpoint",
+                  "Simple client integration",
+                  "Thread blocking under burst loads"
+                ],
+                [
+                  "Dynamic Batching",
+                  "Higher GPU throughput",
+                  "Added latency for earliest requests"
+                ],
+                [
+                  "ONNX Export",
+                  "Cross-runtime speedups",
+                  "Strict static tensor input shapes"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from fastapi import FastAPI\nimport onnxruntime as ort\nimport numpy as np\n\napp = FastAPI()\nsession = ort.InferenceSession(\"model.onnx\")\n\n@app.post(\"/predict\")\ndef predict(data: list[float]):\n    inp = np.array([data], dtype=np.float32)\n    out = session.run(None, {\"input\": inp})\n    return out[0].tolist()"
+            },
+            {
+              "type": "callout",
+              "label": "Production Rule",
+              "text": "Running synchronous CPU inference inside standard async def endpoints blocks the ASGI event loop. Offload predictions to dedicated worker threads."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is operator fusion in ONNX Runtime?",
+                  "a": "Combining adjacent math operations into one kernel to eliminate redundant memory transfers."
+                },
+                {
+                  "q": "When should you adopt dynamic micro-batching?",
+                  "a": "When inference runs on GPUs and high request volume benefits from shared compute passes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Pipeline Orchestration and Feature Stores",
+          "short": "ML workflows and storage",
+          "keywords": "Airflow, Feast, data lineage, caching",
+          "hours": 25,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Pipeline Orchestration and Feature Stores"
+            },
+            {
+              "type": "text",
+              "text": "Data engineering pipelines for machine learning require deterministic orchestration, lineage preservation, and dedicated feature stores to maintain point-in-time correctness while preventing train-serve feature skew."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Feature Stores",
+                  "text": "Feast provides consistent offline batch sets and online redis keys."
+                },
+                {
+                  "label": "Orchestration",
+                  "text": "Airflow DAGs handle scheduled ingestion, task retries, and SLA alerts."
+                },
+                {
+                  "label": "Lineage Tracking",
+                  "text": "Links data versions directly to output artifacts for auditability."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Storage Layer",
+                "Production Role"
+              ],
+              "rows": [
+                [
+                  "Online Store",
+                  "Redis / Key-Value",
+                  "Sub-10ms lookup during live inference"
+                ],
+                [
+                  "Offline Store",
+                  "Parquet / SQL DB",
+                  "Historical retrieval for batch training"
+                ],
+                [
+                  "Orchestrator",
+                  "DAG Engine",
+                  "Dependency graph control and backfills"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from feast import FeatureStore\nimport pandas as pd\n\nstore = FeatureStore(repo_path=\".\")\nentities = pd.DataFrame({\"user_id\": [101, 102]})\nts = pd.date_range(\"2025-01-01\", periods=2)\nentities[\"timestamp\"] = ts\nfeatures = store.get_historical_features(\n    entity_df=entities,\n    features=[\"user:clicks\", \"user:spend\"]\n).to_df()"
+            },
+            {
+              "type": "callout",
+              "label": "Architectural Flaw",
+              "text": "Computing features separately in Python for training and SQL for serving creates train-serve skew, degrading model quality without throwing errors."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is point-in-time correctness?",
+                  "a": "Joining features based on historical timestamps so future observations cannot leak into training rows."
+                },
+                {
+                  "q": "Why must pipeline tasks be idempotent?",
+                  "a": "Rerunning a task after failure must yield identical output data without duplicate insertions."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Monitoring, Drift, and Maintenance",
+          "short": "Observability and retraining",
+          "keywords": "data drift, concept drift, Evidently",
+          "hours": 20,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Model Monitoring and Drift Detection"
+            },
+            {
+              "type": "text",
+              "text": "Production machine learning systems degrade when incoming distributions diverge from training baselines or when external environmental shifts alter target relationships, requiring continuous telemetry and drift checks."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Covariate Shift",
+                  "text": "Input feature distribution shifts while input-to-target mapping holds."
+                },
+                {
+                  "label": "Concept Drift",
+                  "text": "Target definition or user behavior changes, invalidating outputs."
+                },
+                {
+                  "label": "Statistical Tests",
+                  "text": "Kolmogorov-Smirnov checks numerical features; PSI tracks bin changes."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Shift Type",
+                "Metric / Test",
+                "Recommended Fix"
+              ],
+              "rows": [
+                [
+                  "Data Drift",
+                  "Kolmogorov-Smirnov",
+                  "Retrain model with recent input samples"
+                ],
+                [
+                  "Concept Drift",
+                  "Rolling F1 / Brier score",
+                  "Re-label ground truth and update weights"
+                ],
+                [
+                  "Data Quality",
+                  "Missing value ratio",
+                  "Fix schema contracts with upstream producers"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from evidently.report import Report\nfrom evidently.metric_preset import DataDriftPreset\n\nreport = Report(metrics=[DataDriftPreset()])\nreport.run(\n    reference_data=ref_df,\n    current_data=prod_df\n)\ndrift_data = report.as_dict()\nres = drift_data[\"metrics\"][0][\"result\"]\nis_drifted = res[\"dataset_drift\"]"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Pair statistical drift alerts with ground-truth verification before triggering automated retraining to avoid fitting models to transient anomalies."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the difference between data drift and concept drift?",
+                  "a": "Data drift alters feature inputs P(X); concept drift alters the conditional target relationship P(Y|X)."
+                },
+                {
+                  "q": "What does a Population Stability Index score above 0.2 indicate?",
+                  "a": "A PSI above 0.2 indicates significant distributional drift that requires model retraining or adjustment."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "Machine Learning Roadmap",
+  "slug": "machine-learning",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Linear Regression Housing Predictor",
+      "level": "Beginner",
+      "build": "Predict continuous house prices from tabular data using scikit-learn and compute RMSE, MAE, and R-squared.",
+      "skills": "EDA, data cleaning, train-test split, linear models, regression metrics"
+    },
+    {
+      "name": "Customer Churn Binary Classifier",
+      "level": "Beginner",
+      "build": "Classify subscriber churn using logistic regression and decision trees, evaluating with precision and recall.",
+      "skills": "Binary classification, scikit-learn, ROC-AUC, confusion matrix, scaling"
+    },
+    {
+      "name": "Credit Default Risk Estimator",
+      "level": "Intermediate",
+      "build": "Train an XGBoost model on imbalanced credit data using SMOTE, stratified splits, and PR-AUC optimization.",
+      "skills": "Imbalanced data, XGBoost, hyperparameter tuning, cross-validation, PR-AUC"
+    },
+    {
+      "name": "E-Commerce Customer Segmentation",
+      "level": "Intermediate",
+      "build": "Group customer behavioral data with K-Means and PCA, tuning clusters via silhouette score analysis.",
+      "skills": "Unsupervised learning, clustering, PCA, feature scaling, silhouette score"
+    },
+    {
+      "name": "FastAPI Model Inference Service",
+      "level": "Advanced",
+      "build": "Package an ML pipeline into a containerized FastAPI service with schema validation, batching, and Docker.",
+      "skills": "FastAPI, Docker, model serialization, latency testing, input validation"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "Data Splitting and Scaling",
+      "lang": "python",
+      "code": "from sklearn.model_selection import train_test_split\nfrom sklearn.preprocessing import StandardScaler\nX_tr, X_te, y_tr, y_te = train_test_split(X, y)\nscaler = StandardScaler()\nX_tr_s = scaler.fit_transform(X_tr)\nX_te_s = scaler.transform(X_te)"
+    },
+    {
+      "heading": "Pipeline with Preprocessor",
+      "lang": "python",
+      "code": "from sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\npipe = make_pipeline(StandardScaler(),\n                     LogisticRegression())\npipe.fit(X_train, y_train)"
+    },
+    {
+      "heading": "PCA and KMeans Clustering",
+      "lang": "python",
+      "code": "from sklearn.decomposition import PCA\nfrom sklearn.cluster import KMeans\npca = PCA(n_components=2)\nX_red = pca.fit_transform(X_scaled)\nkm = KMeans(n_clusters=3, n_init=\"auto\")\nlabels = km.fit_predict(X_red)"
+    },
+    {
+      "heading": "Classification Metrics Evaluation",
+      "lang": "python",
+      "code": "from sklearn.metrics import classification_report\nfrom sklearn.metrics import roc_auc_score\ny_pred = model.predict(X_test)\ny_prob = model.predict_proba(X_test)[:, 1]\nauc = roc_auc_score(y_test, y_prob)\nreport = classification_report(y_test, y_pred)"
+    },
+    {
+      "heading": "FastAPI Model Serving Endpoint",
+      "lang": "python",
+      "code": "from fastapi import FastAPI\nimport joblib\napp = FastAPI()\nmodel = joblib.load(\"model.joblib\")\n@app.post(\"/predict\")\ndef predict(x: list[float]): return model.predict([x])"
+    }
+  ]
+}
