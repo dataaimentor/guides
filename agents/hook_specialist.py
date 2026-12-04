@@ -1,0 +1,58 @@
+"""Hook Specialist: writes several openings for the first three seconds,
+critiques them, and picks one that does not echo recent hooks."""
+
+from __future__ import annotations
+
+import re
+
+from engine import scenes as SC
+
+from . import llm, prompts
+from .curriculum import need
+
+PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
+SYSTEM = ("You are a short-form video strategist for technical education. Hooks must be specific, honest and "
+          "earn attention in under 3 seconds. No clickbait that the lesson does not deliver.")
+
+
+def _words(s: str) -> set[str]:
+    return set(re.findall(r"[a-z0-9]+", s.lower())) - {"the", "a", "an", "you", "your", "is", "to", "this", "in", "of", "and"}
+
+
+def similarity(a: str, b: str) -> float:
+    wa, wb = _words(a), _words(b)
+    return len(wa & wb) / max(1, len(wa | wb))
+
+
+def check(d: dict) -> None:
+    hooks = d.get("hooks")
+    need(isinstance(hooks, list) and len(hooks) >= 5, "at least 5 hooks")
+    for i, h in enumerate(hooks):
+        need(h.get("pattern") in PATTERNS, f"hooks[{i}].pattern must be one of {PATTERNS}")
+        need(isinstance(h.get("score"), (int, float)) and 1 <= h["score"] <= 10, f"hooks[{i}].score 1-10")
+        SC.check_scene({"type": "hook", "narration": h.get("spoken", ""),
+                        "content": {"headline": h.get("headline"), "sub": h.get("sub")}}, f"hooks[{i}]")
+        need(len(h["spoken"].split()) <= 22, f"hooks[{i}].spoken max 22 words")
+
+
+def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
+    recent_txt = "\n".join(f"- [{h['pattern']}] {h['spoken']}" for h in recent[-12:]) or "- none yet"
+    prompt = prompts.render(
+        "hook", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
+        summary=" | ".join(s["narration"] for s in script["scenes"])[:1400], patterns=", ".join(PATTERNS),
+        recent=recent_txt)
+    data = llm.ask_json(prompt, check, system=SYSTEM, temperature=0.9)
+    last_patterns = [h["pattern"] for h in recent[-2:]]
+    ranked = []
+    for h in data["hooks"]:
+        sim = max((similarity(h["spoken"], r["spoken"]) for r in recent[-30:]), default=0)
+        penalty = (3 if sim > 0.45 else 0) + (1.5 if h["pattern"] in last_patterns else 0)
+        ranked.append((h["score"] - penalty, sim, h))
+    ranked.sort(key=lambda x: -x[0])
+    best_score, sim, best = ranked[0]
+    run.decide("hook", {"spoken": best["spoken"], "pattern": best["pattern"], "score": best["score"],
+                        "adjusted": round(best_score, 2), "candidates": len(ranked)})
+    run.log(f"picked [{best['pattern']}] {best['spoken']} (score {best['score']}, similarity {sim:.2f})")
+    return {"type": "hook", "narration": best["spoken"],
+            "content": {"headline": best["headline"], "sub": best.get("sub") or ""},
+            "meta": {"pattern": best["pattern"], "score": best["score"], "why": best.get("why", "")}}

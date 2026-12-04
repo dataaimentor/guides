@@ -1,0 +1,61 @@
+"""Scriptwriter: narration plus on-screen content for one lesson."""
+
+from __future__ import annotations
+
+import ast
+import re
+
+from engine import scenes as SC
+
+from . import llm, prompts
+from .curriculum import need
+
+SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
+          "Plain words, concrete examples, no hype, no filler, no emojis. Every claim must be technically correct.")
+
+NEEDS = {"code_walkthrough": "code", "real_project": "code", "client_scenario": "scenario",
+         "adhoc_incident": "scenario", "complex_problem": "scenario"}
+
+
+def check(lesson: dict):
+    def _check(d: dict) -> None:
+        sc = d.get("scenes")
+        need(isinstance(sc, list) and 5 <= len(sc) <= 9, "5-9 scenes required")
+        for i, s in enumerate(sc):
+            need(s.get("type") != "hook", "do not write the hook scene; it is added separately")
+            SC.check_scene(s, f"scenes[{i}]")
+            need(len(s["narration"].split()) <= 34, f"scenes[{i}] narration over 32 words - split the scene")
+        need(sc[-1]["type"] == "recap", "last scene must be recap")
+        words = sum(len(s["narration"].split()) for s in sc)
+        need(90 <= words <= 170, f"total narration must be 95-160 words, got {words}")
+        req = NEEDS.get(lesson["kind"])
+        if req:
+            need(any(s["type"] == req for s in sc), f"a {lesson['kind']} lesson needs a {req} scene")
+        for s in sc:
+            if s["type"] == "code" and s["content"].get("filename", "").endswith(".py"):
+                try:
+                    ast.parse("\n".join(s["content"]["lines"]))
+                except SyntaxError as exc:
+                    raise ValueError(f"python in code scene does not parse: {exc}")
+        need(isinstance(d.get("caption"), str) and 80 <= len(d["caption"]) <= 1200, "caption 80-1200 chars")
+        tags = d.get("hashtags")
+        need(isinstance(tags, list) and 4 <= len(tags) <= 10, "4-10 hashtags")
+    return _check
+
+
+def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "") -> dict:
+    prompt = prompts.render(
+        "scriptwriter", course_title=course_title, number=pos["number"], module=lesson["module_title"],
+        topic=lesson["topic_title"], subtopic=lesson["subtopic_title"], lesson_title=lesson["title"],
+        kind=lesson["kind"], angle=lesson.get("angle", ""), key_points="; ".join(lesson["key_points"]),
+        code_hint=("Code to show: " + lesson["code_hint"]) if lesson.get("code_hint") else "",
+        scenario=("Scenario: " + lesson["scenario"]) if lesson.get("scenario") else "",
+        prev=pos.get("prev") or "none - this opens the course", next=pos.get("next") or "to be announced",
+        scene_guide=SC.GUIDE,
+        feedback=("REVISION NOTES from Video QA - fix these: " + feedback) if feedback else "")
+    data = llm.ask_json(prompt, check(lesson), system=SYSTEM, temperature=0.65)
+    data["hashtags"] = [re.sub(r"[^A-Za-z0-9_]", "", h) for h in data["hashtags"] if h]
+    run.decide("format", {"format": data.get("format"), "device": data.get("device")})
+    run.log(f"[{data.get('format', '?')} / {data.get('device', '?')}] {len(data['scenes'])} scenes, {sum(len(s['narration'].split()) for s in data['scenes'])} words: "
+            + " > ".join(s["type"] for s in data["scenes"]))
+    return data

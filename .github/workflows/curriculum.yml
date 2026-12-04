@@ -1,0 +1,40 @@
+name: Curriculum (agents)
+
+# Runs on the 1st of each month: the month's domain changes, the Curriculum
+# Architect designs (or resumes) its course and the Topic Scout plans lessons.
+on:
+  schedule:
+    - cron: "11 0 1 * *"
+  workflow_dispatch:
+    inputs:
+      min_lessons:
+        description: "Lessons to have planned ahead"
+        required: false
+        default: "20"
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: produce   # shares the planning lock with production
+  cancel-in-progress: false
+
+jobs:
+  plan-month:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN || github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: "Agent: Curriculum Architect + Topic Scout + Lesson Planner"
+        run: python -m agents.cli curriculum --min "${{ inputs.min_lessons || '20' }}"
+      - name: Save curriculum
+        if: always()
+        run: >-
+          bash scripts/commit_state.sh "chore(agents): plan curriculum for $(date -u +%Y-%m)"

@@ -3,7 +3,9 @@ name: Bounded pipeline recovery
 on:
   workflow_run:
     workflows:
-      - "Instagram Daily Guide & Reel (2:30pm, 7:30pm, 11pm IST)"
+      - "Produce reels (agents)"
+      - "Publish reel (agents)"
+      - "Curriculum (agents)"
     types: [completed]
 
 permissions:
@@ -56,7 +58,7 @@ jobs:
           BODY=$(cat <<EOF
           ## Automatic recovery exhausted
 
-          The Instagram guide/reel pipeline failed after $RUN_ATTEMPT total attempts.
+          The agent pipeline failed after $RUN_ATTEMPT total attempts.
 
           - Workflow run: $RUN_URL
           - Run ID: $RUN_ID

@@ -1,0 +1,53 @@
+name: Publish reel (agents)
+
+# Two posts a day. Times are UTC; keep config/pipeline.json -> schedule in step.
+#   09:00 UTC = 2:30 PM IST = 9:00 AM UK (GMT) = 4:00 AM US Eastern
+#   14:00 UTC = 7:30 PM IST = 2:00 PM UK (GMT) = 9:00 AM US Eastern
+on:
+  schedule:
+    - cron: "0 9 * * *"
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Check the next reel without creating a Release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # AUTO_PUBLISH=true is the master switch for scheduled posts. Manual runs may
+    # publish only when dry_run is off AND the switch is on.
+    if: vars.AUTO_PUBLISH == 'true' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: "Agent: Publisher (GitHub Release -> Zapier -> Instagram)"
+        run: python -m agents.cli publish ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: Save posted state
+        if: always()
+        run: >-
+          bash scripts/commit_state.sh "chore(agents): publish reel"
+      - name: "Agent: Supervisor (top up buffer if low)"
+        if: always()
+        run: |
+          READY=$(ls state/ready/*.json 2>/dev/null | wc -l)
+          echo "Approved reels left: $READY"
+          if [ "$READY" -lt 2 ]; then
+            echo "Buffer low - starting a production run now."
+            gh workflow run produce.yml
+          fi
