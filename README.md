@@ -14,7 +14,7 @@ it is published.
 | Art Director | Writes the visual brief and the design spec (layout, palette, type, motion); variety enforced in code |
 | Video Producer | Kokoro voice-over + Playwright frames + FFmpeg → 1080×1920 MP4 |
 | Video QA | Container, layout (live DOM), black/frozen frames, logo match, OCR, loudness, Whisper transcript vs script, scene sync, vision-model review; sends failures back for revision |
-| Publisher | Oldest approved reel → GitHub Release → existing Zapier zap → Instagram |
+| Publisher | Oldest approved reel → GitHub Release → existing Zapier zap → Instagram; keeps a copy in `archive/` |
 | Supervisor | Pre-flight, hand-offs, revision routing, collection, health audit and alerts |
 
 ## Models (open-weight only)

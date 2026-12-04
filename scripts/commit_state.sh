@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Commit agent state and push, retrying when another workflow pushed first.
+# Commit agent state (and archived reels) and push, retrying when another workflow pushed first.
 # Each workflow writes different files (one file per lesson per stage), so a
 # rebase never has to merge the same file.
 set -euo pipefail
 msg="$1"
 git config user.name "dataaimentor-bot"
 git config user.email "dataaimentor-bot@users.noreply.github.com"
-git add -A state curriculum
+git add -A state curriculum archive
 if git diff --cached --quiet; then
   echo "No state changes to commit."
   exit 0

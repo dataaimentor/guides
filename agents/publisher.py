@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -52,9 +53,16 @@ def publish(dry_run: bool = False) -> dict | None:
             if not exists:
                 _gh("release", "create", tag, str(reel), "--title", f"{item.get('series_label', '')}: {item['title']}"[:120],
                     "--notes-file", str(dest / "caption.txt"))
+            archive = store.ROOT / "archive"
+            archive.mkdir(exist_ok=True)
+            shutil.copy(reel, archive / f"{tag}.mp4")
+            if (dest / "cover.jpg").exists():
+                shutil.copy(dest / "cover.jpg", archive / f"{tag}-cover.jpg")
             store.write_json(store.STATE / "posted" / f"{item['lesson_id']}.json",
-                             {**item, "tag": tag, "posted": store.stamp(), "publish_run": store.run_id()})
+                             {**item, "tag": tag, "posted": store.stamp(), "publish_run": store.run_id(),
+                              "archive": f"archive/{tag}.mp4"})
             (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
-            run.log(f"released {tag} - Zapier posts it to Instagram")
+            run.output(f"archive/{tag}.mp4")
+            run.log(f"released {tag} - Zapier posts it to Instagram; saved archive/{tag}.mp4")
             return item
         raise RuntimeError("No publishable reel: every buffered artifact failed its checks")
