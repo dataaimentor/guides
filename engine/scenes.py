@@ -11,6 +11,8 @@ import re
 S, L = "str", "list"
 RULES = {
     "hook": {"headline": (S, 42), "sub": (S, 60, True)},
+    "cover": {"style": (S, 10), "title": (S, 46), "kicker": (S, 48, True), "sticker": (S, 28, True),
+              "stamp": (S, 8, True), "big": (S, 6, True), "a": (S, 14, True), "b": (S, 14, True)},
     "title": {"kicker": (S, 40), "headline": (S, 60), "sub": (S, 80, True)},
     "points": {"headline": (S, 48), "items": (L, 64, 2, 4)},
     "code": {"headline": (S, 48), "filename": (S, 28), "lines": (L, 36, 3, 10), "note": (S, 70, True)},
@@ -83,6 +85,16 @@ def check_scene(sc: dict, where: str) -> None:
             for x in cells:
                 if not isinstance(x, str) or (len(plain(x)) > limit) or (kind != L and not x.strip()):
                     raise ValueError(f"{where}.{field}: item over {limit} chars or empty: {str(x)[:30]!r}")
+    if t == "cover":
+        st = c["style"]
+        if st not in ("question", "negative", "warning", "number", "versus"):
+            raise ValueError(f"{where}.style must be question|negative|warning|number|versus")
+        if st == "number" and not c.get("big"):
+            raise ValueError(f"{where}: number cover needs big (max 6 chars, e.g. '3x' or '90%')")
+        if st == "versus" and not (c.get("a") and c.get("b")):
+            raise ValueError(f"{where}: versus cover needs a and b")
+        if st == "question" and "?" not in c["title"]:
+            raise ValueError(f"{where}: question cover title must be a question")
     if t == "code":
         hl = c.get("highlight", [])
         if not isinstance(hl, list) or any(not isinstance(i, int) or not 1 <= i <= len(c["lines"]) for i in hl):

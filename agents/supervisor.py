@@ -59,7 +59,8 @@ def collect(claimed: list[str], results_glob: str, events_glob: str) -> dict:
                     k: r[k] for k in ("lesson_id", "title", "domain", "run_id", "artifact", "sha256",
                                       "series_label", "hook", "caption_preview")} | {"created": r["finished"]})
                 dh.append({**r["fingerprint"], "lesson_id": lid, "at": r["finished"]})
-                hh.append({"spoken": r["hook"]["spoken"], "pattern": r["hook"].get("pattern"), "lesson_id": lid})
+                hh.append({"spoken": r["hook"]["spoken"], "pattern": r["hook"].get("pattern"),
+                           "cover_style": r["hook"].get("cover_style"), "lesson_id": lid})
                 C.release_claim(lid, failed=False)
                 made.append(r["title"])
             else:

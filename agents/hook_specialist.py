@@ -24,14 +24,21 @@ def similarity(a: str, b: str) -> float:
     return len(wa & wb) / max(1, len(wa | wb))
 
 
+COVER_KEYS = ("style", "title", "sticker", "stamp", "big", "a", "b")
+
+
+def _cover(h: dict) -> dict:
+    c = h.get("cover") or {}
+    return {k: c[k] for k in COVER_KEYS if c.get(k) not in (None, "")}
+
+
 def check(d: dict) -> None:
     hooks = d.get("hooks")
     need(isinstance(hooks, list) and len(hooks) >= 5, "at least 5 hooks")
     for i, h in enumerate(hooks):
         need(h.get("pattern") in PATTERNS, f"hooks[{i}].pattern must be one of {PATTERNS}")
         need(isinstance(h.get("score"), (int, float)) and 1 <= h["score"] <= 10, f"hooks[{i}].score 1-10")
-        SC.check_scene({"type": "hook", "narration": h.get("spoken", ""),
-                        "content": {"headline": h.get("headline"), "sub": h.get("sub")}}, f"hooks[{i}]")
+        SC.check_scene({"type": "cover", "narration": h.get("spoken", ""), "content": _cover(h)}, f"hooks[{i}]")
         need(len(h["spoken"].split()) <= 22, f"hooks[{i}].spoken max 22 words")
 
 
@@ -40,19 +47,24 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
     prompt = prompts.render(
         "hook", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
         summary=" | ".join(s["narration"] for s in script["scenes"])[:1400], patterns=", ".join(PATTERNS),
-        recent=recent_txt)
+        recent=recent_txt, recent_covers=", ".join(h.get("cover_style", "?") for h in recent[-4:]) or "none")
     data = llm.ask_json(prompt, check, system=SYSTEM, temperature=0.9)
     last_patterns = [h["pattern"] for h in recent[-2:]]
+    last_covers = [h.get("cover_style") for h in recent[-2:]]
     ranked = []
     for h in data["hooks"]:
         sim = max((similarity(h["spoken"], r["spoken"]) for r in recent[-30:]), default=0)
-        penalty = (3 if sim > 0.45 else 0) + (1.5 if h["pattern"] in last_patterns else 0)
+        penalty = (3 if sim > 0.45 else 0) + (1.5 if h["pattern"] in last_patterns else 0) + \
+            (4 if h["cover"]["style"] in last_covers else 0)
         ranked.append((h["score"] - penalty, sim, h))
     ranked.sort(key=lambda x: -x[0])
     best_score, sim, best = ranked[0]
+    cover = _cover(best)
+    run.decide("cover", cover)
     run.decide("hook", {"spoken": best["spoken"], "pattern": best["pattern"], "score": best["score"],
                         "adjusted": round(best_score, 2), "candidates": len(ranked)})
-    run.log(f"picked [{best['pattern']}] {best['spoken']} (score {best['score']}, similarity {sim:.2f})")
-    return {"type": "hook", "narration": best["spoken"],
-            "content": {"headline": best["headline"], "sub": best.get("sub") or ""},
-            "meta": {"pattern": best["pattern"], "score": best["score"], "why": best.get("why", "")}}
+    run.log(f"picked [{best['pattern']}] {best['spoken']} | cover {cover['style']}: {cover['title']} "
+            f"(score {best['score']}, similarity {sim:.2f})")
+    return {"type": "cover", "narration": best["spoken"], "content": cover,
+            "meta": {"pattern": best["pattern"], "score": best["score"], "why": best.get("why", ""),
+                     "cover_style": cover["style"], "cover_title": SC.plain(cover["title"])}}

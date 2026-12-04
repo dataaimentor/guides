@@ -52,11 +52,19 @@ def script():
         "hashtags": ["dataengineering", "etl", "idempotency", "datapipelines", "python"]}
 
 
+COVERS = [{"style": "question", "title": "Will your pipeline survive a *retry*?", "sticker": "Most teams get this wrong"},
+          {"style": "negative", "stamp": "Stop", "title": "Stop using ~~INSERT~~ for reloads", "sticker": "Do this instead"},
+          {"style": "warning", "title": "This retry ==doubles== your revenue", "sticker": "Check yours today"},
+          {"style": "number", "big": "2x", "title": "Revenue after one *silent* retry", "sticker": "True incident"},
+          {"style": "versus", "a": "INSERT", "b": "MERGE", "title": "Which one is *safe* to rerun?"},
+          {"style": "question", "title": "Is your nightly load ==idempotent==?"}]
+
+
 def hook():
     pats = ["costly_mistake", "contrarian", "question", "number", "story", "challenge"]
-    return {"hooks": [{"spoken": f"Your pipeline will run twice tonight. Is your data ready for it? {i}",
-                       "headline": "Your job will run twice", "sub": "Is your data ready?", "pattern": p,
-                       "score": 9 - i, "why": "specific fear"} for i, p in enumerate(pats)]}
+    return {"hooks": [{"spoken": f"Your pipeline will run twice tonight. Is your data ready for it?",
+                       "pattern": p, "score": 9 - i * 0.2, "why": "specific fear", "cover": COVERS[i]}
+                      for i, p in enumerate(pats)]}
 
 
 def art(lane_hint=None):

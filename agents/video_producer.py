@@ -11,6 +11,8 @@ def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dic
     scenes = [hook] + [s for s in script["scenes"]]
     for s in scenes:
         s.setdefault("content", {})
+    if hook["type"] == "cover":
+        hook["content"] = {**hook["content"], "kicker": f"Lesson {pos['number']} · {lesson['topic_title']}"[:48]}
     return {
         "lesson_id": lesson["id"], "title": lesson["title"],
         "series_label": f"{course_title} · Lesson {pos['number']}",

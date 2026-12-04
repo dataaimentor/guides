@@ -137,6 +137,16 @@ def check_logo(meta: dict, cfg: dict, r: Report) -> None:
           {"min_match": round(worst, 3), "inside_safe_zone": inside})
 
 
+def _ocr_variants(img):
+    """Tesseract reads dark-on-light best: try plain, inverted and Otsu-binarised, upscaled."""
+    import cv2
+    g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    g = cv2.resize(g, None, fx=1.5, fy=1.5, interpolation=cv2.INTER_CUBIC)
+    _, otsu = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    for v in (g, 255 - g, otsu, 255 - otsu):
+        yield v
+
+
 def check_ocr(meta: dict, plan: dict, cfg: dict, r: Report) -> None:
     import cv2
     import pytesseract
@@ -147,11 +157,13 @@ def check_ocr(meta: dict, plan: dict, cfg: dict, r: Report) -> None:
         if not expected:
             continue
         img = cv2.imread(p["frame"])
-        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         seen = set()
-        for variant in (g, 255 - g):
-            txt = pytesseract.image_to_string(variant, config="--psm 11")
-            seen |= set(re.findall(r"[a-z]{4,}", txt.lower()))
+        for variant in _ocr_variants(img):
+            for psm in (11, 6):
+                txt = pytesseract.image_to_string(variant, config=f"--psm {psm}")
+                seen |= set(re.findall(r"[a-z]{4,}", txt.lower()))
+                if len(expected & seen) == len(expected):
+                    break
         hit = len(expected & seen) / len(expected)
         results.append({"scene": p["scene"], "type": p["type"], "match": round(hit, 2)})
     bad = [x for x in results if x["match"] < cfg["qa"]["min_ocr_match"]]

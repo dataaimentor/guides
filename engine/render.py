@@ -117,7 +117,7 @@ def render(plan: dict, out_dir: Path, cfg: dict, use_tts: bool = True) -> dict:
                     kf.write_bytes(jpg)
                     probes.append({"scene": i, "type": plan["scenes"][i]["type"], "t": round(t, 2),
                                    "frame": str(kf), **probe})
-                if f == min(frames - 1, int(1.2 * fps)):
+                if f == min(frames - 1, int(0.25 * fps)):  # the cover scene is fully drawn from frame 0
                     cover.write_bytes(jpg)
             browser.close()
     finally:

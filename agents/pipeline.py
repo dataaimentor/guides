@@ -172,7 +172,9 @@ def finalize(lesson_id: str) -> dict:
         render_dir = work(lesson_id) / "render"
         shutil.copy(render_dir / "reel.mp4", pkg / "reel.mp4")
         shutil.copy(render_dir / "cover.jpg", pkg / "cover.jpg")
-        caption = script["caption"].strip() + "\n\n" + " ".join("#" + h for h in script["hashtags"])
+        first = hook.get("meta", {}).get("cover_title", "")
+        caption = (first + "\n\n" if first else "") + script["caption"].strip() + "\n\n" + \
+            " ".join("#" + h for h in script["hashtags"])
         (pkg / "caption.txt").write_text(caption, encoding="utf-8")
         shutil.copy(work(lesson_id) / "qa_report.json", pkg / "qa_report.json")
         shutil.copy(work(lesson_id) / "plan.json", pkg / "plan.json")

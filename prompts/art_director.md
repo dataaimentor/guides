@@ -36,6 +36,9 @@ Recent reels — do not look like them:
 $recent
 
 # Write
+The first scene is the COVER: it is the Instagram thumbnail and must stop the scroll on its own.
+In the brief, say how the cover's title, sticker and decoration should command attention.
+
 - concept: a 3-8 word visual idea tied to THIS lesson (e.g. "memory as a flat line").
 - brief: 70-130 words of art direction, written as a prompt for an animator:
   the overall look and palette mood; for each scene type, what the eye lands on

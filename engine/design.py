@@ -39,7 +39,9 @@ FONT_FILES = {
 }
 ENUMS = {"layout": LAYOUTS, "background": BACKGROUNDS, "transition": TRANSITIONS,
          "caption_style": CAPTIONS, "motion": MOTIONS, "logo_corner": CORNERS,
-         "font_pair": list(FONT_PAIRS), "mood": ["dark", "light"]}
+         "font_pair": list(FONT_PAIRS), "mood": ["dark", "light", "vivid"]}
+MOODS = ["dark", "light", "vivid"]
+COVER_STYLES = ["question", "negative", "warning", "number", "versus"]
 
 
 def _hex(h: float, s: float, l: float) -> str:
@@ -62,7 +64,15 @@ def contrast(a: str, b: str) -> float:
 def build_palette(base_hue: float, mood: str, accent_offset: float = 150, min_ratio: float = 4.5) -> dict:
     """Return a palette where every text/background pair meets min_ratio."""
     h, a = base_hue % 360, (base_hue + accent_offset) % 360
-    if mood == "light":
+    if mood == "vivid":
+        # saturated colour field with white type; darken until white text passes
+        bl = .44
+        while contrast("#ffffff", _hex(h, .72, bl)) < 6.2 and bl > .2:
+            bl -= .02
+        bg, surface = _hex(h, .72, bl), _hex(h, .70, bl - .09)
+        ink, muted = "#ffffff", _hex(h, .45, .96)
+        accent_l, step = .80, .02
+    elif mood == "light":
         bg, surface = _hex(h, .55, .95), _hex(h, .35, .99)
         ink, muted = _hex(h, .45, .10), _hex(h, .20, .32)
         accent_l, step = .42, -.03
@@ -71,16 +81,24 @@ def build_palette(base_hue: float, mood: str, accent_offset: float = 150, min_ra
         ink, muted = _hex(h, .20, .97), _hex(h, .18, .76)
         accent_l, step = .62, .03
     accent = _hex(a, .85, accent_l)
+    if mood == "vivid":  # a punchy bright that still reads on the colour field
+        for cand in (_hex(a, .95, .70), "#ffe14d", "#7cf5c4", "#ffb3d1", "#9be7ff", _hex(a, .9, .82)):
+            if min(contrast(cand, bg), contrast(cand, surface)) >= min_ratio:
+                accent = cand
+                break
     for _ in range(12):  # accent is also used as text colour
         if min(contrast(accent, bg), contrast(accent, surface)) >= min_ratio:
             break
         accent_l += step
         accent = _hex(a, .85, accent_l)
-    accent2 = _hex(h + 40, .80, .55 if mood == "dark" else .50)
+    accent2 = _hex(h + 40, .80, .55 if mood != "light" else .50)
     on_accent = "#0b0b0f" if contrast("#0b0b0f", accent) >= contrast("#ffffff", accent) else "#ffffff"
     code_bg = "#0e0f14" if mood == "dark" else _hex(h, .30, .12)
     pal = {"bg": bg, "surface": surface, "ink": ink, "muted": muted, "accent": accent,
            "accent2": accent2, "on_accent": on_accent, "code_bg": code_bg, "code_ink": "#e8e6f0"}
+    if mood == "vivid":
+        code_bg = _hex(h, .55, .10)
+        pal["code_bg"] = code_bg
     pal["checks"] = {
         "ink_bg": round(contrast(ink, bg), 2), "ink_surface": round(contrast(ink, surface), 2),
         "muted_bg": round(contrast(muted, bg), 2), "accent_bg": round(contrast(accent, bg), 2),
@@ -95,7 +113,12 @@ def hue_family(hue: float) -> str:
 def fingerprint(design: dict) -> dict:
     return {"layout": design["layout"], "background": design["background"], "font_pair": design["font_pair"],
             "transition": design["transition"], "caption_style": design["caption_style"],
-            "hue_family": hue_family(design["base_hue"])}
+            "hue_family": hue_family(design["base_hue"]), "mood": design.get("mood", "dark")}
+
+
+def _fam_dist(a: str, b: str) -> int:
+    x, y = int(a[1:]), int(b[1:])
+    return min((x - y) % 12, (y - x) % 12)
 
 
 def fingerprint_id(fp: dict) -> str:
@@ -118,9 +141,16 @@ def enforce_variety(design: dict, recent: list[dict], seed: str) -> tuple[dict, 
                 new = rng.choice(fresh)
                 changes.append(f"{key}: {design[key]} -> {new}")
                 design[key] = new
-    if last and hue_family(design["base_hue"]) == last.get("hue_family"):
-        design["base_hue"] = (design["base_hue"] + rng.choice([90, 120, 150, 210])) % 360
-        changes.append(f"base_hue moved to {design['base_hue']}")
+    near = [r["hue_family"] for r in recent[-3:] if r.get("hue_family")]
+    tries = 0
+    while any(_fam_dist(hue_family(design["base_hue"]), f) < 2 for f in near) and tries < 12:
+        design["base_hue"] = (design["base_hue"] + 67) % 360  # colour must sit 60+ degrees from the last 3 reels
+        tries += 1
+    if tries:
+        changes.append(f"base_hue moved to {round(design['base_hue'])} (away from recent colours)")
+    if last and design.get("mood") == last.get("mood") and recent[-2:-1] and recent[-2].get("mood") == last.get("mood"):
+        design["mood"] = rng.choice([m for m in MOODS if m != last.get("mood")])
+        changes.append(f"mood -> {design['mood']}")
     if design["layout"] in LAYOUT_FONTS:
         design["font_pair"] = LAYOUT_FONTS[design["layout"]]
     seen = {fingerprint_id(r) for r in recent}
@@ -148,5 +178,5 @@ def allocate_lanes(n: int, recent: list[dict], seed: str) -> list[dict]:
         lay = layouts[i % len(layouts)]
         lanes.append({"layout": lay, "font_pair": LAYOUT_FONTS.get(lay, fonts[i % len(fonts)]),
                       "base_hue": (start + i * (360 // max(n, 3)) + 23) % 360,
-                      "mood": "dark" if (i + len(recent)) % 3 else "light"})
+                      "mood": MOODS[(i + len(recent)) % 3]})
     return lanes
