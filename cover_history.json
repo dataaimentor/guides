@@ -33,5 +33,10 @@
     "slug": "vector-databases",
     "archetype": "editorial_left",
     "palette": "teal_coral"
+  },
+  {
+    "slug": "mlops-llmops",
+    "archetype": "centered_hero",
+    "palette": "purple_night"
   }
 ]

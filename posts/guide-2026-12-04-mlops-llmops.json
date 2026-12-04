@@ -1,0 +1,1139 @@
+{
+  "tagline": "Production ML and LLM Systems from Code to Observability",
+  "description": "A complete engineering path covering reproducible training, automated pipelines, low-latency model serving, generative AI tracing, and cost optimization.",
+  "key_terms": [
+    [
+      "Experiment Tracking",
+      "Logging parameters, code, and metrics across training runs"
+    ],
+    [
+      "Containerization",
+      "Packaging code and dependencies into portable images"
+    ],
+    [
+      "Data Drift",
+      "Statistical changes in input features relative to training"
+    ],
+    [
+      "LLM Tracing",
+      "Tracking token usage, prompts, and tool calls per request"
+    ],
+    [
+      "Model Registry",
+      "Central store managing model versions and deployment states"
+    ]
+  ],
+  "about": {
+    "prerequisites": [
+      "Working knowledge of Python and core machine learning modeling concepts",
+      "Familiarity with basic Linux commands, Git version control, and REST APIs"
+    ],
+    "outcomes": [
+      "Design automated CI/CD pipelines to validate, package, and deploy models",
+      "Deploy scalable inference services with monitoring for data and concept drift",
+      "Implement tracing, evals, and cost guardrails for production LLM workflows"
+    ],
+    "how_to": [
+      "Build hands-on pipeline projects using Docker, MLflow, and cloud tools",
+      "Instrument live APIs with Prometheus, OpenTelemetry, and logging backends",
+      "Review trade-offs between latency, accuracy, compute cost, and governance"
+    ]
+  },
+  "phases": [
+    {
+      "name": "Beginner",
+      "summary": "Foundational tooling, tracking, containerization, and APIs",
+      "milestone": "Track training runs and serve models via containerized REST APIs",
+      "sections": [
+        {
+          "title": "Experiment Tracking and Metadata Stores",
+          "short": "Tracking and Metadata",
+          "keywords": "MLflow, WandB, metrics, artifacts",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Experiment tracking records hyperparameters, code commits, environments, and evaluation metrics. A metadata store persists these runs alongside model weights and diagnostic plots, enabling teams to compare performance differences and reproduce candidate runs reliably."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Metric Logging",
+                  "text": "Captures step-level loss and validation scores to detect overfitting and training divergence quickly."
+                },
+                {
+                  "label": "Artifact Storage",
+                  "text": "Uploads serialized model weights and plots to object storage linked directly to run identifiers."
+                },
+                {
+                  "label": "Lineage Links",
+                  "text": "Binds git commit hashes, dataset versions, and environment tags to every generated model binary."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Primary Strength",
+                "Hosting Model"
+              ],
+              "rows": [
+                [
+                  "MLflow",
+                  "Broad framework support",
+                  "Self-hosted or managed"
+                ],
+                [
+                  "WandB",
+                  "Rich collaborative dashboard",
+                  "SaaS or private cloud"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "import mlflow\n\nmlflow.set_experiment(\"fraud_detection\")\nwith mlflow.start_run(run_name=\"xgb_baseline\"):\n    mlflow.log_params({\"depth\": 6, \"lr\": 0.1})\n    mlflow.log_metric(\"val_loss\", 0.182, step=2)\n    mlflow.log_artifact(\"weights.joblib\")"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Logging high-frequency step metrics into the relational store inflates DB indexes and slows run comparisons."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why separate metrics storage from artifact storage?",
+                  "a": "Tabular metrics need fast relational search, whereas large binary model weights require scalable object storage."
+                },
+                {
+                  "q": "What ensures run reproducibility in experiment tracking?",
+                  "a": "Logging code commit hash, dataset version pointer, seed value, and complete package dependency lockfiles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Reproducible Data and Model Versioning",
+          "short": "Data and Model Versioning",
+          "keywords": "DVC, S3, data lineage, registries",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Data and model versioning manages updates in datasets and model binaries. Because large assets cannot live inside git repositories, lightweight pointer files track content hashes while remote object stores retain the underlying data, guaranteeing reproducible training pipelines."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Pointer Files",
+                  "text": "Git tracks hash pointers while raw datasets remain in external object storage."
+                },
+                {
+                  "label": "Model Registries",
+                  "text": "Catalogs govern lifecycle stages like Staging and Production for model binaries."
+                },
+                {
+                  "label": "Data Immutability",
+                  "text": "Snapshots receive fixed cryptographic tags that prevent accidental file mutations."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Asset",
+                "Tracking Tool",
+                "Storage Target"
+              ],
+              "rows": [
+                [
+                  "Datasets",
+                  "DVC pointer files",
+                  "S3 or GCS bucket"
+                ],
+                [
+                  "Artifacts",
+                  "Model registry",
+                  "Secured bucket"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "bash",
+              "code": "# Track raw data with DVC and push pointer\ndvc add data/training.parquet\ngit add data/training.parquet.dvc .gitignore\ngit commit -m \"feat: track training data\"\ndvc push"
+            },
+            {
+              "type": "callout",
+              "label": "Production Risk",
+              "text": "Using mutable tags like latest in production prevents deterministic rollbacks when models fail."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why avoid storing raw model binaries inside Git?",
+                  "a": "Git slows down and bloats when managing large binary diffs across distributed developer clones."
+                },
+                {
+                  "q": "How does a model registry improve governance?",
+                  "a": "It ties deployable binaries to training run IDs, data snapshot hashes, and deployment approvals."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Containerizing ML Environments",
+          "short": "ML Containerization",
+          "keywords": "Docker, CUDA, dependencies, wheels",
+          "hours": 10,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Containerization packages model runtimes, driver bindings, and Python dependencies into immutable images. Standardizing environments prevents host dependency conflicts and ensures identical inference performance across local test systems and production GPU clusters."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "CUDA Base Images",
+                  "text": "Match container CUDA versions to host GPU drivers to ensure hardware acceleration functions correctly."
+                },
+                {
+                  "label": "Slim Images",
+                  "text": "Exclude C++ compilers and build tools from final layers to reduce attack surface and download latency."
+                },
+                {
+                  "label": "Wheel Caching",
+                  "text": "Install pre-built binary wheels to eliminate compilation overhead during autoscaling startup events."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Component",
+                "Issue",
+                "Mitigation"
+              ],
+              "rows": [
+                [
+                  "CUDA Driver",
+                  "Kernel mismatch",
+                  "Align base image with host driver"
+                ],
+                [
+                  "Build Tools",
+                  "Image bloat",
+                  "Use multi-stage container builds"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "text",
+              "code": "FROM nvidia/cuda:12.1.1-runtime-ubuntu22.04\nRUN apt-get update && \\\n    apt-get install -y --no-install-recommends \\\n    python3-pip && \\\n    rm -rf /var/lib/apt/lists/*\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir \\\n    -r requirements.txt\nCOPY . /app\nCMD [\"python3\", \"serve.py\"]"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Pin exact dependency versions to prevent upstream library releases from breaking runtime environments."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why must CUDA runtime versions align with host drivers?",
+                  "a": "Mismatched CUDA versions cause kernel initialization errors and break access to GPU accelerators."
+                },
+                {
+                  "q": "Why use multi-stage builds for ML containers?",
+                  "a": "They discard bulky compilation toolchains, cutting image pull latency during autoscaling."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Building Model Inference APIs",
+          "short": "Model Inference APIs",
+          "keywords": "FastAPI, Triton, schemas, REST, gRPC",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Model inference APIs expose trained weights through network endpoints. Production deployments require input schemas, efficient payload serialization, and request concurrency management to prevent memory exhaustion during traffic spikes."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Schema Validation",
+                  "text": "Enforces typing with Pydantic to reject invalid payloads before executing model code."
+                },
+                {
+                  "label": "Protocol Selection",
+                  "text": "Employs REST for general web APIs and gRPC with Protobuf for low-latency internal microservices."
+                },
+                {
+                  "label": "Dynamic Batching",
+                  "text": "Groups concurrent queries into single matrix batches to optimize GPU compute utilization."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Framework",
+                "Protocol",
+                "Ideal Workload"
+              ],
+              "rows": [
+                [
+                  "FastAPI",
+                  "HTTP / REST",
+                  "Lightweight models and REST APIs"
+                ],
+                [
+                  "Triton Server",
+                  "gRPC / C++",
+                  "High-throughput GPU inference"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from fastapi import FastAPI\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\nclass Features(BaseModel):\n    values: list[float]\n\n@app.post(\"/predict\")\ndef predict(data: Features):\n    result = sum(data.values)\n    return {\"prediction\": result}"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Running blocking model calculations inside async route handlers stalls the web server event loop."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "When is gRPC preferred over REST for inference APIs?",
+                  "a": "When internal microservices demand binary serialization, lower latency, and reduced parsing overhead."
+                },
+                {
+                  "q": "Why is dynamic batching important for GPU inference?",
+                  "a": "It aggregates concurrent requests into single tensor passes, maximizing GPU core occupancy."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Intermediate",
+      "summary": "Automation, pipeline orchestration, and production drift",
+      "milestone": "Automate testing, CI/CD, and detect distribution shifts in real time",
+      "sections": [
+        {
+          "title": "ML Training and Pipeline Orchestration",
+          "short": "Pipeline Orchestration",
+          "keywords": "Airflow, Kubeflow, Argo, DAGs",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "ML Pipeline Orchestration"
+            },
+            {
+              "type": "text",
+              "text": "ML orchestration coordinates data preparation, training, and registration into directed acyclic graphs. Orchestrators manage containerized steps, GPU hardware allocation, artifact lineage, and retries."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Execution Model",
+                  "text": "Kubeflow runs native Kubernetes pods, while Airflow uses workers."
+                },
+                {
+                  "label": "Artifact Passing",
+                  "text": "Tasks pass storage URIs instead of raw data to conserve memory."
+                },
+                {
+                  "label": "Dynamic DAGs",
+                  "text": "Pipelines branch conditionally on validation gate metrics."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Tool",
+                "Execution",
+                "Primary Strength"
+              ],
+              "rows": [
+                [
+                  "Airflow",
+                  "Celery/Workers",
+                  "Scheduled batch ETL workflows"
+                ],
+                [
+                  "Kubeflow",
+                  "K8s Pods",
+                  "Container-native ML lineage"
+                ],
+                [
+                  "Argo",
+                  "K8s CRDs",
+                  "General-purpose container tasks"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from kfp import dsl\n\n@dsl.component(base_image=\"python:3.11\")\ndef train(data_uri: str, lr: float) -> str:\n    return \"s3://models/run-1\"\n\n@dsl.pipeline(name=\"train-dag\")\ndef ml_dag(data_uri: str = \"s3://data\"):\n    train(data_uri=data_uri, lr=0.01)"
+            },
+            {
+              "type": "callout",
+              "label": "Common Mistake",
+              "text": "Passing raw datasets between tasks. Always write outputs to cloud object storage and pass URI strings through orchestrator metadata."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why use containerized orchestrators like Kubeflow?",
+                  "a": "They provide task isolation, native GPU scheduling, and repeatable artifact lineage across steps."
+                },
+                {
+                  "q": "What is data passing by reference in DAGs?",
+                  "a": "Tasks write outputs to cloud stores and pass lightweight URI strings to prevent worker memory exhaustion."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "CI/CD and Automated Testing for ML",
+          "short": "CI/CD and Model Testing",
+          "keywords": "GitHub Actions, pytest, linting, gates",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "CI/CD and Automated Testing for ML"
+            },
+            {
+              "type": "text",
+              "text": "ML continuous integration verifies data schemas, code logic, and statistical model quality. ML pipelines require automated gates that evaluate candidate models against baseline metrics and schema constraints before triggering deployment."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Unit Tests",
+                  "text": "Verify feature transforms and preprocessing logic on pull requests."
+                },
+                {
+                  "label": "Data Validation",
+                  "text": "Assert column types, null bounds, and value ranges prior to training."
+                },
+                {
+                  "label": "Quality Gates",
+                  "text": "Reject candidate models that fail to exceed production baselines."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Test Type",
+                "Target",
+                "Failure Impact"
+              ],
+              "rows": [
+                [
+                  "Unit Test",
+                  "Transform logic",
+                  "Broken execution"
+                ],
+                [
+                  "Data Test",
+                  "Input schemas",
+                  "Corrupted training"
+                ],
+                [
+                  "Eval Gate",
+                  "Model metrics",
+                  "Degraded accuracy"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "name: model-ci\non: [pull_request]\njobs:\n  gate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Verify Evaluation\n        run: pytest tests/test_gate.py"
+            },
+            {
+              "type": "callout",
+              "label": "Best Practice",
+              "text": "Never train heavy models in CI runners. Run training on external clusters and use CI to execute fast validation assertions against saved evaluation metrics."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does ML testing differ from standard CI testing?",
+                  "a": "ML tests validate data schemas and metric thresholds alongside standard code logic and syntax."
+                },
+                {
+                  "q": "What does an ML evaluation gate enforce?",
+                  "a": "It blocks deployment when candidate models score lower than active production baselines."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Safe Deployment and Canary Rollouts",
+          "short": "Deployment Strategies",
+          "keywords": "Canary, blue-green, shadow, Istio",
+          "hours": 12,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Safe Deployment and Canary Rollouts"
+            },
+            {
+              "type": "text",
+              "text": "Safe deployment prevents faulty models and latency spikes from harming users. Techniques such as canary releases, blue-green switches, and traffic shadowing validate candidate models under real traffic while controlling blast radius."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Canary Rollout",
+                  "text": "Routes a small fraction of traffic to the candidate model, scaling up as metrics hold."
+                },
+                {
+                  "label": "Blue-Green Switch",
+                  "text": "Swaps all traffic between identical environments after testing the idle candidate stack."
+                },
+                {
+                  "label": "Shadow Deploy",
+                  "text": "Mirrors live production requests to the candidate model without exposing output to users."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Strategy",
+                "Extra Cost",
+                "User Risk"
+              ],
+              "rows": [
+                [
+                  "Canary",
+                  "Low",
+                  "Small traffic slice"
+                ],
+                [
+                  "Blue-Green",
+                  "Double",
+                  "None until cutover"
+                ],
+                [
+                  "Shadow",
+                  "Double",
+                  "Zero direct risk"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "yaml",
+              "code": "apiVersion: networking.istio.io/v1alpha3\nkind: VirtualService\nmetadata:\n  name: model-route\nspec:\n  hosts: [\"model.local\"]\n  http:\n  - route:\n    - destination:\n        host: model-v1\n      weight: 90\n    - destination:\n        host: model-v2\n      weight: 10"
+            },
+            {
+              "type": "callout",
+              "label": "Failure Mode",
+              "text": "Canary tests with tiny traffic slices often miss rare input edge cases. Always run canaries through representative peak traffic windows."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the core advantage of shadow deployments?",
+                  "a": "They evaluate performance on live requests without exposing users to prediction errors."
+                },
+                {
+                  "q": "Which signals should trigger an instant canary abort?",
+                  "a": "Elevated p99 latency, 5xx server errors, or severe output distribution drift."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Feature Stores and Data Monitoring",
+          "short": "Feature Stores and Drift",
+          "keywords": "Feast, Evidently, drift, KS-test",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Feature Stores and Data Monitoring"
+            },
+            {
+              "type": "text",
+              "text": "Feature stores unify feature engineering across training and inference, preventing training-serving skew. Continuous data monitoring tracks feature drift, prediction drift, and schema violations before silent model degradation affects downstream services."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Dual Store Setup",
+                  "text": "Key-value stores power low-latency inference; column stores feed offline training."
+                },
+                {
+                  "label": "Drift Detection",
+                  "text": "Statistical tests flag distribution changes in continuous and categorical inputs."
+                },
+                {
+                  "label": "Serving Skew",
+                  "text": "Discrepancies between inference features and offline training feature pipelines."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Drift Type",
+                "Test Method",
+                "Primary Metric"
+              ],
+              "rows": [
+                [
+                  "Numerical",
+                  "Two-sample KS test",
+                  "P-value threshold"
+                ],
+                [
+                  "Categorical",
+                  "Chi-square / PSI",
+                  "PSI score over 0.2"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from evidently.report import Report\nfrom evidently.metric_preset import DataDriftPreset\n\nreport = Report(metrics=[DataDriftPreset()])\nreport.run(reference_data=ref_df, current_data=cur_df)\nsummary = report.as_dict()\ndrift = summary[\"metrics\"][0][\"result\"][\"dataset_drift\"]"
+            },
+            {
+              "type": "callout",
+              "label": "Production Reality",
+              "text": "High sample counts make hypothesis tests oversensitive. Pair p-values with Population Stability Index thresholds to isolate meaningful distribution shifts."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What primary problem do feature stores solve?",
+                  "a": "They prevent training-serving skew by sharing identical feature logic across training and serving."
+                },
+                {
+                  "q": "Why monitor drift when service uptime is 100%?",
+                  "a": "Models degrade silently without errors when live input distributions diverge from training data."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Advanced",
+      "summary": "LLMOps tracing, evaluation, cost, and high-scale serving",
+      "milestone": "Operate cost-effective, evaluated LLM systems at production scale",
+      "sections": [
+        {
+          "title": "LLM Serving and Inference Optimization",
+          "short": "LLM Serving Optimization",
+          "keywords": "vLLM, batching, quantization, paged",
+          "hours": 18,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "LLM Serving and Inference Optimization"
+            },
+            {
+              "type": "text",
+              "text": "LLM serving systems must balance throughput, latency, and GPU memory. Memory is dominated by key-value cache expansion during generation. Optimized runtimes use continuous batching and paged memory to maximize token throughput."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "PagedAttention",
+                  "text": "Manages KV caches in non-contiguous blocks, eliminating external memory fragmentation."
+                },
+                {
+                  "label": "Continuous Batching",
+                  "text": "Iterates at token granularity, swapping completed requests dynamically without idle waiting."
+                },
+                {
+                  "label": "Weight Quantization",
+                  "text": "Compresses parameters to 4-bit or 8-bit to relieve memory bandwidth limits with minimal loss."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Technique",
+                "Primary Target",
+                "Engineering Trade-off"
+              ],
+              "rows": [
+                [
+                  "PagedAttention",
+                  "KV cache capacity",
+                  "Memory pointer overhead"
+                ],
+                [
+                  "AWQ 4-Bit",
+                  "Memory bandwidth",
+                  "Minor perplexity drop"
+                ],
+                [
+                  "Speculative Decoding",
+                  "Per-token latency",
+                  "Requires draft model"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from vllm import LLM, SamplingParams\n\nparams = SamplingParams(temperature=0.7, max_tokens=64)\nllm = LLM(\n    model=\"MODEL_NAME\",\n    gpu_memory_utilization=0.90\n)\nres = llm.generate([\"Test prompt\"], params)"
+            },
+            {
+              "type": "callout",
+              "label": "Headroom Requirement",
+              "text": "Never allocate 100 percent of GPU memory. Dynamic request bursts require at least 10 percent headroom to avoid CUDA out-of-memory crashes."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is continuous batching better than static batching?",
+                  "a": "It eliminates padding waste by evicting completed sequences and scheduling new prompts per iteration."
+                },
+                {
+                  "q": "How does PagedAttention reduce memory waste?",
+                  "a": "It stores KV caches in virtual memory pages, lowering memory waste from over 60 percent to below 4 percent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "LLM Tracing and OpenTelemetry",
+          "short": "LLM Tracing and Telemetry",
+          "keywords": "Langfuse, OpenInference, spans, logs",
+          "hours": 15,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "LLM Tracing and OpenTelemetry"
+            },
+            {
+              "type": "text",
+              "text": "LLM observability adapts distributed tracing to non-deterministic workflows, capturing prompts, token usage, and retrieval spans. Standardizing telemetry with OpenTelemetry and OpenInference isolates latency spikes and cost drivers."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Trace Hierarchy",
+                  "text": "Groups user requests into parent traces with nested spans for retrieval, tool calls, and inference."
+                },
+                {
+                  "label": "OpenInference",
+                  "text": "Standardizes semantic attributes for token counts, temperatures, prompts, and model identifiers."
+                },
+                {
+                  "label": "Metric Tracking",
+                  "text": "Records latency, time-to-first-token, and cost calculations per model call automatically."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Signal",
+                "Scope",
+                "Primary Metric"
+              ],
+              "rows": [
+                [
+                  "Trace",
+                  "Full workflow pipeline",
+                  "Total latency and cost"
+                ],
+                [
+                  "Span",
+                  "Single call or search",
+                  "Step-level duration"
+                ],
+                [
+                  "Generation",
+                  "LLM invocation",
+                  "Token counts and TTFT"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from langfuse import Langfuse\n\nclient = Langfuse()\ntrace = client.trace(name=\"search-flow\")\ntrace.span(name=\"retrieval\", input=\"query\")\ntrace.generation(\n    name=\"llm-call\",\n    model=\"MODEL_NAME\",\n    usage={\"total\": 120}\n)"
+            },
+            {
+              "type": "callout",
+              "label": "PII Sanitization",
+              "text": "Raw prompt logging risks storing sensitive user data. Sanitize text payloads using regex or masking filters before exporting spans."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is the role of OpenInference?",
+                  "a": "It defines vendor-agnostic OpenTelemetry attributes for prompts, tokens, and model configurations."
+                },
+                {
+                  "q": "Why trace retrieval steps separately?",
+                  "a": "Separating vector retrieval spans isolates index latency and embedding bottlenecks from generation delays."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Automated Evaluation and Benchmarking",
+          "short": "Evaluation and Benchmarks",
+          "keywords": "Ragas, judge models, ROUGE, ground",
+          "hours": 16,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Automated Evaluation and Benchmarking"
+            },
+            {
+              "type": "text",
+              "text": "Production evaluation combines deterministic lexical metrics with LLM-as-a-judge approaches. While lexical metrics check surface overlap against ground truth, judge models assess semantic accuracy and RAG context faithfulness."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Lexical Metrics",
+                  "text": "ROUGE and BLEU evaluate n-gram overlap, ideal for tasks with curated ground truth."
+                },
+                {
+                  "label": "LLM-as-a-Judge",
+                  "text": "Uses a capable model to grade answer relevance and tone according to explicit rubrics."
+                },
+                {
+                  "label": "Ragas Evaluation",
+                  "text": "Measures retrieval quality through faithfulness, context recall, and answer precision."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Metric Type",
+                "Example",
+                "Best Use Case"
+              ],
+              "rows": [
+                [
+                  "Lexical",
+                  "ROUGE-L",
+                  "Deterministic text tasks"
+                ],
+                [
+                  "Faithfulness",
+                  "Ragas",
+                  "Grounded RAG pipelines"
+                ],
+                [
+                  "Judge Rubric",
+                  "LLM Grade",
+                  "Subjective generation"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from datasets import Dataset\nfrom ragas import evaluate\nfrom ragas.metrics import faithfulness\n\ndataset = Dataset.from_dict({\n    \"question\": [\"What is SLA?\"],\n    \"contexts\": [[\"SLA guarantees uptime.\"]],\n    \"answer\": [\"SLA is an uptime guarantee.\"]\n})\nresults = evaluate(dataset=dataset, metrics=[faithfulness])"
+            },
+            {
+              "type": "callout",
+              "label": "Judge Bias Mitigation",
+              "text": "LLM judges favor verbose text and own outputs. Counteract this by shuffling candidate positions and calibrating against curated human baselines."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "Why is ROUGE insufficient for evaluating RAG answers?",
+                  "a": "ROUGE penalizes valid paraphrasing because it only checks surface n-gram matches against ground truth."
+                },
+                {
+                  "q": "What does Ragas faithfulness assess?",
+                  "a": "It verifies whether the generated claims are entirely grounded in the retrieved context documents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Cost Management, Caching, and Guardrails",
+          "short": "Cost, Caching, Guardrails",
+          "keywords": "Semantic cache, quotas, NeMo, safety",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Cost Management, Caching, and Guardrails"
+            },
+            {
+              "type": "text",
+              "text": "Production LLM deployments require active cost controls and safety boundaries. Semantic caching avoids redundant model calls, rate quotas prevent unexpected billing spikes, and guardrails intercept toxic inputs."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Semantic Caching",
+                  "text": "Reuses responses for equivalent queries via embedding similarity, lowering compute spend."
+                },
+                {
+                  "label": "Usage Quotas",
+                  "text": "Restricts token throughput per customer using token buckets to cap operational costs."
+                },
+                {
+                  "label": "NeMo Guardrails",
+                  "text": "Intercepts malicious jailbreaks and steers dialog using programmatic Colang rules."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Defense Layer",
+                "Primary Benefit",
+                "Operational Trade-off"
+              ],
+              "rows": [
+                [
+                  "Semantic Cache",
+                  "Reduces API costs",
+                  "Risk of serving stale outputs"
+                ],
+                [
+                  "Token Quotas",
+                  "Caps cloud spend",
+                  "Rejection of burst traffic"
+                ],
+                [
+                  "Guardrails",
+                  "Stops jailbreaks",
+                  "Adds 50 to 150ms latency"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from gptcache import cache\nfrom gptcache.manager import manager_factory\nfrom gptcache.similarity_evaluation import SearchDistanceEvaluation\n\ncache.init(\n    data_manager=manager_factory(\"map\"),\n    similarity_evaluation=SearchDistanceEvaluation()\n)"
+            },
+            {
+              "type": "callout",
+              "label": "False Positive Risk",
+              "text": "Overly restrictive guardrails reject benign user prompts. Monitor rejection rates continuously and adjust similarity thresholds to maintain usability."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "How does a semantic cache detect hit matches?",
+                  "a": "It embeds incoming queries and calculates cosine distance against stored vector keys in a cache database."
+                },
+                {
+                  "q": "Why combine quotas with guardrails?",
+                  "a": "Quotas protect budgets from volume spikes, while guardrails defend application security from malicious inputs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Production LLMOps Governance and Security",
+          "short": "Governance and Security",
+          "keywords": "Auditing, prompt injection, PII, SOC2",
+          "hours": 14,
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Production LLMOps Governance and Security"
+            },
+            {
+              "type": "text",
+              "text": "Enterprise LLM operations demand robust governance and security. Platforms must mitigate prompt injection risks, sanitize sensitive PII before persistence, and retain immutable audit logs for SOC2 compliance."
+            },
+            {
+              "type": "bullets",
+              "items": [
+                {
+                  "label": "Injection Defense",
+                  "text": "Isolates untrusted context using structural tags to block hijacked instructions."
+                },
+                {
+                  "label": "PII Sanitization",
+                  "text": "Redacts personal identifiers and keys before payloads hit third-party models."
+                },
+                {
+                  "label": "Immutable Audits",
+                  "text": "Preserves write-once logs of inputs, outputs, and policies to satisfy SOC2 compliance."
+                }
+              ]
+            },
+            {
+              "type": "table",
+              "columns": [
+                "Risk Area",
+                "Defense Pattern",
+                "Audit Requirement"
+              ],
+              "rows": [
+                [
+                  "Prompt Hijack",
+                  "XML boundary tags",
+                  "Log policy enforcement"
+                ],
+                [
+                  "PII Leakage",
+                  "Presidio masking",
+                  "Enforce zero retention"
+                ],
+                [
+                  "Log Tampering",
+                  "WORM cloud storage",
+                  "Required for SOC2 Type 2"
+                ]
+              ]
+            },
+            {
+              "type": "code",
+              "lang": "python",
+              "code": "from presidio_analyzer import AnalyzerEngine\nfrom presidio_anonymizer import AnonymizerEngine\n\nanalyzer = AnalyzerEngine()\nanon = AnonymizerEngine()\ntext = \"Contact user at test@example.com\"\nres = analyzer.analyze(text=text, language=\"en\")\nsafe_text = anon.anonymize(text=text, analyzer_results=res).text"
+            },
+            {
+              "type": "callout",
+              "label": "Indirect Injections",
+              "text": "Retrieved documents can contain hidden override instructions. Never allow unverified retrieval chunks to select or execute destructive external tools."
+            },
+            {
+              "type": "revise",
+              "items": [
+                {
+                  "q": "What is an indirect prompt injection attack?",
+                  "a": "Malicious inputs hidden in retrieved context that trigger unintended actions during generation."
+                },
+                {
+                  "q": "Why sanitize PII before sending data to LLMs?",
+                  "a": "It prevents confidential leakage to external endpoints and guarantees SOC2 and GDPR compliance."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "title": "MLOps and LLMOps Roadmap",
+  "slug": "mlops-llmops",
+  "edition": "2026",
+  "projects": [
+    {
+      "name": "Model Experiment Tracker",
+      "level": "Beginner",
+      "build": "Track hyperparameter tuning runs, metrics, and artifact lineage using MLflow with a SQLite backend.",
+      "skills": "MLflow, hyperparameter logging, model registry, artifact storage"
+    },
+    {
+      "name": "Containerized Inference Microservice",
+      "level": "Beginner",
+      "build": "Package a trained model inside a FastAPI application and build an optimized multi-stage Docker image.",
+      "skills": "FastAPI, Docker, container packaging, REST inference endpoints"
+    },
+    {
+      "name": "Automated CI/CD Model Testing",
+      "level": "Intermediate",
+      "build": "Build a GitHub Actions workflow to run unit tests, data validation, and automated model quality gates.",
+      "skills": "GitHub Actions, pytest, Great Expectations, automated quality gates"
+    },
+    {
+      "name": "LLM Observability and Tracing Gateway",
+      "level": "Intermediate",
+      "build": "Instrument LLM calls with OpenTelemetry, trace latency, capture token usage, and evaluate outputs.",
+      "skills": "OpenTelemetry, LLM tracing, token cost accounting, automated evals"
+    },
+    {
+      "name": "Canary Rollout and Drift Monitor",
+      "level": "Advanced",
+      "build": "Deploy model updates with canary routing while tracking feature drift and prediction drift in real time.",
+      "skills": "Evidently AI, Prometheus, canary deployments, drift detection"
+    }
+  ],
+  "cheat_sheet": [
+    {
+      "heading": "MLflow Run Tracking and Logging",
+      "lang": "python",
+      "code": "import mlflow\nwith mlflow.start_run():\n    mlflow.log_param(\"learning_rate\", 0.01)\n    mlflow.log_metric(\"val_loss\", 0.24)\n    mlflow.sklearn.log_model(model, \"model\")"
+    },
+    {
+      "heading": "Minimal Inference Dockerfile",
+      "lang": "text",
+      "code": "FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]"
+    },
+    {
+      "heading": "CI Test and Evaluation Gate",
+      "lang": "yaml",
+      "code": "- name: Quality Gate Evaluation\n  run: |\n    pytest tests/\n    python eval_gate.py --min-accuracy 0.85\n    mlflow models register -m runs:/$RUN_ID/model -n prod"
+    },
+    {
+      "heading": "OpenTelemetry Trace Context",
+      "lang": "python",
+      "code": "from opentelemetry import trace\ntracer = trace.get_tracer(\"llm.service\")\nwith tracer.start_as_current_span(\"generate_answer\") as span:\n    span.set_attribute(\"llm.model\", \"MODEL_NAME\")\n    span.set_attribute(\"llm.usage.total_tokens\", 450)\n    output = client.generate(prompt)"
+    },
+    {
+      "heading": "Data Drift Detection Report",
+      "lang": "python",
+      "code": "from evidently.report import Report\nfrom evidently.metric_preset import DataDriftPreset\nreport = Report(metrics=[DataDriftPreset()])\nreport.run(reference_data=ref_df, current_data=curr_df)\nsummary = report.as_dict()[\"metrics\"][0][\"result\"]\ndrift = summary[\"dataset_drift\"]"
+    }
+  ]
+}
