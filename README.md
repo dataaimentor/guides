@@ -1,52 +1,62 @@
-# Instagram Daily Guides & Reels (@dataaimentor)
+# Data AI Mentor — agentic reel studio (@dataaimentor)
 
-This repository generates a 20-page Data & AI study guide and a short explainer Reel with Gemini and local Kokoro TTS. When publishing is enabled, it creates a GitHub Release that triggers the existing Zapier publishing flow.
+Ten agents, all on open-weight models, run a never-ending course on Instagram:
+one domain per month, two reels a day, each reel reviewed frame by frame before
+it is published.
 
-## Global posting schedule
+| Agent | Does |
+|---|---|
+| Curriculum Architect | Picks the month's domain and designs its full course (modules → topics); extends it with new seasons; adds new domains when all are taught |
+| Topic Scout | Keeps the lesson backlog full — the loop never runs dry |
+| Lesson Planner | Topic → subtopics → reel-sized lessons: concept, code walkthrough, real project, client scenario, complex problem, ad-hoc incident |
+| Scriptwriter | Beat-by-beat script: what is said and what is shown |
+| Hook Specialist | Six openings in different patterns, scored, deduplicated against recent hooks |
+| Art Director | Writes the visual brief and the design spec (layout, palette, type, motion); variety enforced in code |
+| Video Producer | Kokoro voice-over + Playwright frames + FFmpeg → 1080×1920 MP4 |
+| Video QA | Container, layout (live DOM), black/frozen frames, logo match, OCR, loudness, Whisper transcript vs script, scene sync, vision-model review; sends failures back for revision |
+| Publisher | Oldest approved reel → GitHub Release → existing Zapier zap → Instagram; keeps a copy in `archive/` |
+| Supervisor | Pre-flight, hand-offs, revision routing, collection, health audit and alerts |
 
-Three posts are scheduled every day:
+## Models (open-weight only)
 
-| UTC cron | India (IST) | UK winter (GMT) | US Eastern winter (EST) | Audience window |
-|---|---:|---:|---:|---|
-| 00 09 * * * | 2:30 PM | 9:00 AM | 4:00 AM | UK morning |
-| 00 14 * * * | 7:30 PM | 2:00 PM | 9:00 AM | US morning + UK afternoon |
-| 30 17 * * * | 11:00 PM | 5:30 PM | 12:30 PM | US midday + UK evening |
+`config/pipeline.json` is an allowlist; `agents/llm.py` refuses anything else.
+Text: `openai/gpt-oss-120b`, `openai/gpt-oss-20b` on Groq, then DeepSeek V3 and
+Llama 3.3 70B on GitHub Models. Vision QA: Llama 4 Maverick / Scout on GitHub
+Models. Voice: Kokoro-82M (Apache-2.0) on CPU. Speech check: faster-whisper.
 
-The workflow uses fixed UTC cron times. UK and US local times move by one hour when daylight-saving time changes; the US and UK change clocks on different dates. Recheck the local-time table during March and October/November. This is a two-to-three-week test schedule, not a claim that these are universally optimal times.
+## Workflows
 
-Scheduled publishing remains gated by the existing repository variable `AUTO_PUBLISH=true`. Manual preview and publish behavior is unchanged.
+| Workflow | When | What |
+|---|---|---|
+| `produce.yml` | 02:10 IST nightly, or on demand | Plan → parallel reel jobs (one per lesson) → collect into the buffer |
+| `publish.yml` | 2:30 PM and 7:30 PM IST | Publishes the next approved reel; starts production if the buffer is low |
+| `curriculum.yml` | 1st of each month | New domain, course and lesson plan |
+| `monitor.yml` | Every 6 h and after each run | Health audit; opens/closes one issue when red |
+| `pipeline-recovery.yml` | After a failure | Bounded retries |
+| `tests.yml` | Every push | Offline unit tests + a full render smoke test |
 
-## Audience strategy
-
-See [Global audience growth plan](docs/GLOBAL_AUDIENCE_GROWTH.md) for the editorial mix, Reel/caption guidance, measurement plan and review cadence. Use [the weekly analytics template](analytics/instagram_weekly_metrics_template.csv) to record Instagram Insights.
-
-## Existing pipeline
-
-- 20-page guide rendered as 1080x1350 JPEG pages and a PDF.
-- Short vertical explainer Reel with guide-grounded narration.
-- Kokoro-ONNX is the primary local voice; Microsoft Edge TTS is emergency fallback only.
-- A GitHub Release is created only when publishing is enabled. The existing Zapier Release trigger and Instagram publishing action remain unchanged.
-- Preview runs create artifacts only and do not create a Release or publish to Instagram.
+Production is decoupled from posting: reels are made ahead into a buffer
+(`state/ready/`), so a slow or failed render never delays a post.
 
 ## Setup
 
-1. Keep the repository public and ensure Actions has read/write workflow permissions.
-2. Add `GEMINI_API_KEY` and, if used, `GROQ_API_KEY` as Actions secrets.
-3. Preview from Actions with `publish=false`; inspect the guide and Reel artifacts.
-4. Keep the existing Zapier GitHub Release trigger connected to this repository and the existing Instagram publishing action.
-5. Test a manual publish only when you intend to post publicly.
-6. Set repository variable `AUTO_PUBLISH=true` to enable scheduled publishing. Delete or set it to another value to pause.
+1. Secrets: `GROQ_API_KEY`. Optional `GITHUB_MODELS_TOKEN` (a PAT with `models:read`);
+   otherwise the workflow token is used for GitHub Models.
+2. Variable `AUTO_PUBLISH=true` turns on scheduled posting (unchanged master switch).
+3. Settings → Actions → Workflow permissions: read and write.
+4. Run **Produce reels (agents)** once by hand to fill the buffer.
+5. Dashboard: `docs/agents.html` on GitHub Pages. Add a fine-grained token with
+   Actions read/write to start runs from the page.
 
-## Topics and history
+## Creative direction
 
-`topics.json` holds the topic queue. `history.json` tracks the next topic and advances only after the release is created. Each published release saves its JSON spec in `posts/<tag>.json` and a PDF in `archive/<tag>.pdf`.
+`prompts/*.md` hold the prompts (style bible, scriptwriter, hook, art director).
+Edit them to change the channel's voice and look; no code changes needed.
 
-## Local use
+## Local
 
-    pip install -r requirements.txt
-    python src/generate.py --spec sample/ai-data-engineering.json
-    python -m unittest discover -s tests
+    pip install -r requirements.txt && python -m playwright install chromium
+    python -m unittest discover -s tests -t .
+    AGENT_LLM=fake python -m agents.cli plan --count 1   # offline dry run
 
-## Accuracy
-
-The generator drafts and reviews guide content and checks code, lengths and layout. These checks do not guarantee factual accuracy; review previews regularly.
+The previous Gemini + Edge TTS pipeline is in `legacy/` (not run).

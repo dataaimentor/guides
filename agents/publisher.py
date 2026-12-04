@@ -1,0 +1,68 @@
+"""Publisher: takes the oldest approved reel to a GitHub Release.
+
+The existing Zapier zap triggers on a new Release and posts reel.mp4 with the
+release notes as the caption, so nothing changes on the Zapier side.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+from . import store
+from .events import agent
+
+
+def _gh(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
+
+
+def publish(dry_run: bool = False) -> dict | None:
+    ready = sorted((store.read_json(p) for p in (store.STATE / "ready").glob("*.json")), key=lambda r: r["created"])
+    with agent("publisher", "next slot") as run:
+        if not ready:
+            run.log("nothing approved in the buffer - skipping this slot")
+            run.decide("published", None)
+            raise RuntimeError("Buffer empty: no approved reel to publish")
+        for item in ready:
+            dest = store.OUT / "publish" / item["lesson_id"]
+            dest.mkdir(parents=True, exist_ok=True)
+            got = _gh("run", "download", str(item["run_id"]), "-n", item["artifact"], "-D", str(dest), check=False)
+            reel = dest / "reel.mp4"
+            if got.returncode != 0 or not reel.exists():
+                run.log(f"artifact for {item['title']} unavailable ({got.stderr.strip()[:120]}); returning it to backlog")
+                (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+                continue
+            sha = hashlib.sha256(reel.read_bytes()).hexdigest()
+            qa = json.loads((dest / "qa_report.json").read_text())
+            if sha != item["sha256"] or not qa.get("approved"):
+                run.log(f"integrity check failed for {item['title']}; skipping it")
+                (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+                continue
+            date = store.now().strftime("%Y-%m-%d")
+            tag = f"reel-{date}-{store.slugify(item['title'], 40)}"
+            run.decide("release", {"tag": tag, "title": item["title"], "series": item.get("series_label")})
+            if dry_run:
+                run.log(f"dry run: would release {tag}")
+                return item
+            exists = _gh("release", "view", tag, check=False).returncode == 0
+            if not exists:
+                _gh("release", "create", tag, str(reel), "--title", f"{item.get('series_label', '')}: {item['title']}"[:120],
+                    "--notes-file", str(dest / "caption.txt"))
+            archive = store.ROOT / "archive"
+            archive.mkdir(exist_ok=True)
+            shutil.copy(reel, archive / f"{tag}.mp4")
+            if (dest / "cover.jpg").exists():
+                shutil.copy(dest / "cover.jpg", archive / f"{tag}-cover.jpg")
+            store.write_json(store.STATE / "posted" / f"{item['lesson_id']}.json",
+                             {**item, "tag": tag, "posted": store.stamp(), "publish_run": store.run_id(),
+                              "archive": f"archive/{tag}.mp4"})
+            (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+            run.output(f"archive/{tag}.mp4")
+            run.log(f"released {tag} - Zapier posts it to Instagram; saved archive/{tag}.mp4")
+            return item
+        raise RuntimeError("No publishable reel: every buffered artifact failed its checks")

@@ -1,0 +1,59 @@
+{
+  "brand": {
+    "handle": "@dataaimentor",
+    "spoken_name": "Data A.I. Mentor",
+    "logo": "assets/logo.png"
+  },
+  "schedule": {
+    "posts_per_day": 2,
+    "publish_slots_utc": ["09:00", "14:00"],
+    "note": "Publish slots must match the cron lines in .github/workflows/publish.yml."
+  },
+  "buffer": {
+    "target_ready_reels": 4,
+    "max_reels_per_produce_run": 4,
+    "min_backlog_lessons": 14,
+    "artifact_retention_days": 14
+  },
+  "models": {
+    "note": "Open-weight models only. llm.py refuses any model id not listed here.",
+    "text": [
+      {"provider": "groq", "model": "openai/gpt-oss-120b"},
+      {"provider": "groq", "model": "openai/gpt-oss-20b"},
+      {"provider": "github", "model": "deepseek/deepseek-v3-0324"},
+      {"provider": "github", "model": "meta/llama-3.3-70b-instruct"}
+    ],
+    "vision": [
+      {"provider": "github", "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"},
+      {"provider": "github", "model": "meta/llama-4-scout-17b-16e-instruct"}
+    ],
+    "tts": {"engine": "kokoro-82m", "model_file": "kokoro-v1.0.onnx", "voices_file": "voices-v1.0.bin",
+            "voices": ["am_michael", "af_heart", "bm_george", "af_bella", "am_fenrir", "bf_emma"]},
+    "asr": {"engine": "faster-whisper", "model": "base.en"}
+  },
+  "reel": {
+    "min_sec": 35,
+    "max_sec": 75,
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "safe_zone": {"top": 210, "bottom": 360, "left": 64, "right": 64},
+    "min_font_px": 30
+  },
+  "qa": {
+    "max_revisions": 2,
+    "min_contrast": 4.5,
+    "max_wer": 0.25,
+    "max_av_drift_sec": 0.35,
+    "loudness_lufs": [-20, -12],
+    "max_black_sec": 0.4,
+    "max_freeze_sec": 6.0,
+    "min_logo_match": 0.6,
+    "min_ocr_match": 0.55,
+    "min_vision_score": 7
+  },
+  "variety": {
+    "no_repeat_window": 8,
+    "dimensions": ["layout", "background", "font_pair", "transition", "caption_style", "hue_family"]
+  }
+}

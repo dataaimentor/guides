@@ -1,0 +1,66 @@
+"""Art Director: writes the visual brief (the prompt for the reel's structure)
+and turns it into a concrete design spec the renderer follows.
+
+Variety is enforced in code, not left to the model: each reel in a batch gets
+its own lane, and any dimension that repeats recent reels is changed.
+"""
+
+from __future__ import annotations
+
+from engine import design as D
+
+from . import llm, prompts
+from .curriculum import need
+
+SYSTEM = ("You are an art director for a technical education channel on Instagram Reels. You design clean, "
+          "legible, modern motion graphics. Every reel must look distinct while staying on-brand and readable on a phone.")
+
+
+def check(d: dict) -> None:
+    for key, opts in D.ENUMS.items():
+        need(d.get(key) in opts, f"{key} must be one of {opts}")
+    need(isinstance(d.get("base_hue"), (int, float)) and 0 <= d["base_hue"] < 360, "base_hue 0-359")
+    need(isinstance(d.get("accent_offset"), (int, float)) and 60 <= d["accent_offset"] <= 240, "accent_offset 60-240")
+    need(isinstance(d.get("brief"), str) and 40 <= len(d["brief"].split()) <= 170, "brief: 70-130 words")
+    need(isinstance(d.get("concept"), str) and d["concept"].strip(), "concept required")
+
+
+def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dict], seed: str, run,
+           feedback: str = "", min_contrast: float = 4.5, fmt: str = "", device: str = "") -> dict:
+    recent_txt = "\n".join(f"- {r.get('layout')}, {r.get('font_pair')}, {r.get('transition')}, {r.get('background')}, "
+                           f"{r.get('caption_style')}, {r.get('hue_family')}" for r in recent[-6:]) or "- none"
+    prompt = prompts.render(
+        "art_director", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
+        format=fmt or "free", device=device or "free", scene_list=", ".join(s["type"] for s in script_scenes),
+        layout=lane["layout"], font_pair=lane["font_pair"], mood=lane["mood"], base_hue=lane["base_hue"],
+        backgrounds=D.BACKGROUNDS, transitions=D.TRANSITIONS, captions=D.CAPTIONS, motions=D.MOTIONS,
+        corners=D.CORNERS, recent=recent_txt,
+        feedback=("QA feedback on the last render - fix it: " + feedback) if feedback else "")
+
+    def checked(d):
+        d.setdefault("layout", lane["layout"])
+        d.setdefault("font_pair", lane["font_pair"])
+        d.setdefault("mood", lane["mood"])
+        check(d)
+    d = llm.ask_json(prompt, checked, system=SYSTEM, temperature=0.85)
+    design = {k: d[k] for k in ("layout", "font_pair", "mood", "background", "transition", "caption_style",
+                                "motion", "logo_corner")}
+    design.update(layout=lane["layout"], font_pair=lane["font_pair"], mood=lane["mood"],
+                  base_hue=float(d["base_hue"]), accent_offset=float(d["accent_offset"]))
+    if design["layout"] in D.LAYOUT_FONTS:
+        design["font_pair"] = D.LAYOUT_FONTS[design["layout"]]
+    if "contrast" in feedback or "caption" in feedback:
+        design["caption_style"] = "block" if design["caption_style"] != "block" else "lower"
+    design, changes = D.enforce_variety(design, recent, seed)
+    design["palette"] = D.build_palette(design["base_hue"], design["mood"], design["accent_offset"], min_contrast)
+    worst = min(design["palette"]["checks"].values())
+    need(worst >= min_contrast, f"palette contrast {worst} below {min_contrast}")
+    fp = D.fingerprint(design)
+    run.decide("concept", d["concept"])
+    run.decide("brief", d["brief"])
+    run.decide("design", {**fp, "motion": design["motion"], "mood": design["mood"], "palette": {
+        k: design["palette"][k] for k in ("bg", "ink", "accent")}, "variety_changes": changes})
+    run.log(f"{d['concept']} | {fp['layout']} / {fp['font_pair']} / {fp['transition']} / {fp['background']} "
+            f"/ {design['mood']} {fp['hue_family']}" + (f" | adjusted: {'; '.join(changes)}" if changes else ""))
+    return {"design": design, "fingerprint": fp, "fingerprint_id": D.fingerprint_id(fp),
+            "concept": d["concept"], "brief": d["brief"]}

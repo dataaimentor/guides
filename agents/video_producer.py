@@ -1,0 +1,31 @@
+"""Video Producer: assembles the plan (hook + script + design) and renders it."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from engine import render as R
+
+
+def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dict, art: dict, voice: str) -> dict:
+    scenes = [hook] + [s for s in script["scenes"]]
+    for s in scenes:
+        s.setdefault("content", {})
+    if hook["type"] == "cover":
+        hook["content"] = {**hook["content"], "kicker": f"Lesson {pos['number']} · {lesson['topic_title']}"[:48]}
+    return {
+        "lesson_id": lesson["id"], "title": lesson["title"],
+        "series_label": f"{course_title} · Lesson {pos['number']}",
+        "design": art["design"], "voice": voice,
+        "scenes": [{"type": s["type"], "narration": s["narration"], "content": s["content"]} for s in scenes],
+    }
+
+
+def produce(plan: dict, out_dir: Path, cfg: dict, run, use_tts: bool = True) -> dict:
+    meta = R.render(plan, out_dir, cfg, use_tts=use_tts)
+    run.decide("render", {"duration_sec": meta["duration"], "frames": meta["frames"], "voice": plan["voice"],
+                          "text_scale": meta["fit_k"]})
+    run.log(f"rendered {meta['duration']}s, {meta['frames']} frames, voice {plan['voice']}, "
+            f"text scale {min(meta['fit_k']):.2f}-{max(meta['fit_k']):.2f}")
+    run.output(meta["video"])
+    return meta
