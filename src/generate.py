@@ -1,4 +1,4 @@
-"""Write one 20-page guide with Gemini, render it, and save the release metadata.
+"""Write one 20-page guide using free open-model routing, render and save metadata.
 
   python src/generate.py                      next topic in topics.json (needs GEMINI_API_KEY)
   python src/generate.py --spec FILE.json     render an existing spec, no API call
@@ -62,7 +62,7 @@ def discover_models(key: str) -> list[str]:
     if MODELS:
         preferred = [m for m in MODELS if m in candidates]
         candidates = preferred + [m for m in candidates if m not in preferred]
-    return candidates[:8] or ["gemini-2.5-flash"]
+    return candidates[:4] or ["gemini-2.5-flash"]
 
 def _parse_json_response(raw: str) -> dict:
     """Parse a JSON object, tolerating fences and harmless surrounding prose."""
@@ -109,106 +109,34 @@ def _parse_json_response(raw: str) -> dict:
     return value
 
 
-OSS_GROQ_MODELS = tuple(
-    model.strip() for model in os.environ.get(
-        "GROQ_MODELS", "openai/gpt-oss-120b,openai/gpt-oss-20b"
-    ).split(",") if model.strip()
-)
-
 def _response_preview(raw: str, limit: int = 240) -> str:
     return " ".join(raw[:limit].split())
 
-def _call_openai_compat(endpoint: str, key: str, models: tuple[str, ...], prompt: str, temperature: float) -> dict:
-    """Call an OpenAI-compatible provider with bounded retries and clear failures."""
-    if not models:
-        raise RuntimeError("No models configured for OpenAI-compatible provider")
-    last = "no model tried"
-    for model in models:
-        for attempt, wait in enumerate((0, 3, 10), start=1):
-            if wait:
-                time.sleep(wait)
-            payload = json.dumps({
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": "Return exactly one valid JSON object."},
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": temperature,
-                "max_tokens": 16384,
-            }).encode()
-            req = urllib.request.Request(endpoint, data=payload, headers={
-                "Content-Type": "application/json", "Accept": "application/json",
-                "Authorization": f"Bearer {key}",
-                "User-Agent": "dataaimentor-guides/2.0",
-            })
-            try:
-                with urllib.request.urlopen(req, timeout=180) as resp:
-                    status = getattr(resp, "status", 200)
-                    content_type = getattr(resp, "headers", {}).get("Content-Type", "")
-                    raw = resp.read().decode("utf-8", errors="replace")
-                try:
-                    data = json.loads(raw)
-                except json.JSONDecodeError as exc:
-                    raise RuntimeError(
-                        f"Provider returned non-JSON HTTP {status}; "
-                        f"content_type={content_type!r}; "
-                        f"body_preview={_response_preview(raw)!r}"
-                    ) from exc
-                choices = data.get("choices") or []
-                if not choices:
-                    raise RuntimeError(
-                        f"{model}: response has no choices; "
-                        f"provider_error={str(data.get('error', data))[:300]!r}"
-                    )
-                choice = choices[0]
-                message = choice.get("message") or {}
-                content = message.get("content")
-                if isinstance(content, list):
-                    content = "".join(p.get("text", "") for p in content if isinstance(p, dict))
-                if not isinstance(content, str) or not content.strip():
-                    last = f"{model}: empty content; finish_reason={choice.get('finish_reason')!r}"
-                    break
-                try:
-                    return _parse_json_response(content)
-                except (ValueError, json.JSONDecodeError) as exc:
-                    last = f"{model}: invalid generated JSON: {exc}; preview={_response_preview(content)!r}"
-                    break
-            except urllib.error.HTTPError as exc:
-                body = exc.read().decode("utf-8", errors="replace")
-                last = f"{model}: HTTP {exc.code}; {_response_preview(body, 400)}"
-                if exc.code in (401, 403):
-                    raise RuntimeError(last) from exc
-                if exc.code in (400, 404, 422) or exc.code not in (408, 425, 429, 500, 502, 503, 504):
-                    break
-                if attempt == 3:
-                    break
-            except (urllib.error.URLError, TimeoutError) as exc:
-                last = f"{model}: network error {type(exc).__name__}: {exc}"
-                if attempt == 3:
-                    break
-            except RuntimeError:
-                raise
-            except (ValueError, KeyError, IndexError, TypeError) as exc:
-                last = f"{model}: invalid provider response {type(exc).__name__}: {exc}"
-                break
-            print(f"LLM provider retry {attempt}/3 for {model}: {last}", file=sys.stderr)
-        print(f"LLM provider model unavailable - {last}", file=sys.stderr)
-    raise RuntimeError(f"OpenAI-compatible provider failed: {last}")
-
 def call_gemini(prompt: str, temperature: float = 0.4) -> dict:
-    """Use optional Groq first, then Gemini; GitHub Models has been retired."""
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if groq_key:
-        try:
-            return _call_openai_compat(
-                "https://api.groq.com/openai/v1/chat/completions",
-                groq_key, OSS_GROQ_MODELS, prompt, temperature,
-            )
-        except Exception as exc:
-            print(f"Groq unavailable; falling back to Gemini: {type(exc).__name__}: {exc}", file=sys.stderr)
+    """Try free open-weight models first; Gemini is the final free-tier fallback."""
+    try:
+        import llm_router
+        return llm_router.generate_json(prompt, temperature=temperature)
+    except llm_router.NoFreeProviderAvailable as exc:
+        print(f"All open-model providers exhausted: {exc}", file=sys.stderr)
+    except Exception as exc:
+        print(
+            f"Open-model router failed; trying final Gemini fallback: "
+            f"{type(exc).__name__}: {exc}",
+            file=sys.stderr,
+        )
+    return call_gemini_fallback(prompt, temperature)
+
+
+def call_gemini_fallback(prompt: str, temperature: float = 0.4) -> dict:
+    """Call only the final Gemini free-tier provider; do not retry open models."""
     key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        raise RuntimeError("GEMINI_API_KEY is required when Groq is unavailable")
+    free_ack = os.environ.get("GEMINI_FREE_TIER_ACK", "").lower() in ("1", "true", "yes")
+    if not key or not free_ack:
+        raise RuntimeError(
+            "No free open-model provider succeeded. Configure a free provider and "
+            "set GEMINI_FREE_TIER_ACK=true only for a Google AI Studio free-tier key."
+        )
     payload = json.dumps({
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {
@@ -442,7 +370,7 @@ Rules:
 
 
 def ask(prompt: str, check) -> dict:
-    """Call Gemini until the answer passes validation, feeding errors back."""
+    """Call the shared free-model router until the answer passes validation."""
     feedback = ""
     for attempt in range(1, ATTEMPTS + 1):
         result = call_gemini(prompt + feedback)

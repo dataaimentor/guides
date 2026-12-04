@@ -1,4 +1,4 @@
-"""Offline tests: a fake Gemini replays the sample guide, so no API key is needed."""
+"""Offline tests: a fake model router replays the sample guide without API calls."""
 
 import copy
 import json
@@ -15,6 +15,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import generate  # noqa: E402
+import llm_router  # noqa: E402
 import reel_audio  # noqa: E402
 import reel_cover_director  # noqa: E402
 import reel_generate  # noqa: E402
@@ -24,7 +25,7 @@ SAMPLE = json.loads((ROOT / "sample" / "ai-data-engineering.json").read_text(enc
 TOPICS = json.loads((ROOT / "topics.json").read_text(encoding="utf-8"))["topics"]
 
 
-class FakeGemini:
+class FakeModelRouter:
     def __init__(self, bad_first_answer=False):
         self.phase = 0
         self.calls = 0
@@ -132,7 +133,7 @@ class PipelineTest(unittest.TestCase):
             self.assertEqual(raw.count(b"/Type /Page\n") + raw.count(b"/Type /Page\r") + raw.count(b"/Type /Page "), 20)
 
     def test_generation_with_retry(self):
-        fake = FakeGemini(bad_first_answer=True)
+        fake = FakeModelRouter(bad_first_answer=True)
         with mock.patch.object(generate, "call_gemini", fake):
             spec = generate.generate_spec(TOPICS[0])
         generate.validate(spec)
@@ -148,30 +149,14 @@ class PipelineTest(unittest.TestCase):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 generate._parse_json_response(raw)
 
-    def test_openai_compat_skips_empty_content_and_uses_next_model(self):
-        class Response:
-            status = 200
-            def __init__(self, body):
-                self.body = body
-            def __enter__(self):
-                return self
-            def __exit__(self, *args):
-                return False
-            def read(self):
-                return self.body.encode()
-
-        responses = [
-            Response(json.dumps({"choices": [{"message": {"content": ""}, "finish_reason": "stop"}],
-                                 "usage": {"completion_tokens": 0}})),
-            Response(json.dumps({"choices": [{"message": {"content": '{"ok": true}'},
-                                               "finish_reason": "stop"}]})),
-        ]
-        with mock.patch.object(generate.urllib.request, "urlopen", side_effect=responses), \
-             mock.patch.object(generate.time, "sleep"):
-            result = generate._call_openai_compat(
-                "https://example.test/chat/completions", "token",
-                ("model-empty", "model-good"), "prompt", 0.2)
-        self.assertEqual(result, {"ok": True})
+    def test_call_gemini_uses_open_router_before_gemini(self):
+        with mock.patch.object(llm_router, "generate_json", return_value={"provider": "open"}), \
+             mock.patch.object(generate, "call_gemini_fallback",
+                               side_effect=AssertionError("Gemini must remain last")):
+            self.assertEqual(
+                generate.call_gemini("prompt"),
+                {"provider": "open"},
+            )
 
     def test_call_gemini_never_uses_retired_github_models_endpoint(self):
         class Response:
@@ -196,6 +181,7 @@ class PipelineTest(unittest.TestCase):
             "GITHUB_TOKEN": "must-not-be-used",
             "GROQ_API_KEY": "",
             "GEMINI_API_KEY": "test-key",
+            "GEMINI_FREE_TIER_ACK": "true",
         }), mock.patch.object(generate, "discover_models", return_value=["gemini-2.5-flash"]), \
              mock.patch.object(generate.urllib.request, "urlopen", side_effect=fake_urlopen):
             self.assertEqual(generate.call_gemini("prompt"), {"ok": True})
@@ -204,25 +190,6 @@ class PipelineTest(unittest.TestCase):
             "https://generativelanguage.googleapis.com/"
         ))
         self.assertFalse(any("models.github.ai" in url for url in request_urls))
-
-    def test_openai_compat_fails_fast_on_non_json_provider_response(self):
-        class Response:
-            status = 200
-            headers = {"Content-Type": "text/plain"}
-            def __enter__(self):
-                return self
-            def __exit__(self, *args):
-                return False
-            def read(self):
-                return b"OK"
-
-        with mock.patch.object(generate.urllib.request, "urlopen", return_value=Response()) as request:
-            with self.assertRaisesRegex(RuntimeError, "non-JSON HTTP 200"):
-                generate._call_openai_compat(
-                    "https://example.test/chat/completions",
-                    "token", ("model-a", "model-b"), "prompt", 0.2,
-                )
-        self.assertEqual(request.call_count, 1)
 
     def test_discovery_uses_only_models_returned_by_google(self):
         class Response:
