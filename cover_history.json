@@ -28,5 +28,10 @@
     "slug": "rag",
     "archetype": "chat_question",
     "palette": "teal_coral"
+  },
+  {
+    "slug": "vector-databases",
+    "archetype": "editorial_left",
+    "palette": "teal_coral"
   }
 ]

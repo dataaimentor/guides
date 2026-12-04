@@ -1,5 +1,5 @@
 {
-  "next_topic_index": 16,
+  "next_topic_index": 17,
   "posted": [
     {
       "date": "2026-11-29",
@@ -80,6 +80,11 @@
       "date": "2026-12-04",
       "slug": "rag",
       "tag": "guide-2026-12-04-rag"
+    },
+    {
+      "date": "2026-12-04",
+      "slug": "vector-databases",
+      "tag": "guide-2026-12-04-vector-databases"
     }
   ]
 }
