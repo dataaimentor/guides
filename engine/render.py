@@ -95,8 +95,8 @@ def render(plan: dict, out_dir: Path, cfg: dict, use_tts: bool = True) -> dict:
     keydir.mkdir(exist_ok=True)
     video_only, final, cover = out_dir / "_video.mp4", out_dir / "reel.mp4", out_dir / "cover.jpg"
     enc = subprocess.Popen([ffmpeg(), "-y", "-loglevel", "error", "-f", "image2pipe", "-vcodec", "mjpeg",
-                            "-framerate", str(fps), "-i", "-", "-c:v", "libx264", "-profile:v", "high",
-                            "-pix_fmt", "yuv420p", "-preset", "veryfast", "-crf", "20", "-r", str(fps),
+                            "-framerate", str(fps), "-i", "-", "-vf", "scale=out_range=tv,format=yuv420p",
+                            "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv", "-preset", "veryfast", "-crf", "20", "-r", str(fps),
                             str(video_only)], stdin=subprocess.PIPE, stderr=subprocess.PIPE)
     probes, fit_k = [], []
     try:
