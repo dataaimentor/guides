@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
   "run_id": "47496587904",
-  "finished": "2026-12-05T08:15:53Z",
+  "finished": "2026-12-05T08:22:18Z",
   "approved": [],
   "failed": [
-    "Defining the Data Engineer Role",
-    "Bridging Data Science and Operations",
+    "data-engineering--m01-t01-data-engineering-overview--01",
+    "data-engineering--m01-t01-data-engineering-overview--02",
     "data-engineering--m01-t01-data-engineering-overview--03",
-    "Ingestion: From Sources to Landing Zone"
+    "data-engineering--m01-t01-data-engineering-overview--04"
   ],
-  "events": 35
+  "events": 7
 }
