@@ -1,0 +1,60 @@
+{
+  "checked": "2026-12-05T01:52:18Z",
+  "level": "red",
+  "problems": [
+    "only 0 approved reels ready (0.0 days)"
+  ],
+  "domain_of_month": "Data Engineering",
+  "month": "2026-12",
+  "ready": 0,
+  "runway_days": 0.0,
+  "backlog": 0,
+  "course_progress": {
+    "posted": 0,
+    "planned_lessons": 0
+  },
+  "next_up": [],
+  "parked": [],
+  "agents": {
+    "supervisor": {
+      "status": "never",
+      "at": null
+    },
+    "curriculum_architect": {
+      "status": "never",
+      "at": null
+    },
+    "topic_scout": {
+      "status": "never",
+      "at": null
+    },
+    "lesson_planner": {
+      "status": "never",
+      "at": null
+    },
+    "scriptwriter": {
+      "status": "never",
+      "at": null
+    },
+    "hook_specialist": {
+      "status": "never",
+      "at": null
+    },
+    "art_director": {
+      "status": "never",
+      "at": null
+    },
+    "video_producer": {
+      "status": "never",
+      "at": null
+    },
+    "video_qa": {
+      "status": "never",
+      "at": null
+    },
+    "publisher": {
+      "status": "never",
+      "at": null
+    }
+  }
+}
