@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-05T09:44:59Z",
+  "checked": "2026-12-05T09:47:12Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -10,7 +10,7 @@
   "month": "2026-12",
   "ready": 0,
   "runway_days": 0.0,
-  "backlog": 23,
+  "backlog": 19,
   "course_progress": {
     "posted": 0,
     "planned_lessons": 27
