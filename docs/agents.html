@@ -263,12 +263,24 @@ function drawLanes() {
 const drawAll = () => { drawBoard(); drawDesk(); drawLanes(); };
 const setMode = (cls, txt) => { document.getElementById('modeDot').className = 'dot ' + cls; document.getElementById('modeTxt').textContent = txt; };
 
+const WHY = {401: 'GitHub rejected the token (bad credentials): it was copied incompletely, has expired or was deleted',
+  403: 'the token is missing Actions: Read and write for this repo, is waiting for owner approval, or GitHub rate-limited the request',
+  404: 'the token cannot see dataaimentor/guides: create it with Resource owner dataaimentor and select the guides repo',
+  422: 'GitHub refused the run inputs'};
+const clean = v => v.replace(/^[\s"'`]+|[\s"'`]+$/g, '').replace(/\s+/g, '');
+async function checkToken(t) {
+  const r = await fetch(API, {headers: {Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + t}});
+  if (!r.ok) return {ok: false, msg: WHY[r.status] || 'HTTP ' + r.status};
+  const perms = (await r.json()).permissions || {};
+  return {ok: true, msg: perms.push || perms.maintain || perms.admin ? 'Token works for dataaimentor/guides.' : 'Token is valid. If runs still fail, give it Actions: Read and write.'};
+}
 async function gh(path, opts = {}) {
   const h = {Accept: 'application/vnd.github+json'}, t = tokenGet();
   if (t) h.Authorization = 'Bearer ' + t;
-  const r = await fetch(path.startsWith('http') ? path : API + path, {...opts, headers: {...h, ...(opts.headers || {})}});
+  let r = await fetch(path.startsWith('http') ? path : API + path, {...opts, headers: {...h, ...(opts.headers || {})}});
+  if (r.status === 401 && t && !opts.method) { delete h.Authorization; r = await fetch(path.startsWith('http') ? path : API + path, {headers: h}); }  // a bad saved token must not blank the live view
   if (r.status === 204) return null;
-  if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'GitHub rate limit or permission' : 'HTTP ' + r.status);
+  if (!r.ok) { const e = new Error(WHY[r.status] || 'HTTP ' + r.status); e.status = r.status; throw e; }
   return r.json();
 }
 
@@ -312,7 +324,9 @@ async function dispatch(wf, btn) {
     await gh(`/actions/workflows/${wf}/dispatches`, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ref: 'main', inputs})});
     msg.innerHTML = `Started ${esc(wf)}. It appears below within a few seconds. <a href="https://github.com/${REPO}/actions/workflows/${esc(wf)}">Open on GitHub</a>`;
     setTimeout(refresh, 6000);
-  } catch (e) { msg.textContent = `Could not start ${wf}: ${e.message}. The token needs Actions: Read and write on ${REPO}.`; }
+  } catch (e) {
+    msg.innerHTML = `Could not start ${esc(wf)}: ${esc(e.message)}. ${e.status === 401 ? 'Tap Token, forget it, and paste a fresh one. ' : ''}Or start it on GitHub: <a href="https://github.com/${REPO}/actions/workflows/${esc(wf)}">Run workflow</a>.`;
+  }
   finally { btn.disabled = false; }
 }
 
@@ -321,7 +335,17 @@ document.querySelectorAll('[data-wf]').forEach(b => b.addEventListener('click', 
 const dlg = document.getElementById('tokDlg');
 document.getElementById('tokBtn').addEventListener('click', () => dlg.showModal());
 document.getElementById('tokClose').addEventListener('click', () => dlg.close());
-document.getElementById('tokSave').addEventListener('click', () => { const v = document.getElementById('tok').value.trim(); try { sessionStorage.setItem('gh_tok', v); if (document.getElementById('remember').checked) localStorage.setItem('gh_tok', v); } catch (e) {} document.getElementById('tok').value = ''; dlg.close(); document.getElementById('msg').textContent = 'Token saved for this ' + (document.getElementById('remember').checked ? 'device.' : 'tab.'); refresh(); });
+document.getElementById('tokSave').addEventListener('click', async () => {
+  const v = clean(document.getElementById('tok').value), msg = document.getElementById('msg');
+  if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v)) { msg.textContent = 'That does not look like a GitHub token. It starts with github_pat_ and is about 90 characters; copy it again from GitHub.'; return; }
+  msg.textContent = 'Checking the token with GitHub…';
+  const res = await checkToken(v).catch(() => ({ok: false, msg: 'could not reach GitHub'}));
+  if (!res.ok) { msg.textContent = 'Token not saved: ' + res.msg + '.'; return; }
+  try { sessionStorage.setItem('gh_tok', v); localStorage.removeItem('gh_tok'); if (document.getElementById('remember').checked) localStorage.setItem('gh_tok', v); } catch (e) {}
+  document.getElementById('tok').value = ''; dlg.close();
+  msg.textContent = res.msg + ' Saved for this ' + (document.getElementById('remember').checked ? 'device.' : 'tab.');
+  refresh();
+});
 document.getElementById('tokClear').addEventListener('click', () => { try { sessionStorage.removeItem('gh_tok'); localStorage.removeItem('gh_tok'); } catch (e) {} dlg.close(); document.getElementById('msg').textContent = 'Token forgotten.'; });
 state = {agents: SAMPLE.agents, run: SAMPLE.run, live: false};
 drawAll();
