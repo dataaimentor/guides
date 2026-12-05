@@ -1,22 +1,20 @@
 {
-  "checked": "2026-12-05T07:18:03Z",
+  "checked": "2026-12-05T07:40:38Z",
   "level": "red",
   "problems": [
+    "only 0 approved reels ready (0.0 days)",
     "last run failed for: scriptwriter, publisher"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
-  "backlog": 25,
+  "ready": 0,
+  "runway_days": 0.0,
+  "backlog": 27,
   "course_progress": {
     "posted": 0,
     "planned_lessons": 27
   },
-  "next_up": [
-    "Defining the Data Engineer Role",
-    "Typical Day: End‑to‑End Pipeline"
-  ],
+  "next_up": [],
   "parked": [],
   "agents": {
     "supervisor": {
