@@ -1,16 +1,16 @@
 {
-  "checked": "2026-12-05T21:33:30Z",
+  "checked": "2026-12-05T21:39:11Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
     "last run failed for: scriptwriter, publisher",
-    "8 lessons parked after 3 failed attempts"
+    "12 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
   "ready": 0,
   "runway_days": 0.0,
-  "backlog": 19,
+  "backlog": 15,
   "course_progress": {
     "posted": 0,
     "planned_lessons": 27
@@ -24,7 +24,9 @@
     "Storage & Modeling: Raw, Refined, Curated",
     "Orchestration & Scheduling",
     "Monitoring & Alerting",
-    "Partitioning & Indexing Strategies"
+    "Partitioning & Indexing Strategies",
+    "Handling Schema Evolution",
+    "Performance Tuning a Data Warehouse Query"
   ],
   "agents": {
     "supervisor": {
@@ -45,7 +47,7 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-05T21:32:57Z"
+      "at": "2026-12-05T21:36:27Z"
     },
     "hook_specialist": {
       "status": "ok",

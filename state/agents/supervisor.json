@@ -1,8 +1,55 @@
 {
   "agent": "supervisor",
-  "runs": 31,
+  "runs": 33,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.01,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.0,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -235,50 +282,6 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-05T09:50:00Z",
-      "finished": "2026-12-05T09:50:00Z",
-      "seconds": 0.0,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "QA rejected (text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T09:45:08Z",
-      "finished": "2026-12-05T09:45:08Z",
-      "seconds": 0.01,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Storage & Modeling: Raw, Refined, Curated",
-          "Orchestration & Scheduling",
-          "Monitoring & Alerting",
-          "Partitioning & Indexing Strategies"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -306,5 +309,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-05T21:33:12Z"
+  "updated": "2026-12-05T21:39:10Z"
 }

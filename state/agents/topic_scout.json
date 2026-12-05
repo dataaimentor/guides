@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 9,
+  "runs": 10,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.02,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "Data Engineering: 19 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 19,
+        "next_lessons": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests",
+          "Incident Response Playbook"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -258,5 +283,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-05T21:33:12Z"
+  "updated": "2026-12-05T21:39:10Z"
 }
