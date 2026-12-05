@@ -1,0 +1,514 @@
+{
+  "domain": "data-engineering",
+  "title": "Comprehensive Data Engineering Mastery",
+  "audience": "aspiring and working data engineers",
+  "summary": "A year‑long, bite‑sized curriculum delivered as two daily Instagram Reels, guiding learners from foundational principles to expert‑level production, covering concepts, tools, internals, hands‑on code, real‑world scenarios, architecture trade‑offs, cost, performance, debugging, testing, security, and interview readiness.",
+  "created": "2026-12-05T06:43:58Z",
+  "extensions": 0,
+  "modules": [
+    {
+      "id": "m01",
+      "title": "Foundations of Data Engineering",
+      "level": "foundation",
+      "topics": [
+        {
+          "id": "m01-t01-data-engineering-overview",
+          "title": "Data Engineering Overview",
+          "goal": "Explain the role of a data engineer and the end‑to‑end data lifecycle."
+        },
+        {
+          "id": "m01-t02-data-lifecycle",
+          "title": "Data Lifecycle",
+          "goal": "Identify each stage from ingestion to consumption and its engineering responsibilities."
+        },
+        {
+          "id": "m01-t03-core-data-formats",
+          "title": "Core Data Formats",
+          "goal": "Distinguish between CSV, JSON, Parquet, Avro and choose appropriate formats for storage and transfer."
+        },
+        {
+          "id": "m01-t04-data-storage-basics",
+          "title": "Data Storage Basics",
+          "goal": "Compare file systems, object stores, and databases for raw and processed data."
+        },
+        {
+          "id": "m01-t05-relational-vs-nosql-fundamentals",
+          "title": "Relational vs NoSQL Fundamentals",
+          "goal": "Articulate the trade‑offs between relational and NoSQL stores for different workloads."
+        },
+        {
+          "id": "m01-t06-data-quality-principles",
+          "title": "Data Quality Principles",
+          "goal": "Define completeness, consistency, accuracy, and timeliness metrics for data pipelines."
+        },
+        {
+          "id": "m01-t07-intro-to-sql",
+          "title": "Intro to SQL",
+          "goal": "Write basic SELECT queries to retrieve and filter data from a relational table."
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Data Modeling & Schema Design",
+      "level": "foundation",
+      "topics": [
+        {
+          "id": "m02-t01-conceptual-modeling",
+          "title": "Conceptual Modeling",
+          "goal": "Create an entity‑relationship diagram that captures business concepts without technical detail."
+        },
+        {
+          "id": "m02-t02-logical-modeling",
+          "title": "Logical Modeling",
+          "goal": "Translate a conceptual model into normalized tables and relationships."
+        },
+        {
+          "id": "m02-t03-physical-modeling",
+          "title": "Physical Modeling",
+          "goal": "Map logical tables to storage structures, including partitioning and indexing decisions."
+        },
+        {
+          "id": "m02-t04-normalization",
+          "title": "Normalization",
+          "goal": "Apply normal forms to eliminate redundancy while preserving data integrity."
+        },
+        {
+          "id": "m02-t05-dimensional-modeling",
+          "title": "Dimensional Modeling",
+          "goal": "Design star and snowflake schemas for analytical workloads."
+        },
+        {
+          "id": "m02-t06-schema-evolution",
+          "title": "Schema Evolution",
+          "goal": "Plan strategies for adding, deprecating, or modifying columns without breaking pipelines."
+        },
+        {
+          "id": "m02-t07-data-cataloging",
+          "title": "Data Cataloging",
+          "goal": "Document datasets with metadata to enable discoverability and governance."
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "Batch ETL/ELT Fundamentals",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m03-t01-etl-vs-elt",
+          "title": "ETL vs ELT",
+          "goal": "Choose between extract‑transform‑load and extract‑load‑transform based on compute and storage constraints."
+        },
+        {
+          "id": "m03-t02-data-ingestion-patterns",
+          "title": "Data Ingestion Patterns",
+          "goal": "Implement batch file ingestion using polling, manifest, and incremental load techniques."
+        },
+        {
+          "id": "m03-t03-transformations-with-sql",
+          "title": "Transformations with SQL",
+          "goal": "Compose multi‑step SQL transformations that are idempotent and auditable."
+        },
+        {
+          "id": "m03-t04-scripting-with-python",
+          "title": "Scripting with Python",
+          "goal": "Write reusable Python scripts for data cleansing and enrichment within pipelines."
+        },
+        {
+          "id": "m03-t05-data-staging",
+          "title": "Data Staging",
+          "goal": "Design staging areas that isolate raw data from transformed outputs."
+        },
+        {
+          "id": "m03-t06-idempotent-pipelines",
+          "title": "Idempotent Pipelines",
+          "goal": "Build pipelines that can be re‑run safely without duplicate side effects."
+        },
+        {
+          "id": "m03-t07-change-data-capture-basics",
+          "title": "Change Data Capture Basics",
+          "goal": "Capture and apply row‑level changes from source systems to target stores."
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "Data Warehousing Architectures",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m04-t01-star-snowflake-schemas",
+          "title": "Star & Snowflake Schemas",
+          "goal": "Model analytical data using star and snowflake patterns and explain their performance impacts."
+        },
+        {
+          "id": "m04-t02-columnar-storage",
+          "title": "Columnar Storage",
+          "goal": "Leverage columnar file formats to accelerate analytical queries."
+        },
+        {
+          "id": "m04-t03-partitioning-clustering",
+          "title": "Partitioning & Clustering",
+          "goal": "Apply partitioning and clustering to improve query pruning and reduce scan costs."
+        },
+        {
+          "id": "m04-t04-indexing-strategies",
+          "title": "Indexing Strategies",
+          "goal": "Select appropriate indexes to balance write overhead and read latency."
+        },
+        {
+          "id": "m04-t05-materialized-views",
+          "title": "Materialized Views",
+          "goal": "Create materialized views to pre‑compute expensive aggregations."
+        },
+        {
+          "id": "m04-t06-query-optimization",
+          "title": "Query Optimization",
+          "goal": "Use EXPLAIN plans to identify and resolve bottlenecks in SQL queries."
+        },
+        {
+          "id": "m04-t07-data-warehouse-vs-data-lake",
+          "title": "Data Warehouse vs Data Lake",
+          "goal": "Contrast warehouse and lake architectures and decide when to use each."
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Streaming & Real-Time Processing",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m05-t01-streaming-concepts",
+          "title": "Streaming Concepts",
+          "goal": "Explain the differences between batch and stream processing and their use cases."
+        },
+        {
+          "id": "m05-t02-event-time-vs-processing-time",
+          "title": "Event Time vs Processing Time",
+          "goal": "Handle out‑of‑order data by distinguishing event time from processing time."
+        },
+        {
+          "id": "m05-t03-windowing",
+          "title": "Windowing",
+          "goal": "Implement tumbling, sliding, and session windows for aggregations."
+        },
+        {
+          "id": "m05-t04-state-management",
+          "title": "State Management",
+          "goal": "Maintain and query stateful information across streaming events."
+        },
+        {
+          "id": "m05-t05-exactly-once-guarantees",
+          "title": "Exactly‑Once Guarantees",
+          "goal": "Configure pipelines to achieve exactly‑once processing semantics."
+        },
+        {
+          "id": "m05-t06-fault-tolerance",
+          "title": "Fault Tolerance",
+          "goal": "Design recovery mechanisms using checkpointing and replay."
+        },
+        {
+          "id": "m05-t07-building-a-simple-stream-process",
+          "title": "Building a Simple Stream Processor",
+          "goal": "Code a minimal end‑to‑end stream application that ingests, transforms, and writes data."
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "Orchestration & Workflow",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m06-t01-dag-fundamentals",
+          "title": "DAG Fundamentals",
+          "goal": "Model pipeline dependencies as directed acyclic graphs."
+        },
+        {
+          "id": "m06-t02-scheduling-vs-triggering",
+          "title": "Scheduling vs Triggering",
+          "goal": "Choose between time‑based schedules and event‑driven triggers for workflow execution."
+        },
+        {
+          "id": "m06-t03-dependency-management",
+          "title": "Dependency Management",
+          "goal": "Define explicit upstream/downstream relationships to ensure correct ordering."
+        },
+        {
+          "id": "m06-t04-parameterization",
+          "title": "Parameterization",
+          "goal": "Create reusable pipelines that accept runtime parameters."
+        },
+        {
+          "id": "m06-t05-retry-alerting",
+          "title": "Retry & Alerting",
+          "goal": "Configure automatic retries and alerts for transient failures."
+        },
+        {
+          "id": "m06-t06-monitoring-pipelines",
+          "title": "Monitoring Pipelines",
+          "goal": "Set up metrics and dashboards to observe pipeline health."
+        },
+        {
+          "id": "m06-t07-extending-with-custom-operators",
+          "title": "Extending with Custom Operators",
+          "goal": "Develop custom workflow operators to integrate niche tools."
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "Cloud & Distributed Infrastructure",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m07-t01-compute-engines-vm-containers-se",
+          "title": "Compute Engines (VM, Containers, Serverless)",
+          "goal": "Select the appropriate compute model for a given data workload."
+        },
+        {
+          "id": "m07-t02-distributed-file-systems",
+          "title": "Distributed File Systems",
+          "goal": "Explain the architecture and trade‑offs of HDFS, S3, and GCS."
+        },
+        {
+          "id": "m07-t03-resource-provisioning",
+          "title": "Resource Provisioning",
+          "goal": "Automate infrastructure creation using IaC tools like Terraform."
+        },
+        {
+          "id": "m07-t04-autoscaling",
+          "title": "Autoscaling",
+          "goal": "Configure horizontal and vertical autoscaling based on workload metrics."
+        },
+        {
+          "id": "m07-t05-cost-modeling",
+          "title": "Cost Modeling",
+          "goal": "Estimate and track infrastructure spend for data pipelines."
+        },
+        {
+          "id": "m07-t06-multi-region-deployment",
+          "title": "Multi‑Region Deployment",
+          "goal": "Design data architectures that provide low latency and high availability across regions."
+        },
+        {
+          "id": "m07-t07-vendor-agnostic-architecture",
+          "title": "Vendor‑Agnostic Architecture",
+          "goal": "Apply patterns that can be ported between cloud providers without lock‑in."
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "Performance, Scaling & Cost Optimization",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m08-t01-bottleneck-identification",
+          "title": "Bottleneck Identification",
+          "goal": "Use profiling tools to locate compute, I/O, or network constraints."
+        },
+        {
+          "id": "m08-t02-query-profiling",
+          "title": "Query Profiling",
+          "goal": "Interpret query execution plans to optimize SQL performance."
+        },
+        {
+          "id": "m08-t03-data-partition-pruning",
+          "title": "Data Partition Pruning",
+          "goal": "Design partition schemes that minimize data scanned per query."
+        },
+        {
+          "id": "m08-t04-caching-strategies",
+          "title": "Caching Strategies",
+          "goal": "Implement cache layers to reduce repeated heavy computations."
+        },
+        {
+          "id": "m08-t05-parallelism-tuning",
+          "title": "Parallelism Tuning",
+          "goal": "Adjust parallelism settings to maximize throughput while avoiding contention."
+        },
+        {
+          "id": "m08-t06-spot-instances-preemptible-vms",
+          "title": "Spot Instances & Preemptible VMs",
+          "goal": "Leverage low‑cost compute options safely within pipelines."
+        },
+        {
+          "id": "m08-t07-cost-aware-design-patterns",
+          "title": "Cost‑Aware Design Patterns",
+          "goal": "Apply patterns such as data tiering and lazy evaluation to reduce expenses."
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "Testing, Validation & Quality",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m09-t01-unit-testing-data-pipelines",
+          "title": "Unit Testing Data Pipelines",
+          "goal": "Write isolated tests for individual transformation functions."
+        },
+        {
+          "id": "m09-t02-integration-tests-with-test-data",
+          "title": "Integration Tests with Test Data",
+          "goal": "Validate end‑to‑end pipeline behavior using synthetic datasets."
+        },
+        {
+          "id": "m09-t03-data-contract-testing",
+          "title": "Data Contract Testing",
+          "goal": "Enforce schema and value expectations between upstream and downstream services."
+        },
+        {
+          "id": "m09-t04-regression-testing",
+          "title": "Regression Testing",
+          "goal": "Detect unintended changes by comparing pipeline outputs over time."
+        },
+        {
+          "id": "m09-t05-data-observability-metrics",
+          "title": "Data Observability Metrics",
+          "goal": "Collect freshness, volume, and quality metrics to monitor pipeline health."
+        },
+        {
+          "id": "m09-t06-ci-cd-for-data-pipelines",
+          "title": "CI/CD for Data Pipelines",
+          "goal": "Automate testing, deployment, and versioning of data workflows."
+        },
+        {
+          "id": "m09-t07-automated-schema-validation",
+          "title": "Automated Schema Validation",
+          "goal": "Implement tools that verify schema compatibility on each pipeline run."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Security, Governance & Compliance",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m10-t01-data-encryption-at-rest-in-trans",
+          "title": "Data Encryption at Rest & In Transit",
+          "goal": "Configure encryption mechanisms to protect data throughout its lifecycle."
+        },
+        {
+          "id": "m10-t02-access-controls-iam",
+          "title": "Access Controls & IAM",
+          "goal": "Apply principle‑of‑least‑privilege policies for users and services."
+        },
+        {
+          "id": "m10-t03-auditing-lineage",
+          "title": "Auditing & Lineage",
+          "goal": "Track data provenance and access logs for compliance reporting."
+        },
+        {
+          "id": "m10-t04-data-masking-tokenization",
+          "title": "Data Masking & Tokenization",
+          "goal": "Obfuscate sensitive fields while preserving analytical utility."
+        },
+        {
+          "id": "m10-t05-gdpr-ccpa-basics",
+          "title": "GDPR & CCPA Basics",
+          "goal": "Identify personal data handling requirements and implement compliance controls."
+        },
+        {
+          "id": "m10-t06-policy-as-code",
+          "title": "Policy‑as‑Code",
+          "goal": "Codify security and governance policies using tools like Open Policy Agent."
+        },
+        {
+          "id": "m10-t07-secure-secrets-management",
+          "title": "Secure Secrets Management",
+          "goal": "Store and retrieve credentials safely using vault solutions."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Incident Management & Debugging",
+      "level": "expert",
+      "topics": [
+        {
+          "id": "m11-t01-logging-tracing-strategies",
+          "title": "Logging & Tracing Strategies",
+          "goal": "Design structured logging and distributed tracing for rapid issue diagnosis."
+        },
+        {
+          "id": "m11-t02-root-cause-analysis-workflow",
+          "title": "Root Cause Analysis Workflow",
+          "goal": "Follow a systematic process to isolate and fix pipeline failures."
+        },
+        {
+          "id": "m11-t03-alert-fatigue-mitigation",
+          "title": "Alert Fatigue Mitigation",
+          "goal": "Tune alert thresholds and grouping to reduce noise and improve response."
+        },
+        {
+          "id": "m11-t04-rollback-recovery-techniques",
+          "title": "Rollback & Recovery Techniques",
+          "goal": "Implement safe rollback procedures and data recovery plans."
+        },
+        {
+          "id": "m11-t05-chaos-engineering-for-data-pipel",
+          "title": "Chaos Engineering for Data Pipelines",
+          "goal": "Introduce controlled failures to validate resiliency of data systems."
+        },
+        {
+          "id": "m11-t06-postmortem-documentation",
+          "title": "Postmortem Documentation",
+          "goal": "Create clear post‑incident reports that drive continuous improvement."
+        },
+        {
+          "id": "m11-t07-on-call-playbooks",
+          "title": "On‑Call Playbooks",
+          "goal": "Develop step‑by‑step runbooks for common production incidents."
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Capstone Projects & Interview Prep",
+      "level": "expert",
+      "topics": [
+        {
+          "id": "m12-t01-end-to-end-data-platform-build",
+          "title": "End‑to‑End Data Platform Build",
+          "goal": "Design and implement a complete data platform covering ingestion, storage, processing, and serving."
+        },
+        {
+          "id": "m12-t02-client-scenario-migration-to-clo",
+          "title": "Client Scenario: Migration to Cloud Warehouse",
+          "goal": "Plan and execute a migration strategy addressing data fidelity, downtime, and cost."
+        },
+        {
+          "id": "m12-t03-architecture-trade-off-case-stud",
+          "title": "Architecture Trade‑off Case Study",
+          "goal": "Analyze competing design choices and justify selections based on performance and budget."
+        },
+        {
+          "id": "m12-t04-cost-benefit-presentation",
+          "title": "Cost‑Benefit Presentation",
+          "goal": "Prepare a stakeholder‑ready deck that quantifies ROI of the engineered solution."
+        },
+        {
+          "id": "m12-t05-system-design-interview-practice",
+          "title": "System Design Interview Practice",
+          "goal": "Articulate scalable data engineering architectures in a timed interview setting."
+        },
+        {
+          "id": "m12-t06-behavioral-data-engineering-ques",
+          "title": "Behavioral Data Engineering Questions",
+          "goal": "Respond to experience‑based interview prompts using the STAR method."
+        },
+        {
+          "id": "m12-t07-portfolio-resume-guidance",
+          "title": "Portfolio & Resume Guidance",
+          "goal": "Curate project artifacts and write resume bullet points that showcase impact."
+        }
+      ]
+    }
+  ]
+}

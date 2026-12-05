@@ -1,0 +1,212 @@
+{
+  "topic_id": "m01-t01-data-engineering-overview",
+  "title": "Data Engineering Overview",
+  "module_id": "m01",
+  "created": "2026-12-05T06:44:03Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "What a Data Engineer Does",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--01",
+          "title": "Defining the Data Engineer Role",
+          "kind": "concept",
+          "angle": "Sets the foundation for why the role exists",
+          "key_points": [
+            "Transforms raw data into usable assets",
+            "Ensures data reliability, latency, and cost targets",
+            "Acts as the bridge between data producers and consumers"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--02",
+          "title": "Bridging Data Science and Operations",
+          "kind": "concept",
+          "angle": "Shows the unique cross‑functional impact",
+          "key_points": [
+            "Provides clean, versioned datasets for ML models",
+            "Builds feature pipelines that run in production",
+            "Collaborates with ops to embed data services into services"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--03",
+          "title": "Typical Day: End‑to‑End Pipeline",
+          "kind": "real_project",
+          "angle": "Illustrates a concrete, production‑ready workflow",
+          "key_points": [
+            "Read source CSV from S3 with pandas",
+            "Apply business‑logic transformations",
+            "Write result as partitioned Parquet to a data lake",
+            "Trigger downstream downstream jobs via Airflow"
+          ],
+          "code_hint": "python\nimport pandas as pd\nimport pyarrow.parquet as pq\n\ndf = pd.read_csv('s3://bucket/raw/events.csv')\n# simple transformation\ndf['event_date'] = pd.to_datetime(df['timestamp']).dt.date\npq.write_table(pa.Table.from_pandas(df), 's3://bucket/curated/events/date={}'.format(df['event_date'][0]))",
+          "scenario": null
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "End‑to‑End Data Lifecycle",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--04",
+          "title": "Ingestion: From Sources to Landing Zone",
+          "kind": "code_walkthrough",
+          "angle": "Why reliable ingestion is the first gatekeeper",
+          "key_points": [
+            "Use Kafka Connect for streaming sources",
+            "Batch pull with AWS Glue for legacy databases",
+            "Validate schema on arrival",
+            "Write immutable files to a landing S3 bucket"
+          ],
+          "code_hint": "python\nfrom kafka import KafkaConsumer\nconsumer = KafkaConsumer('orders',bootstrap_servers='kafka:9092')\nfor msg in consumer:\n    # write raw payload to S3 landing zone\n    s3.put_object(Bucket='landing',Key='orders/'+msg.offset,Body=msg.value)",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--05",
+          "title": "Storage & Modeling: Raw, Refined, Curated",
+          "kind": "concept",
+          "angle": "Explains the layered architecture that keeps data clean",
+          "key_points": [
+            "Raw zone stores exact source copies",
+            "Refined zone applies cleansing and standardization",
+            "Curated zone presents star‑schema tables for analytics",
+            "Each layer has its own SLA and access controls"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--06",
+          "title": "Orchestration & Scheduling",
+          "kind": "real_project",
+          "angle": "Shows how pipelines stay reliable over time",
+          "key_points": [
+            "Airflow DAG defines task dependencies",
+            "Idempotent operators enable safe retries",
+            "Dynamic DAG generation for new source tables",
+            "SLAs and alerts built into the DAG"
+          ],
+          "code_hint": "python\nfrom airflow import DAG\nfrom airflow.operators.bash import BashOperator\nfrom datetime import datetime\n\ndag = DAG('etl_daily',start_date=datetime(2023,1,1),schedule_interval='@daily')\nextract = BashOperator(task_id='extract',bash_command='python extract.py',dag=dag)\ntransform = BashOperator(task_id='transform',bash_command='python transform.py',dag=dag)\nload = BashOperator(task_id='load',bash_command='python load.py',dag=dag)\nextract>>transform>>load",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--07",
+          "title": "Monitoring & Alerting",
+          "kind": "adhoc_incident",
+          "angle": "Prevents silent data loss before it hurts the business",
+          "key_points": [
+            "Symptom: downstream dashboard shows zero rows",
+            "Root cause: S3 landing bucket ACL changed, ingestion stopped",
+            "Fix: Restored correct IAM role and re‑ran backfill job",
+            "Prevention: Add CloudWatch metric on object count and SNS alert"
+          ],
+          "code_hint": null,
+          "scenario": "Prevents silent data loss before it hurts the business"
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Designing for Scale & Reliability",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--08",
+          "title": "Partitioning & Indexing Strategies",
+          "kind": "complex_problem",
+          "angle": "Key to keeping queries fast as data grows",
+          "key_points": [
+            "Choose partition key based on most common filter (e.g., event_date)",
+            "Avoid small partitions that cause metadata explosion",
+            "Create clustering columns for high‑cardinality filters",
+            "Test query plans with EXPLAIN before production rollout"
+          ],
+          "code_hint": null,
+          "scenario": "Key to keeping queries fast as data grows"
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--09",
+          "title": "Handling Schema Evolution",
+          "kind": "client_scenario",
+          "angle": "Clients often add fields; engineers must stay flexible",
+          "key_points": [
+            "Client adds optional JSON field to event payload",
+            "Solution: Use schema‑on‑read with a tolerant parser (e.g., Spark StructType with nullable)",
+            "Backfill historic data using a migration script that fills default values",
+            "Document change in data contract and version the downstream tables"
+          ],
+          "code_hint": null,
+          "scenario": "A fintech client wants to add a new 'risk_score' field to their transaction stream without breaking existing analytics."
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--10",
+          "title": "Performance Tuning a Data Warehouse Query",
+          "kind": "complex_problem",
+          "angle": "Shows systematic approach to speed up costly reports",
+          "key_points": [
+            "Identify hot query with Snowflake QUERY_HISTORY",
+            "Rewrite joins to use broadcast when one side is small",
+            "Materialize intermediate results as a transient table",
+            "Leverage result caching for repeat runs"
+          ],
+          "code_hint": null,
+          "scenario": "Shows systematic approach to speed up costly reports"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Collaboration & Governance",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--11",
+          "title": "Data Contracts with Product Teams",
+          "kind": "client_scenario",
+          "angle": "Sets clear expectations and reduces rework",
+          "key_points": [
+            "Define JSON schema and SLA in a shared Confluence page",
+            "Agree on versioning policy (major for breaking changes)",
+            "Automate contract validation in CI pipeline",
+            "Review contract quarterly with product owners"
+          ],
+          "code_hint": null,
+          "scenario": "A retail client requests daily sales feeds; the product team needs guarantees on latency (<2h) and column definitions."
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--12",
+          "title": "Implementing Data Quality Tests",
+          "kind": "code_walkthrough",
+          "angle": "Prevents bad data from propagating downstream",
+          "key_points": [
+            "Use Great Expectations to define expectations on row counts, nulls, and value ranges",
+            "Run tests as part of Airflow DAG after each load step",
+            "Fail the DAG and raise an alert on test failure",
+            "Store validation results in a monitoring dashboard"
+          ],
+          "code_hint": "python\nimport great_expectations as ge\nbatch = ge.read_csv('s3://curated/sales/date=2023-09-01.csv')\nresult = batch.expect_column_values_to_not_be_null('order_id')\nresult = batch.expect_column_values_to_be_between('price',min_value=0,max_value=10000)\nassert result.success",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t01-data-engineering-overview--13",
+          "title": "Incident Response Playbook",
+          "kind": "adhoc_incident",
+          "angle": "Ensures rapid, repeatable recovery from failures",
+          "key_points": [
+            "Symptom: Data pipeline stalls at 80% with no error logs",
+            "Root cause: Downstream Redshift cluster reached concurrency limit",
+            "Fix: Increase WLM queue slots and restart the stalled query",
+            "Prevention: Implement concurrency guard in Airflow and add capacity alerts"
+          ],
+          "code_hint": null,
+          "scenario": "Ensures rapid, repeatable recovery from failures"
+        }
+      ]
+    }
+  ]
+}

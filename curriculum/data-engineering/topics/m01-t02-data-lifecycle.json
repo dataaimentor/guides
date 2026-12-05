@@ -1,0 +1,217 @@
+{
+  "topic_id": "m01-t02-data-lifecycle",
+  "title": "Data Lifecycle",
+  "module_id": "m01",
+  "created": "2026-12-05T06:44:42Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "Data Ingestion",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--01",
+          "title": "Real‑time vs Batch Ingestion",
+          "kind": "concept",
+          "angle": "Why choosing the right ingestion mode impacts latency and cost",
+          "key_points": [
+            "Batch suits high‑volume, tolerant workloads",
+            "Streaming enables sub‑second insights",
+            "Trade‑offs: complexity, ordering guarantees, resource usage"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--02",
+          "title": "Kafka Consumer in Python (Avro)",
+          "kind": "code_walkthrough",
+          "angle": "Show a minimal consumer that deserializes schema‑registered messages",
+          "key_points": [
+            "Use confluent_kafka.Consumer with AvroDeserializer",
+            "Commit offsets after processing",
+            "Handle schema registry errors gracefully"
+          ],
+          "code_hint": "python\nfrom confluent_kafka import Consumer\nfrom confluent_kafka.schema_registry.avro import AvroDeserializer\n\ndef consume():\n    consumer=Consumer({'bootstrap.servers':'kafka:9092','group.id':'reel','auto.offset.reset':'earliest','schema.registry.url':'http://sr:8081'})\n    avro_deser=AvroDeserializer(schema_str)\n    consumer.subscribe(['events'])\n    while True:\n        msg=consumer.poll(1.0)\n        if msg:\n            record=avro_deser(msg.value(),None)\n            process(record)\n            consumer.commit(msg)",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--03",
+          "title": "Low‑Latency Ingestion on Limited Bandwidth",
+          "kind": "client_scenario",
+          "angle": "How a senior engineer balances SLA and network constraints",
+          "key_points": [
+            "Negotiate edge buffering with client’s ISP",
+            "Apply protobuf + compression to shrink payloads",
+            "Use edge‑side Kafka Connect with back‑pressure handling"
+          ],
+          "code_hint": null,
+          "scenario": "Client wants <200 ms end‑to‑end latency but only 2 Mbps uplink at remote sites. Engineer proposes edge aggregators that batch for 500 ms, compress with protobuf, and push to a regional Kafka cluster, meeting latency while staying within bandwidth."
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Data Storage & Lakehouse",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--04",
+          "title": "Object Storage vs Columnar Warehouse",
+          "kind": "concept",
+          "angle": "Choosing storage shapes query performance and cost",
+          "key_points": [
+            "Object stores excel for immutable raw data",
+            "Columnar warehouses (Snowflake, Redshift) optimize analytic queries",
+            "Lakehouse bridges both with ACID and schema enforcement"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--05",
+          "title": "Delta Lake on S3 with PySpark",
+          "kind": "real_project",
+          "angle": "Implement a performant, ACID‑compliant lake on cheap storage",
+          "key_points": [
+            "Create Delta table pointing to s3://bucket/delta/",
+            "Enable Spark SQL MERGE for upserts",
+            "Configure checkpointing for streaming writes"
+          ],
+          "code_hint": "python\nspark.sql(\"CREATE TABLE sales USING DELTA LOCATION 's3://data/delta/sales'\")\nspark.read.format('delta').load('s3://data/delta/sales').filter('region=\"US\"').show()\n# Streaming upsert\nstream=spark.readStream.format('json').schema(schema).load('s3://data/raw/')\nstream.writeStream.format('delta').outputMode('append').option('checkpointLocation','s3://data/checkpoints/sales').start('s3://data/delta/sales')",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--06",
+          "title": "Schema Evolution & Partition Pruning Performance",
+          "kind": "complex_problem",
+          "angle": "Balancing flexible schemas with fast query pruning",
+          "key_points": [
+            "Add new columns via ALTER TABLE without rewriting data",
+            "Partition on immutable high‑cardinality field (date)",
+            "Use data skipping indexes for newly added columns"
+          ],
+          "code_hint": null,
+          "scenario": "During a quarterly schema change, dozens of new optional fields were added. Queries slowed because Spark had to scan all files. Engineer introduced Delta’s column mapping and added Z‑order on the most‑queried new column, restoring sub‑second filter performance."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Data Processing & Transformation",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--07",
+          "title": "ETL vs ELT Paradigm Shift",
+          "kind": "concept",
+          "angle": "Why moving transformations downstream matters for scalability",
+          "key_points": [
+            "ETL loads transformed data into warehouses, limiting raw data access",
+            "ELT stores raw data first, leveraging warehouse compute for transforms",
+            "ELT reduces data duplication and simplifies lineage"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--08",
+          "title": "Spark Structured Streaming Window Aggregation",
+          "kind": "code_walkthrough",
+          "angle": "A concise example of tumbling window counts",
+          "key_points": [
+            "Define event‑time watermark",
+            "Use groupBy window to aggregate"
+          ],
+          "code_hint": "python\nfrom pyspark.sql.functions import window, col, from_json\nstream=spark.readStream.format('kafka').option('subscribe','clicks').load()\njson=stream.selectExpr('CAST(value AS STRING) as json').select(from_json('json', schema).alias('data')).select('data.*')\nagg=json.withWatermark('ts','5 minutes').groupBy(window('ts','1 minute')).count()\nagg.writeStream.format('console').outputMode('update').start()",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--09",
+          "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "kind": "adhoc_incident",
+          "angle": "Diagnosing and resolving a production slowdown",
+          "key_points": [
+            "Symptom: Spark job runs >2 hrs, stages stuck at 99%",
+            "Root cause: One key value dominates (>70% of rows) causing shuffle skew",
+            "Fix: Broadcast small side, add salting key, repartition on skewed column"
+          ],
+          "code_hint": null,
+          "scenario": "A nightly aggregation job hung on a join between events and user_dim. Logs showed a single country code 'US' held 80% of rows. Engineer applied a salting technique (concat(key,rand())) and increased shuffle partitions, cutting runtime to 15 minutes."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Data Orchestration & Scheduling",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--10",
+          "title": "Airflow DAG Design Patterns",
+          "kind": "concept",
+          "angle": "Reusable patterns improve maintainability",
+          "key_points": [
+            "Modular task groups for logical separation",
+            "Dynamic task mapping for per‑entity parallelism",
+            "Retry/exponential backoff for flaky external calls"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--11",
+          "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "kind": "real_project",
+          "angle": "Generate tasks at runtime based on config table",
+          "key_points": [
+            "Read customer list from Postgres in DAG start task",
+            "Use TaskGroup + expand() to launch parallel extract jobs"
+          ],
+          "code_hint": "python\nfrom airflow.decorators import dag, task\n@dag(schedule='@daily')\ndef customer_etl():\n    @task\n    def load_customers():\n        return pandas.read_sql('select id from customers','postgres://...')\n    ids=load_customers()\n    @task\n    def extract(id):\n        pass\n    extract.expand(id=ids)\n\netl=customer_etl()",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--12",
+          "title": "Exactly‑Once Across Multi‑Step Pipelines",
+          "kind": "complex_problem",
+          "angle": "Guaranteeing no duplicate records when chaining streaming jobs",
+          "key_points": [
+            "Use idempotent writes (Delta MERGE) at each stage",
+            "Persist checkpoint locations on durable storage",
+            "Coordinate offsets via external transaction log"
+          ],
+          "code_hint": null,
+          "scenario": "A pipeline with three streaming stages (ingest → enrich → aggregate) occasionally duplicated rows after a restart. Engineer introduced a global transaction log in DynamoDB that records the highest processed offset per stage; each stage checks the log before writing, achieving true exactly‑once semantics."
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Data Quality & Validation",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--13",
+          "title": "Data Contracts & Testing Frameworks",
+          "kind": "concept",
+          "angle": "Formal contracts catch schema drift early",
+          "key_points": [
+            "Define expectations as JSON schema or Great Expectations suite",
+            "Validate at ingestion and before publishing downstream",
+            "Fail fast to prevent downstream corruption"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t02-data-lifecycle--14",
+          "title": "Great Expectations Suite for JSON Logs",
+          "kind": "code_walkthrough",
+          "angle": "Show a minimal suite that asserts required fields",
+          "key_points": [
+            "Create ExpectationSuite with column expectations",
+            "Run batch validation on S3 files"
+          ],
+          "code_hint": "python\nimport great_expectations as ge, pandas as pd\ncontext=ge.get_context()\nsuite=context.create_expectation_suite('log_suite',overwrite_existing=True)\nbatch=context.add_batch(\n    ge.dataset.PandasDataset(pd.read_json('s3://logs/day.json')),\n    suite_name='log_suite')\nbatch.expect_column_to_exist('timestamp')\nbatch.expect_column_values_to_match_regex('user_id','^[A-Z0-9]{8}$')\nresults=batch.validate()\nprint(results.success)",
+          "scenario": null
+        }
+      ]
+    }
+  ]
+}
