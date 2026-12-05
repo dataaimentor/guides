@@ -1,8 +1,9 @@
 {
-  "checked": "2026-12-05T01:52:18Z",
+  "checked": "2026-12-05T06:38:48Z",
   "level": "red",
   "problems": [
-    "only 0 approved reels ready (0.0 days)"
+    "only 0 approved reels ready (0.0 days)",
+    "last run failed for: publisher"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
@@ -53,8 +54,8 @@
       "at": null
     },
     "publisher": {
-      "status": "never",
-      "at": null
+      "status": "failed",
+      "at": "2026-12-05T06:38:48Z"
     }
   }
 }
