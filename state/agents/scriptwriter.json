@@ -1,8 +1,60 @@
 {
   "agent": "scriptwriter",
-  "runs": 22,
-  "failures": 10,
+  "runs": 26,
+  "failures": 14,
   "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "failed",
+      "started": "2026-12-05T08:26:36Z",
+      "finished": "2026-12-05T08:27:46Z",
+      "seconds": 70.31,
+      "run_id": "47496587904",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197787, Requested 2459. Please try again in 1m46.271999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: \"consumer = KafkaConsumer('orde\" | openai/gpt-oss-20b: scenes[4].new: 17 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b H",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "failed",
+      "started": "2026-12-05T08:23:30Z",
+      "finished": "2026-12-05T08:24:34Z",
+      "seconds": 64.57,
+      "run_id": "47496587904",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198218, Requested 2257. Please try again in 3m25.2s. Need more tokens? Upgrade to Dev Tier today at https://co | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "failed",
+      "started": "2026-12-05T08:17:14Z",
+      "finished": "2026-12-05T08:19:25Z",
+      "seconds": 131.46,
+      "run_id": "47496587904",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199087, Requested 2344. Please try again in 10m18.192s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94kev",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 5
+    },
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "failed",
+      "started": "2026-12-05T08:09:28Z",
+      "finished": "2026-12-05T08:11:03Z",
+      "seconds": 95.48,
+      "run_id": "47496587904",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197588, Requested 4372. Please try again in 14m6.72s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "failed",
@@ -115,102 +167,23 @@
       "decisions": {},
       "models": [],
       "model_failures": 6
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "failed",
-      "started": "2026-12-05T08:06:36Z",
-      "finished": "2026-12-05T08:08:14Z",
-      "seconds": 97.65,
-      "run_id": "47496587904",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197974, Requested 4578. Please try again in 18m22.464s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: scenes[0].new: 19 chars, max 16 | meta/llama-3.3-70b-instruct: github/meta/llama-3.3-70b-instruc",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 7
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T08:04:43Z",
-      "finished": "2026-12-05T08:04:48Z",
-      "seconds": 5.25,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "[concept / replace] 6 scenes, 96 words: points > replace > replace > flow > compare > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "concept",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T08:03:13Z",
-      "finished": "2026-12-05T08:03:39Z",
-      "seconds": 25.98,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "[replace / swap list] 5 scenes, 89 words: replace > replace > replace > replace > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T07:58:45Z",
-      "finished": "2026-12-05T07:59:31Z",
-      "seconds": 46.41,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "[replace / swap list] 8 scenes, 97 words: points > replace > replace > flow > compare > code > scenario > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Ingestion: From Sources to Landing Zone",
     "status": "failed",
-    "started": "2026-12-05T08:20:20Z",
-    "finished": "2026-12-05T08:21:59Z",
-    "seconds": 98.87,
+    "started": "2026-12-05T08:26:36Z",
+    "finished": "2026-12-05T08:27:46Z",
+    "seconds": 70.31,
     "run_id": "47496587904",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198656, Requested 2504. Please try again in 8m21.119999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197787, Requested 2459. Please try again in 1m46.271999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: \"consumer = KafkaConsumer('orde\" | openai/gpt-oss-20b: scenes[4].new: 17 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b H",
     "log": [],
     "decisions": {},
     "models": [],
-    "model_failures": 5
+    "model_failures": 6
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-05T08:22:18Z"
+  "updated": "2026-12-05T08:28:04Z"
 }
