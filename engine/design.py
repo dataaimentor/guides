@@ -16,6 +16,7 @@ CORNERS = ["top-left", "top-right"]
 SCENE_TYPES = ["hook", "title", "points", "code", "terminal", "flow", "compare", "replace", "scenario", "stat", "quiz", "recap"]
 # layouts with a fixed typographic voice
 LAYOUT_FONTS = {"serif": "editorial", "sticker": "archivo"}
+LAYOUT_MOODS = {"terminal": "dark"}  # its text sits on a dark code window
 
 # display / body / mono, all OFL files under fonts/
 FONT_PAIRS = {
@@ -153,6 +154,8 @@ def enforce_variety(design: dict, recent: list[dict], seed: str) -> tuple[dict, 
         changes.append(f"mood -> {design['mood']}")
     if design["layout"] in LAYOUT_FONTS:
         design["font_pair"] = LAYOUT_FONTS[design["layout"]]
+    if design["layout"] in LAYOUT_MOODS:
+        design["mood"] = LAYOUT_MOODS[design["layout"]]
     seen = {fingerprint_id(r) for r in recent}
     guard = 0
     while fingerprint_id(fingerprint(design)) in seen and guard < 20:
@@ -177,6 +180,7 @@ def allocate_lanes(n: int, recent: list[dict], seed: str) -> list[dict]:
     for i in range(n):
         lay = layouts[i % len(layouts)]
         lanes.append({"layout": lay, "font_pair": LAYOUT_FONTS.get(lay, fonts[i % len(fonts)]),
+                      "mood_override": LAYOUT_MOODS.get(lay),
                       "base_hue": (start + i * (360 // max(n, 3)) + 23) % 360,
-                      "mood": MOODS[(i + len(recent)) % 3]})
+                      "mood": LAYOUT_MOODS.get(lay, MOODS[(i + len(recent)) % 3])})
     return lanes

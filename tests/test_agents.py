@@ -76,10 +76,26 @@ class ContractTests(unittest.TestCase):
 
     def test_only_open_weight_models_configured(self):
         cfg = store.config()["models"]
-        ids = [m["model"] for k in ("text", "vision") for m in cfg[k]]
-        open_prefixes = ("openai/gpt-oss", "meta/llama", "deepseek/", "mistral-ai/", "microsoft/phi", "qwen/")
-        for m in ids:
-            self.assertTrue(m.startswith(open_prefixes), m)
+        for kind in ("text", "vision", "image"):
+            for m in cfg[kind]:
+                self.assertTrue(llm.is_open(m["model"]), m)
+        self.assertFalse(llm.is_open("gemini-2.5-flash"))
+        self.assertFalse(llm.is_open("gpt-4o"))
+
+    def test_closed_model_in_config_is_refused(self):
+        bad = {**store.config()}
+        bad["models"] = {**bad["models"], "text": [{"provider": "github", "model": "openai/gpt-4o"}]}
+        with mock.patch.object(store, "config", return_value=bad):
+            with self.assertRaises(llm.LLMError):
+                llm.allowed("text")
+
+    def test_unconfigured_providers_are_skipped(self):
+        calls = []
+        with mock.patch.object(llm, "_token", lambda p: "t" if p == "openrouter" else None), \
+                mock.patch.object(llm, "_openrouter_free", return_value=["meta-llama/llama-3.3-70b-instruct:free"]), \
+                mock.patch.object(llm, "_call", lambda p, m, *a, **k: calls.append((p, m)) or '{"ok": 1}'):
+            self.assertEqual(llm.ask_json("p"), {"ok": 1})
+        self.assertEqual(calls[0][0], "openrouter")
 
     def test_model_chain_falls_through_transport_errors(self):
         calls = []
@@ -89,7 +105,8 @@ class ContractTests(unittest.TestCase):
             if len(calls) < 3:
                 raise llm.LLMError("down")
             return '{"ok": true}'
-        with mock.patch.object(llm, "_call", fake_call):
+        with mock.patch.object(llm, "_call", fake_call), mock.patch.object(llm, "_token", return_value="t"), \
+                mock.patch.object(llm, "_openrouter_free", return_value=[]):
             self.assertEqual(llm.ask_json("p"), {"ok": True})
         self.assertEqual(len(calls), 3)
 
@@ -194,7 +211,8 @@ class RepairTests(unittest.TestCase):
             seen.append(d["x"])
             if d["x"] == 1:
                 raise AttributeError("'list' object has no attribute 'get'")
-        with mock.patch.object(llm, "_call", lambda *a, **k: next(answers)):
+        with mock.patch.object(llm, "_call", lambda *a, **k: next(answers)), \
+                mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_openrouter_free", return_value=[]):
             self.assertEqual(llm.ask_json("p", check), {"x": 2})
         self.assertEqual(seen, [1, 2])
 
@@ -216,3 +234,33 @@ class RepairTests(unittest.TestCase):
         self.assertEqual((d["layout"], d["mood"], d["logo_corner"]), ("editorial", "dark", "top-right"))
         self.assertIn(d["background"], D.BACKGROUNDS)
         self.assertEqual(d["base_hue"], 359)
+
+
+class HonestyAndArtTests(unittest.TestCase):
+    def test_invented_cover_numbers_are_removed(self):
+        from agents import facts
+        allowed = facts.allowed_from({"title": "Data engineering overview", "key_points": ["three stages"]})
+        d = fakes.hook()
+        d["hooks"][3]["cover"] = {"style": "number", "big": "3x", "title": "Automation saves $50k?", "sticker": "Real savings"}
+        d["hooks"][0]["cover"]["sticker"] = "90% get this wrong"
+        hook_specialist.check(d, allowed)
+        titles = [h["cover"]["title"] for h in d["hooks"]]
+        self.assertNotIn("Automation saves $50k?", titles)
+        self.assertNotIn("sticker", d["hooks"][0]["cover"])
+
+    def test_scene_plan_rules(self):
+        from agents import art_director
+        scenes = [{"type": t} for t in ("cover", "points", "code", "scenario", "recap")]
+        d = {"world": "a data centre", "scenes": [{"art": "x", "mascot": "big"}] * 5}
+        plan = art_director.plan_scenes(d, scenes, max_images=3)
+        self.assertEqual(plan[0]["mascot"], "big")
+        self.assertIsNone(plan[2]["art"])
+        self.assertEqual(plan[2]["mascot"], "none")
+        self.assertLessEqual(sum(bool(p["art"]) for p in plan), 3)
+        self.assertLessEqual(sum(p["mascot"] == "big" for p in plan), 2)
+
+    def test_terminal_layout_is_always_dark(self):
+        d = {"layout": "terminal", "font_pair": "grotesk", "transition": "fade", "background": "grid",
+             "caption_style": "reveal", "base_hue": 10, "mood": "light"}
+        d, _ = D.enforce_variety(d, [], "s")
+        self.assertEqual(d["mood"], "dark")

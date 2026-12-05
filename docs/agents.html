@@ -229,6 +229,9 @@ function decisionsHTML(id, d) {
   const parts = [];
   if (d.hook) parts.push(['Hook picked', `“${esc(d.hook.spoken)}” <span class="chip">${esc(d.hook.pattern)}</span> <span class="chip">score ${esc(d.hook.score)}</span> <span class="chip">${esc(d.hook.candidates)} candidates</span>`]);
   if (d.concept) parts.push(['Concept', esc(d.concept)]);
+  if (d.world) parts.push(['Scene world', esc(d.world)]);
+  if (d.illustrations) parts.push(['Illustrations', `${esc(d.illustrations.made)} of ${esc(d.illustrations.planned)} drawn${(d.illustrations.models || []).length ? ' · ' + esc(d.illustrations.models.join(', ')) : ''}`]);
+  if (d.cover) parts.push(['Cover', `<span class="chip">${esc(d.cover.style)}</span> ${esc(d.cover.title)}`]);
   if (d.brief) parts.push(['Visual brief', esc(d.brief)]);
   if (d.design) { const p = d.design.palette || {}; parts.push(['Design', `<div class="chips">${['layout','font_pair','transition','background','caption_style','hue_family'].filter(k => d.design[k]).map(k => `<span class="chip">${esc(k.replace('_',' '))}: ${esc(d.design[k])}</span>`).join('')} ${['bg','ink','accent'].filter(k => p[k]).map(k => `<span class="sw" title="${esc(k)} ${esc(p[k])}" style="background:${/^#[0-9a-f]{6}$/i.test(p[k]) ? p[k] : '#888'}"></span>`).join(' ')}</div>`]); }
   if (d.format) parts.push(['Format', `${esc(d.format.format)} · device: ${esc(d.format.device)}`]);

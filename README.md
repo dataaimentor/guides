@@ -17,12 +17,20 @@ it is published.
 | Publisher | Oldest approved reel → GitHub Release → existing Zapier zap → Instagram; keeps a copy in `archive/` |
 | Supervisor | Pre-flight, hand-offs, revision routing, collection, health audit and alerts |
 
-## Models (open-weight only)
+## Models (free and open-weight only)
 
-`config/pipeline.json` is an allowlist; `agents/llm.py` refuses anything else.
-Text: `openai/gpt-oss-120b`, `openai/gpt-oss-20b` on Groq, then DeepSeek V3 and
-Llama 3.3 70B on GitHub Models. Vision QA: Llama 4 Maverick / Scout on GitHub
-Models. Voice: Kokoro-82M (Apache-2.0) on CPU. Speech check: faster-whisper.
+`config/pipeline.json` lists every model; `agents/llm.py` refuses anything outside open-weight
+families. Each step walks its chain until one provider answers; a provider without a key is skipped.
+
+| Step | Chain (all free tiers, open-weight models) |
+|---|---|
+| Text agents | Groq gpt-oss-120b → Cloudflare gpt-oss-120b → Groq gpt-oss-20b → OpenRouter free (gpt-oss, then any free open model) → Cloudflare Llama 3.3 70B → GitHub Models Llama 3.3 / DeepSeek V3 |
+| Vision QA | GitHub Models Llama 4 Maverick → Cloudflare Llama 4 Scout → OpenRouter free vision → GitHub Llama 4 Scout (deterministic checks still gate if all are down) |
+| Scene art | Cloudflare FLUX.1 schnell → Hugging Face FLUX.1 schnell → no art (design background) |
+| Voice / speech check | Kokoro-82M and faster-whisper, on the runner |
+
+The presenter in the reels is cut from the channel logo (`assets/mascot/presenter.png`), so it is
+always the same character.
 
 ## Workflows
 
@@ -40,8 +48,8 @@ Production is decoupled from posting: reels are made ahead into a buffer
 
 ## Setup
 
-1. Secrets: `GROQ_API_KEY`. Optional `GITHUB_MODELS_TOKEN` (a PAT with `models:read`);
-   otherwise the workflow token is used for GitHub Models.
+1. Secrets (all free accounts): `GROQ_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`
+   (Workers AI), `OPENROUTER_API_KEY`, optional `HF_TOKEN`. GitHub Models uses the workflow token.
 2. Variable `AUTO_PUBLISH=true` turns on scheduled posting (unchanged master switch).
 3. Settings → Actions → Workflow permissions: read and write.
 4. Run **Produce reels (agents)** once by hand to fill the buffer.

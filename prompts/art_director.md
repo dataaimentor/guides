@@ -46,5 +46,20 @@ In the brief, say how the cover's title, sticker and decoration should command a
   appears; how the final frame should feel. Concrete nouns, no adjectives soup.
 $feedback
 
-Return JSON only with keys: concept, brief, layout, font_pair, mood, base_hue,
+# Scene illustrations and the mentor
+Each scene can sit on an AI-generated illustration (an open image model draws it; it CANNOT draw
+readable text, so never ask for words, screens with text, charts with labels or logos).
+Our presenter, a friendly young engineer with glasses and a black hoodie (the channel's logo
+character), is added on top by code. Do NOT describe people in the illustrations.
+
+- world: one sentence for the shared setting of this reel so every illustration feels like one
+  place (e.g. "a calm night-time data centre with teal server lights and a large window over a city").
+- scenes: one entry per scene, in order:
+  - art: a 15-35 word description of the illustration behind this scene, tied to what the scene
+    teaches (objects, metaphor, lighting, camera angle). Leave the upper half calm so a text panel
+    can sit there. null for code and terminal scenes, which stay on the clean design background.
+  - mascot: "big" (presenter stands bottom-left, for the cover and at most one more scene),
+    "corner" (small, bottom-right, reacting) or "none" (code, terminal and dense scenes).
+
+Return JSON only with keys: concept, brief, world, scenes, layout, font_pair, mood, base_hue,
 accent_offset, background, transition, caption_style, motion, logo_corner.

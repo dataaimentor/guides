@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import llm, prompts
+from . import facts, llm, prompts
 from .curriculum import need
 
 SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
@@ -31,10 +31,17 @@ def check(lesson: dict):
         for i, s in enumerate(sc):
             need(s.get("type") != "hook", "do not write the hook scene; it is added separately")
             SC.check_scene(s, f"scenes[{i}]")
-            need(len(s["narration"].split()) <= 34, f"scenes[{i}] narration over 32 words - split the scene")
+            need(len(s["narration"].split()) <= 32, f"scenes[{i}] narration over 30 words - split the scene")
         need(sc[-1]["type"] == "recap", "last scene must be recap")
+        allowed = facts.allowed_from(lesson)
+        for i, s in enumerate(sc):
+            if s["type"] in ("code", "terminal"):
+                continue
+            bad = facts.invented(" ".join(SC.on_screen_text(s)), allowed)
+            need(not bad, f"scenes[{i}] shows numbers that are not in the lesson plan ({', '.join(sorted(bad))}); "
+                          "do not invent statistics - use a non-numeric scene or a qualitative contrast")
         words = sum(len(s["narration"].split()) for s in sc)
-        need(90 <= words <= 170, f"total narration must be 95-160 words, got {words}")
+        need(80 <= words <= 145, f"total narration must be 85-140 words, got {words}")
         req = NEEDS.get(lesson["kind"])
         if req:
             need(any(s["type"] == req for s in sc), f"a {lesson['kind']} lesson needs a {req} scene")

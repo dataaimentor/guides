@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import shutil
+import zlib
 from pathlib import Path
 
 from engine import design as D
@@ -63,7 +64,8 @@ def plan(count: int | None = None) -> list[str]:
         have = ready_count()
         want = count if count is not None else max(0, cfg["buffer"]["target_ready_reels"] - have)
         want = min(want, cfg["buffer"]["max_reels_per_produce_run"])
-        keys = [k for k in ("GROQ_API_KEY", "GITHUB_MODELS_TOKEN", "GITHUB_TOKEN") if os.environ.get(k)]
+        keys = [k for k in ("GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "OPENROUTER_API_KEY", "GITHUB_MODELS_TOKEN",
+                            "GITHUB_TOKEN", "HF_TOKEN") if os.environ.get(k)]
         sup.decide("buffer", {"ready": have, "target": cfg["buffer"]["target_ready_reels"], "to_make": want})
         sup.decide("model_credentials", keys)
         if not keys and os.environ.get("AGENT_LLM") != "fake":
@@ -111,9 +113,34 @@ def step_art(lesson_id: str, feedback: str = "") -> dict:
     with agent("art_director", L["lesson"]["title"]) as run:
         art = art_director.direct(L["lesson"], [hook] + script["scenes"], L["lane"], history("design_history"),
                                   L["seed"], run, feedback, cfg["qa"]["min_contrast"],
-                                  script.get("format", ""), script.get("device", ""))
+                                  script.get("format", ""), script.get("device", ""),
+                                  cfg.get("art", {}).get("max_images_per_reel", 6))
+        art["scene_files"] = illustrate(lesson_id, art, cfg, run)
     _save(lesson_id, "art", art)
     return art
+
+
+def illustrate(lesson_id: str, art: dict, cfg: dict, run) -> list:
+    """Draw each planned illustration with the free image chain; a miss leaves that scene on the design background."""
+    from engine import imagegen
+    files, made, used = [], 0, set()
+    if not cfg.get("art", {}).get("enabled", True):
+        return [None] * len(art["scene_plan"])
+    for i, sp in enumerate(art["scene_plan"]):
+        if not sp["art"]:
+            files.append(None)
+            continue
+        out = work(lesson_id) / "art" / f"scene_{i:02d}.jpg"
+        got = imagegen.generate(f"{sp['art']}. Setting: {art['world']}", out,
+                                seed=zlib.crc32(f"{lesson_id}:{i}".encode()) % 100000, log=run.log)
+        files.append(str(out) if got else None)
+        if got:
+            made += 1
+            used.add(f"{got['provider']}:{got['model']}")
+    run.decide("illustrations", {"made": made, "planned": sum(bool(x["art"]) for x in art["scene_plan"]),
+                                 "models": sorted(used)})
+    run.log(f"illustrations: {made} drawn" + (f" with {', '.join(sorted(used))}" if used else " (no free image provider answered; design backgrounds used)"))
+    return files
 
 
 def step_render(lesson_id: str, use_tts: bool = True, voice: str | None = None) -> dict:

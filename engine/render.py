@@ -53,6 +53,10 @@ def build_audio(scenes: list[dict], voice: str, work: Path, use_tts: bool = True
     parts.append(np.zeros(int(tts.SR * TAIL), np.float32))
     voice_track = np.concatenate(parts)
     total = len(voice_track) / tts.SR
+    hop = tts.SR // 24
+    rms = np.array([float(np.sqrt(np.mean(voice_track[i:i + hop] ** 2))) for i in range(0, len(voice_track), hop)])
+    env = np.clip(rms / (np.percentile(rms[rms > 0], 95) if (rms > 0).any() else 1), 0, 1)
+    env = np.convolve(env, np.ones(3) / 3, mode="same")  # smooth so the bob looks natural
     timings[-1]["end"] = round(total, 3)
     mix = voice_track + tts.ambient_bed(total, seed)
     raw = work / "mix.wav"
@@ -60,17 +64,21 @@ def build_audio(scenes: list[dict], voice: str, work: Path, use_tts: bool = True
     master = work / "master.wav"
     subprocess.run([ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",
                     "-ar", "48000", "-ac", "1", str(master)], check=True)
-    return master, timings, total
+    return master, timings, total, [round(float(x), 3) for x in env]
 
 
-def page_spec(plan: dict, timings: list[dict], total: float, cfg: dict) -> dict:
+def page_spec(plan: dict, timings: list[dict], total: float, cfg: dict, env: list | None = None) -> dict:
     d = plan["design"]
     fonts = D.FONT_PAIRS[d["font_pair"]]
     logo = ROOT / cfg["brand"]["logo"]
     scenes = []
     for sc, tm in zip(plan["scenes"], timings):
+        art = sc.get("art")
         scenes.append({"type": sc["type"], "content": sc["content"], "start": tm["start"], "end": tm["end"],
-                       "speech": tm.get("speech"), "words": sc["narration"].split()})
+                       "speech": tm.get("speech"), "words": sc["narration"].split(),
+                       "art": Path(art).resolve().as_uri() if art and Path(art).exists() else None,
+                       "mascot": sc.get("mascot", "none")})
+    masc = ROOT / cfg.get("art", {}).get("mascot", "assets/mascot/presenter.png")
     return {
         "design": {**d, "fonts": list(fonts),
                    "font_urls": {f: (ROOT / "fonts" / D.FONT_FILES[f]).as_uri() for f in set(fonts)}},
@@ -78,6 +86,8 @@ def page_spec(plan: dict, timings: list[dict], total: float, cfg: dict) -> dict:
         "series_label": plan["series_label"], "scenes": scenes, "duration": total,
         "safe": cfg["reel"]["safe_zone"], "min_font": cfg["reel"]["min_font_px"],
         "min_contrast": cfg["qa"]["min_contrast"],
+        "mascot": ("data:image/png;base64," + base64.b64encode(masc.read_bytes()).decode()) if masc.exists() else None,
+        "env": env or [], "fps": cfg["reel"]["fps"],
     }
 
 
@@ -86,9 +96,9 @@ def render(plan: dict, out_dir: Path, cfg: dict, use_tts: bool = True) -> dict:
 
     out_dir.mkdir(parents=True, exist_ok=True)
     fps, W, H = cfg["reel"]["fps"], cfg["reel"]["width"], cfg["reel"]["height"]
-    master, timings, total = build_audio(plan["scenes"], plan["voice"], out_dir / "_audio", use_tts,
+    master, timings, total, env = build_audio(plan["scenes"], plan["voice"], out_dir / "_audio", use_tts,
                                          seed=zlib.crc32(plan["lesson_id"].encode()) % 10_000)
-    spec = page_spec(plan, timings, total, cfg)
+    spec = page_spec(plan, timings, total, cfg, env)
     frames = int(round(total * fps))
     probe_at = {int((tm["end"] - 0.25) * fps): i for i, tm in enumerate(timings)}
     keydir = out_dir / "keyframes"

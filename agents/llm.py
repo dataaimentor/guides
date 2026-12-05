@@ -23,6 +23,8 @@ from . import events, store
 ENDPOINTS = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
     "github": ("https://models.github.ai/inference/chat/completions", "GITHUB_MODELS_TOKEN"),
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
+    "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions", "CLOUDFLARE_API_TOKEN"),
 }
 _fake: Callable | None = None
 
@@ -37,11 +39,52 @@ def set_fake(fn: Callable | None) -> None:
     _fake = fn
 
 
+def is_open(model: str) -> bool:
+    fams = store.config()["models"].get("open_families", [])
+    m = model.lower()
+    return model.startswith("auto-free") or any(f in m for f in fams)
+
+
+_or_cache: dict = {}
+
+
+def _openrouter_free(vision: bool) -> list[str]:
+    """Current free open-weight models on OpenRouter (the free list rotates)."""
+    key = "vision" if vision else "text"
+    if key not in _or_cache:
+        try:
+            req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"User-Agent": "dataaimentor-agents"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = json.loads(r.read().decode())["data"]
+        except Exception:  # noqa: BLE001
+            data = []
+        fams = store.config()["models"].get("open_families", [])
+        picks = []
+        for m in data:
+            mid = m.get("id", "")
+            mods = (m.get("architecture") or {}).get("input_modalities") or []
+            if mid.endswith(":free") and any(f in mid.lower() for f in fams) and (not vision or "image" in mods):
+                picks.append(mid)
+        picks.sort(key=lambda x: next((i for i, f in enumerate(fams) if f in x.lower()), 99))
+        _or_cache[key] = picks[:3]
+    return _or_cache[key]
+
+
 def allowed(kind: str) -> list[dict]:
-    return store.config()["models"][kind]
+    out = []
+    for e in store.config()["models"][kind]:
+        if not is_open(e["model"]):
+            raise LLMError(f"{e['model']} is not an open-weight model; refusing to call it")
+        if e["provider"] == "openrouter" and e["model"].startswith("auto-free"):
+            out += [{"provider": "openrouter", "model": m} for m in _openrouter_free(e["model"].endswith("vision"))]
+        else:
+            out.append(e)
+    return out
 
 
 def _token(provider: str) -> str | None:
+    if provider == "cloudflare" and not os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
+        return None
     _, env = ENDPOINTS[provider]
     tok = os.environ.get(env)
     if not tok and provider == "github":
@@ -61,10 +104,11 @@ def parse_json(raw: str) -> dict:
         raise
 
 
-def _post(url: str, token: str, body: dict, timeout: int = 180) -> dict:
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json",
-        "Accept": "application/json", "User-Agent": "dataaimentor-agents"})
+def _post(url: str, token: str, body: dict, timeout: int = 180, extra: dict | None = None) -> dict:
+    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+               "Accept": "application/json", "User-Agent": "dataaimentor-agents"}
+    headers.update(extra or {})
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         body = resp.read().decode(errors="replace")
     try:
@@ -75,19 +119,22 @@ def _post(url: str, token: str, body: dict, timeout: int = 180) -> dict:
 
 def _call(provider: str, model: str, messages: list, temperature: float, json_mode: bool) -> str:
     url, _ = ENDPOINTS[provider]
+    url = url.replace("{account}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
+    extra = {"X-GitHub-Api-Version": "2022-11-28"} if provider == "github" else \
+        {"HTTP-Referer": "https://github.com/dataaimentor/guides", "X-Title": "dataaimentor agents"} if provider == "openrouter" else {}
     token = _token(provider)
     if not token:
         raise LLMError(f"{provider}: no token configured")
     body = {"model": model, "messages": messages, "temperature": temperature,
-            "max_tokens": 4000 if provider == "github" else 8000}
-    if json_mode:
+            "max_tokens": 4000 if provider in ("github", "cloudflare") else 8000}
+    if json_mode and provider != "cloudflare":
         body["response_format"] = {"type": "json_object"}
     if provider == "groq" and model.startswith("openai/gpt-oss"):
         body["reasoning_effort"] = "medium"
     last = None
     for attempt in range(4):
         try:
-            data = _post(url, token, body)
+            data = _post(url, token, body, extra=extra)
             content = data["choices"][0]["message"].get("content") or ""
             if not content.strip():
                 raise LLMError("empty completion")
@@ -98,10 +145,15 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
             if exc.code == 400 and json_mode and "response_format" in body:
                 body.pop("response_format")  # some hosts reject JSON mode; prompt still demands JSON
                 continue
-            if exc.code in (401, 403, 404):
+            if exc.code in (401, 402, 403, 404, 413):
                 break
-            wait = min(60, int(exc.headers.get("retry-after", "0") or 0) or 4 * (attempt + 1))
-            time.sleep(wait)
+            try:
+                ra = float(exc.headers.get("retry-after", "0") or 0)
+            except ValueError:
+                ra = 0
+            if ra > 30:
+                break  # daily/free-tier quota hit: hand over to the next free provider now
+            time.sleep(ra or 4 * (attempt + 1))
         except (urllib.error.URLError, TimeoutError, LLMError, KeyError) as exc:
             last = LLMError(f"{provider}/{model}: {type(exc).__name__}: {exc}")
             time.sleep(3 * (attempt + 1))
@@ -128,6 +180,8 @@ def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system
     errors = []
     for entry in allowed(kind):
         provider, model = entry["provider"], entry["model"]
+        if not _token(provider):
+            continue  # provider not configured: fall through to the next free provider
         messages = [{"role": "system", "content": sys_msg}, {"role": "user", "content": content}]
         for attempt in range(3):
             t0 = time.time()
