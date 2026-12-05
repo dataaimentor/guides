@@ -1,8 +1,94 @@
 {
   "agent": "art_director",
-  "runs": 12,
-  "failures": 0,
+  "runs": 14,
+  "failures": 1,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "failed",
+      "started": "2026-12-05T09:49:48Z",
+      "finished": "2026-12-05T09:50:50Z",
+      "seconds": 61.49,
+      "run_id": "47505808030",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199609, Requested 2199. Please try again in 13m1.055999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T09:46:50Z",
+      "finished": "2026-12-05T09:46:59Z",
+      "seconds": 9.9,
+      "run_id": "47505808030",
+      "error": null,
+      "log": [
+        "Data's Journey: Raw to Curated | terminal / grotesk / zoom / mesh / dark h6",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a dimly lit data‑center hallway with teal‑glowing server racks and a panoramic night‑city skyline beyond a frosted glass wall",
+        "scene_plan": [
+          {
+            "art": "a sleek data‑center hallway stretching into depth, teal server lights line the walls, a faint city skyline glows beyond a frosted glass wall, space left upper half for title",
+            "mascot": "big"
+          },
+          {
+            "art": "a stylized vertical pipeline drawn on a glass panel, three chambers labeled raw, refined, curated, each chamber illuminated in sequence, soft ambient lighting from above",
+            "mascot": "corner"
+          },
+          {
+            "art": "a wooden crate labeled “raw files” sits on a workbench beside an empty refined container, a red X hovers over the crate, badge #02 floats nearby",
+            "mascot": "corner"
+          },
+          {
+            "art": "the same workbench now shows the refined container filled, the raw crate empty, the red X vanished, badge #03 appears, a subtle gear icon turns",
+            "mascot": "corner"
+          },
+          {
+            "art": "a polished data vault replaces the workbench, the refined container sealed, a glowing curated symbol glints, badge #04 swaps in, red X fades",
+            "mascot": "corner"
+          },
+          {
+            "art": "the scene splits vertically; left side a chaotic pile of raw logs spilling, right side a tidy curated database icon, each side bathed in contrasting teal and amber light, badge #05 centered",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data's Journey: Raw to Curated",
+        "brief": "Use a dark teal canvas (hue 182) with a subtle mesh pattern. The cover thumbnail features a bold #01 badge in the upper‑right, a red X over a raw data icon, and the title in large grotesk type, mascot big bottom‑left. In the flow scene the eye lands on a vertical pipeline; as the voice says “raw → refined → curated” each chamber lights in turn. Each replace scene swaps a raw bucket for a refined container, the badge number increments and the X fades, mascot peeks from the corner. The compare scene splits raw chaos from curated order with badge #04. The recap shows badge #05, a calm fade, mascot small bottom‑right, prompting the next lesson.",
+        "design": {
+          "layout": "terminal",
+          "background": "mesh",
+          "font_pair": "grotesk",
+          "transition": "zoom",
+          "caption_style": "karaoke",
+          "hue_family": "h6",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d2121",
+            "ink": "#f6f9f9",
+            "accent": "#f47a76"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -565,161 +651,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:47:50Z",
-      "finished": "2026-12-05T06:48:35Z",
-      "seconds": 44.49,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Data pipelines meet production | terminal / wide / slide / mesh / light h11"
-      ],
-      "decisions": {
-        "concept": "Data pipelines meet production",
-        "brief": "Cover: large serif headline \"Data pipelines meet production\" centered, badge #01 in top‑left, red X over faded spreadsheet icon, mesh background light pink. Animation: headline fades, badge slides left, X draws as voice names. Flow: thin horizontal flow bar across width, first node highlighted, arrow moves with voice. Replace scene 1: old data lake tile appears, red X draws, badge #02 slides in, new lake tile slides up. Replace scene 2: similar sequence with badge #03. Compare: side‑by‑side cards, left old, right new, badge #04 appears. Code: code window expands, key line highlights on spoken word. Terminal: cursor types command, highlight follows. Recap: badge #05 fades, headline \"Next: Deploy pipelines\" appears, logo settles top‑right.",
-        "design": {
-          "layout": "terminal",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebf0",
-            "ink": "#250e16",
-            "accent": "#09714b"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:46:21Z",
-      "finished": "2026-12-05T06:47:58Z",
-      "seconds": 96.79,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Defining the Data Engineer Role | centered / classic / slide / dots / dark h8"
-      ],
-      "decisions": {
-        "concept": "Defining the Data Engineer Role",
-        "brief": "The reel uses a centered layout with classic serif headlines and a dark palette. The cover shows a bold headline “Defining the Data Engineer Role” in large type, a numbered badge #01, and a simple background dot grid. The first flow frame places a single headline and a short tagline; the voice names the headline and a highlighted keyword moves into view. Each replace scene shows a list item sliding in with a red X over the previous item and a numbered badge; the new item appears with a highlight. The compare scene swaps a naive list for a production diagram, highlighting the difference. The final flow frame recaps the next lesson, ending with a calm, inviting tone.",
-        "design": {
-          "layout": "centered",
-          "background": "dots",
-          "font_pair": "classic",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0f0d21",
-            "ink": "#f6f6f9",
-            "accent": "#f0b44c"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Ingestion: From Sources to Landing Zone",
-    "status": "ok",
-    "started": "2026-12-05T08:10:44Z",
-    "finished": "2026-12-05T08:11:17Z",
-    "seconds": 32.98,
-    "run_id": "47496587904",
-    "error": null,
-    "log": [
-      "Pipeline to Landing Zone | split / bebas / push / grid / vivid h4 | adjusted: base_hue moved to 123 (away from recent colours)",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-    ],
-    "decisions": {
-      "world": "A sleek, modern data centre with rows of server racks glowing blue, a large window overlooking a city skyline, and ambient white LED strip lighting.",
-      "scene_plan": [
-        {
-          "art": "A stylized city skyline at dusk with a glowing data pipeline arching into a blue lake, surrounded by floating nodes and a subtle grid pattern.",
-          "mascot": "big"
-        },
-        {
-          "art": "A minimalist schematic of a data source emitting packets that funnel through a conveyor belt into a secure landing zone, highlighted with a red X over the source.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "A split view showing a cluttered legacy dashboard on the left and a clean, color-coded landing zone interface on the right, with a large arrow swapping the two.",
-          "mascot": "none"
-        },
-        {
-          "art": "A side-by-side comparison of a raw CSV file on the left and an ingested, partitioned dataset on the right, with a bright transition highlight.",
-          "mascot": "none"
-        },
-        {
-          "art": "An animated flow diagram of data moving from source, through transformation nodes, to the landing zone, with step labels and a progress bar ticking.",
-          "mascot": "none"
-        },
-        {
-          "art": "A clean dashboard screenshot of the landing zone, with a highlighted success icon, framed by the channel's logo in the corner.",
-          "mascot": "none"
-        }
-      ],
-      "concept": "Pipeline to Landing Zone",
-      "brief": "Cover: a bold headline on a city skyline with a glowing pipeline. Points: a schematic of source packets funneling into a landing zone, the voice names each element. Code: a clean code window, the highlighted line appears as the line is spoken. Terminal: a terminal view with commands typed in sync. Replace: first replace shows a legacy dashboard replaced by a clean landing zone interface; the arrow swaps as the voice explains. Second replace swaps raw CSV with partitioned data; the highlight appears. Flow: an animated data flow diagram, each step animates with the narration. Recap: a dashboard with a success icon, the final frame feels accomplished.",
-      "design": {
-        "layout": "split",
-        "background": "grid",
-        "font_pair": "bebas",
-        "transition": "push",
-        "caption_style": "reveal",
-        "hue_family": "h4",
-        "mood": "vivid",
-        "motion": "medium",
-        "palette": {
-          "bg": "#116916",
-          "ink": "#ffffff",
-          "accent": "#ffe14d"
-        },
-        "variety_changes": [
-          "base_hue moved to 123 (away from recent colours)"
-        ]
-      },
-      "illustrations": {
-        "made": 0,
-        "planned": 6,
-        "models": []
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-20b"
-    ],
-    "model_failures": 1
+    "subject": "Monitoring & Alerting",
+    "status": "failed",
+    "started": "2026-12-05T09:49:48Z",
+    "finished": "2026-12-05T09:50:50Z",
+    "seconds": 61.49,
+    "run_id": "47505808030",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199609, Requested 2199. Please try again in 13m1.055999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 4
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-05T08:15:53Z"
+  "updated": "2026-12-05T09:53:16Z"
 }

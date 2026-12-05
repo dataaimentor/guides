@@ -1,8 +1,38 @@
 {
   "agent": "video_producer",
-  "runs": 12,
+  "runs": 13,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T09:47:00Z",
+      "finished": "2026-12-05T09:48:36Z",
+      "seconds": 96.71,
+      "run_id": "47505808030",
+      "error": null,
+      "log": [
+        "rendered 50.69s, 1216 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.69,
+          "frames": 1216,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -338,58 +368,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:47:58Z",
-      "finished": "2026-12-05T06:49:37Z",
-      "seconds": 99.62,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 61.25s, 1470 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.25,
-          "frames": 1470,
-          "voice": "am_michael",
-          "text_scale": [
-            0.96,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Ingestion: From Sources to Landing Zone",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-05T08:11:18Z",
-    "finished": "2026-12-05T08:12:58Z",
-    "seconds": 100.59,
-    "run_id": "47496587904",
+    "started": "2026-12-05T09:47:00Z",
+    "finished": "2026-12-05T09:48:36Z",
+    "seconds": 96.71,
+    "run_id": "47505808030",
     "error": null,
     "log": [
-      "rendered 53.08s, 1274 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 50.69s, 1216 frames, voice am_michael, text scale 0.96-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 53.08,
-        "frames": 1274,
+        "duration_sec": 50.69,
+        "frames": 1216,
         "voice": "am_michael",
         "text_scale": [
-          1,
-          1,
+          0.96,
           1,
           1,
           1,
@@ -405,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-05T08:15:53Z"
+  "updated": "2026-12-05T09:53:16Z"
 }

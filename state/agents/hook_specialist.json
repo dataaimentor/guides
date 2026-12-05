@@ -1,8 +1,69 @@
 {
   "agent": "hook_specialist",
-  "runs": 7,
+  "runs": 9,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-05T09:49:18Z",
+      "finished": "2026-12-05T09:49:48Z",
+      "seconds": 30.2,
+      "run_id": "47505808030",
+      "error": null,
+      "log": [
+        "picked [question] How fast can a missing ACL kill your dashboard? | cover warning: Missing ACL ==kills== dashboards (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Missing ACL ==kills== dashboards",
+          "sticker": "Your 2 AM crash"
+        },
+        "hook": {
+          "spoken": "How fast can a missing ACL kill your dashboard?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T09:46:19Z",
+      "finished": "2026-12-05T09:46:49Z",
+      "seconds": 30.1,
+      "run_id": "47505808030",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Storing raw data in S3 and querying it directly costs $300k a month in compute | cover negative: ==Stop== treating S3 as analytics warehouse (score 8, similarity 0.10)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "negative",
+          "title": "==Stop== treating S3 as analytics warehouse",
+          "sticker": "Costly habit",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Storing raw data in S3 and querying it directly costs $300k a month in compute",
+          "pattern": "costly_mistake",
+          "score": 8,
+          "adjusted": 8,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -220,29 +281,28 @@
     }
   ],
   "last": {
-    "subject": "Ingestion: From Sources to Landing Zone",
+    "subject": "Monitoring & Alerting",
     "status": "ok",
-    "started": "2026-12-05T08:10:40Z",
-    "finished": "2026-12-05T08:10:44Z",
-    "seconds": 4.51,
-    "run_id": "47496587904",
+    "started": "2026-12-05T09:49:18Z",
+    "finished": "2026-12-05T09:49:48Z",
+    "seconds": 30.2,
+    "run_id": "47505808030",
     "error": null,
     "log": [
-      "picked [costly_mistake] I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that. | cover negative: Your batch pulls ==crash== at 2 AM (score 9.0, similarity 0.04)"
+      "picked [question] How fast can a missing ACL kill your dashboard? | cover warning: Missing ACL ==kills== dashboards (score 8.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
-        "style": "negative",
-        "title": "Your batch pulls ==crash== at 2 AM",
-        "sticker": "Avoid 2‑am crashes",
-        "stamp": "Stop"
+        "style": "warning",
+        "title": "Missing ACL ==kills== dashboards",
+        "sticker": "Your 2 AM crash"
       },
       "hook": {
-        "spoken": "I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that.",
-        "pattern": "costly_mistake",
-        "score": 9.0,
-        "adjusted": 9.0,
-        "candidates": 5
+        "spoken": "How fast can a missing ACL kill your dashboard?",
+        "pattern": "question",
+        "score": 8.0,
+        "adjusted": 8.0,
+        "candidates": 4
       }
     },
     "models": [
@@ -253,5 +313,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-05T08:15:53Z"
+  "updated": "2026-12-05T09:53:16Z"
 }
