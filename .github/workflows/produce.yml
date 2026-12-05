@@ -46,6 +46,7 @@ jobs:
           COUNT: ${{ github.event.inputs.count }}
         run: python -m agents.cli plan ${COUNT:+--count "$COUNT"}
       - name: Save plan state (claims, curriculum)
+        if: always()
         run: >-
           bash scripts/commit_state.sh "chore(agents): plan reel batch"
       - uses: actions/upload-artifact@v4

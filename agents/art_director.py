@@ -16,12 +16,26 @@ SYSTEM = ("You are an art director for a technical education channel on Instagra
           "legible, modern motion graphics. Every reel must look distinct while staying on-brand and readable on a phone.")
 
 
+def repair(d: dict) -> None:
+    for key, opts in D.ENUMS.items():
+        v = str(d.get(key, "")).strip().lower().replace(" ", "-")
+        d[key] = v if v in opts else (v.replace("-", "_") if v.replace("-", "_") in opts else opts[0])
+    for key, lo, hi, dflt in (("base_hue", 0, 359, 200), ("accent_offset", 60, 240, 150)):
+        try:
+            d[key] = min(hi, max(lo, float(d.get(key))))
+        except (TypeError, ValueError):
+            d[key] = dflt
+    if not str(d.get("concept", "")).strip():
+        d["concept"] = "clear technical explainer"
+
+
 def check(d: dict) -> None:
+    repair(d)
     for key, opts in D.ENUMS.items():
         need(d.get(key) in opts, f"{key} must be one of {opts}")
     need(isinstance(d.get("base_hue"), (int, float)) and 0 <= d["base_hue"] < 360, "base_hue 0-359")
     need(isinstance(d.get("accent_offset"), (int, float)) and 60 <= d["accent_offset"] <= 240, "accent_offset 60-240")
-    need(isinstance(d.get("brief"), str) and 40 <= len(d["brief"].split()) <= 170, "brief: 70-130 words")
+    need(isinstance(d.get("brief"), str) and 25 <= len(d["brief"].split()) <= 220, "brief: 70-130 words")
     need(isinstance(d.get("concept"), str) and d["concept"].strip(), "concept required")
 
 

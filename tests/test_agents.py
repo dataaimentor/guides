@@ -163,3 +163,56 @@ class HookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RepairTests(unittest.TestCase):
+    """Real model slips seen in the first live run must be repaired, not fatal."""
+
+    def test_lesson_planner_fills_missing_scenario_and_kinds(self):
+        from agents import lesson_planner
+        d = {"subtopics": [{"title": f"S{i}", "lessons": [
+            {"title": "Debug a stuck consumer", "kind": "Adhoc Incident", "key_points": ["lag grows", "rebalance loop"]},
+            {"title": "Partition skew", "kind": "complex_problem", "angle": "one hot key", "key_points": "salt the key"},
+            {"title": "Write a producer", "kind": "code_walkthrough", "key_points": ["acks=all", "idempotence"]},
+            "Offsets explained"]} for i in range(3)]}
+        lesson_planner.check(d)
+        l = d["subtopics"][0]["lessons"]
+        self.assertEqual(l[0]["kind"], "adhoc_incident")
+        self.assertTrue(l[0]["scenario"] and l[1]["scenario"] and l[2]["code_hint"])
+        self.assertGreaterEqual(len(l[1]["key_points"]), 2)
+
+    def test_lesson_planner_rejects_bare_list_cleanly(self):
+        from agents import lesson_planner
+        with self.assertRaises(ValueError):
+            lesson_planner.check([{"title": "x"}])
+
+    def test_model_chain_feeds_back_any_check_error(self):
+        answers = iter(['{"x": 1}', '{"x": 2}'])
+        seen = []
+
+        def check(d):
+            seen.append(d["x"])
+            if d["x"] == 1:
+                raise AttributeError("'list' object has no attribute 'get'")
+        with mock.patch.object(llm, "_call", lambda *a, **k: next(answers)):
+            self.assertEqual(llm.ask_json("p", check), {"x": 2})
+        self.assertEqual(seen, [1, 2])
+
+    def test_hook_repair_downgrades_broken_covers(self):
+        d = fakes.hook()
+        d["hooks"][3]["cover"] = {"style": "NUMBER", "title": "Why is this slow?"}  # number without big
+        d["hooks"][0]["cover"]["sticker"] = "x" * 40
+        hook_specialist.check(d)
+        styles = [h["cover"]["style"] for h in d["hooks"]]
+        self.assertIn("question", styles)
+        self.assertNotIn("sticker", d["hooks"][0]["cover"])
+
+    def test_art_director_repairs_enums(self):
+        from agents import art_director
+        d = {"layout": "Editorial", "font_pair": "grotesk", "mood": "DARK", "background": "gradient",
+             "transition": "slide", "caption_style": "reveal", "motion": "fast", "logo_corner": "top right",
+             "base_hue": "400", "accent_offset": None, "concept": "x", "brief": " ".join(["word"] * 40)}
+        art_director.check(d)
+        self.assertEqual((d["layout"], d["mood"], d["logo_corner"]), ("editorial", "dark", "top-right"))
+        self.assertIn(d["background"], D.BACKGROUNDS)
+        self.assertEqual(d["base_hue"], 359)
