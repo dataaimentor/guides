@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "47532023506",
-  "finished": "2026-12-05T14:53:55Z",
+  "run_id": "47532310702",
+  "finished": "2026-12-05T14:58:54Z",
   "approved": [],
   "failed": [
-    "Storage & Modeling: Raw, Refined, Curated",
-    "data-engineering--m01-t01-data-engineering-overview--06",
-    "data-engineering--m01-t01-data-engineering-overview--07",
-    "data-engineering--m01-t01-data-engineering-overview--08"
+    "data-engineering--m01-t01-data-engineering-overview--09",
+    "data-engineering--m01-t01-data-engineering-overview--10",
+    "data-engineering--m01-t01-data-engineering-overview--11",
+    "data-engineering--m01-t01-data-engineering-overview--12"
   ],
-  "events": 18
+  "events": 7
 }

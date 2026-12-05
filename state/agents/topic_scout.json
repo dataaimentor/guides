@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 7,
+  "runs": 8,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-05T14:54:24Z",
+      "finished": "2026-12-05T14:54:24Z",
+      "seconds": 0.05,
+      "run_id": "47532310702",
+      "error": null,
+      "log": [
+        "Data Engineering: 19 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 19,
+        "next_lessons": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests",
+          "Incident Response Playbook"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -183,23 +208,23 @@
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-05T14:42:49Z",
-    "finished": "2026-12-05T14:42:49Z",
-    "seconds": 0.01,
-    "run_id": "47532023506",
+    "started": "2026-12-05T14:54:24Z",
+    "finished": "2026-12-05T14:54:24Z",
+    "seconds": 0.05,
+    "run_id": "47532310702",
     "error": null,
     "log": [
-      "Data Engineering: 23 lessons waiting (target 14)"
+      "Data Engineering: 19 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 23,
+      "backlog": 19,
       "next_lessons": [
-        "Storage & Modeling: Raw, Refined, Curated",
-        "Orchestration & Scheduling",
-        "Monitoring & Alerting",
-        "Partitioning & Indexing Strategies",
-        "Handling Schema Evolution"
+        "Handling Schema Evolution",
+        "Performance Tuning a Data Warehouse Query",
+        "Data Contracts with Product Teams",
+        "Implementing Data Quality Tests",
+        "Incident Response Playbook"
       ]
     },
     "models": [],
@@ -208,5 +233,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-05T14:53:55Z"
+  "updated": "2026-12-05T14:58:54Z"
 }
