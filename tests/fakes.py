@@ -44,7 +44,7 @@ def script():
              "def load(rows, table):", "    for r in rows:", "        table.upsert(", "            key=r['order_id'],", "            values=r,", "        )"],
              "highlight": [3, 4], "note": "Key = business identity, not row number"}},
         {"type": "scenario", "narration": "A real incident: the nightly job timed out, the scheduler retried, and revenue doubled on the dashboard. The fix was the merge key plus a watermark.",
-         "content": {"label": "Production incident", "headline": "Revenue doubled overnight", "problem": "Dashboard showed 2x revenue after a retry",
+         "content": {"label": "Production incident", "headline": "Revenue doubled overnight", "problem": "Dashboard showed double revenue after a retry",
                      "cause": "Plain INSERT ran twice", "fix": "MERGE on order_id with a load watermark"}},
         {"type": "recap", "narration": "So remember: expect retries, merge on a real key, and track what you already loaded. Follow for the next lesson on watermarks.",
          "content": {"headline": "Remember", "items": ["Expect retries", "Merge on a business key", "Track a watermark"], "cta": "Follow for lesson 2"}}],
@@ -72,7 +72,11 @@ def art(lane_hint=None):
     return {"concept": "Retries as echoes", "brief": " ".join(["Clean high-contrast layout with the key idea landing first in every scene and motion that reveals one item at a time."] * 3),
             "background": ["grid", "mesh", "dots"][i % 3], "transition": ["slide", "wipe", "zoom"][i % 3],
             "caption_style": ["reveal", "karaoke", "block"][i % 3], "motion": "medium", "logo_corner": "top-left",
-            "base_hue": (40 + 97 * i) % 360, "accent_offset": 150}
+            "base_hue": (40 + 97 * i) % 360, "accent_offset": 150, "world": "a calm night-time data centre",
+            "scenes": [{"art": "rows of glowing servers with a large window over a city", "mascot": "big"},
+                       {"art": "a conveyor belt of identical parcels being sorted", "mascot": "corner"},
+                       {"art": None, "mascot": "none"}, {"art": "a quiet control room", "mascot": "corner"},
+                       {"art": None, "mascot": "none"}, {"art": "a sunrise over the data centre", "mascot": "big"}]}
 
 
 def vision():

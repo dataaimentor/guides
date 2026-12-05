@@ -29,6 +29,30 @@ def repair(d: dict) -> None:
         d["concept"] = "clear technical explainer"
 
 
+def plan_scenes(d: dict, scenes: list[dict], max_images: int) -> list[dict]:
+    """Normalise per-scene art/mascot choices; code decides the hard limits."""
+    raw = d.get("scenes") if isinstance(d.get("scenes"), list) else []
+    out, images, bigs = [], 0, 0
+    for i, sc in enumerate(scenes):
+        e = raw[i] if i < len(raw) and isinstance(raw[i], dict) else {}
+        art = str(e.get("art") or "").strip() or None
+        masc = str(e.get("mascot", "")).lower().strip()
+        if sc["type"] in ("code", "terminal"):
+            art, masc = None, "none"
+        if sc["type"] == "cover":
+            masc = "big"
+            art = art or f"an inviting establishing view of {d.get('world', 'a modern data engineering workspace')}"
+        if art and images >= max_images:
+            art = None
+        images += bool(art)
+        if masc == "big":
+            bigs += 1
+            if bigs > 2:
+                masc = "corner"
+        out.append({"art": art, "mascot": masc if masc in ("big", "corner", "none") else "corner"})
+    return out
+
+
 def check(d: dict) -> None:
     repair(d)
     for key, opts in D.ENUMS.items():
@@ -40,7 +64,8 @@ def check(d: dict) -> None:
 
 
 def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dict], seed: str, run,
-           feedback: str = "", min_contrast: float = 4.5, fmt: str = "", device: str = "") -> dict:
+           feedback: str = "", min_contrast: float = 4.5, fmt: str = "", device: str = "",
+           max_images: int = 6) -> dict:
     recent_txt = "\n".join(f"- {r.get('layout')}, {r.get('font_pair')}, {r.get('transition')}, {r.get('background')}, "
                            f"{r.get('caption_style')}, {r.get('hue_family')}" for r in recent[-6:]) or "- none"
     prompt = prompts.render(
@@ -59,7 +84,8 @@ def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dic
     d = llm.ask_json(prompt, checked, system=SYSTEM, temperature=0.85)
     design = {k: d[k] for k in ("layout", "font_pair", "mood", "background", "transition", "caption_style",
                                 "motion", "logo_corner")}
-    design.update(layout=lane["layout"], font_pair=lane["font_pair"], mood=lane["mood"],
+    design.update(layout=lane["layout"], font_pair=lane["font_pair"],
+                  mood=D.LAYOUT_MOODS.get(lane["layout"], lane["mood"]),
                   base_hue=float(d["base_hue"]), accent_offset=float(d["accent_offset"]))
     if design["layout"] in D.LAYOUT_FONTS:
         design["font_pair"] = D.LAYOUT_FONTS[design["layout"]]
@@ -70,6 +96,10 @@ def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dic
     worst = min(design["palette"]["checks"].values())
     need(worst >= min_contrast, f"palette contrast {worst} below {min_contrast}")
     fp = D.fingerprint(design)
+    d["world"] = str(d.get("world") or "a modern data engineering workspace").strip()
+    scene_plan = plan_scenes(d, script_scenes, max_images)
+    run.decide("world", d["world"])
+    run.decide("scene_plan", scene_plan)
     run.decide("concept", d["concept"])
     run.decide("brief", d["brief"])
     run.decide("design", {**fp, "motion": design["motion"], "mood": design["mood"], "palette": {
@@ -77,4 +107,4 @@ def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dic
     run.log(f"{d['concept']} | {fp['layout']} / {fp['font_pair']} / {fp['transition']} / {fp['background']} "
             f"/ {design['mood']} {fp['hue_family']}" + (f" | adjusted: {'; '.join(changes)}" if changes else ""))
     return {"design": design, "fingerprint": fp, "fingerprint_id": D.fingerprint_id(fp),
-            "concept": d["concept"], "brief": d["brief"]}
+            "concept": d["concept"], "brief": d["brief"], "world": d["world"], "scene_plan": scene_plan}

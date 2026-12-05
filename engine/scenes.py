@@ -17,11 +17,11 @@ RULES = {
     "points": {"headline": (S, 48), "items": (L, 64, 2, 4)},
     "code": {"headline": (S, 48), "filename": (S, 28), "lines": (L, 36, 3, 10), "note": (S, 70, True)},
     "flow": {"headline": (S, 48), "nodes": (L, 22, 3, 5), "note": (S, 70, True)},
-    "compare": {"headline": (S, 48), "left_label": (S, 18), "right_label": (S, 18), "rows": ("rows", 30, 2, 4)},
+    "compare": {"headline": (S, 48), "left_label": (S, 22), "right_label": (S, 22), "rows": ("rows", 30, 2, 4)},
     "scenario": {"label": (S, 24), "headline": (S, 56), "problem": (S, 90), "cause": (S, 90), "fix": (S, 90)},
     "stat": {"value": (S, 8), "label": (S, 40), "sub": (S, 80, True)},
     "quiz": {"question": (S, 70), "options": (L, 36, 3, 3), "answer": ("int", 2)},
-    "replace": {"badge": (S, 8, True), "old": (S, 12), "new": (S, 14), "headline": (S, 48), "sub": (S, 80, True)},
+    "replace": {"badge": (S, 8, True), "old": (S, 16), "new": (S, 16), "headline": (S, 48), "sub": (S, 80, True)},
     "terminal": {"headline": (S, 48), "command": (S, 60), "output": (L, 40, 1, 4), "note": (S, 70, True)},
     "recap": {"headline": (S, 40), "items": (L, 56, 2, 3), "cta": (S, 36)},
 }

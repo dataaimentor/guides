@@ -17,7 +17,11 @@ def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dic
         "lesson_id": lesson["id"], "title": lesson["title"],
         "series_label": f"{course_title} · Lesson {pos['number']}",
         "design": art["design"], "voice": voice,
-        "scenes": [{"type": s["type"], "narration": s["narration"], "content": s["content"]} for s in scenes],
+        "scenes": [{"type": s["type"], "narration": s["narration"], "content": s["content"],
+                    "art": (art.get("scene_files") or [None] * len(scenes))[i] if i < len(art.get("scene_files") or []) else None,
+                    "mascot": (art.get("scene_plan") or [{}] * len(scenes))[i].get("mascot", "none")
+                    if i < len(art.get("scene_plan") or []) else "none"}
+                   for i, s in enumerate(scenes)],
     }
 
 

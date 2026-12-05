@@ -21,9 +21,9 @@ single visual change it causes. Then group beats into scenes.
 1. Choose ONE format from the style bible that fits the lesson kind, and ONE
    recurring device. Say which in "format" and "device".
 2. Write 5-9 scenes (the hook is written separately; start right after it).
-   Each scene: 1-3 sentences, at most 32 words of narration, and 2-4 on-screen
+   Each scene: 1-3 sentences, at most 30 words of narration, and 2-4 on-screen
    elements that the narration introduces in order. Scenes last 4-8 seconds.
-3. Total narration 95-160 words (about 40-65 seconds at a calm pace).
+3. Total narration 85-140 words (about 40-65 seconds at the narrator's pace).
 4. The narration explains; the screen labels. Never put a full sentence of the
    narration on screen.
 5. Lesson-kind rules:
@@ -38,7 +38,8 @@ single visual change it causes. Then group beats into scenes.
 7. End with a `recap` scene: 2-3 takeaways and a cta inviting people to follow
    for the next lesson ($next).
 8. Use inline emphasis sparingly: ==highlight==, *italic accent*, ~~strike~~.
-9. Every fact must be correct. If unsure of a number, do not use a number.
+9. Every fact must be correct. Numbers with units, money or percentages may only appear if they are
+   in the key points above; otherwise use words ("much faster", "a fraction of the cost").
 
 $scene_guide
 

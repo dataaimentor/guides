@@ -6,7 +6,10 @@
   },
   "schedule": {
     "posts_per_day": 2,
-    "publish_slots_utc": ["09:00", "14:00"],
+    "publish_slots_utc": [
+      "09:00",
+      "14:00"
+    ],
     "note": "Publish slots must match the cron lines in .github/workflows/publish.yml."
   },
   "buffer": {
@@ -16,28 +19,117 @@
     "artifact_retention_days": 14
   },
   "models": {
-    "note": "Open-weight models only. llm.py refuses any model id not listed here.",
+    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families.",
     "text": [
-      {"provider": "groq", "model": "openai/gpt-oss-120b"},
-      {"provider": "groq", "model": "openai/gpt-oss-20b"},
-      {"provider": "github", "model": "deepseek/deepseek-v3-0324"},
-      {"provider": "github", "model": "meta/llama-3.3-70b-instruct"}
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/openai/gpt-oss-120b"
+      },
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      {
+        "provider": "openrouter",
+        "model": "openai/gpt-oss-120b:free"
+      },
+      {
+        "provider": "openrouter",
+        "model": "auto-free"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      },
+      {
+        "provider": "github",
+        "model": "meta/llama-3.3-70b-instruct"
+      },
+      {
+        "provider": "github",
+        "model": "deepseek/deepseek-v3-0324"
+      }
     ],
     "vision": [
-      {"provider": "github", "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"},
-      {"provider": "github", "model": "meta/llama-4-scout-17b-16e-instruct"}
+      {
+        "provider": "github",
+        "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+      },
+      {
+        "provider": "openrouter",
+        "model": "auto-free-vision"
+      },
+      {
+        "provider": "github",
+        "model": "meta/llama-4-scout-17b-16e-instruct"
+      }
     ],
-    "tts": {"engine": "kokoro-82m", "model_file": "kokoro-v1.0.onnx", "voices_file": "voices-v1.0.bin",
-            "voices": ["am_michael", "af_heart", "bm_george", "af_bella", "am_fenrir", "bf_emma"]},
-    "asr": {"engine": "faster-whisper", "model": "base.en"}
+    "tts": {
+      "engine": "kokoro-82m",
+      "model_file": "kokoro-v1.0.onnx",
+      "voices_file": "voices-v1.0.bin",
+      "voices": [
+        "am_michael",
+        "af_heart",
+        "bm_george",
+        "af_bella",
+        "am_fenrir",
+        "bf_emma"
+      ]
+    },
+    "asr": {
+      "engine": "faster-whisper",
+      "model": "base.en"
+    },
+    "image": [
+      {
+        "provider": "cloudflare",
+        "model": "@cf/black-forest-labs/flux-1-schnell"
+      },
+      {
+        "provider": "huggingface",
+        "model": "black-forest-labs/FLUX.1-schnell"
+      }
+    ],
+    "open_families": [
+      "gpt-oss",
+      "llama",
+      "qwen",
+      "deepseek",
+      "mistral",
+      "mixtral",
+      "gemma",
+      "phi",
+      "glm",
+      "kimi",
+      "nemotron",
+      "olmo",
+      "flux",
+      "granite",
+      "hermes",
+      "dolphin"
+    ]
   },
   "reel": {
     "min_sec": 35,
-    "max_sec": 75,
+    "max_sec": 85,
     "fps": 24,
     "width": 1080,
     "height": 1920,
-    "safe_zone": {"top": 210, "bottom": 360, "left": 64, "right": 64},
+    "safe_zone": {
+      "top": 210,
+      "bottom": 360,
+      "left": 64,
+      "right": 64
+    },
     "min_font_px": 30
   },
   "qa": {
@@ -45,7 +137,10 @@
     "min_contrast": 4.5,
     "max_wer": 0.25,
     "max_av_drift_sec": 0.35,
-    "loudness_lufs": [-20, -12],
+    "loudness_lufs": [
+      -20,
+      -12
+    ],
     "max_black_sec": 0.4,
     "max_freeze_sec": 6.0,
     "min_logo_match": 0.6,
@@ -54,6 +149,19 @@
   },
   "variety": {
     "no_repeat_window": 8,
-    "dimensions": ["layout", "background", "font_pair", "transition", "caption_style", "hue_family"]
+    "dimensions": [
+      "layout",
+      "background",
+      "font_pair",
+      "transition",
+      "caption_style",
+      "hue_family"
+    ]
+  },
+  "art": {
+    "enabled": true,
+    "max_images_per_reel": 6,
+    "house_style": "flat vector illustration, clean modern tech editorial style, soft gradients, gentle depth, wide empty space, no text, no letters, no numbers, no logos, no watermark, no people",
+    "mascot": "assets/mascot/presenter.png"
   }
 }

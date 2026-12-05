@@ -27,7 +27,8 @@ Each hook has:
     - negative: call out a habit to stop; stamp is a 1-word verdict (Stop, Never, Wrong, Avoid)
       and the title names the habit ("You're still using ~~SELECT *~~ in prod")
     - warning: a production risk the viewer is probably carrying ("This retry setting ==doubles== your data")
-    - number: big is a real, defensible figure (max 6 chars: "3x", "90%", "1 line"), title explains it
+    - number: big is a figure that appears in the lesson's key points (max 6 chars). If the lesson has
+      no such figure, do NOT use this style. Never invent statistics, savings or speed-ups.
     - versus: a and b are the two options (max 14 chars each), title asks which wins or when
   - title: max 46 characters, 2-4 lines on screen, ONE emphasis with ==highlight==, *italic* or ~~strike~~
     on the word that carries the tension. Questions end with "?".

@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import llm, prompts
+from . import facts, llm, prompts
 from .curriculum import need
 
 PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
@@ -32,7 +32,7 @@ def _cover(h: dict) -> dict:
     return {k: c[k] for k in COVER_KEYS if c.get(k) not in (None, "")}
 
 
-def repair(d: dict) -> None:
+def repair(d: dict, allowed: set | None = None) -> None:
     good = []
     for h in d.get("hooks") or []:
         if not isinstance(h, dict) or not isinstance(h.get("cover"), dict) or not h.get("spoken"):
@@ -47,6 +47,13 @@ def repair(d: dict) -> None:
             c["style"] = "warning"
         if len(str(c.get("sticker") or "")) > 28:
             c.pop("sticker")
+        if allowed is not None:  # no invented statistics on the thumbnail
+            if c.get("sticker") and facts.invented(c["sticker"], allowed):
+                c.pop("sticker")
+            if c.get("big") and facts.invented(c["big"] + "x" if c["big"].isdigit() else c["big"], allowed):
+                c["style"], c["big"] = ("question" if "?" in str(c.get("title", "")) else "warning"), None
+            if facts.invented(str(c.get("title", "")) + " " + str(h.get("spoken", "")), allowed):
+                continue
         if len(str(c.get("stamp") or "")) > 8:
             c["stamp"] = "Stop"
         h["pattern"] = str(h.get("pattern", "")).lower().strip() if str(h.get("pattern", "")).lower().strip() in PATTERNS else "question"
@@ -64,8 +71,8 @@ def repair(d: dict) -> None:
         d["hooks"] = good
 
 
-def check(d: dict) -> None:
-    repair(d)
+def check(d: dict, allowed: set | None = None) -> None:
+    repair(d, allowed)
     hooks = d.get("hooks")
     need(isinstance(hooks, list) and len(hooks) >= 3, "write 6 hooks")
     for i, h in enumerate(hooks):
@@ -81,7 +88,8 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
         "hook", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
         summary=" | ".join(s["narration"] for s in script["scenes"])[:1400], patterns=", ".join(PATTERNS),
         recent=recent_txt, recent_covers=", ".join(h.get("cover_style", "?") for h in recent[-4:]) or "none")
-    data = llm.ask_json(prompt, check, system=SYSTEM, temperature=0.9)
+    allowed = facts.allowed_from(lesson, " ".join(" ".join(SC.on_screen_text(s)) for s in script["scenes"] if s["type"] in ("code", "terminal")))
+    data = llm.ask_json(prompt, lambda d: check(d, allowed), system=SYSTEM, temperature=0.9)
     last_patterns = [h["pattern"] for h in recent[-2:]]
     last_covers = [h.get("cover_style") for h in recent[-2:]]
     ranked = []
