@@ -66,7 +66,11 @@ def _post(url: str, token: str, body: dict, timeout: int = 180) -> dict:
         "Authorization": f"Bearer {token}", "Content-Type": "application/json",
         "Accept": "application/json", "User-Agent": "dataaimentor-agents"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode())
+        body = resp.read().decode(errors="replace")
+    try:
+        return json.loads(body)
+    except json.JSONDecodeError:
+        raise LLMError(f"non-JSON reply from {url.split('/')[2]}: {body[:160]!r}")
 
 
 def _call(provider: str, model: str, messages: list, temperature: float, json_mode: bool) -> str:
@@ -74,7 +78,8 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
     token = _token(provider)
     if not token:
         raise LLMError(f"{provider}: no token configured")
-    body = {"model": model, "messages": messages, "temperature": temperature, "max_tokens": 6000}
+    body = {"model": model, "messages": messages, "temperature": temperature,
+            "max_tokens": 4000 if provider == "github" else 8000}
     if json_mode:
         body["response_format"] = {"type": "json_object"}
     if provider == "groq" and model.startswith("openai/gpt-oss"):
@@ -124,7 +129,7 @@ def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system
     for entry in allowed(kind):
         provider, model = entry["provider"], entry["model"]
         messages = [{"role": "system", "content": sys_msg}, {"role": "user", "content": content}]
-        for attempt in range(2):
+        for attempt in range(3):
             t0 = time.time()
             raw = ""
             try:
@@ -136,7 +141,9 @@ def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system
                     rec["model_calls"].append({"provider": provider, "model": model, "ok": True,
                                                "sec": round(time.time() - t0, 2)})
                 return data
-            except (LLMError, json.JSONDecodeError, ValueError, KeyError, TypeError, AssertionError) as exc:
+            except Exception as exc:  # noqa: BLE001 - any bad answer is fed back to the model
+                if isinstance(exc, json.JSONDecodeError):
+                    exc = ValueError(f"reply was not valid JSON ({exc}); it began {raw[:120]!r}")
                 if rec is not None:
                     rec["model_calls"].append({"provider": provider, "model": model, "ok": False,
                                                "sec": round(time.time() - t0, 2), "error": str(exc)[:200]})

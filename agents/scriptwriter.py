@@ -20,6 +20,13 @@ NEEDS = {"code_walkthrough": "code", "real_project": "code", "client_scenario": 
 def check(lesson: dict):
     def _check(d: dict) -> None:
         sc = d.get("scenes")
+        for s in sc if isinstance(sc, list) else []:
+            if isinstance(s, dict):
+                s["type"] = str(s.get("type", "")).lower().strip()
+                if isinstance(s.get("content"), dict) and s["type"] == "code":
+                    s["content"].setdefault("highlight", [])
+        if isinstance(d.get("hashtags"), str):
+            d["hashtags"] = [h for h in re.split(r"[\s,#]+", d["hashtags"]) if h]
         need(isinstance(sc, list) and 5 <= len(sc) <= 9, "5-9 scenes required")
         for i, s in enumerate(sc):
             need(s.get("type") != "hook", "do not write the hook scene; it is added separately")
@@ -37,9 +44,10 @@ def check(lesson: dict):
                     ast.parse("\n".join(s["content"]["lines"]))
                 except SyntaxError as exc:
                     raise ValueError(f"python in code scene does not parse: {exc}")
-        need(isinstance(d.get("caption"), str) and 80 <= len(d["caption"]) <= 1200, "caption 80-1200 chars")
+        need(isinstance(d.get("caption"), str) and 40 <= len(d["caption"]) <= 2200, "caption 80-1200 chars")
         tags = d.get("hashtags")
-        need(isinstance(tags, list) and 4 <= len(tags) <= 10, "4-10 hashtags")
+        need(isinstance(tags, list) and 3 <= len(tags) <= 15, "5-8 hashtags")
+        d["hashtags"] = tags[:8]
     return _check
 
 

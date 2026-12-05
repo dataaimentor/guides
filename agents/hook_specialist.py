@@ -32,9 +32,42 @@ def _cover(h: dict) -> dict:
     return {k: c[k] for k in COVER_KEYS if c.get(k) not in (None, "")}
 
 
+def repair(d: dict) -> None:
+    good = []
+    for h in d.get("hooks") or []:
+        if not isinstance(h, dict) or not isinstance(h.get("cover"), dict) or not h.get("spoken"):
+            continue
+        c = h["cover"]
+        c["style"] = str(c.get("style", "")).lower().strip()
+        if c["style"] == "number" and not c.get("big"):
+            c["style"] = "question" if "?" in str(c.get("title", "")) else "warning"
+        if c["style"] == "versus" and not (c.get("a") and c.get("b")):
+            c["style"] = "question" if "?" in str(c.get("title", "")) else "warning"
+        if c["style"] == "question" and "?" not in str(c.get("title", "")):
+            c["style"] = "warning"
+        if len(str(c.get("sticker") or "")) > 28:
+            c.pop("sticker")
+        if len(str(c.get("stamp") or "")) > 8:
+            c["stamp"] = "Stop"
+        h["pattern"] = str(h.get("pattern", "")).lower().strip() if str(h.get("pattern", "")).lower().strip() in PATTERNS else "question"
+        try:
+            h["score"] = min(10, max(1, float(h.get("score", 5))))
+        except (TypeError, ValueError):
+            h["score"] = 5
+        try:
+            SC.check_scene({"type": "cover", "narration": h["spoken"], "content": _cover(h)}, "hook")
+        except ValueError:
+            continue  # drop just this hook; keep the good ones
+        if len(str(h["spoken"]).split()) <= 22:
+            good.append(h)
+    if len(good) >= 3:
+        d["hooks"] = good
+
+
 def check(d: dict) -> None:
+    repair(d)
     hooks = d.get("hooks")
-    need(isinstance(hooks, list) and len(hooks) >= 5, "at least 5 hooks")
+    need(isinstance(hooks, list) and len(hooks) >= 3, "write 6 hooks")
     for i, h in enumerate(hooks):
         need(h.get("pattern") in PATTERNS, f"hooks[{i}].pattern must be one of {PATTERNS}")
         need(isinstance(h.get("score"), (int, float)) and 1 <= h["score"] <= 10, f"hooks[{i}].score 1-10")

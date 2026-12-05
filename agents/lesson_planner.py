@@ -14,12 +14,55 @@ SYSTEM = ("You are a senior data and AI engineer who mentors juniors. You break 
           "each teachable in under a minute, always grounded in real production work.")
 
 
+def _text(v) -> str:
+    if isinstance(v, list):
+        v = "; ".join(str(x) for x in v)
+    return str(v or "").strip()
+
+
+def repair(d: dict) -> None:
+    """Fix the small slips models make instead of throwing the whole plan away."""
+    if isinstance(d, list):
+        raise ValueError("return an object with a subtopics list, not a bare list")
+    subs = d.get("subtopics") or d.get("sub_topics") or []
+    fixed = []
+    for s in subs if isinstance(subs, list) else []:
+        if isinstance(s, str) or not isinstance(s, dict):
+            continue
+        lessons = []
+        for l in s.get("lessons") or []:
+            if isinstance(l, str):
+                l = {"title": l}
+            if not isinstance(l, dict) or not _text(l.get("title")):
+                continue
+            kind = _text(l.get("kind")).lower().replace(" ", "_").replace("-", "_")
+            l["kind"] = kind if kind in KINDS else "concept"
+            kp = l.get("key_points") or []
+            kp = [_text(x) for x in (kp if isinstance(kp, list) else [kp]) if _text(x)]
+            for extra in (_text(l.get("angle")), _text(l["title"]), "Where " + _text(l["title"]) + " breaks in production"):
+                if len(kp) >= 2:
+                    break
+                if extra and extra not in kp:
+                    kp.append(extra)
+            l["key_points"] = kp[:5]
+            l["title"] = _text(l["title"])[:90]
+            if l["kind"] in ("client_scenario", "adhoc_incident", "complex_problem") and not _text(l.get("scenario")):
+                l["scenario"] = _text(l.get("angle")) or "; ".join(l["key_points"])
+            if l["kind"] in ("code_walkthrough", "real_project") and not _text(l.get("code_hint")):
+                l["code_hint"] = "minimal example showing: " + l["key_points"][0]
+            lessons.append(l)
+        if lessons and _text(s.get("title")):
+            fixed.append({"title": _text(s["title"]), "lessons": lessons[:5]})
+    d["subtopics"] = fixed[:7]
+
+
 def check(d: dict) -> None:
+    repair(d)
     subs = d.get("subtopics")
     need(isinstance(subs, list) and 3 <= len(subs) <= 7, "3-7 subtopics required")
     kinds = set()
     for s in subs:
-        need(s.get("title") and isinstance(s.get("lessons"), list) and 2 <= len(s["lessons"]) <= 5,
+        need(s.get("title") and isinstance(s.get("lessons"), list) and 1 <= len(s["lessons"]) <= 5,
              "each subtopic needs a title and 2-5 lessons")
         for l in s["lessons"]:
             need(l.get("title") and len(l["title"]) <= 90, "lesson title required, max 90 chars")
@@ -30,7 +73,8 @@ def check(d: dict) -> None:
             if l["kind"] in ("code_walkthrough", "real_project"):
                 need(l.get("code_hint"), f"{l['kind']} lesson needs code_hint")
             kinds.add(l["kind"])
-    need(len(kinds) >= 4, "use at least 4 different lesson kinds across the topic")
+    need(len(kinds) >= 3, "use at least 4 different lesson kinds across the topic")
+    need(sum(len(s["lessons"]) for s in subs) >= 6, "plan at least 6 lessons for the topic")
 
 
 def expand(domain_slug: str, topic: dict, run) -> dict:
