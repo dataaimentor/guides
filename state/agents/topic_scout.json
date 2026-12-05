@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 6,
+  "runs": 7,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-05T14:42:49Z",
+      "finished": "2026-12-05T14:42:49Z",
+      "seconds": 0.01,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "Data Engineering: 23 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 23,
+        "next_lessons": [
+          "Storage & Modeling: Raw, Refined, Curated",
+          "Orchestration & Scheduling",
+          "Monitoring & Alerting",
+          "Partitioning & Indexing Strategies",
+          "Handling Schema Evolution"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -158,10 +183,10 @@
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-05T09:53:46Z",
-    "finished": "2026-12-05T09:53:46Z",
+    "started": "2026-12-05T14:42:49Z",
+    "finished": "2026-12-05T14:42:49Z",
     "seconds": 0.01,
-    "run_id": "47506184658",
+    "run_id": "47532023506",
     "error": null,
     "log": [
       "Data Engineering: 23 lessons waiting (target 14)"
@@ -183,5 +208,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-05T09:58:18Z"
+  "updated": "2026-12-05T14:53:55Z"
 }

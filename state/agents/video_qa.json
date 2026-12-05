@@ -1,8 +1,181 @@
 {
   "agent": "video_qa",
-  "runs": 13,
+  "runs": 15,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:50:58Z",
+      "finished": "2026-12-05T14:52:27Z",
+      "seconds": 89.24,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.4}]; scene_sync: [{\"scene\": 7, \"drift\": -1.06}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:47:45Z",
+      "finished": "2026-12-05T14:49:13Z",
+      "seconds": 87.92,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -863,198 +1036,27 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:52:35Z",
-      "finished": "2026-12-05T06:53:57Z",
-      "seconds": 81.99,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "APPROVED - 11/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 11,
-          "total": 12,
-          "failed": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:50:03Z",
-      "finished": "2026-12-05T06:51:25Z",
-      "seconds": 82.69,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "REJECTED - 8/12 checks passed; fix: length: \"80.4s (allowed 35-75s)\"; layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"low_contrast\", \"text\": \"Saving raw CSVs each hour breaks models\", \"ratio\": 1.05}, {\"scene\": 2, \"type\": \"replace\", \"kind\": \"low_contrast\", \"text\": \"Ad‑hoc CSV\", \"ratio\": 2.65}, {\"sc; ocr_readability: [{\"scene\": 0, \"type"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 8,
-          "total": 12,
-          "failed": [
-            "length",
-            "layout",
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-05T09:48:37Z",
-    "finished": "2026-12-05T09:50:00Z",
-    "seconds": 83.53,
-    "run_id": "47505808030",
+    "started": "2026-12-05T14:50:58Z",
+    "finished": "2026-12-05T14:52:27Z",
+    "seconds": 89.24,
+    "run_id": "47532023506",
     "error": null,
     "log": [
-      "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.4}]"
+      "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.4}]; scene_sync: [{\"scene\": 7, \"drift\": -1.06}]"
     ],
     "decisions": {
       "qa": {
         "approved": false,
-        "passed": 10,
+        "passed": 9,
         "total": 12,
         "failed": [
-          "ocr_readability"
+          "ocr_readability",
+          "scene_sync"
         ],
         "checks": [
           {
@@ -1109,7 +1111,7 @@
           },
           {
             "check": "scene_sync",
-            "ok": true,
+            "ok": false,
             "skipped": false
           },
           {
@@ -1126,5 +1128,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-05T09:53:16Z"
+  "updated": "2026-12-05T14:53:55Z"
 }

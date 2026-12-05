@@ -1,8 +1,154 @@
 {
   "agent": "art_director",
-  "runs": 14,
+  "runs": 16,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:49:18Z",
+      "finished": "2026-12-05T14:49:20Z",
+      "seconds": 2.27,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "From Raw to Curated | split / syne / push / grid / vivid h10",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a calm night‑time data centre with teal server lights and a large window over a city",
+        "scene_plan": [
+          {
+            "art": "Bright grid background with a header band where headline placeholder sits, a yellow badge #01 in the corner",
+            "mascot": "big"
+          },
+          {
+            "art": "Top‑down view of a data pipeline: three stacked containers represented by boxes, connected by arrows, subtle blue sky backdrop",
+            "mascot": "corner"
+          },
+          {
+            "art": "Raw data stack icon crossed out, replaced by a clean database icon, badge #02 in corner",
+            "mascot": "none"
+          },
+          {
+            "art": "Glitchy chart icon replaced by polished graph icon, badge #03 in corner",
+            "mascot": "none"
+          },
+          {
+            "art": "Broken table icon replaced by modern star schema icon, badge #04 in corner",
+            "mascot": "none"
+          },
+          {
+            "art": "Left side old file icons, right side tidy curated dataset icons, split view, subtle gradient",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "From Raw to Curated",
+        "brief": "The reel uses a split layout with a vivid magenta hue. The cover shows a grid background and a header band where the headline placeholder lands; a yellow badge #01 appears in the corner. The flow scene presents a top‑down view of a data pipeline with stacked containers, the eye first hits the container icons and the arrow motion follows the voice. Replace scenes show an old icon crossed out and a new icon with badges #02, #03, #04 appearing as the voice swaps. The compare scene splits the frame into two halves, the left side old icons, the right side new icons, the motion is calm. The terminal scene keeps a clean code window; the recap ends with a calm workspace, the next lesson title placeholder, and a badge #05, inviting follow. All text will be placed over the design, ensuring readability and a premium feel.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "syne",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h10",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#af1d7e",
+            "ink": "#ffffff",
+            "accent": "#82fb6a"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:45:25Z",
+      "finished": "2026-12-05T14:46:03Z",
+      "seconds": 38.22,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "Raw Refined Curated Pipeline | split / syne / zoom / grid / vivid h10",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a sleek data‑engineering studio with glass walls, humming racks, and a large whiteboard over a sunrise cityscape",
+        "scene_plan": [
+          {
+            "art": "a minimalist workstation desk with a glowing monitor displaying a faint data flow diagram, soft shadows, sunrise light from window",
+            "mascot": "big"
+          },
+          {
+            "art": "a top‑down view of three conveyor belts labeled raw, refined, curated, each carrying glowing data cubes, ambient blue light, empty upper half for text",
+            "mascot": "corner"
+          },
+          {
+            "art": "a split screen showing a cluttered spreadsheet on left, a clean schema diagram on right, warm backlight, upper half clear",
+            "mascot": "none"
+          },
+          {
+            "art": "a side view of an old data lake icon being crossed out with a red X, next to a sleek data warehouse icon, dim lighting",
+            "mascot": "none"
+          },
+          {
+            "art": "a close‑up of a command line terminal where a raw file path is replaced by a curated API call, green cursor blinking",
+            "mascot": "none"
+          },
+          {
+            "art": "a calm horizon view of the studio window at dusk, silhouettes of the three data stages floating as faint outlines, space for closing text",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Raw Refined Curated Pipeline",
+        "brief": "Use a split layout with a vertical accent band in vivid magenta (hue 320) and a complementary teal offset at 140°. The cover shows the badge‑style title centered, the big mascot in bottom‑left, and a subtle motion of the badge sliding in as the hook is spoken. In the flow scene the eye first lands on the three conveyor‑belt icons; each belt slides upward when its label is mentioned. Each replace scene features a numbered badge (01‑03) that flips: the old icon fades, a red X draws, then the new icon pops, synced to the voice. The recap returns to the accent band, the badge fades out, and the mascot in bottom‑right points to the follow‑up call‑to‑action.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "syne",
+          "transition": "zoom",
+          "caption_style": "karaoke",
+          "hue_family": "h10",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#af1d7e",
+            "ink": "#ffffff",
+            "accent": "#9afb6a"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "failed",
@@ -579,95 +725,87 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:52:31Z",
-      "finished": "2026-12-05T06:52:49Z",
-      "seconds": 17.85,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Data pipelines meet ops flow | terminal / wide / slide / blobs / light h11"
-      ],
-      "decisions": {
-        "concept": "Data pipelines meet ops flow",
-        "brief": "Use a pastel palette centered on hue 338 with a complementary accent at 158°. The cover uses the centered personality: large serif headline “Data pipelines meet ops flow” with a *italic accent* word, a #01 badge top‑right, and blob shapes behind. Each replace scene follows the sticker style: bold black tiles slide in, the old term is crossed out in red, the new term appears with ==yellow highlighter== and the badge number increments. The flow scene shows a thin line diagram inside a terminal window, animated point‑to‑point as the voice speaks. The compare scene splits the screen, left side dimmed old, right side new, using a slide transition. The recap returns to the centered serif layout, showing the next lesson title. Captions reveal 2‑4 words in sync, motion stays calm.",
-        "design": {
-          "layout": "terminal",
-          "background": "blobs",
-          "font_pair": "wide",
-          "transition": "slide",
-          "caption_style": "block",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebf0",
-            "ink": "#250e16",
-            "accent": "#09714b"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:51:07Z",
-      "finished": "2026-12-05T06:51:13Z",
-      "seconds": 5.83,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Blueprint of the Data Engineer | centered / classic / slide / blobs / dark h8"
-      ],
-      "decisions": {
-        "concept": "Blueprint of the Data Engineer",
-        "brief": "Dark premium palette anchored at hue 248 with deep navy background of soft blobs. Centered layout, classic serif headlines; first scene (cover) shows a large badge #01 in the upper‑right, bold serif title \"Blueprint of the Data Engineer\" with one *italic accent* word, a subtle diagonal accent band behind it. Each replace scene drops a numbered badge from the right as the voice names the new role element; the badge lands, then the text slides up, stays centered, then fades. Flow scene (scene 6) uses a wide horizontal timeline; increase text size, use white on semi‑transparent dark overlay for 100 % OCR contrast, animate the line drawing before labels appear. Final recap shows badge #07, concise call‑to‑action, logo top‑right, slow fade to dark.",
-        "design": {
-          "layout": "centered",
-          "background": "blobs",
-          "font_pair": "classic",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0f0d21",
-            "ink": "#f6f6f9",
-            "accent": "#dbf04c"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
-    "status": "failed",
-    "started": "2026-12-05T09:49:48Z",
-    "finished": "2026-12-05T09:50:50Z",
-    "seconds": 61.49,
-    "run_id": "47505808030",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199609, Requested 2199. Please try again in 13m1.055999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-    "log": [],
-    "decisions": {},
-    "models": [],
-    "model_failures": 4
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "status": "ok",
+    "started": "2026-12-05T14:49:18Z",
+    "finished": "2026-12-05T14:49:20Z",
+    "seconds": 2.27,
+    "run_id": "47532023506",
+    "error": null,
+    "log": [
+      "From Raw to Curated | split / syne / push / grid / vivid h10",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+    ],
+    "decisions": {
+      "world": "a calm night‑time data centre with teal server lights and a large window over a city",
+      "scene_plan": [
+        {
+          "art": "Bright grid background with a header band where headline placeholder sits, a yellow badge #01 in the corner",
+          "mascot": "big"
+        },
+        {
+          "art": "Top‑down view of a data pipeline: three stacked containers represented by boxes, connected by arrows, subtle blue sky backdrop",
+          "mascot": "corner"
+        },
+        {
+          "art": "Raw data stack icon crossed out, replaced by a clean database icon, badge #02 in corner",
+          "mascot": "none"
+        },
+        {
+          "art": "Glitchy chart icon replaced by polished graph icon, badge #03 in corner",
+          "mascot": "none"
+        },
+        {
+          "art": "Broken table icon replaced by modern star schema icon, badge #04 in corner",
+          "mascot": "none"
+        },
+        {
+          "art": "Left side old file icons, right side tidy curated dataset icons, split view, subtle gradient",
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        }
+      ],
+      "concept": "From Raw to Curated",
+      "brief": "The reel uses a split layout with a vivid magenta hue. The cover shows a grid background and a header band where the headline placeholder lands; a yellow badge #01 appears in the corner. The flow scene presents a top‑down view of a data pipeline with stacked containers, the eye first hits the container icons and the arrow motion follows the voice. Replace scenes show an old icon crossed out and a new icon with badges #02, #03, #04 appearing as the voice swaps. The compare scene splits the frame into two halves, the left side old icons, the right side new icons, the motion is calm. The terminal scene keeps a clean code window; the recap ends with a calm workspace, the next lesson title placeholder, and a badge #05, inviting follow. All text will be placed over the design, ensuring readability and a premium feel.",
+      "design": {
+        "layout": "split",
+        "background": "grid",
+        "font_pair": "syne",
+        "transition": "push",
+        "caption_style": "reveal",
+        "hue_family": "h10",
+        "mood": "vivid",
+        "motion": "medium",
+        "palette": {
+          "bg": "#af1d7e",
+          "ink": "#ffffff",
+          "accent": "#82fb6a"
+        },
+        "variety_changes": []
+      },
+      "illustrations": {
+        "made": 0,
+        "planned": 6,
+        "models": []
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-05T09:53:16Z"
+  "updated": "2026-12-05T14:53:55Z"
 }

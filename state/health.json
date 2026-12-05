@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-05T14:45:39Z",
+  "checked": "2026-12-05T14:53:55Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
-    "last run failed for: scriptwriter, art_director, publisher",
-    "4 lessons parked after 3 failed attempts"
+    "last run failed for: scriptwriter, publisher",
+    "8 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
@@ -20,12 +20,16 @@
     "Defining the Data Engineer Role",
     "Bridging Data Science and Operations",
     "Typical Day: End‑to‑End Pipeline",
-    "Ingestion: From Sources to Landing Zone"
+    "Ingestion: From Sources to Landing Zone",
+    "Storage & Modeling: Raw, Refined, Curated",
+    "Orchestration & Scheduling",
+    "Monitoring & Alerting",
+    "Partitioning & Indexing Strategies"
   ],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-05T09:53:46Z"
+      "at": "2026-12-05T14:52:27Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -33,7 +37,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-05T09:53:46Z"
+      "at": "2026-12-05T14:42:49Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -41,23 +45,23 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-05T09:58:02Z"
+      "at": "2026-12-05T14:53:38Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-05T09:49:48Z"
+      "at": "2026-12-05T14:45:25Z"
     },
     "art_director": {
-      "status": "failed",
-      "at": "2026-12-05T09:50:50Z"
+      "status": "ok",
+      "at": "2026-12-05T14:49:20Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-05T09:48:36Z"
+      "at": "2026-12-05T14:50:58Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-05T09:50:00Z"
+      "at": "2026-12-05T14:52:27Z"
     },
     "publisher": {
       "status": "failed",

@@ -1,8 +1,68 @@
 {
   "agent": "video_producer",
-  "runs": 13,
+  "runs": 15,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:49:20Z",
+      "finished": "2026-12-05T14:50:58Z",
+      "seconds": 97.36,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "rendered 52.2s, 1253 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 52.2,
+          "frames": 1253,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            0.96,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:46:04Z",
+      "finished": "2026-12-05T14:47:45Z",
+      "seconds": 101.4,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "rendered 52.71s, 1265 frames, voice am_michael, text scale 0.84-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 52.71,
+          "frames": 1265,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.84,
+            1,
+            1,
+            0.88,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -307,90 +367,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:51:13Z",
-      "finished": "2026-12-05T06:52:35Z",
-      "seconds": 81.8,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 51.26s, 1230 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 51.26,
-          "frames": 1230,
-          "voice": "am_michael",
-          "text_scale": [
-            0.96,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:48:35Z",
-      "finished": "2026-12-05T06:50:03Z",
-      "seconds": 87.85,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 80.45s, 1931 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 80.45,
-          "frames": 1931,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.96,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-05T09:47:00Z",
-    "finished": "2026-12-05T09:48:36Z",
-    "seconds": 96.71,
-    "run_id": "47505808030",
+    "started": "2026-12-05T14:49:20Z",
+    "finished": "2026-12-05T14:50:58Z",
+    "seconds": 97.36,
+    "run_id": "47532023506",
     "error": null,
     "log": [
-      "rendered 50.69s, 1216 frames, voice am_michael, text scale 0.96-1.00"
+      "rendered 52.2s, 1253 frames, voice am_michael, text scale 0.96-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 50.69,
-        "frames": 1216,
+        "duration_sec": 52.2,
+        "frames": 1253,
         "voice": "am_michael",
         "text_scale": [
+          1,
+          1,
+          1,
+          1,
           0.96,
-          1,
-          1,
-          1,
           1,
           1,
           1
@@ -403,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-05T09:53:16Z"
+  "updated": "2026-12-05T14:53:55Z"
 }

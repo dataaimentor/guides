@@ -1,8 +1,37 @@
 {
   "agent": "hook_specialist",
-  "runs": 9,
+  "runs": 10,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-05T14:44:57Z",
+      "finished": "2026-12-05T14:45:25Z",
+      "seconds": 27.55,
+      "run_id": "47532023506",
+      "error": null,
+      "log": [
+        "picked [question] Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated? | cover question: Where does your data ==disappear==? (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "Where does your data ==disappear==?"
+        },
+        "hook": {
+          "spoken": "Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated?",
+          "pattern": "question",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -281,37 +310,36 @@
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-05T09:49:18Z",
-    "finished": "2026-12-05T09:49:48Z",
-    "seconds": 30.2,
-    "run_id": "47505808030",
+    "started": "2026-12-05T14:44:57Z",
+    "finished": "2026-12-05T14:45:25Z",
+    "seconds": 27.55,
+    "run_id": "47532023506",
     "error": null,
     "log": [
-      "picked [question] How fast can a missing ACL kill your dashboard? | cover warning: Missing ACL ==kills== dashboards (score 8.0, similarity 0.00)"
+      "picked [question] Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated? | cover question: Where does your data ==disappear==? (score 9.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
-        "style": "warning",
-        "title": "Missing ACL ==kills== dashboards",
-        "sticker": "Your 2 AM crash"
+        "style": "question",
+        "title": "Where does your data ==disappear==?"
       },
       "hook": {
-        "spoken": "How fast can a missing ACL kill your dashboard?",
+        "spoken": "Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated?",
         "pattern": "question",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 4
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-05T09:53:16Z"
+  "updated": "2026-12-05T14:53:55Z"
 }
