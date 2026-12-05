@@ -1,57 +1,59 @@
 {
-  "checked": "2026-12-05T06:41:22Z",
+  "checked": "2026-12-05T07:17:42Z",
   "level": "red",
   "problems": [
-    "only 0 approved reels ready (0.0 days)",
-    "last run failed for: publisher"
+    "last run failed for: scriptwriter, publisher"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 0,
-  "runway_days": 0.0,
-  "backlog": 0,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 25,
   "course_progress": {
     "posted": 0,
-    "planned_lessons": 0
+    "planned_lessons": 27
   },
-  "next_up": [],
+  "next_up": [
+    "Defining the Data Engineer Role",
+    "Typical Day: End‑to‑End Pipeline"
+  ],
   "parked": [],
   "agents": {
     "supervisor": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T07:14:03Z"
     },
     "curriculum_architect": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T06:43:58Z"
     },
     "topic_scout": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T06:44:42Z"
     },
     "lesson_planner": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T06:44:42Z"
     },
     "scriptwriter": {
-      "status": "never",
-      "at": null
+      "status": "failed",
+      "at": "2026-12-05T07:17:22Z"
     },
     "hook_specialist": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T07:01:06Z"
     },
     "art_director": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T07:07:06Z"
     },
     "video_producer": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T07:08:36Z"
     },
     "video_qa": {
-      "status": "never",
-      "at": null
+      "status": "ok",
+      "at": "2026-12-05T07:14:03Z"
     },
     "publisher": {
       "status": "failed",

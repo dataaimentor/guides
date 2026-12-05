@@ -1,0 +1,299 @@
+{
+  "agent": "art_director",
+  "runs": 7,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:06:12Z",
+      "finished": "2026-12-05T07:07:06Z",
+      "seconds": 53.53,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Data streams into a landing zone | cards / archivo / slide / grid / dark h5"
+      ],
+      "decisions": {
+        "concept": "Data streams into a landing zone",
+        "brief": "Use dark base with teal accent hue 158. Background grid of subtle lines. Cover shows large badge #01 top‑left, title “From Sources to Landing Zone” centered in large serif Archivo with one *italic* word, soft blob behind. Voice says “sources” triggers a floating source‑icon card sliding in from left. Flow scene draws thin arrow line; badge remains static. Code scene reveals code window, highlighted line appears as spoken. Terminal scene types command line keystroke by keystroke. Compare scene flips two cards showing before/after, red X over old version. Replace scene swaps old tile for new with a swipe motion. Recap fades in badge #02 and call‑to‑action text, ending calm. Captions reveal 2‑4 words synced to voice, logo top‑right.",
+        "design": {
+          "layout": "cards",
+          "background": "grid",
+          "font_pair": "archivo",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h5",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#0d211a",
+            "ink": "#f6f9f8",
+            "accent": "#f476a4"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:01:06Z",
+      "finished": "2026-12-05T07:01:22Z",
+      "seconds": 16.0,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Ingestion from Sources to Landing Zone | cards / archivo / slide / mesh / dark h5"
+      ],
+      "decisions": {
+        "concept": "Ingestion from Sources to Landing Zone",
+        "brief": "Cover: bold numbered badge #01 in yellow highlighter on a floating card, large serif headline “Ingestion: Sources to Landing Zone” centered, soft dark‑blue blob behind, logo top‑right. Title scene: headline slides in from left, accent word *pipeline* italicized, mesh background dark teal. Points: each bullet appears as a thick outlined tile, one tile at a time, voice names the tile, badge slides up. Replace scenes: old icon fades, red X draws, new icon slides in, badge updates to #02 and #03. Code: terminal window drops from top, line of Python highlights, cursor types. Terminal: command line types “spark-submit …”, output scrolls. Flow: arrow chain animates left‑to‑right, each node lights as spoken. Recap: final card fades in, “Next: Transform” text, logo pulses.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h5",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d211a",
+            "ink": "#f6f9f8",
+            "accent": "#f476a4"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-05T06:55:38Z",
+      "finished": "2026-12-05T06:56:26Z",
+      "seconds": 48.4,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "From raw logs to dashboards | serif / editorial / slide / solid / vivid h2"
+      ],
+      "decisions": {
+        "concept": "From raw logs to dashboards",
+        "brief": "Use a solid background with soft colour blobs behind a centered serif headline. The cover shows the headline \"From raw logs to dashboards\" in large serif, *italic accent* on \"dashboards\", with a numbered badge #01 in the top-right corner. A subtle slide transition brings each scene. In replace scenes, a red X crosses the old element while a green check appears on the new element; the badge increments. In code scene, a code window slides in, the cursor types the highlighted line. In terminal scene, a terminal window appears and scrolls the command output. In flow scene, a simple arrow diagram draws from left to right. Recap shows badge #04 and a call-to-follow text. Motion stays calm, logo in top-right.",
+        "design": {
+          "layout": "serif",
+          "background": "solid",
+          "font_pair": "editorial",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h2",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#566010",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:52:31Z",
+      "finished": "2026-12-05T06:52:49Z",
+      "seconds": 17.85,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Data pipelines meet ops flow | terminal / wide / slide / blobs / light h11"
+      ],
+      "decisions": {
+        "concept": "Data pipelines meet ops flow",
+        "brief": "Use a pastel palette centered on hue 338 with a complementary accent at 158°. The cover uses the centered personality: large serif headline “Data pipelines meet ops flow” with a *italic accent* word, a #01 badge top‑right, and blob shapes behind. Each replace scene follows the sticker style: bold black tiles slide in, the old term is crossed out in red, the new term appears with ==yellow highlighter== and the badge number increments. The flow scene shows a thin line diagram inside a terminal window, animated point‑to‑point as the voice speaks. The compare scene splits the screen, left side dimmed old, right side new, using a slide transition. The recap returns to the centered serif layout, showing the next lesson title. Captions reveal 2‑4 words in sync, motion stays calm.",
+        "design": {
+          "layout": "terminal",
+          "background": "blobs",
+          "font_pair": "wide",
+          "transition": "slide",
+          "caption_style": "block",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebf0",
+            "ink": "#250e16",
+            "accent": "#09714b"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:51:07Z",
+      "finished": "2026-12-05T06:51:13Z",
+      "seconds": 5.83,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Blueprint of the Data Engineer | centered / classic / slide / blobs / dark h8"
+      ],
+      "decisions": {
+        "concept": "Blueprint of the Data Engineer",
+        "brief": "Dark premium palette anchored at hue 248 with deep navy background of soft blobs. Centered layout, classic serif headlines; first scene (cover) shows a large badge #01 in the upper‑right, bold serif title \"Blueprint of the Data Engineer\" with one *italic accent* word, a subtle diagonal accent band behind it. Each replace scene drops a numbered badge from the right as the voice names the new role element; the badge lands, then the text slides up, stays centered, then fades. Flow scene (scene 6) uses a wide horizontal timeline; increase text size, use white on semi‑transparent dark overlay for 100 % OCR contrast, animate the line drawing before labels appear. Final recap shows badge #07, concise call‑to‑action, logo top‑right, slow fade to dark.",
+        "design": {
+          "layout": "centered",
+          "background": "blobs",
+          "font_pair": "classic",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0f0d21",
+            "ink": "#f6f6f9",
+            "accent": "#dbf04c"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:47:50Z",
+      "finished": "2026-12-05T06:48:35Z",
+      "seconds": 44.49,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Data pipelines meet production | terminal / wide / slide / mesh / light h11"
+      ],
+      "decisions": {
+        "concept": "Data pipelines meet production",
+        "brief": "Cover: large serif headline \"Data pipelines meet production\" centered, badge #01 in top‑left, red X over faded spreadsheet icon, mesh background light pink. Animation: headline fades, badge slides left, X draws as voice names. Flow: thin horizontal flow bar across width, first node highlighted, arrow moves with voice. Replace scene 1: old data lake tile appears, red X draws, badge #02 slides in, new lake tile slides up. Replace scene 2: similar sequence with badge #03. Compare: side‑by‑side cards, left old, right new, badge #04 appears. Code: code window expands, key line highlights on spoken word. Terminal: cursor types command, highlight follows. Recap: badge #05 fades, headline \"Next: Deploy pipelines\" appears, logo settles top‑right.",
+        "design": {
+          "layout": "terminal",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebf0",
+            "ink": "#250e16",
+            "accent": "#09714b"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:46:21Z",
+      "finished": "2026-12-05T06:47:58Z",
+      "seconds": 96.79,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Defining the Data Engineer Role | centered / classic / slide / dots / dark h8"
+      ],
+      "decisions": {
+        "concept": "Defining the Data Engineer Role",
+        "brief": "The reel uses a centered layout with classic serif headlines and a dark palette. The cover shows a bold headline “Defining the Data Engineer Role” in large type, a numbered badge #01, and a simple background dot grid. The first flow frame places a single headline and a short tagline; the voice names the headline and a highlighted keyword moves into view. Each replace scene shows a list item sliding in with a red X over the previous item and a numbered badge; the new item appears with a highlight. The compare scene swaps a naive list for a production diagram, highlighting the difference. The final flow frame recaps the next lesson, ending with a calm, inviting tone.",
+        "design": {
+          "layout": "centered",
+          "background": "dots",
+          "font_pair": "classic",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0f0d21",
+            "ink": "#f6f6f9",
+            "accent": "#f0b44c"
+          },
+          "variety_changes": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    }
+  ],
+  "last": {
+    "subject": "Ingestion: From Sources to Landing Zone",
+    "status": "ok",
+    "started": "2026-12-05T07:06:12Z",
+    "finished": "2026-12-05T07:07:06Z",
+    "seconds": 53.53,
+    "run_id": "47490397670",
+    "error": null,
+    "log": [
+      "Data streams into a landing zone | cards / archivo / slide / grid / dark h5"
+    ],
+    "decisions": {
+      "concept": "Data streams into a landing zone",
+      "brief": "Use dark base with teal accent hue 158. Background grid of subtle lines. Cover shows large badge #01 top‑left, title “From Sources to Landing Zone” centered in large serif Archivo with one *italic* word, soft blob behind. Voice says “sources” triggers a floating source‑icon card sliding in from left. Flow scene draws thin arrow line; badge remains static. Code scene reveals code window, highlighted line appears as spoken. Terminal scene types command line keystroke by keystroke. Compare scene flips two cards showing before/after, red X over old version. Replace scene swaps old tile for new with a swipe motion. Recap fades in badge #02 and call‑to‑action text, ending calm. Captions reveal 2‑4 words synced to voice, logo top‑right.",
+      "design": {
+        "layout": "cards",
+        "background": "grid",
+        "font_pair": "archivo",
+        "transition": "slide",
+        "caption_style": "reveal",
+        "hue_family": "h5",
+        "mood": "dark",
+        "motion": "medium",
+        "palette": {
+          "bg": "#0d211a",
+          "ink": "#f6f9f8",
+          "accent": "#f476a4"
+        },
+        "variety_changes": []
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 0
+  },
+  "name": "Art Director",
+  "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
+  "color": "#1fa3a3",
+  "updated": "2026-12-05T07:17:42Z"
+}

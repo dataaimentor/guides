@@ -1,0 +1,14 @@
+[
+  {
+    "spoken": "Teams that automate ingestion cut pipeline latency by 3× and save $50k yearly.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--01"
+  },
+  {
+    "spoken": "Reading directly from S3 is three times faster than moving files locally.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03"
+  }
+]

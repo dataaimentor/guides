@@ -1,0 +1,255 @@
+{
+  "agent": "video_producer",
+  "runs": 7,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:07:06Z",
+      "finished": "2026-12-05T07:08:36Z",
+      "seconds": 89.77,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 55.49s, 1332 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.49,
+          "frames": 1332,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:01:23Z",
+      "finished": "2026-12-05T07:02:56Z",
+      "seconds": 93.37,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 57.32s, 1376 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 57.32,
+          "frames": 1376,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-05T06:56:26Z",
+      "finished": "2026-12-05T06:57:25Z",
+      "seconds": 59.1,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 50.18s, 1204 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.18,
+          "frames": 1204,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:52:49Z",
+      "finished": "2026-12-05T06:53:49Z",
+      "seconds": 60.37,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 55.42s, 1330 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.42,
+          "frames": 1330,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:51:13Z",
+      "finished": "2026-12-05T06:52:35Z",
+      "seconds": 81.8,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 51.26s, 1230 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 51.26,
+          "frames": 1230,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:48:35Z",
+      "finished": "2026-12-05T06:50:03Z",
+      "seconds": 87.85,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 80.45s, 1931 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 80.45,
+          "frames": 1931,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.96,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:47:58Z",
+      "finished": "2026-12-05T06:49:37Z",
+      "seconds": 99.62,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "rendered 61.25s, 1470 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.25,
+          "frames": 1470,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    }
+  ],
+  "last": {
+    "subject": "Ingestion: From Sources to Landing Zone",
+    "status": "ok",
+    "started": "2026-12-05T07:07:06Z",
+    "finished": "2026-12-05T07:08:36Z",
+    "seconds": 89.77,
+    "run_id": "47490397670",
+    "error": null,
+    "log": [
+      "rendered 55.49s, 1332 frames, voice am_michael, text scale 1.00-1.00"
+    ],
+    "decisions": {
+      "render": {
+        "duration_sec": 55.49,
+        "frames": 1332,
+        "voice": "am_michael",
+        "text_scale": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "models": [],
+    "model_failures": 0
+  },
+  "name": "Video Producer",
+  "role": "Renders scenes, Kokoro voice-over and the final MP4",
+  "color": "#9b4dff",
+  "updated": "2026-12-05T07:17:42Z"
+}

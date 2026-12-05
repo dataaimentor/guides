@@ -1,0 +1,62 @@
+{
+  "agent": "lesson_planner",
+  "runs": 2,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "Data Lifecycle",
+      "status": "ok",
+      "started": "2026-12-05T06:44:03Z",
+      "finished": "2026-12-05T06:44:42Z",
+      "seconds": 39.16,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Data Lifecycle: 5 subtopics, 14 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Data Engineering Overview",
+      "status": "ok",
+      "started": "2026-12-05T06:43:58Z",
+      "finished": "2026-12-05T06:44:03Z",
+      "seconds": 4.65,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "Data Engineering Overview: 4 subtopics, 13 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    }
+  ],
+  "last": {
+    "subject": "Data Lifecycle",
+    "status": "ok",
+    "started": "2026-12-05T06:44:03Z",
+    "finished": "2026-12-05T06:44:42Z",
+    "seconds": 39.16,
+    "run_id": "47490397670",
+    "error": null,
+    "log": [
+      "Data Lifecycle: 5 subtopics, 14 lessons"
+    ],
+    "decisions": {},
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 1
+  },
+  "name": "Lesson Planner",
+  "role": "Breaks a topic into subtopics and reel-sized lessons with code, projects and incidents",
+  "color": "#5a3de6",
+  "updated": "2026-12-05T07:17:42Z"
+}

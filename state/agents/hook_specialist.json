@@ -1,0 +1,163 @@
+{
+  "agent": "hook_specialist",
+  "runs": 4,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:00:44Z",
+      "finished": "2026-12-05T07:01:06Z",
+      "seconds": 22.8,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "picked [question] Do you know which step in ingestion drops 30% of your records? | cover question: Which ingestion step drops ==30%== of records? (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "Which ingestion step drops ==30%== of records?",
+          "sticker": "Find the culprit"
+        },
+        "hook": {
+          "spoken": "Do you know which step in ingestion drops 30% of your records?",
+          "pattern": "question",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-05T06:55:15Z",
+      "finished": "2026-12-05T06:55:37Z",
+      "seconds": 22.56,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "picked [number] Reading directly from S3 is three times faster than moving files locally. | cover number: Read from S3 ==3x== faster than copying (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Read from S3 ==3x== faster than copying",
+          "sticker": "Speed matters",
+          "big": "3x"
+        },
+        "hook": {
+          "spoken": "Reading directly from S3 is three times faster than moving files locally.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:47:22Z",
+      "finished": "2026-12-05T06:47:50Z",
+      "seconds": 27.69,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Saving raw CSVs every hour makes your models break when data changes at 2 AM. | cover warning: Saving raw CSVs each hour ==breaks== models (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Saving raw CSVs each hour ==breaks== models",
+          "sticker": "2 AM crash risk"
+        },
+        "hook": {
+          "spoken": "Saving raw CSVs every hour makes your models break when data changes at 2 AM.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:45:56Z",
+      "finished": "2026-12-05T06:46:21Z",
+      "seconds": 24.86,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "picked [number] Teams that automate ingestion cut pipeline latency by 3× and save $50k yearly. | cover number: Automation cuts latency ==3×== and saves $50k (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Automation cuts latency ==3×== and saves $50k",
+          "sticker": "Real savings",
+          "big": "3x"
+        },
+        "hook": {
+          "spoken": "Teams that automate ingestion cut pipeline latency by 3× and save $50k yearly.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    }
+  ],
+  "last": {
+    "subject": "Ingestion: From Sources to Landing Zone",
+    "status": "ok",
+    "started": "2026-12-05T07:00:44Z",
+    "finished": "2026-12-05T07:01:06Z",
+    "seconds": 22.8,
+    "run_id": "47490397670",
+    "error": null,
+    "log": [
+      "picked [question] Do you know which step in ingestion drops 30% of your records? | cover question: Which ingestion step drops ==30%== of records? (score 9.0, similarity 0.00)"
+    ],
+    "decisions": {
+      "cover": {
+        "style": "question",
+        "title": "Which ingestion step drops ==30%== of records?",
+        "sticker": "Find the culprit"
+      },
+      "hook": {
+        "spoken": "Do you know which step in ingestion drops 30% of your records?",
+        "pattern": "question",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 0
+  },
+  "name": "Hook Specialist",
+  "role": "Writes and scores opening hooks for the first three seconds",
+  "color": "#f08a24",
+  "updated": "2026-12-05T07:17:42Z"
+}

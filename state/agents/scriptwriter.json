@@ -1,0 +1,204 @@
+{
+  "agent": "scriptwriter",
+  "runs": 9,
+  "failures": 2,
+  "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "failed",
+      "started": "2026-12-05T07:14:03Z",
+      "finished": "2026-12-05T07:17:22Z",
+      "seconds": 198.44,
+      "run_id": "47490397670",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: python in code scene does not parse: expected an indented block after 'for' statement on line 5 (<unknown>, line 6) | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | deepseek/deepseek-v3-0324: github/deepseek/deepseek-v3-0324: LLMError: non-JSON reply from models.github.ai: 'OK\\r\\n' | meta/llama-3.3-70b-instruct: github/meta/llama-3.3-70b-instruct: LLMError: non-JSON reply from models.github.ai: 'OK\\r\\n'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 8
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T07:04:29Z",
+      "finished": "2026-12-05T07:06:12Z",
+      "seconds": 103.25,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[build_it / badge] 6 scenes, 114 words: flow > code > terminal > compare > replace > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "build_it",
+          "device": "badge"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T06:59:42Z",
+      "finished": "2026-12-05T07:00:43Z",
+      "seconds": 61.66,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[build it / replace] 7 scenes, 116 words: points > replace > code > terminal > replace > flow > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 4
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "failed",
+      "started": "2026-12-05T06:55:09Z",
+      "finished": "2026-12-05T06:58:33Z",
+      "seconds": 203.97,
+      "run_id": "47490397670",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 3249, Requested 5544. Please try again in 5.9475s. Need more tokens? Upgrade to Dev Tier today at https://con | openai/gpt-oss-20b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 314 (char 313)); it began '{\"format\":\"replace\",\"device\":\"#01\",\"#scenes\":[{\"type\":\"replace\",\"narration\":\"First, stop",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-05T06:54:59Z",
+      "finished": "2026-12-05T06:55:15Z",
+      "seconds": 16.05,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[Build it / replace] 7 scenes, 99 words: replace > code > terminal > replace > flow > replace > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:51:26Z",
+      "finished": "2026-12-05T06:52:31Z",
+      "seconds": 65.29,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[replace / replace] 6 scenes, 100 words: replace > replace > flow > compare > replace > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:51:00Z",
+      "finished": "2026-12-05T06:51:07Z",
+      "seconds": 6.97,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[replace / badge] 6 scenes, 95 words: replace > replace > replace > flow > compare > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "badge"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T06:45:49Z",
+      "finished": "2026-12-05T06:45:56Z",
+      "seconds": 6.35,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[replace / swap list] 7 scenes, 100 words: flow > replace > replace > replace > compare > flow > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T06:45:49Z",
+      "finished": "2026-12-05T06:47:22Z",
+      "seconds": 93.37,
+      "run_id": "47490397670",
+      "error": null,
+      "log": [
+        "[replace / badge swap] 7 scenes, 151 words: flow > replace > replace > compare > code > terminal > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "badge swap"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 2
+    }
+  ],
+  "last": {
+    "subject": "Ingestion: From Sources to Landing Zone",
+    "status": "failed",
+    "started": "2026-12-05T07:14:03Z",
+    "finished": "2026-12-05T07:17:22Z",
+    "seconds": 198.44,
+    "run_id": "47490397670",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: python in code scene does not parse: expected an indented block after 'for' statement on line 5 (<unknown>, line 6) | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | deepseek/deepseek-v3-0324: github/deepseek/deepseek-v3-0324: LLMError: non-JSON reply from models.github.ai: 'OK\\r\\n' | meta/llama-3.3-70b-instruct: github/meta/llama-3.3-70b-instruct: LLMError: non-JSON reply from models.github.ai: 'OK\\r\\n'",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 8
+  },
+  "name": "Scriptwriter",
+  "role": "Writes the narration and on-screen text for one lesson",
+  "color": "#d62f8a",
+  "updated": "2026-12-05T07:17:42Z"
+}

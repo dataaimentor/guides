@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03",
+  "title": "Typical Day: End‑to‑End Pipeline",
+  "domain": "data-engineering",
+  "run_id": "47490397670",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--03",
+  "sha256": "22163b287106e3ab98b4e421dbe17f26929af3b73084f3524da586e7f91ceaf6",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 3",
+  "hook": {
+    "spoken": "Reading directly from S3 is three times faster than moving files locally.",
+    "pattern": "number",
+    "score": 9.0,
+    "why": "Uses a real, defensible speed multiplier.",
+    "cover_style": "number",
+    "cover_title": "Read from S3 3x faster than copying"
+  },
+  "caption_preview": "Read from S3 3x faster than copying\n\nWhen pipelines shuffle files between servers, latency and cost rise. By reading directly from S3 and writing partitioned Pa",
+  "created": "2026-12-05T06:58:49Z"
+}
