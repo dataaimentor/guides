@@ -1,8 +1,439 @@
 {
   "agent": "video_qa",
-  "runs": 7,
+  "runs": 12,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T08:12:59Z",
+      "finished": "2026-12-05T08:14:27Z",
+      "seconds": 88.83,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Stop\", \"rect\": [59, 578, 250, 697]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T08:06:21Z",
+      "finished": "2026-12-05T08:07:43Z",
+      "seconds": 81.84,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 1 · Data Engineering Overview\", \"px\": 30}]; ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.46}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T08:05:14Z",
+      "finished": "2026-12-05T08:06:36Z",
+      "seconds": 82.44,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Test your speed\", \"rect\": [62, 1109, 438, 1215]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T08:01:49Z",
+      "finished": "2026-12-05T08:03:13Z",
+      "seconds": 83.49,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Test your speed\", \"rect\": [62, 1109, 438, 1215]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T08:01:20Z",
+      "finished": "2026-12-05T08:04:42Z",
+      "seconds": 202.17,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 1 · Data Engineering Overview\", \"px\": 30}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -609,13 +1040,13 @@
   "last": {
     "subject": "Ingestion: From Sources to Landing Zone",
     "status": "ok",
-    "started": "2026-12-05T07:08:36Z",
-    "finished": "2026-12-05T07:14:03Z",
-    "seconds": 327.49,
-    "run_id": "47490397670",
+    "started": "2026-12-05T08:12:59Z",
+    "finished": "2026-12-05T08:14:27Z",
+    "seconds": 88.83,
+    "run_id": "47496587904",
     "error": null,
     "log": [
-      "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Find the culprit\", \"rect\": [62, 1157, 452, 1264]}]"
+      "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Stop\", \"rect\": [59, 578, 250, 697]}]"
     ],
     "decisions": {
       "qa": {
@@ -695,5 +1126,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2026-12-05T08:15:53Z"
 }

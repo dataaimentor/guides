@@ -1,8 +1,161 @@
 {
   "agent": "video_producer",
-  "runs": 7,
+  "runs": 12,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T08:11:18Z",
+      "finished": "2026-12-05T08:12:58Z",
+      "seconds": 100.59,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "rendered 53.08s, 1274 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 53.08,
+          "frames": 1274,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T08:04:52Z",
+      "finished": "2026-12-05T08:06:21Z",
+      "seconds": 89.77,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "rendered 55.38s, 1329 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.38,
+          "frames": 1329,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T08:03:53Z",
+      "finished": "2026-12-05T08:05:14Z",
+      "seconds": 80.94,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "rendered 48.81s, 1171 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 48.81,
+          "frames": 1171,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T08:00:22Z",
+      "finished": "2026-12-05T08:01:49Z",
+      "seconds": 87.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "rendered 50.43s, 1210 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.43,
+          "frames": 1210,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.96,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T07:59:55Z",
+      "finished": "2026-12-05T08:01:20Z",
+      "seconds": 85.32,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "rendered 50.5s, 1212 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.5,
+          "frames": 1212,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -221,20 +374,21 @@
   "last": {
     "subject": "Ingestion: From Sources to Landing Zone",
     "status": "ok",
-    "started": "2026-12-05T07:07:06Z",
-    "finished": "2026-12-05T07:08:36Z",
-    "seconds": 89.77,
-    "run_id": "47490397670",
+    "started": "2026-12-05T08:11:18Z",
+    "finished": "2026-12-05T08:12:58Z",
+    "seconds": 100.59,
+    "run_id": "47496587904",
     "error": null,
     "log": [
-      "rendered 55.49s, 1332 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 53.08s, 1274 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 55.49,
-        "frames": 1332,
+        "duration_sec": 53.08,
+        "frames": 1274,
         "voice": "am_michael",
         "text_scale": [
+          1,
           1,
           1,
           1,
@@ -251,5 +405,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2026-12-05T08:15:53Z"
 }

@@ -1,14 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "47490397670",
-  "finished": "2026-12-05T07:17:42Z",
-  "approved": [
-    "Defining the Data Engineer Role",
-    "Typical Day: End‑to‑End Pipeline"
-  ],
+  "run_id": "47496587904",
+  "finished": "2026-12-05T08:15:53Z",
+  "approved": [],
   "failed": [
+    "Defining the Data Engineer Role",
     "Bridging Data Science and Operations",
+    "data-engineering--m01-t01-data-engineering-overview--03",
     "Ingestion: From Sources to Landing Zone"
   ],
-  "events": 45
+  "events": 35
 }

@@ -1,8 +1,391 @@
 {
   "agent": "art_director",
-  "runs": 7,
+  "runs": 12,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T08:10:44Z",
+      "finished": "2026-12-05T08:11:17Z",
+      "seconds": 32.98,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "Pipeline to Landing Zone | split / bebas / push / grid / vivid h4 | adjusted: base_hue moved to 123 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek, modern data centre with rows of server racks glowing blue, a large window overlooking a city skyline, and ambient white LED strip lighting.",
+        "scene_plan": [
+          {
+            "art": "A stylized city skyline at dusk with a glowing data pipeline arching into a blue lake, surrounded by floating nodes and a subtle grid pattern.",
+            "mascot": "big"
+          },
+          {
+            "art": "A minimalist schematic of a data source emitting packets that funnel through a conveyor belt into a secure landing zone, highlighted with a red X over the source.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A split view showing a cluttered legacy dashboard on the left and a clean, color-coded landing zone interface on the right, with a large arrow swapping the two.",
+            "mascot": "none"
+          },
+          {
+            "art": "A side-by-side comparison of a raw CSV file on the left and an ingested, partitioned dataset on the right, with a bright transition highlight.",
+            "mascot": "none"
+          },
+          {
+            "art": "An animated flow diagram of data moving from source, through transformation nodes, to the landing zone, with step labels and a progress bar ticking.",
+            "mascot": "none"
+          },
+          {
+            "art": "A clean dashboard screenshot of the landing zone, with a highlighted success icon, framed by the channel's logo in the corner.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Pipeline to Landing Zone",
+        "brief": "Cover: a bold headline on a city skyline with a glowing pipeline. Points: a schematic of source packets funneling into a landing zone, the voice names each element. Code: a clean code window, the highlighted line appears as the line is spoken. Terminal: a terminal view with commands typed in sync. Replace: first replace shows a legacy dashboard replaced by a clean landing zone interface; the arrow swaps as the voice explains. Second replace swaps raw CSV with partitioned data; the highlight appears. Flow: an animated data flow diagram, each step animates with the narration. Recap: a dashboard with a success icon, the final frame feels accomplished.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "bebas",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#116916",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 123 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T08:04:48Z",
+      "finished": "2026-12-05T08:04:52Z",
+      "seconds": 3.65,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "The Data Engineer Blueprint | sticker / archivo / zoom / grid / vivid h4",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek, dimly lit data hub with teal server racks, glass walls showing a city skyline at dusk.",
+        "scene_plan": [
+          {
+            "art": "A wide‑angle view down the central aisle of the hub, rows of glowing teal servers recede into depth, soft ambient ceiling light fills the upper half for text.",
+            "mascot": "big"
+          },
+          {
+            "art": "Close‑up of a glass tabletop with a coffee mug, notebook, and a holographic list of pipeline steps, server glow in background.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Split view: left tangled cable maze, right tidy labeled pipeline diagram, soft backlight outlines both halves.",
+            "mascot": "none"
+          },
+          {
+            "art": "Chaotic spreadsheet screen fading into a sleek dashboard of colored blocks, a bold red X crosses the old view.",
+            "mascot": "none"
+          },
+          {
+            "art": "Top‑down projection of a flowchart onto a glass wall, neon line animates arrows, data nodes pulse rhythmically.",
+            "mascot": "none"
+          },
+          {
+            "art": "Side‑by‑side screens: left monolithic ETL script, right modular orchestrator UI, divided by a thick vertical line.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "The Data Engineer Blueprint",
+        "brief": "Use a vivid, neo‑brutalist sticker layout with heavy black sans, thick outlined tiles and ==yellow highlighter== accents on a teal‑green hue (base 146). Background is a subtle grid pattern. Cover shows the title in large 48‑px type centered over a calm upper half of a data‑hub aisle; the numbered badge #01 slides in from the left as the voice says “Data Engineer”. Points scene places a floating tile with a single bullet; the bullet text fades in as spoken. Each replace scene swaps an old‑style visual with a new one, the red X animates out and the badge updates. Flow scene draws a neon line moving through a glass wall diagram. Compare scene splits the screen, left‑old right‑new, with a sliding divider. Recap returns to the hub with sunrise lighting, the badge fades to #07 and a call‑to‑action appears. Motion is punchy, transitions zoom, captions reveal 2‑4 words, logo sits top‑right.",
+        "design": {
+          "layout": "sticker",
+          "background": "grid",
+          "font_pair": "archivo",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#116937",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T08:03:39Z",
+      "finished": "2026-12-05T08:03:53Z",
+      "seconds": 13.78,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "Data pipelines meet production | cards / poster / zoom / grid / dark h10 | adjusted: base_hue moved to 303 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A dim data‑ops control room at night, rows of lit server racks casting a blue glow, with a large wall‑mounted digital map of data flows.",
+        "scene_plan": [
+          {
+            "art": "A sleek control room wall filled with muted blue panels, a glowing server rack on the left, space above for a bold title card, soft ambient light filtering from overhead vents.",
+            "mascot": "big"
+          },
+          {
+            "art": "Close‑up of a conveyor‑belt metaphor: wooden crates labeled \"raw data\" moving toward a robotic arm labeled \"ETL\", background shows faint server silhouettes.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A stylized flowchart painted on a frosted glass surface, arrows shifting from a notebook icon to a gear icon, light highlights the new production node.",
+            "mascot": "none"
+          },
+          {
+            "art": "A large digital clock counting down, overlaid with a data lake icon turning into a streaming pipeline, ambient red LEDs pulse in rhythm.",
+            "mascot": "none"
+          },
+          {
+            "art": "A pair of stacked containers, one labeled \"dev\", the other \"prod\", with a bridge forming between them, subtle spotlight on the bridge as it appears.",
+            "mascot": "none"
+          },
+          {
+            "art": "A clean white board with a single large handwritten note \"Next: Monitoring & Alerting\", a tiny logo sits in the corner, soft vignette around the edges.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Data pipelines meet production",
+        "brief": "Use a dark, blue‑tinted palette centered on hue 236 with soft neon accents. The cover shows a bold poster‑style headline on a floating card, a large numbered badge #01 in the top‑right, and a high‑contrast yellow underline under the key word. Each replace scene drops a new card from the side as the voice names the swap, the badge increments, and a subtle zoom‑in highlights the active line. The eye first lands on the badge, then on the swapped text, with the mascot peeking in the corner on the second card only. End with a recap card that fades in, showing the next lesson title and a small logo in the top‑right corner.",
+        "design": {
+          "layout": "cards",
+          "background": "grid",
+          "font_pair": "poster",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h10",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#210d20",
+            "ink": "#f9f6f9",
+            "accent": "#4cf054"
+          },
+          "variety_changes": [
+            "base_hue moved to 303 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T07:59:59Z",
+      "finished": "2026-12-05T08:00:22Z",
+      "seconds": 22.62,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "Data pipelines meet production flow | cards / poster / zoom / mesh / dark h10 | adjusted: base_hue moved to 303 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a dim data centre at night, rows of humming servers glow teal, a large glass wall reveals a city skyline",
+        "scene_plan": [
+          {
+            "art": "a sleek data centre hallway, low ceiling, brushed steel panels, soft teal light spilling from server racks, perspective toward a distant control console",
+            "mascot": "big"
+          },
+          {
+            "art": "a floating white board tilted in the centre, scattered icons of databases, queues, and notebooks hover, subtle shadows give depth",
+            "mascot": "corner"
+          },
+          {
+            "art": "a split screen showing a tangled script on the left, clean orchestrated pipeline on the right, red X over the left side, numbered badge #02 in corner",
+            "mascot": "corner"
+          },
+          {
+            "art": "a chaotic spreadsheet on the left, streamlined dashboard on the right, red X over spreadsheet, numbered badge #03 top corner, smooth slide of new view",
+            "mascot": "corner"
+          },
+          {
+            "art": "a 3D arrow chain winding through server racks, each node lit amber, motion path glows as voice traces steps",
+            "mascot": "corner"
+          },
+          {
+            "art": "two side-by-side panels, left shows batch cron job, right shows event-driven orchestrator, contrast highlighted by thin vertical divider",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data pipelines meet production flow",
+        "brief": "Use dark cards layout with poster type, base hue 236, accent at 180°. Background mesh, zoom transition, karaoke captions, medium motion, logo top-right. Cover shows large headline on upper half, badge #01 slides in, highlighter underline appears as voice says pipeline. Points scene places a floating board; each bullet label pops when spoken. Replace scenes use the swap list device: numbered badge, red X over old element, new element slides up, badge increments. Flow scene draws a glowing arrow chain that follows voice direction. Compare scene splits screen, left-right contrast highlighted by vertical line. Code scene presents clean terminal with highlighted line. Scenario scene shows realistic terminal window reacting to command. Recap scene displays final card with badge #09 and call-to-follow.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "poster",
+          "transition": "zoom",
+          "caption_style": "karaoke",
+          "hue_family": "h10",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#210d20",
+            "ink": "#f9f6f9",
+            "accent": "#4cf054"
+          },
+          "variety_changes": [
+            "base_hue moved to 303 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T07:58:50Z",
+      "finished": "2026-12-05T07:59:55Z",
+      "seconds": 64.36,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "badge swap for data roles | sticker / archivo / zoom / mesh / vivid h4",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a modern data hub with glass walls, teal server racks glowing, and a city skyline at dusk",
+        "scene_plan": [
+          {
+            "art": "a sleek open data hub, glass floor, teal-lit server rows, city lights beyond, soft ambient glow",
+            "mascot": "big"
+          },
+          {
+            "art": "a wide-angle view of the same hub, focusing on a floating arrow tile hovering over a console, gentle backlight",
+            "mascot": "corner"
+          },
+          {
+            "art": "the hub aisle with an old data pipeline diagram on a screen, a red X overlay, space for a new tile",
+            "mascot": "corner"
+          },
+          {
+            "art": "the same aisle now showing a refreshed pipeline diagram, bright green lines, empty spot where old tile vanished",
+            "mascot": "corner"
+          },
+          {
+            "art": "split view of two workstations side by side, left with cluttered scripts, right with streamlined orchestration board, neutral lighting",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "wide shot of hub overview, badge #04 floating above central console, soft teal background, space for final text",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "badge swap for data roles",
+        "brief": "Use sticker layout with vivid teal base hue 146 and yellow highlighter. Background mesh, zoom transition, punchy motion. Cover shows large numbered badge #01, bold headline in black sans, yellow highlight on key word, mascot big bottom-left. Flow scene places a thick arrow tile moving from left to right, mascot corner bottom-right. Each replace scene swaps an old tile marked with red X for a new tile, badge #02/#03 appears on tile, mascot corner. Compare scene splits screen with before and after tiles, yellow highlight on difference, mascot corner. Code scene displays clean code block, highlighted line, no mascot. Terminal scene shows terminal window typing command, no mascot. Recap shows badge #04, short call to follow, mascot corner.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#116937",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -259,41 +642,84 @@
   "last": {
     "subject": "Ingestion: From Sources to Landing Zone",
     "status": "ok",
-    "started": "2026-12-05T07:06:12Z",
-    "finished": "2026-12-05T07:07:06Z",
-    "seconds": 53.53,
-    "run_id": "47490397670",
+    "started": "2026-12-05T08:10:44Z",
+    "finished": "2026-12-05T08:11:17Z",
+    "seconds": 32.98,
+    "run_id": "47496587904",
     "error": null,
     "log": [
-      "Data streams into a landing zone | cards / archivo / slide / grid / dark h5"
+      "Pipeline to Landing Zone | split / bebas / push / grid / vivid h4 | adjusted: base_hue moved to 123 (away from recent colours)",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "concept": "Data streams into a landing zone",
-      "brief": "Use dark base with teal accent hue 158. Background grid of subtle lines. Cover shows large badge #01 top‑left, title “From Sources to Landing Zone” centered in large serif Archivo with one *italic* word, soft blob behind. Voice says “sources” triggers a floating source‑icon card sliding in from left. Flow scene draws thin arrow line; badge remains static. Code scene reveals code window, highlighted line appears as spoken. Terminal scene types command line keystroke by keystroke. Compare scene flips two cards showing before/after, red X over old version. Replace scene swaps old tile for new with a swipe motion. Recap fades in badge #02 and call‑to‑action text, ending calm. Captions reveal 2‑4 words synced to voice, logo top‑right.",
+      "world": "A sleek, modern data centre with rows of server racks glowing blue, a large window overlooking a city skyline, and ambient white LED strip lighting.",
+      "scene_plan": [
+        {
+          "art": "A stylized city skyline at dusk with a glowing data pipeline arching into a blue lake, surrounded by floating nodes and a subtle grid pattern.",
+          "mascot": "big"
+        },
+        {
+          "art": "A minimalist schematic of a data source emitting packets that funnel through a conveyor belt into a secure landing zone, highlighted with a red X over the source.",
+          "mascot": "corner"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A split view showing a cluttered legacy dashboard on the left and a clean, color-coded landing zone interface on the right, with a large arrow swapping the two.",
+          "mascot": "none"
+        },
+        {
+          "art": "A side-by-side comparison of a raw CSV file on the left and an ingested, partitioned dataset on the right, with a bright transition highlight.",
+          "mascot": "none"
+        },
+        {
+          "art": "An animated flow diagram of data moving from source, through transformation nodes, to the landing zone, with step labels and a progress bar ticking.",
+          "mascot": "none"
+        },
+        {
+          "art": "A clean dashboard screenshot of the landing zone, with a highlighted success icon, framed by the channel's logo in the corner.",
+          "mascot": "none"
+        }
+      ],
+      "concept": "Pipeline to Landing Zone",
+      "brief": "Cover: a bold headline on a city skyline with a glowing pipeline. Points: a schematic of source packets funneling into a landing zone, the voice names each element. Code: a clean code window, the highlighted line appears as the line is spoken. Terminal: a terminal view with commands typed in sync. Replace: first replace shows a legacy dashboard replaced by a clean landing zone interface; the arrow swaps as the voice explains. Second replace swaps raw CSV with partitioned data; the highlight appears. Flow: an animated data flow diagram, each step animates with the narration. Recap: a dashboard with a success icon, the final frame feels accomplished.",
       "design": {
-        "layout": "cards",
+        "layout": "split",
         "background": "grid",
-        "font_pair": "archivo",
-        "transition": "slide",
+        "font_pair": "bebas",
+        "transition": "push",
         "caption_style": "reveal",
-        "hue_family": "h5",
-        "mood": "dark",
+        "hue_family": "h4",
+        "mood": "vivid",
         "motion": "medium",
         "palette": {
-          "bg": "#0d211a",
-          "ink": "#f6f9f8",
-          "accent": "#f476a4"
+          "bg": "#116916",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "base_hue moved to 123 (away from recent colours)"
+        ]
+      },
+      "illustrations": {
+        "made": 0,
+        "planned": 6,
+        "models": []
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2026-12-05T08:15:53Z"
 }

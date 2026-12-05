@@ -1,8 +1,165 @@
 {
   "agent": "supervisor",
-  "runs": 7,
+  "runs": 14,
   "failures": 0,
   "recent": [
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-05T08:14:28Z",
+      "finished": "2026-12-05T08:14:28Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-05T08:07:43Z",
+      "finished": "2026-12-05T08:07:43Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-05T08:06:36Z",
+      "finished": "2026-12-05T08:06:36Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-05T08:04:43Z",
+      "finished": "2026-12-05T08:04:43Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-05T08:03:13Z",
+      "finished": "2026-12-05T08:03:13Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-05T07:57:32Z",
+      "finished": "2026-12-05T07:57:32Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Defining the Data Engineer Role",
+          "Bridging Data Science and Operations",
+          "Typical Day: End‑to‑End Pipeline",
+          "Ingestion: From Sources to Landing Zone"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-05T07:57:32Z",
+      "finished": "2026-12-05T07:57:32Z",
+      "seconds": 0.0,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "revision 2",
       "status": "ok",
@@ -114,69 +271,22 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T06:44:42Z",
-      "finished": "2026-12-05T06:44:42Z",
-      "seconds": 0.01,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Defining the Data Engineer Role",
-          "Bridging Data Science and Operations",
-          "Typical Day: End‑to‑End Pipeline",
-          "Ingestion: From Sources to Landing Zone"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T06:43:51Z",
-      "finished": "2026-12-05T06:43:51Z",
-      "seconds": 0.0,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "revision 2",
+    "subject": "revision 1",
     "status": "ok",
-    "started": "2026-12-05T07:14:03Z",
-    "finished": "2026-12-05T07:14:03Z",
+    "started": "2026-12-05T08:14:28Z",
+    "finished": "2026-12-05T08:14:28Z",
     "seconds": 0.0,
-    "run_id": "47490397670",
+    "run_id": "47496587904",
     "error": null,
     "log": [
       "QA rejected (text); routing feedback"
     ],
     "decisions": {
       "revision": {
-        "attempt": 2,
+        "attempt": 1,
         "categories": [
           "text"
         ]
@@ -188,5 +298,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2026-12-05T08:15:53Z"
 }

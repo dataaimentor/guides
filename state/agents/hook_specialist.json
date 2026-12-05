@@ -1,8 +1,101 @@
 {
   "agent": "hook_specialist",
-  "runs": 4,
+  "runs": 7,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-05T08:10:40Z",
+      "finished": "2026-12-05T08:10:44Z",
+      "seconds": 4.51,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that. | cover negative: Your batch pulls ==crash== at 2 AM (score 9.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "negative",
+          "title": "Your batch pulls ==crash== at 2 AM",
+          "sticker": "Avoid 2‑am crashes",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-05T07:59:32Z",
+      "finished": "2026-12-05T07:59:59Z",
+      "seconds": 27.79,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "picked [challenge] Script or pipeline? Which builds versioned Parquet fastest? | cover versus: Script vs Pipeline? Build Parquet ==fastest==? (score 9.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Script vs Pipeline? Build Parquet ==fastest==?",
+          "sticker": "Test your speed",
+          "a": "Script",
+          "b": "Pipeline"
+        },
+        "hook": {
+          "spoken": "Script or pipeline? Which builds versioned Parquet fastest?",
+          "pattern": "challenge",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-05T07:58:44Z",
+      "finished": "2026-12-05T07:58:50Z",
+      "seconds": 6.53,
+      "run_id": "47496587904",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Skipping the checkpoint in your pipeline makes it crash at 2 AM, costing you hours of debugging. | cover warning: Missing checkpoint ==crashes== your ETL at 2 AM (score 8.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Missing checkpoint ==crashes== your ETL at 2 AM",
+          "sticker": "Late‑night failures"
+        },
+        "hook": {
+          "spoken": "Skipping the checkpoint in your pipeline makes it crash at 2 AM, costing you hours of debugging.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Ingestion: From Sources to Landing Zone",
       "status": "ok",
@@ -129,35 +222,36 @@
   "last": {
     "subject": "Ingestion: From Sources to Landing Zone",
     "status": "ok",
-    "started": "2026-12-05T07:00:44Z",
-    "finished": "2026-12-05T07:01:06Z",
-    "seconds": 22.8,
-    "run_id": "47490397670",
+    "started": "2026-12-05T08:10:40Z",
+    "finished": "2026-12-05T08:10:44Z",
+    "seconds": 4.51,
+    "run_id": "47496587904",
     "error": null,
     "log": [
-      "picked [question] Do you know which step in ingestion drops 30% of your records? | cover question: Which ingestion step drops ==30%== of records? (score 9.0, similarity 0.00)"
+      "picked [costly_mistake] I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that. | cover negative: Your batch pulls ==crash== at 2 AM (score 9.0, similarity 0.04)"
     ],
     "decisions": {
       "cover": {
-        "style": "question",
-        "title": "Which ingestion step drops ==30%== of records?",
-        "sticker": "Find the culprit"
+        "style": "negative",
+        "title": "Your batch pulls ==crash== at 2 AM",
+        "sticker": "Avoid 2‑am crashes",
+        "stamp": "Stop"
       },
       "hook": {
-        "spoken": "Do you know which step in ingestion drops 30% of your records?",
-        "pattern": "question",
+        "spoken": "I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that.",
+        "pattern": "costly_mistake",
         "score": 9.0,
         "adjusted": 9.0,
         "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2026-12-05T08:15:53Z"
 }
