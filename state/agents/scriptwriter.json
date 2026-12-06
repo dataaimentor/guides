@@ -1,8 +1,69 @@
 {
   "agent": "scriptwriter",
-  "runs": 69,
-  "failures": 47,
+  "runs": 73,
+  "failures": 50,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "failed",
+      "started": "2026-12-06T14:47:55Z",
+      "finished": "2026-12-06T14:48:56Z",
+      "seconds": 61.15,
+      "run_id": "47662240313",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198144, Requested 2355. Please try again in 3m35.567999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "failed",
+      "started": "2026-12-06T14:45:39Z",
+      "finished": "2026-12-06T14:46:58Z",
+      "seconds": 78.66,
+      "run_id": "47662240313",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198446, Requested 3073. Please try again in 10m56.208s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: scenes[0] narration over 30 words - split the scene | openai/gpt-oss-20b: scenes[1].old: 18 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 7
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T14:42:37Z",
+      "finished": "2026-12-06T14:43:43Z",
+      "seconds": 65.5,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "[replace / swap list] 6 scenes, 89 words: flow > replace > compare > replace > code > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-06T14:41:59Z",
+      "finished": "2026-12-06T14:44:41Z",
+      "seconds": 161.96,
+      "run_id": "47662240313",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9827, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https | openai/gpt-oss-20b: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | openai/gpt-oss-20b: scenes[0].lines: 3-10 items required | openai/gpt-oss-20b: groq/openai/gpt-oss-",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 8
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -133,111 +194,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "failed",
-      "started": "2026-12-06T09:53:50Z",
-      "finished": "2026-12-06T09:56:10Z",
-      "seconds": 139.22,
-      "run_id": "47634806070",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: scenes[0].kicker: text required | openai/gpt-oss-20b: scenes[0].new: 25 chars, max 16 | openai/gpt-oss-20b: scenes[0].new: 18 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7986, Requested 6080. Please try again in 45.495s. Need more tokens? Upgrade to Dev Tier today at https://cons | meta/llama-3.3-70b-instruct: github/met",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 8
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T09:50:30Z",
-      "finished": "2026-12-06T09:50:37Z",
-      "seconds": 7.48,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "[replace / swap badge] 7 scenes, 96 words: replace > replace > compare > flow > code > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "swap badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T09:46:57Z",
-      "finished": "2026-12-06T09:47:03Z",
-      "seconds": 5.96,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "[replace / swap list] 6 scenes, 98 words: flow > replace > replace > compare > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T09:46:54Z",
-      "finished": "2026-12-06T09:48:16Z",
-      "seconds": 82.51,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "[incident file / replace] 6 scenes, 99 words: scenario > terminal > replace > replace > points > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-    "status": "ok",
-    "started": "2026-12-06T10:12:02Z",
-    "finished": "2026-12-06T10:12:14Z",
-    "seconds": 12.25,
-    "run_id": "47635191022",
-    "error": null,
-    "log": [
-      "[Incident file / replace] 6 scenes, 103 words: scenario > code > terminal > replace > replace > recap"
-    ],
-    "decisions": {
-      "format": {
-        "format": "Incident file",
-        "device": "replace"
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-20b"
-    ],
-    "model_failures": 2
+    "subject": "Object Storage vs Columnar Warehouse",
+    "status": "failed",
+    "started": "2026-12-06T14:47:55Z",
+    "finished": "2026-12-06T14:48:56Z",
+    "seconds": 61.15,
+    "run_id": "47662240313",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198144, Requested 2355. Please try again in 3m35.567999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 4
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }

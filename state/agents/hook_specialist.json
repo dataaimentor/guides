@@ -1,8 +1,38 @@
 {
   "agent": "hook_specialist",
-  "runs": 14,
+  "runs": 15,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T14:43:43Z",
+      "finished": "2026-12-06T14:44:09Z",
+      "seconds": 26.13,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "picked [contrarian] You think batch is cheaper, but streaming can be cheaper with right architecture. | cover question: Batch is ==cheaper==? Think again. (score 7.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "Batch is ==cheaper==? Think again.",
+          "sticker": "Interview favourite"
+        },
+        "hook": {
+          "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
+          "pattern": "contrarian",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -339,71 +369,40 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-05T06:55:15Z",
-      "finished": "2026-12-05T06:55:37Z",
-      "seconds": 22.56,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "picked [number] Reading directly from S3 is three times faster than moving files locally. | cover number: Read from S3 ==3x== faster than copying (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Read from S3 ==3x== faster than copying",
-          "sticker": "Speed matters",
-          "big": "3x"
-        },
-        "hook": {
-          "spoken": "Reading directly from S3 is three times faster than moving files locally.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Real‑time vs Batch Ingestion",
     "status": "ok",
-    "started": "2026-12-06T10:12:15Z",
-    "finished": "2026-12-06T10:12:27Z",
-    "seconds": 12.75,
-    "run_id": "47635191022",
+    "started": "2026-12-06T14:43:43Z",
+    "finished": "2026-12-06T14:44:09Z",
+    "seconds": 26.13,
+    "run_id": "47662240313",
     "error": null,
     "log": [
-      "picked [contrarian] Micro‑batching actually saves bandwidth, contrary to the myth. | cover question: Why does micro‑batching save bandwidth? (score 8.0, similarity 0.00)"
+      "picked [contrarian] You think batch is cheaper, but streaming can be cheaper with right architecture. | cover question: Batch is ==cheaper==? Think again. (score 7.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
         "style": "question",
-        "title": "Why does micro‑batching save bandwidth?",
-        "sticker": "Common myth debunked"
+        "title": "Batch is ==cheaper==? Think again.",
+        "sticker": "Interview favourite"
       },
       "hook": {
-        "spoken": "Micro‑batching actually saves bandwidth, contrary to the myth.",
+        "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
         "pattern": "contrarian",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 5
+        "score": 7.0,
+        "adjusted": 7.0,
+        "candidates": 4
       }
     },
     "models": [
       "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 1
+    "model_failures": 2
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }

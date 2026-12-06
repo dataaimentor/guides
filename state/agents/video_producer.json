@@ -1,8 +1,38 @@
 {
   "agent": "video_producer",
-  "runs": 20,
+  "runs": 21,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T14:44:30Z",
+      "finished": "2026-12-06T14:45:36Z",
+      "seconds": 66.06,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "rendered 48.64s, 1167 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 48.64,
+          "frames": 1167,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Incident Response Playbook",
       "status": "ok",
@@ -334,59 +364,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T08:00:22Z",
-      "finished": "2026-12-05T08:01:49Z",
-      "seconds": 87.0,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "rendered 50.43s, 1210 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.43,
-          "frames": 1210,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.96,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Incident Response Playbook",
+    "subject": "Real‑time vs Batch Ingestion",
     "status": "ok",
-    "started": "2026-12-06T10:06:18Z",
-    "finished": "2026-12-06T10:07:20Z",
-    "seconds": 61.76,
-    "run_id": "47635191022",
+    "started": "2026-12-06T14:44:30Z",
+    "finished": "2026-12-06T14:45:36Z",
+    "seconds": 66.06,
+    "run_id": "47662240313",
     "error": null,
     "log": [
-      "rendered 50.52s, 1212 frames, voice am_michael, text scale 0.96-1.00"
+      "rendered 48.64s, 1167 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 50.52,
-        "frames": 1212,
+        "duration_sec": 48.64,
+        "frames": 1167,
         "voice": "am_michael",
         "text_scale": [
           1,
-          0.96,
           1,
           1,
           1,
@@ -402,5 +399,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }

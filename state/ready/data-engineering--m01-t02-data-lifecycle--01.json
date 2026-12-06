@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--01",
+  "title": "Real‑time vs Batch Ingestion",
+  "domain": "data-engineering",
+  "run_id": "47662240313",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--01",
+  "sha256": "7fbc420eb88469c37cecb29f719fc61da05523cb785d67973bd6504ba70153d8",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 14",
+  "hook": {
+    "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
+    "pattern": "contrarian",
+    "score": 7.0,
+    "why": "Challenges a common belief",
+    "cover_style": "question",
+    "cover_title": "Batch is cheaper? Think again."
+  },
+  "caption_preview": "Batch is cheaper? Think again.\n\nBatch ingestion works well when you can tolerate minutes or hours of delay and want to keep costs low.\nStreaming ingestion deliv",
+  "created": "2026-12-06T14:46:57Z"
+}

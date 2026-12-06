@@ -16,5 +16,11 @@
     "pattern": "costly_mistake",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--13"
+  },
+  {
+    "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
+    "pattern": "contrarian",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--01"
   }
 ]

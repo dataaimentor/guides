@@ -1,8 +1,83 @@
 {
   "agent": "art_director",
-  "runs": 22,
+  "runs": 23,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T14:44:09Z",
+      "finished": "2026-12-06T14:44:30Z",
+      "seconds": 20.83,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "Real‑time vs Batch: Data Flow Showdown | poster / geometric / zoom / grid / dark h6 | adjusted: base_hue moved to 198 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A dim data‑center aisle lit by blinking server LEDs, cables hanging like veins, and a faint city glow through a high window.",
+        "scene_plan": [
+          {
+            "art": "A wide‑angle view of the server aisle, teal lights reflecting on polished floor, space above for a large title panel.",
+            "mascot": "big"
+          },
+          {
+            "art": "A top‑down view of data pipelines, glowing arrows weaving between racks, calm upper half for flow diagram.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Close‑up of a batch job icon fading, red X appearing, numbered badge #02 sliding in, background racks blurred.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Side‑by‑side panels of real‑time spark icons versus batch clock icons, contrast bar in centre, space for compare labels.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Second swap list: old batch icon with red X, new real‑time icon highlighted, badge #03 drops from top.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A clean dark surface with a final badge #07, brief recap text area, subtle glow for call‑to‑action.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Real‑time vs Batch: Data Flow Showdown",
+        "brief": "Use dark base hue 131 with deep teal and muted yellow accents. Poster layout with oversized uppercase type on solid grid background. First frame shows bold numbered badge #01 in top‑right, large title across center, red X overlay on batch icon, mascot big bottom‑left. Each subsequent scene drops a new element as voice speaks: flow arrows slide in, swap list items appear with badge and X, compare bars slide from left, code window fades in, recap badge #07 pops. Motion is punchy, transitions zoom, captions karaoke reveal each word, logo top‑right.",
+        "design": {
+          "layout": "poster",
+          "background": "grid",
+          "font_pair": "geometric",
+          "transition": "zoom",
+          "caption_style": "karaoke",
+          "hue_family": "h6",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#0d1b21",
+            "ink": "#f6f8f9",
+            "accent": "#f26e5a"
+          },
+          "variety_changes": [
+            "base_hue moved to 198 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "failed",
@@ -703,96 +778,85 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T08:04:48Z",
-      "finished": "2026-12-05T08:04:52Z",
-      "seconds": 3.65,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "The Data Engineer Blueprint | sticker / archivo / zoom / grid / vivid h4",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A sleek, dimly lit data hub with teal server racks, glass walls showing a city skyline at dusk.",
-        "scene_plan": [
-          {
-            "art": "A wide‑angle view down the central aisle of the hub, rows of glowing teal servers recede into depth, soft ambient ceiling light fills the upper half for text.",
-            "mascot": "big"
-          },
-          {
-            "art": "Close‑up of a glass tabletop with a coffee mug, notebook, and a holographic list of pipeline steps, server glow in background.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Split view: left tangled cable maze, right tidy labeled pipeline diagram, soft backlight outlines both halves.",
-            "mascot": "none"
-          },
-          {
-            "art": "Chaotic spreadsheet screen fading into a sleek dashboard of colored blocks, a bold red X crosses the old view.",
-            "mascot": "none"
-          },
-          {
-            "art": "Top‑down projection of a flowchart onto a glass wall, neon line animates arrows, data nodes pulse rhythmically.",
-            "mascot": "none"
-          },
-          {
-            "art": "Side‑by‑side screens: left monolithic ETL script, right modular orchestrator UI, divided by a thick vertical line.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "The Data Engineer Blueprint",
-        "brief": "Use a vivid, neo‑brutalist sticker layout with heavy black sans, thick outlined tiles and ==yellow highlighter== accents on a teal‑green hue (base 146). Background is a subtle grid pattern. Cover shows the title in large 48‑px type centered over a calm upper half of a data‑hub aisle; the numbered badge #01 slides in from the left as the voice says “Data Engineer”. Points scene places a floating tile with a single bullet; the bullet text fades in as spoken. Each replace scene swaps an old‑style visual with a new one, the red X animates out and the badge updates. Flow scene draws a neon line moving through a glass wall diagram. Compare scene splits the screen, left‑old right‑new, with a sliding divider. Recap returns to the hub with sunrise lighting, the badge fades to #07 and a call‑to‑action appears. Motion is punchy, transitions zoom, captions reveal 2‑4 words, logo sits top‑right.",
-        "design": {
-          "layout": "sticker",
-          "background": "grid",
-          "font_pair": "archivo",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "vivid",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#116937",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-    "status": "failed",
-    "started": "2026-12-06T10:12:27Z",
-    "finished": "2026-12-06T10:13:28Z",
-    "seconds": 60.38,
-    "run_id": "47635191022",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199955, Requested 2163. Please try again in 15m14.976s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-    "log": [],
-    "decisions": {},
-    "models": [],
-    "model_failures": 4
+    "subject": "Real‑time vs Batch Ingestion",
+    "status": "ok",
+    "started": "2026-12-06T14:44:09Z",
+    "finished": "2026-12-06T14:44:30Z",
+    "seconds": 20.83,
+    "run_id": "47662240313",
+    "error": null,
+    "log": [
+      "Real‑time vs Batch: Data Flow Showdown | poster / geometric / zoom / grid / dark h6 | adjusted: base_hue moved to 198 (away from recent colours)",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+    ],
+    "decisions": {
+      "world": "A dim data‑center aisle lit by blinking server LEDs, cables hanging like veins, and a faint city glow through a high window.",
+      "scene_plan": [
+        {
+          "art": "A wide‑angle view of the server aisle, teal lights reflecting on polished floor, space above for a large title panel.",
+          "mascot": "big"
+        },
+        {
+          "art": "A top‑down view of data pipelines, glowing arrows weaving between racks, calm upper half for flow diagram.",
+          "mascot": "corner"
+        },
+        {
+          "art": "Close‑up of a batch job icon fading, red X appearing, numbered badge #02 sliding in, background racks blurred.",
+          "mascot": "corner"
+        },
+        {
+          "art": "Side‑by‑side panels of real‑time spark icons versus batch clock icons, contrast bar in centre, space for compare labels.",
+          "mascot": "corner"
+        },
+        {
+          "art": "Second swap list: old batch icon with red X, new real‑time icon highlighted, badge #03 drops from top.",
+          "mascot": "corner"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A clean dark surface with a final badge #07, brief recap text area, subtle glow for call‑to‑action.",
+          "mascot": "corner"
+        }
+      ],
+      "concept": "Real‑time vs Batch: Data Flow Showdown",
+      "brief": "Use dark base hue 131 with deep teal and muted yellow accents. Poster layout with oversized uppercase type on solid grid background. First frame shows bold numbered badge #01 in top‑right, large title across center, red X overlay on batch icon, mascot big bottom‑left. Each subsequent scene drops a new element as voice speaks: flow arrows slide in, swap list items appear with badge and X, compare bars slide from left, code window fades in, recap badge #07 pops. Motion is punchy, transitions zoom, captions karaoke reveal each word, logo top‑right.",
+      "design": {
+        "layout": "poster",
+        "background": "grid",
+        "font_pair": "geometric",
+        "transition": "zoom",
+        "caption_style": "karaoke",
+        "hue_family": "h6",
+        "mood": "dark",
+        "motion": "punchy",
+        "palette": {
+          "bg": "#0d1b21",
+          "ink": "#f6f8f9",
+          "accent": "#f26e5a"
+        },
+        "variety_changes": [
+          "base_hue moved to 198 (away from recent colours)"
+        ]
+      },
+      "illustrations": {
+        "made": 0,
+        "planned": 6,
+        "models": []
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }

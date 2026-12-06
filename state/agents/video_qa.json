@@ -1,8 +1,92 @@
 {
   "agent": "video_qa",
-  "runs": 20,
+  "runs": 21,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T14:45:36Z",
+      "finished": "2026-12-06T14:46:57Z",
+      "seconds": 80.94,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "APPROVED - 11/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 11,
+          "total": 12,
+          "failed": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Incident Response Playbook",
       "status": "ok",
@@ -952,101 +1036,15 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T08:01:49Z",
-      "finished": "2026-12-05T08:03:13Z",
-      "seconds": 83.49,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Test your speed\", \"rect\": [62, 1109, 438, 1215]}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Incident Response Playbook",
+    "subject": "Real‑time vs Batch Ingestion",
     "status": "ok",
-    "started": "2026-12-06T10:07:20Z",
-    "finished": "2026-12-06T10:10:39Z",
-    "seconds": 198.93,
-    "run_id": "47635191022",
+    "started": "2026-12-06T14:45:36Z",
+    "finished": "2026-12-06T14:46:57Z",
+    "seconds": 80.94,
+    "run_id": "47662240313",
     "error": null,
     "log": [
       "APPROVED - 11/12 checks passed"
@@ -1127,5 +1125,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }

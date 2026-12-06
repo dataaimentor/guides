@@ -31,5 +31,16 @@
     "mood": "dark",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--13",
     "at": "2026-12-06T10:10:39Z"
+  },
+  {
+    "layout": "poster",
+    "background": "grid",
+    "font_pair": "geometric",
+    "transition": "zoom",
+    "caption_style": "karaoke",
+    "hue_family": "h6",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--01",
+    "at": "2026-12-06T14:46:57Z"
   }
 ]

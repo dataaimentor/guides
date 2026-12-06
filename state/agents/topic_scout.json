@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 13,
+  "runs": 14,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-06T14:40:51Z",
+      "finished": "2026-12-06T14:40:51Z",
+      "seconds": 0.01,
+      "run_id": "47662240313",
+      "error": null,
+      "log": [
+        "Data Engineering: 14 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 14,
+        "next_lessons": [
+          "Real‑time vs Batch Ingestion",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth",
+          "Object Storage vs Columnar Warehouse",
+          "Delta Lake on S3 with PySpark"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-05T07:57:32Z",
-      "finished": "2026-12-05T07:57:32Z",
-      "seconds": 0.04,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "Data Engineering: 27 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 27,
-        "next_lessons": [
-          "Defining the Data Engineer Role",
-          "Bridging Data Science and Operations",
-          "Typical Day: End‑to‑End Pipeline",
-          "Ingestion: From Sources to Landing Zone",
-          "Storage & Modeling: Raw, Refined, Curated"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-06T10:03:49Z",
-    "finished": "2026-12-06T10:03:49Z",
-    "seconds": 0.02,
-    "run_id": "47635191022",
+    "started": "2026-12-06T14:40:51Z",
+    "finished": "2026-12-06T14:40:51Z",
+    "seconds": 0.01,
+    "run_id": "47662240313",
     "error": null,
     "log": [
-      "Data Engineering: 15 lessons waiting (target 14)"
+      "Data Engineering: 14 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 15,
+      "backlog": 14,
       "next_lessons": [
-        "Incident Response Playbook",
         "Real‑time vs Batch Ingestion",
         "Kafka Consumer in Python (Avro)",
         "Low‑Latency Ingestion on Limited Bandwidth",
-        "Object Storage vs Columnar Warehouse"
+        "Object Storage vs Columnar Warehouse",
+        "Delta Lake on S3 with PySpark"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-06T10:13:43Z"
+  "updated": "2026-12-06T14:49:15Z"
 }
