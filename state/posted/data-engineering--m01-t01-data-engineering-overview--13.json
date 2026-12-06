@@ -15,5 +15,9 @@
     "cover_title": "You're still ignoring WLM limits"
   },
   "caption_preview": "You're still ignoring WLM limits\n\nA data pipeline stopped at 80% with no error logs, a common but frustrating incident.\n\nWe discovered the Redshift cluster had ",
-  "created": "2026-12-06T10:10:39Z"
+  "created": "2026-12-06T10:10:39Z",
+  "tag": "reel-2026-12-06-incident-response-playbook",
+  "posted": "2026-12-06T14:40:21Z",
+  "publish_run": "47662203946",
+  "archive": "archive/reel-2026-12-06-incident-response-playbook.mp4"
 }

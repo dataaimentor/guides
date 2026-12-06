@@ -1,23 +1,21 @@
 {
-  "checked": "2026-12-06T13:26:25Z",
+  "checked": "2026-12-06T14:40:21Z",
   "level": "red",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: art_director, publisher",
+    "only 0 approved reels ready (0.0 days)",
+    "last run failed for: art_director",
     "12 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
+  "ready": 0,
+  "runway_days": 0.0,
   "backlog": 14,
   "course_progress": {
-    "posted": 0,
+    "posted": 1,
     "planned_lessons": 27
   },
-  "next_up": [
-    "Incident Response Playbook"
-  ],
+  "next_up": [],
   "parked": [
     "Defining the Data Engineer Role",
     "Bridging Data Science and Operations",
@@ -68,8 +66,8 @@
       "at": "2026-12-06T10:10:39Z"
     },
     "publisher": {
-      "status": "failed",
-      "at": "2026-12-06T09:45:27Z"
+      "status": "ok",
+      "at": "2026-12-06T14:40:21Z"
     }
   }
 }

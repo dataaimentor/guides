@@ -1,8 +1,29 @@
 {
   "agent": "publisher",
-  "runs": 5,
+  "runs": 6,
   "failures": 5,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-06T14:40:16Z",
+      "finished": "2026-12-06T14:40:21Z",
+      "seconds": 4.84,
+      "run_id": "47662203946",
+      "error": null,
+      "log": [
+        "released reel-2026-12-06-incident-response-playbook - Zapier posts it to Instagram; saved archive/reel-2026-12-06-incident-response-playbook.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-06-incident-response-playbook",
+          "title": "Incident Response Playbook",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 13"
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "failed",
@@ -91,17 +112,21 @@
   ],
   "last": {
     "subject": "next slot",
-    "status": "failed",
-    "started": "2026-12-06T09:45:27Z",
-    "finished": "2026-12-06T09:45:27Z",
-    "seconds": 0.0,
-    "run_id": "47634782350",
-    "error": "RuntimeError: Buffer empty: no approved reel to publish",
+    "status": "ok",
+    "started": "2026-12-06T14:40:16Z",
+    "finished": "2026-12-06T14:40:21Z",
+    "seconds": 4.84,
+    "run_id": "47662203946",
+    "error": null,
     "log": [
-      "nothing approved in the buffer - skipping this slot"
+      "released reel-2026-12-06-incident-response-playbook - Zapier posts it to Instagram; saved archive/reel-2026-12-06-incident-response-playbook.mp4"
     ],
     "decisions": {
-      "published": null
+      "release": {
+        "tag": "reel-2026-12-06-incident-response-playbook",
+        "title": "Incident Response Playbook",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 13"
+      }
     },
     "models": [],
     "model_failures": 0
@@ -109,5 +134,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-06T09:45:27Z"
+  "updated": "2026-12-06T14:40:21Z"
 }
