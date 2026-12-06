@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06T19:21:11Z",
+  "checked": "2026-12-06T21:44:38Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
@@ -10,10 +10,10 @@
   "month": "2026-12",
   "ready": 1,
   "runway_days": 0.5,
-  "backlog": 11,
+  "backlog": 23,
   "course_progress": {
     "posted": 1,
-    "planned_lessons": 27
+    "planned_lessons": 39
   },
   "next_up": [
     "Real‑time vs Batch Ingestion"
@@ -33,7 +33,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-06T14:40:51Z"
+      "at": "2026-12-06T21:43:07Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -41,31 +41,31 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-06T14:40:51Z"
+      "at": "2026-12-06T21:27:41Z"
     },
     "lesson_planner": {
       "status": "ok",
-      "at": "2026-12-05T06:44:42Z"
+      "at": "2026-12-06T21:27:41Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-06T14:48:56Z"
+      "at": "2026-12-06T21:44:19Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-06T14:44:09Z"
+      "at": "2026-12-06T21:36:32Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-06T14:44:30Z"
+      "at": "2026-12-06T21:40:16Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-06T14:45:36Z"
+      "at": "2026-12-06T21:41:38Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-06T14:46:57Z"
+      "at": "2026-12-06T21:43:07Z"
     },
     "publisher": {
       "status": "ok",

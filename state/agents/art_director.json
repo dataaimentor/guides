@@ -1,8 +1,168 @@
 {
   "agent": "art_director",
-  "runs": 23,
+  "runs": 25,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-06T21:39:47Z",
+      "finished": "2026-12-06T21:40:16Z",
+      "seconds": 28.93,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "Partition Pruning: Schema Evolution in Action | editorial / syne / wipe / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a dimly lit data center with rows of server racks, subtle teal LED lighting, a large glass window showing a night city skyline",
+        "scene_plan": [
+          {
+            "art": "A stylized data cluster icon in the center, surrounded by floating nodes, a bright yellow highlighter over the word 'Pruning', a numbered badge #01 in the top left corner, and a subtle teal glow background",
+            "mascot": "big"
+          },
+          {
+            "art": "A low angle view of a server rack, one server glowing red, a terminal window on a monitor with a blinking cursor and an error message in red text, a teal background",
+            "mascot": "none"
+          },
+          {
+            "art": "The red error icon replaced by a green check mark, badge changes to #02, the terminal window now shows a green success message, background remains teal",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "The green check mark fades into a simple bar chart showing performance improvement, badge updates to #03, background stays teal",
+            "mascot": "corner"
+          },
+          {
+            "art": "A clean flowchart with nodes representing schema, partition, and pruning logic, arrows in teal, badge #04 in corner",
+            "mascot": "none"
+          },
+          {
+            "art": "Large headline 'Schema Evolution = Faster Queries', badge #05 in top left, a subtle teal underline, background teal",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Partition Pruning: Schema Evolution in Action",
+        "brief": "The cover shows a bold headline with a yellow highlighter over the word 'Pruning', a numbered badge #01, and a stylized data cluster icon. The scenario scene opens with a dim server rack, a terminal window blinking, and a single highlighted error line. The first replace scene swaps the error icon for a green success tick, with the badge updating to #02. Code scene displays a concise SQL ALTER TABLE statement on a clean white background. Terminal scene shows the executed command and a success banner. The second replace scene fades the success tick into a performance graph, badge becomes #03. Flow scene illustrates a flowchart of partition pruning logic, badge remains #04. Recap scene recaps the key takeaway in large type, badge #05, with a call-to-action. All motion is calm, text appears in sync with voice, the accent hue is a muted teal offset by 210°, and captions reveal the next words.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "syne",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ecebf9",
+            "ink": "#100e25",
+            "accent": "#357109"
+          },
+          "variety_changes": [
+            "base_hue moved to 245 (away from recent colours)",
+            "mood -> light"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-06T21:36:32Z",
+      "finished": "2026-12-06T21:36:35Z",
+      "seconds": 3.01,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "Pruning Schemas, Boosting Speed | editorial / syne / fade / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a sleek data‑engine room at dusk, teal server racks glow behind frosted glass walls",
+        "scene_plan": [
+          {
+            "art": "soft focus on the server room ceiling with ambient teal light, space left upper half for badge and title",
+            "mascot": "big"
+          },
+          {
+            "art": "close‑up of a blinking alert panel on a rack, dim background, space for scenario text",
+            "mascot": "corner"
+          },
+          {
+            "art": "abstract schematic board with faded tables, space for red X overlay and new schema highlight",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "similar board showing a second schema swap, red X fades, new columns glow",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "angled view of cable trays forming a curved arrow, space for flow arrows to animate",
+            "mascot": "corner"
+          },
+          {
+            "art": "minimal wall with soft teal gradient, space for recap text and logo",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Pruning Schemas, Boosting Speed",
+        "brief": "Use dark editorial layout with syne type, teal‑green base hue 178 and accent at 210 degrees. First frame shows a large numbered badge #01 in the top‑right, bold outline, and a red X over a faded schema diagram; the badge slides in as the voice names \"step one\". Each replace scene repeats the badge, moving from left to right while the old schema fades and the new one snaps into place. Scenario scene displays a flickering server rack, then a highlighted alert icon pops when the incident is spoken. Code scene shows a clean code window, lines appear line by line. Terminal scene types a command, cursor blinks. Flow scene draws a simple arrow path that traces as the voice explains the data flow. Recap fades the badge out, leaving only the logo and a call‑to‑action. All motions are calm, each element arrives exactly with its spoken cue.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "syne",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ecebf9",
+            "ink": "#100e25",
+            "accent": "#357109"
+          },
+          "variety_changes": [
+            "base_hue moved to 245 (away from recent colours)",
+            "mood -> light"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Real‑time vs Batch Ingestion",
       "status": "ok",
@@ -626,193 +786,33 @@
       "decisions": {},
       "models": [],
       "model_failures": 4
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T09:46:50Z",
-      "finished": "2026-12-05T09:46:59Z",
-      "seconds": 9.9,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "Data's Journey: Raw to Curated | terminal / grotesk / zoom / mesh / dark h6",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a dimly lit data‑center hallway with teal‑glowing server racks and a panoramic night‑city skyline beyond a frosted glass wall",
-        "scene_plan": [
-          {
-            "art": "a sleek data‑center hallway stretching into depth, teal server lights line the walls, a faint city skyline glows beyond a frosted glass wall, space left upper half for title",
-            "mascot": "big"
-          },
-          {
-            "art": "a stylized vertical pipeline drawn on a glass panel, three chambers labeled raw, refined, curated, each chamber illuminated in sequence, soft ambient lighting from above",
-            "mascot": "corner"
-          },
-          {
-            "art": "a wooden crate labeled “raw files” sits on a workbench beside an empty refined container, a red X hovers over the crate, badge #02 floats nearby",
-            "mascot": "corner"
-          },
-          {
-            "art": "the same workbench now shows the refined container filled, the raw crate empty, the red X vanished, badge #03 appears, a subtle gear icon turns",
-            "mascot": "corner"
-          },
-          {
-            "art": "a polished data vault replaces the workbench, the refined container sealed, a glowing curated symbol glints, badge #04 swaps in, red X fades",
-            "mascot": "corner"
-          },
-          {
-            "art": "the scene splits vertically; left side a chaotic pile of raw logs spilling, right side a tidy curated database icon, each side bathed in contrasting teal and amber light, badge #05 centered",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data's Journey: Raw to Curated",
-        "brief": "Use a dark teal canvas (hue 182) with a subtle mesh pattern. The cover thumbnail features a bold #01 badge in the upper‑right, a red X over a raw data icon, and the title in large grotesk type, mascot big bottom‑left. In the flow scene the eye lands on a vertical pipeline; as the voice says “raw → refined → curated” each chamber lights in turn. Each replace scene swaps a raw bucket for a refined container, the badge number increments and the X fades, mascot peeks from the corner. The compare scene splits raw chaos from curated order with badge #04. The recap shows badge #05, a calm fade, mascot small bottom‑right, prompting the next lesson.",
-        "design": {
-          "layout": "terminal",
-          "background": "mesh",
-          "font_pair": "grotesk",
-          "transition": "zoom",
-          "caption_style": "karaoke",
-          "hue_family": "h6",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0d2121",
-            "ink": "#f6f9f9",
-            "accent": "#f47a76"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T08:10:44Z",
-      "finished": "2026-12-05T08:11:17Z",
-      "seconds": 32.98,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "Pipeline to Landing Zone | split / bebas / push / grid / vivid h4 | adjusted: base_hue moved to 123 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A sleek, modern data centre with rows of server racks glowing blue, a large window overlooking a city skyline, and ambient white LED strip lighting.",
-        "scene_plan": [
-          {
-            "art": "A stylized city skyline at dusk with a glowing data pipeline arching into a blue lake, surrounded by floating nodes and a subtle grid pattern.",
-            "mascot": "big"
-          },
-          {
-            "art": "A minimalist schematic of a data source emitting packets that funnel through a conveyor belt into a secure landing zone, highlighted with a red X over the source.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A split view showing a cluttered legacy dashboard on the left and a clean, color-coded landing zone interface on the right, with a large arrow swapping the two.",
-            "mascot": "none"
-          },
-          {
-            "art": "A side-by-side comparison of a raw CSV file on the left and an ingested, partitioned dataset on the right, with a bright transition highlight.",
-            "mascot": "none"
-          },
-          {
-            "art": "An animated flow diagram of data moving from source, through transformation nodes, to the landing zone, with step labels and a progress bar ticking.",
-            "mascot": "none"
-          },
-          {
-            "art": "A clean dashboard screenshot of the landing zone, with a highlighted success icon, framed by the channel's logo in the corner.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Pipeline to Landing Zone",
-        "brief": "Cover: a bold headline on a city skyline with a glowing pipeline. Points: a schematic of source packets funneling into a landing zone, the voice names each element. Code: a clean code window, the highlighted line appears as the line is spoken. Terminal: a terminal view with commands typed in sync. Replace: first replace shows a legacy dashboard replaced by a clean landing zone interface; the arrow swaps as the voice explains. Second replace swaps raw CSV with partitioned data; the highlight appears. Flow: an animated data flow diagram, each step animates with the narration. Recap: a dashboard with a success icon, the final frame feels accomplished.",
-        "design": {
-          "layout": "split",
-          "background": "grid",
-          "font_pair": "bebas",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#116916",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "base_hue moved to 123 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Real‑time vs Batch Ingestion",
+    "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-06T14:44:09Z",
-    "finished": "2026-12-06T14:44:30Z",
-    "seconds": 20.83,
-    "run_id": "47662240313",
+    "started": "2026-12-06T21:39:47Z",
+    "finished": "2026-12-06T21:40:16Z",
+    "seconds": 28.93,
+    "run_id": "47703984751",
     "error": null,
     "log": [
-      "Real‑time vs Batch: Data Flow Showdown | poster / geometric / zoom / grid / dark h6 | adjusted: base_hue moved to 198 (away from recent colours)",
+      "Partition Pruning: Schema Evolution in Action | editorial / syne / wipe / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A dim data‑center aisle lit by blinking server LEDs, cables hanging like veins, and a faint city glow through a high window.",
+      "world": "a dimly lit data center with rows of server racks, subtle teal LED lighting, a large glass window showing a night city skyline",
       "scene_plan": [
         {
-          "art": "A wide‑angle view of the server aisle, teal lights reflecting on polished floor, space above for a large title panel.",
+          "art": "A stylized data cluster icon in the center, surrounded by floating nodes, a bright yellow highlighter over the word 'Pruning', a numbered badge #01 in the top left corner, and a subtle teal glow background",
           "mascot": "big"
         },
         {
-          "art": "A top‑down view of data pipelines, glowing arrows weaving between racks, calm upper half for flow diagram.",
-          "mascot": "corner"
+          "art": "A low angle view of a server rack, one server glowing red, a terminal window on a monitor with a blinking cursor and an error message in red text, a teal background",
+          "mascot": "none"
         },
         {
-          "art": "Close‑up of a batch job icon fading, red X appearing, numbered badge #02 sliding in, background racks blurred.",
-          "mascot": "corner"
-        },
-        {
-          "art": "Side‑by‑side panels of real‑time spark icons versus batch clock icons, contrast bar in centre, space for compare labels.",
-          "mascot": "corner"
-        },
-        {
-          "art": "Second swap list: old batch icon with red X, new real‑time icon highlighted, badge #03 drops from top.",
+          "art": "The red error icon replaced by a green check mark, badge changes to #02, the terminal window now shows a green success message, background remains teal",
           "mascot": "corner"
         },
         {
@@ -820,28 +820,41 @@
           "mascot": "none"
         },
         {
-          "art": "A clean dark surface with a final badge #07, brief recap text area, subtle glow for call‑to‑action.",
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "The green check mark fades into a simple bar chart showing performance improvement, badge updates to #03, background stays teal",
           "mascot": "corner"
+        },
+        {
+          "art": "A clean flowchart with nodes representing schema, partition, and pruning logic, arrows in teal, badge #04 in corner",
+          "mascot": "none"
+        },
+        {
+          "art": "Large headline 'Schema Evolution = Faster Queries', badge #05 in top left, a subtle teal underline, background teal",
+          "mascot": "none"
         }
       ],
-      "concept": "Real‑time vs Batch: Data Flow Showdown",
-      "brief": "Use dark base hue 131 with deep teal and muted yellow accents. Poster layout with oversized uppercase type on solid grid background. First frame shows bold numbered badge #01 in top‑right, large title across center, red X overlay on batch icon, mascot big bottom‑left. Each subsequent scene drops a new element as voice speaks: flow arrows slide in, swap list items appear with badge and X, compare bars slide from left, code window fades in, recap badge #07 pops. Motion is punchy, transitions zoom, captions karaoke reveal each word, logo top‑right.",
+      "concept": "Partition Pruning: Schema Evolution in Action",
+      "brief": "The cover shows a bold headline with a yellow highlighter over the word 'Pruning', a numbered badge #01, and a stylized data cluster icon. The scenario scene opens with a dim server rack, a terminal window blinking, and a single highlighted error line. The first replace scene swaps the error icon for a green success tick, with the badge updating to #02. Code scene displays a concise SQL ALTER TABLE statement on a clean white background. Terminal scene shows the executed command and a success banner. The second replace scene fades the success tick into a performance graph, badge becomes #03. Flow scene illustrates a flowchart of partition pruning logic, badge remains #04. Recap scene recaps the key takeaway in large type, badge #05, with a call-to-action. All motion is calm, text appears in sync with voice, the accent hue is a muted teal offset by 210°, and captions reveal the next words.",
       "design": {
-        "layout": "poster",
-        "background": "grid",
-        "font_pair": "geometric",
-        "transition": "zoom",
-        "caption_style": "karaoke",
-        "hue_family": "h6",
-        "mood": "dark",
-        "motion": "punchy",
+        "layout": "editorial",
+        "background": "mesh",
+        "font_pair": "syne",
+        "transition": "wipe",
+        "caption_style": "reveal",
+        "hue_family": "h8",
+        "mood": "light",
+        "motion": "calm",
         "palette": {
-          "bg": "#0d1b21",
-          "ink": "#f6f8f9",
-          "accent": "#f26e5a"
+          "bg": "#ecebf9",
+          "ink": "#100e25",
+          "accent": "#357109"
         },
         "variety_changes": [
-          "base_hue moved to 198 (away from recent colours)"
+          "base_hue moved to 245 (away from recent colours)",
+          "mood -> light"
         ]
       },
       "illustrations": {
@@ -851,12 +864,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-06T14:49:15Z"
+  "updated": "2026-12-06T21:44:38Z"
 }

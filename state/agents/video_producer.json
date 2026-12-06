@@ -1,8 +1,70 @@
 {
   "agent": "video_producer",
-  "runs": 21,
+  "runs": 23,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-06T21:40:16Z",
+      "finished": "2026-12-06T21:41:38Z",
+      "seconds": 82.64,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "rendered 50.97s, 1223 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.97,
+          "frames": 1223,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.88,
+            0.48,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-06T21:36:36Z",
+      "finished": "2026-12-06T21:38:08Z",
+      "seconds": 92.57,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "rendered 52.12s, 1251 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 52.12,
+          "frames": 1251,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.96,
+            0.48,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Real‑time vs Batch Ingestion",
       "status": "ok",
@@ -305,86 +367,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T08:04:52Z",
-      "finished": "2026-12-05T08:06:21Z",
-      "seconds": 89.77,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "rendered 55.38s, 1329 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.38,
-          "frames": 1329,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T08:03:53Z",
-      "finished": "2026-12-05T08:05:14Z",
-      "seconds": 80.94,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "rendered 48.81s, 1171 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 48.81,
-          "frames": 1171,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Real‑time vs Batch Ingestion",
+    "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-06T14:44:30Z",
-    "finished": "2026-12-06T14:45:36Z",
-    "seconds": 66.06,
-    "run_id": "47662240313",
+    "started": "2026-12-06T21:40:16Z",
+    "finished": "2026-12-06T21:41:38Z",
+    "seconds": 82.64,
+    "run_id": "47703984751",
     "error": null,
     "log": [
-      "rendered 48.64s, 1167 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 50.97s, 1223 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 48.64,
-        "frames": 1167,
+        "duration_sec": 50.97,
+        "frames": 1223,
         "voice": "am_michael",
         "text_scale": [
           1,
-          1,
+          0.88,
+          0.48,
           1,
           1,
           1,
@@ -399,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-06T14:49:15Z"
+  "updated": "2026-12-06T21:44:38Z"
 }

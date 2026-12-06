@@ -1,8 +1,38 @@
 {
   "agent": "hook_specialist",
-  "runs": 15,
+  "runs": 16,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-06T21:36:25Z",
+      "finished": "2026-12-06T21:36:32Z",
+      "seconds": 7.38,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly. | cover warning: Myth: Recreate table ==wrong== (score 7.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Myth: Recreate table ==wrong==",
+          "sticker": "Learn the truth"
+        },
+        "hook": {
+          "spoken": "Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly.",
+          "pattern": "myth",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Real‑time vs Batch Ingestion",
       "status": "ok",
@@ -339,70 +369,40 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T07:00:44Z",
-      "finished": "2026-12-05T07:01:06Z",
-      "seconds": 22.8,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "picked [question] Do you know which step in ingestion drops 30% of your records? | cover question: Which ingestion step drops ==30%== of records? (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "Which ingestion step drops ==30%== of records?",
-          "sticker": "Find the culprit"
-        },
-        "hook": {
-          "spoken": "Do you know which step in ingestion drops 30% of your records?",
-          "pattern": "question",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Real‑time vs Batch Ingestion",
+    "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-06T14:43:43Z",
-    "finished": "2026-12-06T14:44:09Z",
-    "seconds": 26.13,
-    "run_id": "47662240313",
+    "started": "2026-12-06T21:36:25Z",
+    "finished": "2026-12-06T21:36:32Z",
+    "seconds": 7.38,
+    "run_id": "47703984751",
     "error": null,
     "log": [
-      "picked [contrarian] You think batch is cheaper, but streaming can be cheaper with right architecture. | cover question: Batch is ==cheaper==? Think again. (score 7.0, similarity 0.00)"
+      "picked [myth] Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly. | cover warning: Myth: Recreate table ==wrong== (score 7.0, similarity 0.04)"
     ],
     "decisions": {
       "cover": {
-        "style": "question",
-        "title": "Batch is ==cheaper==? Think again.",
-        "sticker": "Interview favourite"
+        "style": "warning",
+        "title": "Myth: Recreate table ==wrong==",
+        "sticker": "Learn the truth"
       },
       "hook": {
-        "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
-        "pattern": "contrarian",
+        "spoken": "Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly.",
+        "pattern": "myth",
         "score": 7.0,
         "adjusted": 7.0,
-        "candidates": 4
+        "candidates": 3
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 2
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-06T14:49:15Z"
+  "updated": "2026-12-06T21:44:38Z"
 }
