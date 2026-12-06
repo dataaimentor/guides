@@ -1,8 +1,54 @@
 {
   "agent": "supervisor",
-  "runs": 51,
+  "runs": 53,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-06T21:27:41Z",
+      "finished": "2026-12-06T21:27:41Z",
+      "seconds": 0.01,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Object Storage vs Columnar Warehouse",
+          "Delta Lake on S3 with PySpark",
+          "Schema Evolution & Partition Pruning Performance"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-06T21:27:38Z",
+      "finished": "2026-12-06T21:27:38Z",
+      "seconds": 0.0,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -233,52 +279,6 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 2",
-      "status": "ok",
-      "started": "2026-12-06T09:57:56Z",
-      "finished": "2026-12-06T09:57:56Z",
-      "seconds": 0.0,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 2,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-06T09:55:17Z",
-      "finished": "2026-12-06T09:55:17Z",
-      "seconds": 0.0,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -305,5 +305,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-06T21:49:01Z"
+  "updated": "2026-12-06T21:54:00Z"
 }

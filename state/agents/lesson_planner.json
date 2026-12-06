@@ -1,8 +1,25 @@
 {
   "agent": "lesson_planner",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Core Data Formats",
+      "status": "ok",
+      "started": "2026-12-06T21:27:38Z",
+      "finished": "2026-12-06T21:27:41Z",
+      "seconds": 3.19,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "Core Data Formats: 4 subtopics, 12 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Core Data Formats",
       "status": "ok",
@@ -92,5 +109,5 @@
   "name": "Lesson Planner",
   "role": "Breaks a topic into subtopics and reel-sized lessons with code, projects and incidents",
   "color": "#5a3de6",
-  "updated": "2026-12-06T21:49:01Z"
+  "updated": "2026-12-06T21:54:00Z"
 }
