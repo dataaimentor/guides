@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-06T07:39:25Z",
+  "checked": "2026-12-06T09:45:27Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -67,7 +67,7 @@
     },
     "publisher": {
       "status": "failed",
-      "at": "2026-12-05T14:42:40Z"
+      "at": "2026-12-06T09:45:27Z"
     }
   }
 }
