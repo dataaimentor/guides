@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 11,
+  "runs": 12,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-06T09:45:56Z",
+      "finished": "2026-12-06T09:45:56Z",
+      "seconds": 0.01,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "Data Engineering: 15 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 15,
+        "next_lessons": [
+          "Incident Response Playbook",
+          "Real‑time vs Batch Ingestion",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth",
+          "Object Storage vs Columnar Warehouse"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -283,23 +308,23 @@
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-05T21:25:35Z",
-    "finished": "2026-12-05T21:25:35Z",
-    "seconds": 0.02,
-    "run_id": "47571063876",
+    "started": "2026-12-06T09:45:56Z",
+    "finished": "2026-12-06T09:45:56Z",
+    "seconds": 0.01,
+    "run_id": "47634806070",
     "error": null,
     "log": [
-      "Data Engineering: 19 lessons waiting (target 14)"
+      "Data Engineering: 15 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 19,
+      "backlog": 15,
       "next_lessons": [
-        "Handling Schema Evolution",
-        "Performance Tuning a Data Warehouse Query",
-        "Data Contracts with Product Teams",
-        "Implementing Data Quality Tests",
-        "Incident Response Playbook"
+        "Incident Response Playbook",
+        "Real‑time vs Batch Ingestion",
+        "Kafka Consumer in Python (Avro)",
+        "Low‑Latency Ingestion on Limited Bandwidth",
+        "Object Storage vs Columnar Warehouse"
       ]
     },
     "models": [],
@@ -308,5 +333,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-05T21:44:45Z"
+  "updated": "2026-12-06T10:03:21Z"
 }

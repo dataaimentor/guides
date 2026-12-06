@@ -1,203 +1,15 @@
 {
   "agent": "supervisor",
-  "runs": 35,
+  "runs": 41,
   "failures": 0,
   "recent": [
     {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.01,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.0,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.01,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.0,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.01,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.0,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T14:54:24Z",
-      "finished": "2026-12-05T14:54:24Z",
-      "seconds": 0.01,
-      "run_id": "47532310702",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T14:54:24Z",
-      "finished": "2026-12-05T14:54:24Z",
-      "seconds": 0.0,
-      "run_id": "47532310702",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
       "subject": "revision 2",
       "status": "ok",
-      "started": "2026-12-05T14:52:27Z",
-      "finished": "2026-12-05T14:52:27Z",
+      "started": "2026-12-06T09:57:56Z",
+      "finished": "2026-12-06T09:57:56Z",
       "seconds": 0.0,
-      "run_id": "47532023506",
+      "run_id": "47634806070",
       "error": null,
       "log": [
         "QA rejected (audio, text); routing feedback"
@@ -217,10 +29,55 @@
     {
       "subject": "revision 1",
       "status": "ok",
-      "started": "2026-12-05T14:49:13Z",
-      "finished": "2026-12-05T14:49:13Z",
+      "started": "2026-12-06T09:55:17Z",
+      "finished": "2026-12-06T09:55:17Z",
       "seconds": 0.0,
-      "run_id": "47532023506",
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "QA rejected (audio, text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "audio",
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-06T09:53:50Z",
+      "finished": "2026-12-06T09:53:50Z",
+      "seconds": 0.0,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-06T09:50:30Z",
+      "finished": "2026-12-06T09:50:30Z",
+      "seconds": 0.0,
+      "run_id": "47634806070",
       "error": null,
       "log": [
         "QA rejected (text); routing feedback"
@@ -239,20 +96,20 @@
     {
       "subject": "hand-off",
       "status": "ok",
-      "started": "2026-12-05T14:42:49Z",
-      "finished": "2026-12-05T14:42:49Z",
+      "started": "2026-12-06T09:45:56Z",
+      "finished": "2026-12-06T09:45:56Z",
       "seconds": 0.01,
-      "run_id": "47532023506",
+      "run_id": "47634806070",
       "error": null,
       "log": [
         "claimed 4 lessons from Data Engineering"
       ],
       "decisions": {
         "claimed": [
-          "Storage & Modeling: Raw, Refined, Curated",
-          "Orchestration & Scheduling",
-          "Monitoring & Alerting",
-          "Partitioning & Indexing Strategies"
+          "Incident Response Playbook",
+          "Real‑time vs Batch Ingestion",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth"
         ]
       },
       "models": [],
@@ -261,10 +118,151 @@
     {
       "subject": "pre-flight",
       "status": "ok",
-      "started": "2026-12-05T14:42:49Z",
-      "finished": "2026-12-05T14:42:49Z",
+      "started": "2026-12-06T09:45:56Z",
+      "finished": "2026-12-06T09:45:56Z",
       "seconds": 0.0,
-      "run_id": "47532023506",
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.01,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.0,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.01,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.0,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.01,
+      "run_id": "47571063876",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-05T21:25:35Z",
+      "finished": "2026-12-05T21:25:35Z",
+      "seconds": 0.0,
+      "run_id": "47571063876",
       "error": null,
       "log": [
         "buffer 0 ready, target 4 - making 4"
@@ -285,23 +283,24 @@
     }
   ],
   "last": {
-    "subject": "hand-off",
+    "subject": "revision 2",
     "status": "ok",
-    "started": "2026-12-05T21:25:35Z",
-    "finished": "2026-12-05T21:25:35Z",
-    "seconds": 0.01,
-    "run_id": "47571063876",
+    "started": "2026-12-06T09:57:56Z",
+    "finished": "2026-12-06T09:57:56Z",
+    "seconds": 0.0,
+    "run_id": "47634806070",
     "error": null,
     "log": [
-      "claimed 4 lessons from Data Engineering"
+      "QA rejected (audio, text); routing feedback"
     ],
     "decisions": {
-      "claimed": [
-        "Handling Schema Evolution",
-        "Performance Tuning a Data Warehouse Query",
-        "Data Contracts with Product Teams",
-        "Implementing Data Quality Tests"
-      ]
+      "revision": {
+        "attempt": 2,
+        "categories": [
+          "audio",
+          "text"
+        ]
+      }
     },
     "models": [],
     "model_failures": 0
@@ -309,5 +308,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-05T21:44:45Z"
+  "updated": "2026-12-06T10:03:21Z"
 }

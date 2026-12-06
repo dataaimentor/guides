@@ -1,8 +1,129 @@
 {
   "agent": "video_producer",
-  "runs": 15,
+  "runs": 19,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T09:55:45Z",
+      "finished": "2026-12-06T09:56:39Z",
+      "seconds": 53.62,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "rendered 45.59s, 1094 frames, voice af_heart, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 45.59,
+          "frames": 1094,
+          "voice": "af_heart",
+          "text_scale": [
+            1,
+            0.92,
+            1,
+            1,
+            1,
+            0.88,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T09:50:43Z",
+      "finished": "2026-12-06T09:52:24Z",
+      "seconds": 101.52,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "rendered 55.32s, 1328 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.32,
+          "frames": 1328,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            0.92,
+            0.48,
+            1,
+            0.96,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T09:48:55Z",
+      "finished": "2026-12-06T09:50:00Z",
+      "seconds": 65.26,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "rendered 49.24s, 1182 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.24,
+          "frames": 1182,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T09:47:28Z",
+      "finished": "2026-12-06T09:49:04Z",
+      "seconds": 95.41,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "rendered 50.39s, 1209 frames, voice am_michael, text scale 0.84-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.39,
+          "frames": 1209,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -245,154 +366,31 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T07:07:06Z",
-      "finished": "2026-12-05T07:08:36Z",
-      "seconds": 89.77,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 55.49s, 1332 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.49,
-          "frames": 1332,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T07:01:23Z",
-      "finished": "2026-12-05T07:02:56Z",
-      "seconds": 93.37,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 57.32s, 1376 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 57.32,
-          "frames": 1376,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-05T06:56:26Z",
-      "finished": "2026-12-05T06:57:25Z",
-      "seconds": 59.1,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 50.18s, 1204 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.18,
-          "frames": 1204,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:52:49Z",
-      "finished": "2026-12-05T06:53:49Z",
-      "seconds": 60.37,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "rendered 55.42s, 1330 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.42,
-          "frames": 1330,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Incident Response Playbook",
     "status": "ok",
-    "started": "2026-12-05T14:49:20Z",
-    "finished": "2026-12-05T14:50:58Z",
-    "seconds": 97.36,
-    "run_id": "47532023506",
+    "started": "2026-12-06T09:55:45Z",
+    "finished": "2026-12-06T09:56:39Z",
+    "seconds": 53.62,
+    "run_id": "47634806070",
     "error": null,
     "log": [
-      "rendered 52.2s, 1253 frames, voice am_michael, text scale 0.96-1.00"
+      "rendered 45.59s, 1094 frames, voice af_heart, text scale 0.88-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 52.2,
-        "frames": 1253,
-        "voice": "am_michael",
+        "duration_sec": 45.59,
+        "frames": 1094,
+        "voice": "af_heart",
         "text_scale": [
           1,
+          0.92,
           1,
           1,
           1,
-          0.96,
-          1,
-          1,
+          0.88,
           1
         ]
       }
@@ -403,5 +401,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-05T14:53:55Z"
+  "updated": "2026-12-06T10:03:21Z"
 }

@@ -1,8 +1,308 @@
 {
   "agent": "art_director",
-  "runs": 16,
+  "runs": 20,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T09:55:41Z",
+      "finished": "2026-12-06T09:55:45Z",
+      "seconds": 3.83,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "Instant Fix, Rapid Recovery | split / geometric / push / grid / vivid h11 | adjusted: base_hue moved to 330 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A data centre at dusk with server racks glowing blue, a single monitor in the foreground, and a subtle mist of code floating in the air.",
+        "scene_plan": [
+          {
+            "art": "A looming server rack with blinking red lights, a magnifying glass hovering over a corrupted data icon, a bold headline overlay.",
+            "mascot": "big"
+          },
+          {
+            "art": "A server room with a flickering screen showing a warning icon, a technician in a hoodie pointing to the error, code fragments floating like sparks.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A split-screen of a broken database diagram on the left and a clean, optimized schema on the right, a red X overlaying the old structure.",
+            "mascot": "none"
+          },
+          {
+            "art": "The same broken diagram replaced by an automated backup pipeline icon, a green checkmark overlaying the new setup, a subtle transition arrow.",
+            "mascot": "none"
+          },
+          {
+            "art": "A flowchart of incident steps: detect, isolate, remediate, restore, with each node highlighted sequentially, a pulsing arrow guiding the eye.",
+            "mascot": "none"
+          },
+          {
+            "art": "A clean header stating 'Next lesson: Building Resilient Pipelines', a progress bar with 2/5 filled, the mascot giving a thumbs up.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Instant Fix, Rapid Recovery",
+        "brief": "Design the reel with a solid split layout, geometric font, vivid palette near hue 263, accent offset 180. The cover shows a server rack and magnifying glass, headline first, motion pulls focus to the headline as voice says 'Instant Fix'. The scenario illustration places a warning icon and a technician, voice names the icon, a subtle highlight moves onto it. In the terminal scene the code window stays static. Replace scenes bring a split view, a red X slides over the broken diagram, then a green checkmark replaces it; each motion aligns with the voice. Flow scene animates a step‑by‑step flowchart; each node pulses as it is spoken. The recap frames a clean header and a progress bar, ending with a calm, encouraging tone.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "geometric",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h11",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#af1d66",
+            "ink": "#ffffff",
+            "accent": "#6afbb3"
+          },
+          "variety_changes": [
+            "base_hue moved to 330 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T09:50:37Z",
+      "finished": "2026-12-06T09:50:43Z",
+      "seconds": 5.69,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "Instant streams vs nightly loads | terminal / wide / zoom / mesh / dark h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a sleek data centre hallway at night, dim red ambient light, rows of glowing server racks, a faint neon line suggesting data flow",
+        "scene_plan": [
+          {
+            "art": "a sleek data centre hallway with dim red ambient light, rows of glowing server racks, a faint neon line suggesting data flow",
+            "mascot": "big"
+          },
+          {
+            "art": "an old conveyor belt jammed with boxes, a red X hovering, beside it a spray of glowing data packets streaming from a modern pipe",
+            "mascot": "corner"
+          },
+          {
+            "art": "a dusty manual ledger overturned on a wooden table, replaced by a sleek digital dashboard glowing blue with live metrics",
+            "mascot": "none"
+          },
+          {
+            "art": "a split view of a dim server room with a slow loading bar on the left, while the right shows a bright real‑time spark graph pulsing",
+            "mascot": "none"
+          },
+          {
+            "art": "a glowing pipeline winding through racks, arrows indicating direction from source to sink, with tiny icons of sensors and storage nodes along the path",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a calm night‑time data centre balcony overlooking a city, the presenter silhouette pointing at a glowing badge #03",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Instant streams vs nightly loads",
+        "brief": "dark mood, base hue 353, accent hue ~173, sticker personality, bold neo‑brutalist tiles, ==yellow highlighter== badge #01 top left, big presenter bottom left on cover. first eye lands on badge, then title \"Real‑time vs Batch Ingestion\" slides in, presenter waves. voice \"real‑time\" triggers glowing packet to fly from left, badge pulses. replace scene 1 shows red X over batch icon, then streaming icon slides in, badge #02 appears top left, small corner mascot reacts. replace scene 2 swaps ledger for dashboard, badge #03 top left, corner mascot stays. compare scene splits screen, left dim loading bar, right bright spark graph, badge #04 top left. flow scene draws glowing pipeline arrow moving forward, badge #05 top left. code scene shows code window, highlighted line expands, badge #06 top left. terminal scene types command, cursor blinks, badge #07 top left. recap shows badge #08 top left, presenter corner points, tagline \"Next: Scaling pipelines\" fades in. zoom transition between scenes, karaoke captions 2‑4 words, punchy motion, logo top‑right.",
+        "design": {
+          "layout": "terminal",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "zoom",
+          "caption_style": "karaoke",
+          "hue_family": "h11",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#210d0f",
+            "ink": "#f9f6f6",
+            "accent": "#4cf0dd"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T09:48:24Z",
+      "finished": "2026-12-06T09:48:55Z",
+      "seconds": 30.24,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "Alarm to Fix: Incident Timeline | split / geometric / wipe / mesh / vivid h11 | adjusted: base_hue moved to 330 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A dimly lit data‑center control room with rows of blinking server racks and a large glass wall overlooking a city skyline.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the control room floor, soft ambient light from server LEDs, a faint haze, with space above for bold title",
+            "mascot": "big"
+          },
+          {
+            "art": "A close up of a server rack displaying a flashing red alert icon, smoke hint, and a digital monitor showing error logs, lower half reserved for text",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A split tabletop with a tangled cable bundle labeled old, and a tidy cable sleeve labeled new, soft shadows, upper half clear for overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": "A cluttered whiteboard sketch of manual steps, next to a sleek flowchart diagram on a glass tablet, bright highlight on the new path",
+            "mascot": "corner"
+          },
+          {
+            "art": "A minimal gradient wall with faint grid pattern, allowing space for three floating cards that appear sequentially, each with a bold icon",
+            "mascot": "none"
+          },
+          {
+            "art": "A sunrise view through the data‑center windows, warm light spilling onto the floor, leaving room for the recap text and a subtle logo badge",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Alarm to Fix: Incident Timeline",
+        "brief": "Use a split layout with a vivid palette anchored at hue 263, accent band at 180 offset in bright cyan. The cover shows the title in large geometric type over a soft lit control room sky; a numbered badge drops in sync with the hook voice. In the scenario panel the eye catches the red alert icon first, then the camera pans to the monitor as the narration mentions the symptom. Terminal appears as a clean code window where typed commands animate on each spoken line. Each replace scene features a bold numbered tile that flips to the new solution as the voice says do this. Points pop in as floating cards, and the recap fades to a sunrise view with the logo in the top right. Motion stays medium, transitions wipe between scenes.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "geometric",
+          "transition": "wipe",
+          "caption_style": "karaoke",
+          "hue_family": "h11",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#af1d66",
+            "ink": "#ffffff",
+            "accent": "#6afbb3"
+          },
+          "variety_changes": [
+            "base_hue moved to 330 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T09:47:25Z",
+      "finished": "2026-12-06T09:47:28Z",
+      "seconds": 2.77,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "Data Flow: Live vs Batch | terminal / wide / fade / grid / dark h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a dimly lit server room with glowing LED panels and a large window overlooking a city skyline at night",
+        "scene_plan": [
+          {
+            "art": "A split view of a glowing live data stream on the left and a stack of batch files on the right, with a large numbered badge #01 in the center, all against a grid background",
+            "mascot": "big"
+          },
+          {
+            "art": "A simplified network diagram: a data source icon, an arrow leading to a real‑time processing node, then to a storage icon; the arrow is highlighted when spoken",
+            "mascot": "corner"
+          },
+          {
+            "art": "A real‑time ingestion icon (live clock) replaced by a batch ingestion icon (calendar); the replacement swap is shown with a red X overlay on the old icon",
+            "mascot": "none"
+          },
+          {
+            "art": "Same icons swapped again: batch icon replaced by real‑time icon, with a subtle animation",
+            "mascot": "none"
+          },
+          {
+            "art": "Two side‑by‑side icons: a lightning bolt for real‑time vs a stack of boxes for batch, with a comparison badge",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "An upward arrow pointing to a trophy icon, with the number 2 in the corner, symbolizing mastering both ingestion types",
+            "mascot": "big"
+          }
+        ],
+        "concept": "Data Flow: Live vs Batch",
+        "brief": "Design a clean, dark terminal‑style reel that contrasts live data flow against batch queues. The cover grabs attention with a split‑screen of a glowing stream and stacked files, badge #01 centered. In the flow scene, the eye lands on a simple source‑to‑storage arrow that animates when the voice names each hop. Replace scenes swap a real‑time clock icon for a calendar, using a red X to mark the change. The compare scene shows side‑by‑side lightning bolt versus stacked boxes, highlighted in turn. Terminal displays a real command with the key line bolded. Recap ends with an arrow to a trophy, reinforcing mastery.",
+        "design": {
+          "layout": "terminal",
+          "background": "grid",
+          "font_pair": "wide",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h11",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#210d0f",
+            "ink": "#f9f6f6",
+            "accent": "#4cf0ca"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -540,258 +840,71 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T07:58:50Z",
-      "finished": "2026-12-05T07:59:55Z",
-      "seconds": 64.36,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "badge swap for data roles | sticker / archivo / zoom / mesh / vivid h4",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a modern data hub with glass walls, teal server racks glowing, and a city skyline at dusk",
-        "scene_plan": [
-          {
-            "art": "a sleek open data hub, glass floor, teal-lit server rows, city lights beyond, soft ambient glow",
-            "mascot": "big"
-          },
-          {
-            "art": "a wide-angle view of the same hub, focusing on a floating arrow tile hovering over a console, gentle backlight",
-            "mascot": "corner"
-          },
-          {
-            "art": "the hub aisle with an old data pipeline diagram on a screen, a red X overlay, space for a new tile",
-            "mascot": "corner"
-          },
-          {
-            "art": "the same aisle now showing a refreshed pipeline diagram, bright green lines, empty spot where old tile vanished",
-            "mascot": "corner"
-          },
-          {
-            "art": "split view of two workstations side by side, left with cluttered scripts, right with streamlined orchestration board, neutral lighting",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "wide shot of hub overview, badge #04 floating above central console, soft teal background, space for final text",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "badge swap for data roles",
-        "brief": "Use sticker layout with vivid teal base hue 146 and yellow highlighter. Background mesh, zoom transition, punchy motion. Cover shows large numbered badge #01, bold headline in black sans, yellow highlight on key word, mascot big bottom-left. Flow scene places a thick arrow tile moving from left to right, mascot corner bottom-right. Each replace scene swaps an old tile marked with red X for a new tile, badge #02/#03 appears on tile, mascot corner. Compare scene splits screen with before and after tiles, yellow highlight on difference, mascot corner. Code scene displays clean code block, highlighted line, no mascot. Terminal scene shows terminal window typing command, no mascot. Recap shows badge #04, short call to follow, mascot corner.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "vivid",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#116937",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T07:06:12Z",
-      "finished": "2026-12-05T07:07:06Z",
-      "seconds": 53.53,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Data streams into a landing zone | cards / archivo / slide / grid / dark h5"
-      ],
-      "decisions": {
-        "concept": "Data streams into a landing zone",
-        "brief": "Use dark base with teal accent hue 158. Background grid of subtle lines. Cover shows large badge #01 top‑left, title “From Sources to Landing Zone” centered in large serif Archivo with one *italic* word, soft blob behind. Voice says “sources” triggers a floating source‑icon card sliding in from left. Flow scene draws thin arrow line; badge remains static. Code scene reveals code window, highlighted line appears as spoken. Terminal scene types command line keystroke by keystroke. Compare scene flips two cards showing before/after, red X over old version. Replace scene swaps old tile for new with a swipe motion. Recap fades in badge #02 and call‑to‑action text, ending calm. Captions reveal 2‑4 words synced to voice, logo top‑right.",
-        "design": {
-          "layout": "cards",
-          "background": "grid",
-          "font_pair": "archivo",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h5",
-          "mood": "dark",
-          "motion": "medium",
-          "palette": {
-            "bg": "#0d211a",
-            "ink": "#f6f9f8",
-            "accent": "#f476a4"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T07:01:06Z",
-      "finished": "2026-12-05T07:01:22Z",
-      "seconds": 16.0,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "Ingestion from Sources to Landing Zone | cards / archivo / slide / mesh / dark h5"
-      ],
-      "decisions": {
-        "concept": "Ingestion from Sources to Landing Zone",
-        "brief": "Cover: bold numbered badge #01 in yellow highlighter on a floating card, large serif headline “Ingestion: Sources to Landing Zone” centered, soft dark‑blue blob behind, logo top‑right. Title scene: headline slides in from left, accent word *pipeline* italicized, mesh background dark teal. Points: each bullet appears as a thick outlined tile, one tile at a time, voice names the tile, badge slides up. Replace scenes: old icon fades, red X draws, new icon slides in, badge updates to #02 and #03. Code: terminal window drops from top, line of Python highlights, cursor types. Terminal: command line types “spark-submit …”, output scrolls. Flow: arrow chain animates left‑to‑right, each node lights as spoken. Recap: final card fades in, “Next: Transform” text, logo pulses.",
-        "design": {
-          "layout": "cards",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h5",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0d211a",
-            "ink": "#f6f9f8",
-            "accent": "#f476a4"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-05T06:55:38Z",
-      "finished": "2026-12-05T06:56:26Z",
-      "seconds": 48.4,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "From raw logs to dashboards | serif / editorial / slide / solid / vivid h2"
-      ],
-      "decisions": {
-        "concept": "From raw logs to dashboards",
-        "brief": "Use a solid background with soft colour blobs behind a centered serif headline. The cover shows the headline \"From raw logs to dashboards\" in large serif, *italic accent* on \"dashboards\", with a numbered badge #01 in the top-right corner. A subtle slide transition brings each scene. In replace scenes, a red X crosses the old element while a green check appears on the new element; the badge increments. In code scene, a code window slides in, the cursor types the highlighted line. In terminal scene, a terminal window appears and scrolls the command output. In flow scene, a simple arrow diagram draws from left to right. Recap shows badge #04 and a call-to-follow text. Motion stays calm, logo in top-right.",
-        "design": {
-          "layout": "serif",
-          "background": "solid",
-          "font_pair": "editorial",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h2",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#566010",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Incident Response Playbook",
     "status": "ok",
-    "started": "2026-12-05T14:49:18Z",
-    "finished": "2026-12-05T14:49:20Z",
-    "seconds": 2.27,
-    "run_id": "47532023506",
+    "started": "2026-12-06T09:55:41Z",
+    "finished": "2026-12-06T09:55:45Z",
+    "seconds": 3.83,
+    "run_id": "47634806070",
     "error": null,
     "log": [
-      "From Raw to Curated | split / syne / push / grid / vivid h10",
+      "Instant Fix, Rapid Recovery | split / geometric / push / grid / vivid h11 | adjusted: base_hue moved to 330 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "a calm night‑time data centre with teal server lights and a large window over a city",
+      "world": "A data centre at dusk with server racks glowing blue, a single monitor in the foreground, and a subtle mist of code floating in the air.",
       "scene_plan": [
         {
-          "art": "Bright grid background with a header band where headline placeholder sits, a yellow badge #01 in the corner",
+          "art": "A looming server rack with blinking red lights, a magnifying glass hovering over a corrupted data icon, a bold headline overlay.",
           "mascot": "big"
         },
         {
-          "art": "Top‑down view of a data pipeline: three stacked containers represented by boxes, connected by arrows, subtle blue sky backdrop",
+          "art": "A server room with a flickering screen showing a warning icon, a technician in a hoodie pointing to the error, code fragments floating like sparks.",
           "mascot": "corner"
         },
         {
-          "art": "Raw data stack icon crossed out, replaced by a clean database icon, badge #02 in corner",
-          "mascot": "none"
-        },
-        {
-          "art": "Glitchy chart icon replaced by polished graph icon, badge #03 in corner",
-          "mascot": "none"
-        },
-        {
-          "art": "Broken table icon replaced by modern star schema icon, badge #04 in corner",
-          "mascot": "none"
-        },
-        {
-          "art": "Left side old file icons, right side tidy curated dataset icons, split view, subtle gradient",
-          "mascot": "none"
-        },
-        {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": null,
+          "art": "A split-screen of a broken database diagram on the left and a clean, optimized schema on the right, a red X overlaying the old structure.",
+          "mascot": "none"
+        },
+        {
+          "art": "The same broken diagram replaced by an automated backup pipeline icon, a green checkmark overlaying the new setup, a subtle transition arrow.",
+          "mascot": "none"
+        },
+        {
+          "art": "A flowchart of incident steps: detect, isolate, remediate, restore, with each node highlighted sequentially, a pulsing arrow guiding the eye.",
+          "mascot": "none"
+        },
+        {
+          "art": "A clean header stating 'Next lesson: Building Resilient Pipelines', a progress bar with 2/5 filled, the mascot giving a thumbs up.",
           "mascot": "none"
         }
       ],
-      "concept": "From Raw to Curated",
-      "brief": "The reel uses a split layout with a vivid magenta hue. The cover shows a grid background and a header band where the headline placeholder lands; a yellow badge #01 appears in the corner. The flow scene presents a top‑down view of a data pipeline with stacked containers, the eye first hits the container icons and the arrow motion follows the voice. Replace scenes show an old icon crossed out and a new icon with badges #02, #03, #04 appearing as the voice swaps. The compare scene splits the frame into two halves, the left side old icons, the right side new icons, the motion is calm. The terminal scene keeps a clean code window; the recap ends with a calm workspace, the next lesson title placeholder, and a badge #05, inviting follow. All text will be placed over the design, ensuring readability and a premium feel.",
+      "concept": "Instant Fix, Rapid Recovery",
+      "brief": "Design the reel with a solid split layout, geometric font, vivid palette near hue 263, accent offset 180. The cover shows a server rack and magnifying glass, headline first, motion pulls focus to the headline as voice says 'Instant Fix'. The scenario illustration places a warning icon and a technician, voice names the icon, a subtle highlight moves onto it. In the terminal scene the code window stays static. Replace scenes bring a split view, a red X slides over the broken diagram, then a green checkmark replaces it; each motion aligns with the voice. Flow scene animates a step‑by‑step flowchart; each node pulses as it is spoken. The recap frames a clean header and a progress bar, ending with a calm, encouraging tone.",
       "design": {
         "layout": "split",
         "background": "grid",
-        "font_pair": "syne",
+        "font_pair": "geometric",
         "transition": "push",
         "caption_style": "reveal",
-        "hue_family": "h10",
+        "hue_family": "h11",
         "mood": "vivid",
         "motion": "medium",
         "palette": {
-          "bg": "#af1d7e",
+          "bg": "#af1d66",
           "ink": "#ffffff",
-          "accent": "#82fb6a"
+          "accent": "#6afbb3"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "base_hue moved to 330 (away from recent colours)"
+        ]
       },
       "illustrations": {
         "made": 0,
@@ -807,5 +920,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-05T14:53:55Z"
+  "updated": "2026-12-06T10:03:21Z"
 }

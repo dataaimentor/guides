@@ -1,8 +1,71 @@
 {
   "agent": "hook_specialist",
-  "runs": 10,
+  "runs": 12,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T09:48:16Z",
+      "finished": "2026-12-06T09:48:24Z",
+      "seconds": 7.74,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] The mistake that stalls 80% of pipelines and costs you nightly retries | cover negative: You're still ==ignoring== Redshift limits (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "negative",
+          "title": "You're still ==ignoring== Redshift limits",
+          "sticker": "Most pipelines stall",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "The mistake that stalls 80% of pipelines and costs you nightly retries",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Real‑time vs Batch Ingestion",
+      "status": "ok",
+      "started": "2026-12-06T09:47:03Z",
+      "finished": "2026-12-06T09:47:25Z",
+      "seconds": 22.21,
+      "run_id": "47634806070",
+      "error": null,
+      "log": [
+        "picked [contrarian] Everyone assumes streaming always wins, but for terabytes per hour batch stays cheaper and simpler. | cover versus: Streaming vs Batch – which really ==wins==? (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Streaming vs Batch – which really ==wins==?",
+          "sticker": "Common belief",
+          "a": "Streaming",
+          "b": "Batch"
+        },
+        "hook": {
+          "spoken": "Everyone assumes streaming always wins, but for terabytes per hour batch stays cheaper and simpler.",
+          "pattern": "contrarian",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -310,36 +373,38 @@
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Incident Response Playbook",
     "status": "ok",
-    "started": "2026-12-05T14:44:57Z",
-    "finished": "2026-12-05T14:45:25Z",
-    "seconds": 27.55,
-    "run_id": "47532023506",
+    "started": "2026-12-06T09:48:16Z",
+    "finished": "2026-12-06T09:48:24Z",
+    "seconds": 7.74,
+    "run_id": "47634806070",
     "error": null,
     "log": [
-      "picked [question] Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated? | cover question: Where does your data ==disappear==? (score 9.0, similarity 0.00)"
+      "picked [costly_mistake] The mistake that stalls 80% of pipelines and costs you nightly retries | cover negative: You're still ==ignoring== Redshift limits (score 8.0, similarity 0.05)"
     ],
     "decisions": {
       "cover": {
-        "style": "question",
-        "title": "Where does your data ==disappear==?"
+        "style": "negative",
+        "title": "You're still ==ignoring== Redshift limits",
+        "sticker": "Most pipelines stall",
+        "stamp": "Stop"
       },
       "hook": {
-        "spoken": "Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated?",
-        "pattern": "question",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "The mistake that stalls 80% of pipelines and costs you nightly retries",
+        "pattern": "costly_mistake",
+        "score": 8.0,
+        "adjusted": 8.0,
         "candidates": 5
       }
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-05T14:53:55Z"
+  "updated": "2026-12-06T10:03:21Z"
 }
