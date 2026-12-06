@@ -1,8 +1,54 @@
 {
   "agent": "supervisor",
-  "runs": 49,
+  "runs": 51,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-06T21:27:41Z",
+      "finished": "2026-12-06T21:27:41Z",
+      "seconds": 0.01,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Object Storage vs Columnar Warehouse",
+          "Delta Lake on S3 with PySpark",
+          "Schema Evolution & Partition Pruning Performance"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-06T21:27:38Z",
+      "finished": "2026-12-06T21:27:38Z",
+      "seconds": 0.0,
+      "run_id": "47703984751",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "revision 2",
       "status": "ok",
@@ -233,71 +279,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 2",
-      "status": "ok",
-      "started": "2026-12-06T09:53:50Z",
-      "finished": "2026-12-06T09:53:50Z",
-      "seconds": 0.0,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "QA rejected (text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 2,
-          "categories": [
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-06T09:50:30Z",
-      "finished": "2026-12-06T09:50:30Z",
-      "seconds": 0.0,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "QA rejected (text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "revision 2",
+    "subject": "hand-off",
     "status": "ok",
-    "started": "2026-12-06T21:43:07Z",
-    "finished": "2026-12-06T21:43:07Z",
-    "seconds": 0.0,
+    "started": "2026-12-06T21:27:41Z",
+    "finished": "2026-12-06T21:27:41Z",
+    "seconds": 0.01,
     "run_id": "47703984751",
     "error": null,
     "log": [
-      "QA rejected (render, text); routing feedback"
+      "claimed 3 lessons from Data Engineering"
     ],
     "decisions": {
-      "revision": {
-        "attempt": 2,
-        "categories": [
-          "render",
-          "text"
-        ]
-      }
+      "claimed": [
+        "Object Storage vs Columnar Warehouse",
+        "Delta Lake on S3 with PySpark",
+        "Schema Evolution & Partition Pruning Performance"
+      ]
     },
     "models": [],
     "model_failures": 0
@@ -305,5 +305,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-06T21:44:38Z"
+  "updated": "2026-12-06T21:49:01Z"
 }

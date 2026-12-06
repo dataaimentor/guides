@@ -1,12 +1,12 @@
 {
   "workflow": "produce",
   "run_id": "47703984751",
-  "finished": "2026-12-06T21:44:38Z",
+  "finished": "2026-12-06T21:49:01Z",
   "approved": [],
   "failed": [
     "data-engineering--m01-t02-data-lifecycle--04",
     "data-engineering--m01-t02-data-lifecycle--05",
-    "Schema Evolution & Partition Pruning Performance"
+    "data-engineering--m01-t02-data-lifecycle--06"
   ],
-  "events": 18
+  "events": 7
 }

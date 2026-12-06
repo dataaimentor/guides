@@ -1,16 +1,16 @@
 {
-  "checked": "2026-12-06T21:44:56Z",
+  "checked": "2026-12-06T21:49:01Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter",
-    "14 lessons parked after 3 failed attempts"
+    "15 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
   "ready": 1,
   "runway_days": 0.5,
-  "backlog": 23,
+  "backlog": 22,
   "course_progress": {
     "posted": 1,
     "planned_lessons": 39
@@ -33,7 +33,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-06T21:43:07Z"
+      "at": "2026-12-06T21:27:41Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -49,7 +49,7 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-06T21:44:19Z"
+      "at": "2026-12-06T21:48:47Z"
     },
     "hook_specialist": {
       "status": "ok",
