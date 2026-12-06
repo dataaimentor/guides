@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--13",
+  "title": "Incident Response Playbook",
+  "domain": "data-engineering",
+  "run_id": "47635191022",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--13",
+  "sha256": "9a490f87ac1d8f307f4cdded260fbd5b956bffe627a84a743defe60a2b3723a4",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 13",
+  "hook": {
+    "spoken": "Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release.",
+    "pattern": "costly_mistake",
+    "score": 9.0,
+    "why": "Names a concrete mistake and real impact.",
+    "cover_style": "negative",
+    "cover_title": "You're still ignoring WLM limits"
+  },
+  "caption_preview": "You're still ignoring WLM limits\n\nA data pipeline stopped at 80% with no error logs, a common but frustrating incident.\n\nWe discovered the Redshift cluster had ",
+  "created": "2026-12-06T10:10:39Z"
+}

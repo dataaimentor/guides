@@ -1,13 +1,14 @@
 {
   "workflow": "produce",
-  "run_id": "47634806070",
-  "finished": "2026-12-06T10:03:21Z",
-  "approved": [],
+  "run_id": "47635191022",
+  "finished": "2026-12-06T10:13:43Z",
+  "approved": [
+    "Incident Response Playbook"
+  ],
   "failed": [
-    "Incident Response Playbook",
-    "Real‑time vs Batch Ingestion",
+    "data-engineering--m01-t02-data-lifecycle--01",
     "data-engineering--m01-t02-data-lifecycle--02",
     "data-engineering--m01-t02-data-lifecycle--03"
   ],
-  "events": 29
+  "events": 13
 }

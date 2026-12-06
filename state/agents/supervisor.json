@@ -1,8 +1,55 @@
 {
   "agent": "supervisor",
-  "runs": 41,
+  "runs": 43,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-06T10:03:49Z",
+      "finished": "2026-12-06T10:03:49Z",
+      "seconds": 0.01,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Incident Response Playbook",
+          "Real‑time vs Batch Ingestion",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-06T10:03:49Z",
+      "finished": "2026-12-06T10:03:49Z",
+      "seconds": 0.0,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "revision 2",
       "status": "ok",
@@ -233,74 +280,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.01,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-05T21:25:35Z",
-      "finished": "2026-12-05T21:25:35Z",
-      "seconds": 0.0,
-      "run_id": "47571063876",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "revision 2",
+    "subject": "hand-off",
     "status": "ok",
-    "started": "2026-12-06T09:57:56Z",
-    "finished": "2026-12-06T09:57:56Z",
-    "seconds": 0.0,
-    "run_id": "47634806070",
+    "started": "2026-12-06T10:03:49Z",
+    "finished": "2026-12-06T10:03:49Z",
+    "seconds": 0.01,
+    "run_id": "47635191022",
     "error": null,
     "log": [
-      "QA rejected (audio, text); routing feedback"
+      "claimed 4 lessons from Data Engineering"
     ],
     "decisions": {
-      "revision": {
-        "attempt": 2,
-        "categories": [
-          "audio",
-          "text"
-        ]
-      }
+      "claimed": [
+        "Incident Response Playbook",
+        "Real‑time vs Batch Ingestion",
+        "Kafka Consumer in Python (Avro)",
+        "Low‑Latency Ingestion on Limited Bandwidth"
+      ]
     },
     "models": [],
     "model_failures": 0
@@ -308,5 +307,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-06T10:03:21Z"
+  "updated": "2026-12-06T10:13:43Z"
 }

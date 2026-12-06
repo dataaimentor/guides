@@ -1,8 +1,39 @@
 {
   "agent": "video_producer",
-  "runs": 19,
+  "runs": 20,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T10:06:18Z",
+      "finished": "2026-12-06T10:07:20Z",
+      "seconds": 61.76,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "rendered 50.52s, 1212 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.52,
+          "frames": 1212,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Incident Response Playbook",
       "status": "ok",
@@ -335,62 +366,32 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T07:59:55Z",
-      "finished": "2026-12-05T08:01:20Z",
-      "seconds": 85.32,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "rendered 50.5s, 1212 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.5,
-          "frames": 1212,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Incident Response Playbook",
     "status": "ok",
-    "started": "2026-12-06T09:55:45Z",
-    "finished": "2026-12-06T09:56:39Z",
-    "seconds": 53.62,
-    "run_id": "47634806070",
+    "started": "2026-12-06T10:06:18Z",
+    "finished": "2026-12-06T10:07:20Z",
+    "seconds": 61.76,
+    "run_id": "47635191022",
     "error": null,
     "log": [
-      "rendered 45.59s, 1094 frames, voice af_heart, text scale 0.88-1.00"
+      "rendered 50.52s, 1212 frames, voice am_michael, text scale 0.96-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 45.59,
-        "frames": 1094,
-        "voice": "af_heart",
+        "duration_sec": 50.52,
+        "frames": 1212,
+        "voice": "am_michael",
         "text_scale": [
           1,
-          0.92,
+          0.96,
           1,
           1,
           1,
-          0.88,
+          1,
+          1,
           1
         ]
       }
@@ -401,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-06T10:03:21Z"
+  "updated": "2026-12-06T10:13:43Z"
 }

@@ -10,5 +10,11 @@
     "pattern": "number",
     "cover_style": "number",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03"
+  },
+  {
+    "spoken": "Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release.",
+    "pattern": "costly_mistake",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--13"
   }
 ]

@@ -1,8 +1,92 @@
 {
   "agent": "video_qa",
-  "runs": 19,
+  "runs": 20,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T10:07:20Z",
+      "finished": "2026-12-06T10:10:39Z",
+      "seconds": 198.93,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "APPROVED - 11/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 11,
+          "total": 12,
+          "failed": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Incident Response Playbook",
       "status": "ok",
@@ -954,115 +1038,25 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T08:01:20Z",
-      "finished": "2026-12-05T08:04:42Z",
-      "seconds": 202.17,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 1 · Data Engineering Overview\", \"px\": 30}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Incident Response Playbook",
     "status": "ok",
-    "started": "2026-12-06T09:56:39Z",
-    "finished": "2026-12-06T09:57:56Z",
-    "seconds": 77.06,
-    "run_id": "47634806070",
+    "started": "2026-12-06T10:07:20Z",
+    "finished": "2026-12-06T10:10:39Z",
+    "seconds": 198.93,
+    "run_id": "47635191022",
     "error": null,
     "log": [
-      "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Stop\", \"rect\": [59, 505, 330, 632]}, {\"scene\": 1, \"type\": \"scenario\", \"kind\": \"font_too_small\", \"text\": \"Problem\", \"px\": 29}, {\"scene\": 1, \"type\": \"sce; ocr_readability: [{\"scene\": 5, \"type\": \"flow\", \"match\": 0.27}]; scene_"
+      "APPROVED - 11/12 checks passed"
     ],
     "decisions": {
       "qa": {
-        "approved": false,
-        "passed": 8,
+        "approved": true,
+        "passed": 11,
         "total": 12,
-        "failed": [
-          "layout",
-          "ocr_readability",
-          "scene_sync"
-        ],
+        "failed": [],
         "checks": [
           {
             "check": "container",
@@ -1081,7 +1075,7 @@
           },
           {
             "check": "layout",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1101,7 +1095,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1116,7 +1110,7 @@
           },
           {
             "check": "scene_sync",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1133,5 +1127,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-06T10:03:21Z"
+  "updated": "2026-12-06T10:13:43Z"
 }

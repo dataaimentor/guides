@@ -1,8 +1,69 @@
 {
   "agent": "hook_specialist",
-  "runs": 12,
+  "runs": 14,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-06T10:12:15Z",
+      "finished": "2026-12-06T10:12:27Z",
+      "seconds": 12.75,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "picked [contrarian] Micro‑batching actually saves bandwidth, contrary to the myth. | cover question: Why does micro‑batching save bandwidth? (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "Why does micro‑batching save bandwidth?",
+          "sticker": "Common myth debunked"
+        },
+        "hook": {
+          "spoken": "Micro‑batching actually saves bandwidth, contrary to the myth.",
+          "pattern": "contrarian",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Incident Response Playbook",
+      "status": "ok",
+      "started": "2026-12-06T10:05:04Z",
+      "finished": "2026-12-06T10:05:23Z",
+      "seconds": 18.73,
+      "run_id": "47635191022",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release. | cover negative: You're still ignoring ==WLM limits== (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "negative",
+          "title": "You're still ignoring ==WLM limits==",
+          "sticker": "Midnight release crash",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Incident Response Playbook",
       "status": "ok",
@@ -309,102 +370,40 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T06:47:22Z",
-      "finished": "2026-12-05T06:47:50Z",
-      "seconds": 27.69,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Saving raw CSVs every hour makes your models break when data changes at 2 AM. | cover warning: Saving raw CSVs each hour ==breaks== models (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "Saving raw CSVs each hour ==breaks== models",
-          "sticker": "2 AM crash risk"
-        },
-        "hook": {
-          "spoken": "Saving raw CSVs every hour makes your models break when data changes at 2 AM.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-05T06:45:56Z",
-      "finished": "2026-12-05T06:46:21Z",
-      "seconds": 24.86,
-      "run_id": "47490397670",
-      "error": null,
-      "log": [
-        "picked [number] Teams that automate ingestion cut pipeline latency by 3× and save $50k yearly. | cover number: Automation cuts latency ==3×== and saves $50k (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Automation cuts latency ==3×== and saves $50k",
-          "sticker": "Real savings",
-          "big": "3x"
-        },
-        "hook": {
-          "spoken": "Teams that automate ingestion cut pipeline latency by 3× and save $50k yearly.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Incident Response Playbook",
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
     "status": "ok",
-    "started": "2026-12-06T09:48:16Z",
-    "finished": "2026-12-06T09:48:24Z",
-    "seconds": 7.74,
-    "run_id": "47634806070",
+    "started": "2026-12-06T10:12:15Z",
+    "finished": "2026-12-06T10:12:27Z",
+    "seconds": 12.75,
+    "run_id": "47635191022",
     "error": null,
     "log": [
-      "picked [costly_mistake] The mistake that stalls 80% of pipelines and costs you nightly retries | cover negative: You're still ==ignoring== Redshift limits (score 8.0, similarity 0.05)"
+      "picked [contrarian] Micro‑batching actually saves bandwidth, contrary to the myth. | cover question: Why does micro‑batching save bandwidth? (score 8.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
-        "style": "negative",
-        "title": "You're still ==ignoring== Redshift limits",
-        "sticker": "Most pipelines stall",
-        "stamp": "Stop"
+        "style": "question",
+        "title": "Why does micro‑batching save bandwidth?",
+        "sticker": "Common myth debunked"
       },
       "hook": {
-        "spoken": "The mistake that stalls 80% of pipelines and costs you nightly retries",
-        "pattern": "costly_mistake",
+        "spoken": "Micro‑batching actually saves bandwidth, contrary to the myth.",
+        "pattern": "contrarian",
         "score": 8.0,
         "adjusted": 8.0,
         "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
     "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-06T10:03:21Z"
+  "updated": "2026-12-06T10:13:43Z"
 }
