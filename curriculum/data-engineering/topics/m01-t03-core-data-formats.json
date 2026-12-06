@@ -1,0 +1,189 @@
+{
+  "topic_id": "m01-t03-core-data-formats",
+  "title": "Core Data Formats",
+  "module_id": "m01",
+  "created": "2026-12-06T21:27:41Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "Data format landscape",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--01",
+          "title": "Why data format choice matters",
+          "kind": "concept",
+          "angle": "Sets the cost, performance, and governance baseline",
+          "key_points": [
+            "Different formats have distinct read/write latency",
+            "Schema enforcement varies, impacting data quality",
+            "Compression and storage cost differ per format"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--02",
+          "title": "Reading CSV vs JSON with Pandas",
+          "kind": "code_walkthrough",
+          "angle": "Shows practical API differences for quick prototyping",
+          "key_points": [
+            "use pd.read_csv for delimited rows",
+            "use pd.read_json for line-delimited JSON",
+            "specify orient='records' for array JSON",
+            "handle missing values consistently"
+          ],
+          "code_hint": "Python: import pandas as pd\n# CSV\ncsv_df = pd.read_csv('data.csv')\n# JSON lines\njson_df = pd.read_json('data.jsonl', lines=True)",
+          "scenario": null
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Row-oriented formats: CSV & JSON",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--03",
+          "title": "Migrating legacy CSV pipelines to JSON",
+          "kind": "real_project",
+          "angle": "Modernizes ingestion while preserving downstream contracts",
+          "key_points": [
+            "Map CSV columns to JSON keys",
+            "Introduce schema versioning in JSON",
+            "Update downstream parsers to handle optional fields",
+            "Benchmark I/O to verify no regressions"
+          ],
+          "code_hint": "Python: import csv, json\nwith open('old.csv') as f, open('new.jsonl','w') as out:\n    reader = csv.DictReader(f)\n    for row in reader:\n        out.write(json.dumps(row)+'\\n')",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--04",
+          "title": "Client needs schema validation for JSON payloads",
+          "kind": "client_scenario",
+          "angle": "Ensures contract compliance before data lands in lake",
+          "key_points": [
+            "Client supplies JSON Schema v7",
+            "Implement fast validation with jsonschema library",
+            "Fail fast on schema mismatch and alert client",
+            "Store validated payloads in a raw zone for audit"
+          ],
+          "code_hint": null,
+          "scenario": "A fintech client requires every inbound transaction record to conform to a strict schema; senior engineer integrates jsonschema validation in the ingestion Lambda and returns detailed error messages to the client’s ETL team."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Columnar & binary formats: Parquet & Avro",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--05",
+          "title": "Parquet vs Avro: compression and schema",
+          "kind": "concept",
+          "angle": "Helps pick the right columnar format for analytics vs streaming",
+          "key_points": [
+            "Parquet is columnar, excels in scan-heavy analytics",
+            "Avro is row-oriented binary, ideal for event streams",
+            "Both embed schema; Avro stores it with each file, Parquet in footer",
+            "Snappy compression is default for Parquet, Deflate for Avro"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--06",
+          "title": "Optimizing Spark job with Parquet partitioning",
+          "kind": "complex_problem",
+          "angle": "Reduces shuffle and I/O for massive fact tables",
+          "key_points": [
+            "Identify high‑cardinality query filters (e.g., date, region)",
+            "Rewrite write path to partition by those columns",
+            "Use predicate push‑down to prune partitions",
+            "Monitor task duration before and after to quantify gain"
+          ],
+          "code_hint": "Scala: df.write.partitionBy(\"event_date\",\"region\").parquet(\"s3://lake/fact/\")",
+          "scenario": "Reduces shuffle and I/O for massive fact tables"
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--07",
+          "title": "Broken Avro schema causing downstream failures",
+          "kind": "adhoc_incident",
+          "angle": "Shows rapid diagnosis when schema drift breaks pipelines",
+          "key_points": [
+            "Symptom: Consumer job throws MissingFieldException",
+            "Root cause: Producer added a required field without updating schema registry",
+            "Fix: Register new schema version, enable backward compatibility, redeploy consumer",
+            "Prevention: Enforce CI check that schema changes are compatible"
+          ],
+          "code_hint": null,
+          "scenario": "Shows rapid diagnosis when schema drift breaks pipelines"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Choosing the right format",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--08",
+          "title": "Decision matrix for storage vs transfer",
+          "kind": "concept",
+          "angle": "Provides a quick checklist for engineers to decide format per use‑case",
+          "key_points": [
+            "If data is immutable and analytic‑heavy → Parquet",
+            "Provides a quick checklist for engineers to decide format per use‑case"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--09",
+          "title": "code_hint",
+          "kind": "concept",
+          "angle": "",
+          "key_points": [
+            "code_hint",
+            "Where code_hint breaks in production"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--10",
+          "title": ":null",
+          "kind": "concept",
+          "angle": "",
+          "key_points": [
+            ":null",
+            "Where :null breaks in production"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--11",
+          "title": "scenario",
+          "kind": "concept",
+          "angle": "",
+          "key_points": [
+            "scenario",
+            "Where scenario breaks in production"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t03-core-data-formats--12",
+          "title": ":null",
+          "kind": "concept",
+          "angle": "",
+          "key_points": [
+            ":null",
+            "Where :null breaks in production"
+          ],
+          "code_hint": null,
+          "scenario": null
+        }
+      ]
+    }
+  ]
+}
