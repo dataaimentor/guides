@@ -1,8 +1,83 @@
 {
   "agent": "art_director",
-  "runs": 25,
+  "runs": 26,
   "failures": 2,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T10:09:15Z",
+      "finished": "2026-12-07T10:09:52Z",
+      "seconds": 37.38,
+      "run_id": "47796760071",
+      "error": null,
+      "log": [
+        "Load‑then‑transform pipeline | sticker / archivo / wipe / mesh / light h8 | adjusted: base_hue moved to 250 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a sleek data‑ops lab with brushed‑steel tables, teal server racks glowing, and a large glass wall overlooking a city skyline at dusk",
+        "scene_plan": [
+          {
+            "art": "wide‑angle view of the data‑ops lab, teal light spilling from server racks, a floating rectangular panel in the upper half ready for the title, soft shadow beneath",
+            "mascot": "big"
+          },
+          {
+            "art": "central table holds a large wooden crate labeled ‘ETL’, a sleek glass container labeled ‘ELT’ beside it, red X hovering over the crate, badge #01 top‑right",
+            "mascot": "corner"
+          },
+          {
+            "art": "same table now shows a rusted pipe marked ‘batch load’ and a modern data stream pipe marked ‘stream load’, red X over the pipe, badge #02 top‑right",
+            "mascot": "none"
+          },
+          {
+            "art": "split screen with left side a stack of CSV files on a desk, right side a floating cloud storage icon, thin vertical line dividing, badge #03 appears",
+            "mascot": "none"
+          },
+          {
+            "art": "3‑D flow diagram projected on a glass board, teal arrows move from source to warehouse to analytics, highlighted path glows, badge #04 floats top‑right",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "lab wall displays a large poster with the phrase ‘Next lesson: orchestration’, subtle vignette, badge #05 bottom‑left, space for a short call‑to‑action",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Load‑then‑transform pipeline",
+        "brief": "Use the sticker layout with heavy black sans tiles, thick outlines, and ==yellow highlighter== accents on a teal base (hue 183). The cover shows a bold title panel centered; the swap badge #01 slides in from the left as the voice says “ETL vs ELT”. In each replace scene the eye lands on the old element under a red X, then the new element fades in while badge #02 or #03 pops top‑right. The compare scene splits the screen, left side appears first, then right side slides in. The flow diagram draws a moving arrow line, then the terminal types code line by line. End with a recap poster, badge #05 drops, logo top‑right. Motion stays punchy, synced to speech.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#eeebf9",
+            "ink": "#120e25",
+            "accent": "#3d7109"
+          },
+          "variety_changes": [
+            "base_hue moved to 250 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -773,88 +848,70 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "failed",
-      "started": "2026-12-05T09:49:48Z",
-      "finished": "2026-12-05T09:50:50Z",
-      "seconds": 61.49,
-      "run_id": "47505808030",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199609, Requested 2199. Please try again in 13m1.055999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-06T21:39:47Z",
-    "finished": "2026-12-06T21:40:16Z",
-    "seconds": 28.93,
-    "run_id": "47703984751",
+    "started": "2026-12-07T10:09:15Z",
+    "finished": "2026-12-07T10:09:52Z",
+    "seconds": 37.38,
+    "run_id": "47796760071",
     "error": null,
     "log": [
-      "Partition Pruning: Schema Evolution in Action | editorial / syne / wipe / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
+      "Load‑then‑transform pipeline | sticker / archivo / wipe / mesh / light h8 | adjusted: base_hue moved to 250 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "a dimly lit data center with rows of server racks, subtle teal LED lighting, a large glass window showing a night city skyline",
+      "world": "a sleek data‑ops lab with brushed‑steel tables, teal server racks glowing, and a large glass wall overlooking a city skyline at dusk",
       "scene_plan": [
         {
-          "art": "A stylized data cluster icon in the center, surrounded by floating nodes, a bright yellow highlighter over the word 'Pruning', a numbered badge #01 in the top left corner, and a subtle teal glow background",
+          "art": "wide‑angle view of the data‑ops lab, teal light spilling from server racks, a floating rectangular panel in the upper half ready for the title, soft shadow beneath",
           "mascot": "big"
         },
         {
-          "art": "A low angle view of a server rack, one server glowing red, a terminal window on a monitor with a blinking cursor and an error message in red text, a teal background",
+          "art": "central table holds a large wooden crate labeled ‘ETL’, a sleek glass container labeled ‘ELT’ beside it, red X hovering over the crate, badge #01 top‑right",
+          "mascot": "corner"
+        },
+        {
+          "art": "same table now shows a rusted pipe marked ‘batch load’ and a modern data stream pipe marked ‘stream load’, red X over the pipe, badge #02 top‑right",
           "mascot": "none"
         },
         {
-          "art": "The red error icon replaced by a green check mark, badge changes to #02, the terminal window now shows a green success message, background remains teal",
-          "mascot": "corner"
+          "art": "split screen with left side a stack of CSV files on a desk, right side a floating cloud storage icon, thin vertical line dividing, badge #03 appears",
+          "mascot": "none"
+        },
+        {
+          "art": "3‑D flow diagram projected on a glass board, teal arrows move from source to warehouse to analytics, highlighted path glows, badge #04 floats top‑right",
+          "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "The green check mark fades into a simple bar chart showing performance improvement, badge updates to #03, background stays teal",
+          "art": "lab wall displays a large poster with the phrase ‘Next lesson: orchestration’, subtle vignette, badge #05 bottom‑left, space for a short call‑to‑action",
           "mascot": "corner"
-        },
-        {
-          "art": "A clean flowchart with nodes representing schema, partition, and pruning logic, arrows in teal, badge #04 in corner",
-          "mascot": "none"
-        },
-        {
-          "art": "Large headline 'Schema Evolution = Faster Queries', badge #05 in top left, a subtle teal underline, background teal",
-          "mascot": "none"
         }
       ],
-      "concept": "Partition Pruning: Schema Evolution in Action",
-      "brief": "The cover shows a bold headline with a yellow highlighter over the word 'Pruning', a numbered badge #01, and a stylized data cluster icon. The scenario scene opens with a dim server rack, a terminal window blinking, and a single highlighted error line. The first replace scene swaps the error icon for a green success tick, with the badge updating to #02. Code scene displays a concise SQL ALTER TABLE statement on a clean white background. Terminal scene shows the executed command and a success banner. The second replace scene fades the success tick into a performance graph, badge becomes #03. Flow scene illustrates a flowchart of partition pruning logic, badge remains #04. Recap scene recaps the key takeaway in large type, badge #05, with a call-to-action. All motion is calm, text appears in sync with voice, the accent hue is a muted teal offset by 210°, and captions reveal the next words.",
+      "concept": "Load‑then‑transform pipeline",
+      "brief": "Use the sticker layout with heavy black sans tiles, thick outlines, and ==yellow highlighter== accents on a teal base (hue 183). The cover shows a bold title panel centered; the swap badge #01 slides in from the left as the voice says “ETL vs ELT”. In each replace scene the eye lands on the old element under a red X, then the new element fades in while badge #02 or #03 pops top‑right. The compare scene splits the screen, left side appears first, then right side slides in. The flow diagram draws a moving arrow line, then the terminal types code line by line. End with a recap poster, badge #05 drops, logo top‑right. Motion stays punchy, synced to speech.",
       "design": {
-        "layout": "editorial",
+        "layout": "sticker",
         "background": "mesh",
-        "font_pair": "syne",
+        "font_pair": "archivo",
         "transition": "wipe",
         "caption_style": "reveal",
         "hue_family": "h8",
         "mood": "light",
-        "motion": "calm",
+        "motion": "punchy",
         "palette": {
-          "bg": "#ecebf9",
-          "ink": "#100e25",
-          "accent": "#357109"
+          "bg": "#eeebf9",
+          "ink": "#120e25",
+          "accent": "#3d7109"
         },
         "variety_changes": [
-          "base_hue moved to 245 (away from recent colours)",
-          "mood -> light"
+          "base_hue moved to 250 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -864,12 +921,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-06T21:44:38Z"
+  "updated": "2026-12-07T10:17:46Z"
 }

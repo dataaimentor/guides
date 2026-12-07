@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 17,
+  "runs": 18,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-07T10:07:02Z",
+      "finished": "2026-12-07T10:07:02Z",
+      "seconds": 0.01,
+      "run_id": "47796760071",
+      "error": null,
+      "log": [
+        "Data Engineering: 20 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 20,
+        "next_lessons": [
+          "ETL vs ELT Paradigm Shift",
+          "Spark Structured Streaming Window Aggregation",
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Airflow DAG Design Patterns",
+          "Dynamic Task Mapping for Per‑Customer Pipelines"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-05T09:53:46Z",
-      "finished": "2026-12-05T09:53:46Z",
-      "seconds": 0.01,
-      "run_id": "47506184658",
-      "error": null,
-      "log": [
-        "Data Engineering: 23 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 23,
-        "next_lessons": [
-          "Storage & Modeling: Raw, Refined, Curated",
-          "Orchestration & Scheduling",
-          "Monitoring & Alerting",
-          "Partitioning & Indexing Strategies",
-          "Handling Schema Evolution"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-06T21:27:38Z",
-    "finished": "2026-12-06T21:27:41Z",
-    "seconds": 3.21,
-    "run_id": "47703984751",
+    "started": "2026-12-07T10:07:02Z",
+    "finished": "2026-12-07T10:07:02Z",
+    "seconds": 0.01,
+    "run_id": "47796760071",
     "error": null,
     "log": [
-      "Data Engineering: 23 lessons waiting (target 14)"
+      "Data Engineering: 20 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 23,
+      "backlog": 20,
       "next_lessons": [
-        "Object Storage vs Columnar Warehouse",
-        "Delta Lake on S3 with PySpark",
-        "Schema Evolution & Partition Pruning Performance",
         "ETL vs ELT Paradigm Shift",
-        "Spark Structured Streaming Window Aggregation"
+        "Spark Structured Streaming Window Aggregation",
+        "Job Stalls Due to Skewed Join – Root Cause & Fix",
+        "Airflow DAG Design Patterns",
+        "Dynamic Task Mapping for Per‑Customer Pipelines"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-06T21:54:00Z"
+  "updated": "2026-12-07T10:17:46Z"
 }
