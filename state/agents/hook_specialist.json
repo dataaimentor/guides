@@ -1,8 +1,39 @@
 {
   "agent": "hook_specialist",
-  "runs": 17,
+  "runs": 18,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T14:57:34Z",
+      "finished": "2026-12-07T14:58:11Z",
+      "seconds": 36.42,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "picked [number] ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers. | cover number: ELT gives ==2×== compute reuse (score 8.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "ELT gives ==2×== compute reuse",
+          "sticker": "Scale cheap",
+          "big": "2×"
+        },
+        "hook": {
+          "spoken": "ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers.",
+          "pattern": "number",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -339,64 +370,31 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-05T07:59:32Z",
-      "finished": "2026-12-05T07:59:59Z",
-      "seconds": 27.79,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "picked [challenge] Script or pipeline? Which builds versioned Parquet fastest? | cover versus: Script vs Pipeline? Build Parquet ==fastest==? (score 9.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Script vs Pipeline? Build Parquet ==fastest==?",
-          "sticker": "Test your speed",
-          "a": "Script",
-          "b": "Pipeline"
-        },
-        "hook": {
-          "spoken": "Script or pipeline? Which builds versioned Parquet fastest?",
-          "pattern": "challenge",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T10:08:21Z",
-    "finished": "2026-12-07T10:09:15Z",
-    "seconds": 53.85,
-    "run_id": "47796760071",
+    "started": "2026-12-07T14:57:34Z",
+    "finished": "2026-12-07T14:58:11Z",
+    "seconds": 36.42,
+    "run_id": "47847714955",
     "error": null,
     "log": [
-      "picked [before_after] Before ELT we stored three copies per pipeline; after, a single raw table powers all downstream jobs. | cover versus: 3 copies vs 1 raw – which ==scales==? (score 9.0, similarity 0.04)"
+      "picked [number] ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers. | cover number: ELT gives ==2×== compute reuse (score 8.0, similarity 0.04)"
     ],
     "decisions": {
       "cover": {
-        "style": "versus",
-        "title": "3 copies vs 1 raw – which ==scales==?",
-        "sticker": "Scale smarter",
-        "a": "3 copies",
-        "b": "1 raw"
+        "style": "number",
+        "title": "ELT gives ==2×== compute reuse",
+        "sticker": "Scale cheap",
+        "big": "2×"
       },
       "hook": {
-        "spoken": "Before ELT we stored three copies per pipeline; after, a single raw table powers all downstream jobs.",
-        "pattern": "before_after",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers.",
+        "pattern": "number",
+        "score": 8.0,
+        "adjusted": 8.0,
         "candidates": 5
       }
     },
@@ -408,5 +406,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-07T10:17:46Z"
+  "updated": "2026-12-07T15:13:56Z"
 }

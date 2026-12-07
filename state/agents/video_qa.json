@@ -1,8 +1,269 @@
 {
   "agent": "video_qa",
-  "runs": 24,
+  "runs": 27,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:07:21Z",
+      "finished": "2026-12-07T15:08:45Z",
+      "seconds": 84.49,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]; scene_sync: [{\"scene\": 4, \"drift\": -1.57}, {\"scene\": 5, \"drift\": -1.07}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:03:42Z",
+      "finished": "2026-12-07T15:05:03Z",
+      "seconds": 80.77,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]; scene_sync: [{\"scene\": 6, \"drift\": -1.08}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:00:15Z",
+      "finished": "2026-12-07T15:01:40Z",
+      "seconds": 85.3,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]; scene_sync: [{\"scene\": 3, \"drift\": -1.41}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -780,277 +1041,18 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:50:58Z",
-      "finished": "2026-12-05T14:52:27Z",
-      "seconds": 89.24,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.4}]; scene_sync: [{\"scene\": 7, \"drift\": -1.06}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "ocr_readability",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:47:45Z",
-      "finished": "2026-12-05T14:49:13Z",
-      "seconds": 87.92,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T09:48:37Z",
-      "finished": "2026-12-05T09:50:00Z",
-      "seconds": 83.53,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.4}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T10:11:30Z",
-    "finished": "2026-12-07T10:14:57Z",
-    "seconds": 207.33,
-    "run_id": "47796760071",
+    "started": "2026-12-07T15:07:21Z",
+    "finished": "2026-12-07T15:08:45Z",
+    "seconds": 84.49,
+    "run_id": "47847714955",
     "error": null,
     "log": [
-      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Scale smarter\", \"rect\": [62, 1109, 425, 1214]}]; scene_sync: \"4 scenes in sync\""
+      "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]; scene_sync: [{\"scene\": 4, \"drift\": -1.57}, {\"scene\": 5, \"drift\": -1.07}]"
     ],
     "decisions": {
       "qa": {
@@ -1058,7 +1060,7 @@
         "passed": 9,
         "total": 12,
         "failed": [
-          "layout",
+          "ocr_readability",
           "scene_sync"
         ],
         "checks": [
@@ -1079,7 +1081,7 @@
           },
           {
             "check": "layout",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1099,7 +1101,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": true,
+            "ok": false,
             "skipped": false
           },
           {
@@ -1131,5 +1133,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-07T10:17:46Z"
+  "updated": "2026-12-07T15:13:56Z"
 }

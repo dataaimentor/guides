@@ -1,8 +1,235 @@
 {
   "agent": "art_director",
-  "runs": 26,
+  "runs": 29,
   "failures": 2,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:05:16Z",
+      "finished": "2026-12-07T15:05:47Z",
+      "seconds": 30.94,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "ETL vs ELT: Data Flow Shift | editorial / bebas / fade / mesh / light h8",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A quiet data‑center lounge at dusk, soft teal walls, faint server glow, and a large window showing a city skyline.",
+        "scene_plan": [
+          {
+            "art": "soft teal data‑center wall with faint server racks, a glowing blue grid backdrop, space for bold headline and badge",
+            "mascot": "big"
+          },
+          {
+            "art": "wide console desk with two stacked boxes labeled ETL and ELT, each highlighted by numbered badges #01 and #02",
+            "mascot": "none"
+          },
+          {
+            "art": "split panel showing a clogged pipe for ETL and a smooth conduit for ELT, light shading emphasizes contrast",
+            "mascot": "corner"
+          },
+          {
+            "art": "animated arrow path winding through data nodes, first segment dim, second bright, illustrating process flow",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "checklist board with crossed‑out batch load item and highlighted streaming tick, red X over old method",
+            "mascot": "none"
+          },
+          {
+            "art": "clean slate with a single large question mark and next lesson title, subtle gradient background",
+            "mascot": "none"
+          }
+        ],
+        "concept": "ETL vs ELT: Data Flow Shift",
+        "brief": "Use editorial layout with light mood, base hue 240 and accent offset 180 for strong contrast. Background is a subtle mesh pattern. First frame shows a bold headline in large Bebas, high‑contrast white on dark teal, centered with a numbered badge #01; mascot appears big bottom‑left. Each replace scene drops a numbered badge and swaps an X‑crossed element as the voice names it, motion is calm slide‑in timed to the script. Compare scene uses a split panel with one side dim, the other bright. Flow scene features a thick arrow path that lights up exactly when spoken. Code and terminal panels stay clean with no illustration. Final recap displays a large question mark and next lesson title, mascot none, inviting follow‑up.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "bebas",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ebebf9",
+            "ink": "#0e0e25",
+            "accent": "#636308"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:01:49Z",
+      "finished": "2026-12-07T15:02:18Z",
+      "seconds": 29.55,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "ETL vs ELT: Shift the Pipeline | editorial / bebas / fade / mesh / light h8",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A quiet night‑time data centre, teal server lights humming, large glass window showing a city skyline under a moonlit sky.",
+        "scene_plan": [
+          {
+            "art": "A dimly lit data‑centre aisle with rows of servers, soft teal glow, blurred city window in the background; space above for title panel.",
+            "mascot": "big"
+          },
+          {
+            "art": "A top‑down view of a data pipeline diagram, a single bold arrow tracing from raw source to storage, light accent line trailing.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split screen showing \"Stop loading data into staging\" on the left, \"Load directly into warehouse\" on the right, each with a numbered badge sliding in.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two stacked blocks labeled \"ETL\" and \"ELT\"; the left block fades to gray while the right block brightens as the voice contrasts them.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Another \"stop doing\" list: \"Avoid manual schema mapping\" versus \"Use auto‑schema inference\", badges #03 appear with a brief slide.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A calm fade of the badge #04 into the lower‑right corner, overlaying a short recap text panel, ending with a subtle brand logo.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "ETL vs ELT: Shift the Pipeline",
+        "brief": "Use a light editorial layout with a 240° base hue and a complementary 180° accent offset. Background is a subtle mesh pattern in soft gray. The cover features a bold, high‑contrast title in Bebas, centered over a blurred data‑center silhouette; the badge #01 appears in the top‑right corner and pulses as the voice says the hook. Scene 1 (flow) shows a single arrow moving from source to destination; the arrow animates on the spoken word. Replace scenes use the numbered badge (##02, ##03) that slides in from the left as each \"stop doing…do\" line is spoken. Compare scene presents two side‑by‑side blocks, the left dimmed until the voice mentions the old method, then the right brightens; sync the highlight 0.2 s earlier to fix drift. Terminal scene is a clean code window with typed commands appearing in sync. Recap ends with badge #04 and a call‑to‑action bar, calm fade out. All captions reveal 2‑4 words, lit on the accent colour, with upcoming words dimmed.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "bebas",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ebebf9",
+            "ink": "#0e0e25",
+            "accent": "#636308"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T14:58:11Z",
+      "finished": "2026-12-07T14:58:47Z",
+      "seconds": 35.86,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "ETL → ELT transformation | editorial / bebas / fade / mesh / light h8",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek modern data hub with glass walls, cyan‑lit servers, and a large digital board displaying pipeline diagrams.",
+        "scene_plan": [
+          {
+            "art": "A wide-angle view of a glass-walled data hub at sunrise, soft cyan server lights, a floating translucent panel in the upper half ready for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "A side view of an industrial conveyor belt moving raw data crates toward a bulky extractor, contrasted with a sleek vertical stack where data flows upward into a transformer.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A close-up of a glowing database table being filled line by line, then a bright query engine pulling the data up instantly, illustrating ELT's in-place processing.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A panoramic lake of raw CSV files shimmering under a digital sun, beside a polished data warehouse building where refined tables sparkle, highlighting the shift.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A futuristic dashboard with two side-by-side gauges: one red needle stuck on high latency, the other green needle racing low latency, visualizing performance gain.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A developer’s workspace with a large monitor displaying a SQL command populating tables, while a secondary screen shows a concise Python script loading data directly, emphasizing simplicity.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "ETL → ELT transformation",
+        "brief": "Use a light editorial layout with a 240° base hue and a 180° accent offset in soft cyan. Background is a subtle mesh pattern; transitions fade. The cover shows a bold title on a translucent upper panel, a numbered swap badge #01 in the top‑right, and the mascot big at bottom‑left; the badge slides in as the hook is spoken. Each replace scene places the swap badge (#02‑#07) in the same corner, animating in sync with the voice while the main illustration stays static, then a highlighted element (e.g., conveyor belt, database table) fades in from the left. Captions reveal 2‑4 words with the spoken word lit. The recap returns the badge #08, the title fades out, and the mascot corner glows, inviting the viewer to follow.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "bebas",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ebebf9",
+            "ink": "#0e0e25",
+            "accent": "#636308"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -629,260 +856,37 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T09:47:25Z",
-      "finished": "2026-12-06T09:47:28Z",
-      "seconds": 2.77,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "Data Flow: Live vs Batch | terminal / wide / fade / grid / dark h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a dimly lit server room with glowing LED panels and a large window overlooking a city skyline at night",
-        "scene_plan": [
-          {
-            "art": "A split view of a glowing live data stream on the left and a stack of batch files on the right, with a large numbered badge #01 in the center, all against a grid background",
-            "mascot": "big"
-          },
-          {
-            "art": "A simplified network diagram: a data source icon, an arrow leading to a real‑time processing node, then to a storage icon; the arrow is highlighted when spoken",
-            "mascot": "corner"
-          },
-          {
-            "art": "A real‑time ingestion icon (live clock) replaced by a batch ingestion icon (calendar); the replacement swap is shown with a red X overlay on the old icon",
-            "mascot": "none"
-          },
-          {
-            "art": "Same icons swapped again: batch icon replaced by real‑time icon, with a subtle animation",
-            "mascot": "none"
-          },
-          {
-            "art": "Two side‑by‑side icons: a lightning bolt for real‑time vs a stack of boxes for batch, with a comparison badge",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "An upward arrow pointing to a trophy icon, with the number 2 in the corner, symbolizing mastering both ingestion types",
-            "mascot": "big"
-          }
-        ],
-        "concept": "Data Flow: Live vs Batch",
-        "brief": "Design a clean, dark terminal‑style reel that contrasts live data flow against batch queues. The cover grabs attention with a split‑screen of a glowing stream and stacked files, badge #01 centered. In the flow scene, the eye lands on a simple source‑to‑storage arrow that animates when the voice names each hop. Replace scenes swap a real‑time clock icon for a calendar, using a red X to mark the change. The compare scene shows side‑by‑side lightning bolt versus stacked boxes, highlighted in turn. Terminal displays a real command with the key line bolded. Recap ends with an arrow to a trophy, reinforcing mastery.",
-        "design": {
-          "layout": "terminal",
-          "background": "grid",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h11",
-          "mood": "dark",
-          "motion": "medium",
-          "palette": {
-            "bg": "#210d0f",
-            "ink": "#f9f6f6",
-            "accent": "#4cf0ca"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:49:18Z",
-      "finished": "2026-12-05T14:49:20Z",
-      "seconds": 2.27,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "From Raw to Curated | split / syne / push / grid / vivid h10",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a calm night‑time data centre with teal server lights and a large window over a city",
-        "scene_plan": [
-          {
-            "art": "Bright grid background with a header band where headline placeholder sits, a yellow badge #01 in the corner",
-            "mascot": "big"
-          },
-          {
-            "art": "Top‑down view of a data pipeline: three stacked containers represented by boxes, connected by arrows, subtle blue sky backdrop",
-            "mascot": "corner"
-          },
-          {
-            "art": "Raw data stack icon crossed out, replaced by a clean database icon, badge #02 in corner",
-            "mascot": "none"
-          },
-          {
-            "art": "Glitchy chart icon replaced by polished graph icon, badge #03 in corner",
-            "mascot": "none"
-          },
-          {
-            "art": "Broken table icon replaced by modern star schema icon, badge #04 in corner",
-            "mascot": "none"
-          },
-          {
-            "art": "Left side old file icons, right side tidy curated dataset icons, split view, subtle gradient",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "From Raw to Curated",
-        "brief": "The reel uses a split layout with a vivid magenta hue. The cover shows a grid background and a header band where the headline placeholder lands; a yellow badge #01 appears in the corner. The flow scene presents a top‑down view of a data pipeline with stacked containers, the eye first hits the container icons and the arrow motion follows the voice. Replace scenes show an old icon crossed out and a new icon with badges #02, #03, #04 appearing as the voice swaps. The compare scene splits the frame into two halves, the left side old icons, the right side new icons, the motion is calm. The terminal scene keeps a clean code window; the recap ends with a calm workspace, the next lesson title placeholder, and a badge #05, inviting follow. All text will be placed over the design, ensuring readability and a premium feel.",
-        "design": {
-          "layout": "split",
-          "background": "grid",
-          "font_pair": "syne",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#af1d7e",
-            "ink": "#ffffff",
-            "accent": "#82fb6a"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:45:25Z",
-      "finished": "2026-12-05T14:46:03Z",
-      "seconds": 38.22,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "Raw Refined Curated Pipeline | split / syne / zoom / grid / vivid h10",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a sleek data‑engineering studio with glass walls, humming racks, and a large whiteboard over a sunrise cityscape",
-        "scene_plan": [
-          {
-            "art": "a minimalist workstation desk with a glowing monitor displaying a faint data flow diagram, soft shadows, sunrise light from window",
-            "mascot": "big"
-          },
-          {
-            "art": "a top‑down view of three conveyor belts labeled raw, refined, curated, each carrying glowing data cubes, ambient blue light, empty upper half for text",
-            "mascot": "corner"
-          },
-          {
-            "art": "a split screen showing a cluttered spreadsheet on left, a clean schema diagram on right, warm backlight, upper half clear",
-            "mascot": "none"
-          },
-          {
-            "art": "a side view of an old data lake icon being crossed out with a red X, next to a sleek data warehouse icon, dim lighting",
-            "mascot": "none"
-          },
-          {
-            "art": "a close‑up of a command line terminal where a raw file path is replaced by a curated API call, green cursor blinking",
-            "mascot": "none"
-          },
-          {
-            "art": "a calm horizon view of the studio window at dusk, silhouettes of the three data stages floating as faint outlines, space for closing text",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Raw Refined Curated Pipeline",
-        "brief": "Use a split layout with a vertical accent band in vivid magenta (hue 320) and a complementary teal offset at 140°. The cover shows the badge‑style title centered, the big mascot in bottom‑left, and a subtle motion of the badge sliding in as the hook is spoken. In the flow scene the eye first lands on the three conveyor‑belt icons; each belt slides upward when its label is mentioned. Each replace scene features a numbered badge (01‑03) that flips: the old icon fades, a red X draws, then the new icon pops, synced to the voice. The recap returns to the accent band, the badge fades out, and the mascot in bottom‑right points to the follow‑up call‑to‑action.",
-        "design": {
-          "layout": "split",
-          "background": "grid",
-          "font_pair": "syne",
-          "transition": "zoom",
-          "caption_style": "karaoke",
-          "hue_family": "h10",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#af1d7e",
-            "ink": "#ffffff",
-            "accent": "#9afb6a"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T10:09:15Z",
-    "finished": "2026-12-07T10:09:52Z",
-    "seconds": 37.38,
-    "run_id": "47796760071",
+    "started": "2026-12-07T15:05:16Z",
+    "finished": "2026-12-07T15:05:47Z",
+    "seconds": 30.94,
+    "run_id": "47847714955",
     "error": null,
     "log": [
-      "Load‑then‑transform pipeline | sticker / archivo / wipe / mesh / light h8 | adjusted: base_hue moved to 250 (away from recent colours)",
+      "ETL vs ELT: Data Flow Shift | editorial / bebas / fade / mesh / light h8",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "a sleek data‑ops lab with brushed‑steel tables, teal server racks glowing, and a large glass wall overlooking a city skyline at dusk",
+      "world": "A quiet data‑center lounge at dusk, soft teal walls, faint server glow, and a large window showing a city skyline.",
       "scene_plan": [
         {
-          "art": "wide‑angle view of the data‑ops lab, teal light spilling from server racks, a floating rectangular panel in the upper half ready for the title, soft shadow beneath",
+          "art": "soft teal data‑center wall with faint server racks, a glowing blue grid backdrop, space for bold headline and badge",
           "mascot": "big"
         },
         {
-          "art": "central table holds a large wooden crate labeled ‘ETL’, a sleek glass container labeled ‘ELT’ beside it, red X hovering over the crate, badge #01 top‑right",
+          "art": "wide console desk with two stacked boxes labeled ETL and ELT, each highlighted by numbered badges #01 and #02",
+          "mascot": "none"
+        },
+        {
+          "art": "split panel showing a clogged pipe for ETL and a smooth conduit for ELT, light shading emphasizes contrast",
           "mascot": "corner"
         },
         {
-          "art": "same table now shows a rusted pipe marked ‘batch load’ and a modern data stream pipe marked ‘stream load’, red X over the pipe, badge #02 top‑right",
-          "mascot": "none"
-        },
-        {
-          "art": "split screen with left side a stack of CSV files on a desk, right side a floating cloud storage icon, thin vertical line dividing, badge #03 appears",
-          "mascot": "none"
-        },
-        {
-          "art": "3‑D flow diagram projected on a glass board, teal arrows move from source to warehouse to analytics, highlighted path glows, badge #04 floats top‑right",
+          "art": "animated arrow path winding through data nodes, first segment dim, second bright, illustrating process flow",
           "mascot": "none"
         },
         {
@@ -890,29 +894,35 @@
           "mascot": "none"
         },
         {
-          "art": "lab wall displays a large poster with the phrase ‘Next lesson: orchestration’, subtle vignette, badge #05 bottom‑left, space for a short call‑to‑action",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "checklist board with crossed‑out batch load item and highlighted streaming tick, red X over old method",
+          "mascot": "none"
+        },
+        {
+          "art": "clean slate with a single large question mark and next lesson title, subtle gradient background",
+          "mascot": "none"
         }
       ],
-      "concept": "Load‑then‑transform pipeline",
-      "brief": "Use the sticker layout with heavy black sans tiles, thick outlines, and ==yellow highlighter== accents on a teal base (hue 183). The cover shows a bold title panel centered; the swap badge #01 slides in from the left as the voice says “ETL vs ELT”. In each replace scene the eye lands on the old element under a red X, then the new element fades in while badge #02 or #03 pops top‑right. The compare scene splits the screen, left side appears first, then right side slides in. The flow diagram draws a moving arrow line, then the terminal types code line by line. End with a recap poster, badge #05 drops, logo top‑right. Motion stays punchy, synced to speech.",
+      "concept": "ETL vs ELT: Data Flow Shift",
+      "brief": "Use editorial layout with light mood, base hue 240 and accent offset 180 for strong contrast. Background is a subtle mesh pattern. First frame shows a bold headline in large Bebas, high‑contrast white on dark teal, centered with a numbered badge #01; mascot appears big bottom‑left. Each replace scene drops a numbered badge and swaps an X‑crossed element as the voice names it, motion is calm slide‑in timed to the script. Compare scene uses a split panel with one side dim, the other bright. Flow scene features a thick arrow path that lights up exactly when spoken. Code and terminal panels stay clean with no illustration. Final recap displays a large question mark and next lesson title, mascot none, inviting follow‑up.",
       "design": {
-        "layout": "sticker",
+        "layout": "editorial",
         "background": "mesh",
-        "font_pair": "archivo",
-        "transition": "wipe",
-        "caption_style": "reveal",
+        "font_pair": "bebas",
+        "transition": "fade",
+        "caption_style": "block",
         "hue_family": "h8",
         "mood": "light",
-        "motion": "punchy",
+        "motion": "calm",
         "palette": {
-          "bg": "#eeebf9",
-          "ink": "#120e25",
-          "accent": "#3d7109"
+          "bg": "#ebebf9",
+          "ink": "#0e0e25",
+          "accent": "#636308"
         },
-        "variety_changes": [
-          "base_hue moved to 250 (away from recent colours)"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
         "made": 0,
@@ -928,5 +938,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-07T10:17:46Z"
+  "updated": "2026-12-07T15:13:56Z"
 }

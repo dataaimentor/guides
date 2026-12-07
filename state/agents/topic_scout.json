@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 18,
+  "runs": 19,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-07T14:56:02Z",
+      "finished": "2026-12-07T14:56:03Z",
+      "seconds": 0.02,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "Data Engineering: 20 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 20,
+        "next_lessons": [
+          "ETL vs ELT Paradigm Shift",
+          "Spark Structured Streaming Window Aggregation",
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Airflow DAG Design Patterns",
+          "Dynamic Task Mapping for Per‑Customer Pipelines"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-05T14:42:49Z",
-      "finished": "2026-12-05T14:42:49Z",
-      "seconds": 0.01,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "Data Engineering: 23 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 23,
-        "next_lessons": [
-          "Storage & Modeling: Raw, Refined, Curated",
-          "Orchestration & Scheduling",
-          "Monitoring & Alerting",
-          "Partitioning & Indexing Strategies",
-          "Handling Schema Evolution"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-07T10:07:02Z",
-    "finished": "2026-12-07T10:07:02Z",
-    "seconds": 0.01,
-    "run_id": "47796760071",
+    "started": "2026-12-07T14:56:02Z",
+    "finished": "2026-12-07T14:56:03Z",
+    "seconds": 0.02,
+    "run_id": "47847714955",
     "error": null,
     "log": [
       "Data Engineering: 20 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-07T10:17:46Z"
+  "updated": "2026-12-07T15:13:56Z"
 }

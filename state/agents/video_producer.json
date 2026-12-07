@@ -1,8 +1,100 @@
 {
   "agent": "video_producer",
-  "runs": 24,
+  "runs": 27,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:05:47Z",
+      "finished": "2026-12-07T15:07:21Z",
+      "seconds": 94.23,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "rendered 57.54s, 1381 frames, voice bm_george, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 57.54,
+          "frames": 1381,
+          "voice": "bm_george",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:02:18Z",
+      "finished": "2026-12-07T15:03:42Z",
+      "seconds": 84.27,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "rendered 50.5s, 1212 frames, voice af_heart, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.5,
+          "frames": 1212,
+          "voice": "af_heart",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T14:58:47Z",
+      "finished": "2026-12-07T15:00:14Z",
+      "seconds": 87.76,
+      "run_id": "47847714955",
+      "error": null,
+      "log": [
+        "rendered 50.03s, 1201 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.03,
+          "frames": 1201,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -276,115 +368,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:49:20Z",
-      "finished": "2026-12-05T14:50:58Z",
-      "seconds": 97.36,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "rendered 52.2s, 1253 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.2,
-          "frames": 1253,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            0.96,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:46:04Z",
-      "finished": "2026-12-05T14:47:45Z",
-      "seconds": 101.4,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "rendered 52.71s, 1265 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.71,
-          "frames": 1265,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.84,
-            1,
-            1,
-            0.88,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T09:47:00Z",
-      "finished": "2026-12-05T09:48:36Z",
-      "seconds": 96.71,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "rendered 50.69s, 1216 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.69,
-          "frames": 1216,
-          "voice": "am_michael",
-          "text_scale": [
-            0.96,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T10:09:52Z",
-    "finished": "2026-12-07T10:11:29Z",
-    "seconds": 96.87,
-    "run_id": "47796760071",
+    "started": "2026-12-07T15:05:47Z",
+    "finished": "2026-12-07T15:07:21Z",
+    "seconds": 94.23,
+    "run_id": "47847714955",
     "error": null,
     "log": [
-      "rendered 51.56s, 1237 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 57.54s, 1381 frames, voice bm_george, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 51.56,
-        "frames": 1237,
-        "voice": "am_michael",
+        "duration_sec": 57.54,
+        "frames": 1381,
+        "voice": "bm_george",
         "text_scale": [
+          1,
           1,
           1,
           1,
@@ -401,5 +404,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-07T10:17:46Z"
+  "updated": "2026-12-07T15:13:56Z"
 }
