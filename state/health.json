@@ -1,23 +1,21 @@
 {
-  "checked": "2026-12-07T08:03:59Z",
-  "level": "amber",
+  "checked": "2026-12-07T10:06:26Z",
+  "level": "red",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
+    "only 0 approved reels ready (0.0 days)",
     "last run failed for: scriptwriter",
     "17 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
+  "ready": 0,
+  "runway_days": 0.0,
   "backlog": 20,
   "course_progress": {
-    "posted": 1,
+    "posted": 2,
     "planned_lessons": 39
   },
-  "next_up": [
-    "Real‑time vs Batch Ingestion"
-  ],
+  "next_up": [],
   "parked": [
     "Defining the Data Engineer Role",
     "Bridging Data Science and Operations",
@@ -69,7 +67,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-06T14:40:21Z"
+      "at": "2026-12-07T10:06:26Z"
     }
   }
 }
