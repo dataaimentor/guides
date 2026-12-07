@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07T21:57:31Z",
+  "checked": "2026-12-07T22:05:01Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -31,7 +31,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-07T21:54:51Z"
+      "at": "2026-12-07T21:36:20Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -47,7 +47,7 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-07T21:56:53Z"
+      "at": "2026-12-07T22:04:44Z"
     },
     "hook_specialist": {
       "status": "ok",
