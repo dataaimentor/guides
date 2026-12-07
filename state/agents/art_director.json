@@ -1,8 +1,84 @@
 {
   "agent": "art_director",
-  "runs": 29,
+  "runs": 30,
   "failures": 2,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:15:56Z",
+      "finished": "2026-12-07T15:16:05Z",
+      "seconds": 8.94,
+      "run_id": "47848607496",
+      "error": null,
+      "log": [
+        "Reversing the Data Flow | cards / wide / fade / solid / light h9 | adjusted: background: grid -> solid; base_hue moved to 282 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A minimalist data center with softly lit server racks and a large glass window overlooking a city skyline at dusk.",
+        "scene_plan": [
+          {
+            "art": "Floating card with title \"Reversing the Data Flow\", badge #01 in top-right, subtle arrow pointing to badge, server rack background, soft blue lights, calm upper half, presenter big bottom-left.",
+            "mascot": "big"
+          },
+          {
+            "art": "Single arrow moving left-to-right across center, then reversing, over a clean background, no text, subtle depth, presenter corner watching, upper half reserved for caption.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Old ETL block with a red X overlay, replaced by a new ELT block, badge #02 appears, presenter corner watches, upper half empty for caption.",
+            "mascot": "none"
+          },
+          {
+            "art": "Split screen: left ETL diagram, right ELT diagram, contrasting colors, no text, badge #03 top-left, presenter corner nodding, upper half ready for caption.",
+            "mascot": "none"
+          },
+          {
+            "art": "Old data lake block with red X, swapped for new data lake block, badge #04 appears, presenter corner smiles, upper half clear for caption.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Summarizing card with key takeaway, checkmark badge #05, presenter corner gives thumbs-up, upper half for final caption, background clean grid, light mood.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Reversing the Data Flow",
+        "brief": "Create a motion graphic that starts with a cover card titled \"Reversing the Data Flow\" centered over a server rack backdrop. Use cards layout, light mood, green hue near 148. The first frame shows badge #01 in the top-right corner and an arrow pointing to it. In the flow scene, a single arrow moves left-to-right, then reverses to illustrate ETL and ELT. Replace scenes put a red X over the old ETL block and swap it for an ELT block, with badge #02. The compare scene splits the screen, contrasting ETL on the left and ELT on the right. Terminal shows a code window running an ELT command. The recap ends with badge #03, inviting follow-up. Motion is calm, captions block style, mascot big on cover and corner in recap.",
+        "design": {
+          "layout": "cards",
+          "background": "solid",
+          "font_pair": "wide",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f5ebf9",
+            "ink": "#1e0e25",
+            "accent": "#287109"
+          },
+          "variety_changes": [
+            "background: grid -> solid",
+            "base_hue moved to 282 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -781,112 +857,41 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T09:48:24Z",
-      "finished": "2026-12-06T09:48:55Z",
-      "seconds": 30.24,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "Alarm to Fix: Incident Timeline | split / geometric / wipe / mesh / vivid h11 | adjusted: base_hue moved to 330 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A dimly lit data‑center control room with rows of blinking server racks and a large glass wall overlooking a city skyline.",
-        "scene_plan": [
-          {
-            "art": "A wide view of the control room floor, soft ambient light from server LEDs, a faint haze, with space above for bold title",
-            "mascot": "big"
-          },
-          {
-            "art": "A close up of a server rack displaying a flashing red alert icon, smoke hint, and a digital monitor showing error logs, lower half reserved for text",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A split tabletop with a tangled cable bundle labeled old, and a tidy cable sleeve labeled new, soft shadows, upper half clear for overlay",
-            "mascot": "corner"
-          },
-          {
-            "art": "A cluttered whiteboard sketch of manual steps, next to a sleek flowchart diagram on a glass tablet, bright highlight on the new path",
-            "mascot": "corner"
-          },
-          {
-            "art": "A minimal gradient wall with faint grid pattern, allowing space for three floating cards that appear sequentially, each with a bold icon",
-            "mascot": "none"
-          },
-          {
-            "art": "A sunrise view through the data‑center windows, warm light spilling onto the floor, leaving room for the recap text and a subtle logo badge",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Alarm to Fix: Incident Timeline",
-        "brief": "Use a split layout with a vivid palette anchored at hue 263, accent band at 180 offset in bright cyan. The cover shows the title in large geometric type over a soft lit control room sky; a numbered badge drops in sync with the hook voice. In the scenario panel the eye catches the red alert icon first, then the camera pans to the monitor as the narration mentions the symptom. Terminal appears as a clean code window where typed commands animate on each spoken line. Each replace scene features a bold numbered tile that flips to the new solution as the voice says do this. Points pop in as floating cards, and the recap fades to a sunrise view with the logo in the top right. Motion stays medium, transitions wipe between scenes.",
-        "design": {
-          "layout": "split",
-          "background": "mesh",
-          "font_pair": "geometric",
-          "transition": "wipe",
-          "caption_style": "karaoke",
-          "hue_family": "h11",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#af1d66",
-            "ink": "#ffffff",
-            "accent": "#6afbb3"
-          },
-          "variety_changes": [
-            "base_hue moved to 330 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T15:05:16Z",
-    "finished": "2026-12-07T15:05:47Z",
-    "seconds": 30.94,
-    "run_id": "47847714955",
+    "started": "2026-12-07T15:15:56Z",
+    "finished": "2026-12-07T15:16:05Z",
+    "seconds": 8.94,
+    "run_id": "47848607496",
     "error": null,
     "log": [
-      "ETL vs ELT: Data Flow Shift | editorial / bebas / fade / mesh / light h8",
+      "Reversing the Data Flow | cards / wide / fade / solid / light h9 | adjusted: background: grid -> solid; base_hue moved to 282 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A quiet data‑center lounge at dusk, soft teal walls, faint server glow, and a large window showing a city skyline.",
+      "world": "A minimalist data center with softly lit server racks and a large glass window overlooking a city skyline at dusk.",
       "scene_plan": [
         {
-          "art": "soft teal data‑center wall with faint server racks, a glowing blue grid backdrop, space for bold headline and badge",
+          "art": "Floating card with title \"Reversing the Data Flow\", badge #01 in top-right, subtle arrow pointing to badge, server rack background, soft blue lights, calm upper half, presenter big bottom-left.",
           "mascot": "big"
         },
         {
-          "art": "wide console desk with two stacked boxes labeled ETL and ELT, each highlighted by numbered badges #01 and #02",
-          "mascot": "none"
-        },
-        {
-          "art": "split panel showing a clogged pipe for ETL and a smooth conduit for ELT, light shading emphasizes contrast",
+          "art": "Single arrow moving left-to-right across center, then reversing, over a clean background, no text, subtle depth, presenter corner watching, upper half reserved for caption.",
           "mascot": "corner"
         },
         {
-          "art": "animated arrow path winding through data nodes, first segment dim, second bright, illustrating process flow",
+          "art": "Old ETL block with a red X overlay, replaced by a new ELT block, badge #02 appears, presenter corner watches, upper half empty for caption.",
+          "mascot": "none"
+        },
+        {
+          "art": "Split screen: left ETL diagram, right ELT diagram, contrasting colors, no text, badge #03 top-left, presenter corner nodding, upper half ready for caption.",
+          "mascot": "none"
+        },
+        {
+          "art": "Old data lake block with red X, swapped for new data lake block, badge #04 appears, presenter corner smiles, upper half clear for caption.",
           "mascot": "none"
         },
         {
@@ -894,35 +899,30 @@
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "checklist board with crossed‑out batch load item and highlighted streaming tick, red X over old method",
-          "mascot": "none"
-        },
-        {
-          "art": "clean slate with a single large question mark and next lesson title, subtle gradient background",
-          "mascot": "none"
+          "art": "Summarizing card with key takeaway, checkmark badge #05, presenter corner gives thumbs-up, upper half for final caption, background clean grid, light mood.",
+          "mascot": "corner"
         }
       ],
-      "concept": "ETL vs ELT: Data Flow Shift",
-      "brief": "Use editorial layout with light mood, base hue 240 and accent offset 180 for strong contrast. Background is a subtle mesh pattern. First frame shows a bold headline in large Bebas, high‑contrast white on dark teal, centered with a numbered badge #01; mascot appears big bottom‑left. Each replace scene drops a numbered badge and swaps an X‑crossed element as the voice names it, motion is calm slide‑in timed to the script. Compare scene uses a split panel with one side dim, the other bright. Flow scene features a thick arrow path that lights up exactly when spoken. Code and terminal panels stay clean with no illustration. Final recap displays a large question mark and next lesson title, mascot none, inviting follow‑up.",
+      "concept": "Reversing the Data Flow",
+      "brief": "Create a motion graphic that starts with a cover card titled \"Reversing the Data Flow\" centered over a server rack backdrop. Use cards layout, light mood, green hue near 148. The first frame shows badge #01 in the top-right corner and an arrow pointing to it. In the flow scene, a single arrow moves left-to-right, then reverses to illustrate ETL and ELT. Replace scenes put a red X over the old ETL block and swap it for an ELT block, with badge #02. The compare scene splits the screen, contrasting ETL on the left and ELT on the right. Terminal shows a code window running an ELT command. The recap ends with badge #03, inviting follow-up. Motion is calm, captions block style, mascot big on cover and corner in recap.",
       "design": {
-        "layout": "editorial",
-        "background": "mesh",
-        "font_pair": "bebas",
+        "layout": "cards",
+        "background": "solid",
+        "font_pair": "wide",
         "transition": "fade",
         "caption_style": "block",
-        "hue_family": "h8",
+        "hue_family": "h9",
         "mood": "light",
         "motion": "calm",
         "palette": {
-          "bg": "#ebebf9",
-          "ink": "#0e0e25",
-          "accent": "#636308"
+          "bg": "#f5ebf9",
+          "ink": "#1e0e25",
+          "accent": "#287109"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "background: grid -> solid",
+          "base_hue moved to 282 (away from recent colours)"
+        ]
       },
       "illustrations": {
         "made": 0,
@@ -931,12 +931,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-07T15:13:56Z"
+  "updated": "2026-12-07T15:23:50Z"
 }

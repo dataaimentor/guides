@@ -1,8 +1,40 @@
 {
   "agent": "hook_specialist",
-  "runs": 18,
+  "runs": 19,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-07T15:15:50Z",
+      "finished": "2026-12-07T15:15:56Z",
+      "seconds": 6.4,
+      "run_id": "47848607496",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: ETL is always faster because transforms run outside the warehouse. | cover versus: ==Myth==: ETL faster vs ELT? (score 7.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "==Myth==: ETL faster vs ELT?",
+          "sticker": "Truth check",
+          "a": "ETL fast",
+          "b": "ELT fast"
+        },
+        "hook": {
+          "spoken": "Myth: ETL is always faster because transforms run outside the warehouse.",
+          "pattern": "myth",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -339,63 +371,33 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-05T08:10:40Z",
-      "finished": "2026-12-05T08:10:44Z",
-      "seconds": 4.51,
-      "run_id": "47496587904",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that. | cover negative: Your batch pulls ==crash== at 2 AM (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "negative",
-          "title": "Your batch pulls ==crash== at 2 AM",
-          "sticker": "Avoid 2‑am crashes",
-          "stamp": "Stop"
-        },
-        "hook": {
-          "spoken": "I spent a whole night debugging a batch that failed at 2 AM – here's how to avoid that.",
-          "pattern": "costly_mistake",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
     "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-07T14:57:34Z",
-    "finished": "2026-12-07T14:58:11Z",
-    "seconds": 36.42,
-    "run_id": "47847714955",
+    "started": "2026-12-07T15:15:50Z",
+    "finished": "2026-12-07T15:15:56Z",
+    "seconds": 6.4,
+    "run_id": "47848607496",
     "error": null,
     "log": [
-      "picked [number] ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers. | cover number: ELT gives ==2×== compute reuse (score 8.0, similarity 0.04)"
+      "picked [myth] Myth: ETL is always faster because transforms run outside the warehouse. | cover versus: ==Myth==: ETL faster vs ELT? (score 7.0, similarity 0.05)"
     ],
     "decisions": {
       "cover": {
-        "style": "number",
-        "title": "ELT gives ==2×== compute reuse",
-        "sticker": "Scale cheap",
-        "big": "2×"
+        "style": "versus",
+        "title": "==Myth==: ETL faster vs ELT?",
+        "sticker": "Truth check",
+        "a": "ETL fast",
+        "b": "ELT fast"
       },
       "hook": {
-        "spoken": "ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers.",
-        "pattern": "number",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 5
+        "spoken": "Myth: ETL is always faster because transforms run outside the warehouse.",
+        "pattern": "myth",
+        "score": 7.0,
+        "adjusted": 7.0,
+        "candidates": 4
       }
     },
     "models": [
@@ -406,5 +408,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-07T15:13:56Z"
+  "updated": "2026-12-07T15:23:50Z"
 }
