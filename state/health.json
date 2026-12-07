@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-07T19:52:00Z",
+  "checked": "2026-12-07T21:57:10Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -31,7 +31,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-07T15:19:27Z"
+      "at": "2026-12-07T21:54:51Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -39,7 +39,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-07T15:14:28Z"
+      "at": "2026-12-07T21:36:20Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -47,23 +47,23 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-07T15:23:33Z"
+      "at": "2026-12-07T21:56:53Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-07T15:15:56Z"
+      "at": "2026-12-07T21:51:19Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-07T15:16:05Z"
+      "at": "2026-12-07T21:51:42Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-07T15:17:57Z"
+      "at": "2026-12-07T21:53:26Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-07T15:19:27Z"
+      "at": "2026-12-07T21:54:51Z"
     },
     "publisher": {
       "status": "failed",

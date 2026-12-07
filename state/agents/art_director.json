@@ -1,8 +1,87 @@
 {
   "agent": "art_director",
-  "runs": 30,
+  "runs": 31,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-07T21:51:20Z",
+      "finished": "2026-12-07T21:51:42Z",
+      "seconds": 22.37,
+      "run_id": "47924691165",
+      "error": null,
+      "log": [
+        "Contracts seal the data pipeline | cards / bebas / wipe / mesh / light h9 | adjusted: mood -> light",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A dimly lit data‑engineering lab with rows of servers humming and a large glass wall overlooking a night city skyline.",
+        "scene_plan": [
+          {
+            "art": "A sleek server rack glows with violet LEDs, a floating holographic data contract scroll hovers center, soft light reflects on polished floor, space above empty for text.",
+            "mascot": "big"
+          },
+          {
+            "art": "A side view of a data pipeline tube with glowing arrows inside, a faint city skyline visible through a window behind, lower half clear for overlay.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A desk with two parchment‑style contract cards, the left one torn, the right blank, soft desk lamp casts gentle shadows, upper area clear.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A whiteboard with a sketched data contract diagram, red cross over the old version, new version highlighted, ambient light from ceiling, top space free.",
+            "mascot": "none"
+          },
+          {
+            "art": "A split view of two workstations; left shows a terminal with only contract code, right shows terminal with contract and test suite, neutral background, room dim.",
+            "mascot": "none"
+          },
+          {
+            "art": "A minimalist wall with a large neon badge #04, subtle gradient behind, empty floor space for final text, soft glow.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Contracts seal the data pipeline",
+        "brief": "Use dark background with deep violet base hue 296 and accent offset 120° in bright yellow. Layout cards float over subtle mesh. Cover shows large badge #01 and headline in Bebas; badge sits top‑center, headline slides in from left as voice says title. Flow places a vertical arrow panel on right; arrow draws down when “flow” spoken, left side holds empty card for text. First replace shows old contract card left, red X draws then slides out, new contract slides in from right, badge #02 appears top‑right. Code scene displays code window, lines fade in sync with narration. Terminal scene shows terminal window, typed command appears character by character. Second replace repeats old→new swap with badge #03. Compare splits screen, left card “contract only”, right card “with tests”, divider line slides between them. Recap shows badge #04, short call‑to‑action text fades in, final pause leaves logo in top‑right.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "bebas",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f8ebf9",
+            "ink": "#230e25",
+            "accent": "#716a09"
+          },
+          "variety_changes": [
+            "mood -> light"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -780,118 +859,33 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T09:50:37Z",
-      "finished": "2026-12-06T09:50:43Z",
-      "seconds": 5.69,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "Instant streams vs nightly loads | terminal / wide / zoom / mesh / dark h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a sleek data centre hallway at night, dim red ambient light, rows of glowing server racks, a faint neon line suggesting data flow",
-        "scene_plan": [
-          {
-            "art": "a sleek data centre hallway with dim red ambient light, rows of glowing server racks, a faint neon line suggesting data flow",
-            "mascot": "big"
-          },
-          {
-            "art": "an old conveyor belt jammed with boxes, a red X hovering, beside it a spray of glowing data packets streaming from a modern pipe",
-            "mascot": "corner"
-          },
-          {
-            "art": "a dusty manual ledger overturned on a wooden table, replaced by a sleek digital dashboard glowing blue with live metrics",
-            "mascot": "none"
-          },
-          {
-            "art": "a split view of a dim server room with a slow loading bar on the left, while the right shows a bright real‑time spark graph pulsing",
-            "mascot": "none"
-          },
-          {
-            "art": "a glowing pipeline winding through racks, arrows indicating direction from source to sink, with tiny icons of sensors and storage nodes along the path",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a calm night‑time data centre balcony overlooking a city, the presenter silhouette pointing at a glowing badge #03",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Instant streams vs nightly loads",
-        "brief": "dark mood, base hue 353, accent hue ~173, sticker personality, bold neo‑brutalist tiles, ==yellow highlighter== badge #01 top left, big presenter bottom left on cover. first eye lands on badge, then title \"Real‑time vs Batch Ingestion\" slides in, presenter waves. voice \"real‑time\" triggers glowing packet to fly from left, badge pulses. replace scene 1 shows red X over batch icon, then streaming icon slides in, badge #02 appears top left, small corner mascot reacts. replace scene 2 swaps ledger for dashboard, badge #03 top left, corner mascot stays. compare scene splits screen, left dim loading bar, right bright spark graph, badge #04 top left. flow scene draws glowing pipeline arrow moving forward, badge #05 top left. code scene shows code window, highlighted line expands, badge #06 top left. terminal scene types command, cursor blinks, badge #07 top left. recap shows badge #08 top left, presenter corner points, tagline \"Next: Scaling pipelines\" fades in. zoom transition between scenes, karaoke captions 2‑4 words, punchy motion, logo top‑right.",
-        "design": {
-          "layout": "terminal",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "zoom",
-          "caption_style": "karaoke",
-          "hue_family": "h11",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#210d0f",
-            "ink": "#f9f6f6",
-            "accent": "#4cf0dd"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ETL vs ELT Paradigm Shift",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-07T15:15:56Z",
-    "finished": "2026-12-07T15:16:05Z",
-    "seconds": 8.94,
-    "run_id": "47848607496",
+    "started": "2026-12-07T21:51:20Z",
+    "finished": "2026-12-07T21:51:42Z",
+    "seconds": 22.37,
+    "run_id": "47924691165",
     "error": null,
     "log": [
-      "Reversing the Data Flow | cards / wide / fade / solid / light h9 | adjusted: background: grid -> solid; base_hue moved to 282 (away from recent colours)",
+      "Contracts seal the data pipeline | cards / bebas / wipe / mesh / light h9 | adjusted: mood -> light",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A minimalist data center with softly lit server racks and a large glass window overlooking a city skyline at dusk.",
+      "world": "A dimly lit data‑engineering lab with rows of servers humming and a large glass wall overlooking a night city skyline.",
       "scene_plan": [
         {
-          "art": "Floating card with title \"Reversing the Data Flow\", badge #01 in top-right, subtle arrow pointing to badge, server rack background, soft blue lights, calm upper half, presenter big bottom-left.",
+          "art": "A sleek server rack glows with violet LEDs, a floating holographic data contract scroll hovers center, soft light reflects on polished floor, space above empty for text.",
           "mascot": "big"
         },
         {
-          "art": "Single arrow moving left-to-right across center, then reversing, over a clean background, no text, subtle depth, presenter corner watching, upper half reserved for caption.",
+          "art": "A side view of a data pipeline tube with glowing arrows inside, a faint city skyline visible through a window behind, lower half clear for overlay.",
           "mascot": "corner"
         },
         {
-          "art": "Old ETL block with a red X overlay, replaced by a new ELT block, badge #02 appears, presenter corner watches, upper half empty for caption.",
-          "mascot": "none"
-        },
-        {
-          "art": "Split screen: left ETL diagram, right ELT diagram, contrasting colors, no text, badge #03 top-left, presenter corner nodding, upper half ready for caption.",
-          "mascot": "none"
-        },
-        {
-          "art": "Old data lake block with red X, swapped for new data lake block, badge #04 appears, presenter corner smiles, upper half clear for caption.",
+          "art": "A desk with two parchment‑style contract cards, the left one torn, the right blank, soft desk lamp casts gentle shadows, upper area clear.",
           "mascot": "none"
         },
         {
@@ -899,29 +893,40 @@
           "mascot": "none"
         },
         {
-          "art": "Summarizing card with key takeaway, checkmark badge #05, presenter corner gives thumbs-up, upper half for final caption, background clean grid, light mood.",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A whiteboard with a sketched data contract diagram, red cross over the old version, new version highlighted, ambient light from ceiling, top space free.",
+          "mascot": "none"
+        },
+        {
+          "art": "A split view of two workstations; left shows a terminal with only contract code, right shows terminal with contract and test suite, neutral background, room dim.",
+          "mascot": "none"
+        },
+        {
+          "art": "A minimalist wall with a large neon badge #04, subtle gradient behind, empty floor space for final text, soft glow.",
+          "mascot": "none"
         }
       ],
-      "concept": "Reversing the Data Flow",
-      "brief": "Create a motion graphic that starts with a cover card titled \"Reversing the Data Flow\" centered over a server rack backdrop. Use cards layout, light mood, green hue near 148. The first frame shows badge #01 in the top-right corner and an arrow pointing to it. In the flow scene, a single arrow moves left-to-right, then reverses to illustrate ETL and ELT. Replace scenes put a red X over the old ETL block and swap it for an ELT block, with badge #02. The compare scene splits the screen, contrasting ETL on the left and ELT on the right. Terminal shows a code window running an ELT command. The recap ends with badge #03, inviting follow-up. Motion is calm, captions block style, mascot big on cover and corner in recap.",
+      "concept": "Contracts seal the data pipeline",
+      "brief": "Use dark background with deep violet base hue 296 and accent offset 120° in bright yellow. Layout cards float over subtle mesh. Cover shows large badge #01 and headline in Bebas; badge sits top‑center, headline slides in from left as voice says title. Flow places a vertical arrow panel on right; arrow draws down when “flow” spoken, left side holds empty card for text. First replace shows old contract card left, red X draws then slides out, new contract slides in from right, badge #02 appears top‑right. Code scene displays code window, lines fade in sync with narration. Terminal scene shows terminal window, typed command appears character by character. Second replace repeats old→new swap with badge #03. Compare splits screen, left card “contract only”, right card “with tests”, divider line slides between them. Recap shows badge #04, short call‑to‑action text fades in, final pause leaves logo in top‑right.",
       "design": {
         "layout": "cards",
-        "background": "solid",
-        "font_pair": "wide",
-        "transition": "fade",
-        "caption_style": "block",
+        "background": "mesh",
+        "font_pair": "bebas",
+        "transition": "wipe",
+        "caption_style": "reveal",
         "hue_family": "h9",
         "mood": "light",
-        "motion": "calm",
+        "motion": "medium",
         "palette": {
-          "bg": "#f5ebf9",
-          "ink": "#1e0e25",
-          "accent": "#287109"
+          "bg": "#f8ebf9",
+          "ink": "#230e25",
+          "accent": "#716a09"
         },
         "variety_changes": [
-          "background: grid -> solid",
-          "base_hue moved to 282 (away from recent colours)"
+          "mood -> light"
         ]
       },
       "illustrations": {
@@ -931,12 +936,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-07T15:23:50Z"
+  "updated": "2026-12-07T21:57:10Z"
 }

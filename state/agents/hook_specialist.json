@@ -1,8 +1,38 @@
 {
   "agent": "hook_specialist",
-  "runs": 19,
+  "runs": 20,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-07T21:51:14Z",
+      "finished": "2026-12-07T21:51:19Z",
+      "seconds": 5.07,
+      "run_id": "47924691165",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting. | cover warning: Skip validation → ==crashes== at 2 AM (score 8.0, similarity 0.12)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Skip validation → ==crashes== at 2 AM",
+          "sticker": "2 AM disaster"
+        },
+        "hook": {
+          "spoken": "Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 6.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -340,64 +370,31 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T09:46:19Z",
-      "finished": "2026-12-05T09:46:49Z",
-      "seconds": 30.1,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Storing raw data in S3 and querying it directly costs $300k a month in compute | cover negative: ==Stop== treating S3 as analytics warehouse (score 8, similarity 0.10)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "negative",
-          "title": "==Stop== treating S3 as analytics warehouse",
-          "sticker": "Costly habit",
-          "stamp": "Stop"
-        },
-        "hook": {
-          "spoken": "Storing raw data in S3 and querying it directly costs $300k a month in compute",
-          "pattern": "costly_mistake",
-          "score": 8,
-          "adjusted": 8,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "ETL vs ELT Paradigm Shift",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-07T15:15:50Z",
-    "finished": "2026-12-07T15:15:56Z",
-    "seconds": 6.4,
-    "run_id": "47848607496",
+    "started": "2026-12-07T21:51:14Z",
+    "finished": "2026-12-07T21:51:19Z",
+    "seconds": 5.07,
+    "run_id": "47924691165",
     "error": null,
     "log": [
-      "picked [myth] Myth: ETL is always faster because transforms run outside the warehouse. | cover versus: ==Myth==: ETL faster vs ELT? (score 7.0, similarity 0.05)"
+      "picked [costly_mistake] Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting. | cover warning: Skip validation → ==crashes== at 2 AM (score 8.0, similarity 0.12)"
     ],
     "decisions": {
       "cover": {
-        "style": "versus",
-        "title": "==Myth==: ETL faster vs ELT?",
-        "sticker": "Truth check",
-        "a": "ETL fast",
-        "b": "ELT fast"
+        "style": "warning",
+        "title": "Skip validation → ==crashes== at 2 AM",
+        "sticker": "2 AM disaster"
       },
       "hook": {
-        "spoken": "Myth: ETL is always faster because transforms run outside the warehouse.",
-        "pattern": "myth",
-        "score": 7.0,
-        "adjusted": 7.0,
-        "candidates": 4
+        "spoken": "Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting.",
+        "pattern": "costly_mistake",
+        "score": 8.0,
+        "adjusted": 6.5,
+        "candidates": 3
       }
     },
     "models": [
@@ -408,5 +405,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-07T15:23:50Z"
+  "updated": "2026-12-07T21:57:10Z"
 }

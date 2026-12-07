@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "47848607496",
-  "finished": "2026-12-07T15:23:50Z",
+  "run_id": "47924691165",
+  "finished": "2026-12-07T21:57:10Z",
   "approved": [],
   "failed": [
-    "ETL vs ELT Paradigm Shift",
-    "data-engineering--m01-t02-data-lifecycle--08",
-    "data-engineering--m01-t02-data-lifecycle--09",
-    "data-engineering--m01-t02-data-lifecycle--10"
+    "data-engineering--m01-t02-data-lifecycle--11",
+    "data-engineering--m01-t02-data-lifecycle--12",
+    "Data Contracts & Testing Frameworks",
+    "data-engineering--m01-t02-data-lifecycle--14"
   ],
   "events": 13
 }
