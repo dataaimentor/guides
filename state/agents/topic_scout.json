@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 24,
+  "runs": 25,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-08T08:45:01Z",
+      "finished": "2026-12-08T08:45:01Z",
+      "seconds": 0.01,
+      "run_id": "48020470435",
+      "error": null,
+      "log": [
+        "Data Engineering: 27 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 27,
+        "next_lessons": [
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-06T10:03:49Z",
-      "finished": "2026-12-06T10:03:49Z",
-      "seconds": 0.02,
-      "run_id": "47635191022",
-      "error": null,
-      "log": [
-        "Data Engineering: 15 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 15,
-        "next_lessons": [
-          "Incident Response Playbook",
-          "Real‑time vs Batch Ingestion",
-          "Kafka Consumer in Python (Avro)",
-          "Low‑Latency Ingestion on Limited Bandwidth",
-          "Object Storage vs Columnar Warehouse"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-08T08:29:49Z",
-    "finished": "2026-12-08T08:29:53Z",
-    "seconds": 4.59,
-    "run_id": "48020021622",
+    "started": "2026-12-08T08:45:01Z",
+    "finished": "2026-12-08T08:45:01Z",
+    "seconds": 0.01,
+    "run_id": "48020470435",
     "error": null,
     "log": [
       "Data Engineering: 27 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-08T08:44:32Z"
+  "updated": "2026-12-08T08:52:52Z"
 }

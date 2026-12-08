@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48020021622",
-  "finished": "2026-12-08T08:44:32Z",
+  "run_id": "48020470435",
+  "finished": "2026-12-08T08:52:52Z",
   "approved": [],
   "failed": [
-    "Why data format choice matters",
+    "data-engineering--m01-t03-core-data-formats--01",
     "data-engineering--m01-t03-core-data-formats--02",
     "data-engineering--m01-t03-core-data-formats--03",
     "data-engineering--m01-t03-core-data-formats--04"
   ],
-  "events": 22
+  "events": 7
 }
