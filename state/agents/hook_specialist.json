@@ -1,8 +1,39 @@
 {
   "agent": "hook_specialist",
-  "runs": 20,
+  "runs": 21,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-08T08:31:40Z",
+      "finished": "2026-12-08T08:32:02Z",
+      "seconds": 22.74,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "picked [number] Parquet reads up to five times faster than CSV and uses half the storage. | cover number: Parquet reads ==5×== faster than CSV (score 9.0, similarity 0.16)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Parquet reads ==5×== faster than CSV",
+          "sticker": "Speed matters",
+          "big": "5×"
+        },
+        "hook": {
+          "spoken": "Parquet reads up to five times faster than CSV and uses half the storage.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -340,61 +371,32 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-05T09:49:18Z",
-      "finished": "2026-12-05T09:49:48Z",
-      "seconds": 30.2,
-      "run_id": "47505808030",
-      "error": null,
-      "log": [
-        "picked [question] How fast can a missing ACL kill your dashboard? | cover warning: Missing ACL ==kills== dashboards (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "Missing ACL ==kills== dashboards",
-          "sticker": "Your 2 AM crash"
-        },
-        "hook": {
-          "spoken": "How fast can a missing ACL kill your dashboard?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-07T21:51:14Z",
-    "finished": "2026-12-07T21:51:19Z",
-    "seconds": 5.07,
-    "run_id": "47924691165",
+    "started": "2026-12-08T08:31:40Z",
+    "finished": "2026-12-08T08:32:02Z",
+    "seconds": 22.74,
+    "run_id": "48020021622",
     "error": null,
     "log": [
-      "picked [costly_mistake] Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting. | cover warning: Skip validation → ==crashes== at 2 AM (score 8.0, similarity 0.12)"
+      "picked [number] Parquet reads up to five times faster than CSV and uses half the storage. | cover number: Parquet reads ==5×== faster than CSV (score 9.0, similarity 0.16)"
     ],
     "decisions": {
       "cover": {
-        "style": "warning",
-        "title": "Skip validation → ==crashes== at 2 AM",
-        "sticker": "2 AM disaster"
+        "style": "number",
+        "title": "Parquet reads ==5×== faster than CSV",
+        "sticker": "Speed matters",
+        "big": "5×"
       },
       "hook": {
-        "spoken": "Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting.",
-        "pattern": "costly_mistake",
-        "score": 8.0,
-        "adjusted": 6.5,
-        "candidates": 3
+        "spoken": "Parquet reads up to five times faster than CSV and uses half the storage.",
+        "pattern": "number",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
       }
     },
     "models": [
@@ -405,5 +407,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-07T21:57:10Z"
+  "updated": "2026-12-08T08:44:32Z"
 }

@@ -1,8 +1,25 @@
 {
   "agent": "lesson_planner",
-  "runs": 5,
+  "runs": 6,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Storage Basics",
+      "status": "ok",
+      "started": "2026-12-08T08:29:49Z",
+      "finished": "2026-12-08T08:29:53Z",
+      "seconds": 4.55,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "Data Storage Basics: 3 subtopics, 15 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Core Data Formats",
       "status": "ok",
@@ -90,15 +107,15 @@
     }
   ],
   "last": {
-    "subject": "Core Data Formats",
+    "subject": "Data Storage Basics",
     "status": "ok",
-    "started": "2026-12-06T21:27:38Z",
-    "finished": "2026-12-06T21:27:41Z",
-    "seconds": 3.19,
-    "run_id": "47703984751",
+    "started": "2026-12-08T08:29:49Z",
+    "finished": "2026-12-08T08:29:53Z",
+    "seconds": 4.55,
+    "run_id": "48020021622",
     "error": null,
     "log": [
-      "Core Data Formats: 4 subtopics, 12 lessons"
+      "Data Storage Basics: 3 subtopics, 15 lessons"
     ],
     "decisions": {},
     "models": [
@@ -109,5 +126,5 @@
   "name": "Lesson Planner",
   "role": "Breaks a topic into subtopics and reel-sized lessons with code, projects and incidents",
   "color": "#5a3de6",
-  "updated": "2026-12-06T21:54:00Z"
+  "updated": "2026-12-08T08:44:32Z"
 }

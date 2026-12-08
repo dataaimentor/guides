@@ -1,8 +1,100 @@
 {
   "agent": "supervisor",
-  "runs": 70,
+  "runs": 74,
   "failures": 0,
   "recent": [
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-08T08:41:03Z",
+      "finished": "2026-12-08T08:41:03Z",
+      "seconds": 0.0,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "QA rejected (audio, text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "categories": [
+            "audio",
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-08T08:35:10Z",
+      "finished": "2026-12-08T08:35:10Z",
+      "seconds": 0.0,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-08T08:29:53Z",
+      "finished": "2026-12-08T08:29:53Z",
+      "seconds": 0.01,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-08T08:29:49Z",
+      "finished": "2026-12-08T08:29:49Z",
+      "seconds": 0.0,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -189,119 +281,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-07T15:14:28Z",
-      "finished": "2026-12-07T15:14:29Z",
-      "seconds": 0.01,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "ETL vs ELT Paradigm Shift",
-          "Spark Structured Streaming Window Aggregation",
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Airflow DAG Design Patterns"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-07T15:14:28Z",
-      "finished": "2026-12-07T15:14:28Z",
-      "seconds": 0.0,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 2",
-      "status": "ok",
-      "started": "2026-12-07T15:05:03Z",
-      "finished": "2026-12-07T15:05:03Z",
-      "seconds": 0.0,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 2,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-07T15:01:40Z",
-      "finished": "2026-12-07T15:01:40Z",
-      "seconds": 0.0,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "hand-off",
+    "subject": "revision 2",
     "status": "ok",
-    "started": "2026-12-07T21:36:20Z",
-    "finished": "2026-12-07T21:36:20Z",
-    "seconds": 0.01,
-    "run_id": "47924691165",
+    "started": "2026-12-08T08:41:03Z",
+    "finished": "2026-12-08T08:41:03Z",
+    "seconds": 0.0,
+    "run_id": "48020021622",
     "error": null,
     "log": [
-      "claimed 4 lessons from Data Engineering"
+      "QA rejected (audio, text); routing feedback"
     ],
     "decisions": {
-      "claimed": [
-        "Dynamic Task Mapping for Per‑Customer Pipelines",
-        "Exactly‑Once Across Multi‑Step Pipelines",
-        "Data Contracts & Testing Frameworks",
-        "Great Expectations Suite for JSON Logs"
-      ]
+      "revision": {
+        "attempt": 2,
+        "categories": [
+          "audio",
+          "text"
+        ]
+      }
     },
     "models": [],
     "model_failures": 0
@@ -309,5 +309,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-07T22:10:20Z"
+  "updated": "2026-12-08T08:44:32Z"
 }

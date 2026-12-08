@@ -1,8 +1,239 @@
 {
   "agent": "art_director",
-  "runs": 31,
+  "runs": 34,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-08T08:41:16Z",
+      "finished": "2026-12-08T08:41:36Z",
+      "seconds": 20.18,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "Data Formats Shape Your Pipelines | split / wide / fade / mesh / light h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek modern data lab with glass walls, ambient purple glow from monitors, and a central workbench overlooking a city skyline.",
+        "scene_plan": [
+          {
+            "art": "a bright open workspace with a glass desk, purple ambient lighting, and a faint city skyline beyond the window",
+            "mascot": "big"
+          },
+          {
+            "art": "a minimalist 3‑D data pipeline curving across the desk, glowing nodes at each stage, soft shadows, upper half empty for overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": "a split tabletop view: left side a tangled cable heap, right side a tidy modular rack, muted lighting, space above for labels",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "the same workspace at dusk, lights dimmed, a subtle spotlight on the empty desk ready for the next lesson",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data Formats Shape Your Pipelines",
+        "brief": "Use a split layout with a solid accent header band in light mood, base hue 339 and a complementary accent at +150°. Cover shows a large serif headline (48px) with one *italic accent* word, a yellow ==highlighter== badge #01 in the top‑right, and a big mascot bottom‑left. Transition to Flow: arrow animation follows the voice, mascot appears corner‑right reacting. Compare splits before/after side by side, red X on old side, green check on new, accent band highlights contrast. Replace scenes use the swap‑list device: old item slides out with a red X, new item slides in with a yellow highlighter, numbered badge #02 then #03, high contrast text for OCR. Code scene presents a terminal window with the key line highlighted; no mascot. Recap returns to the workspace, small mascot corner‑right, call‑to‑follow in the accent band. All motions are medium paced, captions use block style, background mesh, fade transition, logo top‑right.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f9ebf0",
+            "ink": "#250e16",
+            "accent": "#097119"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 4,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-08T08:37:58Z",
+      "finished": "2026-12-08T08:38:04Z",
+      "seconds": 5.78,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "Data Formats Shape Insight | split / wide / wipe / mesh / light h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A modern data lab with glass walls, ambient teal lighting, and rows of server racks reflecting soft glow.",
+        "scene_plan": [
+          {
+            "art": "A sleek glass‑walled lab interior, teal ambient light, a large empty white wall for text, subtle blurred server racks in background.",
+            "mascot": "big"
+          },
+          {
+            "art": "A wooden desk with two labeled boxes: one labeled CSV old format, the other empty awaiting new format, soft shadow on floor.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A vertical list on a floating card, each bullet a simple icon, space for one highlighted word per line.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A second desk showing the new format box labeled Parquet, red X over the old box, badge #02 floating near it.",
+            "mascot": "big"
+          },
+          {
+            "art": "A split‑screen view, left side a cluttered spreadsheet, right side a tidy columnar database icon, divider animates across center.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Header band returns, badge #03 glows, mascot in corner gives a subtle wave, text prompts next lesson.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data Formats Shape Insight",
+        "brief": "Use split layout with a solid accent header band, light mood, base hue 340, accent offset 120. Cover: title in large serif on header, badge #01 top‑right, blob decoration slides in as the hook is spoken. Replace scenes: old format tile appears, then badge moves left, red X flips out, new format tile slides in, badge #02 appears. Points scene: vertical list on a floating card, each line shows one highlighted word as voice names it. Compare scene: split screen, old format left, new format right, divider slides to center. Code scene: short snippet, highlighted line pulses. Terminal scene: command typed, cursor blinks. Recap: header returns, badge #03 glows, mascot nods, fade out.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebf0",
+            "ink": "#250e16",
+            "accent": "#2c7109"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-08T08:32:03Z",
+      "finished": "2026-12-08T08:32:25Z",
+      "seconds": 22.54,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "Data formats shape insight | split / wide / fade / mesh / light h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "All scenes take place inside a futuristic data lab with glass walls and ambient teal lighting.",
+        "scene_plan": [
+          {
+            "art": "A modern data center aisle with glass walls, rows of servers glowing teal, a faint city skyline visible through a large window, soft ambient light bathing the upper space.",
+            "mascot": "big"
+          },
+          {
+            "art": "A sleek hallway of transparent tubes carrying glowing data packets, each tube labeled with a format name, overhead lights casting linear shadows, camera looking down the central line.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split desk surface, left side a stack of CSV folders, right side a tidy Parquet crate, warm desk lamp highlights the left, cool LED spotlights the right, view from above.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A workbench with an outdated JSON file on a crumpled paper, a red X hovering above, next to a shiny Avro card on a clean slate, focused lighting on the new item.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A server rack panel displaying a legacy XML screen, a red X overlay, beside a compact Parquet icon glowing green on a matte panel, spotlight on the modern tile.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A tabletop with two data jars, left a messy text file spilling letters, right a compact binary cylinder sealed tight, side lighting emphasizes contrast.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data formats shape insight",
+        "brief": "Use split layout with a solid accent band across the top, base hue 339, accent offset 120 degrees in a bright complementary shade. Palette light with soft pastel background, bold yellow highlighter for key words. For the cover, place the big mascot bottom-left, title centered in the accent band, a sticker badge #01 on the right. Each flow scene introduces a visual pipeline element that appears as the voice names it, moving from left to right. Compare scenes show side-by-side objects, the left object fades out as the right fades in. Replace scenes use the red X overlay and swap animation, repeating the badge. Terminal scene shows code window with typing motion. End with recap panel and a subtle zoom out, logo top-right.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f9ebf0",
+            "ink": "#250e16",
+            "accent": "#2e7109"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -694,199 +925,34 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "failed",
-      "started": "2026-12-06T10:12:27Z",
-      "finished": "2026-12-06T10:13:28Z",
-      "seconds": 60.38,
-      "run_id": "47635191022",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199955, Requested 2163. Please try again in 15m14.976s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T10:05:23Z",
-      "finished": "2026-12-06T10:06:18Z",
-      "seconds": 54.93,
-      "run_id": "47635191022",
-      "error": null,
-      "log": [
-        "Incident Response in Action | terminal / poster / push / rings / dark h4",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A dimly lit control room with rows of glowing server racks, a large window overlooking a neon city skyline at night.",
-        "scene_plan": [
-          {
-            "art": "A dark mesh backdrop with a glowing terminal window, a bright yellow highlight on the headline, and a silhouette of the presenter in the lower left corner.",
-            "mascot": "big"
-          },
-          {
-            "art": "A close‑up of a terminal window on the dark mesh background, a single line of code appears, and a red X icon slides over it.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "The terminal window shows the old command replaced by a new one, with a numbered badge (#01) popping up beside the cursor.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A new command line fades in, the red X disappears, and a badge (#02) appears to indicate the next step.",
-            "mascot": "none"
-          },
-          {
-            "art": "A large poster headline reappears, the presenter leans forward in the lower left, and a glowing call‑to‑action text invites following.",
-            "mascot": "big"
-          }
-        ],
-        "concept": "Incident Response in Action",
-        "brief": "Cover bursts with a bold headline in poster type, center‑aligned, glowing yellow highlight. The presenter’s silhouette in the lower left anchors the frame. Scenario shows a terminal window on a dark mesh background; the first line of code slides in as the voice mentions it, and a red X icon appears over an old command to signal replacement. Replace scenes use the same X animation, the new command fades in, and a numbered badge (#01) pops up. Terminal scenes keep the clean code window, with lines scrolling in sync. Recap returns to the poster headline, the mascot leans forward, and the final call‑to‑action text glows. Motion stays medium, captions reveal two‑four words.",
-        "design": {
-          "layout": "terminal",
-          "background": "rings",
-          "font_pair": "poster",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "dark",
-          "motion": "medium",
-          "palette": {
-            "bg": "#0d210f",
-            "ink": "#f6f9f6",
-            "accent": "#f368a0"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T09:55:41Z",
-      "finished": "2026-12-06T09:55:45Z",
-      "seconds": 3.83,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "Instant Fix, Rapid Recovery | split / geometric / push / grid / vivid h11 | adjusted: base_hue moved to 330 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A data centre at dusk with server racks glowing blue, a single monitor in the foreground, and a subtle mist of code floating in the air.",
-        "scene_plan": [
-          {
-            "art": "A looming server rack with blinking red lights, a magnifying glass hovering over a corrupted data icon, a bold headline overlay.",
-            "mascot": "big"
-          },
-          {
-            "art": "A server room with a flickering screen showing a warning icon, a technician in a hoodie pointing to the error, code fragments floating like sparks.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A split-screen of a broken database diagram on the left and a clean, optimized schema on the right, a red X overlaying the old structure.",
-            "mascot": "none"
-          },
-          {
-            "art": "The same broken diagram replaced by an automated backup pipeline icon, a green checkmark overlaying the new setup, a subtle transition arrow.",
-            "mascot": "none"
-          },
-          {
-            "art": "A flowchart of incident steps: detect, isolate, remediate, restore, with each node highlighted sequentially, a pulsing arrow guiding the eye.",
-            "mascot": "none"
-          },
-          {
-            "art": "A clean header stating 'Next lesson: Building Resilient Pipelines', a progress bar with 2/5 filled, the mascot giving a thumbs up.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Instant Fix, Rapid Recovery",
-        "brief": "Design the reel with a solid split layout, geometric font, vivid palette near hue 263, accent offset 180. The cover shows a server rack and magnifying glass, headline first, motion pulls focus to the headline as voice says 'Instant Fix'. The scenario illustration places a warning icon and a technician, voice names the icon, a subtle highlight moves onto it. In the terminal scene the code window stays static. Replace scenes bring a split view, a red X slides over the broken diagram, then a green checkmark replaces it; each motion aligns with the voice. Flow scene animates a step‑by‑step flowchart; each node pulses as it is spoken. The recap frames a clean header and a progress bar, ending with a calm, encouraging tone.",
-        "design": {
-          "layout": "split",
-          "background": "grid",
-          "font_pair": "geometric",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h11",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#af1d66",
-            "ink": "#ffffff",
-            "accent": "#6afbb3"
-          },
-          "variety_changes": [
-            "base_hue moved to 330 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-07T21:51:20Z",
-    "finished": "2026-12-07T21:51:42Z",
-    "seconds": 22.37,
-    "run_id": "47924691165",
+    "started": "2026-12-08T08:41:16Z",
+    "finished": "2026-12-08T08:41:36Z",
+    "seconds": 20.18,
+    "run_id": "48020021622",
     "error": null,
     "log": [
-      "Contracts seal the data pipeline | cards / bebas / wipe / mesh / light h9 | adjusted: mood -> light",
+      "Data Formats Shape Your Pipelines | split / wide / fade / mesh / light h11",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A dimly lit data‑engineering lab with rows of servers humming and a large glass wall overlooking a night city skyline.",
+      "world": "A sleek modern data lab with glass walls, ambient purple glow from monitors, and a central workbench overlooking a city skyline.",
       "scene_plan": [
         {
-          "art": "A sleek server rack glows with violet LEDs, a floating holographic data contract scroll hovers center, soft light reflects on polished floor, space above empty for text.",
+          "art": "a bright open workspace with a glass desk, purple ambient lighting, and a faint city skyline beyond the window",
           "mascot": "big"
         },
         {
-          "art": "A side view of a data pipeline tube with glowing arrows inside, a faint city skyline visible through a window behind, lower half clear for overlay.",
+          "art": "a minimalist 3‑D data pipeline curving across the desk, glowing nodes at each stage, soft shadows, upper half empty for overlay",
           "mascot": "corner"
         },
         {
-          "art": "A desk with two parchment‑style contract cards, the left one torn, the right blank, soft desk lamp casts gentle shadows, upper area clear.",
-          "mascot": "none"
+          "art": "a split tabletop view: left side a tangled cable heap, right side a tidy modular rack, muted lighting, space above for labels",
+          "mascot": "corner"
         },
         {
           "art": null,
@@ -897,41 +963,35 @@
           "mascot": "none"
         },
         {
-          "art": "A whiteboard with a sketched data contract diagram, red cross over the old version, new version highlighted, ambient light from ceiling, top space free.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "A split view of two workstations; left shows a terminal with only contract code, right shows terminal with contract and test suite, neutral background, room dim.",
-          "mascot": "none"
-        },
-        {
-          "art": "A minimalist wall with a large neon badge #04, subtle gradient behind, empty floor space for final text, soft glow.",
-          "mascot": "none"
+          "art": "the same workspace at dusk, lights dimmed, a subtle spotlight on the empty desk ready for the next lesson",
+          "mascot": "corner"
         }
       ],
-      "concept": "Contracts seal the data pipeline",
-      "brief": "Use dark background with deep violet base hue 296 and accent offset 120° in bright yellow. Layout cards float over subtle mesh. Cover shows large badge #01 and headline in Bebas; badge sits top‑center, headline slides in from left as voice says title. Flow places a vertical arrow panel on right; arrow draws down when “flow” spoken, left side holds empty card for text. First replace shows old contract card left, red X draws then slides out, new contract slides in from right, badge #02 appears top‑right. Code scene displays code window, lines fade in sync with narration. Terminal scene shows terminal window, typed command appears character by character. Second replace repeats old→new swap with badge #03. Compare splits screen, left card “contract only”, right card “with tests”, divider line slides between them. Recap shows badge #04, short call‑to‑action text fades in, final pause leaves logo in top‑right.",
+      "concept": "Data Formats Shape Your Pipelines",
+      "brief": "Use a split layout with a solid accent header band in light mood, base hue 339 and a complementary accent at +150°. Cover shows a large serif headline (48px) with one *italic accent* word, a yellow ==highlighter== badge #01 in the top‑right, and a big mascot bottom‑left. Transition to Flow: arrow animation follows the voice, mascot appears corner‑right reacting. Compare splits before/after side by side, red X on old side, green check on new, accent band highlights contrast. Replace scenes use the swap‑list device: old item slides out with a red X, new item slides in with a yellow highlighter, numbered badge #02 then #03, high contrast text for OCR. Code scene presents a terminal window with the key line highlighted; no mascot. Recap returns to the workspace, small mascot corner‑right, call‑to‑follow in the accent band. All motions are medium paced, captions use block style, background mesh, fade transition, logo top‑right.",
       "design": {
-        "layout": "cards",
+        "layout": "split",
         "background": "mesh",
-        "font_pair": "bebas",
-        "transition": "wipe",
-        "caption_style": "reveal",
-        "hue_family": "h9",
+        "font_pair": "wide",
+        "transition": "fade",
+        "caption_style": "block",
+        "hue_family": "h11",
         "mood": "light",
         "motion": "medium",
         "palette": {
-          "bg": "#f8ebf9",
-          "ink": "#230e25",
-          "accent": "#716a09"
+          "bg": "#f9ebf0",
+          "ink": "#250e16",
+          "accent": "#097119"
         },
-        "variety_changes": [
-          "mood -> light"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
         "made": 0,
-        "planned": 6,
+        "planned": 4,
         "models": []
       }
     },
@@ -943,5 +1003,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-07T21:57:10Z"
+  "updated": "2026-12-08T08:44:32Z"
 }

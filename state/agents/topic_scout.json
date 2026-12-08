@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 23,
+  "runs": 24,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-08T08:29:49Z",
+      "finished": "2026-12-08T08:29:53Z",
+      "seconds": 4.59,
+      "run_id": "48020021622",
+      "error": null,
+      "log": [
+        "Data Engineering: 27 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 27,
+        "next_lessons": [
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-06T09:45:56Z",
-      "finished": "2026-12-06T09:45:56Z",
-      "seconds": 0.01,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "Data Engineering: 15 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 15,
-        "next_lessons": [
-          "Incident Response Playbook",
-          "Real‑time vs Batch Ingestion",
-          "Kafka Consumer in Python (Avro)",
-          "Low‑Latency Ingestion on Limited Bandwidth",
-          "Object Storage vs Columnar Warehouse"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-07T21:36:20Z",
-    "finished": "2026-12-07T21:36:20Z",
-    "seconds": 0.03,
-    "run_id": "47924691165",
+    "started": "2026-12-08T08:29:49Z",
+    "finished": "2026-12-08T08:29:53Z",
+    "seconds": 4.59,
+    "run_id": "48020021622",
     "error": null,
     "log": [
-      "Data Engineering: 16 lessons waiting (target 14)"
+      "Data Engineering: 27 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 16,
+      "backlog": 27,
       "next_lessons": [
-        "Dynamic Task Mapping for Per‑Customer Pipelines",
-        "Exactly‑Once Across Multi‑Step Pipelines",
-        "Data Contracts & Testing Frameworks",
-        "Great Expectations Suite for JSON Logs",
-        "Why data format choice matters"
+        "Why data format choice matters",
+        "Reading CSV vs JSON with Pandas",
+        "Migrating legacy CSV pipelines to JSON",
+        "Client needs schema validation for JSON payloads",
+        "Parquet vs Avro: compression and schema"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-07T22:10:20Z"
+  "updated": "2026-12-08T08:44:32Z"
 }
