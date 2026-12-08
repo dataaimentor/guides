@@ -1,8 +1,52 @@
 {
   "agent": "hook_specialist",
-  "runs": 27,
-  "failures": 2,
+  "runs": 29,
+  "failures": 3,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "failed",
+      "started": "2026-12-08T21:36:02Z",
+      "finished": "2026-12-08T21:37:03Z",
+      "seconds": 60.74,
+      "run_id": "48165449076",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198571, Requested 2084. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-08T21:29:27Z",
+      "finished": "2026-12-08T21:29:48Z",
+      "seconds": 21.11,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "picked [number] Parquet can read only needed columns, giving up to ten‑times speed over row scans. | cover number: Parquet reads are ==10×== faster than CSV (score 9.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Parquet reads are ==10×== faster than CSV",
+          "sticker": "Speed matters",
+          "big": "10×"
+        },
+        "hook": {
+          "spoken": "Parquet can read only needed columns, giving up to ten‑times speed over row scans.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "scenario",
       "status": "failed",
@@ -275,68 +319,6 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T10:08:21Z",
-      "finished": "2026-12-07T10:09:15Z",
-      "seconds": 53.85,
-      "run_id": "47796760071",
-      "error": null,
-      "log": [
-        "picked [before_after] Before ELT we stored three copies per pipeline; after, a single raw table powers all downstream jobs. | cover versus: 3 copies vs 1 raw – which ==scales==? (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "3 copies vs 1 raw – which ==scales==?",
-          "sticker": "Scale smarter",
-          "a": "3 copies",
-          "b": "1 raw"
-        },
-        "hook": {
-          "spoken": "Before ELT we stored three copies per pipeline; after, a single raw table powers all downstream jobs.",
-          "pattern": "before_after",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-06T21:36:25Z",
-      "finished": "2026-12-06T21:36:32Z",
-      "seconds": 7.38,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly. | cover warning: Myth: Recreate table ==wrong== (score 7.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "Myth: Recreate table ==wrong==",
-          "sticker": "Learn the truth"
-        },
-        "hook": {
-          "spoken": "Myth: you must recreate the whole table to add columns. Fact: ALTER with column mapping updates schema instantly.",
-          "pattern": "myth",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -355,5 +337,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-08T21:38:38Z"
+  "updated": "2026-12-08T22:01:43Z"
 }

@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
   "run_id": "48165449076",
-  "finished": "2026-12-08T21:38:38Z",
+  "finished": "2026-12-08T22:01:43Z",
   "approved": [],
   "failed": [
     "code_hint",
-    ":null",
+    "data-engineering--m01-t03-core-data-formats--10",
     "data-engineering--m01-t03-core-data-formats--11",
     "data-engineering--m01-t03-core-data-formats--12"
   ],
-  "events": 20
+  "events": 14
 }

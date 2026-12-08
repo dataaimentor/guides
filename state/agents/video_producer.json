@@ -1,8 +1,40 @@
 {
   "agent": "video_producer",
-  "runs": 36,
+  "runs": 37,
   "failures": 0,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-08T21:29:53Z",
+      "finished": "2026-12-08T21:31:10Z",
+      "seconds": 77.16,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "rendered 61.53s, 1477 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.53,
+          "frames": 1477,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": ":null",
       "status": "ok",
@@ -338,57 +370,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T14:58:47Z",
-      "finished": "2026-12-07T15:00:14Z",
-      "seconds": 87.76,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "rendered 50.03s, 1201 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.03,
-          "frames": 1201,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": ":null",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-08T21:32:05Z",
-    "finished": "2026-12-08T21:33:14Z",
-    "seconds": 69.26,
+    "started": "2026-12-08T21:29:53Z",
+    "finished": "2026-12-08T21:31:10Z",
+    "seconds": 77.16,
     "run_id": "48165449076",
     "error": null,
     "log": [
-      "rendered 56.87s, 1365 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 61.53s, 1477 frames, voice am_michael, text scale 0.88-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 56.87,
-        "frames": 1365,
+        "duration_sec": 61.53,
+        "frames": 1477,
         "voice": "am_michael",
         "text_scale": [
           0.88,
+          1,
+          1,
           1,
           1,
           1,
@@ -404,5 +407,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-08T21:38:38Z"
+  "updated": "2026-12-08T22:01:43Z"
 }

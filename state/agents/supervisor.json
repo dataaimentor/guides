@@ -1,8 +1,78 @@
 {
   "agent": "supervisor",
-  "runs": 94,
+  "runs": 97,
   "failures": 0,
   "recent": [
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-08T21:32:30Z",
+      "finished": "2026-12-08T21:32:30Z",
+      "seconds": 0.0,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "QA rejected (audio, text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "audio",
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-08T21:28:18Z",
+      "finished": "2026-12-08T21:28:18Z",
+      "seconds": 0.0,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "code_hint",
+          ":null",
+          "scenario",
+          ":null"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-08T21:28:18Z",
+      "finished": "2026-12-08T21:28:18Z",
+      "seconds": 0.0,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "revision 1",
       "status": "ok",
@@ -209,85 +279,13 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-08T14:54:59Z",
-      "finished": "2026-12-08T14:54:59Z",
-      "seconds": 0.0,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-08T10:04:50Z",
-      "finished": "2026-12-08T10:04:50Z",
-      "seconds": 0.0,
-      "run_id": "48035858836",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-08T10:04:50Z",
-      "finished": "2026-12-08T10:04:50Z",
-      "seconds": 0.0,
-      "run_id": "48035858836",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "revision 1",
     "status": "ok",
-    "started": "2026-12-08T21:34:31Z",
-    "finished": "2026-12-08T21:34:31Z",
+    "started": "2026-12-08T21:32:30Z",
+    "finished": "2026-12-08T21:32:30Z",
     "seconds": 0.0,
     "run_id": "48165449076",
     "error": null,
@@ -309,5 +307,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-08T21:38:38Z"
+  "updated": "2026-12-08T22:01:43Z"
 }
