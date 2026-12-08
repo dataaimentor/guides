@@ -1,8 +1,55 @@
 {
   "agent": "supervisor",
-  "runs": 80,
+  "runs": 82,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-08T09:48:55Z",
+      "finished": "2026-12-08T09:48:55Z",
+      "seconds": 0.23,
+      "run_id": "48033179585",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-08T09:48:55Z",
+      "finished": "2026-12-08T09:48:55Z",
+      "seconds": 0.0,
+      "run_id": "48033179585",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -235,53 +282,6 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-07T21:36:20Z",
-      "finished": "2026-12-07T21:36:20Z",
-      "seconds": 0.01,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Dynamic Task Mapping for Per‑Customer Pipelines",
-          "Exactly‑Once Across Multi‑Step Pipelines",
-          "Data Contracts & Testing Frameworks",
-          "Great Expectations Suite for JSON Logs"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-07T21:36:20Z",
-      "finished": "2026-12-07T21:36:20Z",
-      "seconds": 0.0,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -309,5 +309,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-08T09:58:39Z"
+  "updated": "2026-12-08T10:04:22Z"
 }

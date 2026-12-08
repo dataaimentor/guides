@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 27,
+  "runs": 28,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-08T09:48:55Z",
+      "finished": "2026-12-08T09:48:55Z",
+      "seconds": 0.03,
+      "run_id": "48033179585",
+      "error": null,
+      "log": [
+        "Data Engineering: 27 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 27,
+        "next_lessons": [
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,31 +302,6 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-06T21:27:38Z",
-      "finished": "2026-12-06T21:27:41Z",
-      "seconds": 3.21,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "Data Engineering: 23 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 23,
-        "next_lessons": [
-          "Object Storage vs Columnar Warehouse",
-          "Delta Lake on S3 with PySpark",
-          "Schema Evolution & Partition Pruning Performance",
-          "ETL vs ELT Paradigm Shift",
-          "Spark Structured Streaming Window Aggregation"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-08T09:58:39Z"
+  "updated": "2026-12-08T10:04:22Z"
 }

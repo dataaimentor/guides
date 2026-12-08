@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08T10:02:24Z",
+  "checked": "2026-12-08T10:04:22Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -47,7 +47,7 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-08T09:58:10Z"
+      "at": "2026-12-08T10:03:03Z"
     },
     "hook_specialist": {
       "status": "ok",
