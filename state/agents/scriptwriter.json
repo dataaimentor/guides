@@ -1,8 +1,60 @@
 {
   "agent": "scriptwriter",
-  "runs": 123,
-  "failures": 89,
+  "runs": 127,
+  "failures": 93,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "failed",
+      "started": "2026-12-08T09:52:30Z",
+      "finished": "2026-12-08T09:53:30Z",
+      "seconds": 60.58,
+      "run_id": "48033179585",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199688, Requested 6235. Please try again in 42m38.736s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "failed",
+      "started": "2026-12-08T09:52:25Z",
+      "finished": "2026-12-08T09:53:26Z",
+      "seconds": 60.57,
+      "run_id": "48033179585",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199698, Requested 2338. Please try again in 14m39.552s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Why data format choice matters",
+      "status": "failed",
+      "started": "2026-12-08T09:50:08Z",
+      "finished": "2026-12-08T09:51:18Z",
+      "seconds": 69.87,
+      "run_id": "48033179585",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: 5-9 scenes required | openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199988, Requested 3054. Please try again in 21m54.144s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: scenes[2].rows: 2-4 items required | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for mo",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "failed",
+      "started": "2026-12-08T09:50:00Z",
+      "finished": "2026-12-08T09:51:19Z",
+      "seconds": 78.7,
+      "run_id": "48033179585",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: scenes[4].new: 24 chars, max 16 | openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 200000, Requested 3139. Please try again in 22m36.048s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: scenes[1].old: 19 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reach",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
     {
       "subject": "Client needs schema validation for JSON payloads",
       "status": "failed",
@@ -124,84 +176,23 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 5
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:31:11Z",
-      "finished": "2026-12-08T08:31:40Z",
-      "seconds": 28.89,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "[Swap list / replace] 8 scenes, 89 words: flow > compare > replace > replace > terminal > compare > flow > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "failed",
-      "started": "2026-12-08T08:31:07Z",
-      "finished": "2026-12-08T08:34:28Z",
-      "seconds": 201.5,
-      "run_id": "48020021622",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7006, Requested 4039. Please try again in 22.8375s. Need more tokens? Upgrade to Dev Tier today at https://co | openai/gpt-oss-20b: scenes[1].old: 19 chars, max 16 | openai/gpt-oss-20b: scenes[1].new: 23 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reache",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 7
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-07T22:09:00Z",
-      "finished": "2026-12-07T22:10:02Z",
-      "seconds": 61.92,
-      "run_id": "47924691165",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199681, Requested 2522. Please try again in 15m51.696s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "failed",
-      "started": "2026-12-07T22:08:48Z",
-      "finished": "2026-12-07T22:09:49Z",
-      "seconds": 61.22,
-      "run_id": "47924691165",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199709, Requested 7220. Please try again in 49m53.328s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
     }
   ],
   "last": {
     "subject": "Client needs schema validation for JSON payloads",
     "status": "failed",
-    "started": "2026-12-08T08:50:10Z",
-    "finished": "2026-12-08T08:52:36Z",
-    "seconds": 145.95,
-    "run_id": "48020470435",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199926, Requested 2569. Please try again in 17m57.839999999s. Need more tokens? Upgrade to Dev Tier today at h | openai/gpt-oss-20b: scenes[0].cause: text required | openai/gpt-oss-20b: python in code scene does not parse: expected an indented block after 'try' statement on line 6 (<unknown>, line 7) | openai/gp",
+    "started": "2026-12-08T09:52:30Z",
+    "finished": "2026-12-08T09:53:30Z",
+    "seconds": 60.58,
+    "run_id": "48033179585",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199688, Requested 6235. Please try again in 42m38.736s. Need more tokens? Upgrade to Dev Tier today at https:/ | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
     "log": [],
     "decisions": {},
     "models": [],
-    "model_failures": 6
+    "model_failures": 4
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-08T08:52:52Z"
+  "updated": "2026-12-08T09:53:45Z"
 }
