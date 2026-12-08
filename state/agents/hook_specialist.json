@@ -1,8 +1,83 @@
 {
   "agent": "hook_specialist",
-  "runs": 21,
-  "failures": 0,
+  "runs": 24,
+  "failures": 1,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-08T15:54:45Z",
+      "finished": "2026-12-08T15:55:12Z",
+      "seconds": 26.44,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "picked [before_after] Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half. | cover warning: gzip CSV → Parquet auto‑compress ==halves== load (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "gzip CSV → Parquet auto‑compress ==halves== load",
+          "sticker": "Simple upgrade"
+        },
+        "hook": {
+          "spoken": "Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half.",
+          "pattern": "before_after",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "failed",
+      "started": "2026-12-08T14:59:43Z",
+      "finished": "2026-12-08T15:00:54Z",
+      "seconds": 71.32,
+      "run_id": "48087037380",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5829, Requested 6431. Please try again in 31.95s. Need more tokens? Upgrade to Dev Tier today at https://cons | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-08T14:56:11Z",
+      "finished": "2026-12-08T14:56:43Z",
+      "seconds": 32.61,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: Avro Hadoop – Fact: ==streaming== works. | cover versus: Myth: Avro Hadoop – Fact: ==streaming== works (score 7.0, similarity 0.07)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Myth: Avro Hadoop – Fact: ==streaming== works",
+          "sticker": "Common myth",
+          "a": "Avro Hadoop",
+          "b": "Avro Streaming"
+        },
+        "hook": {
+          "spoken": "Myth: Avro Hadoop – Fact: ==streaming== works.",
+          "pattern": "myth",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -279,123 +354,30 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T09:48:16Z",
-      "finished": "2026-12-06T09:48:24Z",
-      "seconds": 7.74,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] The mistake that stalls 80% of pipelines and costs you nightly retries | cover negative: You're still ==ignoring== Redshift limits (score 8.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "negative",
-          "title": "You're still ==ignoring== Redshift limits",
-          "sticker": "Most pipelines stall",
-          "stamp": "Stop"
-        },
-        "hook": {
-          "spoken": "The mistake that stalls 80% of pipelines and costs you nightly retries",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T09:47:03Z",
-      "finished": "2026-12-06T09:47:25Z",
-      "seconds": 22.21,
-      "run_id": "47634806070",
-      "error": null,
-      "log": [
-        "picked [contrarian] Everyone assumes streaming always wins, but for terabytes per hour batch stays cheaper and simpler. | cover versus: Streaming vs Batch – which really ==wins==? (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Streaming vs Batch – which really ==wins==?",
-          "sticker": "Common belief",
-          "a": "Streaming",
-          "b": "Batch"
-        },
-        "hook": {
-          "spoken": "Everyone assumes streaming always wins, but for terabytes per hour batch stays cheaper and simpler.",
-          "pattern": "contrarian",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-05T14:44:57Z",
-      "finished": "2026-12-05T14:45:25Z",
-      "seconds": 27.55,
-      "run_id": "47532023506",
-      "error": null,
-      "log": [
-        "picked [question] Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated? | cover question: Where does your data ==disappear==? (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "Where does your data ==disappear==?"
-        },
-        "hook": {
-          "spoken": "Data lands somewhere after ingest—do you know if it’s raw, refined, or already curated?",
-          "pattern": "question",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-08T08:31:40Z",
-    "finished": "2026-12-08T08:32:02Z",
-    "seconds": 22.74,
-    "run_id": "48020021622",
+    "started": "2026-12-08T15:54:45Z",
+    "finished": "2026-12-08T15:55:12Z",
+    "seconds": 26.44,
+    "run_id": "48087037380",
     "error": null,
     "log": [
-      "picked [number] Parquet reads up to five times faster than CSV and uses half the storage. | cover number: Parquet reads ==5×== faster than CSV (score 9.0, similarity 0.16)"
+      "picked [before_after] Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half. | cover warning: gzip CSV → Parquet auto‑compress ==halves== load (score 8.0, similarity 0.05)"
     ],
     "decisions": {
       "cover": {
-        "style": "number",
-        "title": "Parquet reads ==5×== faster than CSV",
-        "sticker": "Speed matters",
-        "big": "5×"
+        "style": "warning",
+        "title": "gzip CSV → Parquet auto‑compress ==halves== load",
+        "sticker": "Simple upgrade"
       },
       "hook": {
-        "spoken": "Parquet reads up to five times faster than CSV and uses half the storage.",
-        "pattern": "number",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half.",
+        "pattern": "before_after",
+        "score": 8.0,
+        "adjusted": 8.0,
         "candidates": 5
       }
     },
@@ -407,5 +389,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-08T08:44:32Z"
+  "updated": "2026-12-08T15:58:59Z"
 }

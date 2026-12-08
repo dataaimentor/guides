@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08T14:55:49Z",
+  "checked": "2026-12-08T15:58:59Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -10,7 +10,7 @@
   "month": "2026-12",
   "ready": 0,
   "runway_days": 0.0,
-  "backlog": 19,
+  "backlog": 23,
   "course_progress": {
     "posted": 2,
     "planned_lessons": 54
@@ -31,7 +31,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-08T10:04:50Z"
+      "at": "2026-12-08T15:57:38Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -39,7 +39,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-08T10:04:50Z"
+      "at": "2026-12-08T14:54:59Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -47,23 +47,23 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-08T10:09:54Z"
+      "at": "2026-12-08T15:58:44Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-08T08:32:02Z"
+      "at": "2026-12-08T15:55:12Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-08T08:41:36Z"
+      "at": "2026-12-08T15:55:18Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-08T08:42:53Z"
+      "at": "2026-12-08T15:56:17Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-08T08:44:16Z"
+      "at": "2026-12-08T15:57:38Z"
     },
     "publisher": {
       "status": "failed",

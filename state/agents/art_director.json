@@ -1,8 +1,156 @@
 {
   "agent": "art_director",
-  "runs": 34,
+  "runs": 36,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-08T15:55:12Z",
+      "finished": "2026-12-08T15:55:18Z",
+      "seconds": 6.02,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "Storage vs Transfer Decision Matrix | split / bebas / fade / mesh / light h8 | adjusted: base_hue moved to 244 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A calm data center with teal server lights and a large window overlooking a city skyline at dawn.",
+        "scene_plan": [
+          {
+            "art": "Vibrant data center with a giant toggle switch between a steel storage vault and a swirling data transfer stream, light from LEDs casting a calm blue glow across a metallic floor.",
+            "mascot": "big"
+          },
+          {
+            "art": "Branching forest path with signposts: one leads to a concrete warehouse, the other to a translucent courier drone, misty sunrise lighting the scene, creating a calm decision corridor.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two side-by-side cards, one old with a red X overlay, the other bright green, representing a storage method being swapped for a transfer protocol, under a subtle grid backdrop.",
+            "mascot": "none"
+          },
+          {
+            "art": "Animated list of items: first shows a file icon, then a red X appears and a new cloud icon slides in, illustrating the replacement of local storage for cloud transfer.",
+            "mascot": "none"
+          },
+          {
+            "art": "Two contrasting icons: a steel hard disk on left, a glowing fiber cable on right, separated by a dashed line, highlighting storage versus high-speed transfer with a subtle shadow effect.",
+            "mascot": "none"
+          },
+          {
+            "art": "Old server rack with a faded label replaced by a bright LED-tagged rack, the transition marked by a glowing arrow, showing the swap of legacy storage for modern transfer hardware.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Storage vs Transfer Decision Matrix",
+        "brief": "Design a clean split layout with a bright accent band. The cover shows a toggle between a vault and a transfer stream to hook. The flow scene presents a decision path with a signpost. Each replace scene introduces a swap list: an old item marked with a red X and a new item highlighted, moving in sync with narration. The compare scene shows side-by-side icons, one for storage and one for transfer, with a dashed separator. The final recap frames a checklist and next-lesson link. Use calm motion, karaoke captions, and a top-right logo. Keep text minimal, let the swap list device recur twice.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "bebas",
+          "transition": "fade",
+          "caption_style": "karaoke",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#ecebf9",
+            "ink": "#100e25",
+            "accent": "#c61c10"
+          },
+          "variety_changes": [
+            "base_hue moved to 244 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-08T14:56:43Z",
+      "finished": "2026-12-08T14:56:46Z",
+      "seconds": 2.16,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "Compressed vs Structured Data Showdown | editorial / syne / fade / rings / light h8 | adjusted: transition: slide -> fade; background: grid -> rings; base_hue moved to 267 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a calm data centre with subtle lighting and a large window overlooking a city skyline",
+        "scene_plan": [
+          {
+            "art": "A split-screen of two file icons, one with a compression symbol, the other with a schema tree, over a subtle data center backdrop. Bright accent lines highlight the badge.",
+            "mascot": "big"
+          },
+          {
+            "art": "An overhead view of a side-by-side comparison: left shows a compressed parquet file icon, right shows an avro file icon with nested schema arrows, both under a clean grid background.",
+            "mascot": "none"
+          },
+          {
+            "art": "A close-up of a terminal window displaying a parquet compression command on the left and an avro schema JSON on the right, framed by a subtle diagonal grid.",
+            "mascot": "none"
+          },
+          {
+            "art": "A split diagram showing data flow: left pipeline compresses data into parquet, right pipeline writes avro, with arrows indicating compression ratio and schema evolution, set against a muted background.",
+            "mascot": "none"
+          },
+          {
+            "art": "A comparison table rendered on a light-colored canvas: left column lists parquet features, right column lists avro, with a highlighted badge for each row, all aligned in a clean grid.",
+            "mascot": "none"
+          },
+          {
+            "art": "A single large badge with a checkmark overlay, surrounded by subtle arrows pointing to both parquet and avro icons, set against a soft grid background.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Compressed vs Structured Data Showdown",
+        "brief": "Create a modern editorial reel that uses a badge device to compare Parquet and Avro. The cover should feature a split icon, a badge, and a subtle data centre backdrop. Each compare frame introduces a new visual element when the voice mentions it: a compression icon, a schema tree, a terminal snippet, a flow diagram, and a feature table. The recurring badge appears in the top right corner of each frame, animated on mention. The recap frame ends with a bold badge and arrows pointing to both file types. The style stays light, calm, and premium, with a grid background and slide transitions.",
+        "design": {
+          "layout": "editorial",
+          "background": "rings",
+          "font_pair": "syne",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f2ebf9",
+            "ink": "#180e25",
+            "accent": "#aa540e"
+          },
+          "variety_changes": [
+            "transition: slide -> fade",
+            "background: grid -> rings",
+            "base_hue moved to 267 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -770,238 +918,85 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-06T21:36:32Z",
-      "finished": "2026-12-06T21:36:35Z",
-      "seconds": 3.01,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "Pruning Schemas, Boosting Speed | editorial / syne / fade / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a sleek data‑engine room at dusk, teal server racks glow behind frosted glass walls",
-        "scene_plan": [
-          {
-            "art": "soft focus on the server room ceiling with ambient teal light, space left upper half for badge and title",
-            "mascot": "big"
-          },
-          {
-            "art": "close‑up of a blinking alert panel on a rack, dim background, space for scenario text",
-            "mascot": "corner"
-          },
-          {
-            "art": "abstract schematic board with faded tables, space for red X overlay and new schema highlight",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "similar board showing a second schema swap, red X fades, new columns glow",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "angled view of cable trays forming a curved arrow, space for flow arrows to animate",
-            "mascot": "corner"
-          },
-          {
-            "art": "minimal wall with soft teal gradient, space for recap text and logo",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Pruning Schemas, Boosting Speed",
-        "brief": "Use dark editorial layout with syne type, teal‑green base hue 178 and accent at 210 degrees. First frame shows a large numbered badge #01 in the top‑right, bold outline, and a red X over a faded schema diagram; the badge slides in as the voice names \"step one\". Each replace scene repeats the badge, moving from left to right while the old schema fades and the new one snaps into place. Scenario scene displays a flickering server rack, then a highlighted alert icon pops when the incident is spoken. Code scene shows a clean code window, lines appear line by line. Terminal scene types a command, cursor blinks. Flow scene draws a simple arrow path that traces as the voice explains the data flow. Recap fades the badge out, leaving only the logo and a call‑to‑action. All motions are calm, each element arrives exactly with its spoken cue.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "syne",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#ecebf9",
-            "ink": "#100e25",
-            "accent": "#357109"
-          },
-          "variety_changes": [
-            "base_hue moved to 245 (away from recent colours)",
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T14:44:09Z",
-      "finished": "2026-12-06T14:44:30Z",
-      "seconds": 20.83,
-      "run_id": "47662240313",
-      "error": null,
-      "log": [
-        "Real‑time vs Batch: Data Flow Showdown | poster / geometric / zoom / grid / dark h6 | adjusted: base_hue moved to 198 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A dim data‑center aisle lit by blinking server LEDs, cables hanging like veins, and a faint city glow through a high window.",
-        "scene_plan": [
-          {
-            "art": "A wide‑angle view of the server aisle, teal lights reflecting on polished floor, space above for a large title panel.",
-            "mascot": "big"
-          },
-          {
-            "art": "A top‑down view of data pipelines, glowing arrows weaving between racks, calm upper half for flow diagram.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Close‑up of a batch job icon fading, red X appearing, numbered badge #02 sliding in, background racks blurred.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Side‑by‑side panels of real‑time spark icons versus batch clock icons, contrast bar in centre, space for compare labels.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Second swap list: old batch icon with red X, new real‑time icon highlighted, badge #03 drops from top.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A clean dark surface with a final badge #07, brief recap text area, subtle glow for call‑to‑action.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Real‑time vs Batch: Data Flow Showdown",
-        "brief": "Use dark base hue 131 with deep teal and muted yellow accents. Poster layout with oversized uppercase type on solid grid background. First frame shows bold numbered badge #01 in top‑right, large title across center, red X overlay on batch icon, mascot big bottom‑left. Each subsequent scene drops a new element as voice speaks: flow arrows slide in, swap list items appear with badge and X, compare bars slide from left, code window fades in, recap badge #07 pops. Motion is punchy, transitions zoom, captions karaoke reveal each word, logo top‑right.",
-        "design": {
-          "layout": "poster",
-          "background": "grid",
-          "font_pair": "geometric",
-          "transition": "zoom",
-          "caption_style": "karaoke",
-          "hue_family": "h6",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#0d1b21",
-            "ink": "#f6f8f9",
-            "accent": "#f26e5a"
-          },
-          "variety_changes": [
-            "base_hue moved to 198 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-08T08:41:16Z",
-    "finished": "2026-12-08T08:41:36Z",
-    "seconds": 20.18,
-    "run_id": "48020021622",
+    "started": "2026-12-08T15:55:12Z",
+    "finished": "2026-12-08T15:55:18Z",
+    "seconds": 6.02,
+    "run_id": "48087037380",
     "error": null,
     "log": [
-      "Data Formats Shape Your Pipelines | split / wide / fade / mesh / light h11",
+      "Storage vs Transfer Decision Matrix | split / bebas / fade / mesh / light h8 | adjusted: base_hue moved to 244 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A sleek modern data lab with glass walls, ambient purple glow from monitors, and a central workbench overlooking a city skyline.",
+      "world": "A calm data center with teal server lights and a large window overlooking a city skyline at dawn.",
       "scene_plan": [
         {
-          "art": "a bright open workspace with a glass desk, purple ambient lighting, and a faint city skyline beyond the window",
+          "art": "Vibrant data center with a giant toggle switch between a steel storage vault and a swirling data transfer stream, light from LEDs casting a calm blue glow across a metallic floor.",
           "mascot": "big"
         },
         {
-          "art": "a minimalist 3‑D data pipeline curving across the desk, glowing nodes at each stage, soft shadows, upper half empty for overlay",
+          "art": "Branching forest path with signposts: one leads to a concrete warehouse, the other to a translucent courier drone, misty sunrise lighting the scene, creating a calm decision corridor.",
           "mascot": "corner"
         },
         {
-          "art": "a split tabletop view: left side a tangled cable heap, right side a tidy modular rack, muted lighting, space above for labels",
-          "mascot": "corner"
+          "art": "Two side-by-side cards, one old with a red X overlay, the other bright green, representing a storage method being swapped for a transfer protocol, under a subtle grid backdrop.",
+          "mascot": "none"
         },
         {
-          "art": null,
+          "art": "Animated list of items: first shows a file icon, then a red X appears and a new cloud icon slides in, illustrating the replacement of local storage for cloud transfer.",
+          "mascot": "none"
+        },
+        {
+          "art": "Two contrasting icons: a steel hard disk on left, a glowing fiber cable on right, separated by a dashed line, highlighting storage versus high-speed transfer with a subtle shadow effect.",
+          "mascot": "none"
+        },
+        {
+          "art": "Old server rack with a faded label replaced by a bright LED-tagged rack, the transition marked by a glowing arrow, showing the swap of legacy storage for modern transfer hardware.",
           "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "the same workspace at dusk, lights dimmed, a subtle spotlight on the empty desk ready for the next lesson",
-          "mascot": "corner"
         }
       ],
-      "concept": "Data Formats Shape Your Pipelines",
-      "brief": "Use a split layout with a solid accent header band in light mood, base hue 339 and a complementary accent at +150°. Cover shows a large serif headline (48px) with one *italic accent* word, a yellow ==highlighter== badge #01 in the top‑right, and a big mascot bottom‑left. Transition to Flow: arrow animation follows the voice, mascot appears corner‑right reacting. Compare splits before/after side by side, red X on old side, green check on new, accent band highlights contrast. Replace scenes use the swap‑list device: old item slides out with a red X, new item slides in with a yellow highlighter, numbered badge #02 then #03, high contrast text for OCR. Code scene presents a terminal window with the key line highlighted; no mascot. Recap returns to the workspace, small mascot corner‑right, call‑to‑follow in the accent band. All motions are medium paced, captions use block style, background mesh, fade transition, logo top‑right.",
+      "concept": "Storage vs Transfer Decision Matrix",
+      "brief": "Design a clean split layout with a bright accent band. The cover shows a toggle between a vault and a transfer stream to hook. The flow scene presents a decision path with a signpost. Each replace scene introduces a swap list: an old item marked with a red X and a new item highlighted, moving in sync with narration. The compare scene shows side-by-side icons, one for storage and one for transfer, with a dashed separator. The final recap frames a checklist and next-lesson link. Use calm motion, karaoke captions, and a top-right logo. Keep text minimal, let the swap list device recur twice.",
       "design": {
         "layout": "split",
         "background": "mesh",
-        "font_pair": "wide",
+        "font_pair": "bebas",
         "transition": "fade",
-        "caption_style": "block",
-        "hue_family": "h11",
+        "caption_style": "karaoke",
+        "hue_family": "h8",
         "mood": "light",
         "motion": "medium",
         "palette": {
-          "bg": "#f9ebf0",
-          "ink": "#250e16",
-          "accent": "#097119"
+          "bg": "#ecebf9",
+          "ink": "#100e25",
+          "accent": "#c61c10"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "base_hue moved to 244 (away from recent colours)"
+        ]
       },
       "illustrations": {
         "made": 0,
-        "planned": 4,
+        "planned": 6,
         "models": []
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-08T08:44:32Z"
+  "updated": "2026-12-08T15:58:59Z"
 }

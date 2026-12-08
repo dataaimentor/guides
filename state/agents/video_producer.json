@@ -1,8 +1,67 @@
 {
   "agent": "video_producer",
-  "runs": 32,
+  "runs": 34,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-08T15:55:18Z",
+      "finished": "2026-12-08T15:56:17Z",
+      "seconds": 59.15,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "rendered 49.02s, 1177 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.02,
+          "frames": 1177,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-08T14:56:46Z",
+      "finished": "2026-12-08T14:57:49Z",
+      "seconds": 63.0,
+      "run_id": "48087037380",
+      "error": null,
+      "log": [
+        "rendered 47.1s, 1130 frames, voice am_michael, text scale 0.68-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 47.1,
+          "frames": 1130,
+          "voice": "am_michael",
+          "text_scale": [
+            0.68,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -309,91 +368,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-06T21:36:36Z",
-      "finished": "2026-12-06T21:38:08Z",
-      "seconds": 92.57,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "rendered 52.12s, 1251 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.12,
-          "frames": 1251,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.96,
-            0.48,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T14:44:30Z",
-      "finished": "2026-12-06T14:45:36Z",
-      "seconds": 66.06,
-      "run_id": "47662240313",
-      "error": null,
-      "log": [
-        "rendered 48.64s, 1167 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 48.64,
-          "frames": 1167,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-08T08:41:36Z",
-    "finished": "2026-12-08T08:42:53Z",
-    "seconds": 77.55,
-    "run_id": "48020021622",
+    "started": "2026-12-08T15:55:18Z",
+    "finished": "2026-12-08T15:56:17Z",
+    "seconds": 59.15,
+    "run_id": "48087037380",
     "error": null,
     "log": [
-      "rendered 45.52s, 1093 frames, voice af_heart, text scale 0.84-1.00"
+      "rendered 49.02s, 1177 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 45.52,
-        "frames": 1093,
-        "voice": "af_heart",
+        "duration_sec": 49.02,
+        "frames": 1177,
+        "voice": "am_michael",
         "text_scale": [
-          0.84,
           1,
           1,
           1,
-          0.92,
+          1,
+          1,
           1,
           1
         ]
@@ -405,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-08T08:44:32Z"
+  "updated": "2026-12-08T15:58:59Z"
 }
