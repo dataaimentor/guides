@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 33,
+  "runs": 34,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-08T21:28:18Z",
+      "finished": "2026-12-08T21:28:18Z",
+      "seconds": 0.08,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "Data Engineering: 19 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 19,
+        "next_lessons": [
+          "code_hint",
+          ":null",
+          "scenario",
+          ":null",
+          "Immutable storage for raw data"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,31 +302,6 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-07T21:36:20Z",
-      "finished": "2026-12-07T21:36:20Z",
-      "seconds": 0.03,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "Data Engineering: 16 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 16,
-        "next_lessons": [
-          "Dynamic Task Mapping for Per‑Customer Pipelines",
-          "Exactly‑Once Across Multi‑Step Pipelines",
-          "Data Contracts & Testing Frameworks",
-          "Great Expectations Suite for JSON Logs",
-          "Why data format choice matters"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-08T22:01:43Z"
+  "updated": "2026-12-08T22:07:29Z"
 }
