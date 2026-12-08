@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48087037380",
-  "finished": "2026-12-08T15:58:59Z",
+  "run_id": "48087226280",
+  "finished": "2026-12-08T16:08:03Z",
   "approved": [],
   "failed": [
-    "Parquet vs Avro: compression and schema",
+    "data-engineering--m01-t03-core-data-formats--05",
     "data-engineering--m01-t03-core-data-formats--06",
     "data-engineering--m01-t03-core-data-formats--07",
-    "Decision matrix for storage vs transfer"
+    "data-engineering--m01-t03-core-data-formats--08"
   ],
-  "events": 20
+  "events": 7
 }
