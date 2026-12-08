@@ -1,0 +1,224 @@
+{
+  "topic_id": "m01-t04-data-storage-basics",
+  "title": "Data Storage Basics",
+  "module_id": "m01",
+  "created": "2026-12-08T08:29:53Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "File Systems and Object Stores for Raw Data",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--01",
+          "title": "Immutable storage for raw data",
+          "kind": "concept",
+          "angle": "Why raw data is kept read‑only",
+          "key_points": [
+            "Prevents accidental overwrites",
+            "Enables reproducible pipelines",
+            "Simplifies data lineage",
+            "Supports cheap append‑only writes"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--02",
+          "title": "Listing Parquet files on HDFS vs S3",
+          "kind": "code_walkthrough",
+          "angle": "Show syntax differences in Spark",
+          "key_points": [
+            "Use spark.read.format for both",
+            "HDFS path starts with hdfs://",
+            "S3 path uses s3a:// and credentials",
+            "Show lazy evaluation of file discovery"
+          ],
+          "code_hint": "Python Spark: spark.read.format('parquet').load('hdfs://cluster/data/')\n# or\nspark.read.format('parquet').load('s3a://bucket/data/')",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--03",
+          "title": "Low‑cost archival with occasional ad‑hoc queries",
+          "kind": "client_scenario",
+          "angle": "Balancing cost and accessibility",
+          "key_points": [
+            "Client stores logs for 7 years",
+            "Choose S3 Standard‑IA for warm tier, Glacier for cold",
+            "Enable S3 Select for quick CSV scans",
+            "Negotiate bucket lifecycle policies"
+          ],
+          "code_hint": null,
+          "scenario": "Client wants to keep 10 TB of logs cheap but still run occasional Spark jobs on a month’s slice."
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--04",
+          "title": "Billions of small files: HDFS vs S3",
+          "kind": "complex_problem",
+          "angle": "Avoiding metadata explosion",
+          "key_points": [
+            "HDFS NameNode memory grows with file count",
+            "S3 has no metadata limit but higher request latency",
+            "Solution: combine small files into larger partitions (e.g., 128 MB)",
+            "Use Hadoop archive (HAR) or S3 multipart uploads"
+          ],
+          "code_hint": null,
+          "scenario": "Avoiding metadata explosion"
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--05",
+          "title": "S3 eventual consistency causing duplicate processing",
+          "kind": "adhoc_incident",
+          "angle": "Symptom → root cause → fix",
+          "key_points": [
+            "Duplicate records appeared in downstream DB",
+            "Root cause: S3 LIST after PUT returned stale view",
+            "Fix: Use S3 EventBridge with versioning or add idempotent dedup step",
+            "Prevention: Enable S3 Object Lock and use checksum tracking"
+          ],
+          "code_hint": null,
+          "scenario": "Symptom → root cause → fix"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Relational vs NoSQL Databases for Processed Data",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--06",
+          "title": "ACID vs BASE for analytics workloads",
+          "kind": "concept",
+          "angle": "Choosing consistency model",
+          "key_points": [
+            "ACID guarantees transactional safety",
+            "BASE favors availability and partition tolerance",
+            "Analytics often tolerate eventual consistency for speed",
+            "Match model to SLA and data freshness needs"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--07",
+          "title": "Dimensional model in Snowflake vs DynamoDB",
+          "kind": "real_project",
+          "angle": "Show two implementation styles",
+          "key_points": [
+            "Snowflake: create star schema with fact and dimension tables",
+            "DynamoDB: use composite primary key and GSI for dimensions",
+            "Query patterns differ: SQL joins vs key‑value lookups",
+            "Performance: Snowflake scales compute, DynamoDB scales reads/writes"
+          ],
+          "code_hint": "SQL (Snowflake): CREATE TABLE sales_fact(...);\n# DynamoDB (Python boto3): table.put_item(Item={'pk':'CUSTOMER#123','sk':'ORDER#456',...})",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--08",
+          "title": "Sub‑second dashboard latency requirement",
+          "kind": "client_scenario",
+          "angle": "Choosing storage for fast lookups",
+          "key_points": [
+            "Client needs <200 ms response on 10 M rows",
+            "Use columnar store with caching (e.g., ClickHouse)",
+            "Or materialized view in PostgreSQL with index on filter columns",
+            "Consider pre‑aggregations in Redis for hottest queries"
+          ],
+          "code_hint": null,
+          "scenario": "Client’s BI tool refreshes every 5 seconds; they request top‑10 sales per region."
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--09",
+          "title": "Scaling joins across sharded PostgreSQL clusters",
+          "kind": "complex_problem",
+          "angle": "Maintaining query performance",
+          "key_points": [
+            "Cross‑shard joins are expensive",
+            "Solution: co‑locate related tables on same shard",
+            "Or use foreign data wrappers to push down joins",
+            "Alternative: denormalize into wide tables or use a distributed SQL engine like Citus"
+          ],
+          "code_hint": null,
+          "scenario": "Maintaining query performance"
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--10",
+          "title": "Deadlock spikes after nightly ETL load",
+          "kind": "adhoc_incident",
+          "angle": "Diagnosing and fixing deadlocks",
+          "key_points": [
+            "Symptom: ETL jobs stall, Postgres logs show deadlock detected",
+            "Diagnosing and fixing deadlocks"
+          ],
+          "code_hint": null,
+          "scenario": "Root cause: concurrent INSERTs into same partitioned table with overlapping keys; fix by ordering inserts or using INSERT … ON CONFLICT; add retry logic; monitor pg_locks."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Choosing the Right Storage Layer",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--11",
+          "title": "Cost vs performance matrix",
+          "kind": "concept",
+          "angle": "Guiding storage decisions",
+          "key_points": [
+            "Map latency requirements to storage tier (hot, warm, cold)",
+            "Guiding storage decisions"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--12",
+          "title": "Data lifecycle policy: S3 to Glacier",
+          "kind": "code_walkthrough",
+          "angle": "Automate tiering with Boto3",
+          "key_points": [
+            "Define transition days",
+            "Automate tiering with Boto3"
+          ],
+          "code_hint": "import boto3\ns3 = boto3.client('s3')\ns3.put_bucket_lifecycle_configuration(\n    Bucket='my-bucket',\n    LifecycleConfiguration={\n        'Rules':[{'ID':'move-to-glacier','Filter':{'Prefix':''},'Status':'Enabled','Transitions':[{'Days':30,'StorageClass':'GLACIER'}]}]\n    })",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--13",
+          "title": "Regulatory immutable audit logs",
+          "kind": "client_scenario",
+          "angle": "Ensuring tamper‑proof storage",
+          "key_points": [
+            "Client subject to SOX",
+            "Ensuring tamper‑proof storage"
+          ],
+          "code_hint": null,
+          "scenario": "Client requires write‑once‑read‑many logs for 10 years; solution: enable S3 Object Lock with compliance mode and use WORM buckets."
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--14",
+          "title": "Designing a hot‑warm‑cold architecture",
+          "kind": "complex_problem",
+          "angle": "Balancing latency, cost, and durability",
+          "key_points": [
+            "Hot layer: Redis or Snowflake for real‑time queries",
+            "Balancing latency, cost, and durability"
+          ],
+          "code_hint": null,
+          "scenario": "Balancing latency, cost, and durability"
+        },
+        {
+          "id": "data-engineering--m01-t04-data-storage-basics--15",
+          "title": "Accidental bucket deletion incident",
+          "kind": "adhoc_incident",
+          "angle": "Recovering from data loss",
+          "key_points": [
+            "Symptom: S3 bucket vanished, downstream pipelines failed",
+            "Recovering from data loss"
+          ],
+          "code_hint": null,
+          "scenario": "Root cause: IAM policy allowed delete; fix by enabling MFA delete and versioning; restore from backup; add automated bucket existence checks."
+        }
+      ]
+    }
+  ]
+}
