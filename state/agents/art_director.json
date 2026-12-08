@@ -1,8 +1,165 @@
 {
   "agent": "art_director",
-  "runs": 36,
+  "runs": 38,
   "failures": 2,
   "recent": [
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-08T21:31:47Z",
+      "finished": "2026-12-08T21:32:04Z",
+      "seconds": 17.07,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "Data shapes, one line at a time | editorial / syne / fade / solid / vivid h9 | adjusted: background: grid -> solid; base_hue moved to 293 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a bright modern data lab with glass walls, green LED strips on racks and a central whiteboard covered in sketches",
+        "scene_plan": [
+          {
+            "art": "an open office loft with a large wooden desk, a glowing monitor displaying a file tree, morning light spilling through floor‑to‑ceiling windows",
+            "mascot": "big"
+          },
+          {
+            "art": "a sleek glass conduit winding across a dim server room, data packets glowing blue inside, camera low to floor emphasizing the flow direction",
+            "mascot": "corner"
+          },
+          {
+            "art": "a cluttered spreadsheet on a vintage monitor sits beside a clean JSON file on a modern laptop, both on a matte desk surface",
+            "mascot": "none"
+          },
+          {
+            "art": "an outdated CSV table printed on paper lies next to a compact Parquet file icon hovering above a tablet, soft spotlight on the contrast",
+            "mascot": "none"
+          },
+          {
+            "art": "a split screen: left side a slow loading bar on a legacy system, right side a rapid sparkline on a cloud dashboard, neutral background",
+            "mascot": "none"
+          },
+          {
+            "art": "a pair of containers: a small local Docker box on the left, a scaled Kubernetes cluster diagram on the right, subtle gradient behind",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Data shapes, one line at a time",
+        "brief": "Use editorial layout with Syne type, vivid green base hue 92 and complementary accent at 180°. Upper‑half of each frame holds large left‑aligned headline; when voice mentions an element, a bold tile slides in from the right, then fades after a beat. The recurring swap list badge appears as a numbered circle in the top‑right of each replace and compare scene. Flow scene highlights a glowing conduit that traces the spoken path. Compare scenes split the frame with a thin line, each side lighting up in sync with the contrast description. End with a calm recap card that stays static while the voice invites the next lesson, logo sits top‑right.",
+        "design": {
+          "layout": "editorial",
+          "background": "solid",
+          "font_pair": "syne",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h9",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#9e1daf",
+            "ink": "#ffffff",
+            "accent": "#7bfb6a"
+          },
+          "variety_changes": [
+            "background: grid -> solid",
+            "base_hue moved to 293 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-08T21:29:48Z",
+      "finished": "2026-12-08T21:29:53Z",
+      "seconds": 4.63,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "Binary vs Text: The Format Face-off | cards / grotesk / wipe / mesh / light h0",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a minimalist studio with a clean white backdrop, soft ambient light, and subtle holographic data streams floating around",
+        "scene_plan": [
+          {
+            "art": "A floating card with a large headline 'Binary vs Text', a highlighted word 'Text' in yellow, a numbered badge #01, soft white background with subtle gradient, presenter standing bottom-left.",
+            "mascot": "big"
+          },
+          {
+            "art": "A floating card showing two side-by-side icons: a file with a binary icon and a file with a text icon, a red X over the text icon, a badge #02, presenter corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating card with a code snippet showing a binary array and a string literal, the binary line highlighted, a badge #03, presenter corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating card with a split view: left shows a CSV table, right shows a JSON tree, a badge #04, presenter corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating card with a bar chart comparing file sizes, labeled 'Size', badge #05, presenter corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating card with a flow diagram of data pipeline: source, transformer, storage, consumer, arrows, badge #06, presenter corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Binary vs Text: The Format Face-off",
+        "brief": "Palette: light base with near 2 hue, accent offset 180 for punchy contrast. Cover shows headline 'Binary vs Text', highlighted word, badge. Eye lands on headline, badge, then mascot. Replace scenes drop icons, red X, badge; voice names icon, badge moves. Compare scenes split view, badge, bar chart; eye lands on split, badge. Flow diagram shows source, transformer, storage, consumer; eye follows arrows, badge. Code scene stays clean background; terminal scene clean background. Recap headline 'Next Lesson', highlighted word, badge; eye lands on headline, badge, mascot. Recap feels forward, inviting next lesson. Device badge repeats every scene.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "grotesk",
+          "transition": "wipe",
+          "caption_style": "block",
+          "hue_family": "h0",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f9eceb",
+            "ink": "#250f0e",
+            "accent": "#096e71"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -763,200 +920,45 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T10:09:15Z",
-      "finished": "2026-12-07T10:09:52Z",
-      "seconds": 37.38,
-      "run_id": "47796760071",
-      "error": null,
-      "log": [
-        "Load‑then‑transform pipeline | sticker / archivo / wipe / mesh / light h8 | adjusted: base_hue moved to 250 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a sleek data‑ops lab with brushed‑steel tables, teal server racks glowing, and a large glass wall overlooking a city skyline at dusk",
-        "scene_plan": [
-          {
-            "art": "wide‑angle view of the data‑ops lab, teal light spilling from server racks, a floating rectangular panel in the upper half ready for the title, soft shadow beneath",
-            "mascot": "big"
-          },
-          {
-            "art": "central table holds a large wooden crate labeled ‘ETL’, a sleek glass container labeled ‘ELT’ beside it, red X hovering over the crate, badge #01 top‑right",
-            "mascot": "corner"
-          },
-          {
-            "art": "same table now shows a rusted pipe marked ‘batch load’ and a modern data stream pipe marked ‘stream load’, red X over the pipe, badge #02 top‑right",
-            "mascot": "none"
-          },
-          {
-            "art": "split screen with left side a stack of CSV files on a desk, right side a floating cloud storage icon, thin vertical line dividing, badge #03 appears",
-            "mascot": "none"
-          },
-          {
-            "art": "3‑D flow diagram projected on a glass board, teal arrows move from source to warehouse to analytics, highlighted path glows, badge #04 floats top‑right",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "lab wall displays a large poster with the phrase ‘Next lesson: orchestration’, subtle vignette, badge #05 bottom‑left, space for a short call‑to‑action",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Load‑then‑transform pipeline",
-        "brief": "Use the sticker layout with heavy black sans tiles, thick outlines, and ==yellow highlighter== accents on a teal base (hue 183). The cover shows a bold title panel centered; the swap badge #01 slides in from the left as the voice says “ETL vs ELT”. In each replace scene the eye lands on the old element under a red X, then the new element fades in while badge #02 or #03 pops top‑right. The compare scene splits the screen, left side appears first, then right side slides in. The flow diagram draws a moving arrow line, then the terminal types code line by line. End with a recap poster, badge #05 drops, logo top‑right. Motion stays punchy, synced to speech.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#eeebf9",
-            "ink": "#120e25",
-            "accent": "#3d7109"
-          },
-          "variety_changes": [
-            "base_hue moved to 250 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-06T21:39:47Z",
-      "finished": "2026-12-06T21:40:16Z",
-      "seconds": 28.93,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "Partition Pruning: Schema Evolution in Action | editorial / syne / wipe / mesh / light h8 | adjusted: base_hue moved to 245 (away from recent colours); mood -> light",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a dimly lit data center with rows of server racks, subtle teal LED lighting, a large glass window showing a night city skyline",
-        "scene_plan": [
-          {
-            "art": "A stylized data cluster icon in the center, surrounded by floating nodes, a bright yellow highlighter over the word 'Pruning', a numbered badge #01 in the top left corner, and a subtle teal glow background",
-            "mascot": "big"
-          },
-          {
-            "art": "A low angle view of a server rack, one server glowing red, a terminal window on a monitor with a blinking cursor and an error message in red text, a teal background",
-            "mascot": "none"
-          },
-          {
-            "art": "The red error icon replaced by a green check mark, badge changes to #02, the terminal window now shows a green success message, background remains teal",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "The green check mark fades into a simple bar chart showing performance improvement, badge updates to #03, background stays teal",
-            "mascot": "corner"
-          },
-          {
-            "art": "A clean flowchart with nodes representing schema, partition, and pruning logic, arrows in teal, badge #04 in corner",
-            "mascot": "none"
-          },
-          {
-            "art": "Large headline 'Schema Evolution = Faster Queries', badge #05 in top left, a subtle teal underline, background teal",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Partition Pruning: Schema Evolution in Action",
-        "brief": "The cover shows a bold headline with a yellow highlighter over the word 'Pruning', a numbered badge #01, and a stylized data cluster icon. The scenario scene opens with a dim server rack, a terminal window blinking, and a single highlighted error line. The first replace scene swaps the error icon for a green success tick, with the badge updating to #02. Code scene displays a concise SQL ALTER TABLE statement on a clean white background. Terminal scene shows the executed command and a success banner. The second replace scene fades the success tick into a performance graph, badge becomes #03. Flow scene illustrates a flowchart of partition pruning logic, badge remains #04. Recap scene recaps the key takeaway in large type, badge #05, with a call-to-action. All motion is calm, text appears in sync with voice, the accent hue is a muted teal offset by 210°, and captions reveal the next words.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "syne",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#ecebf9",
-            "ink": "#100e25",
-            "accent": "#357109"
-          },
-          "variety_changes": [
-            "base_hue moved to 245 (away from recent colours)",
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": ":null",
     "status": "ok",
-    "started": "2026-12-08T15:55:12Z",
-    "finished": "2026-12-08T15:55:18Z",
-    "seconds": 6.02,
-    "run_id": "48087037380",
+    "started": "2026-12-08T21:31:47Z",
+    "finished": "2026-12-08T21:32:04Z",
+    "seconds": 17.07,
+    "run_id": "48165449076",
     "error": null,
     "log": [
-      "Storage vs Transfer Decision Matrix | split / bebas / fade / mesh / light h8 | adjusted: base_hue moved to 244 (away from recent colours)",
+      "Data shapes, one line at a time | editorial / syne / fade / solid / vivid h9 | adjusted: background: grid -> solid; base_hue moved to 293 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A calm data center with teal server lights and a large window overlooking a city skyline at dawn.",
+      "world": "a bright modern data lab with glass walls, green LED strips on racks and a central whiteboard covered in sketches",
       "scene_plan": [
         {
-          "art": "Vibrant data center with a giant toggle switch between a steel storage vault and a swirling data transfer stream, light from LEDs casting a calm blue glow across a metallic floor.",
+          "art": "an open office loft with a large wooden desk, a glowing monitor displaying a file tree, morning light spilling through floor‑to‑ceiling windows",
           "mascot": "big"
         },
         {
-          "art": "Branching forest path with signposts: one leads to a concrete warehouse, the other to a translucent courier drone, misty sunrise lighting the scene, creating a calm decision corridor.",
+          "art": "a sleek glass conduit winding across a dim server room, data packets glowing blue inside, camera low to floor emphasizing the flow direction",
           "mascot": "corner"
         },
         {
-          "art": "Two side-by-side cards, one old with a red X overlay, the other bright green, representing a storage method being swapped for a transfer protocol, under a subtle grid backdrop.",
+          "art": "a cluttered spreadsheet on a vintage monitor sits beside a clean JSON file on a modern laptop, both on a matte desk surface",
           "mascot": "none"
         },
         {
-          "art": "Animated list of items: first shows a file icon, then a red X appears and a new cloud icon slides in, illustrating the replacement of local storage for cloud transfer.",
+          "art": "an outdated CSV table printed on paper lies next to a compact Parquet file icon hovering above a tablet, soft spotlight on the contrast",
           "mascot": "none"
         },
         {
-          "art": "Two contrasting icons: a steel hard disk on left, a glowing fiber cable on right, separated by a dashed line, highlighting storage versus high-speed transfer with a subtle shadow effect.",
+          "art": "a split screen: left side a slow loading bar on a legacy system, right side a rapid sparkline on a cloud dashboard, neutral background",
           "mascot": "none"
         },
         {
-          "art": "Old server rack with a faded label replaced by a bright LED-tagged rack, the transition marked by a glowing arrow, showing the swap of legacy storage for modern transfer hardware.",
+          "art": "a pair of containers: a small local Docker box on the left, a scaled Kubernetes cluster diagram on the right, subtle gradient behind",
           "mascot": "none"
         },
         {
@@ -964,24 +966,25 @@
           "mascot": "none"
         }
       ],
-      "concept": "Storage vs Transfer Decision Matrix",
-      "brief": "Design a clean split layout with a bright accent band. The cover shows a toggle between a vault and a transfer stream to hook. The flow scene presents a decision path with a signpost. Each replace scene introduces a swap list: an old item marked with a red X and a new item highlighted, moving in sync with narration. The compare scene shows side-by-side icons, one for storage and one for transfer, with a dashed separator. The final recap frames a checklist and next-lesson link. Use calm motion, karaoke captions, and a top-right logo. Keep text minimal, let the swap list device recur twice.",
+      "concept": "Data shapes, one line at a time",
+      "brief": "Use editorial layout with Syne type, vivid green base hue 92 and complementary accent at 180°. Upper‑half of each frame holds large left‑aligned headline; when voice mentions an element, a bold tile slides in from the right, then fades after a beat. The recurring swap list badge appears as a numbered circle in the top‑right of each replace and compare scene. Flow scene highlights a glowing conduit that traces the spoken path. Compare scenes split the frame with a thin line, each side lighting up in sync with the contrast description. End with a calm recap card that stays static while the voice invites the next lesson, logo sits top‑right.",
       "design": {
-        "layout": "split",
-        "background": "mesh",
-        "font_pair": "bebas",
+        "layout": "editorial",
+        "background": "solid",
+        "font_pair": "syne",
         "transition": "fade",
-        "caption_style": "karaoke",
-        "hue_family": "h8",
-        "mood": "light",
-        "motion": "medium",
+        "caption_style": "block",
+        "hue_family": "h9",
+        "mood": "vivid",
+        "motion": "calm",
         "palette": {
-          "bg": "#ecebf9",
-          "ink": "#100e25",
-          "accent": "#c61c10"
+          "bg": "#9e1daf",
+          "ink": "#ffffff",
+          "accent": "#7bfb6a"
         },
         "variety_changes": [
-          "base_hue moved to 244 (away from recent colours)"
+          "background: grid -> solid",
+          "base_hue moved to 293 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -991,12 +994,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-08T15:58:59Z"
+  "updated": "2026-12-08T21:38:38Z"
 }

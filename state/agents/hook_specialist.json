@@ -1,8 +1,82 @@
 {
   "agent": "hook_specialist",
-  "runs": 24,
-  "failures": 1,
+  "runs": 27,
+  "failures": 2,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "failed",
+      "started": "2026-12-08T21:36:02Z",
+      "finished": "2026-12-08T21:37:03Z",
+      "seconds": 60.74,
+      "run_id": "48165449076",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198571, Requested 2084. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-08T21:30:48Z",
+      "finished": "2026-12-08T21:31:47Z",
+      "seconds": 59.7,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "picked [story] A retry doubled our revenue dashboard overnight. | cover warning: Retry setting ==doubles== your data. (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "Retry setting ==doubles== your data.",
+          "sticker": "Unexpected growth"
+        },
+        "hook": {
+          "spoken": "A retry doubled our revenue dashboard overnight.",
+          "pattern": "story",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-08T21:29:27Z",
+      "finished": "2026-12-08T21:29:48Z",
+      "seconds": 21.11,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "picked [number] Parquet can read only needed columns, giving up to ten‑times speed over row scans. | cover number: Parquet reads are ==10×== faster than CSV (score 9.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Parquet reads are ==10×== faster than CSV",
+          "sticker": "Speed matters",
+          "big": "10×"
+        },
+        "hook": {
+          "spoken": "Parquet can read only needed columns, giving up to ten‑times speed over row scans.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -263,131 +337,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Real‑time vs Batch Ingestion",
-      "status": "ok",
-      "started": "2026-12-06T14:43:43Z",
-      "finished": "2026-12-06T14:44:09Z",
-      "seconds": 26.13,
-      "run_id": "47662240313",
-      "error": null,
-      "log": [
-        "picked [contrarian] You think batch is cheaper, but streaming can be cheaper with right architecture. | cover question: Batch is ==cheaper==? Think again. (score 7.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "Batch is ==cheaper==? Think again.",
-          "sticker": "Interview favourite"
-        },
-        "hook": {
-          "spoken": "You think batch is cheaper, but streaming can be cheaper with right architecture.",
-          "pattern": "contrarian",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-06T10:12:15Z",
-      "finished": "2026-12-06T10:12:27Z",
-      "seconds": 12.75,
-      "run_id": "47635191022",
-      "error": null,
-      "log": [
-        "picked [contrarian] Micro‑batching actually saves bandwidth, contrary to the myth. | cover question: Why does micro‑batching save bandwidth? (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "Why does micro‑batching save bandwidth?",
-          "sticker": "Common myth debunked"
-        },
-        "hook": {
-          "spoken": "Micro‑batching actually saves bandwidth, contrary to the myth.",
-          "pattern": "contrarian",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Incident Response Playbook",
-      "status": "ok",
-      "started": "2026-12-06T10:05:04Z",
-      "finished": "2026-12-06T10:05:23Z",
-      "seconds": 18.73,
-      "run_id": "47635191022",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release. | cover negative: You're still ignoring ==WLM limits== (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "negative",
-          "title": "You're still ignoring ==WLM limits==",
-          "sticker": "Midnight release crash",
-          "stamp": "Stop"
-        },
-        "hook": {
-          "spoken": "Ignoring Redshift’s concurrency limit stalled our query at 80% and cost us a midnight release.",
-          "pattern": "costly_mistake",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
-    "status": "ok",
-    "started": "2026-12-08T15:54:45Z",
-    "finished": "2026-12-08T15:55:12Z",
-    "seconds": 26.44,
-    "run_id": "48087037380",
-    "error": null,
-    "log": [
-      "picked [before_after] Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half. | cover warning: gzip CSV → Parquet auto‑compress ==halves== load (score 8.0, similarity 0.05)"
-    ],
-    "decisions": {
-      "cover": {
-        "style": "warning",
-        "title": "gzip CSV → Parquet auto‑compress ==halves== load",
-        "sticker": "Simple upgrade"
-      },
-      "hook": {
-        "spoken": "Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half.",
-        "pattern": "before_after",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 5
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
-    "model_failures": 0
+    "subject": "scenario",
+    "status": "failed",
+    "started": "2026-12-08T21:36:02Z",
+    "finished": "2026-12-08T21:37:03Z",
+    "seconds": 60.74,
+    "run_id": "48165449076",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198571, Requested 2084. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 4
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-08T15:58:59Z"
+  "updated": "2026-12-08T21:38:38Z"
 }

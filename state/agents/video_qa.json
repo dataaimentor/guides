@@ -1,8 +1,183 @@
 {
   "agent": "video_qa",
-  "runs": 34,
+  "runs": 36,
   "failures": 0,
   "recent": [
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-08T21:33:14Z",
+      "finished": "2026-12-08T21:34:31Z",
+      "seconds": 76.86,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 37 · Core Data Formats\", \"px\": 30}]; scene_sync: [{\"scene\": 4, \"drift\": -1.09}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-08T21:31:10Z",
+      "finished": "2026-12-08T21:32:30Z",
+      "seconds": 79.7,
+      "run_id": "48165449076",
+      "error": null,
+      "log": [
+        "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 36 · Core Data Formats\", \"px\": 30}]; ocr_readability: [{\"scene\": 5, \"type\": \"flow\", \"match\": 0.25}]; scene_sync: [{\"scene\": 3, \"drift\": -1.08}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 8,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -872,193 +1047,18 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T10:11:30Z",
-      "finished": "2026-12-07T10:14:57Z",
-      "seconds": 207.33,
-      "run_id": "47796760071",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Scale smarter\", \"rect\": [62, 1109, 425, 1214]}]; scene_sync: \"4 scenes in sync\""
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-06T21:41:38Z",
-      "finished": "2026-12-06T21:43:07Z",
-      "seconds": 88.85,
-      "run_id": "47703984751",
-      "error": null,
-      "log": [
-        "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"scenario\", \"kind\": \"font_too_small\", \"text\": \"Production incident\", \"px\": 30}, {\"scene\": 1, \"type\": \"scenario\", \"kind\": \"font_too_small\", \"text\": \"Problem\", \"px\": 28}, {\"scene\": 1, \"type\": \"scenari; frozen_video: [\"13.166667\"]; ocr_readability: [{\"scene\": 0, \"type\": \"c"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 8,
-          "total": 12,
-          "failed": [
-            "layout",
-            "frozen_video",
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": ":null",
     "status": "ok",
-    "started": "2026-12-08T15:56:17Z",
-    "finished": "2026-12-08T15:57:38Z",
-    "seconds": 80.67,
-    "run_id": "48087037380",
+    "started": "2026-12-08T21:33:14Z",
+    "finished": "2026-12-08T21:34:31Z",
+    "seconds": 76.86,
+    "run_id": "48165449076",
     "error": null,
     "log": [
-      "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.38}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.22}]; scene_sync: [{\"scene\": 5, \"drift\": -1.3}]"
+      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 37 · Core Data Formats\", \"px\": 30}]; scene_sync: [{\"scene\": 4, \"drift\": -1.09}]"
     ],
     "decisions": {
       "qa": {
@@ -1066,7 +1066,7 @@
         "passed": 9,
         "total": 12,
         "failed": [
-          "ocr_readability",
+          "layout",
           "scene_sync"
         ],
         "checks": [
@@ -1087,7 +1087,7 @@
           },
           {
             "check": "layout",
-            "ok": true,
+            "ok": false,
             "skipped": false
           },
           {
@@ -1107,7 +1107,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1139,5 +1139,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-08T15:58:59Z"
+  "updated": "2026-12-08T21:38:38Z"
 }
