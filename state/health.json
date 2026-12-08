@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-08T10:04:47Z",
+  "checked": "2026-12-08T10:10:11Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
@@ -31,7 +31,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-08T09:48:55Z"
+      "at": "2026-12-08T10:04:50Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -39,7 +39,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-08T09:48:55Z"
+      "at": "2026-12-08T10:04:50Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -47,7 +47,7 @@
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-08T10:03:03Z"
+      "at": "2026-12-08T10:09:54Z"
     },
     "hook_specialist": {
       "status": "ok",

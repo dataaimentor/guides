@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48033179585",
-  "finished": "2026-12-08T10:04:22Z",
+  "run_id": "48035858836",
+  "finished": "2026-12-08T10:10:11Z",
   "approved": [],
   "failed": [
-    "data-engineering--m01-t03-core-data-formats--01",
-    "data-engineering--m01-t03-core-data-formats--02",
-    "data-engineering--m01-t03-core-data-formats--03",
-    "data-engineering--m01-t03-core-data-formats--04"
+    "data-engineering--m01-t03-core-data-formats--05",
+    "data-engineering--m01-t03-core-data-formats--06",
+    "data-engineering--m01-t03-core-data-formats--07",
+    "data-engineering--m01-t03-core-data-formats--08"
   ],
   "events": 7
 }
