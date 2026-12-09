@@ -1,8 +1,25 @@
 {
   "agent": "publisher",
-  "runs": 16,
-  "failures": 14,
+  "runs": 17,
+  "failures": 15,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "failed",
+      "started": "2026-12-09T15:30:24Z",
+      "finished": "2026-12-09T15:30:24Z",
+      "seconds": 0.01,
+      "run_id": "48337117518",
+      "error": "RuntimeError: Buffer empty: no approved reel to publish",
+      "log": [
+        "nothing approved in the buffer - skipping this slot"
+      ],
+      "decisions": {
+        "published": null
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "failed",
@@ -197,32 +214,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-06T09:45:27Z",
-      "finished": "2026-12-06T09:45:27Z",
-      "seconds": 0.0,
-      "run_id": "47634782350",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "failed",
-    "started": "2026-12-09T10:39:52Z",
-    "finished": "2026-12-09T10:39:52Z",
-    "seconds": 0.0,
-    "run_id": "48282937630",
+    "started": "2026-12-09T15:30:24Z",
+    "finished": "2026-12-09T15:30:24Z",
+    "seconds": 0.01,
+    "run_id": "48337117518",
     "error": "RuntimeError: Buffer empty: no approved reel to publish",
     "log": [
       "nothing approved in the buffer - skipping this slot"
@@ -236,5 +236,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-09T10:39:52Z"
+  "updated": "2026-12-09T15:30:24Z"
 }
