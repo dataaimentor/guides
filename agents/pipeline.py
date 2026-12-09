@@ -64,8 +64,9 @@ def plan(count: int | None = None) -> list[str]:
         have = ready_count()
         want = count if count is not None else max(0, cfg["buffer"]["target_ready_reels"] - have)
         want = min(want, cfg["buffer"]["max_reels_per_produce_run"])
-        keys = [k for k in ("GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "OPENROUTER_API_KEY", "GITHUB_MODELS_TOKEN",
-                            "GITHUB_TOKEN", "HF_TOKEN") if os.environ.get(k)]
+        keys = [k for k in ("GROQ_API_KEY", "NVIDIA_API_KEY", "CLOUDFLARE_API_TOKEN", "MISTRAL_API_KEY",
+                            "SAMBANOVA_API_KEY", "GEMINI_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY",
+                            "GITHUB_MODELS_TOKEN", "GITHUB_TOKEN", "HF_TOKEN") if os.environ.get(k)]
         sup.decide("buffer", {"ready": have, "target": cfg["buffer"]["target_ready_reels"], "to_make": want})
         sup.decide("model_credentials", keys)
         if not keys and os.environ.get("AGENT_LLM") != "fake":

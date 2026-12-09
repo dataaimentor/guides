@@ -19,7 +19,7 @@
     "artifact_retention_days": 14
   },
   "models": {
-    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. Groq limits are per model (qwen3.8-27b has the largest free daily budget); Cloudflare (10k neurons/day) and OpenRouter (~50 free requests/day) limits are per account, so once one says its daily allowance is used up, the rest of that run skips it.",
+    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. model 'auto' adds every open chat model that provider lists at run time (up to 'max'). Quota is per account, not per model, except on Groq (per model): Cloudflare 10k neurons/day, OpenRouter ~50 req/day, NVIDIA ~40 req/min, Mistral, SambaNova, Google and Z.ai each have their own account cap. When a provider says its daily allowance is gone, the rest of the run skips it.",
     "text": [
       {
         "provider": "groq",
@@ -28,6 +28,22 @@
       {
         "provider": "groq",
         "model": "qwen/qwen3.8-27b"
+      },
+      {
+        "provider": "nvidia",
+        "model": "deepseek-ai/deepseek-v4.1-flash"
+      },
+      {
+        "provider": "nvidia",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      {
+        "provider": "nvidia",
+        "model": "minimaxai/minimax-m3.1-flash"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b"
       },
       {
         "provider": "cloudflare",
@@ -40,6 +56,66 @@
       {
         "provider": "groq",
         "model": "minimaxai/minimax-m2.7"
+      },
+      {
+        "provider": "mistral",
+        "model": "mistral-small-latest"
+      },
+      {
+        "provider": "mistral",
+        "model": "mistral-large-latest"
+      },
+      {
+        "provider": "google",
+        "model": "gemma-4-31b-it"
+      },
+      {
+        "provider": "sambanova",
+        "model": "gpt-oss-120b"
+      },
+      {
+        "provider": "sambanova",
+        "model": "DeepSeek-V3.1"
+      },
+      {
+        "provider": "sambanova",
+        "model": "Meta-Llama-3.3-70B-Instruct"
+      },
+      {
+        "provider": "nvidia",
+        "model": "google/gemma-4-31b-it"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      {
+        "provider": "nvidia",
+        "model": "openai/gpt-oss-20b"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+      },
+      {
+        "provider": "zai",
+        "model": "glm-4.7-flash"
+      },
+      {
+        "provider": "zai",
+        "model": "glm-4.5-flash"
+      },
+      {
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+      },
+      {
+        "provider": "openrouter",
+        "model": "google/gemma-4-26b-a4b-it:free"
+      },
+      {
+        "provider": "openrouter",
+        "model": "nvidia/nemotron-3.5-super-vl:free"
       },
       {
         "provider": "openrouter",
@@ -68,6 +144,68 @@
       {
         "provider": "cloudflare",
         "model": "@cf/mistralai/mistral-small-3.1-24b-instruct"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/openai/gpt-oss-20b"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/zai-org/glm-4.7-flash"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/qwen/qwen2.5-coder-32b-instruct"
+      },
+      {
+        "provider": "mistral",
+        "model": "open-mistral-nemo"
+      },
+      {
+        "provider": "mistral",
+        "model": "ministral-8b-latest"
+      },
+      {
+        "provider": "google",
+        "model": "gemma-4-26b-a4b-it"
+      },
+      {
+        "provider": "sambanova",
+        "model": "gemma-4-31B-it"
+      },
+      {
+        "provider": "nvidia",
+        "model": "auto",
+        "max": 15
+      },
+      {
+        "provider": "groq",
+        "model": "auto",
+        "max": 5
+      },
+      {
+        "provider": "mistral",
+        "model": "auto",
+        "max": 5
+      },
+      {
+        "provider": "sambanova",
+        "model": "auto",
+        "max": 5
+      },
+      {
+        "provider": "google",
+        "model": "auto",
+        "max": 3
+      },
+      {
+        "provider": "cloudflare",
+        "model": "auto",
+        "max": 10
       },
       {
         "provider": "github",
@@ -140,7 +278,8 @@
       "flux",
       "granite",
       "hermes",
-      "dolphin"
+      "dolphin",
+      "ministral"
     ]
   },
   "reel": {

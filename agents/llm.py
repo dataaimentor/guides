@@ -1,5 +1,9 @@
-"""Open-weight model client: Groq, Cloudflare Workers AI, OpenRouter and GitHub Models,
-all through OpenAI-compatible APIs.
+"""Open-weight model client for free hosted APIs, all OpenAI-compatible: Groq, NVIDIA,
+Cloudflare Workers AI, Mistral, SambaNova, Google (Gemma), Z.ai, OpenRouter and GitHub Models.
+
+A provider whose secret is missing is skipped. A chain entry with model "auto" asks that
+provider for its current model list and adds every open-weight chat model it serves,
+so the pool keeps up when hosts add or retire models.
 
 Only models listed in config/pipeline.json -> models.text / models.vision can be
 called; anything else raises before a request is made. Each call is validated
@@ -26,7 +30,27 @@ ENDPOINTS = {
     "github": ("https://models.github.ai/inference/chat/completions", "GITHUB_MODELS_TOKEN"),
     "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
     "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions", "CLOUDFLARE_API_TOKEN"),
+    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY"),
+    "mistral": ("https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY"),
+    "sambanova": ("https://api.sambanova.ai/v1/chat/completions", "SAMBANOVA_API_KEY"),
+    "google": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
+    "zai": ("https://api.z.ai/api/paas/v4/chat/completions", "ZAI_API_KEY"),
 }
+# Model-list endpoints used by "auto" entries.
+MODEL_LISTS = {
+    "groq": "https://api.groq.com/openai/v1/models",
+    "nvidia": "https://integrate.api.nvidia.com/v1/models",
+    "mistral": "https://api.mistral.ai/v1/models",
+    "sambanova": "https://api.sambanova.ai/v1/models",
+    "google": "https://generativelanguage.googleapis.com/v1beta/openai/models",
+    "cloudflare": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search?task=Text%20Generation&per_page=100",
+}
+# Names that mark a model as not a general chat model (embeddings, safety filters, speech...).
+NOT_CHAT = ("embed", "rerank", "guard", "safeguard", "whisper", "tts", "orpheus", "reward", "retriev",
+            "parse", "ocr", "clip", "speech", "audio", "lora", "diffusion", "flux", "-base", "medium")
+# Hosts whose Gemma models reject a system message: it is folded into the user turn.
+NO_SYSTEM = {"google"}
+MAX_TOKENS = {"groq": 8000, "openrouter": 8000}
 _fake: Callable | None = None
 # Providers whose account-wide daily free allowance ran out during this process.
 # Groq limits are per model, so Groq is never put here; its models fail over one by one.
@@ -34,6 +58,10 @@ _exhausted: set[str] = set()
 _DAILY_CAP = {
     "cloudflare": ("4006", "daily free allocation"),
     "openrouter": ("free-models-per-day", "free model requests per day"),
+    "nvidia": ("per day", "daily limit", "credits"),
+    "mistral": ("per month", "monthly", "per day"),
+    "sambanova": ("per day", "daily"),
+    "zai": ("per day", "daily", "insufficient balance"),
 }
 
 
@@ -50,7 +78,7 @@ def set_fake(fn: Callable | None) -> None:
 def is_open(model: str) -> bool:
     fams = store.config()["models"].get("open_families", [])
     m = model.lower()
-    return model.startswith("auto-free") or any(f in m for f in fams)
+    return model == "auto" or model.startswith("auto-free") or any(f in m for f in fams)
 
 
 _or_cache: dict = {}
@@ -74,19 +102,59 @@ def _openrouter_free(vision: bool) -> list[str]:
             if mid.endswith(":free") and any(f in mid.lower() for f in fams) and (not vision or "image" in mods):
                 picks.append(mid)
         picks.sort(key=lambda x: next((i for i, f in enumerate(fams) if f in x.lower()), 99))
-        _or_cache[key] = picks[:3]
+        _or_cache[key] = [m for m in picks if not any(w in m.lower() for w in NOT_CHAT)]
     return _or_cache[key]
 
 
+_list_cache: dict = {}
+
+
+def _listed(provider: str) -> list[str]:
+    """Open-weight chat models a provider lists right now ([] if it can't be reached)."""
+    if provider not in _list_cache:
+        ids: list[str] = []
+        token = _token(provider)
+        if token and provider in MODEL_LISTS:
+            url = MODEL_LISTS[provider].replace("{account}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
+            try:
+                req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
+                                                           "User-Agent": "dataaimentor-agents"})
+                with urllib.request.urlopen(req, timeout=30) as r:
+                    data = json.loads(r.read().decode())
+                rows = data.get("data") or data.get("result") or []
+                ids = [str(m.get("id") or m.get("name") or "") for m in rows if isinstance(m, dict)]
+            except Exception as exc:  # noqa: BLE001 - discovery is best effort
+                print(f"[llm] could not list {provider} models: {str(exc)[:120]}", flush=True)
+        fams = store.config()["models"].get("open_families", [])
+        picks = []
+        for mid in ids:
+            mid = mid.removeprefix("models/")
+            low = mid.lower()
+            if mid and any(f in low for f in fams) and not any(w in low for w in NOT_CHAT) and mid not in picks:
+                picks.append(mid)
+        picks.sort(key=lambda x: next((i for i, f in enumerate(fams) if f in x.lower()), 99))
+        _list_cache[provider] = picks
+    return _list_cache[provider]
+
+
 def allowed(kind: str) -> list[dict]:
+    entries = store.config()["models"][kind]
+    seen = {(e["provider"], e["model"]) for e in entries}
     out = []
-    for e in store.config()["models"][kind]:
+    for e in entries:
         if not is_open(e["model"]):
             raise LLMError(f"{e['model']} is not an open-weight model; refusing to call it")
         if e["provider"] == "openrouter" and e["model"].startswith("auto-free"):
-            out += [{"provider": "openrouter", "model": m} for m in _openrouter_free(e["model"].endswith("vision"))]
+            found = _openrouter_free(e["model"].endswith("vision"))
+        elif e["model"] == "auto":
+            found = _listed(e["provider"]) if kind == "text" else []
         else:
             out.append(e)
+            continue
+        for m in found[:e.get("max", 8)]:
+            if (e["provider"], m) not in seen:
+                seen.add((e["provider"], m))
+                out.append({"provider": e["provider"], "model": m})
     return out
 
 
@@ -133,8 +201,10 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
     token = _token(provider)
     if not token:
         raise LLMError(f"{provider}: no token configured")
+    if provider in NO_SYSTEM and messages and messages[0]["role"] == "system" and isinstance(messages[1]["content"], str):
+        messages = [{"role": "user", "content": messages[0]["content"] + "\n\n" + messages[1]["content"]}] + messages[2:]
     body = {"model": model, "messages": messages, "temperature": temperature,
-            "max_tokens": 4000 if provider in ("github", "cloudflare") else 8000}
+            "max_tokens": MAX_TOKENS.get(provider, 4000)}
     if json_mode and provider != "cloudflare":
         body["response_format"] = {"type": "json_object"}
     if provider == "groq" and model.startswith("openai/gpt-oss"):

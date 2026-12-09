@@ -48,8 +48,10 @@ Production is decoupled from posting: reels are made ahead into a buffer
 
 ## Setup
 
-1. Secrets (all free accounts): `GROQ_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`
-   (Workers AI), `OPENROUTER_API_KEY`, optional `HF_TOKEN`. GitHub Models uses the workflow token.
+1. Secrets (all free accounts, no card; any that are missing are skipped): `GROQ_API_KEY`,
+   `NVIDIA_API_KEY` (build.nvidia.com), `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (Workers AI),
+   `MISTRAL_API_KEY`, `SAMBANOVA_API_KEY`, `GEMINI_API_KEY` (Google AI Studio, Gemma models only),
+   `ZAI_API_KEY`, `OPENROUTER_API_KEY`, optional `HF_TOKEN`. GitHub Models uses the workflow token.
 2. Variable `AUTO_PUBLISH=true` turns on scheduled posting (unchanged master switch).
 3. Settings → Actions → Workflow permissions: read and write.
 4. Run **Produce reels (agents)** once by hand to fill the buffer.
