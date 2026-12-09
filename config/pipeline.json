@@ -19,11 +19,15 @@
     "artifact_retention_days": 14
   },
   "models": {
-    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families.",
+    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. Groq limits are per model (qwen3.8-27b has the largest free daily budget); Cloudflare (10k neurons/day) and OpenRouter (~50 free requests/day) limits are per account, so once one says its daily allowance is used up, the rest of that run skips it.",
     "text": [
       {
         "provider": "groq",
         "model": "openai/gpt-oss-120b"
+      },
+      {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b"
       },
       {
         "provider": "cloudflare",
@@ -34,8 +38,8 @@
         "model": "openai/gpt-oss-20b"
       },
       {
-        "provider": "openrouter",
-        "model": "openai/gpt-oss-120b:free"
+        "provider": "groq",
+        "model": "minimaxai/minimax-m2.7"
       },
       {
         "provider": "openrouter",
@@ -43,7 +47,27 @@
       },
       {
         "provider": "cloudflare",
+        "model": "@cf/qwen/qwen3.8-27b"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/zai-org/glm-5.3"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/google/gemma-4-26b-a4b-it"
+      },
+      {
+        "provider": "cloudflare",
         "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/mistralai/mistral-small-3.1-24b-instruct"
       },
       {
         "provider": "github",
@@ -110,6 +134,7 @@
       "phi",
       "glm",
       "kimi",
+      "minimax",
       "nemotron",
       "olmo",
       "flux",

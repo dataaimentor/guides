@@ -1,4 +1,5 @@
-"""Open-weight model client: Groq and GitHub Models, OpenAI-compatible APIs.
+"""Open-weight model client: Groq, Cloudflare Workers AI, OpenRouter and GitHub Models,
+all through OpenAI-compatible APIs.
 
 Only models listed in config/pipeline.json -> models.text / models.vision can be
 called; anything else raises before a request is made. Each call is validated
@@ -27,6 +28,13 @@ ENDPOINTS = {
     "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions", "CLOUDFLARE_API_TOKEN"),
 }
 _fake: Callable | None = None
+# Providers whose account-wide daily free allowance ran out during this process.
+# Groq limits are per model, so Groq is never put here; its models fail over one by one.
+_exhausted: set[str] = set()
+_DAILY_CAP = {
+    "cloudflare": ("4006", "daily free allocation"),
+    "openrouter": ("free-models-per-day", "free model requests per day"),
+}
 
 
 class LLMError(RuntimeError):
@@ -93,7 +101,7 @@ def _token(provider: str) -> str | None:
 
 
 def parse_json(raw: str) -> dict:
-    text = raw.strip()
+    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()  # reasoning models
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text, flags=re.S)
     try:
         return json.loads(text)
@@ -131,6 +139,8 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
         body["response_format"] = {"type": "json_object"}
     if provider == "groq" and model.startswith("openai/gpt-oss"):
         body["reasoning_effort"] = "medium"
+    elif provider == "groq" and model.startswith("qwen/"):
+        body["reasoning_format"] = "hidden"  # JSON mode rejects raw <think> output
     last = None
     for attempt in range(4):
         try:
@@ -142,6 +152,10 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode(errors="replace")[:300]
             last = LLMError(f"{provider}/{model} HTTP {exc.code}: {detail}")
+            if any(k in detail.lower() for k in _DAILY_CAP.get(provider, ())):
+                _exhausted.add(provider)  # whole account is out for today: skip its other models
+                print(f"[llm] {provider} daily free allowance used up; skipping it for this run", flush=True)
+                break
             if exc.code == 400 and json_mode and "response_format" in body:
                 body.pop("response_format")  # some hosts reject JSON mode; prompt still demands JSON
                 continue
@@ -180,8 +194,8 @@ def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system
     errors = []
     for entry in allowed(kind):
         provider, model = entry["provider"], entry["model"]
-        if not _token(provider):
-            continue  # provider not configured: fall through to the next free provider
+        if not _token(provider) or provider in _exhausted:
+            continue  # provider not configured or out of quota: fall through to the next one
         messages = [{"role": "system", "content": sys_msg}, {"role": "user", "content": content}]
         for attempt in range(3):
             t0 = time.time()

@@ -97,6 +97,32 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(llm.ask_json("p"), {"ok": 1})
         self.assertEqual(calls[0][0], "openrouter")
 
+    def test_daily_cap_skips_the_rest_of_that_provider(self):
+        import io
+        import urllib.error
+        hosts = []
+
+        def fake_post(url, token, body, timeout=180, extra=None):
+            hosts.append((url.split("/")[2], body["model"]))
+            if "cloudflare" in url:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, io.BytesIO(
+                    b'{"errors":[{"code":4006,"message":"you have used up your daily free allocation of 10,000 neurons"}]}'))
+            return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+        cfg = {**store.config()}
+        cfg["models"] = {**cfg["models"], "text": [
+            {"provider": "cloudflare", "model": "@cf/openai/gpt-oss-120b"},
+            {"provider": "cloudflare", "model": "@cf/qwen/qwen3.8-27b"},
+            {"provider": "groq", "model": "openai/gpt-oss-20b"}]}
+        with mock.patch.object(store, "config", return_value=cfg), mock.patch.object(llm, "_exhausted", set()), \
+                mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_post", fake_post):
+            self.assertEqual(llm.ask_json("p"), {"ok": 1})
+            self.assertIn("cloudflare", llm._exhausted)
+        self.assertEqual(hosts, [("api.cloudflare.com", "@cf/openai/gpt-oss-120b"),
+                                 ("api.groq.com", "openai/gpt-oss-20b")])
+
+    def test_reasoning_tags_are_stripped(self):
+        self.assertEqual(llm.parse_json('<think>maybe {"x": 0}?</think>\n{"x": 1}'), {"x": 1})
+
     def test_model_chain_falls_through_transport_errors(self):
         calls = []
 
