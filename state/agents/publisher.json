@@ -1,8 +1,25 @@
 {
   "agent": "publisher",
-  "runs": 18,
-  "failures": 16,
+  "runs": 19,
+  "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "failed",
+      "started": "2026-12-09T15:31:30Z",
+      "finished": "2026-12-09T15:31:30Z",
+      "seconds": 0.0,
+      "run_id": "48337117518",
+      "error": "RuntimeError: Buffer empty: no approved reel to publish",
+      "log": [
+        "nothing approved in the buffer - skipping this slot"
+      ],
+      "decisions": {
+        "published": null
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "failed",
@@ -189,34 +206,13 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-07T10:06:17Z",
-      "finished": "2026-12-07T10:06:26Z",
-      "seconds": 8.39,
-      "run_id": "47796670111",
-      "error": null,
-      "log": [
-        "released reel-2026-12-07-real-time-vs-batch-ingestion - Zapier posts it to Instagram; saved archive/reel-2026-12-07-real-time-vs-batch-ingestion.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-07-real-time-vs-batch-ingestion",
-          "title": "Real‑time vs Batch Ingestion",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 14"
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "failed",
-    "started": "2026-12-09T15:31:01Z",
-    "finished": "2026-12-09T15:31:01Z",
+    "started": "2026-12-09T15:31:30Z",
+    "finished": "2026-12-09T15:31:30Z",
     "seconds": 0.0,
     "run_id": "48337117518",
     "error": "RuntimeError: Buffer empty: no approved reel to publish",
@@ -232,5 +228,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-09T15:31:01Z"
+  "updated": "2026-12-09T15:31:30Z"
 }
