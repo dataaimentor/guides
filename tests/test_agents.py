@@ -93,9 +93,98 @@ class ContractTests(unittest.TestCase):
         calls = []
         with mock.patch.object(llm, "_token", lambda p: "t" if p == "openrouter" else None), \
                 mock.patch.object(llm, "_openrouter_free", return_value=["meta-llama/llama-3.3-70b-instruct:free"]), \
+                mock.patch.object(llm, "_listed", return_value=[]), \
                 mock.patch.object(llm, "_call", lambda p, m, *a, **k: calls.append((p, m)) or '{"ok": 1}'):
             self.assertEqual(llm.ask_json("p"), {"ok": 1})
         self.assertEqual(calls[0][0], "openrouter")
+
+    def test_daily_cap_skips_the_rest_of_that_provider(self):
+        import io
+        import urllib.error
+        hosts = []
+
+        def fake_post(url, token, body, timeout=180, extra=None):
+            hosts.append((url.split("/")[2], body["model"]))
+            if "cloudflare" in url:
+                raise urllib.error.HTTPError(url, 429, "Too Many Requests", {}, io.BytesIO(
+                    b'{"errors":[{"code":4006,"message":"you have used up your daily free allocation of 10,000 neurons"}]}'))
+            return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+        cfg = {**store.config()}
+        cfg["models"] = {**cfg["models"], "text": [
+            {"provider": "cloudflare", "model": "@cf/openai/gpt-oss-120b"},
+            {"provider": "cloudflare", "model": "@cf/qwen/qwen3.8-27b"},
+            {"provider": "groq", "model": "openai/gpt-oss-20b"}]}
+        with mock.patch.object(store, "config", return_value=cfg), mock.patch.object(llm, "_exhausted", set()), \
+                mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_post", fake_post):
+            self.assertEqual(llm.ask_json("p"), {"ok": 1})
+            self.assertIn("cloudflare", llm._exhausted)
+        self.assertEqual(hosts, [("api.cloudflare.com", "@cf/openai/gpt-oss-120b"),
+                                 ("api.groq.com", "openai/gpt-oss-20b")])
+
+    def test_auto_entries_add_listed_open_chat_models(self):
+        listed = ["meta/llama-3.3-70b-instruct", "nvidia/nv-embedqa-e5-v5", "gpt-4o",
+                  "deepseek-ai/deepseek-v4.1-flash", "meta/llama-guard-4-12b", "qwen/qwen3-next-80b"]
+        cfg = {**store.config()}
+        cfg["models"] = {**cfg["models"], "text": [
+            {"provider": "nvidia", "model": "deepseek-ai/deepseek-v4.1-flash"},
+            {"provider": "nvidia", "model": "auto", "max": 5}]}
+        with mock.patch.object(store, "config", return_value=cfg), mock.patch.object(llm, "_list_cache", {}), \
+                mock.patch.object(llm, "_token", return_value="t"), \
+                mock.patch("urllib.request.urlopen") as urlopen:
+            urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(
+                {"data": [{"id": i} for i in listed]}).encode()
+            models = [e["model"] for e in llm.allowed("text")]
+        # explicit entry first, no duplicate, no embedding / guard / closed models
+        self.assertEqual(models[0], "deepseek-ai/deepseek-v4.1-flash")
+        self.assertEqual(sorted(models[1:]), ["meta/llama-3.3-70b-instruct", "qwen/qwen3-next-80b"])
+
+    def test_auto_entry_without_key_adds_nothing(self):
+        cfg = {**store.config()}
+        cfg["models"] = {**cfg["models"], "text": [{"provider": "mistral", "model": "auto"}]}
+        with mock.patch.object(store, "config", return_value=cfg), mock.patch.object(llm, "_list_cache", {}), \
+                mock.patch.object(llm, "_token", return_value=None):
+            self.assertEqual(llm.allowed("text"), [])
+
+    def test_gemma_on_google_gets_no_system_message(self):
+        sent = {}
+
+        def fake_post(url, token, body, timeout=180, extra=None):
+            sent.update(body)
+            return {"choices": [{"message": {"content": "{}"}}]}
+        with mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_post", fake_post):
+            llm._call("google", "gemma-4-31b-it", [{"role": "system", "content": "S"}, {"role": "user", "content": "U"}],
+                      0.5, json_mode=True)
+        self.assertEqual(sent["messages"], [{"role": "user", "content": "S\n\nU"}])
+
+    def test_keyless_provider_sends_no_authorization(self):
+        seen = {}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b'{"choices": [{"message": {"content": "{}"}}]}'
+
+        def fake_urlopen(req, timeout=0):
+            seen.update({k.lower(): v for k, v in req.header_items()})
+            return Resp()
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("urllib.request.urlopen", fake_urlopen):
+            self.assertEqual(llm._token("ovh"), llm.ANON)
+            self.assertIsNone(llm._token("nvidia"))
+            llm._call("ovh", "gpt-oss-20b", [{"role": "user", "content": "x"}], 0.5, json_mode=True)
+        self.assertNotIn("authorization", seen)
+
+    def test_every_provider_in_config_has_an_endpoint(self):
+        for kind in ("text", "vision"):
+            for e in store.config()["models"][kind]:
+                self.assertIn(e["provider"], llm.ENDPOINTS, e)
+
+    def test_reasoning_tags_are_stripped(self):
+        self.assertEqual(llm.parse_json('<think>maybe {"x": 0}?</think>\n{"x": 1}'), {"x": 1})
 
     def test_model_chain_falls_through_transport_errors(self):
         calls = []
@@ -106,7 +195,7 @@ class ContractTests(unittest.TestCase):
                 raise llm.LLMError("down")
             return '{"ok": true}'
         with mock.patch.object(llm, "_call", fake_call), mock.patch.object(llm, "_token", return_value="t"), \
-                mock.patch.object(llm, "_openrouter_free", return_value=[]):
+                mock.patch.object(llm, "_openrouter_free", return_value=[]), mock.patch.object(llm, "_listed", return_value=[]):
             self.assertEqual(llm.ask_json("p"), {"ok": True})
         self.assertEqual(len(calls), 3)
 
@@ -212,7 +301,7 @@ class RepairTests(unittest.TestCase):
             if d["x"] == 1:
                 raise AttributeError("'list' object has no attribute 'get'")
         with mock.patch.object(llm, "_call", lambda *a, **k: next(answers)), \
-                mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_openrouter_free", return_value=[]):
+                mock.patch.object(llm, "_token", return_value="t"), mock.patch.object(llm, "_openrouter_free", return_value=[]), mock.patch.object(llm, "_listed", return_value=[]):
             self.assertEqual(llm.ask_json("p", check), {"x": 2})
         self.assertEqual(seen, [1, 2])
 
