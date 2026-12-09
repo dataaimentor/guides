@@ -1,8 +1,38 @@
 {
   "agent": "video_producer",
-  "runs": 42,
+  "runs": 43,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T15:35:43Z",
+      "finished": "2026-12-09T15:36:57Z",
+      "seconds": 73.56,
+      "run_id": "48337169255",
+      "error": null,
+      "log": [
+        "rendered 55.19s, 1325 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.19,
+          "frames": 1325,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -337,60 +367,29 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:38:04Z",
-      "finished": "2026-12-08T08:39:38Z",
-      "seconds": 94.29,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "rendered 58.82s, 1412 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 58.82,
-          "frames": 1412,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:55:25Z",
-    "finished": "2026-12-09T10:56:53Z",
-    "seconds": 87.71,
-    "run_id": "48283448593",
+    "started": "2026-12-09T15:35:43Z",
+    "finished": "2026-12-09T15:36:57Z",
+    "seconds": 73.56,
+    "run_id": "48337169255",
     "error": null,
     "log": [
-      "rendered 47.27s, 1135 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 55.19s, 1325 frames, voice am_michael, text scale 0.88-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 47.27,
-        "frames": 1135,
+        "duration_sec": 55.19,
+        "frames": 1325,
         "voice": "am_michael",
         "text_scale": [
-          0.84,
+          0.88,
           1,
-          0.48,
-          0.48,
+          1,
+          1,
           1,
           1,
           1
@@ -403,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-09T11:02:42Z"
+  "updated": "2026-12-09T15:42:39Z"
 }

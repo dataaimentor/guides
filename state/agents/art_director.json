@@ -1,8 +1,81 @@
 {
   "agent": "art_director",
-  "runs": 45,
+  "runs": 46,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T15:35:19Z",
+      "finished": "2026-12-09T15:35:43Z",
+      "seconds": 24.66,
+      "run_id": "48337169255",
+      "error": null,
+      "log": [
+        "Immutable vault for raw data | editorial / grotesk / fade / mesh / light h11",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a bright morning data lab with glass walls, white desks, and soft teal ambient lighting",
+        "scene_plan": [
+          {
+            "art": "a sleek open‑plan workspace with a large window showing sunrise over a city, a minimalist desk with a glowing hard‑drive rack, soft diffused light spilling onto the floor",
+            "mascot": "big"
+          },
+          {
+            "art": "a server rack with tangled cables and blinking red warning lights on the left, contrasted by a tidy column of sealed SSD modules on the right, cool blue glow highlighting the new side",
+            "mascot": "corner"
+          },
+          {
+            "art": "a stylized database cylinder marked with an X on the left, next to a shimmering golden bucket labeled immutable, floating above a calm gradient background",
+            "mascot": "none"
+          },
+          {
+            "art": "a flowing arrow chain starting from a laptop, passing through a cloud, entering a vault icon, each step illuminated sequentially as the voice describes the pipeline",
+            "mascot": "corner"
+          },
+          {
+            "art": "split view: left side shows volatile disk with scattered files and data loss symbols; right side displays a pristine immutable ledger with lock icon, both under the same soft spotlight",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a calm summary board with three numbered badges (#01, #02, #03) arranged vertically, each badge highlighted as the voice recaps the key steps",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Immutable vault for raw data",
+        "brief": "Use an editorial layout with light mood and a 337° base hue, accented 120° away for a fresh teal. The cover features a bold title in large grotesk serif, a numbered badge #01 sticker, and soft blob decoration that pops against a mesh background. Each scene presents a single focal element that appears exactly as the voice names it: replace scenes swap old storage icon for a sealed immutable bucket, flow shows a progressive arrow chain, compare displays a split before‑after view, terminal uses a clean code window. The recurring swap badge appears in the top‑right of each replace slide. End with a concise recap badge inviting the next lesson. Motion is calm, transitions fade, captions block style.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "grotesk",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebf1",
+            "ink": "#250e17",
+            "accent": "#317109"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "failed",
@@ -782,96 +855,83 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:41:16Z",
-      "finished": "2026-12-08T08:41:36Z",
-      "seconds": 20.18,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "Data Formats Shape Your Pipelines | split / wide / fade / mesh / light h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A sleek modern data lab with glass walls, ambient purple glow from monitors, and a central workbench overlooking a city skyline.",
-        "scene_plan": [
-          {
-            "art": "a bright open workspace with a glass desk, purple ambient lighting, and a faint city skyline beyond the window",
-            "mascot": "big"
-          },
-          {
-            "art": "a minimalist 3‑D data pipeline curving across the desk, glowing nodes at each stage, soft shadows, upper half empty for overlay",
-            "mascot": "corner"
-          },
-          {
-            "art": "a split tabletop view: left side a tangled cable heap, right side a tidy modular rack, muted lighting, space above for labels",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "the same workspace at dusk, lights dimmed, a subtle spotlight on the empty desk ready for the next lesson",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data Formats Shape Your Pipelines",
-        "brief": "Use a split layout with a solid accent header band in light mood, base hue 339 and a complementary accent at +150°. Cover shows a large serif headline (48px) with one *italic accent* word, a yellow ==highlighter== badge #01 in the top‑right, and a big mascot bottom‑left. Transition to Flow: arrow animation follows the voice, mascot appears corner‑right reacting. Compare splits before/after side by side, red X on old side, green check on new, accent band highlights contrast. Replace scenes use the swap‑list device: old item slides out with a red X, new item slides in with a yellow highlighter, numbered badge #02 then #03, high contrast text for OCR. Code scene presents a terminal window with the key line highlighted; no mascot. Recap returns to the workspace, small mascot corner‑right, call‑to‑follow in the accent band. All motions are medium paced, captions use block style, background mesh, fade transition, logo top‑right.",
-        "design": {
-          "layout": "split",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9ebf0",
-            "ink": "#250e16",
-            "accent": "#097119"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 4,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
-    "status": "failed",
-    "started": "2026-12-09T10:58:47Z",
-    "finished": "2026-12-09T10:59:49Z",
-    "seconds": 61.9,
-    "run_id": "48283448593",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196031, Requested 5027. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https:// | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on",
-    "log": [],
-    "decisions": {},
-    "models": [],
-    "model_failures": 4
+    "status": "ok",
+    "started": "2026-12-09T15:35:19Z",
+    "finished": "2026-12-09T15:35:43Z",
+    "seconds": 24.66,
+    "run_id": "48337169255",
+    "error": null,
+    "log": [
+      "Immutable vault for raw data | editorial / grotesk / fade / mesh / light h11",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+    ],
+    "decisions": {
+      "world": "a bright morning data lab with glass walls, white desks, and soft teal ambient lighting",
+      "scene_plan": [
+        {
+          "art": "a sleek open‑plan workspace with a large window showing sunrise over a city, a minimalist desk with a glowing hard‑drive rack, soft diffused light spilling onto the floor",
+          "mascot": "big"
+        },
+        {
+          "art": "a server rack with tangled cables and blinking red warning lights on the left, contrasted by a tidy column of sealed SSD modules on the right, cool blue glow highlighting the new side",
+          "mascot": "corner"
+        },
+        {
+          "art": "a stylized database cylinder marked with an X on the left, next to a shimmering golden bucket labeled immutable, floating above a calm gradient background",
+          "mascot": "none"
+        },
+        {
+          "art": "a flowing arrow chain starting from a laptop, passing through a cloud, entering a vault icon, each step illuminated sequentially as the voice describes the pipeline",
+          "mascot": "corner"
+        },
+        {
+          "art": "split view: left side shows volatile disk with scattered files and data loss symbols; right side displays a pristine immutable ledger with lock icon, both under the same soft spotlight",
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "a calm summary board with three numbered badges (#01, #02, #03) arranged vertically, each badge highlighted as the voice recaps the key steps",
+          "mascot": "corner"
+        }
+      ],
+      "concept": "Immutable vault for raw data",
+      "brief": "Use an editorial layout with light mood and a 337° base hue, accented 120° away for a fresh teal. The cover features a bold title in large grotesk serif, a numbered badge #01 sticker, and soft blob decoration that pops against a mesh background. Each scene presents a single focal element that appears exactly as the voice names it: replace scenes swap old storage icon for a sealed immutable bucket, flow shows a progressive arrow chain, compare displays a split before‑after view, terminal uses a clean code window. The recurring swap badge appears in the top‑right of each replace slide. End with a concise recap badge inviting the next lesson. Motion is calm, transitions fade, captions block style.",
+      "design": {
+        "layout": "editorial",
+        "background": "mesh",
+        "font_pair": "grotesk",
+        "transition": "fade",
+        "caption_style": "block",
+        "hue_family": "h11",
+        "mood": "light",
+        "motion": "calm",
+        "palette": {
+          "bg": "#f9ebf1",
+          "ink": "#250e17",
+          "accent": "#317109"
+        },
+        "variety_changes": []
+      },
+      "illustrations": {
+        "made": 0,
+        "planned": 6,
+        "models": []
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-09T11:02:42Z"
+  "updated": "2026-12-09T15:42:39Z"
 }

@@ -1,8 +1,39 @@
 {
   "agent": "hook_specialist",
-  "runs": 32,
+  "runs": 33,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T15:34:19Z",
+      "finished": "2026-12-09T15:35:18Z",
+      "seconds": 59.51,
+      "run_id": "48337169255",
+      "error": null,
+      "log": [
+        "picked [number] Appending to immutable storage adds only 0.02 ¢ per GB per month. | cover number: Immutable storage costs ==0.02¢/GB/mo== (score 9.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "number",
+          "title": "Immutable storage costs ==0.02¢/GB/mo==",
+          "sticker": "Cheap append",
+          "big": "0.02¢"
+        },
+        "hook": {
+          "spoken": "Appending to immutable storage adds only 0.02 ¢ per GB per month.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -289,73 +320,41 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:31:40Z",
-      "finished": "2026-12-08T08:32:02Z",
-      "seconds": 22.74,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "picked [number] Parquet reads up to five times faster than CSV and uses half the storage. | cover number: Parquet reads ==5×== faster than CSV (score 9.0, similarity 0.16)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Parquet reads ==5×== faster than CSV",
-          "sticker": "Speed matters",
-          "big": "5×"
-        },
-        "hook": {
-          "spoken": "Parquet reads up to five times faster than CSV and uses half the storage.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:54:01Z",
-    "finished": "2026-12-09T10:55:12Z",
-    "seconds": 71.07,
-    "run_id": "48283448593",
+    "started": "2026-12-09T15:34:19Z",
+    "finished": "2026-12-09T15:35:18Z",
+    "seconds": 59.51,
+    "run_id": "48337169255",
     "error": null,
     "log": [
-      "picked [challenge] Can you add an immutable write without touching your pipeline? | cover versus: Add append-only? ==Easy== or ==Hard== (score 8.0, similarity 0.06)"
+      "picked [number] Appending to immutable storage adds only 0.02 ¢ per GB per month. | cover number: Immutable storage costs ==0.02¢/GB/mo== (score 9.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
-        "style": "versus",
-        "title": "Add append-only? ==Easy== or ==Hard==",
-        "sticker": "Prove it",
-        "a": "Easy",
-        "b": "Hard"
+        "style": "number",
+        "title": "Immutable storage costs ==0.02¢/GB/mo==",
+        "sticker": "Cheap append",
+        "big": "0.02¢"
       },
       "hook": {
-        "spoken": "Can you add an immutable write without touching your pipeline?",
-        "pattern": "challenge",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 5
+        "spoken": "Appending to immutable storage adds only 0.02 ¢ per GB per month.",
+        "pattern": "number",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 4
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 2
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-09T11:02:42Z"
+  "updated": "2026-12-09T15:42:39Z"
 }

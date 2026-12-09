@@ -1,8 +1,96 @@
 {
   "agent": "video_qa",
-  "runs": 42,
+  "runs": 43,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T15:36:57Z",
+      "finished": "2026-12-09T15:38:17Z",
+      "seconds": 80.42,
+      "run_id": "48337169255",
+      "error": null,
+      "log": [
+        "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.44}, {\"scene\": 3, \"type\": \"flow\", \"match\": 0.27}]; scene_sync: [{\"scene\": 1, \"drift\": -0.83}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 8,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -960,115 +1048,28 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:39:38Z",
-      "finished": "2026-12-08T08:41:03Z",
-      "seconds": 85.4,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 28 · Core Data Formats\", \"px\": 29}]; ocr_readability: [{\"scene\": 3, \"type\": \"replace\", \"match\": 0.12}]; scene_sync: \"6 scenes in sync\""
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 8,
-          "total": 12,
-          "failed": [
-            "layout",
-            "ocr_readability",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:56:53Z",
-    "finished": "2026-12-09T10:58:19Z",
-    "seconds": 85.92,
-    "run_id": "48283448593",
+    "started": "2026-12-09T15:36:57Z",
+    "finished": "2026-12-09T15:38:17Z",
+    "seconds": 80.42,
+    "run_id": "48337169255",
     "error": null,
     "log": [
-      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 29}, {\"scene\": 2, \"type\": \"replace\", \"kind\": \"font_too_small\", \"text\": \"#01\", \"px\": 19}, {\"scene\": 2, \"type\": \"rep; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.45}]"
+      "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.44}, {\"scene\": 3, \"type\": \"flow\", \"match\": 0.27}]; scene_sync: [{\"scene\": 1, \"drift\": -0.83}]"
     ],
     "decisions": {
       "qa": {
         "approved": false,
-        "passed": 9,
+        "passed": 8,
         "total": 12,
         "failed": [
           "layout",
-          "ocr_readability"
+          "ocr_readability",
+          "scene_sync"
         ],
         "checks": [
           {
@@ -1123,7 +1124,7 @@
           },
           {
             "check": "scene_sync",
-            "ok": true,
+            "ok": false,
             "skipped": false
           },
           {
@@ -1140,5 +1141,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-09T11:02:42Z"
+  "updated": "2026-12-09T15:42:39Z"
 }

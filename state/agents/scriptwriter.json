@@ -1,8 +1,82 @@
 {
   "agent": "scriptwriter",
-  "runs": 176,
-  "failures": 128,
+  "runs": 181,
+  "failures": 132,
   "recent": [
+    {
+      "subject": "Billions of small files: HDFS vs S3",
+      "status": "failed",
+      "started": "2026-12-09T15:41:20Z",
+      "finished": "2026-12-09T15:42:22Z",
+      "seconds": 61.99,
+      "run_id": "48337169255",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198168, Requested 2390. Please try again in 4m1.055999999s. Need more tokens? Upgrade to Dev Tier today at htt | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Low‑cost archival with occasional ad‑hoc queries",
+      "status": "failed",
+      "started": "2026-12-09T15:40:20Z",
+      "finished": "2026-12-09T15:41:44Z",
+      "seconds": 84.54,
+      "run_id": "48337169255",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198308, Requested 2272. Please try again in 4m10.559999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "failed",
+      "started": "2026-12-09T15:38:18Z",
+      "finished": "2026-12-09T15:40:03Z",
+      "seconds": 105.49,
+      "run_id": "48337169255",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198591, Requested 5496. Please try again in 29m25.583999999s. Need more tokens? Upgrade to Dev Tier today at h | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required | meta/llama-3.3-70b-instruct: github/meta/llama-3.3-70b-instruct: LLMError:",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 6
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T15:32:45Z",
+      "finished": "2026-12-09T15:34:19Z",
+      "seconds": 94.09,
+      "run_id": "48337169255",
+      "error": null,
+      "log": [
+        "[replace / swap list] 6 scenes, 93 words: replace > replace > flow > compare > terminal > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "failed",
+      "started": "2026-12-09T15:32:24Z",
+      "finished": "2026-12-09T15:34:38Z",
+      "seconds": 134.07,
+      "run_id": "48337169255",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7461, Requested 7408. Please try again in 51.5175s. Need more tokens? Upgrade to Dev Tier today at https://co | openai/gpt-oss-20b: scenes[1].old: 20 chars, max 16 | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: 'spark = SparkSession.builder.g' | openai/gpt-oss-20b: scenes[5].cta: 39 chars, ",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 8
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "failed",
@@ -129,106 +203,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Billions of small files: HDFS vs S3",
-      "status": "failed",
-      "started": "2026-12-09T10:46:31Z",
-      "finished": "2026-12-09T10:49:17Z",
-      "seconds": 166.21,
-      "run_id": "48282993405",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 8698, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https | openai/gpt-oss-20b: scenes[0]: narration missing | openai/gpt-oss-20b: scenes[1].new: 17 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large fo",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 8
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:44:29Z",
-      "finished": "2026-12-09T10:45:25Z",
-      "seconds": 56.51,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "[replace / badge] 6 scenes, 123 words: flow > replace > replace > compare > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "failed",
-      "started": "2026-12-09T10:42:52Z",
-      "finished": "2026-12-09T10:45:04Z",
-      "seconds": 132.54,
-      "run_id": "48282993405",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: scenes[3].fix: 93 chars, max 90 | openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 7986, Requested 5636. Please try again in 42.165s. Need more tokens? Upgrade to Dev Tier today at https://con | openai/gpt-oss-20b: scenes[0].fix: 111 chars, max 90 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reac",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 7
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "failed",
-      "started": "2026-12-09T10:39:00Z",
-      "finished": "2026-12-09T10:41:45Z",
-      "seconds": 165.36,
-      "run_id": "48282993405",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: scenes[1].lines: item over 36 chars or empty: \"df = spark.read.format('parque\" | openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4788, Requested 7253. Please try again in 30.3075s. Need more tokens? Upgrade to Dev Tier today at https://co | openai/gpt-oss-20b: scenes[1].old: 26 chars, max 16 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b ",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 6
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:38:43Z",
-      "finished": "2026-12-09T10:38:57Z",
-      "seconds": 14.26,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "[replace / swap list] 6 scenes, 85 words: replace > replace > flow > compare > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Billions of small files: HDFS vs S3",
     "status": "failed",
-    "started": "2026-12-09T11:00:52Z",
-    "finished": "2026-12-09T11:02:26Z",
-    "seconds": 94.06,
-    "run_id": "48283448593",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: scenes[0].problem: 93 chars, max 90 | openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 200000, Requested 3830. Please try again in 27m34.56s. Need more tokens? Upgrade to Dev Tier today at https:// | openai/gpt-oss-20b: scenes[6].cta: 38 chars, max 36 | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit r",
+    "started": "2026-12-09T15:41:20Z",
+    "finished": "2026-12-09T15:42:22Z",
+    "seconds": 61.99,
+    "run_id": "48337169255",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198168, Requested 2390. Please try again in 4m1.055999999s. Need more tokens? Upgrade to Dev Tier today at htt | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
     "log": [],
     "decisions": {},
     "models": [],
-    "model_failures": 6
+    "model_failures": 4
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-09T11:02:42Z"
+  "updated": "2026-12-09T15:42:39Z"
 }
