@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48165449076",
-  "finished": "2026-12-08T22:07:29Z",
+  "run_id": "48282993405",
+  "finished": "2026-12-09T10:51:37Z",
   "approved": [],
   "failed": [
-    "data-engineering--m01-t03-core-data-formats--09",
-    "data-engineering--m01-t03-core-data-formats--10",
-    "data-engineering--m01-t03-core-data-formats--11",
-    "data-engineering--m01-t03-core-data-formats--12"
+    "Immutable storage for raw data",
+    "data-engineering--m01-t04-data-storage-basics--02",
+    "data-engineering--m01-t04-data-storage-basics--03",
+    "data-engineering--m01-t04-data-storage-basics--04"
   ],
-  "events": 7
+  "events": 21
 }

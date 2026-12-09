@@ -1,8 +1,269 @@
 {
   "agent": "video_qa",
-  "runs": 37,
+  "runs": 40,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:50:01Z",
+      "finished": "2026-12-09T10:51:22Z",
+      "seconds": 80.24,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 2, \"type\": \"flow\", \"match\": 0.29}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:47:05Z",
+      "finished": "2026-12-09T10:48:24Z",
+      "seconds": 78.93,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.29}, {\"scene\": 6, \"type\": \"recap\", \"match\": 0.18}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:41:08Z",
+      "finished": "2026-12-09T10:44:29Z",
+      "seconds": 200.21,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; scene_sync: [{\"scene\": 1, \"drift\": -0.83}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -787,289 +1048,27 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:17:57Z",
-      "finished": "2026-12-07T15:19:27Z",
-      "seconds": 89.41,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Truth check\", \"rect\": [62, 1111, 368, 1213]}]; scene_sync: \"3 scenes in sync\""
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:07:21Z",
-      "finished": "2026-12-07T15:08:45Z",
-      "seconds": 84.49,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}]; scene_sync: [{\"scene\": 4, \"drift\": -1.57}, {\"scene\": 5, \"drift\": -1.07}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "ocr_readability",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:03:42Z",
-      "finished": "2026-12-07T15:05:03Z",
-      "seconds": 80.77,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.33}, {\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]; scene_sync: [{\"scene\": 6, \"drift\": -1.08}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "ocr_readability",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-08T21:31:10Z",
-    "finished": "2026-12-08T21:32:30Z",
-    "seconds": 79.7,
-    "run_id": "48165449076",
+    "started": "2026-12-09T10:50:01Z",
+    "finished": "2026-12-09T10:51:22Z",
+    "seconds": 80.24,
+    "run_id": "48282993405",
     "error": null,
     "log": [
-      "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 36 · Core Data Formats\", \"px\": 30}]; ocr_readability: [{\"scene\": 5, \"type\": \"flow\", \"match\": 0.25}]; scene_sync: [{\"scene\": 3, \"drift\": -1.08}]"
+      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 2, \"type\": \"flow\", \"match\": 0.29}]"
     ],
     "decisions": {
       "qa": {
         "approved": false,
-        "passed": 8,
+        "passed": 9,
         "total": 12,
         "failed": [
           "layout",
-          "ocr_readability",
-          "scene_sync"
+          "ocr_readability"
         ],
         "checks": [
           {
@@ -1124,7 +1123,7 @@
           },
           {
             "check": "scene_sync",
-            "ok": false,
+            "ok": true,
             "skipped": false
           },
           {
@@ -1141,5 +1140,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-08T22:01:43Z"
+  "updated": "2026-12-09T10:51:37Z"
 }

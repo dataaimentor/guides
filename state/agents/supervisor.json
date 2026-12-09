@@ -1,8 +1,100 @@
 {
   "agent": "supervisor",
-  "runs": 99,
+  "runs": 103,
   "failures": 0,
   "recent": [
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-09T10:48:24Z",
+      "finished": "2026-12-09T10:48:24Z",
+      "seconds": 0.0,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "QA rejected (text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "categories": [
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-09T10:44:29Z",
+      "finished": "2026-12-09T10:44:29Z",
+      "seconds": 0.0,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "QA rejected (audio, text); routing feedback"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "categories": [
+            "audio",
+            "text"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-09T10:37:40Z",
+      "finished": "2026-12-09T10:37:40Z",
+      "seconds": 0.01,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Immutable storage for raw data",
+          "Listing Parquet files on HDFS vs S3",
+          "Low‑cost archival with occasional ad‑hoc queries",
+          "Billions of small files: HDFS vs S3"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-09T10:37:40Z",
+      "finished": "2026-12-09T10:37:40Z",
+      "seconds": 0.0,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -187,121 +279,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-08T21:28:18Z",
-      "finished": "2026-12-08T21:28:18Z",
-      "seconds": 0.0,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-08T15:59:25Z",
-      "finished": "2026-12-08T15:59:25Z",
-      "seconds": 0.01,
-      "run_id": "48087226280",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-08T15:59:25Z",
-      "finished": "2026-12-08T15:59:25Z",
-      "seconds": 0.0,
-      "run_id": "48087226280",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-08T15:57:38Z",
-      "finished": "2026-12-08T15:57:38Z",
-      "seconds": 0.0,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "hand-off",
+    "subject": "revision 2",
     "status": "ok",
-    "started": "2026-12-08T21:28:18Z",
-    "finished": "2026-12-08T21:28:18Z",
+    "started": "2026-12-09T10:48:24Z",
+    "finished": "2026-12-09T10:48:24Z",
     "seconds": 0.0,
-    "run_id": "48165449076",
+    "run_id": "48282993405",
     "error": null,
     "log": [
-      "claimed 4 lessons from Data Engineering"
+      "QA rejected (text); routing feedback"
     ],
     "decisions": {
-      "claimed": [
-        "code_hint",
-        ":null",
-        "scenario",
-        ":null"
-      ]
+      "revision": {
+        "attempt": 2,
+        "categories": [
+          "text"
+        ]
+      }
     },
     "models": [],
     "model_failures": 0
@@ -309,5 +306,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-08T22:07:29Z"
+  "updated": "2026-12-09T10:51:37Z"
 }

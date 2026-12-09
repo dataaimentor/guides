@@ -1,8 +1,38 @@
 {
   "agent": "hook_specialist",
-  "runs": 29,
+  "runs": 30,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:38:57Z",
+      "finished": "2026-12-09T10:39:33Z",
+      "seconds": 35.07,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Overwriting raw files costs us 3 hours of debugging per night. | cover warning: This overwrite ==kills== your nightly pipeline (score 9.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "This overwrite ==kills== your nightly pipeline",
+          "sticker": "Saves you 2 hrs"
+        },
+        "hook": {
+          "spoken": "Overwriting raw files costs us 3 hours of debugging per night.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 7.5,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "scenario",
       "status": "failed",
@@ -288,54 +318,40 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T14:57:34Z",
-      "finished": "2026-12-07T14:58:11Z",
-      "seconds": 36.42,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "picked [number] ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers. | cover number: ELT gives ==2×== compute reuse (score 8.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "ELT gives ==2×== compute reuse",
-          "sticker": "Scale cheap",
-          "big": "2×"
-        },
-        "hook": {
-          "spoken": "ELT lets your warehouse reuse compute, giving roughly two times the scaling without extra servers.",
-          "pattern": "number",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
-    "status": "failed",
-    "started": "2026-12-08T21:36:02Z",
-    "finished": "2026-12-08T21:37:03Z",
-    "seconds": 60.74,
-    "run_id": "48165449076",
-    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198571, Requested 2084. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-    "log": [],
-    "decisions": {},
-    "models": [],
-    "model_failures": 4
+    "subject": "Immutable storage for raw data",
+    "status": "ok",
+    "started": "2026-12-09T10:38:57Z",
+    "finished": "2026-12-09T10:39:33Z",
+    "seconds": 35.07,
+    "run_id": "48282993405",
+    "error": null,
+    "log": [
+      "picked [costly_mistake] Overwriting raw files costs us 3 hours of debugging per night. | cover warning: This overwrite ==kills== your nightly pipeline (score 9.0, similarity 0.05)"
+    ],
+    "decisions": {
+      "cover": {
+        "style": "warning",
+        "title": "This overwrite ==kills== your nightly pipeline",
+        "sticker": "Saves you 2 hrs"
+      },
+      "hook": {
+        "spoken": "Overwriting raw files costs us 3 hours of debugging per night.",
+        "pattern": "costly_mistake",
+        "score": 9.0,
+        "adjusted": 7.5,
+        "candidates": 4
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-20b"
+    ],
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-08T22:01:43Z"
+  "updated": "2026-12-09T10:51:37Z"
 }

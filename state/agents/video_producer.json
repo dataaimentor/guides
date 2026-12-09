@@ -1,8 +1,99 @@
 {
   "agent": "video_producer",
-  "runs": 37,
+  "runs": 40,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:48:58Z",
+      "finished": "2026-12-09T10:50:01Z",
+      "seconds": 63.42,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "rendered 50.26s, 1206 frames, voice af_heart, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.26,
+          "frames": 1206,
+          "voice": "af_heart",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:45:54Z",
+      "finished": "2026-12-09T10:47:05Z",
+      "seconds": 70.65,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "rendered 60.24s, 1446 frames, voice af_heart, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 60.24,
+          "frames": 1446,
+          "voice": "af_heart",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:40:06Z",
+      "finished": "2026-12-09T10:41:08Z",
+      "seconds": 62.43,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "rendered 46.8s, 1123 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 46.8,
+          "frames": 1123,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -279,118 +370,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:16:05Z",
-      "finished": "2026-12-07T15:17:57Z",
-      "seconds": 111.69,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "rendered 63.3s, 1519 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 63.3,
-          "frames": 1519,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:05:47Z",
-      "finished": "2026-12-07T15:07:21Z",
-      "seconds": 94.23,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "rendered 57.54s, 1381 frames, voice bm_george, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 57.54,
-          "frames": 1381,
-          "voice": "bm_george",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:02:18Z",
-      "finished": "2026-12-07T15:03:42Z",
-      "seconds": 84.27,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "rendered 50.5s, 1212 frames, voice af_heart, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.5,
-          "frames": 1212,
-          "voice": "af_heart",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-08T21:29:53Z",
-    "finished": "2026-12-08T21:31:10Z",
-    "seconds": 77.16,
-    "run_id": "48165449076",
+    "started": "2026-12-09T10:48:58Z",
+    "finished": "2026-12-09T10:50:01Z",
+    "seconds": 63.42,
+    "run_id": "48282993405",
     "error": null,
     "log": [
-      "rendered 61.53s, 1477 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 50.26s, 1206 frames, voice af_heart, text scale 0.88-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 61.53,
-        "frames": 1477,
-        "voice": "am_michael",
+        "duration_sec": 50.26,
+        "frames": 1206,
+        "voice": "af_heart",
         "text_scale": [
           0.88,
-          1,
           1,
           1,
           1,
@@ -407,5 +406,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-08T22:01:43Z"
+  "updated": "2026-12-09T10:51:37Z"
 }

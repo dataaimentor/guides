@@ -1,8 +1,237 @@
 {
   "agent": "art_director",
-  "runs": 39,
+  "runs": 42,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:48:34Z",
+      "finished": "2026-12-09T10:48:58Z",
+      "seconds": 23.71,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "Untouchable Data Vault | sticker / archivo / wipe / mesh / light h9 | adjusted: base_hue moved to 296 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A modern data‑center atrium at dusk, glass walls showing rows of blinking servers, soft teal glow reflecting on polished concrete floor.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the data‑center atrium, focus on a central glass column where a faint vault silhouette glows, upper half clear for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "The same atrium, camera tilts to a floating holographic tag labeled “Immutable Storage”, light pulses as the voice says “immutable”. Upper half empty for subtitle.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A top‑down view of a pipeline diagram projected onto the floor, arrows flow from raw files to a sealed vault icon, first arrow highlighted on cue.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split screen shows a shaky, mutable folder icon on left, a red X appears, then a solid lock icon slides in from right, emphasizing swap.",
+            "mascot": "none"
+          },
+          {
+            "art": "Another split shows a spreadsheet turning into a read‑only bucket, the bucket brightens as the voice mentions “raw data”, background remains dim.",
+            "mascot": "none"
+          },
+          {
+            "art": "Side‑by‑side comparison of a regular disk drive and an immutable object store, the latter shines, a subtle line connects them, focus on the glowing store.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Untouchable Data Vault",
+        "brief": "Use sticker layout with heavy black sans tiles, yellow highlighter accents, numbered badges #01-#05. Background is mesh teal near hue 95, accent offset 180 degrees for bright contrast. Cover shows vault silhouette, large title in 48px, bold badge top-left, animation slides badge in then title fades. Title scene reveals holographic tag, badge #01 appears, tag pulses on voice. Flow scene centers on floor-projected pipeline, arrow animates as spoken, increase label size to at least 36px with yellow highlight for OCR clarity. Replace scenes use split-screen swap device, badge #02-#03 pop, red X wipes old icon, new lock slides. Compare scene places side-by-side icons, badge #04 fades in. Terminal scene displays code window with highlighted line. Recap returns to vault, badge #05 slides, larger text 36px for OCR, call-to-action appears. Motion punchy, transition wipe, captions reveal, logo top-right.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f8ebf9",
+            "ink": "#230e25",
+            "accent": "#107109"
+          },
+          "variety_changes": [
+            "base_hue moved to 296 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:45:25Z",
+      "finished": "2026-12-09T10:45:54Z",
+      "seconds": 28.92,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "Immutable storage, unchanging data | sticker / archivo / fade / mesh / light h9 | adjusted: base_hue moved to 296 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek modern data‑lab with brushed‑metal tables, ambient teal glow from server racks, and a large transparent wall showing a city skyline at dusk.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the lab’s central area, soft teal lighting, a minimalist white board in the background, and a subtle gradient sky outside the wall.",
+            "mascot": "big"
+          },
+          {
+            "art": "Top‑down view of a neon teal pipeline diagram floating in the lab, arrows pointing forward, upper half clear for text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Close‑up of a cluttered folder icon on a digital screen, old file as a faded gray box, new file as a crisp blue tile, side light adds depth.",
+            "mascot": "none"
+          },
+          {
+            "art": "Side view of a storage rack with a rusty metal bin labeled “old” being swapped for a sleek SSD unit, spotlight on the swap area.",
+            "mascot": "none"
+          },
+          {
+            "art": "Split view of two storage setups: left chaotic spreadsheet on a laptop, right a calm immutable data lake visualized as a pond, soft shadows.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Calm wide shot of the lab with the presenter looking toward the window, board filled with a concise checklist, ambient light.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Immutable storage, unchanging data",
+        "brief": "Use a light palette centered on a base hue of 95 with a 180° accent offset. The sticker layout drives bold neo‑brutalist tiles, thick outlines, and ==yellow highlighter== accents. Cover shows a large badge #01, title in Archivo at ~45px to fix font size, bold black sans, with a subtle teal‑gradient backdrop and the presenter big bottom‑left. Flow scene lands on a neon arrow pipeline; the first replace swaps a faded gray box for a crisp blue tile, badge #02 appears top‑left, then a rack swap with badge #03. Compare splits old spreadsheet vs calm data lake, badge #04. Terminal shows pure code window. Recap returns to the lab with a concise checklist and badge #05. Each scene introduces its focal element exactly as the voice names it, with punchy motion and fade transitions.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f8ebf9",
+            "ink": "#230e25",
+            "accent": "#107109"
+          },
+          "variety_changes": [
+            "base_hue moved to 296 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:39:33Z",
+      "finished": "2026-12-09T10:40:06Z",
+      "seconds": 33.01,
+      "run_id": "48282993405",
+      "error": null,
+      "log": [
+        "Immutable Data Vault | sticker / archivo / fade / mesh / light h9 | adjusted: base_hue moved to 296 (away from recent colours)",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A sleek data‑center hallway with rows of glowing servers, soft teal lighting, and a large window overlooking a city skyline.",
+        "scene_plan": [
+          {
+            "art": "A modern data center aisle with rows of sleek servers bathed in cool teal glow, a subtle horizon line visible through glass, leaving the upper half empty for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "An overloaded folder spilling raw CSV files onto a chaotic desk, next to a clean sealed vault icon labeled ‘Immutable’, highlighted with a bright yellow badge #01.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A messy command line showing ad‑hoc copy commands, contrasted by a single concise ‘cp --preserve‑immutability’ line inside a highlighted tile, badge #02 glows.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A flowing diagram of data ingest: raw files → immutable bucket → downstream analytics, arrows animated, the bucket highlighted, badge #03 appears as voice mentions it.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two side‑by‑side screens: left shows mutable storage with edit icons blinking, right shows read‑only immutable storage with a lock overlay, badge #04 flashes.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A calm overview of the data pipeline, all components unified under a soft gradient, badge #05 rests at bottom, inviting the next lesson.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Immutable Data Vault",
+        "brief": "Use a sticker‑style layout with bold black sans type, thick outlined tiles and a bright yellow highlighter. Base hue 95, accent offset 275 gives a fresh teal‑yellow contrast. Background is a subtle mesh pattern. Each scene introduces a single visual element exactly as the voice names it; the first frame shows the title centered in the empty upper half, then a numbered badge slides in from the left. The recurring swap‑list device appears as numbered badges #01‑#05 attached to each replacement tile, animating in sync with the narration. Motion is punchy but not frantic, transitions fade softly. End with a clear call‑to‑action panel inviting viewers to follow for the next lesson.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f8ebf9",
+            "ink": "#230e25",
+            "accent": "#09716a"
+          },
+          "variety_changes": [
+            "base_hue moved to 296 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -698,275 +927,45 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:15:56Z",
-      "finished": "2026-12-07T15:16:05Z",
-      "seconds": 8.94,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "Reversing the Data Flow | cards / wide / fade / solid / light h9 | adjusted: background: grid -> solid; base_hue moved to 282 (away from recent colours)",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A minimalist data center with softly lit server racks and a large glass window overlooking a city skyline at dusk.",
-        "scene_plan": [
-          {
-            "art": "Floating card with title \"Reversing the Data Flow\", badge #01 in top-right, subtle arrow pointing to badge, server rack background, soft blue lights, calm upper half, presenter big bottom-left.",
-            "mascot": "big"
-          },
-          {
-            "art": "Single arrow moving left-to-right across center, then reversing, over a clean background, no text, subtle depth, presenter corner watching, upper half reserved for caption.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Old ETL block with a red X overlay, replaced by a new ELT block, badge #02 appears, presenter corner watches, upper half empty for caption.",
-            "mascot": "none"
-          },
-          {
-            "art": "Split screen: left ETL diagram, right ELT diagram, contrasting colors, no text, badge #03 top-left, presenter corner nodding, upper half ready for caption.",
-            "mascot": "none"
-          },
-          {
-            "art": "Old data lake block with red X, swapped for new data lake block, badge #04 appears, presenter corner smiles, upper half clear for caption.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Summarizing card with key takeaway, checkmark badge #05, presenter corner gives thumbs-up, upper half for final caption, background clean grid, light mood.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Reversing the Data Flow",
-        "brief": "Create a motion graphic that starts with a cover card titled \"Reversing the Data Flow\" centered over a server rack backdrop. Use cards layout, light mood, green hue near 148. The first frame shows badge #01 in the top-right corner and an arrow pointing to it. In the flow scene, a single arrow moves left-to-right, then reverses to illustrate ETL and ELT. Replace scenes put a red X over the old ETL block and swap it for an ELT block, with badge #02. The compare scene splits the screen, contrasting ETL on the left and ELT on the right. Terminal shows a code window running an ELT command. The recap ends with badge #03, inviting follow-up. Motion is calm, captions block style, mascot big on cover and corner in recap.",
-        "design": {
-          "layout": "cards",
-          "background": "solid",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h9",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f5ebf9",
-            "ink": "#1e0e25",
-            "accent": "#287109"
-          },
-          "variety_changes": [
-            "background: grid -> solid",
-            "base_hue moved to 282 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:05:16Z",
-      "finished": "2026-12-07T15:05:47Z",
-      "seconds": 30.94,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "ETL vs ELT: Data Flow Shift | editorial / bebas / fade / mesh / light h8",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A quiet data‑center lounge at dusk, soft teal walls, faint server glow, and a large window showing a city skyline.",
-        "scene_plan": [
-          {
-            "art": "soft teal data‑center wall with faint server racks, a glowing blue grid backdrop, space for bold headline and badge",
-            "mascot": "big"
-          },
-          {
-            "art": "wide console desk with two stacked boxes labeled ETL and ELT, each highlighted by numbered badges #01 and #02",
-            "mascot": "none"
-          },
-          {
-            "art": "split panel showing a clogged pipe for ETL and a smooth conduit for ELT, light shading emphasizes contrast",
-            "mascot": "corner"
-          },
-          {
-            "art": "animated arrow path winding through data nodes, first segment dim, second bright, illustrating process flow",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "checklist board with crossed‑out batch load item and highlighted streaming tick, red X over old method",
-            "mascot": "none"
-          },
-          {
-            "art": "clean slate with a single large question mark and next lesson title, subtle gradient background",
-            "mascot": "none"
-          }
-        ],
-        "concept": "ETL vs ELT: Data Flow Shift",
-        "brief": "Use editorial layout with light mood, base hue 240 and accent offset 180 for strong contrast. Background is a subtle mesh pattern. First frame shows a bold headline in large Bebas, high‑contrast white on dark teal, centered with a numbered badge #01; mascot appears big bottom‑left. Each replace scene drops a numbered badge and swaps an X‑crossed element as the voice names it, motion is calm slide‑in timed to the script. Compare scene uses a split panel with one side dim, the other bright. Flow scene features a thick arrow path that lights up exactly when spoken. Code and terminal panels stay clean with no illustration. Final recap displays a large question mark and next lesson title, mascot none, inviting follow‑up.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "bebas",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#ebebf9",
-            "ink": "#0e0e25",
-            "accent": "#636308"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:01:49Z",
-      "finished": "2026-12-07T15:02:18Z",
-      "seconds": 29.55,
-      "run_id": "47847714955",
-      "error": null,
-      "log": [
-        "ETL vs ELT: Shift the Pipeline | editorial / bebas / fade / mesh / light h8",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A quiet night‑time data centre, teal server lights humming, large glass window showing a city skyline under a moonlit sky.",
-        "scene_plan": [
-          {
-            "art": "A dimly lit data‑centre aisle with rows of servers, soft teal glow, blurred city window in the background; space above for title panel.",
-            "mascot": "big"
-          },
-          {
-            "art": "A top‑down view of a data pipeline diagram, a single bold arrow tracing from raw source to storage, light accent line trailing.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split screen showing \"Stop loading data into staging\" on the left, \"Load directly into warehouse\" on the right, each with a numbered badge sliding in.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Two stacked blocks labeled \"ETL\" and \"ELT\"; the left block fades to gray while the right block brightens as the voice contrasts them.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Another \"stop doing\" list: \"Avoid manual schema mapping\" versus \"Use auto‑schema inference\", badges #03 appear with a brief slide.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A calm fade of the badge #04 into the lower‑right corner, overlaying a short recap text panel, ending with a subtle brand logo.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "ETL vs ELT: Shift the Pipeline",
-        "brief": "Use a light editorial layout with a 240° base hue and a complementary 180° accent offset. Background is a subtle mesh pattern in soft gray. The cover features a bold, high‑contrast title in Bebas, centered over a blurred data‑center silhouette; the badge #01 appears in the top‑right corner and pulses as the voice says the hook. Scene 1 (flow) shows a single arrow moving from source to destination; the arrow animates on the spoken word. Replace scenes use the numbered badge (##02, ##03) that slides in from the left as each \"stop doing…do\" line is spoken. Compare scene presents two side‑by‑side blocks, the left dimmed until the voice mentions the old method, then the right brightens; sync the highlight 0.2 s earlier to fix drift. Terminal scene is a clean code window with typed commands appearing in sync. Recap ends with badge #04 and a call‑to‑action bar, calm fade out. All captions reveal 2‑4 words, lit on the accent colour, with upcoming words dimmed.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "bebas",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#ebebf9",
-            "ink": "#0e0e25",
-            "accent": "#636308"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-08T21:29:48Z",
-    "finished": "2026-12-08T21:29:53Z",
-    "seconds": 4.63,
-    "run_id": "48165449076",
+    "started": "2026-12-09T10:48:34Z",
+    "finished": "2026-12-09T10:48:58Z",
+    "seconds": 23.71,
+    "run_id": "48282993405",
     "error": null,
     "log": [
-      "Binary vs Text: The Format Face-off | cards / grotesk / wipe / mesh / light h0",
+      "Untouchable Data Vault | sticker / archivo / wipe / mesh / light h9 | adjusted: base_hue moved to 296 (away from recent colours)",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "a minimalist studio with a clean white backdrop, soft ambient light, and subtle holographic data streams floating around",
+      "world": "A modern data‑center atrium at dusk, glass walls showing rows of blinking servers, soft teal glow reflecting on polished concrete floor.",
       "scene_plan": [
         {
-          "art": "A floating card with a large headline 'Binary vs Text', a highlighted word 'Text' in yellow, a numbered badge #01, soft white background with subtle gradient, presenter standing bottom-left.",
+          "art": "A wide view of the data‑center atrium, focus on a central glass column where a faint vault silhouette glows, upper half clear for bold title.",
           "mascot": "big"
         },
         {
-          "art": "A floating card showing two side-by-side icons: a file with a binary icon and a file with a text icon, a red X over the text icon, a badge #02, presenter corner.",
+          "art": "The same atrium, camera tilts to a floating holographic tag labeled “Immutable Storage”, light pulses as the voice says “immutable”. Upper half empty for subtitle.",
           "mascot": "corner"
         },
         {
-          "art": "A floating card with a code snippet showing a binary array and a string literal, the binary line highlighted, a badge #03, presenter corner.",
+          "art": "A top‑down view of a pipeline diagram projected onto the floor, arrows flow from raw files to a sealed vault icon, first arrow highlighted on cue.",
           "mascot": "corner"
         },
         {
-          "art": "A floating card with a split view: left shows a CSV table, right shows a JSON tree, a badge #04, presenter corner.",
-          "mascot": "corner"
+          "art": "A split screen shows a shaky, mutable folder icon on left, a red X appears, then a solid lock icon slides in from right, emphasizing swap.",
+          "mascot": "none"
         },
         {
-          "art": "A floating card with a bar chart comparing file sizes, labeled 'Size', badge #05, presenter corner.",
-          "mascot": "corner"
+          "art": "Another split shows a spreadsheet turning into a read‑only bucket, the bucket brightens as the voice mentions “raw data”, background remains dim.",
+          "mascot": "none"
         },
         {
-          "art": "A floating card with a flow diagram of data pipeline: source, transformer, storage, consumer, arrows, badge #06, presenter corner.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
+          "art": "Side‑by‑side comparison of a regular disk drive and an immutable object store, the latter shines, a subtle line connects them, focus on the glowing store.",
           "mascot": "none"
         },
         {
@@ -978,23 +977,25 @@
           "mascot": "corner"
         }
       ],
-      "concept": "Binary vs Text: The Format Face-off",
-      "brief": "Palette: light base with near 2 hue, accent offset 180 for punchy contrast. Cover shows headline 'Binary vs Text', highlighted word, badge. Eye lands on headline, badge, then mascot. Replace scenes drop icons, red X, badge; voice names icon, badge moves. Compare scenes split view, badge, bar chart; eye lands on split, badge. Flow diagram shows source, transformer, storage, consumer; eye follows arrows, badge. Code scene stays clean background; terminal scene clean background. Recap headline 'Next Lesson', highlighted word, badge; eye lands on headline, badge, mascot. Recap feels forward, inviting next lesson. Device badge repeats every scene.",
+      "concept": "Untouchable Data Vault",
+      "brief": "Use sticker layout with heavy black sans tiles, yellow highlighter accents, numbered badges #01-#05. Background is mesh teal near hue 95, accent offset 180 degrees for bright contrast. Cover shows vault silhouette, large title in 48px, bold badge top-left, animation slides badge in then title fades. Title scene reveals holographic tag, badge #01 appears, tag pulses on voice. Flow scene centers on floor-projected pipeline, arrow animates as spoken, increase label size to at least 36px with yellow highlight for OCR clarity. Replace scenes use split-screen swap device, badge #02-#03 pop, red X wipes old icon, new lock slides. Compare scene places side-by-side icons, badge #04 fades in. Terminal scene displays code window with highlighted line. Recap returns to vault, badge #05 slides, larger text 36px for OCR, call-to-action appears. Motion punchy, transition wipe, captions reveal, logo top-right.",
       "design": {
-        "layout": "cards",
+        "layout": "sticker",
         "background": "mesh",
-        "font_pair": "grotesk",
+        "font_pair": "archivo",
         "transition": "wipe",
-        "caption_style": "block",
-        "hue_family": "h0",
+        "caption_style": "reveal",
+        "hue_family": "h9",
         "mood": "light",
-        "motion": "medium",
+        "motion": "punchy",
         "palette": {
-          "bg": "#f9eceb",
-          "ink": "#250f0e",
-          "accent": "#096e71"
+          "bg": "#f8ebf9",
+          "ink": "#230e25",
+          "accent": "#107109"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "base_hue moved to 296 (away from recent colours)"
+        ]
       },
       "illustrations": {
         "made": 0,
@@ -1003,12 +1004,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-08T22:01:43Z"
+  "updated": "2026-12-09T10:51:37Z"
 }
