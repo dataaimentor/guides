@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 37,
+  "runs": 38,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-09T15:43:21Z",
+      "finished": "2026-12-09T15:43:31Z",
+      "seconds": 10.06,
+      "run_id": "48337410439",
+      "error": null,
+      "log": [
+        "Data Engineering: 31 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 31,
+        "next_lessons": [
+          "S3 eventual consistency causing duplicate processing",
+          "ACID vs BASE for analytics workloads",
+          "Dimensional model in Snowflake vs DynamoDB",
+          "Sub‑second dashboard latency requirement",
+          "Scaling joins across sharded PostgreSQL clusters"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-08T09:48:55Z",
-      "finished": "2026-12-08T09:48:55Z",
-      "seconds": 0.03,
-      "run_id": "48033179585",
-      "error": null,
-      "log": [
-        "Data Engineering: 27 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 27,
-        "next_lessons": [
-          "Why data format choice matters",
-          "Reading CSV vs JSON with Pandas",
-          "Migrating legacy CSV pipelines to JSON",
-          "Client needs schema validation for JSON payloads",
-          "Parquet vs Avro: compression and schema"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-09T15:30:56Z",
-    "finished": "2026-12-09T15:30:56Z",
-    "seconds": 0.03,
-    "run_id": "48337169255",
+    "started": "2026-12-09T15:43:21Z",
+    "finished": "2026-12-09T15:43:31Z",
+    "seconds": 10.06,
+    "run_id": "48337410439",
     "error": null,
     "log": [
-      "Data Engineering: 15 lessons waiting (target 14)"
+      "Data Engineering: 31 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 15,
+      "backlog": 31,
       "next_lessons": [
-        "Immutable storage for raw data",
-        "Listing Parquet files on HDFS vs S3",
-        "Low‑cost archival with occasional ad‑hoc queries",
-        "Billions of small files: HDFS vs S3",
-        "S3 eventual consistency causing duplicate processing"
+        "S3 eventual consistency causing duplicate processing",
+        "ACID vs BASE for analytics workloads",
+        "Dimensional model in Snowflake vs DynamoDB",
+        "Sub‑second dashboard latency requirement",
+        "Scaling joins across sharded PostgreSQL clusters"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-09T15:42:39Z"
+  "updated": "2026-12-09T15:51:55Z"
 }

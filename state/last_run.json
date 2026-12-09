@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48337169255",
-  "finished": "2026-12-09T15:42:39Z",
+  "run_id": "48337410439",
+  "finished": "2026-12-09T15:51:55Z",
   "approved": [],
   "failed": [
-    "Immutable storage for raw data",
-    "data-engineering--m01-t04-data-storage-basics--02",
-    "data-engineering--m01-t04-data-storage-basics--03",
-    "data-engineering--m01-t04-data-storage-basics--04"
+    "data-engineering--m01-t04-data-storage-basics--05",
+    "data-engineering--m01-t04-data-storage-basics--06",
+    "data-engineering--m01-t04-data-storage-basics--07",
+    "data-engineering--m01-t04-data-storage-basics--08"
   ],
-  "events": 13
+  "events": 8
 }
