@@ -35,7 +35,12 @@ ENDPOINTS = {
     "sambanova": ("https://api.sambanova.ai/v1/chat/completions", "SAMBANOVA_API_KEY"),
     "google": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
     "zai": ("https://api.z.ai/api/paas/v4/chat/completions", "ZAI_API_KEY"),
+    # OVHcloud AI Endpoints: free without a key (2 requests/min per model per IP). A key would be billed,
+    # so it is never sent unless OVH_AI_ENDPOINTS_ACCESS_TOKEN is set on purpose.
+    "ovh": ("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "OVH_AI_ENDPOINTS_ACCESS_TOKEN"),
 }
+KEYLESS = {"ovh"}
+ANON = "anonymous"
 # Model-list endpoints used by "auto" entries.
 MODEL_LISTS = {
     "groq": "https://api.groq.com/openai/v1/models",
@@ -44,6 +49,7 @@ MODEL_LISTS = {
     "sambanova": "https://api.sambanova.ai/v1/models",
     "google": "https://generativelanguage.googleapis.com/v1beta/openai/models",
     "cloudflare": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search?task=Text%20Generation&per_page=100",
+    "ovh": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
 }
 # Names that mark a model as not a general chat model (embeddings, safety filters, speech...).
 NOT_CHAT = ("embed", "rerank", "guard", "safeguard", "whisper", "tts", "orpheus", "reward", "retriev",
@@ -117,8 +123,7 @@ def _listed(provider: str) -> list[str]:
         if token and provider in MODEL_LISTS:
             url = MODEL_LISTS[provider].replace("{account}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
             try:
-                req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
-                                                           "User-Agent": "dataaimentor-agents"})
+                req = urllib.request.Request(url, headers={**_auth(token), "User-Agent": "dataaimentor-agents"})
                 with urllib.request.urlopen(req, timeout=30) as r:
                     data = json.loads(r.read().decode())
                 rows = data.get("data") or data.get("result") or []
@@ -165,7 +170,13 @@ def _token(provider: str) -> str | None:
     tok = os.environ.get(env)
     if not tok and provider == "github":
         tok = os.environ.get("GITHUB_TOKEN")
+    if not tok and provider in KEYLESS and os.environ.get("AGENT_KEYLESS", "1") != "0":
+        tok = ANON
     return tok
+
+
+def _auth(token: str) -> dict:
+    return {} if token == ANON else {"Authorization": f"Bearer {token}"}
 
 
 def parse_json(raw: str) -> dict:
@@ -181,7 +192,7 @@ def parse_json(raw: str) -> dict:
 
 
 def _post(url: str, token: str, body: dict, timeout: int = 180, extra: dict | None = None) -> dict:
-    headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json",
+    headers = {**_auth(token), "Content-Type": "application/json",
                "Accept": "application/json", "User-Agent": "dataaimentor-agents"}
     headers.update(extra or {})
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)

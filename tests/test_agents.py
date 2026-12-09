@@ -156,6 +156,28 @@ class ContractTests(unittest.TestCase):
                       0.5, json_mode=True)
         self.assertEqual(sent["messages"], [{"role": "user", "content": "S\n\nU"}])
 
+    def test_keyless_provider_sends_no_authorization(self):
+        seen = {}
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return b'{"choices": [{"message": {"content": "{}"}}]}'
+
+        def fake_urlopen(req, timeout=0):
+            seen.update({k.lower(): v for k, v in req.header_items()})
+            return Resp()
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("urllib.request.urlopen", fake_urlopen):
+            self.assertEqual(llm._token("ovh"), llm.ANON)
+            self.assertIsNone(llm._token("nvidia"))
+            llm._call("ovh", "gpt-oss-20b", [{"role": "user", "content": "x"}], 0.5, json_mode=True)
+        self.assertNotIn("authorization", seen)
+
     def test_every_provider_in_config_has_an_endpoint(self):
         for kind in ("text", "vision"):
             for e in store.config()["models"][kind]:

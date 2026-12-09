@@ -19,7 +19,7 @@
     "artifact_retention_days": 14
   },
   "models": {
-    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. model 'auto' adds every open chat model that provider lists at run time (up to 'max'). Quota is per account, not per model, except on Groq (per model): Cloudflare 10k neurons/day, OpenRouter ~50 req/day, NVIDIA ~40 req/min, Mistral, SambaNova, Google and Z.ai each have their own account cap. When a provider says its daily allowance is gone, the rest of the run skips it.",
+    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. model 'auto' adds every open chat model that provider lists at run time (up to 'max'). Quota is per account, not per model, except on Groq (per model): Cloudflare 10k neurons/day, OpenRouter ~50 req/day, NVIDIA ~40 req/min, Mistral, SambaNova, Google and Z.ai each have their own account cap. OVHcloud needs no key: 2 requests/min per model, so it sits near the end. When a provider says its daily allowance is gone, the rest of the run skips it.",
     "text": [
       {
         "provider": "groq",
@@ -206,6 +206,35 @@
         "provider": "cloudflare",
         "model": "auto",
         "max": 10
+      },
+      {
+        "provider": "ovh",
+        "model": "Qwen3.5-397B-A17B"
+      },
+      {
+        "provider": "ovh",
+        "model": "Meta-Llama-3_3-70B-Instruct"
+      },
+      {
+        "provider": "ovh",
+        "model": "Qwen3.6-27B"
+      },
+      {
+        "provider": "ovh",
+        "model": "Mistral-Small-3.2-24B-Instruct-2506"
+      },
+      {
+        "provider": "ovh",
+        "model": "gpt-oss-120b"
+      },
+      {
+        "provider": "ovh",
+        "model": "gpt-oss-20b"
+      },
+      {
+        "provider": "ovh",
+        "model": "auto",
+        "max": 8
       },
       {
         "provider": "github",
