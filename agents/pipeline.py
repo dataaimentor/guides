@@ -7,7 +7,12 @@ hook      Hook Specialist
 art       Art Director
 render    Video Producer
 qa        Video QA
-revise    QA feedback loop: rewrite / redesign / re-voice, re-render, re-check (bounded)
+revise    QA feedback loop, routed by what failed (bounded, and within the lesson's token budget):
+          text that did not fit  -> rewrite only those scenes (not the whole script)
+          contrast / OCR / logo  -> new design from the Art Director, same illustrations
+          audio                  -> next voice
+          length                 -> full script rewrite (the only case that needs one)
+          anything else          -> re-render only, no model calls
 finalize  package the approved reel + a small result file for the collect job
 """
 
@@ -22,7 +27,7 @@ from pathlib import Path
 
 from engine import design as D
 
-from . import art_director, hook_specialist, scriptwriter, store, topic_scout, video_producer, video_qa
+from . import art_director, budget, hook_specialist, scriptwriter, store, topic_scout, video_producer, video_qa
 from . import curriculum as C
 from .events import agent
 
@@ -64,6 +69,12 @@ def plan(count: int | None = None) -> list[str]:
         have = ready_count()
         want = count if count is not None else max(0, cfg["buffer"]["target_ready_reels"] - have)
         want = min(want, cfg["buffer"]["max_reels_per_produce_run"])
+        fit, left = budget.reels_that_fit(want)
+        sup.decide("token_budget", {"used_today": budget.used_today(), "left_today": left,
+                                    "per_lesson": budget.cfg()["max_tokens_per_lesson"], "reels_that_fit": fit})
+        if fit < want:
+            sup.log(f"token budget: {left} tokens left today, enough for {fit} of {want} reels")
+            want = fit
         keys = [k for k in ("GROQ_API_KEY", "NVIDIA_API_KEY", "CLOUDFLARE_API_TOKEN", "MISTRAL_API_KEY",
                             "SAMBANOVA_API_KEY", "GEMINI_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY",
                             "GITHUB_MODELS_TOKEN", "GITHUB_TOKEN", "HF_TOKEN") if os.environ.get(k)]
@@ -93,6 +104,7 @@ def plan(count: int | None = None) -> list[str]:
 
 
 def step_script(lesson_id: str, feedback: str = "") -> dict:
+    budget.scope(lesson_id)
     L = _load(lesson_id, "lesson")
     with agent("scriptwriter", L["lesson"]["title"]) as run:
         data = scriptwriter.write(L["lesson"], L["pos"], L["course_title"], run, feedback)
@@ -101,6 +113,7 @@ def step_script(lesson_id: str, feedback: str = "") -> dict:
 
 
 def step_hook(lesson_id: str) -> dict:
+    budget.scope(lesson_id)
     L, script = _load(lesson_id, "lesson"), _load(lesson_id, "script")
     with agent("hook_specialist", L["lesson"]["title"]) as run:
         hook = hook_specialist.write(L["lesson"], script, history("hook_history"), run)
@@ -108,15 +121,23 @@ def step_hook(lesson_id: str) -> dict:
     return hook
 
 
-def step_art(lesson_id: str, feedback: str = "") -> dict:
+def step_art(lesson_id: str, feedback: str = "", keep_images: bool = False) -> dict:
+    budget.scope(lesson_id)
     L, script, hook = _load(lesson_id, "lesson"), _load(lesson_id, "script"), _load(lesson_id, "hook")
     cfg = store.config()
+    old = (_load(lesson_id, "art") or {}).get("scene_files") if keep_images else None
     with agent("art_director", L["lesson"]["title"]) as run:
         art = art_director.direct(L["lesson"], [hook] + script["scenes"], L["lane"], history("design_history"),
                                   L["seed"], run, feedback, cfg["qa"]["min_contrast"],
                                   script.get("format", ""), script.get("device", ""),
                                   cfg.get("art", {}).get("max_images_per_reel", 6))
-        art["scene_files"] = illustrate(lesson_id, art, cfg, run)
+        if old and len(old) == len(art["scene_plan"]):
+            # redesign only: keep the illustrations already drawn instead of spending image quota again
+            art["scene_files"] = [f if (f and sp["art"] and Path(f).exists()) else None
+                                  for f, sp in zip(old, art["scene_plan"])]
+            run.log("kept the existing illustrations; only the design changed")
+        else:
+            art["scene_files"] = illustrate(lesson_id, art, cfg, run)
     _save(lesson_id, "art", art)
     return art
 
@@ -159,6 +180,7 @@ def step_render(lesson_id: str, use_tts: bool = True, voice: str | None = None) 
 
 
 def step_qa(lesson_id: str, use_asr: bool = True, use_vision: bool = True) -> dict:
+    budget.scope(lesson_id)
     L = _load(lesson_id, "lesson")
     with agent("video_qa", L["lesson"]["title"]) as run:
         rep = video_qa.review(_load(lesson_id, "render_meta"), _load(lesson_id, "plan"), store.config(),
@@ -167,22 +189,63 @@ def step_qa(lesson_id: str, use_asr: bool = True, use_vision: bool = True) -> di
     return rep
 
 
+# Layout findings that mean the words do not fit their box: only shorter text fixes them.
+FIT_KINDS = {"content_overflow", "text_clipped", "outside_safe_zone", "caption_overlaps_content", "font_too_small"}
+REDESIGN_CHECKS = {"ocr_readability", "logo", "vision_review"}
+REVOICE_CHECKS = {"loudness", "voice_matches_script", "scene_sync"}
+
+
+def route(rep: dict, hook_first: bool = True) -> dict:
+    """Turn a QA report into the cheapest set of fixes."""
+    failed = {c["check"]: c["detail"] for c in rep["checks"]
+              if not c["ok"] and not c["skipped"] and not c.get("advisory")}
+    notes: dict[int, list[str]] = {}
+    redesign = bool(failed.keys() & REDESIGN_CHECKS)
+    for item in failed.get("layout", []) if isinstance(failed.get("layout"), list) else []:
+        kind, scene = item.get("kind"), item.get("scene", -1)
+        if kind in FIT_KINDS:
+            idx = scene - 1 if hook_first else scene  # plan scene 0 is the hook / cover
+            if idx >= 0:
+                notes.setdefault(idx, []).append(f"{kind}: {item.get('text', '')}".strip(": "))
+        elif kind == "low_contrast":
+            redesign = True
+    return {"rewrite": "length" in failed, "patch": notes, "redesign": redesign,
+            "revoice": bool(failed.keys() & REVOICE_CHECKS), "failed": sorted(failed)}
+
+
 def step_revise(lesson_id: str, use_tts: bool = True, use_asr: bool = True, use_vision: bool = True) -> dict:
     cfg = store.config()
+    budget.scope(lesson_id)
     rep = _load(lesson_id, "qa")
     voices = cfg["models"]["tts"]["voices"]
-    voice = _load(lesson_id, "plan")["voice"]
+    plan_ = _load(lesson_id, "plan")
+    voice = plan_["voice"]
+    hook_first = bool(plan_["scenes"]) and plan_["scenes"][0]["type"] in ("cover", "hook")
     for attempt in range(cfg["qa"]["max_revisions"]):
         if rep["approved"]:
             break
-        cats, fb = set(rep["categories"]), rep["feedback"]
+        fix = route(rep, hook_first)
         with agent("supervisor", f"revision {attempt + 1}") as sup:
-            sup.log(f"QA rejected ({', '.join(sorted(cats))}); routing feedback")
-            sup.decide("revision", {"attempt": attempt + 1, "categories": sorted(cats)})
-        if cats & {"text", "script"}:
-            step_script(lesson_id, fb + " Shorten on-screen text where it overflowed.")
-            step_art(lesson_id, fb)
-        if "audio" in cats:
+            sup.decide("revision", {"attempt": attempt + 1, "failed": fix["failed"],
+                                    "plan": {k: (sorted(v) if k == "patch" else v) for k, v in fix.items() if k != "failed"},
+                                    "tokens_left": budget.left_for_lesson(lesson_id)})
+            sup.log(f"QA rejected ({', '.join(fix['failed'])}); "
+                    + ("full rewrite" if fix["rewrite"] else f"patch scenes {sorted(fix['patch'])}" if fix["patch"] else "no text change")
+                    + ("; redesign" if fix["redesign"] else "") + ("; new voice" if fix["revoice"] else ""))
+        try:
+            if fix["rewrite"]:
+                step_script(lesson_id, rep["feedback"] + " Shorten on-screen text where it overflowed.")
+            elif fix["patch"]:
+                L, script = _load(lesson_id, "lesson"), _load(lesson_id, "script")
+                with agent("scriptwriter", L["lesson"]["title"]) as run:
+                    _save(lesson_id, "script", scriptwriter.patch(L["lesson"], script, fix["patch"], run))
+            if fix["redesign"]:
+                step_art(lesson_id, rep["feedback"], keep_images=True)
+        except Exception as exc:  # noqa: BLE001 - a failed fix (incl. BudgetExceeded) ends the loop, not the job
+            with agent("supervisor", f"revision {attempt + 1} stopped") as sup:
+                sup.log(f"stopping revisions: {type(exc).__name__}: {str(exc)[:240]}")
+            break
+        if fix["revoice"]:
             voice = voices[(voices.index(voice) + 1) % len(voices)] if voice in voices else voices[0]
         step_render(lesson_id, use_tts, voice)
         rep = step_qa(lesson_id, use_asr, use_vision)

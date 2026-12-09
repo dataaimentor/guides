@@ -92,6 +92,9 @@ def _stage(stage: str, lesson_id: str) -> Path:
     return store.STATE / stage / f"{lesson_id}.json"
 
 
+INFRA_PARK = 8  # runs that crashed before QA (quota, runner) before a lesson is parked
+
+
 def stage_of(lesson_id: str) -> str:
     if _stage("posted", lesson_id).exists():
         return "posted"
@@ -103,7 +106,7 @@ def stage_of(lesson_id: str) -> str:
         at = datetime.strptime(c["at"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if store.now() - at < CLAIM_TTL:
             return "in_production"
-        if c.get("failures", 0) >= 3:
+        if c.get("failures", 0) >= 3 or c.get("infra_failures", 0) >= INFRA_PARK:
             return "parked"
     return "planned"
 
@@ -154,17 +157,36 @@ def claim(lesson_id: str) -> None:
     p = _stage("claims", lesson_id)
     old = store.read_json(p, {"failures": 0})
     store.write_json(p, {"lesson_id": lesson_id, "run_id": store.run_id(), "at": store.stamp(),
-                         "failures": old.get("failures", 0)})
+                         "failures": old.get("failures", 0), "infra_failures": old.get("infra_failures", 0)})
 
 
-def release_claim(lesson_id: str, failed: bool) -> None:
+def release_claim(lesson_id: str, failed: bool, infra: bool = False) -> None:
+    """Return a lesson to the backlog. A reel QA rejected counts toward parking after 3;
+    a run that never produced a reel (model quota out, runner error) is not the lesson's
+    fault and only parks it after INFRA_PARK such runs."""
     p = _stage("claims", lesson_id)
     if not p.exists():
         return
     c = store.read_json(p)
-    if failed:
+    if failed and infra:
+        c["infra_failures"] = c.get("infra_failures", 0) + 1
+        c["at"] = "2000-01-01T00:00:00Z"
+        store.write_json(p, c)
+    elif failed:
         c["failures"] = c.get("failures", 0) + 1
         c["at"] = "2000-01-01T00:00:00Z"  # expire now so it can be retried
         store.write_json(p, c)
     else:
         p.unlink()
+
+
+def unpark() -> int:
+    """Reset the failure counts of parked lessons so they go back into the queue."""
+    n = 0
+    for p in sorted((store.STATE / "claims").glob("*.json")):
+        c = store.read_json(p)
+        if stage_of(c.get("lesson_id", p.stem)) == "parked":
+            c["failures"], c["infra_failures"] = 0, 0
+            store.write_json(p, c)
+            n += 1
+    return n

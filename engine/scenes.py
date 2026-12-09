@@ -101,10 +101,16 @@ def check_scene(sc: dict, where: str) -> None:
             raise ValueError(f"{where}.highlight: line numbers within the snippet")
 
 
+# Content fields that steer the renderer but are never drawn as text.
+HIDDEN = {"style", "answer", "highlight"}
+
+
 def on_screen_text(sc: dict) -> list[str]:
     c = sc["content"]
     out = []
-    for v in c.values():
+    for k, v in c.items():
+        if k in HIDDEN:
+            continue
         if isinstance(v, str):
             out.append(v)
         elif isinstance(v, list):

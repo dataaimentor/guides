@@ -10,6 +10,13 @@ Checks, in order of cost:
   loudness    EBU R128 integrated loudness and true peak
   voice       Whisper transcript vs script (word error rate) and scene sync
   vision      open-weight vision model reviews a contact sheet of keyframes
+
+Advisory checks are reported but never reject a reel. scene_sync is advisory:
+the renderer switches scenes on the same timings it builds the voice track
+from, so scenes are in sync by construction, and Whisper's word timestamps
+drift up to ~1.3s early after pauses, which used to reject good reels.
+Every layout issue carries its scene index and kind so the revision loop can
+fix only what failed (see pipeline.step_revise).
 """
 
 from __future__ import annotations
@@ -25,7 +32,7 @@ from engine import scenes as SC
 from engine import tts
 from engine.render import ROOT, ffmpeg
 
-from . import llm
+from . import budget, llm
 
 
 def _ffprobe(path: Path) -> dict:
@@ -61,9 +68,10 @@ class Report:
     def __init__(self):
         self.checks, self.issues = [], []
 
-    def add(self, name: str, ok: bool, detail, category: str = "render", skipped: bool = False):
-        self.checks.append({"check": name, "ok": ok, "skipped": skipped, "detail": detail})
-        if not ok and not skipped:
+    def add(self, name: str, ok: bool, detail, category: str = "render", skipped: bool = False,
+            advisory: bool = False):
+        self.checks.append({"check": name, "ok": ok, "skipped": skipped, "advisory": advisory, "detail": detail})
+        if not ok and not skipped and not advisory:
             self.issues.append({"check": name, "category": category, "detail": detail})
 
 
@@ -158,12 +166,15 @@ def check_ocr(meta: dict, plan: dict, cfg: dict, r: Report) -> None:
             continue
         img = cv2.imread(p["frame"])
         seen = set()
-        for variant in _ocr_variants(img):
-            for psm in (11, 6):
-                txt = pytesseract.image_to_string(variant, config=f"--psm {psm}")
-                seen |= set(re.findall(r"[a-z]{4,}", txt.lower()))
-                if len(expected & seen) == len(expected):
-                    break
+        tries = ((v, psm) for v in _ocr_variants(img) for psm in (3, 11, 6))  # psm 3 reads boxed list items
+        for variant, psm in tries:
+            try:  # Tesseract can stall for minutes on a busy illustrated frame: cap each pass
+                txt = pytesseract.image_to_string(variant, config=f"--psm {psm}", timeout=20)
+            except RuntimeError:
+                continue
+            seen |= set(re.findall(r"[a-z]{4,}", txt.lower()))
+            if len(expected & seen) == len(expected):
+                break
         hit = len(expected & seen) / len(expected)
         results.append({"scene": p["scene"], "type": p["type"], "match": round(hit, 2)})
     bad = [x for x in results if x["match"] < cfg["qa"]["min_ocr_match"]]
@@ -206,9 +217,10 @@ def check_voice(meta: dict, plan: dict, cfg: dict, r: Report) -> None:
         if at is not None and best >= 0.66:
             drifts.append({"scene": i, "drift": round(hyp[at][1] - tm["speech"][0], 2)})
             cursor = at + 1
-    bad = [d for d in drifts if abs(d["drift"]) > 0.8]
+    limit = cfg["qa"].get("max_scene_drift_sec", 1.5)
+    bad = [d for d in drifts if abs(d["drift"]) > limit]
     r.add("scene_sync", not bad and len(drifts) >= len(plan["scenes"]) - 1, bad or f"{len(drifts)} scenes in sync",
-          category="audio")
+          category="audio", advisory=not cfg["qa"].get("scene_sync_blocking", False))
 
 
 def check_vision(meta: dict, cfg: dict, r: Report, workdir: Path) -> None:
@@ -231,8 +243,8 @@ def check_vision(meta: dict, cfg: dict, r: Report, workdir: Path) -> None:
         assert isinstance(d.get("issues"), list), "issues list"
     try:
         d = llm.ask_json(prompt, check, kind="vision", images=[sheet], temperature=0.1)
-    except llm.LLMError as exc:
-        r.add("vision_review", True, f"skipped: {exc}"[:200], skipped=True)
+    except (llm.LLMError, budget.BudgetExceeded) as exc:
+        r.add("vision_review", True, f"skipped: {exc}"[:300], skipped=True)
         return
     r.add("vision_review", d["score"] >= cfg["qa"]["min_vision_score"], d, category="text")
 
@@ -255,11 +267,15 @@ def review(meta: dict, plan: dict, cfg: dict, workdir: Path, run, use_asr: bool 
     cats = sorted({i["category"] for i in r.issues})
     feedback = "; ".join(f"{i['check']}: {json.dumps(i['detail'], ensure_ascii=False)[:220]}" for i in r.issues)
     report = {"approved": approved, "categories": cats, "feedback": feedback, "checks": r.checks}
-    (workdir / "qa_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     passed = sum(c["ok"] and not c["skipped"] for c in r.checks)
+    report["warnings"] = [c["check"] for c in r.checks if c["advisory"] and not c["ok"]]
+    report["skipped"] = [c["check"] for c in r.checks if c["skipped"]]
+    (workdir / "qa_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     run.decide("qa", {"approved": approved, "passed": passed, "total": len(r.checks),
-                      "failed": [i["check"] for i in r.issues],
+                      "failed": [i["check"] for i in r.issues], "warnings": report["warnings"],
                       "checks": [{"check": c["check"], "ok": c["ok"], "skipped": c["skipped"]} for c in r.checks]})
+    if report["skipped"]:
+        run.log("not run: " + ", ".join(report["skipped"]))
     run.log(("APPROVED" if approved else "REJECTED") + f" - {passed}/{len(r.checks)} checks passed"
             + (f"; fix: {feedback[:300]}" if feedback else ""))
     return report

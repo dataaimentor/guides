@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     cu = sub.add_parser("curriculum")
     cu.add_argument("--min", type=int)
     sub.add_parser("record-events")
+    sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     a = ap.parse_args(argv)
 
     from . import llm
@@ -84,6 +85,9 @@ def main(argv=None) -> int:
             supervisor.audit()
     elif a.cmd == "record-events":
         supervisor.record_events()
+    elif a.cmd == "unpark":
+        from . import curriculum
+        print(f"unparked {curriculum.unpark()} lessons")
     return 0
 
 

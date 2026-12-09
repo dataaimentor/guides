@@ -7,7 +7,7 @@ import glob
 from datetime import timedelta
 
 from . import curriculum as C
-from . import store
+from . import budget, store
 from .events import REGISTRY, agent, read_events
 
 KEEP = 12
@@ -41,6 +41,9 @@ def record_events(pattern: str = "") -> int:
     records = [r for f in files for r in read_events(f)]
     if records:
         _merge_agent_files(records)
+        tokens, requests = budget.tokens_in_events(records)
+        if requests:
+            budget.record_day(tokens, requests)  # feeds tomorrow's plan: see budget.reels_that_fit
     return len(records)
 
 
@@ -64,7 +67,8 @@ def collect(claimed: list[str], results_glob: str, events_glob: str) -> dict:
                 C.release_claim(lid, failed=False)
                 made.append(r["title"])
             else:
-                C.release_claim(lid, failed=True)
+                # no result file: the job died before QA (model quota, runner) - not the lesson's fault
+                C.release_claim(lid, failed=True, infra=r is None)
                 failed.append(r["title"] if r else lid)
         store.write_json(store.STATE / "design_history.json", dh[-60:])
         store.write_json(store.STATE / "hook_history.json", hh[-80:])

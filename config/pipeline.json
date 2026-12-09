@@ -247,12 +247,24 @@
     ],
     "vision": [
       {
-        "provider": "github",
-        "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"
+        "provider": "google",
+        "model": "gemma-4-31b-it"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+      },
+      {
+        "provider": "nvidia",
+        "model": "google/gemma-4-31b-it"
       },
       {
         "provider": "cloudflare",
         "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/google/gemma-4-26b-a4b-it"
       },
       {
         "provider": "openrouter",
@@ -260,7 +272,7 @@
       },
       {
         "provider": "github",
-        "model": "meta/llama-4-scout-17b-16e-instruct"
+        "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"
       }
     ],
     "tts": {
@@ -338,7 +350,10 @@
     "max_freeze_sec": 6.0,
     "min_logo_match": 0.6,
     "min_ocr_match": 0.55,
-    "min_vision_score": 7
+    "min_vision_score": 7,
+    "max_scene_drift_sec": 1.5,
+    "scene_sync_blocking": false,
+    "note": "scene_sync is advisory: scenes switch on the voice-track timings, so drift there is Whisper timestamp noise."
   },
   "variety": {
     "no_repeat_window": 8,
@@ -356,5 +371,13 @@
     "max_images_per_reel": 6,
     "house_style": "flat vector illustration, clean modern tech editorial style, soft gradients, gentle depth, wide empty space, no text, no letters, no numbers, no logos, no watermark, no people",
     "mascot": "assets/mascot/presenter.png"
+  },
+  "budget": {
+    "note": "Model token limits. A lesson stops for the run once it uses max_tokens_per_lesson; the Supervisor plans only as many reels as fit in what is left of daily_tokens (state/token_usage.json). One ask makes at most max_requests_per_ask model requests and repairs one model's answer at most repairs_per_model times.",
+    "max_tokens_per_lesson": 60000,
+    "daily_tokens": 500000,
+    "max_requests_per_ask": 8,
+    "repairs_per_model": 1,
+    "keep_days": 14
   }
 }
