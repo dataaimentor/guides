@@ -1,0 +1,336 @@
+{
+  "topic_id": "m01-t05-relational-vs-nosql-fundamentals",
+  "title": "Relational vs NoSQL Fundamentals",
+  "module_id": "m01",
+  "created": "2026-12-09T15:43:31Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "Data Model & Schema Flexibility",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--01",
+          "title": "Fixed Schema vs Schema‑less",
+          "kind": "concept",
+          "angle": "Why schema choice impacts agility and data quality",
+          "key_points": [
+            "Relational tables enforce column types at write time",
+            "NoSQL documents allow arbitrary fields per record",
+            "Schema enforcement shifts validation responsibility",
+            "Schema changes in RDBMS need migrations",
+            "Schema‑less can lead to hidden data drift"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--02",
+          "title": "Create Table vs Create Collection",
+          "kind": "code_walkthrough",
+          "angle": "Seeing the syntax reveals structural differences",
+          "key_points": [
+            "SQL requires explicit column definitions",
+            "MongoDB accepts any fields",
+            "Primary key is implicit _id in Mongo",
+            "Data types are loosely enforced in Mongo",
+            "DDL vs dynamic schema"
+          ],
+          "code_hint": "SQL: CREATE TABLE users(id SERIAL PRIMARY KEY, name TEXT, email TEXT UNIQUE);\nMongoDB (JS): db.users.insertOne({name: \"Alice\", email: \"a@example.com\"});",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--03",
+          "title": "Rapid Feature Iteration for a Startup",
+          "kind": "client_scenario",
+          "angle": "Clients often prioritize speed over strict schema",
+          "key_points": [
+            "Identify domains with high change frequency",
+            "Use NoSQL for write‑heavy, schema‑fluid data",
+            "Retain RDBMS for transactional integrity",
+            "Plan data pipelines to sync critical fields",
+            "Document trade‑offs to stakeholders"
+          ],
+          "code_hint": null,
+          "scenario": "A fintech startup wants to add new event types weekly; a senior engineer recommends a document store for the event log while keeping relational for billing."
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--04",
+          "title": "Evolving Schema with Zero Downtime",
+          "kind": "complex_problem",
+          "angle": "How to add columns without breaking live services",
+          "key_points": [
+            "Add nullable column first",
+            "Backfill data in background jobs",
+            "Update application to read new column optionally",
+            "Drop old column after verification",
+            "Use feature flags to control rollout"
+          ],
+          "code_hint": null,
+          "scenario": "How to add columns without breaking live services"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Query Patterns & Consistency Guarantees",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--05",
+          "title": "ACID vs BASE",
+          "kind": "concept",
+          "angle": "Understanding consistency models guides store selection",
+          "key_points": [
+            "ACID guarantees atomicity, consistency, isolation, durability",
+            "BASE embraces Basically Available, Soft state, Eventual consistency",
+            "RDBMS default to ACID, NoSQL often BASE",
+            "Choose ACID for financial transactions",
+            "BASE suits large‑scale, low‑latency reads"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--06",
+          "title": "SQL Joins vs Embedded Documents",
+          "kind": "real_project",
+          "angle": "Design choice impacts query complexity and performance",
+          "key_points": [
+            "Relational joins enable normalized data",
+            "Embedding denormalizes to avoid joins",
+            "Read‑heavy access patterns favor embedding",
+            "Write‑heavy updates may suffer with deep nesting",
+            "Hybrid approach: reference IDs with occasional joins"
+          ],
+          "code_hint": "minimal example showing: Relational joins enable normalized data",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--07",
+          "title": "Strong Consistency Across Shards",
+          "kind": "complex_problem",
+          "angle": "Ensuring linearizable reads in a distributed NoSQL cluster",
+          "key_points": [
+            "Use quorum reads/writes (e.g., Cassandra QUORUM)",
+            "Leverage leader‑based replication (e.g., MongoDB primary)",
+            "Trade latency for consistency",
+            "Design idempotent writes to tolerate retries",
+            "Monitor write latency spikes"
+          ],
+          "code_hint": null,
+          "scenario": "Ensuring linearizable reads in a distributed NoSQL cluster"
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--08",
+          "title": "Stale Reads Causing Billing Errors",
+          "kind": "adhoc_incident",
+          "angle": "A production bug illustrates eventual consistency pitfalls",
+          "key_points": [
+            "Symptom: duplicate invoices",
+            "Root cause: read from secondary replica before write propagated",
+            "Fix: route critical reads to primary, add read‑after‑write check",
+            "Prevention: implement write‑through cache and monitor replication lag"
+          ],
+          "code_hint": null,
+          "scenario": "Customers reported double charges; investigation revealed read after write lag in a replicated NoSQL cache."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Performance & Scalability Characteristics",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--09",
+          "title": "OLTP vs OLAP Workloads",
+          "kind": "concept",
+          "angle": "Workload type dictates storage engine choice",
+          "key_points": [
+            "OLTP requires fast row‑level inserts/updates",
+            "OLAP favors columnar storage for scans",
+            "RDBMS excel at OLTP, columnar DBs for analytics",
+            "Some NoSQL (e.g., Cassandra) target wide‑row OLTP",
+            "Hybrid pipelines move data from OLTP to OLAP"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--10",
+          "title": "Index Design: B‑Tree vs Compound Index",
+          "kind": "code_walkthrough",
+          "angle": "Index syntax shows performance tuning levers",
+          "key_points": [
+            "B‑Tree indexes support range queries",
+            "Compound indexes order matters",
+            "Covering indexes reduce fetches",
+            "Index maintenance adds write overhead",
+            "Choose index based on query patterns"
+          ],
+          "code_hint": "PostgreSQL: CREATE INDEX idx_user_email ON users(email);\nMongoDB: db.users.createIndex({email: 1, status: 1});",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--11",
+          "title": "Scaling Reads: Replicas vs Sharding",
+          "kind": "real_project",
+          "angle": "Different scaling techniques suit different data sizes",
+          "key_points": [
+            "Read replicas duplicate data for horizontal read scaling",
+            "Sharding partitions data across nodes for write scalability",
+            "Replicas keep strong consistency with primary",
+            "Sharding introduces cross‑shard joins complexity",
+            "Hybrid: shard then add replicas per shard"
+          ],
+          "code_hint": "minimal example showing: Read replicas duplicate data for horizontal read scaling",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--12",
+          "title": "Budget‑Constrained High‑Write Workload",
+          "kind": "client_scenario",
+          "angle": "Clients need cost‑effective scaling",
+          "key_points": [
+            "Prioritize write throughput over strong consistency",
+            "Leverage cheap commodity hardware",
+            "Use compression to reduce storage cost",
+            "Monitor hot partitions",
+            "Plan for eventual consistency in analytics"
+          ],
+          "code_hint": null,
+          "scenario": "A gaming company needs to log millions of events per second on a tight budget; senior engineer picks a write‑optimized NoSQL (Cassandra) and uses spot instances."
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Operational Complexity & Ecosystem",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--13",
+          "title": "Managed Services vs Self‑Hosted",
+          "kind": "concept",
+          "angle": "Ops overhead influences store adoption",
+          "key_points": [
+            "Managed DBaaS offloads patching, backups",
+            "Self‑hosted offers full control and cost tuning",
+            "Compliance may require on‑prem",
+            "Latency considerations for VPC placement",
+            "Vendor lock‑in risk"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--14",
+          "title": "Backup & Restore: RDBMS vs NoSQL",
+          "kind": "real_project",
+          "angle": "Recovery strategies differ by store",
+          "key_points": [
+            "RDBMS use point‑in‑time recovery via WAL",
+            "NoSQL often rely on snapshot + incremental logs",
+            "Restore time varies with data size",
+            "Test restores regularly",
+            "Automate backups with retention policies"
+          ],
+          "code_hint": "minimal example showing: RDBMS use point‑in‑time recovery via WAL",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--15",
+          "title": "Disk Exhaustion from Unbounded Collections",
+          "kind": "adhoc_incident",
+          "angle": "A real incident shows importance of quota enforcement",
+          "key_points": [
+            "Symptom: node OOM and pod restarts",
+            "Root cause: lack of collection size limits",
+            "Fix: enforce max document size and TTL indexes",
+            "Prevention: monitor storage metrics, set alerts, quota per tenant"
+          ],
+          "code_hint": null,
+          "scenario": "A logging service let users create free‑form collections; one tenant filled disks causing node crash."
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--16",
+          "title": "Cross‑Store Queries in a Data Mesh",
+          "kind": "complex_problem",
+          "angle": "Combining relational and NoSQL data in a single query",
+          "key_points": [
+            "Use federation engines (Presto, Trino)",
+            "Map schema to unified view",
+            "Handle type mismatches with casting",
+            "Performance hit due to data movement",
+            "Cache frequent joins in a materialized view"
+          ],
+          "code_hint": null,
+          "scenario": "Combining relational and NoSQL data in a single query"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Decision Framework",
+      "lessons": [
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--17",
+          "title": "Decision Matrix Checklist",
+          "kind": "concept",
+          "angle": "A systematic checklist avoids ad‑hoc choices",
+          "key_points": [
+            "Assess data volume, velocity, variety",
+            "Define consistency needs",
+            "Estimate query complexity",
+            "Consider operational skill set",
+            "Map cost vs performance"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--18",
+          "title": "Migrating Legacy ERP to Hybrid Platform",
+          "kind": "client_scenario",
+          "angle": "Legacy systems often need both stores",
+          "key_points": [
+            "Identify transactional vs analytical domains",
+            "Choose store per domain",
+            "Implement Change Data Capture for sync",
+            "Plan data validation pipeline",
+            "Stakeholder communication for cutover"
+          ],
+          "code_hint": null,
+          "scenario": "A manufacturing firm runs an old ERP on Oracle; senior engineer proposes keeping core financial tables relational, moving IoT sensor data to a time‑series NoSQL, and syncing via CDC."
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--19",
+          "title": "Building a Data Lakehouse with Dual Stores",
+          "kind": "real_project",
+          "angle": "Integrating relational and NoSQL into a lakehouse architecture",
+          "key_points": [
+            "Ingest raw events into object storage",
+            "Use Delta Lake for structured tables",
+            "Expose NoSQL data via external tables",
+            "Query with Spark SQL across both",
+            "Maintain lineage and governance"
+          ],
+          "code_hint": "minimal example showing: Ingest raw events into object storage",
+          "scenario": null
+        },
+        {
+          "id": "data-engineering--m01-t05-relational-vs-nosql-fundamentals--20",
+          "title": "Ensuring Consistency Across Dual Writes",
+          "kind": "complex_problem",
+          "angle": "Dual writes can cause out‑of‑sync records",
+          "key_points": [
+            "Prefer outbox pattern to write to a message queue",
+            "Transactional outbox ensures atomicity",
+            "Consumers update NoSQL asynchronously",
+            "Implement idempotent upserts",
+            "Monitor lag and reconcile drift periodically"
+          ],
+          "code_hint": null,
+          "scenario": "Dual writes can cause out‑of‑sync records"
+        }
+      ]
+    }
+  ]
+}
