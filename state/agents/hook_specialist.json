@@ -1,8 +1,134 @@
 {
   "agent": "hook_specialist",
-  "runs": 33,
+  "runs": 37,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Sub‑second dashboard latency requirement",
+      "status": "ok",
+      "started": "2026-12-09T22:29:44Z",
+      "finished": "2026-12-09T22:29:50Z",
+      "seconds": 6.2,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "picked [story] We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred. | cover versus: Row store vs ==Columnar== (score 9.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Row store vs ==Columnar==",
+          "sticker": "5s → 200ms",
+          "a": "Row Store",
+          "b": "Columnar"
+        },
+        "hook": {
+          "spoken": "We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred.",
+          "pattern": "story",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-09T22:03:59Z",
+      "finished": "2026-12-09T22:11:09Z",
+      "seconds": 429.56,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "picked [before_after] Before: fragile joins across three tables. After: a star schema built for those joins. | cover versus: Flat rows or ==star schema==? (score 9.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Flat rows or ==star schema==?",
+          "sticker": "Two modelling approaches",
+          "a": "Before",
+          "b": "After"
+        },
+        "hook": {
+          "spoken": "Before: fragile joins across three tables. After: a star schema built for those joins.",
+          "pattern": "before_after",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 8
+        }
+      },
+      "models": [
+        "nvidia:minimaxai/minimax-m3.1-flash"
+      ],
+      "model_failures": 4
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-09T21:51:11Z",
+      "finished": "2026-12-09T21:51:18Z",
+      "seconds": 6.46,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "picked [story] A single retry of the ingestion job doubled our revenue dashboard numbers overnight. | cover warning: A retry ==doubled== our revenue dashboard (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "warning",
+          "title": "A retry ==doubled== our revenue dashboard",
+          "sticker": "One‑line incident"
+        },
+        "hook": {
+          "spoken": "A single retry of the ingestion job doubled our revenue dashboard numbers overnight.",
+          "pattern": "story",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-09T21:47:44Z",
+      "finished": "2026-12-09T21:47:53Z",
+      "seconds": 8.86,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: ACID is always safest for analytics; reality: it hurts availability. | cover versus: Myth: ACID vs BASE – which is *safer*? (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Myth: ACID vs BASE – which is *safer*?",
+          "sticker": "Match model to SLA",
+          "a": "ACID",
+          "b": "BASE"
+        },
+        "hook": {
+          "spoken": "Myth: ACID is always safest for analytics; reality: it hurts availability.",
+          "pattern": "myth",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -214,147 +340,42 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-08T21:29:27Z",
-      "finished": "2026-12-08T21:29:48Z",
-      "seconds": 21.11,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "picked [number] Parquet can read only needed columns, giving up to ten‑times speed over row scans. | cover number: Parquet reads are ==10×== faster than CSV (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Parquet reads are ==10×== faster than CSV",
-          "sticker": "Speed matters",
-          "big": "10×"
-        },
-        "hook": {
-          "spoken": "Parquet can read only needed columns, giving up to ten‑times speed over row scans.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Decision matrix for storage vs transfer",
-      "status": "ok",
-      "started": "2026-12-08T15:54:45Z",
-      "finished": "2026-12-08T15:55:12Z",
-      "seconds": 26.44,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "picked [before_after] Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half. | cover warning: gzip CSV → Parquet auto‑compress ==halves== load (score 8.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "gzip CSV → Parquet auto‑compress ==halves== load",
-          "sticker": "Simple upgrade"
-        },
-        "hook": {
-          "spoken": "Switching from manual gzip of CSV to Parquet auto‑compression cuts load time in half.",
-          "pattern": "before_after",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "failed",
-      "started": "2026-12-08T14:59:43Z",
-      "finished": "2026-12-08T15:00:54Z",
-      "seconds": 71.32,
-      "run_id": "48087037380",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 5829, Requested 6431. Please try again in 31.95s. Need more tokens? Upgrade to Dev Tier today at https://cons | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-08T14:56:11Z",
-      "finished": "2026-12-08T14:56:43Z",
-      "seconds": 32.61,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: Avro Hadoop – Fact: ==streaming== works. | cover versus: Myth: Avro Hadoop – Fact: ==streaming== works (score 7.0, similarity 0.07)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Myth: Avro Hadoop – Fact: ==streaming== works",
-          "sticker": "Common myth",
-          "a": "Avro Hadoop",
-          "b": "Avro Streaming"
-        },
-        "hook": {
-          "spoken": "Myth: Avro Hadoop – Fact: ==streaming== works.",
-          "pattern": "myth",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "Sub‑second dashboard latency requirement",
     "status": "ok",
-    "started": "2026-12-09T15:34:19Z",
-    "finished": "2026-12-09T15:35:18Z",
-    "seconds": 59.51,
-    "run_id": "48337169255",
+    "started": "2026-12-09T22:29:44Z",
+    "finished": "2026-12-09T22:29:50Z",
+    "seconds": 6.2,
+    "run_id": "48412484600",
     "error": null,
     "log": [
-      "picked [number] Appending to immutable storage adds only 0.02 ¢ per GB per month. | cover number: Immutable storage costs ==0.02¢/GB/mo== (score 9.0, similarity 0.00)"
+      "picked [story] We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred. | cover versus: Row store vs ==Columnar== (score 9.0, similarity 0.04)"
     ],
     "decisions": {
       "cover": {
-        "style": "number",
-        "title": "Immutable storage costs ==0.02¢/GB/mo==",
-        "sticker": "Cheap append",
-        "big": "0.02¢"
+        "style": "versus",
+        "title": "Row store vs ==Columnar==",
+        "sticker": "5s → 200ms",
+        "a": "Row Store",
+        "b": "Columnar"
       },
       "hook": {
-        "spoken": "Appending to immutable storage adds only 0.02 ¢ per GB per month.",
-        "pattern": "number",
+        "spoken": "We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred.",
+        "pattern": "story",
         "score": 9.0,
         "adjusted": 9.0,
-        "candidates": 4
+        "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
     "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-09T15:42:39Z"
+  "updated": "2026-12-09T22:33:16Z"
 }

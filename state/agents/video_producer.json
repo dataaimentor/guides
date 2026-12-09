@@ -1,8 +1,310 @@
 {
   "agent": "video_producer",
-  "runs": 43,
+  "runs": 53,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Sub‑second dashboard latency requirement",
+      "status": "ok",
+      "started": "2026-12-09T22:30:34Z",
+      "finished": "2026-12-09T22:32:05Z",
+      "seconds": 90.45,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 57.15s, 1372 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 57.15,
+          "frames": 1372,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.92,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-09T22:28:26Z",
+      "finished": "2026-12-09T22:30:13Z",
+      "seconds": 107.43,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 65.99s, 1584 frames, voice af_heart, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 65.99,
+          "frames": 1584,
+          "voice": "af_heart",
+          "text_scale": [
+            0.92,
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            0.92,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-09T22:21:26Z",
+      "finished": "2026-12-09T22:23:24Z",
+      "seconds": 117.71,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 71.83s, 1724 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 71.83,
+          "frames": 1724,
+          "voice": "am_michael",
+          "text_scale": [
+            0.92,
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            0.92,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-09T22:12:20Z",
+      "finished": "2026-12-09T22:13:30Z",
+      "seconds": 70.4,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 59.28s, 1423 frames, voice af_heart, text scale 0.84-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 59.28,
+          "frames": 1423,
+          "voice": "af_heart",
+          "text_scale": [
+            0.84,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-09T22:11:48Z",
+      "finished": "2026-12-09T22:13:21Z",
+      "seconds": 92.71,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 55.81s, 1339 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.81,
+          "frames": 1339,
+          "voice": "am_michael",
+          "text_scale": [
+            0.92,
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-09T22:02:13Z",
+      "finished": "2026-12-09T22:03:12Z",
+      "seconds": 58.46,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 52.56s, 1262 frames, voice am_michael, text scale 0.84-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 52.56,
+          "frames": 1262,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-09T21:58:31Z",
+      "finished": "2026-12-09T21:59:35Z",
+      "seconds": 63.58,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 57.15s, 1372 frames, voice af_heart, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 57.15,
+          "frames": 1372,
+          "voice": "af_heart",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-09T21:54:30Z",
+      "finished": "2026-12-09T21:55:44Z",
+      "seconds": 73.96,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 61.91s, 1486 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.91,
+          "frames": 1486,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-09T21:51:57Z",
+      "finished": "2026-12-09T21:53:03Z",
+      "seconds": 65.95,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 49.45s, 1187 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.45,
+          "frames": 1187,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.92,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-09T21:49:15Z",
+      "finished": "2026-12-09T21:50:41Z",
+      "seconds": 86.66,
+      "run_id": "48412484600",
+      "error": null,
+      "log": [
+        "rendered 56.79s, 1363 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 56.79,
+          "frames": 1363,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            1,
+            0.48,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -62,332 +364,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-09T10:55:07Z",
-      "finished": "2026-12-09T10:56:22Z",
-      "seconds": 74.91,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "rendered 49.49s, 1188 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.49,
-          "frames": 1188,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:48:58Z",
-      "finished": "2026-12-09T10:50:01Z",
-      "seconds": 63.42,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "rendered 50.26s, 1206 frames, voice af_heart, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.26,
-          "frames": 1206,
-          "voice": "af_heart",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:45:54Z",
-      "finished": "2026-12-09T10:47:05Z",
-      "seconds": 70.65,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "rendered 60.24s, 1446 frames, voice af_heart, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 60.24,
-          "frames": 1446,
-          "voice": "af_heart",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:40:06Z",
-      "finished": "2026-12-09T10:41:08Z",
-      "seconds": 62.43,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "rendered 46.8s, 1123 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 46.8,
-          "frames": 1123,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-08T21:29:53Z",
-      "finished": "2026-12-08T21:31:10Z",
-      "seconds": 77.16,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "rendered 61.53s, 1477 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.53,
-          "frames": 1477,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-08T21:32:05Z",
-      "finished": "2026-12-08T21:33:14Z",
-      "seconds": 69.26,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "rendered 56.87s, 1365 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 56.87,
-          "frames": 1365,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-08T21:29:53Z",
-      "finished": "2026-12-08T21:31:10Z",
-      "seconds": 77.16,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "rendered 61.53s, 1477 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.53,
-          "frames": 1477,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Decision matrix for storage vs transfer",
-      "status": "ok",
-      "started": "2026-12-08T15:55:18Z",
-      "finished": "2026-12-08T15:56:17Z",
-      "seconds": 59.15,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "rendered 49.02s, 1177 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.02,
-          "frames": 1177,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-08T14:56:46Z",
-      "finished": "2026-12-08T14:57:49Z",
-      "seconds": 63.0,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "rendered 47.1s, 1130 frames, voice am_michael, text scale 0.68-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 47.1,
-          "frames": 1130,
-          "voice": "am_michael",
-          "text_scale": [
-            0.68,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:41:36Z",
-      "finished": "2026-12-08T08:42:53Z",
-      "seconds": 77.55,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "rendered 45.52s, 1093 frames, voice af_heart, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 45.52,
-          "frames": 1093,
-          "voice": "af_heart",
-          "text_scale": [
-            0.84,
-            1,
-            1,
-            1,
-            0.92,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "Sub‑second dashboard latency requirement",
     "status": "ok",
-    "started": "2026-12-09T15:35:43Z",
-    "finished": "2026-12-09T15:36:57Z",
-    "seconds": 73.56,
-    "run_id": "48337169255",
+    "started": "2026-12-09T22:30:34Z",
+    "finished": "2026-12-09T22:32:05Z",
+    "seconds": 90.45,
+    "run_id": "48412484600",
     "error": null,
     "log": [
-      "rendered 55.19s, 1325 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 57.15s, 1372 frames, voice am_michael, text scale 0.92-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 55.19,
-        "frames": 1325,
+        "duration_sec": 57.15,
+        "frames": 1372,
         "voice": "am_michael",
         "text_scale": [
-          0.88,
           1,
+          0.92,
           1,
           1,
           1,
@@ -402,5 +399,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-09T15:42:39Z"
+  "updated": "2026-12-09T22:33:16Z"
 }

@@ -42,5 +42,16 @@
     "mood": "dark",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--01",
     "at": "2026-12-06T14:46:57Z"
+  },
+  {
+    "layout": "sticker",
+    "background": "solid",
+    "font_pair": "archivo",
+    "transition": "wipe",
+    "caption_style": "reveal",
+    "hue_family": "h8",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--08",
+    "at": "2026-12-09T22:33:01Z"
   }
 ]

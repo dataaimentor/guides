@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--08",
+  "title": "Sub‑second dashboard latency requirement",
+  "domain": "data-engineering",
+  "run_id": "48412484600",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--08",
+  "sha256": "7807d231b64bf17c596e3b1b5405f1b571142cb2b365f67c28a377af8b3e9eda",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 47",
+  "hook": {
+    "spoken": "We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred.",
+    "pattern": "story",
+    "score": 9.0,
+    "why": "Narrative arc showing a concrete before/after state using the exact metrics from the lesson.",
+    "cover_style": "versus",
+    "cover_title": "Row store vs Columnar"
+  },
+  "caption_preview": "Row store vs Columnar\n\nA BI dashboard refreshing every 5 s needs top‑10 sales per region in <200 ms on 10 M rows.\nColumnar engines, materialized views, or Redis",
+  "created": "2026-12-09T22:33:01Z"
+}

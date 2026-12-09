@@ -1,13 +1,14 @@
 {
   "workflow": "produce",
-  "run_id": "48337410439",
-  "finished": "2026-12-09T15:51:55Z",
-  "approved": [],
-  "failed": [
-    "data-engineering--m01-t04-data-storage-basics--05",
-    "data-engineering--m01-t04-data-storage-basics--06",
-    "data-engineering--m01-t04-data-storage-basics--07",
-    "data-engineering--m01-t04-data-storage-basics--08"
+  "run_id": "48412484600",
+  "finished": "2026-12-09T22:33:16Z",
+  "approved": [
+    "Sub‑second dashboard latency requirement"
   ],
-  "events": 8
+  "failed": [
+    "S3 eventual consistency causing duplicate processing",
+    "ACID vs BASE for analytics workloads",
+    "Dimensional model in Snowflake vs DynamoDB"
+  ],
+  "events": 49
 }

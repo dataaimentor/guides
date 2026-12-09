@@ -22,5 +22,11 @@
     "pattern": "contrarian",
     "cover_style": "question",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--01"
+  },
+  {
+    "spoken": "We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred.",
+    "pattern": "story",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--08"
   }
 ]
