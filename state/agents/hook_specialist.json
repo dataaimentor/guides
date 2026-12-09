@@ -1,8 +1,72 @@
 {
   "agent": "hook_specialist",
-  "runs": 30,
+  "runs": 32,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:54:01Z",
+      "finished": "2026-12-09T10:55:12Z",
+      "seconds": 71.07,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "picked [challenge] Can you add an immutable write without touching your pipeline? | cover versus: Add append-only? ==Easy== or ==Hard== (score 8.0, similarity 0.06)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Add append-only? ==Easy== or ==Hard==",
+          "sticker": "Prove it",
+          "a": "Easy",
+          "b": "Hard"
+        },
+        "hook": {
+          "spoken": "Can you add an immutable write without touching your pipeline?",
+          "pattern": "challenge",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-09T10:53:36Z",
+      "finished": "2026-12-09T10:54:39Z",
+      "seconds": 63.89,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "picked [challenge] Can you list Parquet files on both HDFS and S3 without code changes? | cover versus: HDFS vs S3\nSame code? (score 7.0, similarity 0.10)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "HDFS vs S3\nSame code?",
+          "sticker": "Test yourself",
+          "a": "HDFS",
+          "b": "S3"
+        },
+        "hook": {
+          "spoken": "Can you list Parquet files on both HDFS and S3 without code changes?",
+          "pattern": "challenge",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -256,102 +320,42 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-07T21:51:14Z",
-      "finished": "2026-12-07T21:51:19Z",
-      "seconds": 5.07,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting. | cover warning: Skip validation → ==crashes== at 2 AM (score 8.0, similarity 0.12)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "Skip validation → ==crashes== at 2 AM",
-          "sticker": "2 AM disaster"
-        },
-        "hook": {
-          "spoken": "Skipping schema validation made our pipeline crash at 2 AM, costing us hours of firefighting.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 6.5,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-07T15:15:50Z",
-      "finished": "2026-12-07T15:15:56Z",
-      "seconds": 6.4,
-      "run_id": "47848607496",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: ETL is always faster because transforms run outside the warehouse. | cover versus: ==Myth==: ETL faster vs ELT? (score 7.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "==Myth==: ETL faster vs ELT?",
-          "sticker": "Truth check",
-          "a": "ETL fast",
-          "b": "ELT fast"
-        },
-        "hook": {
-          "spoken": "Myth: ETL is always faster because transforms run outside the warehouse.",
-          "pattern": "myth",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:38:57Z",
-    "finished": "2026-12-09T10:39:33Z",
-    "seconds": 35.07,
-    "run_id": "48282993405",
+    "started": "2026-12-09T10:54:01Z",
+    "finished": "2026-12-09T10:55:12Z",
+    "seconds": 71.07,
+    "run_id": "48283448593",
     "error": null,
     "log": [
-      "picked [costly_mistake] Overwriting raw files costs us 3 hours of debugging per night. | cover warning: This overwrite ==kills== your nightly pipeline (score 9.0, similarity 0.05)"
+      "picked [challenge] Can you add an immutable write without touching your pipeline? | cover versus: Add append-only? ==Easy== or ==Hard== (score 8.0, similarity 0.06)"
     ],
     "decisions": {
       "cover": {
-        "style": "warning",
-        "title": "This overwrite ==kills== your nightly pipeline",
-        "sticker": "Saves you 2 hrs"
+        "style": "versus",
+        "title": "Add append-only? ==Easy== or ==Hard==",
+        "sticker": "Prove it",
+        "a": "Easy",
+        "b": "Hard"
       },
       "hook": {
-        "spoken": "Overwriting raw files costs us 3 hours of debugging per night.",
-        "pattern": "costly_mistake",
-        "score": 9.0,
-        "adjusted": 7.5,
-        "candidates": 4
+        "spoken": "Can you add an immutable write without touching your pipeline?",
+        "pattern": "challenge",
+        "score": 8.0,
+        "adjusted": 8.0,
+        "candidates": 5
       }
     },
     "models": [
       "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 1
+    "model_failures": 2
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-09T10:51:37Z"
+  "updated": "2026-12-09T11:02:42Z"
 }

@@ -1,8 +1,173 @@
 {
   "agent": "art_director",
-  "runs": 42,
-  "failures": 2,
+  "runs": 45,
+  "failures": 3,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "failed",
+      "started": "2026-12-09T10:58:47Z",
+      "finished": "2026-12-09T10:59:49Z",
+      "seconds": 61.9,
+      "run_id": "48283448593",
+      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196031, Requested 5027. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https:// | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 4
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:55:12Z",
+      "finished": "2026-12-09T10:55:25Z",
+      "seconds": 12.56,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "Immutable data as a vault | cards / syne / fade / mesh / light h8",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A quiet data‑lab with glass walls, faint blue server glow, and a large whiteboard behind the presenter.",
+        "scene_plan": [
+          {
+            "art": "A sleek glass table reflects soft light, a floating card hovers mid‑air with a bold numbered badge #01, blurred data racks in background.",
+            "mascot": "big"
+          },
+          {
+            "art": "A minimalist flow diagram drawn on a translucent panel, arrows glide from raw files to an immutable bucket, subtle neon lines pulse as voice mentions flow.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split view shows a mutable folder on left, a red X overlay, and a sealed vault icon on right, badge #02 appears.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A second swap displays a temporary cache icon fading, replaced by a read‑only ledger graphic, badge #03 slides in from side.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A side‑by‑side comparison panel contrasts a mutable spreadsheet screenshot with a locked parquet data file, highlighted differences glow, no mascot.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A clean whiteboard with a single bullet point summarizing immutable storage benefits, badge #04 sits top‑right, subtle shadow under card.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Immutable data as a vault",
+        "brief": "Use a light mood with base hue 259°, accent offset 150° for a soft cyan‑yellow contrast. Layout is floating cards; each scene presents one focal card that appears as the voice names it. Cover shows a bold numbered badge #01 on a floating card, presenter big bottom‑left, slide‑in motion. Flow scene animates arrows across a translucent panel, badge #02 glows. Replace scenes swap left‑right icons with a red X and a sealed vault, badge numbers slide in. Compare places two panels side by side, highlighted differences pulse. Terminal uses a clean code window, no illustration. Recap ends on a single bullet with badge #04, inviting follow‑up.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "syne",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f0ebf9",
+            "ink": "#150e25",
+            "accent": "#7f6a0a"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-09T10:54:40Z",
+      "finished": "2026-12-09T10:55:07Z",
+      "seconds": 27.2,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "Parquet List Showdown | split / archivo / cut / mesh / vivid h11 | adjusted: transition: zoom -> cut",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a minimalist data hub with clean glass panels and soft blue lighting",
+        "scene_plan": [
+          {
+            "art": "A sleek terminal window split across the screen, bright neon glyphs and a floating badge #01 hovering above, surrounded by subtle grid lines and a calm blue glow.",
+            "mascot": "big"
+          },
+          {
+            "art": "A split view shows a directory tree on the left and a list of Parquet files on the right, with badge #02 appearing, a gentle pulse highlighting new file names.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "The split view now shows the S3 bucket beside HDFS, with badge #03 sliding in, contrasting the two listing styles, a subtle shadow emphasizing the difference.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A clean summary board with key takeaways, badge #04 floating above, and a final call to action, all framed within a subtle grid background and soft blue accents.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Parquet List Showdown",
+        "brief": "Use a split layout with a clean header band and a solid accent header. The font pair Archivo gives a modern, legible look. Palette: vivid violet base hue ~349, accented with complementary yellow from 180 degrees offset. Scene focus: Cover shows a terminal window split across the screen, badge #01 floating above. Replace scenes introduce a directory tree and Parquet list, badge #02 appears, then S3 vs HDFS view, badge #03 slides in. Code and terminal scenes keep the background clean; text panels appear on the upper half. Recap presents a summary board with badge #04. Motion is medium; transitions are zoom; captions use block style.",
+        "design": {
+          "layout": "split",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "cut",
+          "caption_style": "block",
+          "hue_family": "h11",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#b81e3a",
+            "ink": "#ffffff",
+            "accent": "#6afbe1"
+          },
+          "variety_changes": [
+            "transition: zoom -> cut"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 4,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -690,326 +855,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:37:58Z",
-      "finished": "2026-12-08T08:38:04Z",
-      "seconds": 5.78,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "Data Formats Shape Insight | split / wide / wipe / mesh / light h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A modern data lab with glass walls, ambient teal lighting, and rows of server racks reflecting soft glow.",
-        "scene_plan": [
-          {
-            "art": "A sleek glass‑walled lab interior, teal ambient light, a large empty white wall for text, subtle blurred server racks in background.",
-            "mascot": "big"
-          },
-          {
-            "art": "A wooden desk with two labeled boxes: one labeled CSV old format, the other empty awaiting new format, soft shadow on floor.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A vertical list on a floating card, each bullet a simple icon, space for one highlighted word per line.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A second desk showing the new format box labeled Parquet, red X over the old box, badge #02 floating near it.",
-            "mascot": "big"
-          },
-          {
-            "art": "A split‑screen view, left side a cluttered spreadsheet, right side a tidy columnar database icon, divider animates across center.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Header band returns, badge #03 glows, mascot in corner gives a subtle wave, text prompts next lesson.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data Formats Shape Insight",
-        "brief": "Use split layout with a solid accent header band, light mood, base hue 340, accent offset 120. Cover: title in large serif on header, badge #01 top‑right, blob decoration slides in as the hook is spoken. Replace scenes: old format tile appears, then badge moves left, red X flips out, new format tile slides in, badge #02 appears. Points scene: vertical list on a floating card, each line shows one highlighted word as voice names it. Compare scene: split screen, old format left, new format right, divider slides to center. Code scene: short snippet, highlighted line pulses. Terminal scene: command typed, cursor blinks. Recap: header returns, badge #03 glows, mascot nods, fade out.",
-        "design": {
-          "layout": "split",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebf0",
-            "ink": "#250e16",
-            "accent": "#2c7109"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:32:03Z",
-      "finished": "2026-12-08T08:32:25Z",
-      "seconds": 22.54,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "Data formats shape insight | split / wide / fade / mesh / light h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "All scenes take place inside a futuristic data lab with glass walls and ambient teal lighting.",
-        "scene_plan": [
-          {
-            "art": "A modern data center aisle with glass walls, rows of servers glowing teal, a faint city skyline visible through a large window, soft ambient light bathing the upper space.",
-            "mascot": "big"
-          },
-          {
-            "art": "A sleek hallway of transparent tubes carrying glowing data packets, each tube labeled with a format name, overhead lights casting linear shadows, camera looking down the central line.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split desk surface, left side a stack of CSV folders, right side a tidy Parquet crate, warm desk lamp highlights the left, cool LED spotlights the right, view from above.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A workbench with an outdated JSON file on a crumpled paper, a red X hovering above, next to a shiny Avro card on a clean slate, focused lighting on the new item.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A server rack panel displaying a legacy XML screen, a red X overlay, beside a compact Parquet icon glowing green on a matte panel, spotlight on the modern tile.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A tabletop with two data jars, left a messy text file spilling letters, right a compact binary cylinder sealed tight, side lighting emphasizes contrast.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data formats shape insight",
-        "brief": "Use split layout with a solid accent band across the top, base hue 339, accent offset 120 degrees in a bright complementary shade. Palette light with soft pastel background, bold yellow highlighter for key words. For the cover, place the big mascot bottom-left, title centered in the accent band, a sticker badge #01 on the right. Each flow scene introduces a visual pipeline element that appears as the voice names it, moving from left to right. Compare scenes show side-by-side objects, the left object fades out as the right fades in. Replace scenes use the red X overlay and swap animation, repeating the badge. Terminal scene shows code window with typing motion. End with recap panel and a subtle zoom out, logo top-right.",
-        "design": {
-          "layout": "split",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9ebf0",
-            "ink": "#250e16",
-            "accent": "#2e7109"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-07T21:51:20Z",
-      "finished": "2026-12-07T21:51:42Z",
-      "seconds": 22.37,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "Contracts seal the data pipeline | cards / bebas / wipe / mesh / light h9 | adjusted: mood -> light",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A dimly lit data‑engineering lab with rows of servers humming and a large glass wall overlooking a night city skyline.",
-        "scene_plan": [
-          {
-            "art": "A sleek server rack glows with violet LEDs, a floating holographic data contract scroll hovers center, soft light reflects on polished floor, space above empty for text.",
-            "mascot": "big"
-          },
-          {
-            "art": "A side view of a data pipeline tube with glowing arrows inside, a faint city skyline visible through a window behind, lower half clear for overlay.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A desk with two parchment‑style contract cards, the left one torn, the right blank, soft desk lamp casts gentle shadows, upper area clear.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A whiteboard with a sketched data contract diagram, red cross over the old version, new version highlighted, ambient light from ceiling, top space free.",
-            "mascot": "none"
-          },
-          {
-            "art": "A split view of two workstations; left shows a terminal with only contract code, right shows terminal with contract and test suite, neutral background, room dim.",
-            "mascot": "none"
-          },
-          {
-            "art": "A minimalist wall with a large neon badge #04, subtle gradient behind, empty floor space for final text, soft glow.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Contracts seal the data pipeline",
-        "brief": "Use dark background with deep violet base hue 296 and accent offset 120° in bright yellow. Layout cards float over subtle mesh. Cover shows large badge #01 and headline in Bebas; badge sits top‑center, headline slides in from left as voice says title. Flow places a vertical arrow panel on right; arrow draws down when “flow” spoken, left side holds empty card for text. First replace shows old contract card left, red X draws then slides out, new contract slides in from right, badge #02 appears top‑right. Code scene displays code window, lines fade in sync with narration. Terminal scene shows terminal window, typed command appears character by character. Second replace repeats old→new swap with badge #03. Compare splits screen, left card “contract only”, right card “with tests”, divider line slides between them. Recap shows badge #04, short call‑to‑action text fades in, final pause leaves logo in top‑right.",
-        "design": {
-          "layout": "cards",
-          "background": "mesh",
-          "font_pair": "bebas",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h9",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f8ebf9",
-            "ink": "#230e25",
-            "accent": "#716a09"
-          },
-          "variety_changes": [
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
-    "status": "ok",
-    "started": "2026-12-09T10:48:34Z",
-    "finished": "2026-12-09T10:48:58Z",
-    "seconds": 23.71,
-    "run_id": "48282993405",
-    "error": null,
-    "log": [
-      "Untouchable Data Vault | sticker / archivo / wipe / mesh / light h9 | adjusted: base_hue moved to 296 (away from recent colours)",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-    ],
-    "decisions": {
-      "world": "A modern data‑center atrium at dusk, glass walls showing rows of blinking servers, soft teal glow reflecting on polished concrete floor.",
-      "scene_plan": [
-        {
-          "art": "A wide view of the data‑center atrium, focus on a central glass column where a faint vault silhouette glows, upper half clear for bold title.",
-          "mascot": "big"
-        },
-        {
-          "art": "The same atrium, camera tilts to a floating holographic tag labeled “Immutable Storage”, light pulses as the voice says “immutable”. Upper half empty for subtitle.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A top‑down view of a pipeline diagram projected onto the floor, arrows flow from raw files to a sealed vault icon, first arrow highlighted on cue.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A split screen shows a shaky, mutable folder icon on left, a red X appears, then a solid lock icon slides in from right, emphasizing swap.",
-          "mascot": "none"
-        },
-        {
-          "art": "Another split shows a spreadsheet turning into a read‑only bucket, the bucket brightens as the voice mentions “raw data”, background remains dim.",
-          "mascot": "none"
-        },
-        {
-          "art": "Side‑by‑side comparison of a regular disk drive and an immutable object store, the latter shines, a subtle line connects them, focus on the glowing store.",
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "corner"
-        }
-      ],
-      "concept": "Untouchable Data Vault",
-      "brief": "Use sticker layout with heavy black sans tiles, yellow highlighter accents, numbered badges #01-#05. Background is mesh teal near hue 95, accent offset 180 degrees for bright contrast. Cover shows vault silhouette, large title in 48px, bold badge top-left, animation slides badge in then title fades. Title scene reveals holographic tag, badge #01 appears, tag pulses on voice. Flow scene centers on floor-projected pipeline, arrow animates as spoken, increase label size to at least 36px with yellow highlight for OCR clarity. Replace scenes use split-screen swap device, badge #02-#03 pop, red X wipes old icon, new lock slides. Compare scene places side-by-side icons, badge #04 fades in. Terminal scene displays code window with highlighted line. Recap returns to vault, badge #05 slides, larger text 36px for OCR, call-to-action appears. Motion punchy, transition wipe, captions reveal, logo top-right.",
-      "design": {
-        "layout": "sticker",
-        "background": "mesh",
-        "font_pair": "archivo",
-        "transition": "wipe",
-        "caption_style": "reveal",
-        "hue_family": "h9",
-        "mood": "light",
-        "motion": "punchy",
-        "palette": {
-          "bg": "#f8ebf9",
-          "ink": "#230e25",
-          "accent": "#107109"
-        },
-        "variety_changes": [
-          "base_hue moved to 296 (away from recent colours)"
-        ]
-      },
-      "illustrations": {
-        "made": 0,
-        "planned": 6,
-        "models": []
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
-    "model_failures": 0
+    "status": "failed",
+    "started": "2026-12-09T10:58:47Z",
+    "finished": "2026-12-09T10:59:49Z",
+    "seconds": 61.9,
+    "run_id": "48283448593",
+    "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196031, Requested 5027. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https:// | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 4
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-09T10:51:37Z"
+  "updated": "2026-12-09T11:02:42Z"
 }

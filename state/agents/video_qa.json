@@ -1,8 +1,182 @@
 {
   "agent": "video_qa",
-  "runs": 40,
+  "runs": 42,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:56:53Z",
+      "finished": "2026-12-09T10:58:19Z",
+      "seconds": 85.92,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 29}, {\"scene\": 2, \"type\": \"replace\", \"kind\": \"font_too_small\", \"text\": \"#01\", \"px\": 19}, {\"scene\": 2, \"type\": \"rep; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.45}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "ocr_readability"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-09T10:56:22Z",
+      "finished": "2026-12-09T10:57:43Z",
+      "seconds": 80.8,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"Test yourself\", \"rect\": [62, 1056, 403, 1160]}]; scene_sync: \"6 scenes in sync\""
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout",
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 2
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -874,192 +1048,18 @@
       },
       "models": [],
       "model_failures": 2
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:33:45Z",
-      "finished": "2026-12-08T08:35:09Z",
-      "seconds": 83.86,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 28 · Core Data Formats\", \"px\": 29}]; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.5}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout",
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-07T21:53:27Z",
-      "finished": "2026-12-07T21:54:51Z",
-      "seconds": 84.07,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"outside_safe_zone\", \"text\": \"2 AM disaster\", \"rect\": [62, 950, 410, 1054]}]; scene_sync: [{\"scene\": 7, \"drift\": -0.99}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:50:01Z",
-    "finished": "2026-12-09T10:51:22Z",
-    "seconds": 80.24,
-    "run_id": "48282993405",
+    "started": "2026-12-09T10:56:53Z",
+    "finished": "2026-12-09T10:58:19Z",
+    "seconds": 85.92,
+    "run_id": "48283448593",
     "error": null,
     "log": [
-      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 2, \"type\": \"flow\", \"match\": 0.29}]"
+      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 29}, {\"scene\": 2, \"type\": \"replace\", \"kind\": \"font_too_small\", \"text\": \"#01\", \"px\": 19}, {\"scene\": 2, \"type\": \"rep; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.45}]"
     ],
     "decisions": {
       "qa": {
@@ -1140,5 +1140,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-09T10:51:37Z"
+  "updated": "2026-12-09T11:02:42Z"
 }

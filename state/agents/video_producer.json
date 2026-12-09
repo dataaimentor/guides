@@ -1,8 +1,69 @@
 {
   "agent": "video_producer",
-  "runs": 40,
+  "runs": 42,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-09T10:55:25Z",
+      "finished": "2026-12-09T10:56:53Z",
+      "seconds": 87.71,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "rendered 47.27s, 1135 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 47.27,
+          "frames": 1135,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            1,
+            0.48,
+            0.48,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-09T10:55:07Z",
+      "finished": "2026-12-09T10:56:22Z",
+      "seconds": 74.91,
+      "run_id": "48283448593",
+      "error": null,
+      "log": [
+        "rendered 49.49s, 1188 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.49,
+          "frames": 1188,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -307,93 +368,29 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-08T08:32:25Z",
-      "finished": "2026-12-08T08:33:45Z",
-      "seconds": 79.99,
-      "run_id": "48020021622",
-      "error": null,
-      "log": [
-        "rendered 47.81s, 1147 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 47.81,
-          "frames": 1147,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-07T21:51:42Z",
-      "finished": "2026-12-07T21:53:26Z",
-      "seconds": 104.32,
-      "run_id": "47924691165",
-      "error": null,
-      "log": [
-        "rendered 67.84s, 1628 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 67.84,
-          "frames": 1628,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-09T10:48:58Z",
-    "finished": "2026-12-09T10:50:01Z",
-    "seconds": 63.42,
-    "run_id": "48282993405",
+    "started": "2026-12-09T10:55:25Z",
+    "finished": "2026-12-09T10:56:53Z",
+    "seconds": 87.71,
+    "run_id": "48283448593",
     "error": null,
     "log": [
-      "rendered 50.26s, 1206 frames, voice af_heart, text scale 0.88-1.00"
+      "rendered 47.27s, 1135 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 50.26,
-        "frames": 1206,
-        "voice": "af_heart",
+        "duration_sec": 47.27,
+        "frames": 1135,
+        "voice": "am_michael",
         "text_scale": [
-          0.88,
+          0.84,
           1,
-          1,
-          1,
-          1,
+          0.48,
+          0.48,
           1,
           1,
           1
@@ -406,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-09T10:51:37Z"
+  "updated": "2026-12-09T11:02:42Z"
 }

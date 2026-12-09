@@ -1,13 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48282993405",
-  "finished": "2026-12-09T10:51:37Z",
+  "run_id": "48283448593",
+  "finished": "2026-12-09T11:02:42Z",
   "approved": [],
   "failed": [
     "Immutable storage for raw data",
-    "data-engineering--m01-t04-data-storage-basics--02",
+    "Listing Parquet files on HDFS vs S3",
     "data-engineering--m01-t04-data-storage-basics--03",
     "data-engineering--m01-t04-data-storage-basics--04"
   ],
-  "events": 21
+  "events": 20
 }
