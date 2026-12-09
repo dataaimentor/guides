@@ -74,3 +74,44 @@ def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "") -
     run.log(f"[{data.get('format', '?')} / {data.get('device', '?')}] {len(data['scenes'])} scenes, {sum(len(s['narration'].split()) for s in data['scenes'])} words: "
             + " > ".join(s["type"] for s in data["scenes"]))
     return data
+
+
+def patch(lesson: dict, script: dict, notes: dict[int, list[str]], run) -> dict:
+    """Rewrite only the scenes Video QA flagged, instead of the whole script.
+
+    notes maps a script scene index to QA's findings for it. The model sees the
+    flagged scenes alone (plus the scene guide), so a revision costs a fraction
+    of a full rewrite; the merged script must still pass every script rule.
+    """
+    import json
+
+    flagged = {i: script["scenes"][i] for i in sorted(notes) if 0 <= i < len(script["scenes"])}
+    if not flagged:
+        return script
+    issues = "\n".join(f"- scene {i}: " + "; ".join(n)[:400] for i, n in notes.items() if i in flagged)
+    prompt = (
+        "Video QA rejected these scenes of a short technical reel because their on-screen text did not fit. "
+        "Rewrite each one so it fits: keep the scene type, keep the meaning and the narration's facts, and make "
+        "the on-screen text shorter (fewer or shorter items, shorter headline). Narration may stay as it is.\n\n"
+        f"Lesson: {lesson['title']}\nQA findings:\n{issues}\n\n"
+        f"Scenes (JSON, keyed by index):\n{json.dumps({str(i): s for i, s in flagged.items()}, ensure_ascii=False)}\n\n"
+        f"{SC.GUIDE}\n\n"
+        'Return {"scenes": {"<index>": <rewritten scene object>, ...}} with exactly the indices above.')
+    full_check = check(lesson)
+
+    def _check(d: dict) -> None:
+        got = d.get("scenes")
+        need(isinstance(got, dict) and set(got) == {str(i) for i in flagged},
+             f"scenes must be an object with keys {sorted(str(i) for i in flagged)}")
+        merged = {**script, "scenes": list(script["scenes"])}
+        for k, sc in got.items():
+            need(isinstance(sc, dict), f"scene {k} must be an object")
+            sc.setdefault("type", flagged[int(k)]["type"])
+            merged["scenes"][int(k)] = sc
+        full_check(merged)
+        d["_merged"] = merged
+
+    data = llm.ask_json(prompt, _check, system=SYSTEM, temperature=0.4)
+    run.decide("patched_scenes", sorted(flagged))
+    run.log(f"rewrote only scene(s) {', '.join(str(i) for i in flagged)} after QA feedback")
+    return data["_merged"]

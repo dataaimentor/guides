@@ -23,7 +23,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
-from . import events, store
+from . import budget, events, store
 
 ENDPOINTS = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
@@ -58,6 +58,8 @@ NOT_CHAT = ("embed", "rerank", "guard", "safeguard", "whisper", "tts", "orpheus"
 NO_SYSTEM = {"google"}
 MAX_TOKENS = {"groq": 8000, "openrouter": 8000}
 _fake: Callable | None = None
+# Token usage the last _call() reported (None when the host sent none).
+_last_usage: int | None = None
 # Providers whose account-wide daily free allowance ran out during this process.
 # Groq limits are per model, so Groq is never put here; its models fail over one by one.
 _exhausted: set[str] = set()
@@ -212,8 +214,11 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
     token = _token(provider)
     if not token:
         raise LLMError(f"{provider}: no token configured")
-    if provider in NO_SYSTEM and messages and messages[0]["role"] == "system" and isinstance(messages[1]["content"], str):
-        messages = [{"role": "user", "content": messages[0]["content"] + "\n\n" + messages[1]["content"]}] + messages[2:]
+    if provider in NO_SYSTEM and messages and messages[0]["role"] == "system":
+        first = messages[1]["content"]
+        merged = messages[0]["content"] + "\n\n" + first if isinstance(first, str) else \
+            [{"type": "text", "text": messages[0]["content"]}] + list(first)  # vision: text part first
+        messages = [{"role": "user", "content": merged}] + messages[2:]
     body = {"model": model, "messages": messages, "temperature": temperature,
             "max_tokens": MAX_TOKENS.get(provider, 4000)}
     if json_mode and provider != "cloudflare":
@@ -222,10 +227,15 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
         body["reasoning_effort"] = "medium"
     elif provider == "groq" and model.startswith("qwen/"):
         body["reasoning_format"] = "hidden"  # JSON mode rejects raw <think> output
+    global _last_usage
+    _last_usage = None
     last = None
     for attempt in range(4):
         try:
             data = _post(url, token, body, extra=extra)
+            usage = data.get("usage") or {}
+            if isinstance(usage, dict) and usage.get("total_tokens"):
+                _last_usage = int(usage["total_tokens"])
             content = data["choices"][0]["message"].get("content") or ""
             if not content.strip():
                 raise LLMError("empty completion")
@@ -258,6 +268,7 @@ def _call(provider: str, model: str, messages: list, temperature: float, json_mo
 def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system: str = "",
              temperature: float = 0.6, kind: str = "text", images: list[Path] | None = None) -> dict:
     """Ask the first available open-weight model for JSON that passes check()."""
+    global _last_usage
     rec = events.current()
     if _fake:
         data = _fake(rec["agent"] if rec else "", prompt, kind)
@@ -273,29 +284,41 @@ def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system
                                                 base64.b64encode(Path(p).read_bytes()).decode()}}
             for p in images]
     errors = []
+    lim = budget.cfg()
+    max_requests, repairs = int(lim["max_requests_per_ask"]), int(lim["repairs_per_model"])
+    answered = 0  # requests that came back with an answer (and so cost tokens)
     for entry in allowed(kind):
         provider, model = entry["provider"], entry["model"]
         if not _token(provider) or provider in _exhausted:
             continue  # provider not configured or out of quota: fall through to the next one
         messages = [{"role": "system", "content": sys_msg}, {"role": "user", "content": content}]
-        for attempt in range(3):
+        for attempt in range(1 + repairs):
+            if answered >= max_requests:
+                raise LLMError(f"gave up after {answered} model answers failed the checks (budget.max_requests_per_ask): "
+                               + " | ".join(errors[-4:]))
+            budget.check()  # raises BudgetExceeded once this lesson has used its tokens
             t0 = time.time()
-            raw = ""
+            raw, tokens = "", 0
+            _last_usage = None
             try:
                 raw = _call(provider, model, messages, temperature, json_mode=True)
+                answered += 1
+                tokens = budget.charge(_last_usage or budget.estimate(sys_msg, prompt, raw,
+                                                                      *[m["content"] for m in messages[2:]]))
                 data = parse_json(raw)
                 if check:
                     check(data)
                 if rec is not None:
                     rec["model_calls"].append({"provider": provider, "model": model, "ok": True,
-                                               "sec": round(time.time() - t0, 2)})
+                                               "sec": round(time.time() - t0, 2), "tokens": tokens})
                 return data
             except Exception as exc:  # noqa: BLE001 - any bad answer is fed back to the model
                 if isinstance(exc, json.JSONDecodeError):
                     exc = ValueError(f"reply was not valid JSON ({exc}); it began {raw[:120]!r}")
                 if rec is not None:
                     rec["model_calls"].append({"provider": provider, "model": model, "ok": False,
-                                               "sec": round(time.time() - t0, 2), "error": str(exc)[:200]})
+                                               "sec": round(time.time() - t0, 2), "tokens": tokens,
+                                               "error": str(exc)[:200]})
                 errors.append(f"{model}: {exc}")
                 print(f"[llm] {model} attempt {attempt + 1} rejected: {str(exc)[:240]}", flush=True)
                 if isinstance(exc, LLMError):

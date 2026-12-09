@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import shutil
 import tempfile
@@ -10,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from agents import curriculum as C
-from agents import events, hook_specialist, llm, store, supervisor, topic_scout, video_qa
+from agents import budget, events, hook_specialist, llm, pipeline, store, supervisor, topic_scout, video_qa
 from engine import design as D
 from engine import scenes as SC
 from tests import fakes
@@ -353,3 +354,96 @@ class HonestyAndArtTests(unittest.TestCase):
              "caption_style": "reveal", "base_hue": 10, "mood": "light"}
         d, _ = D.enforce_variety(d, [], "s")
         self.assertEqual(d["mood"], "dark")
+
+
+class BudgetAndRevisionTests(TempState):
+    """Token limits and the routed revision loop (see agents/budget.py, pipeline.step_revise)."""
+
+    def _chain(self, call):
+        stack = contextlib.ExitStack()
+        for p in (mock.patch.object(llm, "_call", call), mock.patch.object(llm, "_token", return_value="t"),
+                  mock.patch.object(llm, "_openrouter_free", return_value=[]),
+                  mock.patch.object(llm, "_listed", return_value=[])):
+            stack.enter_context(p)
+        return stack
+
+    def test_one_ask_stops_after_max_requests(self):
+        llm.set_fake(None)
+        calls = []
+
+        def bad(*a, **k):
+            calls.append(1)
+            return '{"x": 1}'
+
+        def never(d):
+            raise ValueError("nope")
+        with self._chain(bad):
+            with self.assertRaises(llm.LLMError):
+                llm.ask_json("p", never)
+        self.assertEqual(len(calls), budget.cfg()["max_requests_per_ask"])
+
+    def test_lesson_budget_stops_model_calls(self):
+        llm.set_fake(None)
+        budget.scope("L1")
+        try:
+            def big(*a, **k):
+                llm._last_usage = 999999
+                return '{"x": 1}'
+            with self._chain(big):
+                self.assertEqual(llm.ask_json("p"), {"x": 1})   # first call allowed, then over budget
+                with self.assertRaises(budget.BudgetExceeded):
+                    llm.ask_json("p")
+            self.assertGreaterEqual(budget.spent("L1"), 999999)
+        finally:
+            budget.scope(None)
+
+    def test_plan_fits_daily_budget(self):
+        c = budget.cfg()
+        budget.record_day(c["daily_tokens"] - c["max_tokens_per_lesson"] * 2 + 1, 1)
+        self.assertEqual(budget.reels_that_fit(4)[0], 1)
+
+    def test_events_feed_daily_usage(self):
+        tokens, n = budget.tokens_in_events([{"model_calls": [{"tokens": 10}, {"tokens": 5, "ok": False}]}])
+        self.assertEqual((tokens, n), (15, 2))
+
+    def test_route_patches_only_overflowing_scenes(self):
+        rep = {"checks": [
+            {"check": "layout", "ok": False, "skipped": False, "detail": [
+                {"scene": 3, "type": "points", "kind": "content_overflow", "text": "x"},
+                {"scene": 0, "type": "cover", "kind": "font_too_small", "text": "Lesson 4"}]},
+            {"check": "scene_sync", "ok": False, "skipped": False, "advisory": True, "detail": []},
+            {"check": "vision_review", "ok": True, "skipped": True, "detail": "skipped"}]}
+        fix = pipeline.route(rep)
+        self.assertEqual(sorted(fix["patch"]), [2])   # plan scene 3 = script scene 2; cover needs no rewrite
+        self.assertFalse(fix["rewrite"] or fix["redesign"] or fix["revoice"])
+
+    def test_route_contrast_redesigns_and_length_rewrites(self):
+        rep = {"checks": [
+            {"check": "layout", "ok": False, "skipped": False, "detail": [{"scene": 2, "kind": "low_contrast"}]},
+            {"check": "length", "ok": False, "skipped": False, "detail": "90s"}]}
+        fix = pipeline.route(rep)
+        self.assertTrue(fix["redesign"] and fix["rewrite"])
+        self.assertEqual(fix["patch"], {})
+
+    def test_scene_sync_is_advisory(self):
+        r = video_qa.Report()
+        r.add("scene_sync", False, [{"scene": 1, "drift": -1.1}], category="audio", advisory=True)
+        self.assertEqual(r.issues, [])
+
+    def test_hidden_fields_are_not_expected_on_screen(self):
+        sc = {"type": "cover", "content": {"style": "warning", "title": "Stop this"}}
+        self.assertEqual(SC.on_screen_text(sc), ["Stop this"])
+
+    def test_crashed_runs_do_not_park_lessons_early(self):
+        with mock.patch.object(store, "month_key", return_value="2026-12"):
+            lid = topic_scout.ensure_backlog(5)["queue"][0]["id"]
+            for _ in range(5):
+                C.claim(lid)
+                C.release_claim(lid, failed=True, infra=True)
+            self.assertEqual(C.stage_of(lid), "planned")
+            for _ in range(3):
+                C.claim(lid)
+                C.release_claim(lid, failed=True)
+            self.assertEqual(C.stage_of(lid), "parked")
+            self.assertEqual(C.unpark(), 1)
+            self.assertEqual(C.stage_of(lid), "planned")
