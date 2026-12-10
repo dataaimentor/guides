@@ -286,7 +286,12 @@
         "af_bella",
         "am_fenrir",
         "bf_emma"
-      ]
+      ],
+      "fallback": {
+        "engine": "piper",
+        "voice": "en_US-lessac-medium",
+        "note": "Used only when Kokoro fails: Piper (MIT, CPU). Voices from huggingface.co/rhasspy/piper-voices."
+      }
     },
     "asr": {
       "engine": "faster-whisper",
@@ -296,6 +301,14 @@
       {
         "provider": "cloudflare",
         "model": "@cf/black-forest-labs/flux-1-schnell"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/bytedance/stable-diffusion-xl-lightning"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/stabilityai/stable-diffusion-xl-base-1.0"
       },
       {
         "provider": "huggingface",
@@ -320,7 +333,8 @@
       "granite",
       "hermes",
       "dolphin",
-      "ministral"
+      "ministral",
+      "stable-diffusion"
     ],
     "critic": [
       {
@@ -479,5 +493,12 @@
     "max_shared_words": 15,
     "max_copied_code_lines": 10,
     "caption_limit": 2200
+  },
+  "design": {
+    "note": "Design Agent (agents/design_agent.py): cover plate from assets/templates/*.svg, rendered with the Inkscape CLI; GIMP Script-Fu (Pillow fallback) composites the cover illustration and adds grain. Without Inkscape the cover keeps the CSS design.",
+    "enabled": true,
+    "avoid_recent": 2,
+    "grain": 10,
+    "timeout_sec": 90
   }
 }

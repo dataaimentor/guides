@@ -1,6 +1,7 @@
 """Scene art from free, open-weight image models (FLUX.1 schnell, Apache-2.0).
 
-Chain: Cloudflare Workers AI free tier -> Hugging Face free tier -> no art.
+Chain: Cloudflare Workers AI free tier (FLUX.1 schnell, then SDXL Lightning / SDXL base)
+-> Hugging Face free tier -> no art.
 No art is a valid outcome: the scene falls back to the motion-graphics design,
 so a missing key or an exhausted free quota never stops a reel.
 """
@@ -32,7 +33,14 @@ def _cloudflare(model: str, prompt: str, seed: int) -> bytes | None:
     acct, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
     if not (acct and tok):
         return None
-    raw, _ = _request(CF.format(acct=acct, model=model), tok, {"prompt": prompt, "steps": 6, "seed": seed})
+    body = {"prompt": prompt}
+    if "flux" in model:
+        body["steps"] = 6  # FLUX.1 schnell: 1-8 steps; it rejects `seed`, so none is sent
+    else:
+        body.update(num_steps=8 if "lightning" in model else 20, width=768, height=1344)
+    raw, ctype = _request(CF.format(acct=acct, model=model), tok, body)
+    if ctype.startswith("image/"):  # SDXL models answer with the PNG itself
+        return raw
     data = json.loads(raw.decode())
     img = (data.get("result") or {}).get("image")
     return base64.b64decode(img) if img else None

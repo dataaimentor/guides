@@ -1,4 +1,8 @@
-"""Kokoro-82M (Apache-2.0) voice-over on CPU via kokoro-onnx. No cloud TTS."""
+"""Voice-over on CPU, open models only, no cloud TTS.
+
+Kokoro-82M (Apache-2.0, via kokoro-onnx) is the voice. If it fails (model
+download, a voice that produces silence), Piper (MIT, rhasspy/piper-voices)
+reads the scene instead, so a TTS hiccup never costs a reel."""
 
 from __future__ import annotations
 
@@ -48,11 +52,78 @@ def _engine():
     return Kokoro(str(d / FILES[0]), str(d / FILES[1]))
 
 
-def synth(text: str, voice: str, out_wav: Path, speed: float = 1.02) -> float:
+def _kokoro(text: str, voice: str, speed: float) -> tuple[np.ndarray, int]:
     samples, sr = _engine().create(spoken(text), voice=voice, speed=speed, lang="en-us")
     samples = np.asarray(samples, dtype=np.float32)
     if samples.size < sr * 0.5 or float(np.abs(samples).max()) < 0.01:
         raise RuntimeError(f"Kokoro produced silent or empty audio for voice {voice}")
+    return samples, sr
+
+
+PIPER_DIR = Path(os.environ.get("PIPER_DIR", Path.home() / ".cache" / "piper"))
+PIPER_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/{loc}/{name}/{q}/{voice}.onnx"
+
+
+def _piper_voice_files(voice: str) -> Path:
+    """Download a Piper voice (e.g. en_US-lessac-medium) once; returns the .onnx path."""
+    PIPER_DIR.mkdir(parents=True, exist_ok=True)
+    onnx = PIPER_DIR / f"{voice}.onnx"
+    loc, name, q = voice.split("-", 2)
+    url = PIPER_BASE.format(loc=loc, name=name, q=q, voice=voice)
+    for path, src in ((onnx, url), (onnx.with_suffix(".onnx.json"), url + ".json")):
+        if not path.exists() or path.stat().st_size < 100:
+            tmp = path.with_suffix(path.suffix + ".part")
+            urllib.request.urlretrieve(src, tmp)
+            tmp.replace(path)
+    return onnx
+
+
+@lru_cache(maxsize=2)
+def _piper_engine(voice: str):
+    from piper import PiperVoice
+    return PiperVoice.load(str(_piper_voice_files(voice)))
+
+
+def _piper(text: str, voice: str) -> tuple[np.ndarray, int]:
+    pv = _piper_engine(voice)
+    sr = int(getattr(pv.config, "sample_rate", 22050))
+    try:  # piper-tts >= 1.3: synthesize() yields AudioChunk objects
+        chunks = list(pv.synthesize(spoken(text)))
+        samples = np.concatenate([np.asarray(c.audio_float_array, dtype=np.float32) for c in chunks])
+    except TypeError:  # piper-tts 1.2: synthesize_stream_raw() yields int16 bytes
+        raw = b"".join(pv.synthesize_stream_raw(spoken(text)))
+        samples = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768
+    if samples.size < sr * 0.5 or float(np.abs(samples).max()) < 0.01:
+        raise RuntimeError(f"Piper produced silent or empty audio for voice {voice}")
+    return samples, sr
+
+
+def resample(samples: np.ndarray, sr: int, target: int = SR) -> np.ndarray:
+    if sr == target:
+        return samples
+    n = int(round(samples.size * target / sr))
+    return np.interp(np.linspace(0, samples.size - 1, n), np.arange(samples.size), samples).astype(np.float32)
+
+
+def fallback_voice() -> str:
+    try:
+        from agents import store
+        return store.config()["models"]["tts"].get("fallback", {}).get("voice", "en_US-lessac-medium")
+    except Exception:  # noqa: BLE001
+        return "en_US-lessac-medium"
+
+
+def synth(text: str, voice: str, out_wav: Path, speed: float = 1.02) -> float:
+    try:
+        samples, sr = _kokoro(text, voice, speed)
+    except Exception as exc:  # noqa: BLE001 - fall back to Piper, then give up
+        print(f"[tts] Kokoro failed ({type(exc).__name__}: {str(exc)[:120]}); using Piper", flush=True)
+        try:
+            samples, sr = _piper(text, fallback_voice())
+        except Exception as exc2:  # noqa: BLE001
+            raise RuntimeError(f"Kokoro and Piper both failed: {exc} | {exc2}") from exc
+        samples = resample(samples, sr)
+        sr = SR
     sf.write(out_wav, samples, sr)
     return samples.size / sr
 

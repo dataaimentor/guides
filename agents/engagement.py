@@ -228,6 +228,7 @@ def join() -> list[dict]:
                       "title": (p or {}).get("title") or r.get("first_line"),
                       "format": "agent_lesson" if p else fmt_of(r),
                       "script_format": meta.get("format"), "critique": meta.get("critique"),
+                      "template": meta.get("template"),
                       "module": (p or {}).get("lesson_id", "").split("--")[1].split("-t")[0] if p else None,
                       "hook_pattern": hook.get("pattern"), "cover_style": hook.get("cover_style"),
                       "ab": hook.get("ab")})
@@ -287,7 +288,8 @@ def analyse(run=None) -> dict:
     hooks = {"pattern": group(agent, "hook_pattern", "retention"), "cover_style": group(agent, "cover_style", "retention"),
              "pattern_score": group(agent, "hook_pattern"), "reels": len(agent)}
     formats = {"by_format": group(scored, "format"), "retention_by_format": group(scored, "format", "retention"),
-               "by_script_format": group(agent, "script_format"), "by_critique": group(agent, "critique")}
+               "by_script_format": group(agent, "script_format"), "by_critique": group(agent, "critique"),
+               "by_template": group(agent, "template")}
     topics = {"by_module": group(agent, "module"), "note": "Ranked once each module has 5+ reels; shrunk toward the channel mean until then."}
     d = insights_dir()
     stamp = store.stamp()
