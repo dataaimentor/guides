@@ -32,6 +32,12 @@ def main(argv=None) -> int:
     cu = sub.add_parser("curriculum")
     cu.add_argument("--min", type=int)
     sub.add_parser("record-events")
+    fl = sub.add_parser("flow", help="Flow Monitor: check this run's stages, update flow issues")
+    fl.add_argument("--claimed", default=os.environ.get("CLAIMED", "[]"))
+    fl.add_argument("--results", default="dl/*/results/*.json")
+    fl.add_argument("--events", default="dl/*/events.jsonl")
+    fl.add_argument("--no-issues", action="store_true")
+    fl.add_argument("--digest", action="store_true", help="only write the weekly digest")
     sub.add_parser("engage", help="Engagement Analyst: pull metrics, score reels, update the hook A/B test")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
@@ -95,6 +101,15 @@ def main(argv=None) -> int:
             engagement.run_daily()
         finally:
             supervisor.record_events()
+    elif a.cmd == "flow":
+        from . import flow_monitor
+        if a.digest:
+            print(flow_monitor.digest())
+        else:
+            try:
+                flow_monitor.run(json.loads(a.claimed), a.results, a.events, issues=not a.no_issues)
+            finally:
+                supervisor.record_events()
     elif a.cmd == "record-events":
         supervisor.record_events()
     elif a.cmd == "memory":
