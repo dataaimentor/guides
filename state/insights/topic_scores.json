@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-10T17:40:20Z",
+  "by_module": {
+    "channel_mean": 0.4974,
+    "groups": {
+      "m01": {
+        "n": 2,
+        "views": 802.0,
+        "mean": 0.4974,
+        "shrunk": 0.4974
+      }
+    }
+  },
+  "note": "Ranked once each module has 5+ reels; shrunk toward the channel mean until then."
+}

@@ -32,6 +32,7 @@ def main(argv=None) -> int:
     cu = sub.add_parser("curriculum")
     cu.add_argument("--min", type=int)
     sub.add_parser("record-events")
+    sub.add_parser("engage", help="Engagement Analyst: pull metrics, score reels, update the hook A/B test")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
     m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
@@ -88,6 +89,12 @@ def main(argv=None) -> int:
         finally:
             supervisor.record_events()
             supervisor.audit()
+    elif a.cmd == "engage":
+        from . import engagement
+        try:
+            engagement.run_daily()
+        finally:
+            supervisor.record_events()
     elif a.cmd == "record-events":
         supervisor.record_events()
     elif a.cmd == "memory":

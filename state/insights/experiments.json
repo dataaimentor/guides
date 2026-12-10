@@ -1,0 +1,41 @@
+{
+  "updated": "2026-12-10T17:40:20Z",
+  "metric": "3-second retention",
+  "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
+  "arms": {
+    "pattern": {
+      "arms": {
+        "costly_mistake": {
+          "reels": 1,
+          "kept": 12.9,
+          "skipped": 105.1,
+          "retention": 0.109
+        },
+        "contrarian": {
+          "reels": 1,
+          "kept": 104.5,
+          "skipped": 395.5,
+          "retention": 0.209
+        }
+      },
+      "leader": "contrarian"
+    },
+    "cover_style": {
+      "arms": {
+        "negative": {
+          "reels": 1,
+          "kept": 12.9,
+          "skipped": 105.1,
+          "retention": 0.109
+        },
+        "question": {
+          "reels": 1,
+          "kept": 104.5,
+          "skipped": 395.5,
+          "retention": 0.209
+        }
+      },
+      "leader": "question"
+    }
+  }
+}

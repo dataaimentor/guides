@@ -1,0 +1,37 @@
+name: Engagement Analyst (agents)
+
+# Daily, before Produce (20:40 UTC): pull @dataaimentor reel metrics, score
+# hooks / formats / modules, update the hook A/B test and shared memory.
+# Needs WINDSOR_API_KEY (Windsor REST API) or IG_ACCESS_TOKEN + IG_USER_ID
+# (Instagram Graph API). Without either it re-scores the saved snapshots.
+on:
+  schedule:
+    - cron: "10 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engagement
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: "Agent: Engagement Analyst"
+        run: python -m agents.cli engage
+      - name: Save scores and memory
+        if: always()
+        run: >-
+          bash scripts/commit_state.sh "chore(agents): engagement scores"
