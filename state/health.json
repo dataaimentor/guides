@@ -1,20 +1,17 @@
 {
-  "checked": "2026-12-10T08:35:51Z",
-  "level": "amber",
-  "problems": [
-    "last run failed for: publisher"
-  ],
+  "checked": "2026-12-10T10:39:36Z",
+  "level": "green",
+  "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 69,
   "course_progress": {
-    "posted": 2,
+    "posted": 3,
     "planned_lessons": 74
   },
   "next_up": [
-    "Sub‑second dashboard latency requirement",
     "Bridging Data Science and Operations",
     "Typical Day: End‑to‑End Pipeline"
   ],
@@ -57,8 +54,8 @@
       "at": "2026-12-10T07:00:15Z"
     },
     "publisher": {
-      "status": "failed",
-      "at": "2026-12-09T15:31:30Z"
+      "status": "ok",
+      "at": "2026-12-10T10:39:36Z"
     }
   }
 }

@@ -1,8 +1,29 @@
 {
   "agent": "publisher",
-  "runs": 19,
+  "runs": 20,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-10T10:39:31Z",
+      "finished": "2026-12-10T10:39:36Z",
+      "seconds": 4.91,
+      "run_id": "48527254973",
+      "error": null,
+      "log": [
+        "released reel-2026-12-10-sub-second-dashboard-latency-requirement - Zapier posts it to Instagram; saved archive/reel-2026-12-10-sub-second-dashboard-latency-requirement.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-10-sub-second-dashboard-latency-requirement",
+          "title": "Sub‑second dashboard latency requirement",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 47"
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "failed",
@@ -189,38 +210,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-07T14:55:31Z",
-      "finished": "2026-12-07T14:55:31Z",
-      "seconds": 0.0,
-      "run_id": "47847656569",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
-    "status": "failed",
-    "started": "2026-12-09T15:31:30Z",
-    "finished": "2026-12-09T15:31:30Z",
-    "seconds": 0.0,
-    "run_id": "48337117518",
-    "error": "RuntimeError: Buffer empty: no approved reel to publish",
+    "status": "ok",
+    "started": "2026-12-10T10:39:31Z",
+    "finished": "2026-12-10T10:39:36Z",
+    "seconds": 4.91,
+    "run_id": "48527254973",
+    "error": null,
     "log": [
-      "nothing approved in the buffer - skipping this slot"
+      "released reel-2026-12-10-sub-second-dashboard-latency-requirement - Zapier posts it to Instagram; saved archive/reel-2026-12-10-sub-second-dashboard-latency-requirement.mp4"
     ],
     "decisions": {
-      "published": null
+      "release": {
+        "tag": "reel-2026-12-10-sub-second-dashboard-latency-requirement",
+        "title": "Sub‑second dashboard latency requirement",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 47"
+      }
     },
     "models": [],
     "model_failures": 0
@@ -228,5 +236,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-09T15:31:30Z"
+  "updated": "2026-12-10T10:39:36Z"
 }
