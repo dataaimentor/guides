@@ -27,7 +27,7 @@ from pathlib import Path
 
 from engine import design as D
 
-from . import art_director, budget, hook_specialist, memory, scriptwriter, store, topic_scout, video_producer, video_qa
+from . import art_director, budget, copyright_guard, hook_specialist, memory, research, scriptwriter, store, topic_scout, video_producer, video_qa
 from . import curriculum as C
 from .events import agent
 
@@ -99,15 +99,41 @@ def plan(count: int | None = None) -> list[str]:
             ids.append(lesson["id"])
         sup.decide("claimed", [l["title"] for l in q])
         sup.log(f"claimed {len(ids)} lessons from {dom['title']}")
+    for lid in ids:
+        step_research(lid)
+    budget.scope(None)
     gh_output(matrix={"lesson": ids}, count=len(ids))
     return ids
+
+
+def step_research(lesson_id: str) -> dict:
+    """Research Agent then Copyright Guard; never fails the plan (research is optional)."""
+    budget.scope(lesson_id)
+    L = _load(lesson_id, "lesson")
+    pack: dict = {}
+    try:
+        with agent("research_agent", L["lesson"]["title"]) as run:
+            pack = research.research(L["lesson"], run)
+        if pack.get("facts"):
+            with agent("copyright_guard", L["lesson"]["title"]) as guard:
+                n = len(pack["facts"])
+                pack = copyright_guard.approve_pack(pack, L["lesson"]["title"])
+                guard.decide("approved", {"facts": len(pack["facts"]), "of": n,
+                                          "sources": [f"{s['publisher']} ({s['use']})" for s in pack["sources"]]})
+                guard.log(f"approved {len(pack['facts'])} of {n} facts from {len(pack['sources'])} sources")
+    except Exception:  # noqa: BLE001 - logged by the agent context; the lesson goes on without research
+        pack = {}
+    L["research"] = pack
+    L["lesson"]["research_text"] = research.as_text(pack)
+    _save(lesson_id, "lesson", L)
+    return pack
 
 
 def step_script(lesson_id: str, feedback: str = "") -> dict:
     budget.scope(lesson_id)
     L = _load(lesson_id, "lesson")
     with agent("scriptwriter", L["lesson"]["title"]) as run:
-        data = scriptwriter.write(L["lesson"], L["pos"], L["course_title"], run, feedback)
+        data = scriptwriter.write(L["lesson"], L["pos"], L["course_title"], run, feedback, L.get("research"))
     _save(lesson_id, "script", data)
     return data
 
@@ -295,8 +321,11 @@ def finalize(lesson_id: str) -> dict:
         shutil.copy(render_dir / "reel.mp4", pkg / "reel.mp4")
         shutil.copy(render_dir / "cover.jpg", pkg / "cover.jpg")
         first = hook.get("meta", {}).get("cover_title", "")
+        creds = copyright_guard.credits(script, L.get("research") or {})
         caption = (first + "\n\n" if first else "") + script["caption"].strip() + "\n\n" + \
             " ".join("#" + h for h in script["hashtags"])
+        caption = copyright_guard.caption_with_credits(caption, creds)
+        store.write_json(pkg / "credits.json", creds)
         (pkg / "caption.txt").write_text(caption, encoding="utf-8")
         shutil.copy(work(lesson_id) / "qa_report.json", pkg / "qa_report.json")
         shutil.copy(work(lesson_id) / "plan.json", pkg / "plan.json")
@@ -305,6 +334,6 @@ def finalize(lesson_id: str) -> dict:
                       hook={"spoken": hook["narration"], **hook.get("meta", {})},
                       caption_preview=caption[:160], series_label=_load(lesson_id, "plan")["series_label"],
                       meta={"format": script.get("format"), "device": script.get("device"),
-                            **(script.get("meta") or {})})
+                            "sources": len(creds), **(script.get("meta") or {})})
     store.write_json(store.OUT / "results" / f"{lesson_id}.json", result)
     return result

@@ -1,0 +1,15 @@
+{
+  "query": "Idempotent loads",
+  "fetched": "2026-12-10T17:45:03Z",
+  "results": [
+    {
+      "title": "Apache Kafka",
+      "url": "https://en.wikipedia.org/wiki/Apache_Kafka",
+      "publisher": "Wikipedia",
+      "date": "2026-11-01",
+      "licence": "CC BY-SA 4.0",
+      "text": "Apache Kafka is a distributed event store and stream-processing platform. It is an open-source system developed by the Apache Software Foundation written in Java and Scala.",
+      "source": "wikipedia"
+    }
+  ]
+}
