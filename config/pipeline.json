@@ -321,6 +321,40 @@
       "hermes",
       "dolphin",
       "ministral"
+    ],
+    "critic": [
+      {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b"
+      },
+      {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b"
+      },
+      {
+        "provider": "cloudflare",
+        "model": "@cf/openai/gpt-oss-20b"
+      },
+      {
+        "provider": "google",
+        "model": "gemma-4-31b-it"
+      },
+      {
+        "provider": "nvidia",
+        "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+      },
+      {
+        "provider": "nvidia",
+        "model": "openai/gpt-oss-20b"
+      },
+      {
+        "provider": "zai",
+        "model": "glm-4.5-flash"
+      },
+      {
+        "provider": "openrouter",
+        "model": "auto-free"
+      }
     ]
   },
   "reel": {
@@ -421,5 +455,13 @@
       "comments": 2,
       "likes": 1
     }
+  },
+  "critique": {
+    "note": "Editor critique round (agents/editor.py): runs on ab_share of lessons (stable per lesson id), only on first drafts, with the smaller models.critic chain. Skipped when the lesson has under min_tokens_left tokens or the day has used day_budget_share of budget.daily_tokens.",
+    "enabled": true,
+    "ab_share": 0.5,
+    "min_tokens_left": 20000,
+    "day_budget_share": 0.8,
+    "max_points": 5
   }
 }

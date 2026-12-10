@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import facts, llm, memory, prompts
+from . import budget, editor, facts, llm, memory, prompts
 from .curriculum import need
 
 SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
@@ -74,11 +74,48 @@ def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "") -
         prompt += "\n\n" + memory.as_prompt(notes) + "\nUse these where they apply; never repeat a lesson already taught."
         run.decide("recalled", [n["id"] for n in notes])
     data = llm.ask_json(prompt, check(lesson), system=SYSTEM, temperature=0.65)
+    if not feedback:  # QA revisions already carry concrete notes; the editor reviews first drafts only
+        data = _edit(lesson, prompt, data, run)
     data["hashtags"] = [re.sub(r"[^A-Za-z0-9_]", "", h) for h in data["hashtags"] if h]
     run.decide("format", {"format": data.get("format"), "device": data.get("device")})
     run.log(f"[{data.get('format', '?')} / {data.get('device', '?')}] {len(data['scenes'])} scenes, {sum(len(s['narration'].split()) for s in data['scenes'])} words: "
             + " > ".join(s["type"] for s in data["scenes"]))
     return data
+
+
+def _edit(lesson: dict, prompt: str, draft: dict, run) -> dict:
+    """One Editor round on half the lessons: critique the draft, revise once if asked."""
+    lid = lesson.get("id", lesson["title"])
+    arm = editor.arm(lid)
+    meta = {"critique": arm}
+    if arm == "on":
+        ok, why = editor.affordable(lid)
+        if not ok:
+            meta.update(critique="skipped", critique_reason=why)
+    if meta["critique"] == "on":
+        try:
+            note = editor.critique(lesson, draft)
+        except Exception as exc:  # noqa: BLE001 - a failed critique never costs the draft
+            run.log(f"editor unavailable ({type(exc).__name__}); keeping the draft")
+            meta.update(critique="skipped", critique_reason="editor failed")
+            note = None
+        if note and note["verdict"] == "revise":
+            notes = " ".join(note["points"])
+            try:
+                draft = llm.ask_json(prompt + "\n\nEDITOR NOTES on your previous draft - apply every point: " + notes
+                                     + "\nPrevious draft: " + editor._compact(draft),
+                                     check(lesson), system=SYSTEM, temperature=0.5)
+                meta["critique_points"] = len(note["points"])
+                run.log(f"editor: {len(note['points'])} fixes applied: {notes[:200]}")
+            except Exception as exc:  # noqa: BLE001 - BudgetExceeded or a bad rewrite: ship the draft
+                meta.update(critique_points=len(note["points"]), critique_reason=f"revision failed: {type(exc).__name__}")
+                run.log("editor revision failed; keeping the first draft")
+        elif note:
+            meta["critique_points"] = 0
+            run.log("editor: draft ships as written")
+    run.decide("critique", meta)
+    draft["meta"] = {**(draft.get("meta") or {}), **meta}
+    return draft
 
 
 def patch(lesson: dict, script: dict, notes: dict[int, list[str]], run) -> dict:

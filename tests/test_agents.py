@@ -77,7 +77,7 @@ class ContractTests(unittest.TestCase):
 
     def test_only_open_weight_models_configured(self):
         cfg = store.config()["models"]
-        for kind in ("text", "vision", "image"):
+        for kind in ("text", "vision", "image", "critic"):
             for m in cfg[kind]:
                 self.assertTrue(llm.is_open(m["model"]), m)
         self.assertFalse(llm.is_open("gemini-2.5-flash"))

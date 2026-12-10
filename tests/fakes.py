@@ -83,9 +83,15 @@ def vision():
     return {"score": 8, "issues": []}
 
 
+def critique():
+    return {"verdict": "revise", "points": ["1. Make the recap name the merge key explicitly."], "factual_error": False}
+
+
 def fake(agent_id: str, prompt: str, kind: str) -> dict:
     if kind == "vision":
         return vision()
+    if kind == "critic":
+        return critique()
     if agent_id == "curriculum_architect":
         return course(" Season 2" if "next season" in prompt else "")
     if agent_id == "lesson_planner":
