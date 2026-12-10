@@ -1,8 +1,166 @@
 {
   "agent": "art_director",
-  "runs": 54,
+  "runs": 56,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-10T06:56:38Z",
+      "finished": "2026-12-10T06:57:29Z",
+      "seconds": 50.98,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (a104fc42-52b8-4a11-9bf5-9ffa38efd082)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e7b33c8-ac6a-4417-a90a-bdcf1de30a76)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (72249809-f1d5-4168-98d1-00fb866116ee)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (94f08852-55fa-444e-abe2-4cce4db0166a)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4af41f2f-114c-49c9-8bc3-1f4653ba1377)\",\"code\"'",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a modern data‑engineering workspace with glass walls, humming servers, and a large whiteboard filled with pipeline sketches",
+        "scene_plan": [
+          {
+            "art": "a sleek open‑plan office at sunrise, glass desks, a glowing monitor displaying a pipeline diagram, soft light spilling onto a wooden table",
+            "mascot": "big"
+          },
+          {
+            "art": "a panoramic view of a data centre aisle, rows of server racks with pulsing blue LEDs, a transparent overlay of arrows tracing data movement between stages",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a cluttered desk with tangled cables and a crumpled notebook, contrasted by a tidy workstation with a clean laptop screen showing a tidy script",
+            "mascot": "corner"
+          },
+          {
+            "art": "a chaotic command line terminal filled with errors, next to a sleek terminal window highlighting the corrected command in green",
+            "mascot": "corner"
+          },
+          {
+            "art": "a calm evening rooftop with city lights, a laptop open showing a completed pipeline, the engineer raising a coffee mug in celebration",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Build a data pipeline",
+        "brief": "Use a light, cool palette anchored at hue 212 with a complementary accent at 180°, applied to soft‑blue cards floating over a subtle mesh background. The cover shows a bold numbered badge #01 in the top‑right, the title in large serif with one *italic accent* word, and a yellow highlighter underline; the badge slides in as the voice names the lesson. In the flow scene the eye lands on a flowing arrow graphic that animates on cue, then the diagram tiles appear. Code and terminal panels fade in with a calm motion as the narrator types. Each replace scene swaps an old‑style tile for a new clean one, using a red X that flips to a checkmark. End with a recap card that slides up, showing the next lesson tag and a subtle pulse on the logo.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "wide",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h11",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebef",
+            "ink": "#250e13",
+            "accent": "#097159"
+          },
+          "variety_changes": [
+            "base_hue moved to 346 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 5,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-10T06:50:52Z",
+      "finished": "2026-12-10T06:52:15Z",
+      "seconds": 82.4,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (e6e86105-64c6-48c8-be7e-9967069c631c)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (28fa337e-27fe-4c2a-b7d4-801911003e20)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4c0c7538-2719-428b-978b-a6628c87eafe)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f8261be1-e685-467a-9b57-528d339dba4d)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (fec87cf5-d482-494d-9375-8d3efaa92eca)\",\"code\"'",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a quiet night‑time data centre corridor illuminated by teal server lights and a distant city skyline",
+        "scene_plan": [
+          {
+            "art": "a dimly lit data centre hallway with rows of server racks, a soft glow from a central console, and a floating badge placeholder near the ceiling",
+            "mascot": "big"
+          },
+          {
+            "art": "an overhead view of a conveyor belt made of glowing data blocks moving toward a gear‑driven ops hub, with a subtle fog in the upper background",
+            "mascot": "corner"
+          },
+          {
+            "art": "a close‑up of a tangled cable labeled ‘raw data’, next to a clean, labeled pipe marked ‘processed stream’, the old cable crossed out with a red X",
+            "mascot": "corner"
+          },
+          {
+            "art": "a messy spreadsheet sheet floats left, a sleek database icon appears right, the spreadsheet fades as a checkmark pops over the database",
+            "mascot": "corner"
+          },
+          {
+            "art": "an old cron schedule chart slides out, a modern orchestrator dashboard slides in, the chart dims while a green pulse highlights the new UI",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a clean whiteboard surface with three hand‑drawn icons: a pipeline, a gear, and a cloud, the lower half reserved for the mascot",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data pipelines meet production ops",
+        "brief": "Use a dark background with green base hue (≈92) and a complementary accent at 180°. The thumbnail shows the badge in the top‑right corner, serif headline centered, one italic word highlighted. In each scene the first visual appears in the upper center: for flow a conveyor belt of data blocks slides in as the voice says \"pipeline\". When a replace line is spoken, the old element fades while the new element drops from the top and a red X crosses the old one. The badge number increments in the upper left for every replace scene. The terminal scene fades to a code window with typed commands. End with a recap slide that holds the badge and shows the whiteboard icons while the mascot looks up, inviting the next lesson.",
+        "design": {
+          "layout": "centered",
+          "background": "mesh",
+          "font_pair": "classic",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h0",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#210d0d",
+            "ink": "#f9f6f6",
+            "accent": "#4cf0f0"
+          },
+          "variety_changes": [
+            "base_hue moved to 0 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Sub‑second dashboard latency requirement",
       "status": "ok",
@@ -728,197 +886,33 @@
       "decisions": {},
       "models": [],
       "model_failures": 4
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:55:12Z",
-      "finished": "2026-12-09T10:55:25Z",
-      "seconds": 12.56,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "Immutable data as a vault | cards / syne / fade / mesh / light h8",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A quiet data‑lab with glass walls, faint blue server glow, and a large whiteboard behind the presenter.",
-        "scene_plan": [
-          {
-            "art": "A sleek glass table reflects soft light, a floating card hovers mid‑air with a bold numbered badge #01, blurred data racks in background.",
-            "mascot": "big"
-          },
-          {
-            "art": "A minimalist flow diagram drawn on a translucent panel, arrows glide from raw files to an immutable bucket, subtle neon lines pulse as voice mentions flow.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split view shows a mutable folder on left, a red X overlay, and a sealed vault icon on right, badge #02 appears.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A second swap displays a temporary cache icon fading, replaced by a read‑only ledger graphic, badge #03 slides in from side.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A side‑by‑side comparison panel contrasts a mutable spreadsheet screenshot with a locked parquet data file, highlighted differences glow, no mascot.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A clean whiteboard with a single bullet point summarizing immutable storage benefits, badge #04 sits top‑right, subtle shadow under card.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Immutable data as a vault",
-        "brief": "Use a light mood with base hue 259°, accent offset 150° for a soft cyan‑yellow contrast. Layout is floating cards; each scene presents one focal card that appears as the voice names it. Cover shows a bold numbered badge #01 on a floating card, presenter big bottom‑left, slide‑in motion. Flow scene animates arrows across a translucent panel, badge #02 glows. Replace scenes swap left‑right icons with a red X and a sealed vault, badge numbers slide in. Compare places two panels side by side, highlighted differences pulse. Terminal uses a clean code window, no illustration. Recap ends on a single bullet with badge #04, inviting follow‑up.",
-        "design": {
-          "layout": "cards",
-          "background": "mesh",
-          "font_pair": "syne",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f0ebf9",
-            "ink": "#150e25",
-            "accent": "#7f6a0a"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-09T10:54:40Z",
-      "finished": "2026-12-09T10:55:07Z",
-      "seconds": 27.2,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "Parquet List Showdown | split / archivo / cut / mesh / vivid h11 | adjusted: transition: zoom -> cut",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a minimalist data hub with clean glass panels and soft blue lighting",
-        "scene_plan": [
-          {
-            "art": "A sleek terminal window split across the screen, bright neon glyphs and a floating badge #01 hovering above, surrounded by subtle grid lines and a calm blue glow.",
-            "mascot": "big"
-          },
-          {
-            "art": "A split view shows a directory tree on the left and a list of Parquet files on the right, with badge #02 appearing, a gentle pulse highlighting new file names.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "The split view now shows the S3 bucket beside HDFS, with badge #03 sliding in, contrasting the two listing styles, a subtle shadow emphasizing the difference.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A clean summary board with key takeaways, badge #04 floating above, and a final call to action, all framed within a subtle grid background and soft blue accents.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Parquet List Showdown",
-        "brief": "Use a split layout with a clean header band and a solid accent header. The font pair Archivo gives a modern, legible look. Palette: vivid violet base hue ~349, accented with complementary yellow from 180 degrees offset. Scene focus: Cover shows a terminal window split across the screen, badge #01 floating above. Replace scenes introduce a directory tree and Parquet list, badge #02 appears, then S3 vs HDFS view, badge #03 slides in. Code and terminal scenes keep the background clean; text panels appear on the upper half. Recap presents a summary board with badge #04. Motion is medium; transitions are zoom; captions use block style.",
-        "design": {
-          "layout": "split",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "cut",
-          "caption_style": "block",
-          "hue_family": "h11",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#b81e3a",
-            "ink": "#ffffff",
-            "accent": "#6afbe1"
-          },
-          "variety_changes": [
-            "transition: zoom -> cut"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 4,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Sub‑second dashboard latency requirement",
+    "subject": "Typical Day: End‑to‑End Pipeline",
     "status": "ok",
-    "started": "2026-12-09T22:29:50Z",
-    "finished": "2026-12-09T22:30:34Z",
-    "seconds": 43.98,
-    "run_id": "48412484600",
+    "started": "2026-12-10T06:56:38Z",
+    "finished": "2026-12-10T06:57:29Z",
+    "seconds": 50.98,
+    "run_id": "48490246350",
     "error": null,
     "log": [
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6352c605-f649-4ebd-94a9-f7b684030784)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (b8794ef9-91c5-41fd-9b7a-03e3d0344c8e)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (68233ad0-defc-4bbd-bd1f-0b3bd03aa096)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (bd33e6d3-8d4c-49b2-8e8c-78d95e150425)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (50b55461-a1a8-4f3f-9a43-bd498cd0dc9e)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (a104fc42-52b8-4a11-9bf5-9ffa38efd082)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e7b33c8-ac6a-4417-a90a-bdcf1de30a76)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (72249809-f1d5-4168-98d1-00fb866116ee)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (94f08852-55fa-444e-abe2-4cce4db0166a)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4af41f2f-114c-49c9-8bc3-1f4653ba1377)\",\"code\"'",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "A minimalist, warm-lit studio space with soft yellow ambient light and clean, hard-edged geometric shadows.",
+      "world": "a modern data‑engineering workspace with glass walls, humming servers, and a large whiteboard filled with pipeline sketches",
       "scene_plan": [
         {
-          "art": "A massive, floating 3D number '500' in bold black, with a red 'X' stamped over it, sitting on a soft cream surface with hard shadows.",
+          "art": "a sleek open‑plan office at sunrise, glass desks, a glowing monitor displaying a pipeline diagram, soft light spilling onto a wooden table",
           "mascot": "big"
         },
         {
-          "art": "A simple line drawing of a dashboard screen with a loading spinner, surrounded by scattered paper sheets representing unoptimized data.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A stack of heavy, textured paper files labeled with abstract symbols, being pushed away by a sleek, transparent crystal block.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A single, clean database cylinder icon emitting a fast, yellow pulse wave, contrasted against a dark, cluttered background of fragmented disks.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A visual metaphor of a data pipe narrowing and accelerating, with yellow light streaking through the center against a dark backdrop.",
+          "art": "a panoramic view of a data centre aisle, rows of server racks with pulsing blue LEDs, a transparent overlay of arrows tracing data movement between stages",
           "mascot": "corner"
         },
         {
@@ -926,44 +920,55 @@
           "mascot": "none"
         },
         {
-          "art": "A simple, bold arrow pointing right with a question mark at the end, floating on a clean cream background with subtle grid lines.",
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "a cluttered desk with tangled cables and a crumpled notebook, contrasted by a tidy workstation with a clean laptop screen showing a tidy script",
+          "mascot": "corner"
+        },
+        {
+          "art": "a chaotic command line terminal filled with errors, next to a sleek terminal window highlighting the corrected command in green",
+          "mascot": "corner"
+        },
+        {
+          "art": "a calm evening rooftop with city lights, a laptop open showing a completed pipeline, the engineer raising a coffee mug in celebration",
           "mascot": "corner"
         }
       ],
-      "concept": "Latency as a physical distance between storage and screen.",
-      "brief": "Neo-brutalist sticker aesthetic on a warm cream background (hue 56) with heavy black sans-serif and thick yellow accents. High contrast, hard drop shadows, and punchy motion. The cover features a massive '500ms' badge with a red X, instantly signaling the problem. In the replace scenes, oversized tiles slide in from the left, with the old method (e.g., 'CSV') getting a bold red strike-through while the new method (e.g., 'Parquet') glows in the accent color. The terminal scene types out a query with a highlighted line showing the speed up. The final recap scene frames a question: 'How fast is fast enough?' Keep the upper half of the frame calm for text overlays. The mascot reacts with subtle head nods or eyebrow raises in the corner, maintaining a calm, senior engineer vibe.",
+      "concept": "Build a data pipeline",
+      "brief": "Use a light, cool palette anchored at hue 212 with a complementary accent at 180°, applied to soft‑blue cards floating over a subtle mesh background. The cover shows a bold numbered badge #01 in the top‑right, the title in large serif with one *italic accent* word, and a yellow highlighter underline; the badge slides in as the voice names the lesson. In the flow scene the eye lands on a flowing arrow graphic that animates on cue, then the diagram tiles appear. Code and terminal panels fade in with a calm motion as the narrator types. Each replace scene swaps an old‑style tile for a new clean one, using a red X that flips to a checkmark. End with a recap card that slides up, showing the next lesson tag and a subtle pulse on the logo.",
       "design": {
-        "layout": "sticker",
-        "background": "solid",
-        "font_pair": "archivo",
-        "transition": "wipe",
-        "caption_style": "reveal",
-        "hue_family": "h8",
+        "layout": "cards",
+        "background": "mesh",
+        "font_pair": "wide",
+        "transition": "fade",
+        "caption_style": "block",
+        "hue_family": "h11",
         "mood": "light",
-        "motion": "punchy",
+        "motion": "calm",
         "palette": {
-          "bg": "#efebf9",
-          "ink": "#150e25",
-          "accent": "#547109"
+          "bg": "#f9ebef",
+          "ink": "#250e13",
+          "accent": "#097159"
         },
         "variety_changes": [
-          "transition: push -> wipe",
-          "base_hue moved to 257 (away from recent colours)"
+          "base_hue moved to 346 (away from recent colours)"
         ]
       },
       "illustrations": {
         "made": 0,
-        "planned": 6,
+        "planned": 5,
         "models": []
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-09T22:33:16Z"
+  "updated": "2026-12-10T07:07:27Z"
 }

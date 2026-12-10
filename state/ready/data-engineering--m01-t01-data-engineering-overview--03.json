@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03",
+  "title": "Typical Day: End‑to‑End Pipeline",
+  "domain": "data-engineering",
+  "run_id": "48490246350",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--03",
+  "sha256": "c721fa8e858c967daa2cdfe921684a1342f666eb19c27acfc35497f9af73be19",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 3",
+  "hook": {
+    "spoken": "Everyone copies files manually, but a single Airflow trigger saves hours each week.",
+    "pattern": "contrarian",
+    "score": 7.0,
+    "why": "Challenges a common habit with concrete time saving.",
+    "cover_style": "negative",
+    "cover_title": "Never copy files manually"
+  },
+  "caption_preview": "Never copy files manually\n\nA common pain point is ending a pipeline with flat CSV files that are slow to query.\nSwitching to partitioned Parquet and orchestrati",
+  "created": "2026-12-10T07:00:16Z"
+}

@@ -53,5 +53,27 @@
     "mood": "light",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--08",
     "at": "2026-12-09T22:33:01Z"
+  },
+  {
+    "layout": "centered",
+    "background": "mesh",
+    "font_pair": "classic",
+    "transition": "fade",
+    "caption_style": "block",
+    "hue_family": "h0",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--02",
+    "at": "2026-12-10T06:54:39Z"
+  },
+  {
+    "layout": "cards",
+    "background": "mesh",
+    "font_pair": "wide",
+    "transition": "fade",
+    "caption_style": "block",
+    "hue_family": "h11",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03",
+    "at": "2026-12-10T07:00:16Z"
   }
 ]

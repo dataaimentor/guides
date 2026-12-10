@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--02",
+  "title": "Bridging Data Science and Operations",
+  "domain": "data-engineering",
+  "run_id": "48490246350",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--02",
+  "sha256": "e8a6f6caa0d531bfa4b8d356d7cacf6d38dd025655b760df62b3ccc6b721c6f0",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 2",
+  "hook": {
+    "spoken": "Storing raw CSVs in S3 caused a nightly data loss that delayed releases by four hours.",
+    "pattern": "costly_mistake",
+    "score": 8.0,
+    "why": "Shows concrete pain and a clear failure point.",
+    "cover_style": "warning",
+    "cover_title": "Raw CSV dumps crash pipelines"
+  },
+  "caption_preview": "Raw CSV dumps crash pipelines\n\nData engineers often wrestle with scattered CSV files that break reproducibility.\nBy versioning data and automating pipelines, we",
+  "created": "2026-12-10T06:54:39Z"
+}

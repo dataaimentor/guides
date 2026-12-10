@@ -1,8 +1,182 @@
 {
   "agent": "video_qa",
-  "runs": 53,
+  "runs": 55,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-10T06:59:08Z",
+      "finished": "2026-12-10T07:00:15Z",
+      "seconds": 67.01,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-10T06:53:29Z",
+      "finished": "2026-12-10T06:54:39Z",
+      "seconds": 70.28,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Sub‑second dashboard latency requirement",
       "status": "ok",
@@ -884,190 +1058,15 @@
         "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T15:36:57Z",
-      "finished": "2026-12-09T15:38:17Z",
-      "seconds": 80.42,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "REJECTED - 8/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 30}]; ocr_readability: [{\"scene\": 0, \"type\": \"cover\", \"match\": 0.44}, {\"scene\": 3, \"type\": \"flow\", \"match\": 0.27}]; scene_sync: [{\"scene\": 1, \"drift\": -0.83}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 8,
-          "total": 12,
-          "failed": [
-            "layout",
-            "ocr_readability",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:56:53Z",
-      "finished": "2026-12-09T10:58:19Z",
-      "seconds": 85.92,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 40 · Data Storage Basics\", \"px\": 29}, {\"scene\": 2, \"type\": \"replace\", \"kind\": \"font_too_small\", \"text\": \"#01\", \"px\": 19}, {\"scene\": 2, \"type\": \"rep; ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.45}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout",
-            "ocr_readability"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Sub‑second dashboard latency requirement",
+    "subject": "Typical Day: End‑to‑End Pipeline",
     "status": "ok",
-    "started": "2026-12-09T22:32:05Z",
-    "finished": "2026-12-09T22:33:00Z",
-    "seconds": 55.44,
-    "run_id": "48412484600",
+    "started": "2026-12-10T06:59:08Z",
+    "finished": "2026-12-10T07:00:15Z",
+    "seconds": 67.01,
+    "run_id": "48490246350",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1151,5 +1150,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-09T22:33:16Z"
+  "updated": "2026-12-10T07:07:27Z"
 }

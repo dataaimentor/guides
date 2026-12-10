@@ -1,8 +1,68 @@
 {
   "agent": "video_producer",
-  "runs": 53,
+  "runs": 55,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Typical Day: End‑to‑End Pipeline",
+      "status": "ok",
+      "started": "2026-12-10T06:57:29Z",
+      "finished": "2026-12-10T06:59:08Z",
+      "seconds": 98.63,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "rendered 51.22s, 1229 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 51.22,
+          "frames": 1229,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Bridging Data Science and Operations",
+      "status": "ok",
+      "started": "2026-12-10T06:52:15Z",
+      "finished": "2026-12-10T06:53:29Z",
+      "seconds": 73.99,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "rendered 62.23s, 1493 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 62.23,
+          "frames": 1493,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Sub‑second dashboard latency requirement",
       "status": "ok",
@@ -304,87 +364,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T15:35:43Z",
-      "finished": "2026-12-09T15:36:57Z",
-      "seconds": 73.56,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "rendered 55.19s, 1325 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.19,
-          "frames": 1325,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:55:25Z",
-      "finished": "2026-12-09T10:56:53Z",
-      "seconds": 87.71,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "rendered 47.27s, 1135 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 47.27,
-          "frames": 1135,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            1,
-            0.48,
-            0.48,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Sub‑second dashboard latency requirement",
+    "subject": "Typical Day: End‑to‑End Pipeline",
     "status": "ok",
-    "started": "2026-12-09T22:30:34Z",
-    "finished": "2026-12-09T22:32:05Z",
-    "seconds": 90.45,
-    "run_id": "48412484600",
+    "started": "2026-12-10T06:57:29Z",
+    "finished": "2026-12-10T06:59:08Z",
+    "seconds": 98.63,
+    "run_id": "48490246350",
     "error": null,
     "log": [
-      "rendered 57.15s, 1372 frames, voice am_michael, text scale 0.92-1.00"
+      "rendered 51.22s, 1229 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 57.15,
-        "frames": 1372,
+        "duration_sec": 51.22,
+        "frames": 1229,
         "voice": "am_michael",
         "text_scale": [
           1,
-          0.92,
+          1,
           1,
           1,
           1,
@@ -399,5 +399,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-09T22:33:16Z"
+  "updated": "2026-12-10T07:07:27Z"
 }

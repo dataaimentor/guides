@@ -1,14 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "48412484600",
-  "finished": "2026-12-09T22:33:16Z",
+  "run_id": "48490246350",
+  "finished": "2026-12-10T07:07:27Z",
   "approved": [
-    "Sub‑second dashboard latency requirement"
+    "Bridging Data Science and Operations",
+    "Typical Day: End‑to‑End Pipeline"
   ],
   "failed": [
-    "S3 eventual consistency causing duplicate processing",
-    "ACID vs BASE for analytics workloads",
-    "Dimensional model in Snowflake vs DynamoDB"
+    "data-engineering--m01-t01-data-engineering-overview--01"
   ],
-  "events": 49
+  "events": 14
 }

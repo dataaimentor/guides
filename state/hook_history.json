@@ -28,5 +28,17 @@
     "pattern": "story",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--08"
+  },
+  {
+    "spoken": "Storing raw CSVs in S3 caused a nightly data loss that delayed releases by four hours.",
+    "pattern": "costly_mistake",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--02"
+  },
+  {
+    "spoken": "Everyone copies files manually, but a single Airflow trigger saves hours each week.",
+    "pattern": "contrarian",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--03"
   }
 ]

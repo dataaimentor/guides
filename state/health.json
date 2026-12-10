@@ -1,27 +1,28 @@
 {
-  "checked": "2026-12-10T02:12:33Z",
+  "checked": "2026-12-10T07:07:27Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
     "last run failed for: publisher"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 71,
+  "ready": 3,
+  "runway_days": 1.5,
+  "backlog": 69,
   "course_progress": {
     "posted": 2,
     "planned_lessons": 74
   },
   "next_up": [
-    "Sub‑second dashboard latency requirement"
+    "Sub‑second dashboard latency requirement",
+    "Bridging Data Science and Operations",
+    "Typical Day: End‑to‑End Pipeline"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-09T22:28:26Z"
+      "at": "2026-12-10T06:48:14Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +30,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-09T21:44:42Z"
+      "at": "2026-12-10T06:48:14Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,23 +38,23 @@
     },
     "scriptwriter": {
       "status": "ok",
-      "at": "2026-12-09T22:29:43Z"
+      "at": "2026-12-10T06:56:17Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-09T22:29:50Z"
+      "at": "2026-12-10T06:56:38Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-09T22:30:34Z"
+      "at": "2026-12-10T06:57:29Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-09T22:32:05Z"
+      "at": "2026-12-10T06:59:08Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-09T22:33:00Z"
+      "at": "2026-12-10T07:00:15Z"
     },
     "publisher": {
       "status": "failed",

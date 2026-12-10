@@ -1,8 +1,66 @@
 {
   "agent": "supervisor",
-  "runs": 120,
+  "runs": 122,
   "failures": 0,
   "recent": [
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-10T06:48:14Z",
+      "finished": "2026-12-10T06:48:14Z",
+      "seconds": 0.01,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Defining the Data Engineer Role",
+          "Bridging Data Science and Operations",
+          "Typical Day: End‑to‑End Pipeline"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-10T06:48:14Z",
+      "finished": "2026-12-10T06:48:14Z",
+      "seconds": 0.0,
+      "run_id": "48490246350",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "revision 2",
       "status": "ok",
@@ -236,71 +294,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-09T15:38:18Z",
-      "finished": "2026-12-09T15:38:18Z",
-      "seconds": 0.0,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "QA rejected (audio, text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "audio",
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-09T15:30:56Z",
-      "finished": "2026-12-09T15:30:56Z",
-      "seconds": 0.01,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Immutable storage for raw data",
-          "Listing Parquet files on HDFS vs S3",
-          "Low‑cost archival with occasional ad‑hoc queries",
-          "Billions of small files: HDFS vs S3"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "revision 2",
+    "subject": "hand-off",
     "status": "ok",
-    "started": "2026-12-09T22:28:26Z",
-    "finished": "2026-12-09T22:28:26Z",
-    "seconds": 0.0,
-    "run_id": "48412484600",
+    "started": "2026-12-10T06:48:14Z",
+    "finished": "2026-12-10T06:48:14Z",
+    "seconds": 0.01,
+    "run_id": "48490246350",
     "error": null,
     "log": [
-      "QA rejected (audio); routing feedback"
+      "claimed 3 lessons from Data Engineering"
     ],
     "decisions": {
-      "revision": {
-        "attempt": 2,
-        "categories": [
-          "audio"
-        ]
-      }
+      "claimed": [
+        "Defining the Data Engineer Role",
+        "Bridging Data Science and Operations",
+        "Typical Day: End‑to‑End Pipeline"
+      ]
     },
     "models": [],
     "model_failures": 0
@@ -308,5 +320,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-09T22:33:16Z"
+  "updated": "2026-12-10T07:07:27Z"
 }
