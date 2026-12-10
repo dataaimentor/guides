@@ -1,8 +1,29 @@
 {
   "agent": "publisher",
-  "runs": 21,
+  "runs": 22,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-10T20:00:57Z",
+      "finished": "2026-12-10T20:00:58Z",
+      "seconds": 0.94,
+      "run_id": "48634888173",
+      "error": null,
+      "log": [
+        "dry run: would release reel-2026-12-10-typical-day-end-to-end-pipeline"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-10-typical-day-end-to-end-pipeline",
+          "title": "Typical Day: End‑to‑End Pipeline",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 3"
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -197,41 +218,24 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-08T08:31:54Z",
-      "finished": "2026-12-08T08:31:54Z",
-      "seconds": 0.0,
-      "run_id": "48019970871",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-10T15:34:47Z",
-    "finished": "2026-12-10T15:34:53Z",
-    "seconds": 5.94,
-    "run_id": "48582067064",
+    "started": "2026-12-10T20:00:57Z",
+    "finished": "2026-12-10T20:00:58Z",
+    "seconds": 0.94,
+    "run_id": "48634888173",
     "error": null,
     "log": [
-      "released reel-2026-12-10-bridging-data-science-and-operations - Zapier posts it to Instagram; saved archive/reel-2026-12-10-bridging-data-science-and-operations.mp4"
+      "dry run: would release reel-2026-12-10-typical-day-end-to-end-pipeline"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-10-bridging-data-science-and-operations",
-        "title": "Bridging Data Science and Operations",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 2"
+        "tag": "reel-2026-12-10-typical-day-end-to-end-pipeline",
+        "title": "Typical Day: End‑to‑End Pipeline",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 3"
       }
     },
     "models": [],
@@ -240,5 +244,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-10T15:34:53Z"
+  "updated": "2026-12-10T20:00:58Z"
 }
