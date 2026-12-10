@@ -266,6 +266,59 @@ def digest(days: int = 7) -> str:
     return text
 
 
+def posting_problems() -> list[dict]:
+    """Every QA-approved reel must end up live on Instagram. Flags each place one can fall through."""
+    out = []
+    retention = int(store.config()["buffer"].get("artifact_retention_days", 30))
+    for p in sorted((store.STATE / "ready").glob("*.json")):
+        r = store.read_json(p)
+        age = store.now() - _ts(r.get("created"))
+        if age > timedelta(days=retention - 3):
+            out.append(_p(f"expiring:{r['lesson_id']}", f"Approved reel about to expire unposted: {r['title']}"[:90],
+                          f"in the buffer for {age.days} days; its artifact is kept {retention} days. "
+                          "Check that AUTO_PUBLISH is on and the publish slots run.", "high"))
+    for p in sorted((store.STATE / "stranded").glob("*.json")):
+        r = store.read_json(p)
+        out.append(_p(f"stranded:{r['lesson_id']}", f"Approved reel could not be published: {r['title']}"[:90],
+                      f"{r.get('why')} (at {r.get('stranded')}). The lesson went back to the backlog to be made again; "
+                      f"delete state/stranded/{r['lesson_id']}.json once handled.", "high"))
+    conf = store.read_json(store.STATE / "insights" / "post_confirmation.json", {})
+    for lid in conf.get("missing", []):
+        item = store.read_json(store.STATE / "posted" / f"{lid}.json", {})
+        out.append(_p(f"unposted:{lid}", f"Released reel not found on Instagram: {item.get('title', lid)}"[:90],
+                      f"released as {item.get('tag')} at {item.get('posted')}, but no matching post appeared in the "
+                      "Instagram metrics within 26 hours. Check the Zapier zap's task history, then re-run it for this "
+                      "release (do not create a second release, or it may post twice).", "high"))
+    return out
+
+
+def _ts(s):
+    from datetime import datetime, timezone
+    try:
+        return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return store.now()
+
+
+def posting_audit(issues: bool = True) -> dict:
+    """Full audit of the publish path; its own state file, so a problem closes as soon as it is gone."""
+    probs = {p["key"]: p for p in posting_problems()}
+    path = flow_dir() / "posting.json"
+    state = store.read_json(path, {})
+    now = store.stamp()
+    for key, p in probs.items():
+        cur = state.get(key, {"first_seen": now, "count": 0})
+        cur.update(p, last_seen=now, count=cur["count"] + 1, status="open")
+        state[key] = cur
+    for key, cur in state.items():
+        if key not in probs and cur.get("status") == "open":
+            cur.update(status="resolved", resolved=now)
+    store.write_json(path, state)
+    acts = sync_issues(state, dry_run=not issues)
+    print(f"posting audit: {len(probs)} problems; issues: {', '.join(acts) or 'no change'}")
+    return {"problems": sorted(probs), "issues": acts}
+
+
 def run(claimed: list[str], results_glob: str, events_glob: str, issues: bool = True) -> dict:
     from .events import agent
     results = {}

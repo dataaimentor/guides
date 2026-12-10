@@ -16,7 +16,7 @@
     "target_ready_reels": 4,
     "max_reels_per_produce_run": 4,
     "min_backlog_lessons": 14,
-    "artifact_retention_days": 14
+    "artifact_retention_days": 30
   },
   "models": {
     "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. model 'auto' adds every open chat model that provider lists at run time (up to 'max'). Quota is per account, not per model, except on Groq (per model): Cloudflare 10k neurons/day, OpenRouter ~50 req/day, NVIDIA ~40 req/min, Mistral, SambaNova, Google and Z.ai each have their own account cap. OVHcloud needs no key: 2 requests/min per model, so it sits near the end. When a provider says its daily allowance is gone, the rest of the run skips it.",
@@ -468,7 +468,8 @@
       "reposts": 3,
       "comments": 2,
       "likes": 1
-    }
+    },
+    "confirm_hours": 26
   },
   "critique": {
     "note": "Editor critique round (agents/editor.py): runs on ab_share of lessons (stable per lesson id), only on first drafts, with the smaller models.critic chain. Skipped when the lesson has under min_tokens_left tokens or the day has used day_budget_share of budget.daily_tokens.",
