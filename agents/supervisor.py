@@ -61,7 +61,8 @@ def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob
                 store.write_json(store.STATE / "ready" / f"{lid}.json", {
                     k: r[k] for k in ("lesson_id", "title", "domain", "run_id", "artifact", "sha256",
                                       "series_label", "hook", "caption_preview")} | {"created": r["finished"], "meta": r.get("meta") or {}})
-                dh.append({**r["fingerprint"], "lesson_id": lid, "at": r["finished"]})
+                dh.append({**r["fingerprint"], "lesson_id": lid, "at": r["finished"],
+                           **({"template": r["meta"]["template"]} if (r.get("meta") or {}).get("template") else {})})
                 hh.append({"spoken": r["hook"]["spoken"], "pattern": r["hook"].get("pattern"),
                            "cover_style": r["hook"].get("cover_style"), "lesson_id": lid})
                 C.release_claim(lid, failed=False)

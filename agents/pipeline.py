@@ -27,7 +27,7 @@ from pathlib import Path
 
 from engine import design as D
 
-from . import art_director, budget, copyright_guard, hook_specialist, memory, research, scriptwriter, store, topic_scout, video_producer, video_qa
+from . import art_director, budget, copyright_guard, design_agent, hook_specialist, memory, research, scriptwriter, store, topic_scout, video_producer, video_qa
 from . import curriculum as C
 from .events import agent
 
@@ -164,6 +164,10 @@ def step_art(lesson_id: str, feedback: str = "", keep_images: bool = False) -> d
             run.log("kept the existing illustrations; only the design changed")
         else:
             art["scene_files"] = illustrate(lesson_id, art, cfg, run)
+        plate = design_agent.cover_plate(L["lesson"], L["pos"]["number"], art, work(lesson_id), design_agent.load_recent(), run)
+        if plate:  # the designed plate (with the cover illustration composited in) becomes the cover background
+            art["scene_files"] = [plate["file"]] + list(art["scene_files"][1:])
+            art["template"] = plate["template"]
     _save(lesson_id, "art", art)
     return art
 
@@ -334,6 +338,6 @@ def finalize(lesson_id: str) -> dict:
                       hook={"spoken": hook["narration"], **hook.get("meta", {})},
                       caption_preview=caption[:160], series_label=_load(lesson_id, "plan")["series_label"],
                       meta={"format": script.get("format"), "device": script.get("device"),
-                            "sources": len(creds), **(script.get("meta") or {})})
+                            "sources": len(creds), "template": art.get("template"), **(script.get("meta") or {})})
     store.write_json(store.OUT / "results" / f"{lesson_id}.json", result)
     return result
