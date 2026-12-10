@@ -21,6 +21,29 @@ def _gh(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check)
 
 
+def strand(item: dict, why: str) -> None:
+    """An approved reel that could not be published: record it (the Flow Monitor raises it) and
+    return the lesson to the backlog so it is produced again instead of silently disappearing."""
+    store.write_json(store.STATE / "stranded" / f"{item['lesson_id']}.json",
+                     {**item, "stranded": store.stamp(), "why": why})
+    (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+
+
+def ensure_asset(tag: str, reel: Path, run, attempts: int = 3) -> None:
+    """Verify the release carries reel.mp4; re-upload if not. Raises (slot fails, reel stays ready) if it never does."""
+    import time
+    for i in range(attempts):
+        got = _gh("release", "view", tag, "--json", "assets", "--jq", ".assets[] | [.name, .size] | @tsv", check=False)
+        sizes = dict(line.split("\t") for line in got.stdout.splitlines() if "\t" in line)
+        if int(sizes.get(reel.name, 0) or 0) == reel.stat().st_size:
+            run.decide("release_asset", {"tag": tag, "verified": True, "attempt": i + 1})
+            return
+        run.log(f"release {tag} has no complete {reel.name} (attempt {i + 1}); uploading it again")
+        _gh("release", "upload", tag, str(reel), "--clobber", check=False)
+        time.sleep(3 * (i + 1))
+    raise RuntimeError(f"release {tag} still has no {reel.name} after {attempts} uploads; reel stays in the buffer")
+
+
 def publish(dry_run: bool = False) -> dict | None:
     ready = sorted((store.read_json(p) for p in (store.STATE / "ready").glob("*.json")), key=lambda r: r["created"])
     with agent("publisher", "next slot") as run:
@@ -35,13 +58,13 @@ def publish(dry_run: bool = False) -> dict | None:
             reel = dest / "reel.mp4"
             if got.returncode != 0 or not reel.exists():
                 run.log(f"artifact for {item['title']} unavailable ({got.stderr.strip()[:120]}); returning it to backlog")
-                (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+                strand(item, "artifact unavailable: " + got.stderr.strip()[:160])
                 continue
             sha = hashlib.sha256(reel.read_bytes()).hexdigest()
             qa = json.loads((dest / "qa_report.json").read_text())
             if sha != item["sha256"] or not qa.get("approved"):
                 run.log(f"integrity check failed for {item['title']}; skipping it")
-                (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+                strand(item, "integrity check failed (checksum or QA report)")
                 continue
             date = store.now().strftime("%Y-%m-%d")
             tag = f"reel-{date}-{store.slugify(item['title'], 40)}"
@@ -53,6 +76,7 @@ def publish(dry_run: bool = False) -> dict | None:
             if not exists:
                 _gh("release", "create", tag, str(reel), "--title", f"{item.get('series_label', '')}: {item['title']}"[:120],
                     "--notes-file", str(dest / "caption.txt"))
+            ensure_asset(tag, reel, run)  # Zapier needs reel.mp4 on the release; never mark posted without it
             archive = store.ROOT / "archive"
             archive.mkdir(exist_ok=True)
             shutil.copy(reel, archive / f"{tag}.mp4")

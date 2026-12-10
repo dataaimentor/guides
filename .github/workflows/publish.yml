@@ -17,6 +17,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write
 
 concurrency:
   group: publish
@@ -38,6 +39,10 @@ jobs:
         with: { python-version: "3.11" }
       - name: "Agent: Publisher (GitHub Release -> Zapier -> Instagram)"
         run: python -m agents.cli publish ${{ (github.event_name == 'workflow_dispatch' && inputs.dry_run) && '--dry-run' || '' }}
+      - name: "Agent: Flow Monitor (publish path audit)"
+        if: always()
+        continue-on-error: true
+        run: python -m agents.cli flow --posting
       - name: Save posted state
         if: always()
         run: >-

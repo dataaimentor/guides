@@ -42,6 +42,7 @@ DEFAULTS = {
     "source_order": ["windsor", "graph", "snapshot"],
     "windsor_account": "17841476956181310",
     "min_age_hours": 48,
+    "confirm_hours": 26,
     "keep_days": 120,
     "shrink_k": 5,
     "explore_share": 0.3,
@@ -405,12 +406,46 @@ def choose_hook(ranked: list[tuple[float, float, dict]], seed: str) -> tuple[tup
                   "cover_arm": pick[2]["cover"]["style"], "theta": round(t, 4)}
 
 
+def confirm_posts(run=None) -> dict:
+    """Read back Instagram: mark each released reel confirmed once its post shows up in the metrics.
+
+    Zapier gives no delivery receipt, so the daily Windsor / Graph pull is the confirmation:
+    a reel counts as live when a post with its cover title (the caption's first line) appears,
+    or one appears within 3 hours after its release. Returns confirmed / waiting / missing lists."""
+    metrics = list(load_metrics().values())
+    by_title = {_key(m.get("first_line", "")): m for m in metrics if m.get("first_line")}
+    hours = int(cfg().get("confirm_hours", 26))
+    out = {"confirmed": [], "waiting": [], "missing": []}
+    for p in sorted((store.STATE / "posted").glob("*.json")):
+        item = store.read_json(p)
+        if item.get("ig_media_id"):
+            continue
+        m = by_title.get(_key((item.get("hook") or {}).get("cover_title", "")))
+        pt = _parse_ts(item.get("posted", ""))
+        if m is None and pt:
+            m = next((x for x in metrics if (t := _parse_ts(x.get("ts", ""))) and timedelta(0) <= t - pt <= timedelta(hours=3)), None)
+        if m:
+            item.update(ig_media_id=m["id"], ig_posted=m.get("ts"), ig_confirmed=store.stamp())
+            store.write_json(p, item)
+            out["confirmed"].append(item["lesson_id"])
+        elif pt and store.now() - pt > timedelta(hours=hours):
+            out["missing"].append(item["lesson_id"])
+        else:
+            out["waiting"].append(item["lesson_id"])
+    store.write_json(insights_dir() / "post_confirmation.json", {"checked": store.stamp(), **out})
+    if run:
+        run.decide("instagram_confirmation", out)
+    return out
+
+
 def run_daily() -> dict:
     from .events import agent
     with agent("engagement_analyst", "daily scores") as run:
         src = fetch(run)
         run.decide("source", src)
+        conf = confirm_posts(run) if src != "snapshot" else {"confirmed": [], "waiting": [], "missing": []}
         res = analyse(run)
+        res["confirmation"] = conf
         run.log(f"scored {res['scored']} reels ({res['pipeline']} from the pipeline) from {src}; "
                 f"{len(res['insights'])} insights saved to shared memory")
         return res

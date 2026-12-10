@@ -113,7 +113,7 @@ jobs:
         run: python -m agents.cli finalize --lesson "${{ matrix.lesson }}" || echo "approved=false" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         if: steps.fin.outputs.approved == 'true'
-        with: { name: "reel-${{ matrix.lesson }}", path: "out/package/${{ matrix.lesson }}/", retention-days: 14 }
+        with: { name: "reel-${{ matrix.lesson }}", path: "out/package/${{ matrix.lesson }}/", retention-days: 30 }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

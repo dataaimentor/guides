@@ -38,6 +38,7 @@ def main(argv=None) -> int:
     fl.add_argument("--events", default="dl/*/events.jsonl")
     fl.add_argument("--no-issues", action="store_true")
     fl.add_argument("--digest", action="store_true", help="only write the weekly digest")
+    fl.add_argument("--posting", action="store_true", help="audit the publish path: every approved reel must reach Instagram")
     sub.add_parser("engage", help="Engagement Analyst: pull metrics, score reels, update the hook A/B test")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
@@ -105,6 +106,8 @@ def main(argv=None) -> int:
         from . import flow_monitor
         if a.digest:
             print(flow_monitor.digest())
+        elif a.posting:
+            flow_monitor.posting_audit(issues=not a.no_issues)
         else:
             try:
                 flow_monitor.run(json.loads(a.claimed), a.results, a.events, issues=not a.no_issues)
