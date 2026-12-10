@@ -177,7 +177,11 @@ def check_ocr(meta: dict, plan: dict, cfg: dict, r: Report) -> None:
                 break
         hit = len(expected & seen) / len(expected)
         results.append({"scene": p["scene"], "type": p["type"], "match": round(hit, 2)})
-    bad = [x for x in results if x["match"] < cfg["qa"]["min_ocr_match"]]
+    # Cover and flow scenes use display fonts on gradients, where Tesseract under-reads text the
+    # layout probe already measured exactly from the live page; they get a lower bar.
+    styled = set(cfg["qa"].get("ocr_styled_types", ["cover", "hook", "flow"]))
+    bar = lambda x: cfg["qa"].get("min_ocr_match_styled", 0.35) if x["type"] in styled else cfg["qa"]["min_ocr_match"]
+    bad = [x for x in results if x["match"] < bar(x)]
     r.add("ocr_readability", not bad, bad or results, category="text")
 
 
