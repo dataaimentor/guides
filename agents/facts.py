@@ -27,7 +27,7 @@ def claims(text: str) -> set[str]:
 
 
 def allowed_from(lesson: dict, extra: str = "") -> set[str]:
-    src = " ".join(str(lesson.get(k) or "") for k in ("title", "angle", "scenario", "code_hint"))
+    src = " ".join(str(lesson.get(k) or "") for k in ("title", "angle", "scenario", "code_hint", "research_text"))
     src += " " + " ".join(lesson.get("key_points") or []) + " " + extra
     return {re.sub(r"[^\d.]", "", m.group(0)).strip(".") for m in NUM.finditer(src)} - {""}
 

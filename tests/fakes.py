@@ -102,4 +102,6 @@ def fake(agent_id: str, prompt: str, kind: str) -> dict:
         return hook()
     if agent_id == "art_director":
         return art()
+    if agent_id == "research_agent":
+        return {"facts": [{"text": "Apache Kafka keeps records in an append-only log split into partitions.", "source": "S1"}]}
     raise AssertionError(f"unexpected model call from {agent_id}")

@@ -457,5 +457,27 @@
     "min_tokens_left": 20000,
     "day_budget_share": 0.8,
     "max_points": 5
+  },
+  "research": {
+    "note": "Research Agent (agents/research.py), in the plan job: keyless sources first (wikipedia, arxiv, hackernews); tavily only with TAVILY_API_KEY. Results cached cache_days in state/research/cache. One small model call drafts at most max_facts facts; skipped once the day has used day_budget_share of budget.daily_tokens.",
+    "enabled": true,
+    "sources": [
+      "wikipedia",
+      "arxiv",
+      "hackernews",
+      "tavily"
+    ],
+    "per_source": 2,
+    "max_sources": 6,
+    "max_facts": 4,
+    "cache_days": 14,
+    "day_budget_share": 0.7,
+    "snippet_chars": 700
+  },
+  "copyright": {
+    "note": "Copyright Guard (agents/copyright_guard.py): blocks a script that shares max_shared_words consecutive words with a source or copies more than max_copied_code_lines code lines; credits go into the caption within caption_limit.",
+    "max_shared_words": 15,
+    "max_copied_code_lines": 10,
+    "caption_limit": 2200
   }
 }

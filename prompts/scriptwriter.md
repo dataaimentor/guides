@@ -51,5 +51,6 @@ that invites engineers to share their experience, then the line
 Return JSON only:
 {"format": str, "device": str,
  "scenes": [{"type": str, "narration": str, "content": {...}}],
- "caption": str, "hashtags": [str]}
+ "caption": str, "hashtags": [str], "sources": [str]}
+("sources": ids of the research facts you used, e.g. ["S1"]; [] if none or no research was given.)
 $feedback
