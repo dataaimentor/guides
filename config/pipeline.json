@@ -384,6 +384,12 @@
     "max_freeze_sec": 6.0,
     "min_logo_match": 0.6,
     "min_ocr_match": 0.55,
+    "min_ocr_match_styled": 0.35,
+    "ocr_styled_types": [
+      "cover",
+      "hook",
+      "flow"
+    ],
     "min_vision_score": 7,
     "max_scene_drift_sec": 1.5,
     "scene_sync_blocking": false,
