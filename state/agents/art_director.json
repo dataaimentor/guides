@@ -1,8 +1,253 @@
 {
   "agent": "art_director",
-  "runs": 56,
+  "runs": 59,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-10T15:44:06Z",
+      "finished": "2026-12-10T15:44:55Z",
+      "seconds": 48.72,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6090a8c6-8db8-4e84-91c8-1f66027285be)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (87f6e9c2-b29b-49de-a52e-717c727738df)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f2137b4c-b908-430b-850e-5a78ceca042f)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (3dda37d8-f628-428f-986d-e120f8c52544)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (89c1b827-ada5-469f-92f5-5babe76ff817)\",\"code\"'",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A quiet data‑center hallway at night, blue‑tinted server racks line the walls, soft ambient glow from status LEDs, a faint city skyline through a frosted window.",
+        "scene_plan": [
+          {
+            "art": "A dim hallway with rows of glowing server racks, a subtle gradient wall, space in upper half for bold title badge, light dust particles floating.",
+            "mascot": "big"
+          },
+          {
+            "art": "A layered diagram of three transparent plates labeled Raw, Refined, Curated, stacked over a minimalist console, light beams pass through each layer, upper half clear for flow arrows.",
+            "mascot": "corner"
+          },
+          {
+            "art": "An old data bucket spilling unordered files, contrasted with a sleek container labeled Refined, a red X hovers over the bucket, arrows point to the new container.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A tangled spreadsheet maze fades, replaced by a tidy relational diagram, green checkmark appears over the new schema, background shows calm server glow.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A raw log file scrolls, then transforms into a curated dashboard widget, orange highlight outlines the widget, subtle motion of data points aligning.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Four floating cards hover at different depths, each showing an icon: cylinder, table, graph, lock, arranged left to right, soft shadows give hierarchy.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "From raw dumps to curated insights",
+        "brief": "Use a dark palette centered on hue 257 with muted blues and a contrasting accent at 180 degrees. The cover shows a bold title badge in the upper half, a numbered badge #01, and the presenter big in bottom-left; the badge slides in as the voice names the lesson. In the flow scene the eye first sees three transparent layers stacked; arrows glide upward when “Raw → Refined → Curated” is spoken, and the recurring layered flow icon pulses in the corner. Each replace scene introduces an old element, then a red X, then a new element that slides in, with the layered flow badge appearing. Points displays floating cards that pop up as each label is spoken. The recap ends with a large badge and subtle zoom out, presenter corner reacting. Transitions are smooth zooms, captions reveal word‑by‑word, motion stays calm.",
+        "design": {
+          "layout": "terminal",
+          "background": "blobs",
+          "font_pair": "syne",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h3",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#14210d",
+            "ink": "#f7f9f6",
+            "accent": "#cc84f5"
+          },
+          "variety_changes": [
+            "base_hue moved to 98 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-10T15:38:34Z",
+      "finished": "2026-12-10T15:39:36Z",
+      "seconds": 61.44,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (df1bbeef-aa2d-4432-b7e5-f9c6a84306b1)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f0497b88-7c6a-446d-948e-de0844a510dd)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (2b406637-af77-4b23-be48-295c4896b7ee)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (de617874-e4f4-4586-9bc2-661b04f99f99)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (814a1a07-d6f5-47a5-b5bc-1365693b7e16)\",\"code\"'",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "a bright modern data hub with glass walls, rows of servers glowing teal, and a large whiteboard covered in sketches",
+        "scene_plan": [
+          {
+            "art": "a sleek open-plan office at sunrise, glass desk with a laptop, faint city skyline beyond, soft light spilling onto a blank wall for title",
+            "mascot": "big"
+          },
+          {
+            "art": "a high-angle view of a whiteboard with hand-drawn pipeline boxes, arrows linking ingestion, storage, processing, and serving, top half empty for overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": "a close-up of a cluttered notebook page showing outdated data flow sketches, red X over a legacy arrow, space left for badge swap",
+            "mascot": "none"
+          },
+          {
+            "art": "a desk lamp illuminates a sticky note with a messy list of tools, crossed‑out “batch jobs”, room for new badge indicating modern stack",
+            "mascot": "none"
+          },
+          {
+            "art": "a server rack view with dim LEDs, a highlighted rack unit labeled “legacy ETL”, space beside it for fresh badge showing streaming pipeline",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a clean terminal window on a dark background, cursor blinking, command line ready for typed “spark-submit”, badge appears next to command",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Blueprint of a Data Engineer",
+        "brief": "Use an editorial layout with poster‑style uppercase headlines on a light palette centered on hue 17 and a complementary accent at 180°. Background is subtle dots; transition cuts between scenes; captions appear lower, revealing 2‑4 words as spoken. The cover shows the title over a sunrise office silhouette; the voice triggers the title panel to slide in. In the flow scene the eye lands on the whiteboard pipeline, arrows animate as they are named. Each replace scene introduces a badge swap: a red X fades, a new badge pops at the side. The terminal scene displays a blinking cursor while code types. The recap holds the final badge series and a call‑to‑action. Motion stays calm, logo sits top‑left.",
+        "design": {
+          "layout": "editorial",
+          "background": "dots",
+          "font_pair": "poster",
+          "transition": "cut",
+          "caption_style": "lower",
+          "hue_family": "h2",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f4f9eb",
+            "ink": "#1c250e",
+            "accent": "#5910c6"
+          },
+          "variety_changes": [
+            "base_hue moved to 84 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-10T15:37:29Z",
+      "finished": "2026-12-10T15:38:51Z",
+      "seconds": 82.15,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (696318b9-9699-4ba2-a3d0-da52da3467d0)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c0cdaacb-ba77-4aad-bf92-66418d0c3fde)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (25935d16-1bc8-432b-b4a8-5b5bc5ab6ba8)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c28236f7-3383-4881-99ad-8b6d6eab301a)\",\"code\"'",
+        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (fdf89191-7ae7-445b-a361-c31be326f14c)\",\"code\"'",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      ],
+      "decisions": {
+        "world": "A minimalist abstract data lab with floating translucent green geometric shapes and soft ambient lighting.",
+        "scene_plan": [
+          {
+            "art": "Abstract glowing green geometric shards floating in dark space, suggesting raw data fragments, upper half clear for text.",
+            "mascot": "big"
+          },
+          {
+            "art": "Three distinct colored streams of light converging into a single central funnel shape, no text, clean geometry.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A crumpled paper icon being replaced by a sleek, flat digital chip, soft green glow, no text.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A messy tangle of wires untangling into a straight, clean green line, symbolic of process cleanup, no text.",
+            "mascot": "none"
+          },
+          {
+            "art": "Two parallel paths, one rough and gray, one smooth and bright green, meeting at a destination node, no labels.",
+            "mascot": "none"
+          },
+          {
+            "art": "A single green arrow pointing forward into a bright, open horizon, suggesting the next step in the journey.",
+            "mascot": "big"
+          }
+        ],
+        "concept": "Data flowing green into a split channel",
+        "brief": "Vivid green (hue 137) and deep charcoal. Editorial split layout with a solid green header band. Cover: massive 'INGESTION' with 'SOURCE' highlighted, mascot bottom-left. Flow scene: animated arrows connecting source icons to a central landing zone. Replace scenes: red X strikes 'Manual CSV', green check on 'Auto Pipeline' with a hard push transition. Code scene: clean monospace, cursor types 'COPY TO S3', background stays clean terminal. Terminal scene: real command 'aws s3 cp', progress bar fills green. Compare: naive 'Script' vs production 'Orchestrator', side-by-side cards. Recap: question 'What is next?' with a subtle pulse on the CTA.",
+        "design": {
+          "layout": "split",
+          "background": "diagonal",
+          "font_pair": "editorial",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#11692a",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "background: mesh -> diagonal"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Typical Day: End‑to‑End Pipeline",
       "status": "ok",
@@ -721,244 +966,79 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T21:47:53Z",
-      "finished": "2026-12-09T21:49:15Z",
-      "seconds": 81.2,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (b472160d-ddbd-4f4b-9a1e-b620d7880c27)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (ca82e139-7488-48e9-8f65-ee51bcafeccf)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (7c73520d-8b7f-4900-94cc-c4a3a9d1d9f5)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c14959d6-0395-4208-9c9b-24cfbf7e46c0)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4993339d-799c-4af7-b6ee-ea1cf6095821)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A sleek data engineering lab at dusk, glass walls revealing a city skyline lit with soft blue LEDs and humming servers.",
-        "scene_plan": [
-          {
-            "art": "A wide‑angle view of the data lab, glass partitions reflecting muted teal light, a central desk with a laptop and scattered notebooks, the upper half clear for the title.",
-            "mascot": "big"
-          },
-          {
-            "art": "A whiteboard covered in scribbled notes, a crossed‑out diagram of batch pipelines, a highlighted sticky note with a red X, the lower half ready for the badge.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A server rack with blinking amber lights, a taped‑over label reading “slow batch”, a fresh green sticker labeled “streaming”, the upper half open for text.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A laptop screen showing a terminal prompt, a faded screenshot of a monolithic ETL script, a bold overlay arrow pointing to a new modular block, space above for caption.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split view on a lab table with two transparent containers: one packed with tight bricks labeled ACID, the other filled with loose sand labeled BASE, lighting emphasizing contrast.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A series of glowing conduit tubes winding across the ceiling, carrying bright data packets from source to sink, a central node pulsing, background empty for overlay.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "ACID vs BASE",
-        "brief": "Use an editorial layout with wide serif headlines, a vivid palette centered on hue 236 and a complementary accent at +120°. The cover shows the title in large centered type and a #01 badge in the top‑right corner, with a subtle background animation. Each replace scene introduces a new visual element – a crossed‑out diagram, a taped label, a terminal prompt – timed to the voice, while the badge updates to #02, #03, #04. The compare scene displays two side‑by‑side objects, the badge #05 appears. The flow scene animates glowing data tubes, badge #06. The recap ends with a #07 badge and a call‑to‑follow, fading out gently.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#a71ba0",
-            "ink": "#ffffff",
-            "accent": "#f4fb6a"
-          },
-          "variety_changes": [
-            "base_hue moved to 303 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T15:35:19Z",
-      "finished": "2026-12-09T15:35:43Z",
-      "seconds": 24.66,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "Immutable vault for raw data | editorial / grotesk / fade / mesh / light h11",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a bright morning data lab with glass walls, white desks, and soft teal ambient lighting",
-        "scene_plan": [
-          {
-            "art": "a sleek open‑plan workspace with a large window showing sunrise over a city, a minimalist desk with a glowing hard‑drive rack, soft diffused light spilling onto the floor",
-            "mascot": "big"
-          },
-          {
-            "art": "a server rack with tangled cables and blinking red warning lights on the left, contrasted by a tidy column of sealed SSD modules on the right, cool blue glow highlighting the new side",
-            "mascot": "corner"
-          },
-          {
-            "art": "a stylized database cylinder marked with an X on the left, next to a shimmering golden bucket labeled immutable, floating above a calm gradient background",
-            "mascot": "none"
-          },
-          {
-            "art": "a flowing arrow chain starting from a laptop, passing through a cloud, entering a vault icon, each step illuminated sequentially as the voice describes the pipeline",
-            "mascot": "corner"
-          },
-          {
-            "art": "split view: left side shows volatile disk with scattered files and data loss symbols; right side displays a pristine immutable ledger with lock icon, both under the same soft spotlight",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a calm summary board with three numbered badges (#01, #02, #03) arranged vertically, each badge highlighted as the voice recaps the key steps",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Immutable vault for raw data",
-        "brief": "Use an editorial layout with light mood and a 337° base hue, accented 120° away for a fresh teal. The cover features a bold title in large grotesk serif, a numbered badge #01 sticker, and soft blob decoration that pops against a mesh background. Each scene presents a single focal element that appears exactly as the voice names it: replace scenes swap old storage icon for a sealed immutable bucket, flow shows a progressive arrow chain, compare displays a split before‑after view, terminal uses a clean code window. The recurring swap badge appears in the top‑right of each replace slide. End with a concise recap badge inviting the next lesson. Motion is calm, transitions fade, captions block style.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "grotesk",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebf1",
-            "ink": "#250e17",
-            "accent": "#317109"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "failed",
-      "started": "2026-12-09T10:58:47Z",
-      "finished": "2026-12-09T10:59:49Z",
-      "seconds": 61.9,
-      "run_id": "48283448593",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 196031, Requested 5027. Please try again in 7m37.056s. Need more tokens? Upgrade to Dev Tier today at https:// | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 413: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
     }
   ],
   "last": {
-    "subject": "Typical Day: End‑to‑End Pipeline",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-10T06:56:38Z",
-    "finished": "2026-12-10T06:57:29Z",
-    "seconds": 50.98,
-    "run_id": "48490246350",
+    "started": "2026-12-10T15:44:06Z",
+    "finished": "2026-12-10T15:44:55Z",
+    "seconds": 48.72,
+    "run_id": "48582140090",
     "error": null,
     "log": [
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (a104fc42-52b8-4a11-9bf5-9ffa38efd082)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e7b33c8-ac6a-4417-a90a-bdcf1de30a76)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (72249809-f1d5-4168-98d1-00fb866116ee)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (94f08852-55fa-444e-abe2-4cce4db0166a)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4af41f2f-114c-49c9-8bc3-1f4653ba1377)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6090a8c6-8db8-4e84-91c8-1f66027285be)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (87f6e9c2-b29b-49de-a52e-717c727738df)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f2137b4c-b908-430b-850e-5a78ceca042f)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (3dda37d8-f628-428f-986d-e120f8c52544)\",\"code\"'",
+      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (89c1b827-ada5-469f-92f5-5babe76ff817)\",\"code\"'",
       "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
     ],
     "decisions": {
-      "world": "a modern data‑engineering workspace with glass walls, humming servers, and a large whiteboard filled with pipeline sketches",
+      "world": "A quiet data‑center hallway at night, blue‑tinted server racks line the walls, soft ambient glow from status LEDs, a faint city skyline through a frosted window.",
       "scene_plan": [
         {
-          "art": "a sleek open‑plan office at sunrise, glass desks, a glowing monitor displaying a pipeline diagram, soft light spilling onto a wooden table",
+          "art": "A dim hallway with rows of glowing server racks, a subtle gradient wall, space in upper half for bold title badge, light dust particles floating.",
           "mascot": "big"
         },
         {
-          "art": "a panoramic view of a data centre aisle, rows of server racks with pulsing blue LEDs, a transparent overlay of arrows tracing data movement between stages",
+          "art": "A layered diagram of three transparent plates labeled Raw, Refined, Curated, stacked over a minimalist console, light beams pass through each layer, upper half clear for flow arrows.",
+          "mascot": "corner"
+        },
+        {
+          "art": "An old data bucket spilling unordered files, contrasted with a sleek container labeled Refined, a red X hovers over the bucket, arrows point to the new container.",
+          "mascot": "corner"
+        },
+        {
+          "art": "A tangled spreadsheet maze fades, replaced by a tidy relational diagram, green checkmark appears over the new schema, background shows calm server glow.",
+          "mascot": "corner"
+        },
+        {
+          "art": "A raw log file scrolls, then transforms into a curated dashboard widget, orange highlight outlines the widget, subtle motion of data points aligning.",
+          "mascot": "corner"
+        },
+        {
+          "art": "Four floating cards hover at different depths, each showing an icon: cylinder, table, graph, lock, arranged left to right, soft shadows give hierarchy.",
           "mascot": "corner"
         },
         {
           "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "a cluttered desk with tangled cables and a crumpled notebook, contrasted by a tidy workstation with a clean laptop screen showing a tidy script",
-          "mascot": "corner"
-        },
-        {
-          "art": "a chaotic command line terminal filled with errors, next to a sleek terminal window highlighting the corrected command in green",
-          "mascot": "corner"
-        },
-        {
-          "art": "a calm evening rooftop with city lights, a laptop open showing a completed pipeline, the engineer raising a coffee mug in celebration",
           "mascot": "corner"
         }
       ],
-      "concept": "Build a data pipeline",
-      "brief": "Use a light, cool palette anchored at hue 212 with a complementary accent at 180°, applied to soft‑blue cards floating over a subtle mesh background. The cover shows a bold numbered badge #01 in the top‑right, the title in large serif with one *italic accent* word, and a yellow highlighter underline; the badge slides in as the voice names the lesson. In the flow scene the eye lands on a flowing arrow graphic that animates on cue, then the diagram tiles appear. Code and terminal panels fade in with a calm motion as the narrator types. Each replace scene swaps an old‑style tile for a new clean one, using a red X that flips to a checkmark. End with a recap card that slides up, showing the next lesson tag and a subtle pulse on the logo.",
+      "concept": "From raw dumps to curated insights",
+      "brief": "Use a dark palette centered on hue 257 with muted blues and a contrasting accent at 180 degrees. The cover shows a bold title badge in the upper half, a numbered badge #01, and the presenter big in bottom-left; the badge slides in as the voice names the lesson. In the flow scene the eye first sees three transparent layers stacked; arrows glide upward when “Raw → Refined → Curated” is spoken, and the recurring layered flow icon pulses in the corner. Each replace scene introduces an old element, then a red X, then a new element that slides in, with the layered flow badge appearing. Points displays floating cards that pop up as each label is spoken. The recap ends with a large badge and subtle zoom out, presenter corner reacting. Transitions are smooth zooms, captions reveal word‑by‑word, motion stays calm.",
       "design": {
-        "layout": "cards",
-        "background": "mesh",
-        "font_pair": "wide",
-        "transition": "fade",
-        "caption_style": "block",
-        "hue_family": "h11",
-        "mood": "light",
+        "layout": "terminal",
+        "background": "blobs",
+        "font_pair": "syne",
+        "transition": "zoom",
+        "caption_style": "reveal",
+        "hue_family": "h3",
+        "mood": "dark",
         "motion": "calm",
         "palette": {
-          "bg": "#f9ebef",
-          "ink": "#250e13",
-          "accent": "#097159"
+          "bg": "#14210d",
+          "ink": "#f7f9f6",
+          "accent": "#cc84f5"
         },
         "variety_changes": [
-          "base_hue moved to 346 (away from recent colours)"
+          "base_hue moved to 98 (away from recent colours)"
         ]
       },
       "illustrations": {
         "made": 0,
-        "planned": 5,
+        "planned": 6,
         "models": []
       }
     },
@@ -970,5 +1050,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-10T07:07:27Z"
+  "updated": "2026-12-10T15:47:11Z"
 }

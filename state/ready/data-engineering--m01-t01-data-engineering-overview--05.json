@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--05",
+  "title": "Storage & Modeling: Raw, Refined, Curated",
+  "domain": "data-engineering",
+  "run_id": "48582140090",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--05",
+  "sha256": "f27b8e089f529146d2d932fecfe250942887b58a35264e8e9aa14311013af4e9",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 5",
+  "hook": {
+    "spoken": "Do you know which layer guarantees instant analytics queries without breaking SLAs?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Direct question that engineers care about, paired with clear versus visual.",
+    "cover_style": "versus",
+    "cover_title": "Raw vs Curated: Which powers dashboards?"
+  },
+  "caption_preview": "Raw vs Curated: Which powers dashboards?\n\nMost data pipelines fail because they mix concerns.\n\nKeep your zones separate: Raw for truth, Refined for quality, Cur",
+  "created": "2026-12-10T15:46:53Z"
+}

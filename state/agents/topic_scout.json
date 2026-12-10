@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 40,
+  "runs": 41,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-10T15:35:25Z",
+      "finished": "2026-12-10T15:35:25Z",
+      "seconds": 0.02,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "Data Engineering: 69 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 69,
+        "next_lessons": [
+          "Defining the Data Engineer Role",
+          "Ingestion: From Sources to Landing Zone",
+          "Storage & Modeling: Raw, Refined, Curated",
+          "Orchestration & Scheduling",
+          "Monitoring & Alerting"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-08T10:04:50Z",
-      "finished": "2026-12-08T10:04:50Z",
-      "seconds": 0.06,
-      "run_id": "48035858836",
-      "error": null,
-      "log": [
-        "Data Engineering: 23 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 23,
-        "next_lessons": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer",
-          "code_hint"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-10T06:48:14Z",
-    "finished": "2026-12-10T06:48:14Z",
-    "seconds": 0.03,
-    "run_id": "48490246350",
+    "started": "2026-12-10T15:35:25Z",
+    "finished": "2026-12-10T15:35:25Z",
+    "seconds": 0.02,
+    "run_id": "48582140090",
     "error": null,
     "log": [
-      "Data Engineering: 71 lessons waiting (target 14)"
+      "Data Engineering: 69 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 71,
+      "backlog": 69,
       "next_lessons": [
         "Defining the Data Engineer Role",
-        "Bridging Data Science and Operations",
-        "Typical Day: End‑to‑End Pipeline",
         "Ingestion: From Sources to Landing Zone",
-        "Storage & Modeling: Raw, Refined, Curated"
+        "Storage & Modeling: Raw, Refined, Curated",
+        "Orchestration & Scheduling",
+        "Monitoring & Alerting"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-10T07:07:27Z"
+  "updated": "2026-12-10T15:47:11Z"
 }

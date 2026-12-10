@@ -1,8 +1,100 @@
 {
   "agent": "hook_specialist",
-  "runs": 39,
+  "runs": 42,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-10T15:43:05Z",
+      "finished": "2026-12-10T15:44:06Z",
+      "seconds": 60.91,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "picked [question] Do you know which layer guarantees instant analytics queries without breaking SLAs? | cover versus: Raw vs Curated: Which powers dashboards? (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "versus",
+          "title": "Raw vs Curated: Which powers dashboards?",
+          "sticker": "Choose wisely",
+          "a": "Raw",
+          "b": "Curated"
+        },
+        "hook": {
+          "spoken": "Do you know which layer guarantees instant analytics queries without breaking SLAs?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-10T15:38:12Z",
+      "finished": "2026-12-10T15:38:34Z",
+      "seconds": 21.86,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "picked [question] What if you could trigger the whole ingestion with a single command? | cover question: One command to ==load== all logs? (score 8.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "One command to ==load== all logs?",
+          "sticker": "Automation matters"
+        },
+        "hook": {
+          "spoken": "What if you could trigger the whole ingestion with a single command?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-10T15:37:06Z",
+      "finished": "2026-12-10T15:37:29Z",
+      "seconds": 22.98,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "picked [contrarian] Think batch loads are safest? Real‑time Kafka ingestion can actually reduce errors and cost. | cover question: Batch loads safest? *Think* again? (score 8.0, similarity 0.14)"
+      ],
+      "decisions": {
+        "cover": {
+          "style": "question",
+          "title": "Batch loads safest? *Think* again?",
+          "sticker": "Challenge the norm"
+        },
+        "hook": {
+          "spoken": "Think batch loads are safest? Real‑time Kafka ingestion can actually reduce errors and cost.",
+          "pattern": "contrarian",
+          "score": 8.0,
+          "adjusted": 6.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Typical Day: End‑to‑End Pipeline",
       "status": "ok",
@@ -285,115 +377,42 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:38:57Z",
-      "finished": "2026-12-09T10:39:33Z",
-      "seconds": 35.07,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Overwriting raw files costs us 3 hours of debugging per night. | cover warning: This overwrite ==kills== your nightly pipeline (score 9.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "This overwrite ==kills== your nightly pipeline",
-          "sticker": "Saves you 2 hrs"
-        },
-        "hook": {
-          "spoken": "Overwriting raw files costs us 3 hours of debugging per night.",
-          "pattern": "costly_mistake",
-          "score": 9.0,
-          "adjusted": 7.5,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "scenario",
-      "status": "failed",
-      "started": "2026-12-08T21:36:02Z",
-      "finished": "2026-12-08T21:37:03Z",
-      "seconds": 60.74,
-      "run_id": "48165449076",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 198571, Requested 2084. Please try again in 4m42.96s. Need more tokens? Upgrade to Dev Tier today at https://c | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-08T21:29:27Z",
-      "finished": "2026-12-08T21:29:48Z",
-      "seconds": 21.11,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "picked [number] Parquet can read only needed columns, giving up to ten‑times speed over row scans. | cover number: Parquet reads are ==10×== faster than CSV (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Parquet reads are ==10×== faster than CSV",
-          "sticker": "Speed matters",
-          "big": "10×"
-        },
-        "hook": {
-          "spoken": "Parquet can read only needed columns, giving up to ten‑times speed over row scans.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Typical Day: End‑to‑End Pipeline",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-10T06:56:18Z",
-    "finished": "2026-12-10T06:56:38Z",
-    "seconds": 20.44,
-    "run_id": "48490246350",
+    "started": "2026-12-10T15:43:05Z",
+    "finished": "2026-12-10T15:44:06Z",
+    "seconds": 60.91,
+    "run_id": "48582140090",
     "error": null,
     "log": [
-      "picked [contrarian] Everyone copies files manually, but a single Airflow trigger saves hours each week. | cover negative: Never copy files manually (score 7.0, similarity 0.05)"
+      "picked [question] Do you know which layer guarantees instant analytics queries without breaking SLAs? | cover versus: Raw vs Curated: Which powers dashboards? (score 8.0, similarity 0.00)"
     ],
     "decisions": {
       "cover": {
-        "style": "negative",
-        "title": "Never copy files manually",
-        "sticker": "Automation wins",
-        "stamp": "STOP"
+        "style": "versus",
+        "title": "Raw vs Curated: Which powers dashboards?",
+        "sticker": "Choose wisely",
+        "a": "Raw",
+        "b": "Curated"
       },
       "hook": {
-        "spoken": "Everyone copies files manually, but a single Airflow trigger saves hours each week.",
-        "pattern": "contrarian",
-        "score": 7.0,
-        "adjusted": 5.5,
-        "candidates": 3
+        "spoken": "Do you know which layer guarantees instant analytics queries without breaking SLAs?",
+        "pattern": "question",
+        "score": 8.0,
+        "adjusted": 8.0,
+        "candidates": 4
       }
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-10T07:07:27Z"
+  "updated": "2026-12-10T15:47:11Z"
 }

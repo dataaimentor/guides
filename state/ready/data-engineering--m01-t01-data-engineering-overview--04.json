@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--04",
+  "title": "Ingestion: From Sources to Landing Zone",
+  "domain": "data-engineering",
+  "run_id": "48582140090",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--04",
+  "sha256": "9d4a711ad0b4b9438698fe468be1034f824c457a031afac807de1b4badd6b150",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 4",
+  "hook": {
+    "spoken": "Think batch loads are safest? Real‑time Kafka ingestion can actually reduce errors and cost.",
+    "pattern": "contrarian",
+    "score": 8.0,
+    "why": "Challenges a common belief with a clear alternative.",
+    "cover_style": "question",
+    "cover_title": "Batch loads safest? Think again?"
+  },
+  "caption_preview": "Batch loads safest? Think again?\n\nIngesting data reliably is the first gatekeeper for any pipeline. Raw writes can corrupt downstream jobs.\nBy validating schema",
+  "created": "2026-12-10T15:41:13Z"
+}

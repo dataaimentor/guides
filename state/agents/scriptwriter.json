@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 196,
+  "runs": 199,
   "failures": 137,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-10T15:42:22Z",
+      "finished": "2026-12-10T15:43:05Z",
+      "seconds": 42.94,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[Decision guide / Layered Flow] 6 scenes, 105 words: flow > replace > replace > replace > points > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "Decision guide",
+          "device": "Layered Flow"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-10T15:37:59Z",
+      "finished": "2026-12-10T15:38:12Z",
+      "seconds": 12.5,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[replace / badge swap] 7 scenes, 87 words: flow > replace > replace > replace > terminal > replace > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "replace",
+          "device": "badge swap"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-10T15:36:41Z",
+      "finished": "2026-12-10T15:37:05Z",
+      "seconds": 24.26,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "[Build it / replace] 7 scenes, 87 words: flow > replace > code > terminal > replace > compare > recap"
+      ],
+      "decisions": {
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Typical Day: End‑to‑End Pipeline",
       "status": "ok",
@@ -191,89 +257,32 @@
         "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
       ],
       "model_failures": 11
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:49:01Z",
-      "finished": "2026-12-09T21:51:11Z",
-      "seconds": 130.41,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Incident file / Scenario + Terminal] 6 scenes, 84 words: scenario > terminal > replace > code > points > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Incident file",
-          "device": "Scenario + Terminal"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 4
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T21:46:46Z",
-      "finished": "2026-12-09T21:47:44Z",
-      "seconds": 58.28,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[replace / badge] 6 scenes, 103 words: replace > replace > compare > flow > replace > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Sub‑second dashboard latency requirement",
-      "status": "failed",
-      "started": "2026-12-09T15:50:38Z",
-      "finished": "2026-12-09T15:51:39Z",
-      "seconds": 61.61,
-      "run_id": "48337410439",
-      "error": "LLMError: all open-weight models failed: openai/gpt-oss-120b: groq/openai/gpt-oss-120b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199011, Requested 2215. Please try again in 8m49.631999999s. Need more tokens? Upgrade to Dev Tier today at ht | openai/gpt-oss-20b: groq/openai/gpt-oss-20b HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01m92ef94keve8de59g2b267ne` service tier `on_demand` o",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 4
     }
   ],
   "last": {
-    "subject": "Typical Day: End‑to‑End Pipeline",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-10T06:55:56Z",
-    "finished": "2026-12-10T06:56:17Z",
-    "seconds": 20.98,
-    "run_id": "48490246350",
+    "started": "2026-12-10T15:42:22Z",
+    "finished": "2026-12-10T15:43:05Z",
+    "seconds": 42.94,
+    "run_id": "48582140090",
     "error": null,
     "log": [
-      "[Build it / replace] 6 scenes, 96 words: flow > code > terminal > replace > replace > recap"
+      "[Decision guide / Layered Flow] 6 scenes, 105 words: flow > replace > replace > replace > points > recap"
     ],
     "decisions": {
       "format": {
-        "format": "Build it",
-        "device": "replace"
+        "format": "Decision guide",
+        "device": "Layered Flow"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 1
+    "model_failures": 3
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-10T07:07:27Z"
+  "updated": "2026-12-10T15:47:11Z"
 }

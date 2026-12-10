@@ -1,26 +1,27 @@
 {
-  "checked": "2026-12-10T15:35:19Z",
-  "level": "amber",
-  "problems": [
-    "only 1 approved reels ready (0.5 days)"
-  ],
+  "checked": "2026-12-10T15:47:11Z",
+  "level": "green",
+  "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 69,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 66,
   "course_progress": {
     "posted": 4,
     "planned_lessons": 74
   },
   "next_up": [
-    "Typical Day: End‑to‑End Pipeline"
+    "Typical Day: End‑to‑End Pipeline",
+    "Ingestion: From Sources to Landing Zone",
+    "Defining the Data Engineer Role",
+    "Storage & Modeling: Raw, Refined, Curated"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-10T06:48:14Z"
+      "at": "2026-12-10T15:35:25Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -28,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-10T06:48:14Z"
+      "at": "2026-12-10T15:35:25Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -36,23 +37,23 @@
     },
     "scriptwriter": {
       "status": "ok",
-      "at": "2026-12-10T06:56:17Z"
+      "at": "2026-12-10T15:43:05Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-10T06:56:38Z"
+      "at": "2026-12-10T15:44:06Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-10T06:57:29Z"
+      "at": "2026-12-10T15:44:55Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-10T06:59:08Z"
+      "at": "2026-12-10T15:46:10Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-10T07:00:15Z"
+      "at": "2026-12-10T15:46:52Z"
     },
     "publisher": {
       "status": "ok",

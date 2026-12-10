@@ -1,0 +1,19 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--01",
+  "title": "Defining the Data Engineer Role",
+  "domain": "data-engineering",
+  "run_id": "48582140090",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--01",
+  "sha256": "d04287a07a42b6915e1fda1afe2f863331bb2214546dfbe40eab7302d485b698",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 1",
+  "hook": {
+    "spoken": "What if you could trigger the whole ingestion with a single command?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Provocative question that promises a single‑command solution.",
+    "cover_style": "question",
+    "cover_title": "One command to load all logs?"
+  },
+  "caption_preview": "One command to load all logs?\n\nData engineers turn raw logs into clean, reliable tables.\nAutomation, version control, and monitoring are the core practices.\nWha",
+  "created": "2026-12-10T15:41:38Z"
+}

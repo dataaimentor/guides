@@ -1,13 +1,12 @@
 {
   "workflow": "produce",
-  "run_id": "48490246350",
-  "finished": "2026-12-10T07:07:27Z",
+  "run_id": "48582140090",
+  "finished": "2026-12-10T15:47:11Z",
   "approved": [
-    "Bridging Data Science and Operations",
-    "Typical Day: End‑to‑End Pipeline"
+    "Defining the Data Engineer Role",
+    "Ingestion: From Sources to Landing Zone",
+    "Storage & Modeling: Raw, Refined, Curated"
   ],
-  "failed": [
-    "data-engineering--m01-t01-data-engineering-overview--01"
-  ],
-  "events": 14
+  "failed": [],
+  "events": 18
 }

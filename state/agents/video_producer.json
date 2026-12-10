@@ -1,8 +1,100 @@
 {
   "agent": "video_producer",
-  "runs": 55,
+  "runs": 58,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Storage & Modeling: Raw, Refined, Curated",
+      "status": "ok",
+      "started": "2026-12-10T15:44:55Z",
+      "finished": "2026-12-10T15:46:10Z",
+      "seconds": 74.9,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "rendered 55.08s, 1322 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.08,
+          "frames": 1322,
+          "voice": "am_michael",
+          "text_scale": [
+            0.64,
+            1,
+            0.48,
+            0.48,
+            0.48,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Defining the Data Engineer Role",
+      "status": "ok",
+      "started": "2026-12-10T15:39:36Z",
+      "finished": "2026-12-10T15:40:53Z",
+      "seconds": 77.05,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "rendered 47.51s, 1140 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 47.51,
+          "frames": 1140,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Ingestion: From Sources to Landing Zone",
+      "status": "ok",
+      "started": "2026-12-10T15:38:51Z",
+      "finished": "2026-12-10T15:40:18Z",
+      "seconds": 87.04,
+      "run_id": "48582140090",
+      "error": null,
+      "log": [
+        "rendered 46.83s, 1124 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 46.83,
+          "frames": 1124,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            0.92,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Typical Day: End‑to‑End Pipeline",
       "status": "ok",
@@ -275,119 +367,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:54:30Z",
-      "finished": "2026-12-09T21:55:44Z",
-      "seconds": 73.96,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 61.91s, 1486 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.91,
-          "frames": 1486,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:51:57Z",
-      "finished": "2026-12-09T21:53:03Z",
-      "seconds": 65.95,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 49.45s, 1187 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.45,
-          "frames": 1187,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.92,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T21:49:15Z",
-      "finished": "2026-12-09T21:50:41Z",
-      "seconds": 86.66,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 56.79s, 1363 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 56.79,
-          "frames": 1363,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            1,
-            0.48,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Typical Day: End‑to‑End Pipeline",
+    "subject": "Storage & Modeling: Raw, Refined, Curated",
     "status": "ok",
-    "started": "2026-12-10T06:57:29Z",
-    "finished": "2026-12-10T06:59:08Z",
-    "seconds": 98.63,
-    "run_id": "48490246350",
+    "started": "2026-12-10T15:44:55Z",
+    "finished": "2026-12-10T15:46:10Z",
+    "seconds": 74.9,
+    "run_id": "48582140090",
     "error": null,
     "log": [
-      "rendered 51.22s, 1229 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 55.08s, 1322 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 51.22,
-        "frames": 1229,
+        "duration_sec": 55.08,
+        "frames": 1322,
         "voice": "am_michael",
         "text_scale": [
+          0.64,
           1,
-          1,
-          1,
-          1,
-          1,
+          0.48,
+          0.48,
+          0.48,
           1,
           1
         ]
@@ -399,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-10T07:07:27Z"
+  "updated": "2026-12-10T15:47:11Z"
 }
