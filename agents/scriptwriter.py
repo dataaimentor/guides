@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import facts, llm, prompts
+from . import facts, llm, memory, prompts
 from .curriculum import need
 
 SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
@@ -68,6 +68,11 @@ def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "") -
         prev=pos.get("prev") or "none - this opens the course", next=pos.get("next") or "to be announced",
         scene_guide=SC.GUIDE,
         feedback=("REVISION NOTES from Video QA - fix these: " + feedback) if feedback else "")
+    notes = memory.recall(f"{lesson['title']} {lesson['topic_title']} {lesson['kind']} script on-screen text",
+                          ["qa_lesson", "audience_insight", "style_rule", "fact", "taught"])
+    if notes:
+        prompt += "\n\n" + memory.as_prompt(notes) + "\nUse these where they apply; never repeat a lesson already taught."
+        run.decide("recalled", [n["id"] for n in notes])
     data = llm.ask_json(prompt, check(lesson), system=SYSTEM, temperature=0.65)
     data["hashtags"] = [re.sub(r"[^A-Za-z0-9_]", "", h) for h in data["hashtags"] if h]
     run.decide("format", {"format": data.get("format"), "device": data.get("device")})

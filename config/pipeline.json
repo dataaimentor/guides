@@ -379,5 +379,14 @@
     "max_requests_per_ask": 8,
     "repairs_per_model": 1,
     "keep_days": 14
+  },
+  "memory": {
+    "note": "Shared memory (agents/memory.py): memory/<kind>.jsonl, searched with SQLite FTS5. Each agent recalls at most recall_k records within recall_token_cap tokens. embeddings=true adds local fastembed vectors (pip install fastembed) once the store is large.",
+    "recall_k": 5,
+    "recall_token_cap": 600,
+    "max_words": 60,
+    "dedupe_similarity": 0.8,
+    "embeddings": false,
+    "embedding_model": "BAAI/bge-small-en-v1.5"
   }
 }

@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import store
+from . import memory, store
 from .events import agent
 
 
@@ -62,6 +62,10 @@ def publish(dry_run: bool = False) -> dict | None:
                              {**item, "tag": tag, "posted": store.stamp(), "publish_run": store.run_id(),
                               "archive": f"archive/{tag}.mp4"})
             (store.STATE / "ready" / f"{item['lesson_id']}.json").unlink()
+            hook = (item.get("hook") or {}).get("spoken", "")
+            memory.remember("taught", f"Posted '{item['title']}'" + (f" with hook: {hook}" if hook else ""),
+                            agent="publisher", subject=item["title"], pending=False,
+                            lesson_id=item["lesson_id"], posted=store.stamp())
             run.output(f"archive/{tag}.mp4")
             run.log(f"released {tag} - Zapier posts it to Instagram; saved archive/{tag}.mp4")
             return item

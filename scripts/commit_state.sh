@@ -6,7 +6,8 @@ set -euo pipefail
 msg="$1"
 git config user.name "dataaimentor-bot"
 git config user.email "dataaimentor-bot@users.noreply.github.com"
-git add -A state curriculum archive
+mkdir -p memory
+git add -A state curriculum archive memory
 if git diff --cached --quiet; then
   echo "No state changes to commit."
   exit 0
