@@ -303,6 +303,8 @@ def finalize(lesson_id: str) -> dict:
         result.update(sha256=hashlib.sha256((pkg / "reel.mp4").read_bytes()).hexdigest(),
                       artifact=f"reel-{lesson_id}", fingerprint=art["fingerprint"],
                       hook={"spoken": hook["narration"], **hook.get("meta", {})},
-                      caption_preview=caption[:160], series_label=_load(lesson_id, "plan")["series_label"])
+                      caption_preview=caption[:160], series_label=_load(lesson_id, "plan")["series_label"],
+                      meta={"format": script.get("format"), "device": script.get("device"),
+                            **(script.get("meta") or {})})
     store.write_json(store.OUT / "results" / f"{lesson_id}.json", result)
     return result

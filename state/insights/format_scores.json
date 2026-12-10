@@ -1,0 +1,81 @@
+{
+  "updated": "2026-12-10T17:40:20Z",
+  "by_format": {
+    "channel_mean": 0.3797,
+    "groups": {
+      "master_explainer": {
+        "n": 14,
+        "views": 1717.0,
+        "mean": 0.4403,
+        "shrunk": 0.4244
+      },
+      "agent_lesson": {
+        "n": 2,
+        "views": 802.0,
+        "mean": 0.4974,
+        "shrunk": 0.4134
+      },
+      "roadmap_guide": {
+        "n": 1,
+        "views": 115.0,
+        "mean": 0.4531,
+        "shrunk": 0.392
+      },
+      "other": {
+        "n": 1,
+        "views": 24.0,
+        "mean": 0.341,
+        "shrunk": 0.3733
+      },
+      "comment_keyword_pdf": {
+        "n": 14,
+        "views": 1640.0,
+        "mean": 0.2998,
+        "shrunk": 0.3209
+      }
+    }
+  },
+  "retention_by_format": {
+    "channel_mean": 0.1039,
+    "groups": {
+      "other": {
+        "n": 1,
+        "views": 24.0,
+        "mean": 0.227,
+        "shrunk": 0.1244
+      },
+      "agent_lesson": {
+        "n": 2,
+        "views": 802.0,
+        "mean": 0.159,
+        "shrunk": 0.1197
+      },
+      "master_explainer": {
+        "n": 14,
+        "views": 1717.0,
+        "mean": 0.1099,
+        "shrunk": 0.1083
+      },
+      "roadmap_guide": {
+        "n": 1,
+        "views": 115.0,
+        "mean": 0.087,
+        "shrunk": 0.1011
+      },
+      "comment_keyword_pdf": {
+        "n": 14,
+        "views": 1640.0,
+        "mean": 0.0826,
+        "shrunk": 0.0882
+      }
+    }
+  },
+  "by_script_format": {
+    "channel_mean": 0.4974,
+    "groups": {}
+  },
+  "by_critique": {
+    "channel_mean": 0.4974,
+    "groups": {}
+  }
+}

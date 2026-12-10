@@ -1,0 +1,55 @@
+{
+  "updated": "2026-12-10T17:40:20Z",
+  "pattern": {
+    "channel_mean": 0.159,
+    "groups": {
+      "contrarian": {
+        "n": 1,
+        "views": 684.0,
+        "mean": 0.209,
+        "shrunk": 0.1673
+      },
+      "costly_mistake": {
+        "n": 1,
+        "views": 118.0,
+        "mean": 0.109,
+        "shrunk": 0.1507
+      }
+    }
+  },
+  "cover_style": {
+    "channel_mean": 0.159,
+    "groups": {
+      "question": {
+        "n": 1,
+        "views": 684.0,
+        "mean": 0.209,
+        "shrunk": 0.1673
+      },
+      "negative": {
+        "n": 1,
+        "views": 118.0,
+        "mean": 0.109,
+        "shrunk": 0.1507
+      }
+    }
+  },
+  "pattern_score": {
+    "channel_mean": 0.4974,
+    "groups": {
+      "contrarian": {
+        "n": 1,
+        "views": 684.0,
+        "mean": 0.5751,
+        "shrunk": 0.5104
+      },
+      "costly_mistake": {
+        "n": 1,
+        "views": 118.0,
+        "mean": 0.4198,
+        "shrunk": 0.4845
+      }
+    }
+  },
+  "reels": 2
+}

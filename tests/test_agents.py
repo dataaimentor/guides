@@ -265,7 +265,8 @@ class HookTests(unittest.TestCase):
                                                       "Your pipeline runs twice tonight"), 0.45)
 
     def test_registry_is_complete(self):
-        self.assertEqual(len(events.REGISTRY), 10)
+        self.assertGreaterEqual(len(events.REGISTRY), 10)
+        self.assertEqual(len(events.REGISTRY), len(events.IDS))
 
 
 if __name__ == "__main__":

@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import facts, llm, memory, prompts
+from . import engagement, facts, llm, memory, prompts
 from .curriculum import need
 
 PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
@@ -104,7 +104,8 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
             (4 if h["cover"]["style"] in last_covers else 0)
         ranked.append((h["score"] - penalty, sim, h))
     ranked.sort(key=lambda x: -x[0])
-    best_score, sim, best = ranked[0]
+    (best_score, sim, best), ab = engagement.choose_hook(ranked, f"{lesson.get('id', lesson['title'])}:{len(recent)}")
+    run.decide("ab_test", ab)
     cover = _cover(best)
     run.decide("cover", cover)
     run.decide("hook", {"spoken": best["spoken"], "pattern": best["pattern"], "score": best["score"],
@@ -112,5 +113,5 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
     run.log(f"picked [{best['pattern']}] {best['spoken']} | cover {cover['style']}: {cover['title']} "
             f"(score {best['score']}, similarity {sim:.2f})")
     return {"type": "cover", "narration": best["spoken"], "content": cover,
-            "meta": {"pattern": best["pattern"], "score": best["score"], "why": best.get("why", ""),
+            "meta": {"pattern": best["pattern"], "score": best["score"], "why": best.get("why", ""), "ab": ab,
                      "cover_style": cover["style"], "cover_title": SC.plain(cover["title"])}}
