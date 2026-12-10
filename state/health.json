@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-10T15:47:11Z",
+  "checked": "2026-12-10T19:53:50Z",
   "level": "green",
   "problems": [],
   "domain_of_month": "Data Engineering",
@@ -35,6 +35,14 @@
       "status": "ok",
       "at": "2026-12-09T15:43:31Z"
     },
+    "research_agent": {
+      "status": "never",
+      "at": null
+    },
+    "copyright_guard": {
+      "status": "never",
+      "at": null
+    },
     "scriptwriter": {
       "status": "ok",
       "at": "2026-12-10T15:43:05Z"
@@ -54,6 +62,14 @@
     "video_qa": {
       "status": "ok",
       "at": "2026-12-10T15:46:52Z"
+    },
+    "engagement_analyst": {
+      "status": "ok",
+      "at": "2026-12-10T17:40:20Z"
+    },
+    "flow_monitor": {
+      "status": "never",
+      "at": null
     },
     "publisher": {
       "status": "ok",
