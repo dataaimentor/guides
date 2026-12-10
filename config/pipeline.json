@@ -506,5 +506,14 @@
     "avoid_recent": 2,
     "grain": 10,
     "timeout_sec": 90
+  },
+  "flow_monitor": {
+    "note": "Flow Monitor (agents/flow_monitor.py), end of every Produce run: one GitHub issue per problem (label flow-monitor), edited in place, closed after close_after_clean_runs clean runs. Low-severity problems get an issue only after 3 runs. Weekly digest on Sundays in state/flow/.",
+    "reject_share": 0.5,
+    "provider_fail_share": 0.8,
+    "provider_min_calls": 5,
+    "close_after_clean_runs": 3,
+    "label": "flow-monitor",
+    "history_days": 35
   }
 }

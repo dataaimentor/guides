@@ -277,7 +277,8 @@ def review(meta: dict, plan: dict, cfg: dict, workdir: Path, run, use_asr: bool 
     (workdir / "qa_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
     run.decide("qa", {"approved": approved, "passed": passed, "total": len(r.checks),
                       "failed": [i["check"] for i in r.issues], "warnings": report["warnings"],
-                      "checks": [{"check": c["check"], "ok": c["ok"], "skipped": c["skipped"]} for c in r.checks]})
+                      "checks": [{"check": c["check"], "ok": c["ok"], "skipped": c["skipped"],
+                                  "advisory": bool(c.get("advisory"))} for c in r.checks]})
     if report["skipped"]:
         run.log("not run: " + ", ".join(report["skipped"]))
     run.log(("APPROVED" if approved else "REJECTED") + f" - {passed}/{len(r.checks)} checks passed"

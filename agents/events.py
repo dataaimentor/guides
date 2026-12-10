@@ -40,6 +40,8 @@ REGISTRY = [
      "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back"},
     {"id": "engagement_analyst", "name": "Engagement Analyst", "color": "#0f9d58",
      "role": "Scores reels from Instagram results and runs the hook A/B test"},
+    {"id": "flow_monitor", "name": "Flow Monitor", "color": "#d93025",
+     "role": "Watches every stage; raises failed, skipped or empty steps as one issue each"},
     {"id": "publisher", "name": "Publisher", "color": "#5c6b8a",
      "role": "Takes the next approved reel to a GitHub Release for Zapier"},
 ]

@@ -17,6 +17,7 @@ permissions:
   contents: write
   actions: read
   models: read
+  issues: write
 
 concurrency:
   group: produce
@@ -147,6 +148,12 @@ jobs:
         run: |
           git pull -q --rebase origin main
           python -m agents.cli collect
+      - name: "Agent: Flow Monitor (failed, skipped or empty stages -> one issue each)"
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLAIMED: ${{ toJSON(fromJSON(needs.plan.outputs.matrix).lesson) }}
+        run: python -m agents.cli flow
       - name: Save buffer and agent status
         run: >-
           bash scripts/commit_state.sh "chore(agents): add approved reels to buffer"
