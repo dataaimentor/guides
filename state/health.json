@@ -1,18 +1,19 @@
 {
-  "checked": "2026-12-10T14:17:43Z",
-  "level": "green",
-  "problems": [],
+  "checked": "2026-12-10T15:34:53Z",
+  "level": "amber",
+  "problems": [
+    "only 1 approved reels ready (0.5 days)"
+  ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 69,
   "course_progress": {
-    "posted": 3,
+    "posted": 4,
     "planned_lessons": 74
   },
   "next_up": [
-    "Bridging Data Science and Operations",
     "Typical Day: End‑to‑End Pipeline"
   ],
   "parked": [],
@@ -55,7 +56,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-10T10:39:36Z"
+      "at": "2026-12-10T15:34:53Z"
     }
   }
 }

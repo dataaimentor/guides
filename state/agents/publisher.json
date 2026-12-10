@@ -1,8 +1,29 @@
 {
   "agent": "publisher",
-  "runs": 20,
+  "runs": 21,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-10T15:34:47Z",
+      "finished": "2026-12-10T15:34:53Z",
+      "seconds": 5.94,
+      "run_id": "48582067064",
+      "error": null,
+      "log": [
+        "released reel-2026-12-10-bridging-data-science-and-operations - Zapier posts it to Instagram; saved archive/reel-2026-12-10-bridging-data-science-and-operations.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-10-bridging-data-science-and-operations",
+          "title": "Bridging Data Science and Operations",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 2"
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -193,41 +214,24 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-08T08:29:11Z",
-      "finished": "2026-12-08T08:29:11Z",
-      "seconds": 0.01,
-      "run_id": "48019970871",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-10T10:39:31Z",
-    "finished": "2026-12-10T10:39:36Z",
-    "seconds": 4.91,
-    "run_id": "48527254973",
+    "started": "2026-12-10T15:34:47Z",
+    "finished": "2026-12-10T15:34:53Z",
+    "seconds": 5.94,
+    "run_id": "48582067064",
     "error": null,
     "log": [
-      "released reel-2026-12-10-sub-second-dashboard-latency-requirement - Zapier posts it to Instagram; saved archive/reel-2026-12-10-sub-second-dashboard-latency-requirement.mp4"
+      "released reel-2026-12-10-bridging-data-science-and-operations - Zapier posts it to Instagram; saved archive/reel-2026-12-10-bridging-data-science-and-operations.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-10-sub-second-dashboard-latency-requirement",
-        "title": "Sub‑second dashboard latency requirement",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 47"
+        "tag": "reel-2026-12-10-bridging-data-science-and-operations",
+        "title": "Bridging Data Science and Operations",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 2"
       }
     },
     "models": [],
@@ -236,5 +240,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-10T10:39:36Z"
+  "updated": "2026-12-10T15:34:53Z"
 }

@@ -15,5 +15,9 @@
     "cover_title": "Raw CSV dumps crash pipelines"
   },
   "caption_preview": "Raw CSV dumps crash pipelines\n\nData engineers often wrestle with scattered CSV files that break reproducibility.\nBy versioning data and automating pipelines, we",
-  "created": "2026-12-10T06:54:39Z"
+  "created": "2026-12-10T06:54:39Z",
+  "tag": "reel-2026-12-10-bridging-data-science-and-operations",
+  "posted": "2026-12-10T15:34:53Z",
+  "publish_run": "48582067064",
+  "archive": "archive/reel-2026-12-10-bridging-data-science-and-operations.mp4"
 }
