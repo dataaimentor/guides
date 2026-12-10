@@ -27,7 +27,7 @@ from pathlib import Path
 
 from engine import design as D
 
-from . import art_director, budget, hook_specialist, scriptwriter, store, topic_scout, video_producer, video_qa
+from . import art_director, budget, hook_specialist, memory, scriptwriter, store, topic_scout, video_producer, video_qa
 from . import curriculum as C
 from .events import agent
 
@@ -183,10 +183,41 @@ def step_qa(lesson_id: str, use_asr: bool = True, use_vision: bool = True) -> di
     budget.scope(lesson_id)
     L = _load(lesson_id, "lesson")
     with agent("video_qa", L["lesson"]["title"]) as run:
-        rep = video_qa.review(_load(lesson_id, "render_meta"), _load(lesson_id, "plan"), store.config(),
+        plan_ = _load(lesson_id, "plan")
+        rep = video_qa.review(_load(lesson_id, "render_meta"), plan_, store.config(),
                               work(lesson_id), run, use_asr, use_vision)
+        learned = remember_qa(rep, plan_, L["lesson"]["title"])
+        if learned:
+            run.decide("remembered", learned)
     _save(lesson_id, "qa", rep)
     return rep
+
+
+def remember_qa(rep: dict, plan_: dict, title: str) -> list[str]:
+    """Turn a rejection into short, general lessons the creative agents recall next time."""
+    if rep.get("approved"):
+        return []
+    types = [s.get("type", "?") for s in plan_.get("scenes", [])]
+    notes = []
+    for c in rep.get("checks", []):
+        if c["ok"] or c["skipped"] or c.get("advisory"):
+            continue
+        if c["check"] == "layout" and isinstance(c.get("detail"), list):
+            for item in c["detail"][:4]:
+                sc = item.get("scene", -1)
+                st = types[sc] if 0 <= sc < len(types) else "some"
+                txt = str(item.get("text", ""))[:50]
+                notes.append(f"Video QA rejected {item.get('kind', 'layout')} on a {st} scene"
+                             + (f" (text: '{txt}', {len(str(item.get('text', '')))} chars)" if txt else "")
+                             + "; keep that scene type's on-screen text shorter.")
+        else:
+            notes.append(f"Video QA rejected a reel on {c['check']}: {json.dumps(c.get('detail'), ensure_ascii=False)[:160]}")
+    for n in dict.fromkeys(notes):
+        try:
+            memory.remember("qa_lesson", n, agent="video_qa", subject=title)
+        except Exception:  # noqa: BLE001 - memory never stops QA
+            pass
+    return list(dict.fromkeys(notes))
 
 
 # Layout findings that mean the words do not fit their box: only shorter text fixes them.

@@ -70,6 +70,8 @@ jobs:
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.count != ''
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    env:
+      AGENT_REEL_JOB: "1"   # shared memory: records go to out/memory/pending.jsonl, merged by collect
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -116,6 +118,7 @@ jobs:
           path: |
             out/results/
             out/events.jsonl
+            out/memory/
             out/lessons/${{ matrix.lesson }}/qa_report.json
             out/lessons/${{ matrix.lesson }}/render/keyframes/
           if-no-files-found: warn

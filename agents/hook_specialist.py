@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import facts, llm, prompts
+from . import facts, llm, memory, prompts
 from .curriculum import need
 
 PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
@@ -88,6 +88,11 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
         "hook", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
         summary=" | ".join(s["narration"] for s in script["scenes"])[:1400], patterns=", ".join(PATTERNS),
         recent=recent_txt, recent_covers=", ".join(h.get("cover_style", "?") for h in recent[-4:]) or "none")
+    notes = memory.recall(f"hook opening first three seconds {lesson['topic_title']} {lesson['title']}",
+                          ["audience_insight", "hook_result", "style_rule"])
+    if notes:
+        prompt += "\n\n" + memory.as_prompt(notes, "What the audience data says about hooks (shared memory)")
+        run.decide("recalled", [n["id"] for n in notes])
     allowed = facts.allowed_from(lesson, " ".join(" ".join(SC.on_screen_text(s)) for s in script["scenes"] if s["type"] in ("code", "terminal")))
     data = llm.ask_json(prompt, lambda d: check(d, allowed), system=SYSTEM, temperature=0.9)
     last_patterns = [h["pattern"] for h in recent[-2:]]

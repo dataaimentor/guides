@@ -7,7 +7,7 @@ import glob
 from datetime import timedelta
 
 from . import curriculum as C
-from . import budget, store
+from . import budget, memory, store
 from .events import REGISTRY, agent, read_events
 
 KEEP = 12
@@ -47,7 +47,7 @@ def record_events(pattern: str = "") -> int:
     return len(records)
 
 
-def collect(claimed: list[str], results_glob: str, events_glob: str) -> dict:
+def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob: str = "dl/*/memory/pending.jsonl") -> dict:
     results = {}
     for f in glob.glob(results_glob):
         r = store.read_json(f)
@@ -75,6 +75,10 @@ def collect(claimed: list[str], results_glob: str, events_glob: str) -> dict:
         run.decide("approved", made)
         run.decide("rejected_or_failed", failed)
         run.log(f"{len(made)} reels approved into the buffer, {len(failed)} sent back to the backlog")
+        new, gone = memory.merge_pending(memory_glob), memory.prune()
+        run.decide("memory", {"new": new, "expired": gone, **memory.stats()})
+        if new or gone:
+            run.log(f"shared memory: {new} new records, {gone} expired")
     n = record_events(events_glob)
     store.write_json(store.STATE / "last_run.json", {
         "workflow": "produce", "run_id": store.run_id(), "finished": store.stamp(),

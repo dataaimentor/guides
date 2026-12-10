@@ -33,6 +33,11 @@ def main(argv=None) -> int:
     cu.add_argument("--min", type=int)
     sub.add_parser("record-events")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
+    m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
+    m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
+    m.add_argument("text", nargs="?", default="")
+    m.add_argument("--kind", default="style_rule")
+    m.add_argument("--kinds", default="", help="comma-separated kinds for recall")
     a = ap.parse_args(argv)
 
     from . import llm
@@ -85,6 +90,18 @@ def main(argv=None) -> int:
             supervisor.audit()
     elif a.cmd == "record-events":
         supervisor.record_events()
+    elif a.cmd == "memory":
+        from . import memory
+        if a.action == "recall":
+            for r in memory.recall(a.text, [k for k in a.kinds.split(",") if k] or None):
+                print(f"[{r['kind']}] {r['text']}")
+        elif a.action == "remember":
+            print(json.dumps(memory.remember(a.kind, a.text, agent="human", pending=False), indent=2))
+        elif a.action == "prune":
+            print(f"removed {memory.prune()} expired records")
+        elif a.action == "backfill":
+            print(f"remembered {memory.backfill_taught()} posted reels")
+        print(json.dumps(memory.stats()))
     elif a.cmd == "unpark":
         from . import curriculum
         print(f"unparked {curriculum.unpark()} lessons")
