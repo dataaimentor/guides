@@ -372,8 +372,8 @@
     ]
   },
   "reel": {
-    "min_sec": 35,
-    "max_sec": 85,
+    "min_sec": 20,
+    "max_sec": 40,
     "fps": 24,
     "width": 1080,
     "height": 1920,
@@ -383,7 +383,8 @@
       "left": 64,
       "right": 64
     },
-    "min_font_px": 30
+    "min_font_px": 30,
+    "experiment_note": "Short-form retention experiment for 13-31 Dec 2026: 20-40 seconds; compare like-for-like cohorts against the prior 35-85 second baseline."
   },
   "qa": {
     "max_revisions": 2,
@@ -395,7 +396,7 @@
       -12
     ],
     "max_black_sec": 0.4,
-    "max_freeze_sec": 6.0,
+    "max_freeze_sec": 6,
     "min_logo_match": 0.6,
     "min_ocr_match": 0.55,
     "min_ocr_match_styled": 0.35,
@@ -455,7 +456,7 @@
     "keep_days": 120,
     "shrink_k": 5,
     "explore_share": 0.3,
-    "bandit_weight": 4.0,
+    "bandit_weight": 4,
     "prior_views": 50,
     "weights": {
       "retention": 0.5,
