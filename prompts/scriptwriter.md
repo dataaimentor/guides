@@ -20,10 +20,10 @@ single visual change it causes. Then group beats into scenes.
 
 1. Choose ONE format from the style bible that fits the lesson kind, and ONE
    recurring device. Say which in "format" and "device".
-2. Write 5-9 scenes (the hook is written separately; start right after it).
-   Each scene: 1-3 sentences, at most 30 words of narration, and 2-4 on-screen
-   elements that the narration introduces in order. Scenes last 4-8 seconds.
-3. Total narration 85-140 words (about 40-65 seconds at the narrator's pace).
+2. Write 4-6 scenes (the hook is written separately; start right after it).
+   Each scene: 1-2 short sentences, at most 24 words of narration, and 2-4 on-screen
+   elements that the narration introduces in order. Scenes last about 3-6 seconds.
+3. Total narration 45-80 words (about 20-35 seconds at the narrator's pace).
 4. The narration explains; the screen labels. Never put a full sentence of the
    narration on screen.
 5. Lesson-kind rules:
@@ -46,7 +46,7 @@ $scene_guide
 # Caption and tags
 caption: 2-4 short paragraphs for Instagram: the problem, the insight, a question
 that invites engineers to share their experience, then the line
-"Lesson $number of $course_title". hashtags: 5-8 specific tags without '#'.
+"Lesson $number of $course_title". hashtags: 3-6 specific tags without '#'.
 
 Return JSON only:
 {"format": str, "device": str,
