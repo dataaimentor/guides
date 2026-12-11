@@ -15,5 +15,9 @@
     "cover_title": "Batch loads safest? Think again?"
   },
   "caption_preview": "Batch loads safest? Think again?\n\nIngesting data reliably is the first gatekeeper for any pipeline. Raw writes can corrupt downstream jobs.\nBy validating schema",
-  "created": "2026-12-10T15:41:13Z"
+  "created": "2026-12-10T15:41:13Z",
+  "tag": "reel-2026-12-11-ingestion-from-sources-to-landing-zone",
+  "posted": "2026-12-11T15:26:01Z",
+  "publish_run": "48813407431",
+  "archive": "archive/reel-2026-12-11-ingestion-from-sources-to-landing-zone.mp4"
 }
