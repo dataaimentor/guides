@@ -1,8 +1,29 @@
 {
   "agent": "publisher",
-  "runs": 22,
+  "runs": 23,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-11T05:56:53Z",
+      "finished": "2026-12-11T05:56:55Z",
+      "seconds": 1.88,
+      "run_id": "48724467566",
+      "error": null,
+      "log": [
+        "dry run: would release reel-2026-12-11-typical-day-end-to-end-pipeline"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-11-typical-day-end-to-end-pipeline",
+          "title": "Typical Day: End‑to‑End Pipeline",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 3"
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -201,39 +222,22 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-08T09:59:35Z",
-      "finished": "2026-12-08T09:59:35Z",
-      "seconds": 0.0,
-      "run_id": "48035004818",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-10T20:00:57Z",
-    "finished": "2026-12-10T20:00:58Z",
-    "seconds": 0.94,
-    "run_id": "48634888173",
+    "started": "2026-12-11T05:56:53Z",
+    "finished": "2026-12-11T05:56:55Z",
+    "seconds": 1.88,
+    "run_id": "48724467566",
     "error": null,
     "log": [
-      "dry run: would release reel-2026-12-10-typical-day-end-to-end-pipeline"
+      "dry run: would release reel-2026-12-11-typical-day-end-to-end-pipeline"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-10-typical-day-end-to-end-pipeline",
+        "tag": "reel-2026-12-11-typical-day-end-to-end-pipeline",
         "title": "Typical Day: End‑to‑End Pipeline",
         "series": "Comprehensive Data Engineering Mastery · Lesson 3"
       }
@@ -244,5 +248,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-10T20:00:58Z"
+  "updated": "2026-12-11T05:56:55Z"
 }
