@@ -1,8 +1,45 @@
 {
   "agent": "engagement_analyst",
-  "runs": 4,
+  "runs": 5,
   "failures": 0,
   "recent": [
+    {
+      "subject": "daily scores",
+      "status": "ok",
+      "started": "2026-12-11T20:31:28Z",
+      "finished": "2026-12-11T20:31:29Z",
+      "seconds": 0.5,
+      "run_id": "48869670127",
+      "error": null,
+      "log": [
+        "windsor failed: HTTPError: HTTP Error 400: BAD REQUEST",
+        "graph: not configured or returned nothing",
+        "no live source answered; scoring from saved snapshots",
+        "scored 33 reels (2 from the pipeline) from snapshot; 5 insights saved to shared memory"
+      ],
+      "decisions": {
+        "source": "snapshot",
+        "scored": {
+          "reels": 33,
+          "pipeline_reels": 2,
+          "too_new": 3
+        },
+        "top_formats": [
+          "master_explainer",
+          "agent_lesson",
+          "roadmap_guide"
+        ],
+        "insights": [
+          "agent lesson reels keep 16% of viewers past 3 seconds (2 reels) vs 8% for comment keyword pdf; channel average 11%.",
+          "Best format by saves, shares and watch time: master explainer (score 0.43, 15 reels).",
+          "Strong opening: 'Batch is cheaper? Think again.' kept 21% past 3s, 4.7s average watch.",
+          "Strong opening: 'Why Models Need Feature Stores ⚡' kept 19% past 3s, 4.0s average watch.",
+          "Hook pattern contrarian leads the hook test: 21% past 3s over 1 reels (pipeline average 16%)."
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "daily scores",
       "status": "ok",
@@ -155,23 +192,23 @@
   "last": {
     "subject": "daily scores",
     "status": "ok",
-    "started": "2026-12-10T20:32:54Z",
-    "finished": "2026-12-10T20:32:55Z",
-    "seconds": 0.63,
-    "run_id": "48641192232",
+    "started": "2026-12-11T20:31:28Z",
+    "finished": "2026-12-11T20:31:29Z",
+    "seconds": 0.5,
+    "run_id": "48869670127",
     "error": null,
     "log": [
       "windsor failed: HTTPError: HTTP Error 400: BAD REQUEST",
       "graph: not configured or returned nothing",
       "no live source answered; scoring from saved snapshots",
-      "scored 32 reels (2 from the pipeline) from snapshot; 5 insights saved to shared memory"
+      "scored 33 reels (2 from the pipeline) from snapshot; 5 insights saved to shared memory"
     ],
     "decisions": {
       "source": "snapshot",
       "scored": {
-        "reels": 32,
+        "reels": 33,
         "pipeline_reels": 2,
-        "too_new": 4
+        "too_new": 3
       },
       "top_formats": [
         "master_explainer",
@@ -179,10 +216,10 @@
         "roadmap_guide"
       ],
       "insights": [
-        "agent lesson reels keep 16% of viewers past 3 seconds (2 reels) vs 8% for comment keyword pdf; channel average 10%.",
-        "Best format by saves, shares and watch time: master explainer (score 0.42, 14 reels).",
+        "agent lesson reels keep 16% of viewers past 3 seconds (2 reels) vs 8% for comment keyword pdf; channel average 11%.",
+        "Best format by saves, shares and watch time: master explainer (score 0.43, 15 reels).",
         "Strong opening: 'Batch is cheaper? Think again.' kept 21% past 3s, 4.7s average watch.",
-        "Strong opening: 'Inside an AI Agent Loop ⚡' kept 17% past 3s, 2.6s average watch.",
+        "Strong opening: 'Why Models Need Feature Stores ⚡' kept 19% past 3s, 4.0s average watch.",
         "Hook pattern contrarian leads the hook test: 21% past 3s over 1 reels (pipeline average 16%)."
       ]
     },
@@ -192,5 +229,5 @@
   "name": "Engagement Analyst",
   "role": "Scores reels from Instagram results and runs the hook A/B test",
   "color": "#0f9d58",
-  "updated": "2026-12-10T20:32:55Z"
+  "updated": "2026-12-11T20:31:29Z"
 }
