@@ -52,8 +52,11 @@ DEFAULTS = {
     "engagement_weights": {"saves": 3, "shares": 3, "reposts": 3, "comments": 2, "likes": 1},
 }
 WINDSOR_FIELDS = ["media_id", "timestamp", "media_type", "media_caption", "media_reach", "media_views",
-                  "media_like_count", "media_comments_count", "media_saved", "media_shares", "media_reposts",
+                  "media_like_count", "media_comments_count", "media_saved", "media_shares",
                   "media_reel_avg_watch_time", "media_reel_skip_rate"]
+# `media_reposts` is listed by Windsor as a connector field, but this account is
+# connected through Instagram Login; its Insights endpoint rejects reposts and
+# fails the entire request with HTTP 400. Keep it out of the shared field list.
 GRAPH = "https://graph.instagram.com/v23.0"
 
 
