@@ -1,0 +1,60 @@
+{
+  "query": "Orchestration   Scheduling",
+  "fetched": "2026-12-11T21:41:39Z",
+  "results": [
+    {
+      "title": "Orchestration (computing)",
+      "url": "https://en.wikipedia.org/wiki/Orchestration_(computing)",
+      "publisher": "Wikipedia",
+      "date": "2026-04-23",
+      "licence": "CC BY-SA 4.0",
+      "text": "In system administration, orchestration is the automated configuration, coordination, deployment, and management of computer systems and software. Many tools exist for automating server configuration and management.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Orchestration",
+      "url": "https://en.wikipedia.org/wiki/Orchestration",
+      "publisher": "Wikipedia",
+      "date": "2026-11-07",
+      "licence": "CC BY-SA 4.0",
+      "text": "Orchestration is the study or practice of writing music for an orchestra or of adapting music composed for another medium for an orchestra. Also called \"instrumentation\", orchestration is the assignment of different instruments to play the different parts of a musical work. For example, a work for solo piano could be adapted and orchestrated so that an orchestra could perform the piece, or a concert band piece could be orchestrated for a symphony orchestra.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "A parameterized complexity view on non-preemptively scheduling interval-constrained jobs: few machines, small looseness, and small slack",
+      "url": "http://arxiv.org/abs/1508.01657v2",
+      "publisher": "arXiv",
+      "date": "2015-08-07",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study the problem of non-preemptively scheduling $n$ jobs, each job $j$ with a release time $t_j$, a deadline $d_j$, and a processing time $p_j$, on $m$ parallel identical machines. Cieliebak et al. (2004) considered the two constraints $|d_j-t_j|\\leq λp_j$ and $|d_j-t_j|\\leq p_j +σ$ and showed the problem to be NP-hard for any $λ>1$ and for any $σ\\geq 2$. We complement their results by parameterized complexity studies: we show that, for any $λ>1$, the problem remains weakly NP-hard even for $m=2$ and strongly W[1]-hard parameterized by $m$. We present a pseudo-polynomial-time algorithm for constant $m$ and $λ$ and a fixed-parameter tractability result for the parameter $m$ combined with ",
+      "source": "arxiv"
+    },
+    {
+      "title": "RISCBench: Benchmarking RISC-V Orchestration Efficiency in FPGA and FPGA-Like Computing Engines",
+      "url": "http://arxiv.org/abs/2603.06580v1",
+      "publisher": "arXiv",
+      "date": "2025-12-27",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Heterogeneous systems increasingly rely on RISC-V cores as orchestration engines to manage data movement, synchronization, and scheduling across accelerators and reconfigurable fabrics. Conventional performance metrics, such as FLOPs, TOPS/W, or energy per operation, do not capture orchestration efficiency, even though it often dictates sustained system behavior. This gap is increasingly relevant as systems evolve toward tightly coupled heterogeneous fabrics and co-packaged accelerators, where control-plane behavior determines whether these platforms achieve their promised performance. We present RISCBench, a kernel benchmark suite and open methodology for quantifying orchestration efficienc",
+      "source": "arxiv"
+    },
+    {
+      "title": "Launch HN: IonRouter (YC W26) – High-throughput, low-cost inference",
+      "url": "https://ionrouter.io",
+      "publisher": "ionrouter.io",
+      "date": "2026-03-12",
+      "licence": "unknown",
+      "text": "Launch HN: IonRouter (YC W26) – High-throughput, low-cost inference",
+      "source": "hackernews"
+    },
+    {
+      "title": "Launch HN: Maritime (YC F26) – A managed cloud for production AI agents",
+      "url": "https://news.ycombinator.com/item?id=50549188",
+      "publisher": "news.ycombinator.com",
+      "date": "2026-11-18",
+      "licence": "unknown",
+      "text": "Launch HN: Maritime (YC F26) – A managed cloud for production AI agents",
+      "source": "hackernews"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "query": "Monitoring   Alerting",
+  "fetched": "2026-12-11T21:41:47Z",
+  "results": [
+    {
+      "title": "Network monitoring",
+      "url": "https://en.wikipedia.org/wiki/Network_monitoring",
+      "publisher": "Wikipedia",
+      "date": "2026-10-11",
+      "licence": "CC BY-SA 4.0",
+      "text": "Network monitoring is the use of a system that constantly monitors a computer network for slow or failing components and that notifies the network administrator in case of outages or threats. Network monitoring is part of network management.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Acqua alta",
+      "url": "https://en.wikipedia.org/wiki/Acqua_alta",
+      "publisher": "Wikipedia",
+      "date": "2026-10-19",
+      "licence": "CC BY-SA 4.0",
+      "text": "An acqua alta is an exceptional tide peak that occurs periodically in the northern Adriatic Sea. The term is applied to such tides in the Italian region of Veneto. The peaks reach their maximum in the Venetian Lagoon, where they cause partial flooding of Venice and Chioggia; flooding also occurs elsewhere around the northern Adriatic, for instance at Grado and Trieste, but much less often and to a lesser degree.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "TriggerCit: Early Flood Alerting using Twitter and Geolocation -- a comparison with alternative sources",
+      "url": "http://arxiv.org/abs/2202.12014v2",
+      "publisher": "arXiv",
+      "date": "2022-02-24",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Rapid impact assessment in the immediate aftermath of a natural disaster is essential to provide adequate information to international organisations, local authorities, and first responders. Social media can support emergency response with evidence-based content posted by citizens and organisations during ongoing events. In the paper, we propose TriggerCit: an early flood alerting tool with a multilanguage approach focused on timeliness and geolocation. The paper focuses on assessing the reliability of the approach as a triggering system, comparing it with alternative sources for alerts, and evaluating the quality and amount of complementary information gathered. Geolocated visual evidence e",
+      "source": "arxiv"
+    },
+    {
+      "title": "Night-sky brightness monitoring in Hong Kong - a city-wide light pollution assessment",
+      "url": "http://arxiv.org/abs/1106.3842v1",
+      "publisher": "arXiv",
+      "date": "2011-06-20",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Results of the first comprehensive light pollution survey in Hong Kong are presented. The night-sky brightness was measured and monitored around the city using a portable light sensing device called the Sky Quality Meter over a 15-month period beginning in March 2008. A total of 1,957 data sets were taken at 199 distinct locations, including urban and rural sites covering all 18 Administrative Districts of Hong Kong. The survey shows that the environmental light pollution problem in Hong Kong is severe - the urban night-skies (sky brightness at 15.0 mag per arcsec square) are on average ~100 times brighter than at the darkest rural sites (20.1 mag per arcsec square), indicating that the high",
+      "source": "arxiv"
+    },
+    {
+      "title": "Show HN: GlycemicGPT – Open-source AI-powered diabetes management",
+      "url": "https://github.com/GlycemicGPT/GlycemicGPT",
+      "publisher": "github.com",
+      "date": "2026-05-15",
+      "licence": "unknown",
+      "text": "Show HN: GlycemicGPT – Open-source AI-powered diabetes management",
+      "source": "hackernews"
+    }
+  ]
+}
