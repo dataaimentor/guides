@@ -27,11 +27,11 @@ def check(lesson: dict, pack: dict | None = None):
                     s["content"].setdefault("highlight", [])
         if isinstance(d.get("hashtags"), str):
             d["hashtags"] = [h for h in re.split(r"[\s,#]+", d["hashtags"]) if h]
-        need(isinstance(sc, list) and 5 <= len(sc) <= 9, "5-9 scenes required")
+        need(isinstance(sc, list) and 4 <= len(sc) <= 6, "4-6 scenes required")
         for i, s in enumerate(sc):
             need(s.get("type") != "hook", "do not write the hook scene; it is added separately")
             SC.check_scene(s, f"scenes[{i}]")
-            need(len(s["narration"].split()) <= 32, f"scenes[{i}] narration over 30 words - split the scene")
+            need(len(s["narration"].split()) <= 24, f"scenes[{i}] narration over 24 words - split the scene")
         need(sc[-1]["type"] == "recap", "last scene must be recap")
         allowed = facts.allowed_from(lesson)
         for i, s in enumerate(sc):
@@ -41,7 +41,7 @@ def check(lesson: dict, pack: dict | None = None):
             need(not bad, f"scenes[{i}] shows numbers that are not in the lesson plan ({', '.join(sorted(bad))}); "
                           "do not invent statistics - use a non-numeric scene or a qualitative contrast")
         words = sum(len(s["narration"].split()) for s in sc)
-        need(80 <= words <= 145, f"total narration must be 85-140 words, got {words}")
+        need(45 <= words <= 80, f"total narration must be 45-80 words, got {words}")
         req = NEEDS.get(lesson["kind"])
         if req:
             need(any(s["type"] == req for s in sc), f"a {lesson['kind']} lesson needs a {req} scene")
@@ -53,7 +53,7 @@ def check(lesson: dict, pack: dict | None = None):
                     raise ValueError(f"python in code scene does not parse: {exc}")
         need(isinstance(d.get("caption"), str) and 40 <= len(d["caption"]) <= 2200, "caption 80-1200 chars")
         tags = d.get("hashtags")
-        need(isinstance(tags, list) and 3 <= len(tags) <= 15, "5-8 hashtags")
+        need(isinstance(tags, list) and 3 <= len(tags) <= 8, "3-6 hashtags")
         d["hashtags"] = tags[:8]
         if not isinstance(d.get("sources", []), list):
             d["sources"] = [d["sources"]]
