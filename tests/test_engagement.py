@@ -23,6 +23,11 @@ class EngagementTests(TempState):
             "hook": {"spoken": "s", "pattern": pattern, "cover_style": style, "cover_title": cover_title},
             "meta": {"format": "Incident file", "critique": "on"}})
 
+    def test_windsor_fields_avoid_unsupported_reposts_metric(self):
+        # The connected Instagram Login account rejects media_reposts at the
+        # Insights endpoint; requesting it makes the entire Windsor pull fail.
+        self.assertNotIn("media_reposts", E.WINDSOR_FIELDS)
+
     def test_windsor_row_normalises(self):
         r = E.normalise({"media_id": 1, "media_type": "REELS", "media_caption": "Batch is cheaper? Think again.\n\nmore",
                          "media_reel_skip_rate": 79.1, "media_saved": "10", "timestamp": "2026-12-07T10:10:59+0000"})
