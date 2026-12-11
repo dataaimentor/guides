@@ -15,5 +15,9 @@
     "cover_title": "Never copy files manually"
   },
   "caption_preview": "Never copy files manually\n\nA common pain point is ending a pipeline with flat CSV files that are slow to query.\nSwitching to partitioned Parquet and orchestrati",
-  "created": "2026-12-10T07:00:16Z"
+  "created": "2026-12-10T07:00:16Z",
+  "tag": "reel-2026-12-11-typical-day-end-to-end-pipeline",
+  "posted": "2026-12-11T10:33:34Z",
+  "publish_run": "48764736583",
+  "archive": "archive/reel-2026-12-11-typical-day-end-to-end-pipeline.mp4"
 }
