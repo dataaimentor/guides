@@ -1,0 +1,52 @@
+{
+  "failed:scriptwriter": {
+    "first_seen": "2026-12-11T22:02:42Z",
+    "count": 1,
+    "key": "failed:scriptwriter",
+    "title": "scriptwriter failed 2x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+    "severity": "high",
+    "last_seen": "2026-12-11T22:02:42Z",
+    "clean_runs": 0,
+    "status": "open"
+  },
+  "none:approved": {
+    "first_seen": "2026-12-11T22:02:42Z",
+    "count": 1,
+    "key": "none:approved",
+    "title": "Run approved no reel",
+    "detail": "0 of 2 lessons approved",
+    "severity": "high",
+    "last_seen": "2026-12-11T22:02:42Z",
+    "clean_runs": 0,
+    "status": "open"
+  },
+  "provider:groq": {
+    "first_seen": "2026-12-11T22:02:42Z",
+    "count": 1,
+    "key": "provider:groq",
+    "title": "Model provider groq fails most calls",
+    "detail": "12 of 14 calls failed; retired models: minimaxai/minimax-m2.7",
+    "severity": "medium",
+    "retired": [
+      "minimaxai/minimax-m2.7"
+    ],
+    "last_seen": "2026-12-11T22:02:42Z",
+    "clean_runs": 0,
+    "status": "open"
+  },
+  "provider:nvidia": {
+    "first_seen": "2026-12-11T22:02:42Z",
+    "count": 1,
+    "key": "provider:nvidia",
+    "title": "Model provider nvidia fails most calls",
+    "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "severity": "medium",
+    "retired": [
+      "deepseek-ai/deepseek-v4.1-flash"
+    ],
+    "last_seen": "2026-12-11T22:02:42Z",
+    "clean_runs": 0,
+    "status": "open"
+  }
+}

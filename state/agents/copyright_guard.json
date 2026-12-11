@@ -1,0 +1,87 @@
+{
+  "agent": "copyright_guard",
+  "runs": 2,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-11T21:41:51Z",
+      "finished": "2026-12-11T21:41:51Z",
+      "seconds": 0.0,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "github.com (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-11T21:41:46Z",
+      "finished": "2026-12-11T21:41:46Z",
+      "seconds": 0.0,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    }
+  ],
+  "last": {
+    "subject": "Monitoring & Alerting",
+    "status": "ok",
+    "started": "2026-12-11T21:41:51Z",
+    "finished": "2026-12-11T21:41:51Z",
+    "seconds": 0.0,
+    "run_id": "48881688252",
+    "error": null,
+    "log": [
+      "approved 3 of 3 facts from 3 sources"
+    ],
+    "decisions": {
+      "approved": {
+        "facts": 3,
+        "of": 3,
+        "sources": [
+          "Wikipedia (open)",
+          "arXiv (open)",
+          "github.com (open)"
+        ]
+      }
+    },
+    "models": [],
+    "model_failures": 0
+  },
+  "name": "Copyright Guard",
+  "role": "Approves sources, blocks copied wording or code, writes the caption credits",
+  "color": "#7a5c3e",
+  "updated": "2026-12-11T22:02:42Z"
+}

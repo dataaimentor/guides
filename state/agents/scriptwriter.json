@@ -1,8 +1,52 @@
 {
   "agent": "scriptwriter",
-  "runs": 199,
-  "failures": 137,
+  "runs": 201,
+  "failures": 139,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "failed",
+      "started": "2026-12-11T21:43:13Z",
+      "finished": "2026-12-11T21:58:28Z",
+      "seconds": 914.98,
+      "run_id": "48881688252",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].problem: 94 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: reply was not valid JSON (Expecting property name enclosed in double quotes: line 1 column 359 (char 358)); it began '{\"format\": \"incident_file\", \"device\": \"phase_badge #01–#04\", \"scenes\": [{\"type\": \"scenario\", \"narration\": \"Your downstre'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "5d63f26031b8",
+          "c8a85e1a55f4",
+          "cd58ec5455aa",
+          "9b89e258061c",
+          "6158aba6cac3"
+        ],
+        "research_facts": 3
+      },
+      "models": [],
+      "model_failures": 10
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "failed",
+      "started": "2026-12-11T21:43:04Z",
+      "finished": "2026-12-11T22:02:26Z",
+      "seconds": 1162.38,
+      "run_id": "48881688252",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "5d63f26031b8",
+          "b4ab8554ae4b",
+          "63d076135bb9",
+          "46c24db59ce0",
+          "0a81e9925548"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 16
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -213,76 +257,32 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:53:52Z",
-      "finished": "2026-12-09T21:53:58Z",
-      "seconds": 6.73,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Incident file / numbered badge] 5 scenes, 113 words: scenario > replace > code > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Incident file",
-          "device": "numbered badge"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T21:51:35Z",
-      "finished": "2026-12-09T22:01:30Z",
-      "seconds": 595.61,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Decision guide / numbered badge] 6 scenes, 81 words: compare > points > points > flow > quiz > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Decision guide",
-          "device": "numbered badge"
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 11
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
-    "status": "ok",
-    "started": "2026-12-10T15:42:22Z",
-    "finished": "2026-12-10T15:43:05Z",
-    "seconds": 42.94,
-    "run_id": "48582140090",
-    "error": null,
-    "log": [
-      "[Decision guide / Layered Flow] 6 scenes, 105 words: flow > replace > replace > replace > points > recap"
-    ],
+    "subject": "Monitoring & Alerting",
+    "status": "failed",
+    "started": "2026-12-11T21:43:13Z",
+    "finished": "2026-12-11T21:58:28Z",
+    "seconds": 914.98,
+    "run_id": "48881688252",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].problem: 94 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: reply was not valid JSON (Expecting property name enclosed in double quotes: line 1 column 359 (char 358)); it began '{\"format\": \"incident_file\", \"device\": \"phase_badge #01–#04\", \"scenes\": [{\"type\": \"scenario\", \"narration\": \"Your downstre'",
+    "log": [],
     "decisions": {
-      "format": {
-        "format": "Decision guide",
-        "device": "Layered Flow"
-      }
+      "recalled": [
+        "5d63f26031b8",
+        "c8a85e1a55f4",
+        "cd58ec5455aa",
+        "9b89e258061c",
+        "6158aba6cac3"
+      ],
+      "research_facts": 3
     },
-    "models": [
-      "groq:qwen/qwen3.8-27b"
-    ],
-    "model_failures": 3
+    "models": [],
+    "model_failures": 10
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-11T22:02:42Z"
 }

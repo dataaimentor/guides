@@ -1,0 +1,53 @@
+{
+  "run_id": "48881688252",
+  "checked": "2026-12-11T22:02:42Z",
+  "stats": {
+    "claimed": 2,
+    "approved": 0,
+    "tokens": 87645,
+    "tokens_per_approved": null,
+    "agents": {
+      "scriptwriter": 2,
+      "supervisor": 2,
+      "topic_scout": 1,
+      "research_agent": 2,
+      "copyright_guard": 2
+    },
+    "failed_runs": 2,
+    "qa_reels": 0,
+    "model_calls": 30,
+    "model_failures": 28
+  },
+  "problems": [
+    {
+      "key": "failed:scriptwriter",
+      "title": "scriptwriter failed 2x",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+      "severity": "high"
+    },
+    {
+      "key": "none:approved",
+      "title": "Run approved no reel",
+      "detail": "0 of 2 lessons approved",
+      "severity": "high"
+    },
+    {
+      "key": "provider:groq",
+      "title": "Model provider groq fails most calls",
+      "detail": "12 of 14 calls failed; retired models: minimaxai/minimax-m2.7",
+      "severity": "medium",
+      "retired": [
+        "minimaxai/minimax-m2.7"
+      ]
+    },
+    {
+      "key": "provider:nvidia",
+      "title": "Model provider nvidia fails most calls",
+      "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "severity": "medium",
+      "retired": [
+        "deepseek-ai/deepseek-v4.1-flash"
+      ]
+    }
+  ]
+}

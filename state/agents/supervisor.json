@@ -1,8 +1,96 @@
 {
   "agent": "supervisor",
-  "runs": 124,
+  "runs": 127,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-11T22:02:42Z",
+      "finished": "2026-12-11T22:02:42Z",
+      "seconds": 0.0,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "0 reels approved into the buffer, 2 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [],
+        "rejected_or_failed": [
+          "data-engineering--m01-t01-data-engineering-overview--06",
+          "data-engineering--m01-t01-data-engineering-overview--07"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 0,
+          "audience_insight": 7,
+          "fact": 7,
+          "taught": 6,
+          "style_rule": 0,
+          "hook_result": 2
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-11T21:41:37Z",
+      "finished": "2026-12-11T21:41:37Z",
+      "seconds": 0.02,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "claimed 2 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Orchestration & Scheduling",
+          "Monitoring & Alerting"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-11T21:41:37Z",
+      "finished": "2026-12-11T21:41:37Z",
+      "seconds": 0.0,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "buffer 2 ready, target 4 - making 2"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 2
+        },
+        "buffer": {
+          "ready": 2,
+          "target": 4,
+          "to_make": 2
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "hand-off",
       "status": "ok",
@@ -230,100 +318,35 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-09T21:51:35Z",
-      "finished": "2026-12-09T21:51:35Z",
-      "seconds": 0.0,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "QA rejected (text); routing feedback"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "categories": [
-            "text"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-09T21:44:42Z",
-      "finished": "2026-12-09T21:44:43Z",
-      "seconds": 0.16,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "S3 eventual consistency causing duplicate processing",
-          "ACID vs BASE for analytics workloads",
-          "Dimensional model in Snowflake vs DynamoDB",
-          "Sub‑second dashboard latency requirement"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-09T21:44:42Z",
-      "finished": "2026-12-09T21:44:42Z",
-      "seconds": 0.0,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "hand-off",
+    "subject": "collect",
     "status": "ok",
-    "started": "2026-12-10T15:35:25Z",
-    "finished": "2026-12-10T15:35:25Z",
-    "seconds": 0.01,
-    "run_id": "48582140090",
+    "started": "2026-12-11T22:02:42Z",
+    "finished": "2026-12-11T22:02:42Z",
+    "seconds": 0.0,
+    "run_id": "48881688252",
     "error": null,
     "log": [
-      "claimed 3 lessons from Data Engineering"
+      "0 reels approved into the buffer, 2 sent back to the backlog"
     ],
     "decisions": {
-      "claimed": [
-        "Defining the Data Engineer Role",
-        "Ingestion: From Sources to Landing Zone",
-        "Storage & Modeling: Raw, Refined, Curated"
-      ]
+      "approved": [],
+      "rejected_or_failed": [
+        "data-engineering--m01-t01-data-engineering-overview--06",
+        "data-engineering--m01-t01-data-engineering-overview--07"
+      ],
+      "memory": {
+        "new": 0,
+        "expired": 0,
+        "qa_lesson": 0,
+        "audience_insight": 7,
+        "fact": 7,
+        "taught": 6,
+        "style_rule": 0,
+        "hook_result": 2
+      }
     },
     "models": [],
     "model_failures": 0
@@ -331,5 +354,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-11T22:02:48Z"
 }

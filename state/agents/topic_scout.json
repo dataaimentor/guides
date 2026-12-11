@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 41,
+  "runs": 42,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-11T21:41:37Z",
+      "finished": "2026-12-11T21:41:37Z",
+      "seconds": 0.06,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "Data Engineering: 66 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 66,
+        "next_lessons": [
+          "Orchestration & Scheduling",
+          "Monitoring & Alerting",
+          "Partitioning & Indexing Strategies",
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-08T14:54:59Z",
-      "finished": "2026-12-08T14:54:59Z",
-      "seconds": 0.02,
-      "run_id": "48087037380",
-      "error": null,
-      "log": [
-        "Data Engineering: 23 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 23,
-        "next_lessons": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer",
-          "code_hint"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-10T15:35:25Z",
-    "finished": "2026-12-10T15:35:25Z",
-    "seconds": 0.02,
-    "run_id": "48582140090",
+    "started": "2026-12-11T21:41:37Z",
+    "finished": "2026-12-11T21:41:37Z",
+    "seconds": 0.06,
+    "run_id": "48881688252",
     "error": null,
     "log": [
-      "Data Engineering: 69 lessons waiting (target 14)"
+      "Data Engineering: 66 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 69,
+      "backlog": 66,
       "next_lessons": [
-        "Defining the Data Engineer Role",
-        "Ingestion: From Sources to Landing Zone",
-        "Storage & Modeling: Raw, Refined, Curated",
         "Orchestration & Scheduling",
-        "Monitoring & Alerting"
+        "Monitoring & Alerting",
+        "Partitioning & Indexing Strategies",
+        "Handling Schema Evolution",
+        "Performance Tuning a Data Warehouse Query"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-11T22:02:42Z"
 }

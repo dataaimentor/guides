@@ -1,12 +1,11 @@
 {
   "workflow": "produce",
-  "run_id": "48582140090",
-  "finished": "2026-12-10T15:47:11Z",
-  "approved": [
-    "Defining the Data Engineer Role",
-    "Ingestion: From Sources to Landing Zone",
-    "Storage & Modeling: Raw, Refined, Curated"
+  "run_id": "48881688252",
+  "finished": "2026-12-11T22:02:42Z",
+  "approved": [],
+  "failed": [
+    "data-engineering--m01-t01-data-engineering-overview--06",
+    "data-engineering--m01-t01-data-engineering-overview--07"
   ],
-  "failed": [],
-  "events": 18
+  "events": 9
 }

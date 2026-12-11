@@ -1,0 +1,101 @@
+{
+  "agent": "flow_monitor",
+  "runs": 1,
+  "failures": 0,
+  "recent": [
+    {
+      "subject": "run 48881688252",
+      "status": "ok",
+      "started": "2026-12-11T22:02:42Z",
+      "finished": "2026-12-11T22:02:48Z",
+      "seconds": 5.91,
+      "run_id": "48881688252",
+      "error": null,
+      "log": [
+        "4 problems (2 high); 0/2 approved; issues: open failed:scriptwriter, open none:approved, open provider:groq, open provider:nvidia"
+      ],
+      "decisions": {
+        "stats": {
+          "claimed": 2,
+          "approved": 0,
+          "tokens": 87645,
+          "tokens_per_approved": null,
+          "agents": {
+            "scriptwriter": 2,
+            "supervisor": 2,
+            "topic_scout": 1,
+            "research_agent": 2,
+            "copyright_guard": 2
+          },
+          "failed_runs": 2,
+          "qa_reels": 0,
+          "model_calls": 30,
+          "model_failures": 28
+        },
+        "problems": [
+          "failed:scriptwriter",
+          "none:approved",
+          "provider:groq",
+          "provider:nvidia"
+        ],
+        "issues": [
+          "open failed:scriptwriter",
+          "open none:approved",
+          "open provider:groq",
+          "open provider:nvidia"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    }
+  ],
+  "last": {
+    "subject": "run 48881688252",
+    "status": "ok",
+    "started": "2026-12-11T22:02:42Z",
+    "finished": "2026-12-11T22:02:48Z",
+    "seconds": 5.91,
+    "run_id": "48881688252",
+    "error": null,
+    "log": [
+      "4 problems (2 high); 0/2 approved; issues: open failed:scriptwriter, open none:approved, open provider:groq, open provider:nvidia"
+    ],
+    "decisions": {
+      "stats": {
+        "claimed": 2,
+        "approved": 0,
+        "tokens": 87645,
+        "tokens_per_approved": null,
+        "agents": {
+          "scriptwriter": 2,
+          "supervisor": 2,
+          "topic_scout": 1,
+          "research_agent": 2,
+          "copyright_guard": 2
+        },
+        "failed_runs": 2,
+        "qa_reels": 0,
+        "model_calls": 30,
+        "model_failures": 28
+      },
+      "problems": [
+        "failed:scriptwriter",
+        "none:approved",
+        "provider:groq",
+        "provider:nvidia"
+      ],
+      "issues": [
+        "open failed:scriptwriter",
+        "open none:approved",
+        "open provider:groq",
+        "open provider:nvidia"
+      ]
+    },
+    "models": [],
+    "model_failures": 0
+  },
+  "name": "Flow Monitor",
+  "role": "Watches every stage; raises failed, skipped or empty steps as one issue each",
+  "color": "#d93025",
+  "updated": "2026-12-11T22:02:48Z"
+}
