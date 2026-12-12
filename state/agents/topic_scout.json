@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 43,
+  "runs": 44,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-12T14:57:36Z",
+      "finished": "2026-12-12T14:57:36Z",
+      "seconds": 0.01,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "Data Engineering: 65 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 65,
+        "next_lessons": [
+          "Orchestration & Scheduling",
+          "Partitioning & Indexing Strategies",
+          "Handling Schema Evolution",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-08T21:28:18Z",
-      "finished": "2026-12-08T21:28:18Z",
-      "seconds": 0.08,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "Data Engineering: 19 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 19,
-        "next_lessons": [
-          "code_hint",
-          ":null",
-          "scenario",
-          ":null",
-          "Immutable storage for raw data"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-12T10:10:43Z",
-    "finished": "2026-12-12T10:10:43Z",
-    "seconds": 0.03,
-    "run_id": "48961639251",
+    "started": "2026-12-12T14:57:36Z",
+    "finished": "2026-12-12T14:57:36Z",
+    "seconds": 0.01,
+    "run_id": "48988413696",
     "error": null,
     "log": [
-      "Data Engineering: 66 lessons waiting (target 14)"
+      "Data Engineering: 65 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 66,
+      "backlog": 65,
       "next_lessons": [
         "Orchestration & Scheduling",
-        "Monitoring & Alerting",
         "Partitioning & Indexing Strategies",
         "Handling Schema Evolution",
-        "Performance Tuning a Data Warehouse Query"
+        "Performance Tuning a Data Warehouse Query",
+        "Data Contracts with Product Teams"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

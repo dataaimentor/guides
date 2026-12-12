@@ -1,8 +1,317 @@
 {
   "agent": "video_qa",
-  "runs": 60,
+  "runs": 63,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T15:31:39Z",
+      "finished": "2026-12-12T15:34:07Z",
+      "seconds": 147.28,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
+        ]
+      },
+      "models": [
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T15:24:29Z",
+      "finished": "2026-12-12T15:25:26Z",
+      "seconds": 56.37,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"scenario\", \"kind\": \"low_contrast\", \"text\": \"Problem\", \"ratio\": 4.22}, {\"scene\": 1, \"type\": \"scenario\", \"kind\": \"low_contrast\", \"text\": \"Root cause\", \"ratio\": 4.22}, {\"scene\": 1, \"type\": \"scenario\","
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected low_contrast on a scenario scene (text: 'Problem', 7 chars); keep that scene type's on-screen text shorter.",
+          "Video QA rejected low_contrast on a scenario scene (text: 'Root cause', 10 chars); keep that scene type's on-screen text shorter.",
+          "Video QA rejected low_contrast on a scenario scene (text: 'Fix', 3 chars); keep that scene type's on-screen text shorter."
+        ]
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T15:05:29Z",
+      "finished": "2026-12-12T15:06:22Z",
+      "seconds": 52.4,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -819,289 +1128,27 @@
         "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:23:24Z",
-      "finished": "2026-12-09T22:28:26Z",
-      "seconds": 301.64,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: scene_sync: [{\"scene\": 2, \"drift\": -1.13}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:13:30Z",
-      "finished": "2026-12-09T22:14:23Z",
-      "seconds": 52.73,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 45 · Data Storage Basics\", \"px\": 29}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:13:21Z",
-      "finished": "2026-12-09T22:14:17Z",
-      "seconds": 55.93,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: layout: [{\"scene\": 2, \"type\": \"code\", \"kind\": \"font_too_small\", \"text\": \"snowflake.sql\", \"px\": 29}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Orchestration & Scheduling",
     "status": "ok",
-    "started": "2026-12-12T10:22:15Z",
-    "finished": "2026-12-12T10:23:11Z",
-    "seconds": 56.27,
-    "run_id": "48961639251",
+    "started": "2026-12-12T15:31:39Z",
+    "finished": "2026-12-12T15:34:07Z",
+    "seconds": 147.28,
+    "run_id": "48988413696",
     "error": null,
     "log": [
-      "APPROVED - 12/12 checks passed"
+      "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
     ],
     "decisions": {
       "qa": {
-        "approved": true,
-        "passed": 12,
+        "approved": false,
+        "passed": 11,
         "total": 12,
-        "failed": [],
+        "failed": [
+          "ocr_readability"
+        ],
         "warnings": [],
         "checks": [
           {
@@ -1148,7 +1195,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": true,
+            "ok": false,
             "skipped": false,
             "advisory": false
           },
@@ -1177,15 +1224,18 @@
             "advisory": false
           }
         ]
-      }
+      },
+      "remembered": [
+        "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
+      ]
     },
     "models": [
-      "google:gemma-4-31b-it"
+      "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
     ],
-    "model_failures": 1
+    "model_failures": 2
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

@@ -1,8 +1,141 @@
 {
   "agent": "hook_specialist",
-  "runs": 43,
+  "runs": 46,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T15:26:55Z",
+      "finished": "2026-12-12T15:27:02Z",
+      "seconds": 7.28,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "picked [contrarian] Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too. | cover question: Think Airflow is only for ==batch== jobs? (score 9.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "bc4131a6cddc",
+          "317c87f92b63",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "contrarian",
+          "cover_arm": "question",
+          "theta": 0.179
+        },
+        "cover": {
+          "style": "question",
+          "title": "Think Airflow is only for ==batch== jobs?",
+          "sticker": "Most teams miss this"
+        },
+        "hook": {
+          "spoken": "Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too.",
+          "pattern": "contrarian",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T15:20:45Z",
+      "finished": "2026-12-12T15:21:04Z",
+      "seconds": 19.14,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "picked [contrarian] Most engineers think every optional field requires a new versioned table – it’s a waste. | cover question: Do you need a ==new== table for each field? (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "bc4131a6cddc",
+          "317c87f92b63",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "contrarian",
+          "cover_arm": "question",
+          "theta": 0.1994
+        },
+        "cover": {
+          "style": "question",
+          "title": "Do you need a ==new== table for each field?",
+          "sticker": "Most teams over‑engineer"
+        },
+        "hook": {
+          "spoken": "Most engineers think every optional field requires a new versioned table – it’s a waste.",
+          "pattern": "contrarian",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T15:01:21Z",
+      "finished": "2026-12-12T15:02:10Z",
+      "seconds": 49.01,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "picked [contrarian] Partitioning isn't just about big files. It's about which columns the optimizer actually skips. | cover negative: Partitioning is ~~not~~ just file size (score 8.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "recalled": [
+          "bc4131a6cddc",
+          "317c87f92b63",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "contrarian",
+          "cover_arm": "negative",
+          "theta": 0.1777
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Partitioning is ~~not~~ just file size",
+          "sticker": "Check the plan",
+          "stamp": "Wrong"
+        },
+        "hook": {
+          "spoken": "Partitioning isn't just about big files. It's about which columns the optimizer actually skips.",
+          "pattern": "contrarian",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -294,113 +427,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T21:47:44Z",
-      "finished": "2026-12-09T21:47:53Z",
-      "seconds": 8.86,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: ACID is always safest for analytics; reality: it hurts availability. | cover versus: Myth: ACID vs BASE – which is *safer*? (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Myth: ACID vs BASE – which is *safer*?",
-          "sticker": "Match model to SLA",
-          "a": "ACID",
-          "b": "BASE"
-        },
-        "hook": {
-          "spoken": "Myth: ACID is always safest for analytics; reality: it hurts availability.",
-          "pattern": "myth",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T15:34:19Z",
-      "finished": "2026-12-09T15:35:18Z",
-      "seconds": 59.51,
-      "run_id": "48337169255",
-      "error": null,
-      "log": [
-        "picked [number] Appending to immutable storage adds only 0.02 ¢ per GB per month. | cover number: Immutable storage costs ==0.02¢/GB/mo== (score 9.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "number",
-          "title": "Immutable storage costs ==0.02¢/GB/mo==",
-          "sticker": "Cheap append",
-          "big": "0.02¢"
-        },
-        "hook": {
-          "spoken": "Appending to immutable storage adds only 0.02 ¢ per GB per month.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-09T10:54:01Z",
-      "finished": "2026-12-09T10:55:12Z",
-      "seconds": 71.07,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "picked [challenge] Can you add an immutable write without touching your pipeline? | cover versus: Add append-only? ==Easy== or ==Hard== (score 8.0, similarity 0.06)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Add append-only? ==Easy== or ==Hard==",
-          "sticker": "Prove it",
-          "a": "Easy",
-          "b": "Hard"
-        },
-        "hook": {
-          "spoken": "Can you add an immutable write without touching your pipeline?",
-          "pattern": "challenge",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Orchestration & Scheduling",
     "status": "ok",
-    "started": "2026-12-12T10:13:20Z",
-    "finished": "2026-12-12T10:13:53Z",
-    "seconds": 33.64,
-    "run_id": "48961639251",
+    "started": "2026-12-12T15:26:55Z",
+    "finished": "2026-12-12T15:27:02Z",
+    "seconds": 7.28,
+    "run_id": "48988413696",
     "error": null,
     "log": [
-      "picked [costly_mistake] Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue. | cover warning: Your pipeline ==shuts== when an ACL flips (score 8.0, similarity 0.09)"
+      "picked [contrarian] Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too. | cover question: Think Airflow is only for ==batch== jobs? (score 9.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
@@ -413,21 +451,21 @@
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "exploit",
-        "arm": "costly_mistake",
-        "cover_arm": "warning",
-        "theta": 0.132
+        "arm": "contrarian",
+        "cover_arm": "question",
+        "theta": 0.179
       },
       "cover": {
-        "style": "warning",
-        "title": "Your pipeline ==shuts== when an ACL flips",
-        "sticker": "Costly oversight"
+        "style": "question",
+        "title": "Think Airflow is only for ==batch== jobs?",
+        "sticker": "Most teams miss this"
       },
       "hook": {
-        "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
-        "pattern": "costly_mistake",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 6
+        "spoken": "Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too.",
+        "pattern": "contrarian",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 4
       }
     },
     "models": [
@@ -438,5 +476,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

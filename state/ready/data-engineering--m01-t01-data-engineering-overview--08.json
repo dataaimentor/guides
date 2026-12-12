@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--08",
+  "title": "Partitioning & Indexing Strategies",
+  "domain": "data-engineering",
+  "run_id": "48988413696",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--08",
+  "sha256": "ce02f8bbfd0e7d7ff1ed5dba798596771d09ba61330bd722544dfbe75a1e79ad",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 8",
+  "hook": {
+    "spoken": "Partitioning isn't just about big files. It's about which columns the optimizer actually skips.",
+    "pattern": "contrarian",
+    "score": 8.0,
+    "why": "Challenges the simplistic 'partition to save space' belief, aligns with top-performing contrarian hook data.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "contrarian",
+      "cover_arm": "negative",
+      "theta": 0.1777
+    },
+    "cover_style": "negative",
+    "cover_title": "Partitioning is not just file size"
+  },
+  "caption_preview": "Partitioning is not just file size\n\nYour query is slow because it scans too much data.\n\nPartitioning isolates the rows you need. Clustering sorts them for faste",
+  "created": "2026-12-12T15:06:22Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "scenario + terminal",
+    "sources": 1,
+    "template": "blueprint",
+    "critique": "off"
+  }
+}

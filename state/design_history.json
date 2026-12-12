@@ -120,5 +120,17 @@
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--07",
     "at": "2026-12-12T10:23:11Z",
     "template": "orbit"
+  },
+  {
+    "layout": "cards",
+    "background": "solid",
+    "font_pair": "bebas",
+    "transition": "wipe",
+    "caption_style": "karaoke",
+    "hue_family": "h11",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--08",
+    "at": "2026-12-12T15:06:22Z",
+    "template": "blueprint"
   }
 ]

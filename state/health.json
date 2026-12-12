@@ -1,27 +1,27 @@
 {
-  "checked": "2026-12-12T14:57:28Z",
+  "checked": "2026-12-12T15:34:25Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter"
+    "last run failed for: art_director"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 65,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 64,
   "course_progress": {
     "posted": 8,
     "planned_lessons": 74
   },
   "next_up": [
-    "Monitoring & Alerting"
+    "Monitoring & Alerting",
+    "Partitioning & Indexing Strategies"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-12T10:33:23Z"
+      "at": "2026-12-12T15:34:09Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-12T10:10:43Z"
+      "at": "2026-12-12T14:57:36Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,31 +37,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-12T10:11:01Z"
+      "at": "2026-12-12T14:57:53Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-12T10:11:01Z"
+      "at": "2026-12-12T14:57:53Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-12T10:32:55Z"
+      "status": "ok",
+      "at": "2026-12-12T15:20:44Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-12T10:13:53Z"
+      "at": "2026-12-12T15:27:02Z"
     },
     "art_director": {
-      "status": "ok",
-      "at": "2026-12-12T10:20:39Z"
+      "status": "failed",
+      "at": "2026-12-12T15:34:09Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-12T10:22:15Z"
+      "at": "2026-12-12T15:31:39Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-12T10:23:11Z"
+      "at": "2026-12-12T15:34:07Z"
     },
     "engagement_analyst": {
       "status": "ok",

@@ -1,8 +1,92 @@
 {
   "agent": "research_agent",
-  "runs": 5,
+  "runs": 8,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T14:57:47Z",
+      "finished": "2026-12-12T14:57:53Z",
+      "seconds": 5.8,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Schema migration involves tracking and applying stepwise, possibly reversible updates to a relational database's structure.",
+          "Data engineering constructs data platforms that support collection, storage, and processing for later analysis and machine learning.",
+          "Preparing data for analysis typically requires significant compute power, storage capacity, and transformation pipelines.",
+          "LLMatch divides schema matching into preparation, candidate selection, and column‑level alignment phases."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T14:57:45Z",
+      "finished": "2026-12-12T14:57:47Z",
+      "seconds": 2.29,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "A partition is an independent segment of a logical database; each data item resides in exactly one partition.",
+          "Partitioning improves manageability, performance, availability, and load balancing in distributed database systems.",
+          "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, enabling multiple applications of varying levels on shared hardware.",
+          "Data engineering constructs data systems for collection, storage, and processing, supporting analysis, data science, and machine‑learning workloads."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T14:57:36Z",
+      "finished": "2026-12-12T14:57:45Z",
+      "seconds": 8.38,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "RISCBench is a benchmark suite designed to quantify orchestration efficiency in RISC-V cores managing heterogeneous systems.",
+          "Microsoft Fabric unifies data engineering, warehousing, and analytics into a single SaaS platform built around the OneLake data lake.",
+          "Scheduling jobs with release times and deadlines on parallel machines is NP-hard under specific constraint conditions.",
+          "System orchestration refers to the automated setup, coordination, and management of software and computer infrastructure."
+        ]
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
     {
       "subject": "Partitioning & Indexing Strategies",
       "status": "ok",
@@ -144,12 +228,12 @@
     }
   ],
   "last": {
-    "subject": "Partitioning & Indexing Strategies",
+    "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T10:10:56Z",
-    "finished": "2026-12-12T10:11:01Z",
-    "seconds": 5.24,
-    "run_id": "48961639251",
+    "started": "2026-12-12T14:57:47Z",
+    "finished": "2026-12-12T14:57:53Z",
+    "seconds": 5.8,
+    "run_id": "48988413696",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -160,19 +244,19 @@
         "approved": 6
       },
       "facts": [
-        "A partition is a distinct independent part of a logical database, with each data item belonging to exactly one partition.",
-        "Database partitioning enhances manageability, performance, availability, and load balancing, particularly in distributed database systems.",
-        "Data engineering creates data systems that enable collection, storage, and analysis for downstream data science and machine‑learning tasks.",
-        "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, permitting multiple applications to run on shared hardware."
+        "Schema migration involves tracking and applying stepwise, possibly reversible updates to a relational database's structure.",
+        "Data engineering constructs data platforms that support collection, storage, and processing for later analysis and machine learning.",
+        "Preparing data for analysis typically requires significant compute power, storage capacity, and transformation pipelines.",
+        "LLMatch divides schema matching into preparation, candidate selection, and column‑level alignment phases."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

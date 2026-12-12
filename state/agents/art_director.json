@@ -1,8 +1,306 @@
 {
   "agent": "art_director",
-  "runs": 61,
-  "failures": 3,
+  "runs": 66,
+  "failures": 5,
   "recent": [
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "failed",
+      "started": "2026-12-12T15:34:07Z",
+      "finished": "2026-12-12T15:34:09Z",
+      "seconds": 1.89,
+      "run_id": "48988413696",
+      "error": "BudgetExceeded: lesson data-engineering--m01-t01-data-engineering-overview--06 used 63669 of its 60000 model tokens; stopping it for this run",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T15:27:02Z",
+      "finished": "2026-12-12T15:28:54Z",
+      "seconds": 111.78,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "orchestrated data pipelines flow | serif / editorial / cut / blobs / vivid h9 | adjusted: font_pair: editorial -> classic; transition: push -> cut; background: grid -> blobs; base_hue moved to 279 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern data‑engineering hub at dusk, glass walls revealing rows of humming servers bathed in teal light, with a large whiteboard on one side",
+        "scene_plan": [
+          {
+            "art": "a sleek, dimly lit server aisle with a glowing teal data flow tube arching overhead, soft pastel blobs drifting in the upper space",
+            "mascot": "big"
+          },
+          {
+            "art": "a top‑down view of interconnected pipeline icons hovering above a glass table, each line pulsing as arrows travel between them",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a split panel showing a tangled cron schedule on the left, replaced by a clean Airflow DAG diagram on the right, bright outlines",
+            "mascot": "corner"
+          },
+          {
+            "art": "a before‑after board with a sticky note marked “manual” fading, while a sleek orchestration UI glows, highlighting automated triggers",
+            "mascot": "corner"
+          },
+          {
+            "art": "a floating card stack on a matte surface, each card displaying a single bold icon of a scheduler, a worker, a queue",
+            "mascot": "corner"
+          },
+          {
+            "art": "a calm horizon view of the data hub window, lights dimming, with a subtle overlay of a numbered badge #08 fading in",
+            "mascot": "big"
+          }
+        ],
+        "concept": "orchestrated data pipelines flow",
+        "brief": "Use a serif editorial layout with large centered headlines in a vivid teal palette (base hue 145°) and soft pastel blobs. The background is a solid colour with subtle diagonal mesh texture. Transition between scenes with a slide wipe, keeping motion calm. In the cover, the title appears in large serif type, the numbered badge #01 slides in from the left, and a teal data‑tube animation sweeps across as the voice says “Orchestration”. For each scene, the first visual element (flow diagram, code block, replace badge) pops or fades in exactly when spoken, while the recurring replace badge flips in the top‑right corner for both replace scenes. End with a calm fade‑out, the badge #08 lingering as the call‑to‑follow appears.",
+        "design": {
+          "layout": "serif",
+          "background": "blobs",
+          "font_pair": "editorial",
+          "transition": "cut",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#881fc1",
+            "ink": "#ffffff",
+            "accent": "#9dfb6a"
+          },
+          "variety_changes": [
+            "font_pair: editorial -> classic",
+            "transition: push -> cut",
+            "background: grid -> blobs",
+            "base_hue moved to 279 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--06/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "failed",
+      "started": "2026-12-12T15:25:26Z",
+      "finished": "2026-12-12T15:25:28Z",
+      "seconds": 1.71,
+      "run_id": "48988413696",
+      "error": "BudgetExceeded: lesson data-engineering--m01-t01-data-engineering-overview--09 used 60951 of its 60000 model tokens; stopping it for this run",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T15:21:04Z",
+      "finished": "2026-12-12T15:22:53Z",
+      "seconds": 109.58,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "Schema drift as a cracked table | centered / archivo / cut / diagonal / light h0 | adjusted: transition: slide -> cut; background: grid -> diagonal",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A minimalist, warm-toned digital workspace with soft ambient lighting and a clean, uncluttered desk surface.",
+        "scene_plan": [
+          {
+            "art": "A close-up of a transparent glass table structure with a visible crack running through the center, warm orange light reflecting off the edges, upper half soft and empty.",
+            "mascot": "big"
+          },
+          {
+            "art": "A 3D isometric view of a database table where one column is physically detaching and drifting away, casting a long shadow, upper half clear for text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two floating geometric slabs, one dull grey and crumbling, the other vibrant orange and solid, side-by-side, upper half minimal.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A broken piece of a grid being swapped by a smooth, glowing orange piece, dynamic motion blur on the movement, upper half open.",
+            "mascot": "none"
+          },
+          {
+            "art": "A continuous flow of light particles moving from a jagged left side to a smooth right side, representing data correction, upper half calm.",
+            "mascot": "none"
+          },
+          {
+            "art": "A split screen with a question mark formed by geometric shapes, warm orange and charcoal, upper half balanced.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Schema drift as a cracked table",
+        "brief": "Palette: warm sand background (hue 25) with deep charcoal text and a burnt-orange accent. The mood is clean, technical, and calm. The recurring device is a numbered migration badge (#01, #02, #03) that stamps onto the left of each key change. Cover: A heavy, centered headline 'SCHEMA DRIFT' with a subtle crack line splitting the word, stopping the scroll. Scenario: A visual representation of a table structure where a column snaps off. Compare: Two distinct tiles, 'Hardcoded' (greyed out) vs 'Evolving' (bright). Code: Minimal, clean lines with the migration step highlighted in orange. Terminal: A command typed out, cursor blinking. Replace: An 'old' fragment is struck through, replaced by a 'new' type definition. Flow: An arrow showing data flowing from broken to fixed. Quiz: A simple binary choice. Recap: The badges stack up. Motion is medium-paced, snapping into place as the voice names each element. Captions are 'reveal' style, highlighting the spoken word in orange.",
+        "design": {
+          "layout": "centered",
+          "background": "diagonal",
+          "font_pair": "archivo",
+          "transition": "cut",
+          "caption_style": "reveal",
+          "hue_family": "h0",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f9f1eb",
+            "ink": "#25180e",
+            "accent": "#0f72b8"
+          },
+          "variety_changes": [
+            "transition: slide -> cut",
+            "background: grid -> diagonal"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T15:02:10Z",
+      "finished": "2026-12-12T15:04:02Z",
+      "seconds": 112.67,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "Partitioning vs Indexing Showdown | cards / bebas / wipe / solid / dark h11 | adjusted: base_hue moved to 332 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dimly lit data‑center hallway with rows of humming servers, teal status LEDs, and a faint city glow through a frosted window.",
+        "scene_plan": [
+          {
+            "art": "A shallow depth‑of‑field view of the hallway ceiling lights, soft neon glow, space for a floating title card centered, dark concrete walls.",
+            "mascot": "big"
+          },
+          {
+            "art": "The same hallway, camera angled toward a server rack with a flickering warning light, space on upper half for scenario text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Close‑up of a server panel where a faulty partition icon is replaced by a sleek new index icon, highlighted with ==yellow highlighter==.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Another panel swap showing an old partition badge shattered, new index badge emerging, motion emphasizes the replacement.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two floating cards side by side: left shows a tangled partition diagram dimmed, right shows a clean index diagram bright, subtle contrast line between.",
+            "mascot": "none"
+          },
+          {
+            "art": "A wide shot of the hallway with the presenter’s silhouette at the edge, logo in top‑right corner, text urging viewers to follow for the next guide.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Partitioning vs Indexing Showdown",
+        "brief": "Dark studio backdrop with deep indigo base hue 265, accent at 180° in muted teal. Use cards layout, Bebas font, calm motion. Cover shows bold numbered badge #01 and a floating card with the title, sticker‑style highlighter on the keyword. In scenario scene, the badge slides in as the voice mentions the data‑pipeline issue, then a red X crosses the faulty step. Replace scenes bring a new tile that slides up, highlighted with ==yellow highlighter==. Code and terminal frames stay on clean solid background, text fades in sync with spoken code. Compare uses side‑by‑side cards, one dimmed, one bright. Recap fades to logo corner, inviting the next lesson.",
+        "design": {
+          "layout": "cards",
+          "background": "solid",
+          "font_pair": "bebas",
+          "transition": "wipe",
+          "caption_style": "karaoke",
+          "hue_family": "h11",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#210d16",
+            "ink": "#f9f6f7",
+            "accent": "#4cf0a4"
+          },
+          "variety_changes": [
+            "base_hue moved to 332 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--08/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -566,493 +864,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Sub‑second dashboard latency requirement",
-      "status": "ok",
-      "started": "2026-12-09T22:29:50Z",
-      "finished": "2026-12-09T22:30:34Z",
-      "seconds": 43.98,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6352c605-f649-4ebd-94a9-f7b684030784)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (b8794ef9-91c5-41fd-9b7a-03e3d0344c8e)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (68233ad0-defc-4bbd-bd1f-0b3bd03aa096)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (bd33e6d3-8d4c-49b2-8e8c-78d95e150425)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (50b55461-a1a8-4f3f-9a43-bd498cd0dc9e)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A minimalist, warm-lit studio space with soft yellow ambient light and clean, hard-edged geometric shadows.",
-        "scene_plan": [
-          {
-            "art": "A massive, floating 3D number '500' in bold black, with a red 'X' stamped over it, sitting on a soft cream surface with hard shadows.",
-            "mascot": "big"
-          },
-          {
-            "art": "A simple line drawing of a dashboard screen with a loading spinner, surrounded by scattered paper sheets representing unoptimized data.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A stack of heavy, textured paper files labeled with abstract symbols, being pushed away by a sleek, transparent crystal block.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A single, clean database cylinder icon emitting a fast, yellow pulse wave, contrasted against a dark, cluttered background of fragmented disks.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A visual metaphor of a data pipe narrowing and accelerating, with yellow light streaking through the center against a dark backdrop.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A simple, bold arrow pointing right with a question mark at the end, floating on a clean cream background with subtle grid lines.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Latency as a physical distance between storage and screen.",
-        "brief": "Neo-brutalist sticker aesthetic on a warm cream background (hue 56) with heavy black sans-serif and thick yellow accents. High contrast, hard drop shadows, and punchy motion. The cover features a massive '500ms' badge with a red X, instantly signaling the problem. In the replace scenes, oversized tiles slide in from the left, with the old method (e.g., 'CSV') getting a bold red strike-through while the new method (e.g., 'Parquet') glows in the accent color. The terminal scene types out a query with a highlighted line showing the speed up. The final recap scene frames a question: 'How fast is fast enough?' Keep the upper half of the frame calm for text overlays. The mascot reacts with subtle head nods or eyebrow raises in the corner, maintaining a calm, senior engineer vibe.",
-        "design": {
-          "layout": "sticker",
-          "background": "solid",
-          "font_pair": "archivo",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#efebf9",
-            "ink": "#150e25",
-            "accent": "#547109"
-          },
-          "variety_changes": [
-            "transition: push -> wipe",
-            "base_hue moved to 257 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:20:47Z",
-      "finished": "2026-12-09T22:21:26Z",
-      "seconds": 39.31,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (2512fd09-9724-4288-b114-04937b53a2b9)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (d595366c-8d36-44d7-bcd9-e3960f3e1cfc)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (09a5f605-9ec8-4946-a7fc-9c0097b01636)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6061a77e-595e-4115-94ed-e82ef9fb42a8)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (fa13d555-ee08-454b-9f8d-1e2cf2998939)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A minimalist digital split-screen with a central glowing vertical seam, dark blue-grey surfaces, and subtle grid textures.",
-        "scene_plan": [
-          {
-            "art": "A stylized vertical split in the air, left side cool blue, right side warm teal, no text, abstract geometric shapes representing data storage.",
-            "mascot": "big"
-          },
-          {
-            "art": "Two abstract data blocks, left one wide and dense, right one narrow and sparse, floating in a dark void.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A schematic view of data flow, left shows many lines scanning a wide area, right shows a single direct beam hitting a target.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Close-up of two different storage structures, one resembling a spreadsheet grid, the other a simple key-value tag, abstract and clean.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A speed comparison visual, left side slow crawling motion lines, right side fast snapping motion blur lines, abstract.",
-            "mascot": "none"
-          },
-          {
-            "art": "A balanced scale icon, one side heavy with data, one side light, sitting on a dark pedestal, minimal lighting.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Row store vs Key-Value speed",
-        "brief": "Adopt a split layout with a solid accent header band in hue 326. Base hue 326, accent offset 180 (hue 146, teal). Dark mood, cyan/teal highlights on dark grey panels. Cover: Large bold 'SNOWFLAKE vs DYNAMODB' with a vertical split line; mascot bottom-left. Compare scenes: Two side-by-side panels, left Snowflake, right DynamoDB; eye lands on the header difference first, then highlighted rows animate in. Flow scenes: Arrows show data movement; Snowflake shows wide table scan, DynamoDB shows fast point lookup. Code scenes: Clean monospace font, ensure min 32px for code labels like 'snowflake.sql'. Recurring device: The vertical split line pulses on each comparison. Recap: Final frame shows a checklist, mascot bottom-right nodding. Transitions: Wipe left-to-right to emphasize the split.",
-        "design": {
-          "layout": "split",
-          "background": "rings",
-          "font_pair": "syne",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9ebf3",
-            "ink": "#250e1b",
-            "accent": "#097136"
-          },
-          "variety_changes": [
-            "background: grid -> rings",
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:11:34Z",
-      "finished": "2026-12-09T22:12:20Z",
-      "seconds": 45.64,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (ff29db66-1040-4995-b8c0-574b40056fbd)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (52af5a35-7724-4d3f-9b16-bef809868d26)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (59222fdc-4263-405c-a614-15f2bc184244)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (81e29107-8a60-4db4-a3dd-afc5c8733776)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (5df6692c-7b49-4ee1-b21e-bd6024658e08)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "An abstract digital landscape split into a rigid, glowing grid on the left and a fluid, organic wave pattern on the right, lit by cool blue and cyan neon light.",
-        "scene_plan": [
-          {
-            "art": "Abstract background split sharply down the middle. Left side is a static, dark indigo grid. Right side is a dynamic, flowing cyan wave. No text, no people, no screens. Upper half is dark and clean for typography.",
-            "mascot": "big"
-          },
-          {
-            "art": "Close-up of the split line. The grid side emits small, rigid light pulses. The wave side flows smoothly. No objects, just abstract geometric patterns contrasting structure vs flow.",
-            "mascot": "none"
-          },
-          {
-            "art": "The split line moves slightly to the right, emphasizing the wave side. Abstract data particles flow freely in the cyan area, while the grid area shows static, ordered light points.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Abstract representation of data volume. The grid side shows a small, dense cluster of lights. The wave side shows a wide, spreading ripple of light, suggesting scale and distribution.",
-            "mascot": "none"
-          },
-          {
-            "art": "A decision fork in the abstract path. One path is straight and rigid (grid), the other curves and expands (wave). The camera angle is slightly elevated, looking down the paths.",
-            "mascot": "corner"
-          },
-          {
-            "art": "The background unifies into a calm, dark indigo space with subtle, fading traces of both the grid and the wave, symbolizing the choice made. Clean and minimal for the recap text.",
-            "mascot": "big"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Consistency spectrum: rigid lock vs flexible flow",
-        "brief": "Editorial layout in deep indigo (#236) with electric cyan accents. The recurring device is a split background: left side rigid grid (ACID), right side flowing waves (BASE). Scene 1 (Cover): Oversized title 'ACID vs BASE' with a sharp diagonal split line; mascot stands 'big' in the cyan wave half. Scenes 2-3 (Flow): Two-column map appears; left column locks with a red 'X' on 'Latency', right column glows green on 'Scale'. Scene 4 (Compare): SLA requirements slide in; 'Strong' vs 'Eventual' labels pulse. Scene 5 (Quiz): Decision tree branches; user selects 'Analytics' leading to the BASE side. Scene 6 (Recap): Clean recap list; next lesson teaser fades in. Motion is 'medium' to match the decision-making pace. Captions use 'reveal' style, syncing strictly with voiceover to fix previous drift. Ensure lesson label is at least 32px for legibility.",
-        "design": {
-          "layout": "editorial",
-          "background": "diagonal",
-          "font_pair": "wide",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#a71ba0",
-            "ink": "#ffffff",
-            "accent": "#93fb6a"
-          },
-          "variety_changes": [
-            "base_hue moved to 303 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:11:09Z",
-      "finished": "2026-12-09T22:11:48Z",
-      "seconds": 38.9,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e924054-7786-4b4d-874c-18a78d94bedc)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1df47856-2876-4f44-a314-967ace1a7258)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (046b9ec4-46e8-4b16-bab9-8b21eff91067)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (b4254e16-6cd2-4e2f-9e70-41ad7a30c21e)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e3fd016-dee8-4126-9b80-918de63fbcef)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A minimalist, abstract digital void with soft magenta ambient lighting and floating geometric shards representing data partitions.",
-        "scene_plan": [
-          {
-            "art": "Two large, translucent monoliths standing in a dark void; one is structured like a grid, the other is a smooth, flowing rock formation. Soft magenta rim lighting. Upper half empty for text.",
-            "mascot": "big"
-          },
-          {
-            "art": "Abstract representation of rigid table rows on left, contrasted with flexible, cloud-like key-value pairs on right. Muted colors on left, vibrant neon on right.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Close-up of two distinct pathways diverging: one straight and paved, the other a winding, flexible trail. Dark background with subtle grid lines.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A single, large, glowing question mark made of data particles in the center of a dark field. No other objects.",
-            "mascot": "none"
-          },
-          {
-            "art": "A clean, dark surface with a single, subtle cyan arrow pointing right. Minimalist and calm.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Choosing the right database shape",
-        "brief": "Dark, premium split layout with deep magenta headers and electric cyan accents. The recurring 'compare' device uses a hard vertical split: left side muted slate (Snowflake), right side vibrant violet (DynamoDB). Cover commands attention with large 'Syne' typography: 'Snowflake vs DynamoDB' where 'vs' is stylized as a lightning bolt. When the voice names 'structured,' the left panel illuminates; 'key-value,' the right pulses. Code scenes show real SQL and DynamoDB JSON, highlighting partition keys. The quiz scene uses a toggle switch that snaps between options. Final recap fades to a simple checkmark, inviting the follower to the next lesson. Motion is medium-paced, ensuring clarity without jitter.",
-        "design": {
-          "layout": "split",
-          "background": "rings",
-          "font_pair": "syne",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9ebf3",
-            "ink": "#250e1b",
-            "accent": "#097136"
-          },
-          "variety_changes": [
-            "background: grid -> rings",
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:01:30Z",
-      "finished": "2026-12-09T22:02:13Z",
-      "seconds": 43.28,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (bf232f32-2bfd-43d1-babb-368d2eb432e3)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (65bf78d6-bde9-42f5-87d2-1b81716a22e8)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (723661fc-7d0a-45c3-8824-3575f8b33f58)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (82f1df22-6980-4ca7-a265-236e405ae71e)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (e85ee52b-f6b1-4773-8119-c7dd799ba816)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a sleek modern data lab with glass walls, ambient blue LEDs and a large digital whiteboard",
-        "scene_plan": [
-          {
-            "art": "a wide‑angle view of a minimalist data lab, glass walls, blue LED strips, a soft pastel blob hovering above the center, light diffused",
-            "mascot": "big"
-          },
-          {
-            "art": "a clean tabletop with two transparent cylinders labeled ACID and BASE, a subtle spotlight separates them, space above for text",
-            "mascot": "none"
-          },
-          {
-            "art": "a floating whiteboard panel with three floating cards, each showing a concise bullet, soft shadows, ambient blue glow",
-            "mascot": "none"
-          },
-          {
-            "art": "same whiteboard area, three new cards appear slightly offset, maintaining open upper space for captions",
-            "mascot": "none"
-          },
-          {
-            "art": "a minimal schematic on a glass table, nodes for ACID and BASE connected by a glowing arrow, low depth",
-            "mascot": "none"
-          },
-          {
-            "art": "a desk surface with a tablet screen showing a question bubble, soft light from left, background mesh continues",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "Strong consistency vs eventual insight",
-        "brief": "Use editorial layout with vivid blue hue 236, mesh background of soft teal nodes, fade transitions. Cover shows centered serif headline, italic accent word, numbered badge #01 sliding in from left; focus on title then badge. Compare scene splits view, badge #02 appears, eye first on ACID box, then BASE box as voice names them; boxes highlight. Point scenes display floating bullet cards, each badge (#03, #04) fades in, cards appear one by one. Flow scene shows schematic with glowing arrow, badge #05 slides, arrow animates with narration. Quiz scene presents a tablet question, badge #06 pops, small mascot corner reacts. Recap ends with bold recap text, badge #07, final fade, logo top‑right.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h10",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#a71ba0",
-            "ink": "#ffffff",
-            "accent": "#6afb71"
-          },
-          "variety_changes": [
-            "base_hue moved to 303 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
-    "status": "ok",
-    "started": "2026-12-12T10:19:01Z",
-    "finished": "2026-12-12T10:20:39Z",
-    "seconds": 97.68,
-    "run_id": "48961639251",
-    "error": null,
-    "log": [
-      "Alert pulse on a broken pipeline | poster / geometric / slide / grid / vivid h7 | adjusted: base_hue moved to 215 (away from recent colours)",
-      "kept the existing illustrations; only the design changed",
-      "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-    ],
-    "decisions": {
-      "world": "A sleek data‑center control room at dusk, teal server lights glowing, large glass wall overlooking a city skyline.",
-      "scene_plan": [
-        {
-          "art": "A darkened control room with a glass wall; teal server racks cast a soft glow, a large digital alert board occupies the upper half, space for bold text.",
-          "mascot": "big"
-        },
-        {
-          "art": "The room’s alert board shows a red flashing icon over a pipeline diagram, the numbered badge #01 hovers in the corner.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A split‑screen visual: left side a broken pipe with a red X, right side the same pipe with a green check, badge #01 slides in.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "Another swap: old metric chart with a warning triangle replaced by a clean KPI gauge, badge #02 appears.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "A clean dark background with a highlighted code snippet showing the monitoring query, the badge #02 pulses softly.",
-          "mascot": "corner"
-        }
-      ],
-      "concept": "Alert pulse on a broken pipeline",
-      "brief": "Use a vivid teal‑green palette anchored at hue 148 with a complementary offset of 200 degrees. The poster layout dominates the cover with oversized uppercase type and a bold numbered badge #01 in the top‑right. Each scene introduces one focal element as the voice names it: the scenario shows a flickering alert icon, the replace scenes swap a red X over a broken pipeline graphic for a green check, the terminal flashes real command lines, the code panel highlights the key monitoring script line, and the recap returns to the badge #02. Motion is punchy, slide transitions, karaoke captions reveal 2‑4 words in accent colour, logo sits top‑right.",
-      "design": {
-        "layout": "poster",
-        "background": "grid",
-        "font_pair": "geometric",
-        "transition": "slide",
-        "caption_style": "block",
-        "hue_family": "h7",
-        "mood": "vivid",
-        "motion": "punchy",
-        "palette": {
-          "bg": "#1e5eb8",
-          "ink": "#ffffff",
-          "accent": "#fbef6a"
-        },
-        "variety_changes": [
-          "base_hue moved to 215 (away from recent colours)"
-        ]
-      },
-      "design_plate": {
-        "template": "orbit",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--07/design/cover_plate.png",
-        "raster": "pillow",
-        "illustration": true
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
+    "subject": "Orchestration & Scheduling",
+    "status": "failed",
+    "started": "2026-12-12T15:34:07Z",
+    "finished": "2026-12-12T15:34:09Z",
+    "seconds": 1.89,
+    "run_id": "48988413696",
+    "error": "BudgetExceeded: lesson data-engineering--m01-t01-data-engineering-overview--06 used 63669 of its 60000 model tokens; stopping it for this run",
+    "log": [],
+    "decisions": {},
+    "models": [],
     "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

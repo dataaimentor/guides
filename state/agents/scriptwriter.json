@@ -1,8 +1,110 @@
 {
   "agent": "scriptwriter",
-  "runs": 204,
+  "runs": 207,
   "failures": 141,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T15:07:37Z",
+      "finished": "2026-12-12T15:20:44Z",
+      "seconds": 787.86,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "editor: 1 fixes applied: 4. On-screen text exceeds 6 words in several scenes: scenario screen lines 3-5, terminal screen line 6, replace screen line 5. Need to shorten to ≤6 words.",
+        "[incident file / numbered migration steps] 8 scenes, 138 words: scenario > compare > code > terminal > replace > flow > quiz > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9e7fb57b9adf",
+          "2396d0eaae7b",
+          "bbfbeec57ff9",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 1
+        },
+        "format": {
+          "format": "incident file",
+          "device": "numbered migration steps"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "nvidia:minimaxai/minimax-m3.1-flash"
+      ],
+      "model_failures": 13
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T14:59:29Z",
+      "finished": "2026-12-12T15:01:20Z",
+      "seconds": 111.71,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "[Incident file / scenario + terminal] 7 scenes, 83 words: scenario > replace > code > terminal > replace > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "b3d99515e446",
+          "9a169fe8d2b2",
+          "bd976dbad579",
+          "36ad4d45b165"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "scenario + terminal"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T14:59:10Z",
+      "finished": "2026-12-12T15:26:55Z",
+      "seconds": 1664.79,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "[Build it / replace] 7 scenes, 114 words: flow > code > terminal > replace > replace > points > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "5d63f26031b8",
+          "6ff3721295ea",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 16
+    },
     {
       "subject": "Partitioning & Indexing Strategies",
       "status": "failed",
@@ -211,89 +313,46 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-10T06:49:47Z",
-      "finished": "2026-12-10T06:50:22Z",
-      "seconds": 34.85,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "[replace / badge] 6 scenes, 115 words: flow > replace > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "replace",
-          "device": "badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "failed",
-      "started": "2026-12-10T06:49:18Z",
-      "finished": "2026-12-10T07:07:10Z",
-      "seconds": 1072.26,
-      "run_id": "48490246350",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: do not write the hook scene; it is added separately | minimaxai/minimax-m3.1-flash: scenes[0].sub: 81 chars, max 80 | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].new: 38 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: total narration must be 85-140 words, got 79",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Sub‑second dashboard latency requirement",
-      "status": "ok",
-      "started": "2026-12-09T22:17:12Z",
-      "finished": "2026-12-09T22:29:43Z",
-      "seconds": 751.48,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Swap list / replace] 6 scenes, 94 words: scenario > replace > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 9
     }
   ],
   "last": {
-    "subject": "Partitioning & Indexing Strategies",
-    "status": "failed",
-    "started": "2026-12-12T10:24:48Z",
-    "finished": "2026-12-12T10:32:55Z",
-    "seconds": 486.9,
-    "run_id": "48961639251",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].problem: 93 chars, max 90 | minimaxai/minimax-m3.1-flash: scenes[0].cause: 98 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].output: item over 40 chars or empty: 'Partition pruning: 1 of 365 pa'",
-    "log": [],
+    "subject": "Handling Schema Evolution",
+    "status": "ok",
+    "started": "2026-12-12T15:07:37Z",
+    "finished": "2026-12-12T15:20:44Z",
+    "seconds": 787.86,
+    "run_id": "48988413696",
+    "error": null,
+    "log": [
+      "editor: 1 fixes applied: 4. On-screen text exceeds 6 words in several scenes: scenario screen lines 3-5, terminal screen line 6, replace screen line 5. Need to shorten to ≤6 words.",
+      "[incident file / numbered migration steps] 8 scenes, 138 words: scenario > compare > code > terminal > replace > flow > quiz > recap"
+    ],
     "decisions": {
       "recalled": [
-        "9a169fe8d2b2",
-        "36ad4d45b165",
-        "a370cdc1c0d3",
-        "e0fedf00f817",
-        "d5a42a3e148f"
+        "9e7fb57b9adf",
+        "2396d0eaae7b",
+        "bbfbeec57ff9",
+        "abac9b44cf45",
+        "c0057ac6a94d"
       ],
-      "research_facts": 4
+      "research_facts": 4,
+      "critique": {
+        "critique": "on",
+        "critique_points": 1
+      },
+      "format": {
+        "format": "incident file",
+        "device": "numbered migration steps"
+      }
     },
-    "models": [],
-    "model_failures": 10
+    "models": [
+      "groq:openai/gpt-oss-20b",
+      "nvidia:minimaxai/minimax-m3.1-flash"
+    ],
+    "model_failures": 13
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

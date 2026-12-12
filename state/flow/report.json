@@ -1,49 +1,33 @@
 {
-  "run_id": "48961639251",
-  "checked": "2026-12-12T10:33:24Z",
+  "run_id": "48988413696",
+  "checked": "2026-12-12T15:34:25Z",
   "stats": {
     "claimed": 3,
     "approved": 1,
-    "tokens": 118547,
-    "tokens_per_approved": 118547,
+    "tokens": 159564,
+    "tokens_per_approved": 159564,
     "agents": {
       "scriptwriter": 3,
-      "hook_specialist": 1,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 2,
-      "supervisor": 3,
+      "hook_specialist": 3,
+      "art_director": 5,
+      "video_producer": 3,
+      "video_qa": 3,
+      "supervisor": 6,
       "topic_scout": 1,
       "research_agent": 3,
       "copyright_guard": 3
     },
     "failed_runs": 2,
-    "qa_reels": 1,
-    "model_calls": 45,
-    "model_failures": 36
+    "qa_reels": 3,
+    "model_calls": 58,
+    "model_failures": 41
   },
   "problems": [
     {
-      "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 2x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+      "key": "failed:art_director",
+      "title": "art_director failed 2x",
+      "detail": "2x BudgetExceeded: lesson data-engineering--mN-tN-data-engineering-overview--N used N of its N model tokens; sto",
       "severity": "high"
-    },
-    {
-      "key": "provider:google",
-      "title": "Model provider google fails most calls",
-      "detail": "4 of 5 calls failed",
-      "severity": "medium",
-      "retired": []
-    },
-    {
-      "key": "provider:nvidia",
-      "title": "Model provider nvidia fails most calls",
-      "detail": "12 of 13 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
-      "severity": "medium",
-      "retired": [
-        "deepseek-ai/deepseek-v4.1-flash"
-      ]
     }
   ]
 }

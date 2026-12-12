@@ -1,8 +1,102 @@
 {
   "agent": "video_producer",
-  "runs": 60,
+  "runs": 63,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T15:28:54Z",
+      "finished": "2026-12-12T15:31:39Z",
+      "seconds": 165.01,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "rendered 74.56s, 1789 frames, voice am_michael, text scale 0.76-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 74.56,
+          "frames": 1789,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.76
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T15:22:54Z",
+      "finished": "2026-12-12T15:24:29Z",
+      "seconds": 95.68,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "rendered 69.53s, 1669 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 69.53,
+          "frames": 1669,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T15:04:03Z",
+      "finished": "2026-12-12T15:05:29Z",
+      "seconds": 86.5,
+      "run_id": "48988413696",
+      "error": null,
+      "log": [
+        "rendered 48.81s, 1171 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 48.81,
+          "frames": 1171,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -276,124 +370,33 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:21:26Z",
-      "finished": "2026-12-09T22:23:24Z",
-      "seconds": 117.71,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 71.83s, 1724 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 71.83,
-          "frames": 1724,
-          "voice": "am_michael",
-          "text_scale": [
-            0.92,
-            1,
-            0.96,
-            1,
-            1,
-            1,
-            0.92,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:12:20Z",
-      "finished": "2026-12-09T22:13:30Z",
-      "seconds": 70.4,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 59.28s, 1423 frames, voice af_heart, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 59.28,
-          "frames": 1423,
-          "voice": "af_heart",
-          "text_scale": [
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:11:48Z",
-      "finished": "2026-12-09T22:13:21Z",
-      "seconds": 92.71,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 55.81s, 1339 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.81,
-          "frames": 1339,
-          "voice": "am_michael",
-          "text_scale": [
-            0.92,
-            1,
-            0.96,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Orchestration & Scheduling",
     "status": "ok",
-    "started": "2026-12-12T10:20:39Z",
-    "finished": "2026-12-12T10:22:15Z",
-    "seconds": 96.17,
-    "run_id": "48961639251",
+    "started": "2026-12-12T15:28:54Z",
+    "finished": "2026-12-12T15:31:39Z",
+    "seconds": 165.01,
+    "run_id": "48988413696",
     "error": null,
     "log": [
-      "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 74.56s, 1789 frames, voice am_michael, text scale 0.76-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 43.28,
-        "frames": 1039,
+        "duration_sec": 74.56,
+        "frames": 1789,
         "voice": "am_michael",
         "text_scale": [
           1,
-          0.88,
-          0.48,
           1,
           1,
           1,
-          1
+          1,
+          1,
+          1,
+          0.76
         ]
       }
     },
@@ -403,5 +406,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-12T10:33:23Z"
+  "updated": "2026-12-12T15:34:25Z"
 }

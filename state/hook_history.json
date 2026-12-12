@@ -64,5 +64,11 @@
     "pattern": "costly_mistake",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--07"
+  },
+  {
+    "spoken": "Partitioning isn't just about big files. It's about which columns the optimizer actually skips.",
+    "pattern": "contrarian",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--08"
   }
 ]
