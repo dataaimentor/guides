@@ -111,18 +111,15 @@ class ContractTests(unittest.TestCase):
     def test_reasoning_tags_are_stripped(self):
         self.assertEqual(llm.parse_json('<think>maybe {"x": 0}?</think>\n{"x": 1}'), {"x": 1})
 
-    def test_model_chain_falls_through_transport_errors(self):
+    def test_local_transport_failure_does_not_fall_back_to_hosted_provider(self):
         calls = []
-
-        def fake_call(provider, model, messages, temperature, json_mode):
-            calls.append(model)
-            if len(calls) < 3:
-                raise llm.LLMError("down")
-            return '{"ok": true}'
-        with mock.patch.object(llm, "_call", fake_call), mock.patch.object(llm, "_token", return_value="t"), \
-                mock.patch.object(llm, "_openrouter_free", return_value=[]), mock.patch.object(llm, "_listed", return_value=[]):
-            self.assertEqual(llm.ask_json("p"), {"ok": True})
-        self.assertEqual(len(calls), 3)
+        def fail(provider, model, messages, temperature, json_mode):
+            calls.append((provider, model))
+            raise llm.LLMError("local daemon unavailable")
+        with mock.patch.object(llm, "_call", fail):
+            with self.assertRaises(llm.LLMError):
+                llm.ask_json("p")
+        self.assertEqual(calls, [("ollama", "qwen3:4b")])
 
     def test_wer(self):
         self.assertEqual(video_qa.wer("a b c".split(), "a b c".split()), 0)
@@ -292,20 +289,18 @@ class BudgetAndRevisionTests(TempState):
             stack.enter_context(p)
         return stack
 
-    def test_one_ask_stops_after_max_requests(self):
+    def test_one_ask_stops_after_local_repair_budget(self):
         llm.set_fake(None)
         calls = []
-
         def bad(*a, **k):
             calls.append(1)
             return '{"x": 1}'
-
         def never(d):
             raise ValueError("nope")
         with self._chain(bad):
             with self.assertRaises(llm.LLMError):
                 llm.ask_json("p", never)
-        self.assertEqual(len(calls), budget.cfg()["max_requests_per_ask"])
+        self.assertEqual(len(calls), 1 + budget.cfg()["repairs_per_model"])
 
     def test_lesson_budget_stops_model_calls(self):
         llm.set_fake(None)
