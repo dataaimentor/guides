@@ -1,85 +1,85 @@
 {
-  "updated": "2026-12-11T20:31:29Z",
+  "updated": "2026-12-12T20:24:45Z",
   "by_format": {
-    "channel_mean": 0.3838,
+    "channel_mean": 0.3888,
     "groups": {
-      "master_explainer": {
-        "n": 15,
-        "views": 1829.0,
-        "mean": 0.4452,
-        "shrunk": 0.4299
-      },
       "agent_lesson": {
-        "n": 2,
-        "views": 802.0,
-        "mean": 0.4974,
-        "shrunk": 0.4163
+        "n": 4,
+        "views": 1007.0,
+        "mean": 0.4833,
+        "shrunk": 0.4308
+      },
+      "master_explainer": {
+        "n": 16,
+        "views": 1926.0,
+        "mean": 0.4419,
+        "shrunk": 0.4293
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.4531,
-        "shrunk": 0.3953
+        "shrunk": 0.3995
       },
       "other": {
         "n": 1,
         "views": 24.0,
         "mean": 0.341,
-        "shrunk": 0.3767
+        "shrunk": 0.3808
       },
       "comment_keyword_pdf": {
         "n": 14,
         "views": 1640.0,
         "mean": 0.2998,
-        "shrunk": 0.3219
+        "shrunk": 0.3232
       }
     }
   },
   "retention_by_format": {
-    "channel_mean": 0.1065,
+    "channel_mean": 0.1129,
     "groups": {
+      "agent_lesson": {
+        "n": 4,
+        "views": 1007.0,
+        "mean": 0.1818,
+        "shrunk": 0.1435
+      },
       "other": {
         "n": 1,
         "views": 24.0,
         "mean": 0.227,
-        "shrunk": 0.1266
-      },
-      "agent_lesson": {
-        "n": 2,
-        "views": 802.0,
-        "mean": 0.159,
-        "shrunk": 0.1215
+        "shrunk": 0.1319
       },
       "master_explainer": {
-        "n": 15,
-        "views": 1829.0,
-        "mean": 0.1152,
-        "shrunk": 0.113
+        "n": 16,
+        "views": 1926.0,
+        "mean": 0.1167,
+        "shrunk": 0.1158
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.087,
-        "shrunk": 0.1033
+        "shrunk": 0.1086
       },
       "comment_keyword_pdf": {
         "n": 14,
         "views": 1640.0,
         "mean": 0.0826,
-        "shrunk": 0.0889
+        "shrunk": 0.0906
       }
     }
   },
   "by_script_format": {
-    "channel_mean": 0.4974,
+    "channel_mean": 0.4833,
     "groups": {}
   },
   "by_critique": {
-    "channel_mean": 0.4974,
+    "channel_mean": 0.4833,
     "groups": {}
   },
   "by_template": {
-    "channel_mean": 0.4974,
+    "channel_mean": 0.4833,
     "groups": {}
   }
 }
