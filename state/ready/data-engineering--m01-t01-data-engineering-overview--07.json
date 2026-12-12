@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--07",
+  "title": "Monitoring & Alerting",
+  "domain": "data-engineering",
+  "run_id": "48961639251",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--07",
+  "sha256": "128a4b0cb9bf3480fb7bb84ee613a604f84a248a3a170a4c6d712aadea9c5cfd",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 7",
+  "hook": {
+    "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
+    "pattern": "costly_mistake",
+    "score": 8.0,
+    "why": "Specific mistake and concrete cost show impact quickly.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "warning",
+      "theta": 0.132
+    },
+    "cover_style": "warning",
+    "cover_title": "Your pipeline shuts when an ACL flips"
+  },
+  "caption_preview": "Your pipeline shuts when an ACL flips\n\nA silent failure is worse than a crash. If your dashboard shows zero rows, check the source before the sink.\n\nIn this les",
+  "created": "2026-12-12T10:23:11Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "Numbered badge (#01, #02)",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "off"
+  }
+}

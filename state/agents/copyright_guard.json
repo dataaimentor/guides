@@ -1,8 +1,84 @@
 {
   "agent": "copyright_guard",
-  "runs": 2,
+  "runs": 5,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T10:11:01Z",
+      "finished": "2026-12-12T10:11:01Z",
+      "seconds": 0.0,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:10:56Z",
+      "finished": "2026-12-12T10:10:56Z",
+      "seconds": 0.0,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T10:10:53Z",
+      "finished": "2026-12-12T10:10:53Z",
+      "seconds": 0.0,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -56,24 +132,24 @@
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Partitioning & Indexing Strategies",
     "status": "ok",
-    "started": "2026-12-11T21:41:51Z",
-    "finished": "2026-12-11T21:41:51Z",
+    "started": "2026-12-12T10:11:01Z",
+    "finished": "2026-12-12T10:11:01Z",
     "seconds": 0.0,
-    "run_id": "48881688252",
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "approved 3 of 3 facts from 3 sources"
+      "approved 4 of 4 facts from 3 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 3,
-        "of": 3,
+        "facts": 4,
+        "of": 4,
         "sources": [
           "Wikipedia (open)",
-          "arXiv (open)",
-          "github.com (open)"
+          "Wikipedia (open)",
+          "Wikipedia (open)"
         ]
       }
     },
@@ -83,5 +159,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-11T22:02:42Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

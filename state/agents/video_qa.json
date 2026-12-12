@@ -1,8 +1,213 @@
 {
   "agent": "video_qa",
-  "runs": 58,
+  "runs": 60,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:22:15Z",
+      "finished": "2026-12-12T10:23:11Z",
+      "seconds": 56.27,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:17:50Z",
+      "finished": "2026-12-12T10:19:01Z",
+      "seconds": 70.64,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"scenario\", \"kind\": \"low_contrast\", \"text\": \"Problem\", \"ratio\": 4.43}, {\"scene\": 1, \"type\": \"scenario\", \"kind\": \"low_contrast\", \"text\": \"Root cause\", \"ratio\": 4.43}, {\"scene\": 1, \"type\": \"scenario\","
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected low_contrast on a scenario scene (text: 'Problem', 7 chars); keep that scene type's on-screen text shorter.",
+          "Video QA rejected low_contrast on a scenario scene (text: 'Root cause', 10 chars); keep that scene type's on-screen text shorter.",
+          "Video QA rejected low_contrast on a scenario scene (text: 'Fix', 3 chars); keep that scene type's on-screen text shorter."
+        ]
+      },
+      "models": [
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -878,193 +1083,15 @@
         "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:03:12Z",
-      "finished": "2026-12-09T22:04:00Z",
-      "seconds": 47.88,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 0, \"type\": \"cover\", \"kind\": \"font_too_small\", \"text\": \"Lesson 45 · Data Storage Basics\", \"px\": 29}]; scene_sync: [{\"scene\": 2, \"drift\": -1.2}, {\"scene\": 4, \"drift\": -0.88}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "layout",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:59:35Z",
-      "finished": "2026-12-09T22:02:20Z",
-      "seconds": 165.53,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: frozen_video: [\"30.083333\"]; scene_sync: [{\"scene\": 1, \"drift\": -1.22}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "frozen_video",
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Monitoring & Alerting",
     "status": "ok",
-    "started": "2026-12-10T15:46:10Z",
-    "finished": "2026-12-10T15:46:52Z",
-    "seconds": 42.32,
-    "run_id": "48582140090",
+    "started": "2026-12-12T10:22:15Z",
+    "finished": "2026-12-12T10:23:11Z",
+    "seconds": 56.27,
+    "run_id": "48961639251",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1080,62 +1107,74 @@
           {
             "check": "container",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "length",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "av_drift",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "layout",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "black_frames",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "frozen_video",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "logo",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "ocr_readability",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "loudness",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "voice_matches_script",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           },
           {
             "check": "scene_sync",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": true
           },
           {
             "check": "vision_review",
             "ok": true,
-            "skipped": false
+            "skipped": false,
+            "advisory": false
           }
         ]
       }
@@ -1148,5 +1187,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

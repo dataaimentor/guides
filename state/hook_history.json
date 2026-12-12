@@ -58,5 +58,11 @@
     "pattern": "question",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--05"
+  },
+  {
+    "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
+    "pattern": "costly_mistake",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--07"
   }
 ]

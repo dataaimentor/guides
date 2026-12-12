@@ -1,8 +1,85 @@
 {
   "agent": "scriptwriter",
-  "runs": 201,
-  "failures": 139,
+  "runs": 204,
+  "failures": 141,
   "recent": [
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "failed",
+      "started": "2026-12-12T10:24:48Z",
+      "finished": "2026-12-12T10:32:55Z",
+      "seconds": 486.9,
+      "run_id": "48961639251",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].problem: 93 chars, max 90 | minimaxai/minimax-m3.1-flash: scenes[0].cause: 98 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].output: item over 40 chars or empty: 'Partition pruning: 1 of 365 pa'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "9a169fe8d2b2",
+          "36ad4d45b165",
+          "a370cdc1c0d3",
+          "e0fedf00f817",
+          "d5a42a3e148f"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 10
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "failed",
+      "started": "2026-12-12T10:12:48Z",
+      "finished": "2026-12-12T10:29:24Z",
+      "seconds": 996.18,
+      "run_id": "48961639251",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "5d63f26031b8",
+          "6ff3721295ea",
+          "d5a42a3e148f",
+          "9a169fe8d2b2",
+          "cd58ec5455aa"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 17
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:12:43Z",
+      "finished": "2026-12-12T10:13:20Z",
+      "seconds": 37.13,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "[Incident file / Numbered badge (#01, #02)] 6 scenes, 90 words: scenario > replace > terminal > replace > code > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d5a42a3e148f",
+          "9a169fe8d2b2",
+          "6158aba6cac3",
+          "6ff3721295ea",
+          "c8a85e1a55f4"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "Numbered badge (#01, #02)"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "failed",
@@ -191,92 +268,26 @@
         "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
       ],
       "model_failures": 9
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:14:17Z",
-      "finished": "2026-12-09T22:20:47Z",
-      "seconds": 390.04,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[compare / Two implementation paths, shown side by side] 8 scenes, 128 words: compare > flow > code > code > compare > flow > compare > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "compare",
-          "device": "Two implementation paths, shown side by side"
-        }
-      },
-      "models": [
-        "nvidia:minimaxai/minimax-m3.1-flash"
-      ],
-      "model_failures": 5
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:04:00Z",
-      "finished": "2026-12-09T22:11:34Z",
-      "seconds": 454.56,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Decision guide / Two-column consistency decision map, repeated as ACID vs BASE, then workload vs SLA] 6 scenes, 119 words: compare > flow > flow > compare > quiz > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Decision guide",
-          "device": "Two-column consistency decision map, repeated as ACID vs BASE, then workload vs SLA"
-        }
-      },
-      "models": [
-        "nvidia:minimaxai/minimax-m3.1-flash"
-      ],
-      "model_failures": 5
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:03:55Z",
-      "finished": "2026-12-09T22:03:59Z",
-      "seconds": 4.45,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[Decision guide / compare] 6 scenes, 97 words: compare > code > code > compare > quiz > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Decision guide",
-          "device": "compare"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Partitioning & Indexing Strategies",
     "status": "failed",
-    "started": "2026-12-11T21:43:13Z",
-    "finished": "2026-12-11T21:58:28Z",
-    "seconds": 914.98,
-    "run_id": "48881688252",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | minimaxai/minimax-m3.1-flash: scenes[1].command: 63 chars, max 60 | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].problem: 94 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: reply was not valid JSON (Expecting property name enclosed in double quotes: line 1 column 359 (char 358)); it began '{\"format\": \"incident_file\", \"device\": \"phase_badge #01–#04\", \"scenes\": [{\"type\": \"scenario\", \"narration\": \"Your downstre'",
+    "started": "2026-12-12T10:24:48Z",
+    "finished": "2026-12-12T10:32:55Z",
+    "seconds": 486.9,
+    "run_id": "48961639251",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].problem: 93 chars, max 90 | minimaxai/minimax-m3.1-flash: scenes[0].cause: 98 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].output: item over 40 chars or empty: 'Partition pruning: 1 of 365 pa'",
     "log": [],
     "decisions": {
       "recalled": [
-        "5d63f26031b8",
-        "c8a85e1a55f4",
-        "cd58ec5455aa",
-        "9b89e258061c",
-        "6158aba6cac3"
+        "9a169fe8d2b2",
+        "36ad4d45b165",
+        "a370cdc1c0d3",
+        "e0fedf00f817",
+        "d5a42a3e148f"
       ],
-      "research_facts": 3
+      "research_facts": 4
     },
     "models": [],
     "model_failures": 10
@@ -284,5 +295,5 @@
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-11T22:02:42Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

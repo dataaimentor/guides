@@ -1,8 +1,57 @@
 {
   "agent": "flow_monitor",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
   "recent": [
+    {
+      "subject": "run 48961639251",
+      "status": "ok",
+      "started": "2026-12-12T10:33:24Z",
+      "finished": "2026-12-12T10:33:30Z",
+      "seconds": 6.5,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "3 problems (1 high); 1/3 approved; issues: update #48 failed:scriptwriter, update #49 none:approved, update #50 provider:groq, update #51 provider:nvidia, open provider:google"
+      ],
+      "decisions": {
+        "stats": {
+          "claimed": 3,
+          "approved": 1,
+          "tokens": 118547,
+          "tokens_per_approved": 118547,
+          "agents": {
+            "scriptwriter": 3,
+            "hook_specialist": 1,
+            "art_director": 2,
+            "video_producer": 2,
+            "video_qa": 2,
+            "supervisor": 3,
+            "topic_scout": 1,
+            "research_agent": 3,
+            "copyright_guard": 3
+          },
+          "failed_runs": 2,
+          "qa_reels": 1,
+          "model_calls": 45,
+          "model_failures": 36
+        },
+        "problems": [
+          "failed:scriptwriter",
+          "provider:google",
+          "provider:nvidia"
+        ],
+        "issues": [
+          "update #48 failed:scriptwriter",
+          "update #49 none:approved",
+          "update #50 provider:groq",
+          "update #51 provider:nvidia",
+          "open provider:google"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "run 48881688252",
       "status": "ok",
@@ -50,45 +99,49 @@
     }
   ],
   "last": {
-    "subject": "run 48881688252",
+    "subject": "run 48961639251",
     "status": "ok",
-    "started": "2026-12-11T22:02:42Z",
-    "finished": "2026-12-11T22:02:48Z",
-    "seconds": 5.91,
-    "run_id": "48881688252",
+    "started": "2026-12-12T10:33:24Z",
+    "finished": "2026-12-12T10:33:30Z",
+    "seconds": 6.5,
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "4 problems (2 high); 0/2 approved; issues: open failed:scriptwriter, open none:approved, open provider:groq, open provider:nvidia"
+      "3 problems (1 high); 1/3 approved; issues: update #48 failed:scriptwriter, update #49 none:approved, update #50 provider:groq, update #51 provider:nvidia, open provider:google"
     ],
     "decisions": {
       "stats": {
-        "claimed": 2,
-        "approved": 0,
-        "tokens": 87645,
-        "tokens_per_approved": null,
+        "claimed": 3,
+        "approved": 1,
+        "tokens": 118547,
+        "tokens_per_approved": 118547,
         "agents": {
-          "scriptwriter": 2,
-          "supervisor": 2,
+          "scriptwriter": 3,
+          "hook_specialist": 1,
+          "art_director": 2,
+          "video_producer": 2,
+          "video_qa": 2,
+          "supervisor": 3,
           "topic_scout": 1,
-          "research_agent": 2,
-          "copyright_guard": 2
+          "research_agent": 3,
+          "copyright_guard": 3
         },
         "failed_runs": 2,
-        "qa_reels": 0,
-        "model_calls": 30,
-        "model_failures": 28
+        "qa_reels": 1,
+        "model_calls": 45,
+        "model_failures": 36
       },
       "problems": [
         "failed:scriptwriter",
-        "none:approved",
-        "provider:groq",
+        "provider:google",
         "provider:nvidia"
       ],
       "issues": [
-        "open failed:scriptwriter",
-        "open none:approved",
-        "open provider:groq",
-        "open provider:nvidia"
+        "update #48 failed:scriptwriter",
+        "update #49 none:approved",
+        "update #50 provider:groq",
+        "update #51 provider:nvidia",
+        "open provider:google"
       ]
     },
     "models": [],
@@ -97,5 +150,5 @@
   "name": "Flow Monitor",
   "role": "Watches every stage; raises failed, skipped or empty steps as one issue each",
   "color": "#d93025",
-  "updated": "2026-12-11T22:02:48Z"
+  "updated": "2026-12-12T10:33:30Z"
 }

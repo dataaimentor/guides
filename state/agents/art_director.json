@@ -1,8 +1,169 @@
 {
   "agent": "art_director",
-  "runs": 59,
+  "runs": 61,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:19:01Z",
+      "finished": "2026-12-12T10:20:39Z",
+      "seconds": 97.68,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "Alert pulse on a broken pipeline | poster / geometric / slide / grid / vivid h7 | adjusted: base_hue moved to 215 (away from recent colours)",
+        "kept the existing illustrations; only the design changed",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A sleek data‑center control room at dusk, teal server lights glowing, large glass wall overlooking a city skyline.",
+        "scene_plan": [
+          {
+            "art": "A darkened control room with a glass wall; teal server racks cast a soft glow, a large digital alert board occupies the upper half, space for bold text.",
+            "mascot": "big"
+          },
+          {
+            "art": "The room’s alert board shows a red flashing icon over a pipeline diagram, the numbered badge #01 hovers in the corner.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split‑screen visual: left side a broken pipe with a red X, right side the same pipe with a green check, badge #01 slides in.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Another swap: old metric chart with a warning triangle replaced by a clean KPI gauge, badge #02 appears.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A clean dark background with a highlighted code snippet showing the monitoring query, the badge #02 pulses softly.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Alert pulse on a broken pipeline",
+        "brief": "Use a vivid teal‑green palette anchored at hue 148 with a complementary offset of 200 degrees. The poster layout dominates the cover with oversized uppercase type and a bold numbered badge #01 in the top‑right. Each scene introduces one focal element as the voice names it: the scenario shows a flickering alert icon, the replace scenes swap a red X over a broken pipeline graphic for a green check, the terminal flashes real command lines, the code panel highlights the key monitoring script line, and the recap returns to the badge #02. Motion is punchy, slide transitions, karaoke captions reveal 2‑4 words in accent colour, logo sits top‑right.",
+        "design": {
+          "layout": "poster",
+          "background": "grid",
+          "font_pair": "geometric",
+          "transition": "slide",
+          "caption_style": "block",
+          "hue_family": "h7",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#1e5eb8",
+            "ink": "#ffffff",
+            "accent": "#fbef6a"
+          },
+          "variety_changes": [
+            "base_hue moved to 215 (away from recent colours)"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--07/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:13:54Z",
+      "finished": "2026-12-12T10:16:13Z",
+      "seconds": 139.34,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "Alert lights flicker over pipelines | poster / geometric / slide / mesh / vivid h7 | adjusted: base_hue moved to 215 (away from recent colours)",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dim data‑center hallway lit by amber monitoring LEDs and a faint city glow through a frosted glass wall.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the data‑center hallway, amber LED strips line the ceiling, a large red alert siren hangs above a steel conduit, space left above for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "A close‑up of a server rack with blinking warning lights, a cracked screen shows a spike in latency, the lower corner holds the presenter’s hoodie peeking.",
+            "mascot": "corner"
+          },
+          {
+            "art": "An old orange alert lamp on a control panel is crossed out by a red X, beside it a new green lamp glows, the panel surface is matte.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A dashboard screen shows a faded red alert bar fading to a bright teal status bar, the transition arrow points right, the background remains the mesh.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A calm view of the hallway with both green alert lamps lit, badge #02 floats near the top, the presenter’s silhouette leans against the wall.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Alert lights flicker over pipelines",
+        "brief": "Use poster layout with oversized uppercase type on a vivid teal‑green palette around hue 148. Background is a subtle mesh grid in dark slate. The first frame shows a bold numbered badge #01 in the top‑right, the hook title in large geometric font, and a red alert icon that pulses as the voice says “monitoring”. Each subsequent scene introduces one element at the moment it is spoken: a scenario illustration with a server rack, then a replace panel where an old alert lamp is crossed out and a new green light appears, then a clean terminal window with typed commands, followed by a second replace swap, then a code block highlighting the alert rule, and finally a recap with badge #02 and call‑to‑action. Motion is punchy slide transitions, captions reveal word by word, logo sits top‑right.",
+        "design": {
+          "layout": "poster",
+          "background": "mesh",
+          "font_pair": "geometric",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h7",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#1e5eb8",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 215 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--07/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -811,235 +972,78 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:53:58Z",
-      "finished": "2026-12-09T21:54:30Z",
-      "seconds": 32.18,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4abfe6c2-5377-43fc-af9d-fe9384be9f56)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (d30eee07-0cce-42e7-b5fc-7e8919d11a67)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (de88ef7e-c443-47d9-ae25-6a7892570056)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (5b5261ff-3dc9-47b1-b4b0-25a99d3ecd9f)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (402e0bef-25a2-4467-b102-bcef86f74dc1)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A sterile, bright white data center room with soft green ambient lighting and minimal geometric shadows.",
-        "scene_plan": [
-          {
-            "art": "A floating, crisp white card with a subtle red glitch effect on the edge, set against a clean light background. Upper half is negative space.",
-            "mascot": "big"
-          },
-          {
-            "art": "A horizontal timeline with two identical data packets appearing at the same position, connected by a red dashed line. Soft green background.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split view with a gray 'old' method on the left and a green 'new' method on the right, separated by a vertical accent line.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A calm, centered view with a single green checkmark icon and a soft gradient background. Upper half is clear for text.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "The invisible queue of duplicate reads",
-        "brief": "The reel uses a clinical, light-mode aesthetic with a soft sage-green base and a sharp alert-red accent. In the cover, a large 'Incident Report' card floats with a subtle drop shadow; a red glitch line runs through the word 'Duplicate' to signal the error. The scenario scene displays a timeline where two identical icons appear simultaneously with a red 'X' between them. In the replace scene, a 'Wait for Read After Write' badge (#01) slides in over the old sync check. The code scene highlights the `version_id` parameter in the terminal. The terminal scene shows a real AWS CLI command with the `--expected-version-id` flag glowing. The recap scene features a clean checklist with the numbered badge #02. Motion is medium-paced, with elements sliding in from the right as the voice names them. The final frame holds on a calm, resolved state.",
-        "design": {
-          "layout": "cards",
-          "background": "solid",
-          "font_pair": "grotesk",
-          "transition": "cut",
-          "caption_style": "reveal",
-          "hue_family": "h9",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f5ebf9",
-            "ink": "#1d0e25",
-            "accent": "#2c7109"
-          },
-          "variety_changes": [
-            "transition: slide -> cut",
-            "base_hue moved to 280 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 4,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:51:18Z",
-      "finished": "2026-12-09T21:51:57Z",
-      "seconds": 38.94,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (cbece535-3005-42af-858b-02f01d8ca6e7)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (9d9e01df-f5d6-46a6-9349-c3289c8d8200)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (cf0d29ac-fa1d-4f4f-95ca-4c337351d344)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c7cd620f-ca4f-4b8b-a125-acabea1590e0)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (ef5178b4-7d0a-48e0-9dbe-227dc0dc79af)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A quiet data centre corridor at dusk, teal server lights humming, a large glass wall framing a distant city skyline.",
-        "scene_plan": [
-          {
-            "art": "A data centre aisle at dusk, teal server racks glowing, a glass wall revealing a city skyline, soft light spilling onto a floating card.",
-            "mascot": "big"
-          },
-          {
-            "art": "Inside the same aisle, a single S3 bucket icon hovers above a terminal, a red X marks a duplicate entry, subtle shadows frame the scene.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A split view shows two command lines; left side a stale list, right side a cleaned queue, a green check appears as old lines fade.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A floating card with three bullet icons hovers over a calm server rack, each bullet glows sequentially as the voice enumerates the steps.",
-            "mascot": "corner"
-          },
-          {
-            "art": "The aisle brightens, all server lights turn on, a final badge labeled #07 floats, inviting the viewer to follow the next lesson.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Invisible duplicates in S3",
-        "brief": "Use a light palette centered on hue 146 with a complementary accent at 180°. The layout is floating cards with depth. In the cover the eye first catches the glowing server aisle and the bold title on a floating card; the title slides in as the voice names the lesson. In each scenario scene the focus lands on the S3 bucket icon, then a red X draws in sync with the narration. Terminal code appears in a clean window, each command type‑writes as spoken. Replace scenes swap old list for new, highlighted by a green check. Points cards reveal bullet icons one by one. The final frame brightens the aisle, shows badge #07 and a subtle call to follow.",
-        "design": {
-          "layout": "cards",
-          "background": "mesh",
-          "font_pair": "grotesk",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h9",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f5ebf9",
-            "ink": "#1d0e25",
-            "accent": "#2c7109"
-          },
-          "variety_changes": [
-            "base_hue moved to 280 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Monitoring & Alerting",
     "status": "ok",
-    "started": "2026-12-10T15:44:06Z",
-    "finished": "2026-12-10T15:44:55Z",
-    "seconds": 48.72,
-    "run_id": "48582140090",
+    "started": "2026-12-12T10:19:01Z",
+    "finished": "2026-12-12T10:20:39Z",
+    "seconds": 97.68,
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6090a8c6-8db8-4e84-91c8-1f66027285be)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (87f6e9c2-b29b-49de-a52e-717c727738df)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f2137b4c-b908-430b-850e-5a78ceca042f)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (3dda37d8-f628-428f-986d-e120f8c52544)\",\"code\"'",
-      "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (89c1b827-ada5-469f-92f5-5babe76ff817)\",\"code\"'",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
+      "Alert pulse on a broken pipeline | poster / geometric / slide / grid / vivid h7 | adjusted: base_hue moved to 215 (away from recent colours)",
+      "kept the existing illustrations; only the design changed",
+      "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A quiet data‑center hallway at night, blue‑tinted server racks line the walls, soft ambient glow from status LEDs, a faint city skyline through a frosted window.",
+      "world": "A sleek data‑center control room at dusk, teal server lights glowing, large glass wall overlooking a city skyline.",
       "scene_plan": [
         {
-          "art": "A dim hallway with rows of glowing server racks, a subtle gradient wall, space in upper half for bold title badge, light dust particles floating.",
+          "art": "A darkened control room with a glass wall; teal server racks cast a soft glow, a large digital alert board occupies the upper half, space for bold text.",
           "mascot": "big"
         },
         {
-          "art": "A layered diagram of three transparent plates labeled Raw, Refined, Curated, stacked over a minimalist console, light beams pass through each layer, upper half clear for flow arrows.",
+          "art": "The room’s alert board shows a red flashing icon over a pipeline diagram, the numbered badge #01 hovers in the corner.",
           "mascot": "corner"
         },
         {
-          "art": "An old data bucket spilling unordered files, contrasted with a sleek container labeled Refined, a red X hovers over the bucket, arrows point to the new container.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A tangled spreadsheet maze fades, replaced by a tidy relational diagram, green checkmark appears over the new schema, background shows calm server glow.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A raw log file scrolls, then transforms into a curated dashboard widget, orange highlight outlines the widget, subtle motion of data points aligning.",
-          "mascot": "corner"
-        },
-        {
-          "art": "Four floating cards hover at different depths, each showing an icon: cylinder, table, graph, lock, arranged left to right, soft shadows give hierarchy.",
+          "art": "A split‑screen visual: left side a broken pipe with a red X, right side the same pipe with a green check, badge #01 slides in.",
           "mascot": "corner"
         },
         {
           "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "Another swap: old metric chart with a warning triangle replaced by a clean KPI gauge, badge #02 appears.",
+          "mascot": "corner"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A clean dark background with a highlighted code snippet showing the monitoring query, the badge #02 pulses softly.",
           "mascot": "corner"
         }
       ],
-      "concept": "From raw dumps to curated insights",
-      "brief": "Use a dark palette centered on hue 257 with muted blues and a contrasting accent at 180 degrees. The cover shows a bold title badge in the upper half, a numbered badge #01, and the presenter big in bottom-left; the badge slides in as the voice names the lesson. In the flow scene the eye first sees three transparent layers stacked; arrows glide upward when “Raw → Refined → Curated” is spoken, and the recurring layered flow icon pulses in the corner. Each replace scene introduces an old element, then a red X, then a new element that slides in, with the layered flow badge appearing. Points displays floating cards that pop up as each label is spoken. The recap ends with a large badge and subtle zoom out, presenter corner reacting. Transitions are smooth zooms, captions reveal word‑by‑word, motion stays calm.",
+      "concept": "Alert pulse on a broken pipeline",
+      "brief": "Use a vivid teal‑green palette anchored at hue 148 with a complementary offset of 200 degrees. The poster layout dominates the cover with oversized uppercase type and a bold numbered badge #01 in the top‑right. Each scene introduces one focal element as the voice names it: the scenario shows a flickering alert icon, the replace scenes swap a red X over a broken pipeline graphic for a green check, the terminal flashes real command lines, the code panel highlights the key monitoring script line, and the recap returns to the badge #02. Motion is punchy, slide transitions, karaoke captions reveal 2‑4 words in accent colour, logo sits top‑right.",
       "design": {
-        "layout": "terminal",
-        "background": "blobs",
-        "font_pair": "syne",
-        "transition": "zoom",
-        "caption_style": "reveal",
-        "hue_family": "h3",
-        "mood": "dark",
-        "motion": "calm",
+        "layout": "poster",
+        "background": "grid",
+        "font_pair": "geometric",
+        "transition": "slide",
+        "caption_style": "block",
+        "hue_family": "h7",
+        "mood": "vivid",
+        "motion": "punchy",
         "palette": {
-          "bg": "#14210d",
-          "ink": "#f7f9f6",
-          "accent": "#cc84f5"
+          "bg": "#1e5eb8",
+          "ink": "#ffffff",
+          "accent": "#fbef6a"
         },
         "variety_changes": [
-          "base_hue moved to 98 (away from recent colours)"
+          "base_hue moved to 215 (away from recent colours)"
         ]
       },
-      "illustrations": {
-        "made": 0,
-        "planned": 6,
-        "models": []
+      "design_plate": {
+        "template": "orbit",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--07/design/cover_plate.png",
+        "raster": "pillow",
+        "illustration": true
       }
     },
     "models": [
@@ -1050,5 +1054,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

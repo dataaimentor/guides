@@ -108,5 +108,17 @@
     "mood": "dark",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--05",
     "at": "2026-12-10T15:46:53Z"
+  },
+  {
+    "layout": "poster",
+    "background": "grid",
+    "font_pair": "geometric",
+    "transition": "slide",
+    "caption_style": "block",
+    "hue_family": "h7",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--07",
+    "at": "2026-12-12T10:23:11Z",
+    "template": "orbit"
   }
 ]

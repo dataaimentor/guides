@@ -1,8 +1,52 @@
 {
   "agent": "hook_specialist",
-  "runs": 42,
+  "runs": 43,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:13:20Z",
+      "finished": "2026-12-12T10:13:53Z",
+      "seconds": 33.64,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue. | cover warning: Your pipeline ==shuts== when an ACL flips (score 8.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "bc4131a6cddc",
+          "317c87f92b63",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "warning",
+          "theta": 0.132
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Your pipeline ==shuts== when an ACL flips",
+          "sticker": "Costly oversight"
+        },
+        "hook": {
+          "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -345,74 +389,54 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-09T10:53:36Z",
-      "finished": "2026-12-09T10:54:39Z",
-      "seconds": 63.89,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "picked [challenge] Can you list Parquet files on both HDFS and S3 without code changes? | cover versus: HDFS vs S3\nSame code? (score 7.0, similarity 0.10)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "HDFS vs S3\nSame code?",
-          "sticker": "Test yourself",
-          "a": "HDFS",
-          "b": "S3"
-        },
-        "hook": {
-          "spoken": "Can you list Parquet files on both HDFS and S3 without code changes?",
-          "pattern": "challenge",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Monitoring & Alerting",
     "status": "ok",
-    "started": "2026-12-10T15:43:05Z",
-    "finished": "2026-12-10T15:44:06Z",
-    "seconds": 60.91,
-    "run_id": "48582140090",
+    "started": "2026-12-12T10:13:20Z",
+    "finished": "2026-12-12T10:13:53Z",
+    "seconds": 33.64,
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "picked [question] Do you know which layer guarantees instant analytics queries without breaking SLAs? | cover versus: Raw vs Curated: Which powers dashboards? (score 8.0, similarity 0.00)"
+      "picked [costly_mistake] Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue. | cover warning: Your pipeline ==shuts== when an ACL flips (score 8.0, similarity 0.09)"
     ],
     "decisions": {
+      "recalled": [
+        "bc4131a6cddc",
+        "317c87f92b63",
+        "499c88255512",
+        "88272056d648",
+        "59e38d040dca"
+      ],
+      "ab_test": {
+        "experiment": "hook_pattern+cover_style",
+        "mode": "exploit",
+        "arm": "costly_mistake",
+        "cover_arm": "warning",
+        "theta": 0.132
+      },
       "cover": {
-        "style": "versus",
-        "title": "Raw vs Curated: Which powers dashboards?",
-        "sticker": "Choose wisely",
-        "a": "Raw",
-        "b": "Curated"
+        "style": "warning",
+        "title": "Your pipeline ==shuts== when an ACL flips",
+        "sticker": "Costly oversight"
       },
       "hook": {
-        "spoken": "Do you know which layer guarantees instant analytics queries without breaking SLAs?",
-        "pattern": "question",
+        "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
+        "pattern": "costly_mistake",
         "score": 8.0,
         "adjusted": 8.0,
-        "candidates": 4
+        "candidates": 6
       }
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

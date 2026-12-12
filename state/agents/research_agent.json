@@ -1,8 +1,91 @@
 {
   "agent": "research_agent",
-  "runs": 2,
+  "runs": 5,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Partitioning & Indexing Strategies",
+      "status": "ok",
+      "started": "2026-12-12T10:10:56Z",
+      "finished": "2026-12-12T10:11:01Z",
+      "seconds": 5.24,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "A partition is a distinct independent part of a logical database, with each data item belonging to exactly one partition.",
+          "Database partitioning enhances manageability, performance, availability, and load balancing, particularly in distributed database systems.",
+          "Data engineering creates data systems that enable collection, storage, and analysis for downstream data science and machine‑learning tasks.",
+          "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, permitting multiple applications to run on shared hardware."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:10:53Z",
+      "finished": "2026-12-12T10:10:56Z",
+      "seconds": 2.92,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Network monitoring involves constantly scanning a network for sluggish or failing parts and notifying admins when outages or security issues arise.",
+          "An early flood alerting system called TriggerCit uses multilingual social‑media posts to provide timely geolocated warnings.",
+          "Hong Kong’s light‑pollution survey measured night‑sky brightness over 15 months using portable Sky Quality Meters."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T10:10:43Z",
+      "finished": "2026-12-12T10:10:53Z",
+      "seconds": 10.33,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "RISCBench is a new benchmark suite designed to quantify orchestration efficiency in RISC-V based heterogeneous systems.",
+          "Microsoft Fabric unifies data engineering, warehousing, and analytics into a single SaaS platform built around the OneLake data lake.",
+          "Scheduling jobs with specific release times and deadlines on parallel machines is proven to be NP-hard under certain constraints.",
+          "System orchestration refers to the automated coordination and management of software and computer infrastructure components."
+        ]
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
     {
       "subject": "Monitoring & Alerting",
       "status": "ok",
@@ -61,35 +144,35 @@
     }
   ],
   "last": {
-    "subject": "Monitoring & Alerting",
+    "subject": "Partitioning & Indexing Strategies",
     "status": "ok",
-    "started": "2026-12-11T21:41:46Z",
-    "finished": "2026-12-11T21:41:51Z",
-    "seconds": 5.59,
-    "run_id": "48881688252",
+    "started": "2026-12-12T10:10:56Z",
+    "finished": "2026-12-12T10:11:01Z",
+    "seconds": 5.24,
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "wikipedia failed for 'Data Engineering Overview Monitoring': HTTPError: HTTP Error 429: Too Many Requests",
-      "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 7,
+        "found": 8,
         "approved": 6
       },
       "facts": [
-        "Network monitoring involves constantly scanning a network to detect sluggish or failing parts and alerting admins about outages or security issues.",
-        "TriggerCit is an early flood‑alert tool that leverages multilingual social‑media posts to provide rapid, geolocated warnings.",
-        "GlycemicGPT is an open‑source AI project released in 2026 for managing diabetes through continuous glucose monitoring."
+        "A partition is a distinct independent part of a logical database, with each data item belonging to exactly one partition.",
+        "Database partitioning enhances manageability, performance, availability, and load balancing, particularly in distributed database systems.",
+        "Data engineering creates data systems that enable collection, storage, and analysis for downstream data science and machine‑learning tasks.",
+        "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, permitting multiple applications to run on shared hardware."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-11T22:02:42Z"
+  "updated": "2026-12-12T10:33:23Z"
 }

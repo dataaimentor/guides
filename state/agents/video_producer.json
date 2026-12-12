@@ -1,8 +1,68 @@
 {
   "agent": "video_producer",
-  "runs": 58,
+  "runs": 60,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:20:39Z",
+      "finished": "2026-12-12T10:22:15Z",
+      "seconds": 96.17,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 43.28,
+          "frames": 1039,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.88,
+            0.48,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Monitoring & Alerting",
+      "status": "ok",
+      "started": "2026-12-12T10:16:13Z",
+      "finished": "2026-12-12T10:17:50Z",
+      "seconds": 96.72,
+      "run_id": "48961639251",
+      "error": null,
+      "log": [
+        "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 43.28,
+          "frames": 1039,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.88,
+            0.48,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Storage & Modeling: Raw, Refined, Curated",
       "status": "ok",
@@ -308,89 +368,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "ACID vs BASE for analytics workloads",
-      "status": "ok",
-      "started": "2026-12-09T22:02:13Z",
-      "finished": "2026-12-09T22:03:12Z",
-      "seconds": 58.46,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 52.56s, 1262 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.56,
-          "frames": 1262,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:58:31Z",
-      "finished": "2026-12-09T21:59:35Z",
-      "seconds": 63.58,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 57.15s, 1372 frames, voice af_heart, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 57.15,
-          "frames": 1372,
-          "voice": "af_heart",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Storage & Modeling: Raw, Refined, Curated",
+    "subject": "Monitoring & Alerting",
     "status": "ok",
-    "started": "2026-12-10T15:44:55Z",
-    "finished": "2026-12-10T15:46:10Z",
-    "seconds": 74.9,
-    "run_id": "48582140090",
+    "started": "2026-12-12T10:20:39Z",
+    "finished": "2026-12-12T10:22:15Z",
+    "seconds": 96.17,
+    "run_id": "48961639251",
     "error": null,
     "log": [
-      "rendered 55.08s, 1322 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 55.08,
-        "frames": 1322,
+        "duration_sec": 43.28,
+        "frames": 1039,
         "voice": "am_michael",
         "text_scale": [
-          0.64,
           1,
+          0.88,
           0.48,
-          0.48,
-          0.48,
+          1,
+          1,
           1,
           1
         ]
@@ -402,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-10T15:47:11Z"
+  "updated": "2026-12-12T10:33:23Z"
 }
