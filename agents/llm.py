@@ -1,14 +1,7 @@
-"""Open-weight model client for free hosted APIs, all OpenAI-compatible: Groq, NVIDIA,
-Cloudflare Workers AI, Mistral, SambaNova, Google (Gemma), Z.ai, OpenRouter and GitHub Models.
+"""Strict local-only open-weight model client using the runner's Ollama daemon.
 
-A provider whose secret is missing is skipped. A chain entry with model "auto" asks that
-provider for its current model list and adds every open-weight chat model it serves,
-so the pool keeps up when hosts add or retire models.
-
-Only models listed in config/pipeline.json -> models.text / models.vision can be
-called; anything else raises before a request is made. Each call is validated
-by the caller's check function; a rejected answer is sent back once with the
-error so the model can repair it, then the next model in the chain is tried.
+Text, vision and critic requests are sent only to the local Ollama service.
+Hosted model providers and dynamic hosted model discovery are disabled.
 """
 
 from __future__ import annotations
@@ -31,15 +24,8 @@ ENDPOINTS = {
 KEYLESS = {"ovh"}
 ANON = "anonymous"
 # Model-list endpoints used by "auto" entries.
-MODEL_LISTS = {
-    "groq": "https://api.groq.com/openai/v1/models",
-    "nvidia": "https://integrate.api.nvidia.com/v1/models",
-    "mistral": "https://api.mistral.ai/v1/models",
-    "sambanova": "https://api.sambanova.ai/v1/models",
-    "google": "https://generativelanguage.googleapis.com/v1beta/openai/models",
-    "cloudflare": "https://api.cloudflare.com/client/v4/accounts/{account}/ai/models/search?task=Text%20Generation&per_page=100",
-    "ovh": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/models",
-}
+MODEL_LISTS = {}  # Hosted model discovery is intentionally disabled.
+
 # Names that mark a model as not a general chat model (embeddings, safety filters, speech...).
 NOT_CHAT = ("embed", "rerank", "guard", "safeguard", "whisper", "tts", "orpheus", "reward", "retriev",
             "parse", "ocr", "clip", "speech", "audio", "lora", "diffusion", "flux", "-base", "medium")
@@ -82,55 +68,13 @@ _or_cache: dict = {}
 
 
 def _openrouter_free(vision: bool) -> list[str]:
-    """Current free open-weight models on OpenRouter (the free list rotates)."""
-    key = "vision" if vision else "text"
-    if key not in _or_cache:
-        try:
-            req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"User-Agent": "dataaimentor-agents"})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                data = json.loads(r.read().decode())["data"]
-        except Exception:  # noqa: BLE001
-            data = []
-        fams = store.config()["models"].get("open_families", [])
-        picks = []
-        for m in data:
-            mid = m.get("id", "")
-            mods = (m.get("architecture") or {}).get("input_modalities") or []
-            if mid.endswith(":free") and any(f in mid.lower() for f in fams) and (not vision or "image" in mods):
-                picks.append(mid)
-        picks.sort(key=lambda x: next((i for i, f in enumerate(fams) if f in x.lower()), 99))
-        _or_cache[key] = [m for m in picks if not any(w in m.lower() for w in NOT_CHAT)]
-    return _or_cache[key]
-
-
-_list_cache: dict = {}
+    """Hosted model discovery is disabled by policy."""
+    return []
 
 
 def _listed(provider: str) -> list[str]:
-    """Open-weight chat models a provider lists right now ([] if it can't be reached)."""
-    if provider not in _list_cache:
-        ids: list[str] = []
-        token = _token(provider)
-        if token and provider in MODEL_LISTS:
-            url = MODEL_LISTS[provider].replace("{account}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
-            try:
-                req = urllib.request.Request(url, headers={**_auth(token), "User-Agent": "dataaimentor-agents"})
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    data = json.loads(r.read().decode())
-                rows = data.get("data") or data.get("result") or []
-                ids = [str(m.get("id") or m.get("name") or "") for m in rows if isinstance(m, dict)]
-            except Exception as exc:  # noqa: BLE001 - discovery is best effort
-                print(f"[llm] could not list {provider} models: {str(exc)[:120]}", flush=True)
-        fams = store.config()["models"].get("open_families", [])
-        picks = []
-        for mid in ids:
-            mid = mid.removeprefix("models/")
-            low = mid.lower()
-            if mid and any(f in low for f in fams) and not any(w in low for w in NOT_CHAT) and mid not in picks:
-                picks.append(mid)
-        picks.sort(key=lambda x: next((i for i, f in enumerate(fams) if f in x.lower()), 99))
-        _list_cache[provider] = picks
-    return _list_cache[provider]
+    """Hosted model discovery is disabled by policy."""
+    return []
 
 
 def allowed(kind: str) -> list[dict]:
@@ -151,8 +95,6 @@ def _token(provider: str) -> str | None:
     return ANON if provider == "ollama" else None
 
 
-def _auth(token: str) -> dict:
-    return {} if token == ANON else {"Authorization": f"Bearer {token}"}
 
 
 def parse_json(raw: str) -> dict:
@@ -167,17 +109,6 @@ def parse_json(raw: str) -> dict:
         raise
 
 
-def _post(url: str, token: str, body: dict, timeout: int = 180, extra: dict | None = None) -> dict:
-    headers = {**_auth(token), "Content-Type": "application/json",
-               "Accept": "application/json", "User-Agent": "dataaimentor-agents"}
-    headers.update(extra or {})
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        body = resp.read().decode(errors="replace")
-    try:
-        return json.loads(body)
-    except json.JSONDecodeError:
-        raise LLMError(f"non-JSON reply from {url.split('/')[2]}: {body[:160]!r}")
 
 
 def _call(provider: str, model: str, messages: list, temperature: float, json_mode: bool) -> str:
