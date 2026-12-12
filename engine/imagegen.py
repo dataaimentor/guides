@@ -1,68 +1,18 @@
-"""Scene art from free, open-weight image models (FLUX.1 schnell, Apache-2.0).
+"""Scene art policy: local inference only.
 
-Chain: Cloudflare Workers AI free tier (FLUX.1 schnell, then SDXL Lightning / SDXL base)
--> Hugging Face free tier -> no art.
-No art is a valid outcome: the scene falls back to the motion-graphics design,
-so a missing key or an exhausted free quota never stops a reel.
+Until a local Diffusers/ComfyUI worker is configured, the reel uses its native
+motion-graphics design. No hosted image-generation endpoint is called.
 """
 
 from __future__ import annotations
 
-import base64
-import json
 import os
-import time
-import urllib.error
-import urllib.request
+import random
 from pathlib import Path
-
-from agents import store
-
-CF = "https://api.cloudflare.com/client/v4/accounts/{acct}/ai/run/{model}"
-HF = "https://router.huggingface.co/hf-inference/models/{model}"
-
-
-def _request(url: str, token: str, body: dict, timeout: int = 120) -> tuple[bytes, str]:
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "dataaimentor-agents"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read(), r.headers.get("Content-Type", "")
-
-
-def _cloudflare(model: str, prompt: str, seed: int) -> bytes | None:
-    acct, tok = os.environ.get("CLOUDFLARE_ACCOUNT_ID"), os.environ.get("CLOUDFLARE_API_TOKEN")
-    if not (acct and tok):
-        return None
-    body = {"prompt": prompt}
-    if "flux" in model:
-        body["steps"] = 6  # FLUX.1 schnell: 1-8 steps; it rejects `seed`, so none is sent
-    else:
-        body.update(num_steps=8 if "lightning" in model else 20, width=768, height=1344)
-    raw, ctype = _request(CF.format(acct=acct, model=model), tok, body)
-    if ctype.startswith("image/"):  # SDXL models answer with the PNG itself
-        return raw
-    data = json.loads(raw.decode())
-    img = (data.get("result") or {}).get("image")
-    return base64.b64decode(img) if img else None
-
-
-def _huggingface(model: str, prompt: str, seed: int) -> bytes | None:
-    tok = os.environ.get("HF_TOKEN")
-    if not tok:
-        return None
-    raw, ctype = _request(HF.format(model=model), tok, {"inputs": prompt, "parameters": {"seed": seed, "num_inference_steps": 4}})
-    return raw if ctype.startswith("image/") else None
-
-
-PROVIDERS = {"cloudflare": _cloudflare, "huggingface": _huggingface}
 
 
 def generate(prompt: str, out: Path, seed: int = 0, log=print) -> dict | None:
-    """No remote image-generation provider is permitted.
-
-    The reel renderer's native motion-graphics design is the deterministic
-    fallback. A future local Diffusers/ComfyUI worker can be added here.
-    """
+    """Use deterministic motion graphics; remote image APIs are deliberately disabled."""
     if os.environ.get("AGENT_LLM") == "fake":
         return _placeholder(out, seed)
     return None
@@ -70,7 +20,6 @@ def generate(prompt: str, out: Path, seed: int = 0, log=print) -> dict | None:
 
 def _placeholder(out: Path, seed: int) -> dict:
     from PIL import Image, ImageDraw, ImageFilter
-    import random
     r = random.Random(seed)
     w, h = 1024, 1024
     base = [r.randrange(20, 90) for _ in range(3)]
