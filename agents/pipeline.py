@@ -75,9 +75,7 @@ def plan(count: int | None = None) -> list[str]:
         if fit < want:
             sup.log(f"token budget: {left} tokens left today, enough for {fit} of {want} reels")
             want = fit
-        keys = [k for k in ("GROQ_API_KEY", "NVIDIA_API_KEY", "CLOUDFLARE_API_TOKEN", "MISTRAL_API_KEY",
-                            "SAMBANOVA_API_KEY", "GEMINI_API_KEY", "ZAI_API_KEY", "OPENROUTER_API_KEY",
-                            "GITHUB_MODELS_TOKEN", "GITHUB_TOKEN", "HF_TOKEN") if os.environ.get(k)]
+        keys = ["OLLAMA_HOST"] if os.environ.get("OLLAMA_HOST") else []
         sup.decide("buffer", {"ready": have, "target": cfg["buffer"]["target_ready_reels"], "to_make": want})
         sup.decide("model_credentials", keys)
         if not keys and os.environ.get("AGENT_LLM") != "fake":
