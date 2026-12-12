@@ -24,9 +24,9 @@ families. Each step walks its chain until one provider answers; a provider witho
 
 | Step | Chain (all free tiers, open-weight models) |
 |---|---|
-| Text agents | Groq gpt-oss-120b → Cloudflare gpt-oss-120b → Groq gpt-oss-20b → OpenRouter free (gpt-oss, then any free open model) → Cloudflare Llama 3.3 70B → GitHub Models Llama 3.3 / DeepSeek V3 |
-| Vision QA | GitHub Models Llama 4 Maverick → Cloudflare Llama 4 Scout → OpenRouter free vision → GitHub Llama 4 Scout (deterministic checks still gate if all are down) |
-| Scene art | Cloudflare FLUX.1 schnell → Hugging Face FLUX.1 schnell → no art (design background) |
+| Text agents | Local Ollama Qwen3 4B (no hosted inference fallback) |
+| Vision QA | Local Ollama Qwen3-VL 2B (no hosted inference fallback) |
+| Scene art | Native deterministic motion graphics until a local image model worker is configured |
 | Voice / speech check | Kokoro-82M and faster-whisper, on the runner |
 
 The presenter in the reels is cut from the channel logo (`assets/mascot/presenter.png`), so it is
@@ -48,10 +48,7 @@ Production is decoupled from posting: reels are made ahead into a buffer
 
 ## Setup
 
-1. Secrets (all free accounts, no card; any that are missing are skipped): `GROQ_API_KEY`,
-   `NVIDIA_API_KEY` (build.nvidia.com), `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN` (Workers AI),
-   `MISTRAL_API_KEY`, `SAMBANOVA_API_KEY`, `GEMINI_API_KEY` (Google AI Studio, Gemma models only),
-   `ZAI_API_KEY`, `OPENROUTER_API_KEY`, optional `HF_TOKEN`. GitHub Models uses the workflow token.
+1. No model API secrets are required. Production and curriculum workflows start Ollama locally and load Qwen3 models on the runner. The model router rejects hosted providers; missing local inference fails closed.
 2. Variable `AUTO_PUBLISH=true` turns on scheduled posting (unchanged master switch).
 3. Settings → Actions → Workflow permissions: read and write.
 4. Run **Produce reels (agents)** once by hand to fill the buffer.
@@ -69,4 +66,4 @@ Edit them to change the channel's voice and look; no code changes needed.
     python -m unittest discover -s tests -t .
     AGENT_LLM=fake python -m agents.cli plan --count 1   # offline dry run
 
-The previous Gemini + Edge TTS pipeline is in `legacy/` (not run).
+The previous hosted-provider pipeline is retained under `legacy/` for historical reference only; no active workflow runs it.
