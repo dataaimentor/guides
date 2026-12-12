@@ -26,18 +26,7 @@ from typing import Callable
 from . import budget, events, store
 
 ENDPOINTS = {
-    "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY"),
-    "github": ("https://models.github.ai/inference/chat/completions", "GITHUB_MODELS_TOKEN"),
-    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY"),
-    "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1/chat/completions", "CLOUDFLARE_API_TOKEN"),
-    "nvidia": ("https://integrate.api.nvidia.com/v1/chat/completions", "NVIDIA_API_KEY"),
-    "mistral": ("https://api.mistral.ai/v1/chat/completions", "MISTRAL_API_KEY"),
-    "sambanova": ("https://api.sambanova.ai/v1/chat/completions", "SAMBANOVA_API_KEY"),
-    "google": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "GEMINI_API_KEY"),
-    "zai": ("https://api.z.ai/api/paas/v4/chat/completions", "ZAI_API_KEY"),
-    # OVHcloud AI Endpoints: free without a key (2 requests/min per model per IP). A key would be billed,
-    # so it is never sent unless OVH_AI_ENDPOINTS_ACCESS_TOKEN is set on purpose.
-    "ovh": ("https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions", "OVH_AI_ENDPOINTS_ACCESS_TOKEN"),
+    "ollama": ("http://127.0.0.1:11434/api/chat", "OLLAMA_HOST"),
 }
 KEYLESS = {"ovh"}
 ANON = "anonymous"
@@ -166,15 +155,8 @@ def allowed(kind: str) -> list[dict]:
 
 
 def _token(provider: str) -> str | None:
-    if provider == "cloudflare" and not os.environ.get("CLOUDFLARE_ACCOUNT_ID"):
-        return None
-    _, env = ENDPOINTS[provider]
-    tok = os.environ.get(env)
-    if not tok and provider == "github":
-        tok = os.environ.get("GITHUB_TOKEN")
-    if not tok and provider in KEYLESS and os.environ.get("AGENT_KEYLESS", "1") != "0":
-        tok = ANON
-    return tok
+    # The only permitted inference provider is the local Ollama daemon.
+    return ANON if provider == "ollama" else None
 
 
 def _auth(token: str) -> dict:
@@ -207,63 +189,53 @@ def _post(url: str, token: str, body: dict, timeout: int = 180, extra: dict | No
 
 
 def _call(provider: str, model: str, messages: list, temperature: float, json_mode: bool) -> str:
-    url, _ = ENDPOINTS[provider]
-    url = url.replace("{account}", os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""))
-    extra = {"X-GitHub-Api-Version": "2022-11-28"} if provider == "github" else \
-        {"HTTP-Referer": "https://github.com/dataaimentor/guides", "X-Title": "dataaimentor agents"} if provider == "openrouter" else {}
-    token = _token(provider)
-    if not token:
-        raise LLMError(f"{provider}: no token configured")
-    if provider in NO_SYSTEM and messages and messages[0]["role"] == "system":
-        first = messages[1]["content"]
-        merged = messages[0]["content"] + "\n\n" + first if isinstance(first, str) else \
-            [{"type": "text", "text": messages[0]["content"]}] + list(first)  # vision: text part first
-        messages = [{"role": "user", "content": merged}] + messages[2:]
-    body = {"model": model, "messages": messages, "temperature": temperature,
-            "max_tokens": MAX_TOKENS.get(provider, 4000)}
-    if json_mode and provider != "cloudflare":
-        body["response_format"] = {"type": "json_object"}
-    if provider == "groq" and model.startswith("openai/gpt-oss"):
-        body["reasoning_effort"] = "medium"
-    elif provider == "groq" and model.startswith("qwen/"):
-        body["reasoning_format"] = "hidden"  # JSON mode rejects raw <think> output
+    """Run inference only against the local Ollama daemon; never fall back to hosted APIs."""
     global _last_usage
-    _last_usage = None
-    last = None
-    for attempt in range(4):
-        try:
-            data = _post(url, token, body, extra=extra)
-            usage = data.get("usage") or {}
-            if isinstance(usage, dict) and usage.get("total_tokens"):
-                _last_usage = int(usage["total_tokens"])
-            content = data["choices"][0]["message"].get("content") or ""
-            if not content.strip():
-                raise LLMError("empty completion")
-            return content
-        except urllib.error.HTTPError as exc:
-            detail = exc.read().decode(errors="replace")[:300]
-            last = LLMError(f"{provider}/{model} HTTP {exc.code}: {detail}")
-            if any(k in detail.lower() for k in _DAILY_CAP.get(provider, ())):
-                _exhausted.add(provider)  # whole account is out for today: skip its other models
-                print(f"[llm] {provider} daily free allowance used up; skipping it for this run", flush=True)
-                break
-            if exc.code == 400 and json_mode and "response_format" in body:
-                body.pop("response_format")  # some hosts reject JSON mode; prompt still demands JSON
-                continue
-            if exc.code in (401, 402, 403, 404, 413):
-                break
-            try:
-                ra = float(exc.headers.get("retry-after", "0") or 0)
-            except ValueError:
-                ra = 0
-            if ra > 30:
-                break  # daily/free-tier quota hit: hand over to the next free provider now
-            time.sleep(ra or 4 * (attempt + 1))
-        except (urllib.error.URLError, TimeoutError, LLMError, KeyError) as exc:
-            last = LLMError(f"{provider}/{model}: {type(exc).__name__}: {exc}")
-            time.sleep(3 * (attempt + 1))
-    raise last or LLMError("unknown failure")
-
+    if provider != "ollama":
+        raise LLMError(f"provider {provider!r} is disabled: local inference only")
+    host = os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/")
+    local_messages = []
+    for message in messages:
+        content = message.get("content", "")
+        images = []
+        if isinstance(content, list):
+            text_parts = []
+            for item in content:
+                if item.get("type") == "text":
+                    text_parts.append(item.get("text", ""))
+                elif item.get("type") == "image_url":
+                    url = item.get("image_url", {}).get("url", "")
+                    if url.startswith("data:") and "," in url:
+                        images.append(url.split(",", 1)[1])
+            content = "\\n".join(text_parts)
+        row = {"role": message["role"], "content": content}
+        if images:
+            row["images"] = images
+        local_messages.append(row)
+    body = {
+        "model": model,
+        "messages": local_messages,
+        "stream": False,
+        "options": {"temperature": temperature, "num_predict": 4000},
+    }
+    if json_mode:
+        body["format"] = "json"
+    req = urllib.request.Request(
+        host + "/api/chat",
+        data=json.dumps(body).encode(),
+        method="POST",
+        headers={"Content-Type": "application/json", "User-Agent": "dataaimentor-local-agents"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=240) as response:
+            data = json.loads(response.read().decode())
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as exc:
+        raise LLMError(f"local Ollama inference failed at {host}: {exc}") from exc
+    content = (data.get("message") or {}).get("content") or ""
+    if not content.strip():
+        raise LLMError("local Ollama returned an empty completion")
+    _last_usage = int(data.get("prompt_eval_count", 0) or 0) + int(data.get("eval_count", 0) or 0)
+    return content
 
 def ask_json(prompt: str, check: Callable[[dict], None] | None = None, *, system: str = "",
              temperature: float = 0.6, kind: str = "text", images: list[Path] | None = None) -> dict:
