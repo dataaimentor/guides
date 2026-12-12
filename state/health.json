@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-12T08:03:01Z",
+  "checked": "2026-12-12T10:10:05Z",
   "level": "amber",
   "problems": [
+    "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 66,
   "course_progress": {
-    "posted": 6,
+    "posted": 7,
     "planned_lessons": 74
   },
   "next_up": [
-    "Defining the Data Engineer Role",
     "Storage & Modeling: Raw, Refined, Curated"
   ],
   "parked": [],
@@ -73,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-11T15:26:01Z"
+      "at": "2026-12-12T10:10:05Z"
     }
   }
 }

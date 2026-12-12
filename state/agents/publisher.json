@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 25,
+  "runs": 26,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-12T10:10:00Z",
+      "finished": "2026-12-12T10:10:05Z",
+      "seconds": 5.71,
+      "run_id": "48961602513",
+      "error": null,
+      "log": [
+        "released reel-2026-12-12-defining-the-data-engineer-role - Zapier posts it to Instagram; saved archive/reel-2026-12-12-defining-the-data-engineer-role.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-12-defining-the-data-engineer-role",
+          "title": "Defining the Data Engineer Role",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 1"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-12-defining-the-data-engineer-role",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -223,44 +249,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-08T14:55:27Z",
-      "finished": "2026-12-08T14:55:27Z",
-      "seconds": 0.0,
-      "run_id": "48086990879",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-11T15:25:55Z",
-    "finished": "2026-12-11T15:26:01Z",
-    "seconds": 5.58,
-    "run_id": "48813407431",
+    "started": "2026-12-12T10:10:00Z",
+    "finished": "2026-12-12T10:10:05Z",
+    "seconds": 5.71,
+    "run_id": "48961602513",
     "error": null,
     "log": [
-      "released reel-2026-12-11-ingestion-from-sources-to-landing-zone - Zapier posts it to Instagram; saved archive/reel-2026-12-11-ingestion-from-sources-to-landing-zone.mp4"
+      "released reel-2026-12-12-defining-the-data-engineer-role - Zapier posts it to Instagram; saved archive/reel-2026-12-12-defining-the-data-engineer-role.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-11-ingestion-from-sources-to-landing-zone",
-        "title": "Ingestion: From Sources to Landing Zone",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 4"
+        "tag": "reel-2026-12-12-defining-the-data-engineer-role",
+        "title": "Defining the Data Engineer Role",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 1"
       },
       "release_asset": {
-        "tag": "reel-2026-12-11-ingestion-from-sources-to-landing-zone",
+        "tag": "reel-2026-12-12-defining-the-data-engineer-role",
         "verified": true,
         "attempt": 1
       }
@@ -271,5 +280,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-11T15:26:01Z"
+  "updated": "2026-12-12T10:10:05Z"
 }
