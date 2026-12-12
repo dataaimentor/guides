@@ -1,0 +1,42 @@
+{
+  "query": "Partitioning   Indexing Strategies",
+  "fetched": "2026-12-12T10:10:57Z",
+  "results": [
+    {
+      "title": "Partition (database)",
+      "url": "https://en.wikipedia.org/wiki/Partition_(database)",
+      "publisher": "Wikipedia",
+      "date": "2026-04-22",
+      "licence": "CC BY-SA 4.0",
+      "text": "A partition is a division of a logical database or its constituent elements into distinct independent parts. Database partitioning refers to intentionally breaking a large database into smaller ones for scalability purposes, distinct from network partitions which are a type of network fault between nodes. In a partitioned database, each piece of data belongs to exactly one partition, effectively making each partition a small database of its own. Database partitioning is normally done for manageability, performance or availability reasons, or for load balancing. It is popular in distributed database management systems, where each partition may be spread over multiple nodes, with users at the ",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Quicksort",
+      "url": "https://en.wikipedia.org/wiki/Quicksort",
+      "publisher": "Wikipedia",
+      "date": "2026-11-26",
+      "licence": "CC BY-SA 4.0",
+      "text": "Quicksort is an efficient, general-purpose sorting algorithm. Quicksort was developed by British computer scientist Tony Hoare in 1959 and published in 1961. It is still a commonly used algorithm for sorting. Overall, it is slightly faster than merge sort and heapsort for randomized data, particularly on larger distributions.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Momentum Strategies with L1 Filter",
+      "url": "http://arxiv.org/abs/1403.4069v1",
+      "publisher": "arXiv",
+      "date": "2014-03-17",
+      "licence": "arXiv abstract (metadata)",
+      "text": "In this article, we discuss various implementation of L1 filtering in order to detect some properties of noisy signals. This filter consists of using a L1 penalty condition in order to obtain the filtered signal composed by a set of straight trends or steps. This penalty condition, which determines the number of breaks, is implemented in a constrained least square problem and is represented by a regularization parameter ? which is estimated by a cross-validation procedure. Financial time series are usually characterized by a long-term trend (called the global trend) and some short-term trends (which are named local trends). A combination of these two time scales can form a simple model descr",
+      "source": "arxiv"
+    },
+    {
+      "title": "Detecting coalitions by optimally partitioning signed networks of political collaboration",
+      "url": "http://arxiv.org/abs/1906.01696v3",
+      "publisher": "arXiv",
+      "date": "2019-06-04",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We propose new mathematical programming models for optimal partitioning of a signed graph into cohesive groups. To demonstrate the approach's utility, we apply it to identify coalitions in US Congress since 1979 and examine the impact of polarized coalitions on the effectiveness of passing bills. Our models produce a globally optimal solution to the NP-hard problem of minimizing the total number of intra-group negative and inter-group positive edges. We tackle the intensive computations of dense signed networks by providing upper and lower bounds, then solving an optimization model which closes the gap between the two bounds and returns the optimal partitioning of vertices. Our substantive f",
+      "source": "arxiv"
+    }
+  ]
+}
