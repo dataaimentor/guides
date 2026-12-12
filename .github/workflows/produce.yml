@@ -16,7 +16,6 @@ on:
 permissions:
   contents: write
   actions: read
-  models: read
   issues: write
 
 concurrency:
