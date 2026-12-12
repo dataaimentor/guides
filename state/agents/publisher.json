@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 26,
+  "runs": 27,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-12T14:56:55Z",
+      "finished": "2026-12-12T14:56:59Z",
+      "seconds": 4.0,
+      "run_id": "48988383778",
+      "error": null,
+      "log": [
+        "released reel-2026-12-12-storage-modeling-raw-refined-curated - Zapier posts it to Instagram; saved archive/reel-2026-12-12-storage-modeling-raw-refined-curated.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-12-storage-modeling-raw-refined-curated",
+          "title": "Storage & Modeling: Raw, Refined, Curated",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 5"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-12-storage-modeling-raw-refined-curated",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -232,44 +258,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-09T10:37:08Z",
-      "finished": "2026-12-09T10:37:08Z",
-      "seconds": 0.04,
-      "run_id": "48282937630",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-12T10:10:00Z",
-    "finished": "2026-12-12T10:10:05Z",
-    "seconds": 5.71,
-    "run_id": "48961602513",
+    "started": "2026-12-12T14:56:55Z",
+    "finished": "2026-12-12T14:56:59Z",
+    "seconds": 4.0,
+    "run_id": "48988383778",
     "error": null,
     "log": [
-      "released reel-2026-12-12-defining-the-data-engineer-role - Zapier posts it to Instagram; saved archive/reel-2026-12-12-defining-the-data-engineer-role.mp4"
+      "released reel-2026-12-12-storage-modeling-raw-refined-curated - Zapier posts it to Instagram; saved archive/reel-2026-12-12-storage-modeling-raw-refined-curated.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-12-defining-the-data-engineer-role",
-        "title": "Defining the Data Engineer Role",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 1"
+        "tag": "reel-2026-12-12-storage-modeling-raw-refined-curated",
+        "title": "Storage & Modeling: Raw, Refined, Curated",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 5"
       },
       "release_asset": {
-        "tag": "reel-2026-12-12-defining-the-data-engineer-role",
+        "tag": "reel-2026-12-12-storage-modeling-raw-refined-curated",
         "verified": true,
         "attempt": 1
       }
@@ -280,5 +289,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-12T10:10:05Z"
+  "updated": "2026-12-12T14:56:59Z"
 }
