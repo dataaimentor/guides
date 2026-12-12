@@ -134,23 +134,15 @@ def _listed(provider: str) -> list[str]:
 
 
 def allowed(kind: str) -> list[dict]:
+    """Return configured local Ollama models only; reject every hosted provider."""
     entries = store.config()["models"][kind]
-    seen = {(e["provider"], e["model"]) for e in entries}
     out = []
-    for e in entries:
-        if not is_open(e["model"]):
-            raise LLMError(f"{e['model']} is not an open-weight model; refusing to call it")
-        if e["provider"] == "openrouter" and e["model"].startswith("auto-free"):
-            found = _openrouter_free(e["model"].endswith("vision"))
-        elif e["model"] == "auto":
-            found = _listed(e["provider"]) if kind == "text" else []
-        else:
-            out.append(e)
-            continue
-        for m in found[:e.get("max", 8)]:
-            if (e["provider"], m) not in seen:
-                seen.add((e["provider"], m))
-                out.append({"provider": e["provider"], "model": m})
+    for entry in entries:
+        if entry.get("provider") != "ollama":
+            raise LLMError(f"{entry.get('provider')!r} is disabled: local inference only")
+        if not is_open(entry["model"]):
+            raise LLMError(f"{entry['model']} is not an approved open model; refusing to call it")
+        out.append(entry)
     return out
 
 
