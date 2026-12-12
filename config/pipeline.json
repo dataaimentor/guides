@@ -19,260 +19,17 @@
     "artifact_retention_days": 30
   },
   "models": {
-    "note": "Free, open-weight models only. Each step tries these in order; llm.py refuses models outside open-weight families and skips any provider whose secret is missing. model 'auto' adds every open chat model that provider lists at run time (up to 'max'). Quota is per account, not per model, except on Groq (per model): Cloudflare 10k neurons/day, OpenRouter ~50 req/day, NVIDIA ~40 req/min, Mistral, SambaNova, Google and Z.ai each have their own account cap. OVHcloud needs no key: 2 requests/min per model, so it sits near the end. When a provider says its daily allowance is gone, the rest of the run skips it.",
+    "note": "Local inference only. All text, vision and critic calls run against the Ollama daemon on the current runner. There are no hosted inference fallbacks. If the local model is unavailable, the agent fails closed.",
     "text": [
       {
-        "provider": "groq",
-        "model": "openai/gpt-oss-120b"
-      },
-      {
-        "provider": "groq",
-        "model": "qwen/qwen3.8-27b"
-      },
-      {
-        "provider": "nvidia",
-        "model": "deepseek-ai/deepseek-v4.1-flash"
-      },
-      {
-        "provider": "nvidia",
-        "model": "z-ai/glm-5.3-flash"
-      },
-      {
-        "provider": "nvidia",
-        "model": "minimaxai/minimax-m3.1-flash"
-      },
-      {
-        "provider": "nvidia",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/openai/gpt-oss-120b"
-      },
-      {
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b"
-      },
-      {
-        "provider": "groq",
-        "model": "minimaxai/minimax-m2.7"
-      },
-      {
-        "provider": "mistral",
-        "model": "mistral-small-latest"
-      },
-      {
-        "provider": "mistral",
-        "model": "mistral-large-latest"
-      },
-      {
-        "provider": "google",
-        "model": "gemma-4-31b-it"
-      },
-      {
-        "provider": "sambanova",
-        "model": "gpt-oss-120b"
-      },
-      {
-        "provider": "sambanova",
-        "model": "DeepSeek-V3.1"
-      },
-      {
-        "provider": "sambanova",
-        "model": "Meta-Llama-3.3-70B-Instruct"
-      },
-      {
-        "provider": "nvidia",
-        "model": "google/gemma-4-31b-it"
-      },
-      {
-        "provider": "nvidia",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
-      },
-      {
-        "provider": "nvidia",
-        "model": "openai/gpt-oss-20b"
-      },
-      {
-        "provider": "nvidia",
-        "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
-      },
-      {
-        "provider": "zai",
-        "model": "glm-4.7-flash"
-      },
-      {
-        "provider": "zai",
-        "model": "glm-4.5-flash"
-      },
-      {
-        "provider": "openrouter",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
-      },
-      {
-        "provider": "openrouter",
-        "model": "google/gemma-4-26b-a4b-it:free"
-      },
-      {
-        "provider": "openrouter",
-        "model": "nvidia/nemotron-3.5-super-vl:free"
-      },
-      {
-        "provider": "openrouter",
-        "model": "auto-free"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/qwen/qwen3.8-27b"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/zai-org/glm-5.3"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/deepseek-ai/deepseek-v4.1-flash-1017"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/google/gemma-4-26b-a4b-it"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/mistralai/mistral-small-3.1-24b-instruct"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/openai/gpt-oss-20b"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/zai-org/glm-4.7-flash"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/qwen/qwen2.5-coder-32b-instruct"
-      },
-      {
-        "provider": "mistral",
-        "model": "open-mistral-nemo"
-      },
-      {
-        "provider": "mistral",
-        "model": "ministral-8b-latest"
-      },
-      {
-        "provider": "google",
-        "model": "gemma-4-26b-a4b-it"
-      },
-      {
-        "provider": "sambanova",
-        "model": "gemma-4-31B-it"
-      },
-      {
-        "provider": "nvidia",
-        "model": "auto",
-        "max": 15
-      },
-      {
-        "provider": "groq",
-        "model": "auto",
-        "max": 5
-      },
-      {
-        "provider": "mistral",
-        "model": "auto",
-        "max": 5
-      },
-      {
-        "provider": "sambanova",
-        "model": "auto",
-        "max": 5
-      },
-      {
-        "provider": "google",
-        "model": "auto",
-        "max": 3
-      },
-      {
-        "provider": "cloudflare",
-        "model": "auto",
-        "max": 10
-      },
-      {
-        "provider": "ovh",
-        "model": "Qwen3.5-397B-A17B"
-      },
-      {
-        "provider": "ovh",
-        "model": "Meta-Llama-3_3-70B-Instruct"
-      },
-      {
-        "provider": "ovh",
-        "model": "Qwen3.6-27B"
-      },
-      {
-        "provider": "ovh",
-        "model": "Mistral-Small-3.2-24B-Instruct-2506"
-      },
-      {
-        "provider": "ovh",
-        "model": "gpt-oss-120b"
-      },
-      {
-        "provider": "ovh",
-        "model": "gpt-oss-20b"
-      },
-      {
-        "provider": "ovh",
-        "model": "auto",
-        "max": 8
-      },
-      {
-        "provider": "github",
-        "model": "meta/llama-3.3-70b-instruct"
-      },
-      {
-        "provider": "github",
-        "model": "deepseek/deepseek-v3-0324"
+        "provider": "ollama",
+        "model": "qwen3:4b"
       }
     ],
     "vision": [
       {
-        "provider": "google",
-        "model": "gemma-4-31b-it"
-      },
-      {
-        "provider": "nvidia",
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
-      },
-      {
-        "provider": "nvidia",
-        "model": "google/gemma-4-31b-it"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/meta/llama-4-scout-17b-16e-instruct"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/google/gemma-4-26b-a4b-it"
-      },
-      {
-        "provider": "openrouter",
-        "model": "auto-free-vision"
-      },
-      {
-        "provider": "github",
-        "model": "meta/llama-4-maverick-17b-128e-instruct-fp8"
+        "provider": "ollama",
+        "model": "qwen3-vl:2b"
       }
     ],
     "tts": {
@@ -297,77 +54,14 @@
       "engine": "faster-whisper",
       "model": "base.en"
     },
-    "image": [
-      {
-        "provider": "cloudflare",
-        "model": "@cf/black-forest-labs/flux-1-schnell"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/bytedance/stable-diffusion-xl-lightning"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/stabilityai/stable-diffusion-xl-base-1.0"
-      },
-      {
-        "provider": "huggingface",
-        "model": "black-forest-labs/FLUX.1-schnell"
-      }
-    ],
+    "image": [],
     "open_families": [
-      "gpt-oss",
-      "llama",
-      "qwen",
-      "deepseek",
-      "mistral",
-      "mixtral",
-      "gemma",
-      "phi",
-      "glm",
-      "kimi",
-      "minimax",
-      "nemotron",
-      "olmo",
-      "flux",
-      "granite",
-      "hermes",
-      "dolphin",
-      "ministral",
-      "stable-diffusion"
+      "qwen"
     ],
     "critic": [
       {
-        "provider": "groq",
-        "model": "openai/gpt-oss-20b"
-      },
-      {
-        "provider": "groq",
-        "model": "qwen/qwen3.8-27b"
-      },
-      {
-        "provider": "cloudflare",
-        "model": "@cf/openai/gpt-oss-20b"
-      },
-      {
-        "provider": "google",
-        "model": "gemma-4-31b-it"
-      },
-      {
-        "provider": "nvidia",
-        "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
-      },
-      {
-        "provider": "nvidia",
-        "model": "openai/gpt-oss-20b"
-      },
-      {
-        "provider": "zai",
-        "model": "glm-4.5-flash"
-      },
-      {
-        "provider": "openrouter",
-        "model": "auto-free"
+        "provider": "ollama",
+        "model": "qwen3:4b"
       }
     ]
   },
@@ -395,7 +89,7 @@
       -12
     ],
     "max_black_sec": 0.4,
-    "max_freeze_sec": 6.0,
+    "max_freeze_sec": 6,
     "min_logo_match": 0.6,
     "min_ocr_match": 0.55,
     "min_ocr_match_styled": 0.35,
@@ -455,7 +149,7 @@
     "keep_days": 120,
     "shrink_k": 5,
     "explore_share": 0.3,
-    "bandit_weight": 4.0,
+    "bandit_weight": 4,
     "prior_views": 50,
     "weights": {
       "retention": 0.5,
