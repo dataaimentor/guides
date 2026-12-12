@@ -1,8 +1,64 @@
 {
   "agent": "research_agent",
-  "runs": 8,
+  "runs": 10,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:43:40Z",
+      "finished": "2026-12-12T21:43:42Z",
+      "seconds": 2.03,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Schema migration means managing version‑controlled, incremental, sometimes reversible changes to relational database schemas.",
+          "Schema matching aligns different data sources; LLMatch splits the task into preparation, candidate selection, and column alignment stages.",
+          "Data engineering builds data systems to collect, store, and process data for analysis and machine‑learning use.",
+          "Schema migrations can be reversible, allowing rollback to previous schema versions."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T21:43:33Z",
+      "finished": "2026-12-12T21:43:40Z",
+      "seconds": 6.67,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Orchestration in system administration automates setting up, coordinating, deploying, and managing software and computer systems.",
+          "RISCBench provides a kernel benchmark suite that evaluates how efficiently heterogeneous RISC‑V platforms handle orchestration.",
+          "Microsoft Fabric merges Azure Synapse, Data Factory, and Power BI into one SaaS analytics solution.",
+          "MLOps aims to consistently deploy and sustain machine‑learning models in production."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -230,10 +286,10 @@
   "last": {
     "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T14:57:47Z",
-    "finished": "2026-12-12T14:57:53Z",
-    "seconds": 5.8,
-    "run_id": "48988413696",
+    "started": "2026-12-12T21:43:40Z",
+    "finished": "2026-12-12T21:43:42Z",
+    "seconds": 2.03,
+    "run_id": "49029973272",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -244,19 +300,19 @@
         "approved": 6
       },
       "facts": [
-        "Schema migration involves tracking and applying stepwise, possibly reversible updates to a relational database's structure.",
-        "Data engineering constructs data platforms that support collection, storage, and processing for later analysis and machine learning.",
-        "Preparing data for analysis typically requires significant compute power, storage capacity, and transformation pipelines.",
-        "LLMatch divides schema matching into preparation, candidate selection, and column‑level alignment phases."
+        "Schema migration means managing version‑controlled, incremental, sometimes reversible changes to relational database schemas.",
+        "Schema matching aligns different data sources; LLMatch splits the task into preparation, candidate selection, and column alignment stages.",
+        "Data engineering builds data systems to collect, store, and process data for analysis and machine‑learning use.",
+        "Schema migrations can be reversible, allowing rollback to previous schema versions."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

@@ -1,13 +1,12 @@
 {
   "workflow": "produce",
-  "run_id": "48988413696",
-  "finished": "2026-12-12T15:34:25Z",
+  "run_id": "49029973272",
+  "finished": "2026-12-12T21:55:24Z",
   "approved": [
-    "Partitioning & Indexing Strategies"
-  ],
-  "failed": [
-    "Orchestration & Scheduling",
     "Handling Schema Evolution"
   ],
-  "events": 30
+  "failed": [
+    "data-engineering--m01-t01-data-engineering-overview--06"
+  ],
+  "events": 13
 }

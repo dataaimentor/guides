@@ -1,8 +1,66 @@
 {
   "agent": "scriptwriter",
-  "runs": 207,
-  "failures": 141,
+  "runs": 209,
+  "failures": 142,
   "recent": [
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "failed",
+      "started": "2026-12-12T21:44:59Z",
+      "finished": "2026-12-12T21:55:09Z",
+      "seconds": 609.65,
+      "run_id": "49029973272",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (403b6fd3-8269-4c3a-8763-c83cae896603)\",\"code\":4006}],\"success\":false,\"result\":{},\"messa",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "5d63f26031b8",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "6ff3721295ea"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:44:54Z",
+      "finished": "2026-12-12T21:45:48Z",
+      "seconds": 54.8,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "editor: 2 fixes applied: 4.1 On-screen text exceeds 6 words: 'Client adds optional risk_score to event payload'. 4.2 On-screen text includes code lines in scene 2, violating the short label rule.",
+        "[Incident file / replace] 6 scenes, 128 words: scenario > code > terminal > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "4dbe998246af",
+          "9e7fb57b9adf",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 2
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 4
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -269,90 +327,32 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-10T15:36:41Z",
-      "finished": "2026-12-10T15:37:05Z",
-      "seconds": 24.26,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "[Build it / replace] 7 scenes, 87 words: flow > replace > code > terminal > replace > compare > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Build it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-10T06:55:56Z",
-      "finished": "2026-12-10T06:56:17Z",
-      "seconds": 20.98,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "[Build it / replace] 6 scenes, 96 words: flow > code > terminal > replace > replace > recap"
-      ],
-      "decisions": {
-        "format": {
-          "format": "Build it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Handling Schema Evolution",
-    "status": "ok",
-    "started": "2026-12-12T15:07:37Z",
-    "finished": "2026-12-12T15:20:44Z",
-    "seconds": 787.86,
-    "run_id": "48988413696",
-    "error": null,
-    "log": [
-      "editor: 1 fixes applied: 4. On-screen text exceeds 6 words in several scenes: scenario screen lines 3-5, terminal screen line 6, replace screen line 5. Need to shorten to ≤6 words.",
-      "[incident file / numbered migration steps] 8 scenes, 138 words: scenario > compare > code > terminal > replace > flow > quiz > recap"
-    ],
+    "subject": "Orchestration & Scheduling",
+    "status": "failed",
+    "started": "2026-12-12T21:44:59Z",
+    "finished": "2026-12-12T21:55:09Z",
+    "seconds": 609.65,
+    "run_id": "49029973272",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (403b6fd3-8269-4c3a-8763-c83cae896603)\",\"code\":4006}],\"success\":false,\"result\":{},\"messa",
+    "log": [],
     "decisions": {
       "recalled": [
-        "9e7fb57b9adf",
-        "2396d0eaae7b",
-        "bbfbeec57ff9",
+        "5d63f26031b8",
         "abac9b44cf45",
-        "c0057ac6a94d"
+        "c0057ac6a94d",
+        "3fedf8c3fe1d",
+        "6ff3721295ea"
       ],
-      "research_facts": 4,
-      "critique": {
-        "critique": "on",
-        "critique_points": 1
-      },
-      "format": {
-        "format": "incident file",
-        "device": "numbered migration steps"
-      }
+      "research_facts": 4
     },
-    "models": [
-      "groq:openai/gpt-oss-20b",
-      "nvidia:minimaxai/minimax-m3.1-flash"
-    ],
-    "model_failures": 13
+    "models": [],
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

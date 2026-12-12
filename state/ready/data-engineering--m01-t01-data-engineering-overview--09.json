@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--09",
+  "title": "Handling Schema Evolution",
+  "domain": "data-engineering",
+  "run_id": "49029973272",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--09",
+  "sha256": "3579a02cdc1351e0c57cb815e1a5898f02d6dc3b2cb779550e6c2e06b7ba1c69",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 9",
+  "hook": {
+    "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
+    "pattern": "myth",
+    "score": 7.0,
+    "why": "Debunks a frequent misconception.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "myth",
+      "cover_arm": "warning",
+      "trials": 1
+    },
+    "cover_style": "warning",
+    "cover_title": "Myth: you must version tables after change"
+  },
+  "caption_preview": "Myth: you must version tables after change\n\nYour client adds a field. Your pipeline breaks.\n\nStop using rigid schemas. Use nullable fields in Spark to handle mi",
+  "created": "2026-12-12T21:51:02Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "replace",
+    "sources": 0,
+    "template": "window",
+    "critique": "on",
+    "critique_points": 2
+  }
+}

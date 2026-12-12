@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 46,
+  "runs": 47,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:45:49Z",
+      "finished": "2026-12-12T21:46:09Z",
+      "seconds": 20.37,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: you must ==version== tables after change—contract docs are enough. | cover warning: Myth: you must ==version== tables after change (score 7.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "myth",
+          "cover_arm": "warning",
+          "trials": 1
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Myth: you must ==version== tables after change",
+          "sticker": "Docs are enough",
+          "stamp": "MYTH"
+        },
+        "hook": {
+          "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
+          "pattern": "myth",
+          "score": 7.0,
+          "adjusted": 3.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Orchestration & Scheduling",
       "status": "ok",
@@ -397,74 +442,45 @@
         "nvidia:minimaxai/minimax-m3.1-flash"
       ],
       "model_failures": 4
-    },
-    {
-      "subject": "S3 eventual consistency causing duplicate processing",
-      "status": "ok",
-      "started": "2026-12-09T21:51:11Z",
-      "finished": "2026-12-09T21:51:18Z",
-      "seconds": 6.46,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "picked [story] A single retry of the ingestion job doubled our revenue dashboard numbers overnight. | cover warning: A retry ==doubled== our revenue dashboard (score 8.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "A retry ==doubled== our revenue dashboard",
-          "sticker": "One‑line incident"
-        },
-        "hook": {
-          "spoken": "A single retry of the ingestion job doubled our revenue dashboard numbers overnight.",
-          "pattern": "story",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Orchestration & Scheduling",
+    "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T15:26:55Z",
-    "finished": "2026-12-12T15:27:02Z",
-    "seconds": 7.28,
-    "run_id": "48988413696",
+    "started": "2026-12-12T21:45:49Z",
+    "finished": "2026-12-12T21:46:09Z",
+    "seconds": 20.37,
+    "run_id": "49029973272",
     "error": null,
     "log": [
-      "picked [contrarian] Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too. | cover question: Think Airflow is only for ==batch== jobs? (score 9.0, similarity 0.11)"
+      "picked [myth] Myth: you must ==version== tables after change—contract docs are enough. | cover warning: Myth: you must ==version== tables after change (score 7.0, similarity 0.04)"
     ],
     "decisions": {
       "recalled": [
+        "e2fbd328146b",
+        "5ddf29a02896",
         "bc4131a6cddc",
-        "317c87f92b63",
-        "499c88255512",
-        "88272056d648",
-        "59e38d040dca"
+        "798798cb66d6",
+        "499c88255512"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "contrarian",
-        "cover_arm": "question",
-        "theta": 0.179
+        "mode": "explore",
+        "arm": "myth",
+        "cover_arm": "warning",
+        "trials": 1
       },
       "cover": {
-        "style": "question",
-        "title": "Think Airflow is only for ==batch== jobs?",
-        "sticker": "Most teams miss this"
+        "style": "warning",
+        "title": "Myth: you must ==version== tables after change",
+        "sticker": "Docs are enough",
+        "stamp": "MYTH"
       },
       "hook": {
-        "spoken": "Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too.",
-        "pattern": "contrarian",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
+        "pattern": "myth",
+        "score": 7.0,
+        "adjusted": 3.0,
         "candidates": 4
       }
     },
@@ -476,5 +492,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

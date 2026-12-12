@@ -70,5 +70,11 @@
     "pattern": "contrarian",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--08"
+  },
+  {
+    "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
+    "pattern": "myth",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--09"
   }
 ]

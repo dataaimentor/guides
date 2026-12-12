@@ -1,8 +1,59 @@
 {
   "agent": "copyright_guard",
-  "runs": 8,
+  "runs": 10,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:43:42Z",
+      "finished": "2026-12-12T21:43:42Z",
+      "seconds": 0.02,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-12T21:43:40Z",
+      "finished": "2026-12-12T21:43:40Z",
+      "seconds": 0.04,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -210,10 +261,10 @@
   "last": {
     "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T14:57:53Z",
-    "finished": "2026-12-12T14:57:53Z",
-    "seconds": 0.0,
-    "run_id": "48988413696",
+    "started": "2026-12-12T21:43:42Z",
+    "finished": "2026-12-12T21:43:42Z",
+    "seconds": 0.02,
+    "run_id": "49029973272",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 3 sources"
@@ -235,5 +286,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

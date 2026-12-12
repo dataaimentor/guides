@@ -1,8 +1,94 @@
 {
   "agent": "art_director",
-  "runs": 66,
+  "runs": 67,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:46:09Z",
+      "finished": "2026-12-12T21:49:06Z",
+      "seconds": 176.7,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template window via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "a modern data‑engineering office at dusk, glass walls reveal rows of humming servers and a city skyline bathed in purple‑pink light",
+        "scene_plan": [
+          {
+            "art": "a sleek dark wall with a faint gradient, centered space for a large serif headline; a bright yellow numbered badge #01 hovers above, casting a soft shadow",
+            "mascot": "big"
+          },
+          {
+            "art": "a wide‑angle view of a data centre aisle, servers lined up, a translucent schematic of a schema diagram floating mid‑air, upper half empty for text",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a close‑up of a JSON schema file on a desk, the old version highlighted in red, a bold red X appears, then a green check replaces it",
+            "mascot": "corner"
+          },
+          {
+            "art": "a table with a Parquet schema illustration, red X over a deprecated field, green check over an added field, light spills onto the surface",
+            "mascot": "corner"
+          },
+          {
+            "art": "the same dark wall as cover, the badge #01 fades, space for a short tagline, subtle glow around the logo",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Schema evolution in motion",
+        "brief": "Use the sticker layout with a light mood, base hue 340 and a 120° accent offset in vivid yellow. Background is a subtle grid; transition is a smooth zoom between scenes. Caption style is reveal, motion punchy, logo in top‑right. Cover shows a bold numbered badge #01 over a large serif headline with one *italic accent* word, the badge slides in as the voice says “Schema evolution”. Scenario illustration places a data pipeline model; the pipeline glows when mentioned. Code scene displays a clean code block, the highlighted line expands on cue. Terminal shows a terminal window, cursor types in sync. Each replace scene features the red X over the old schema and a green check over the new one, both swapping with a swipe. Recap ends with the badge fading out and a call‑to‑action text.",
+        "design": {
+          "layout": "sticker",
+          "background": "grid",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h1",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f9f6eb",
+            "ink": "#25200e",
+            "accent": "#0a7f66"
+          },
+          "variety_changes": [
+            "transition: zoom -> fade",
+            "base_hue moved to 47 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 5,
+          "models": []
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Orchestration & Scheduling",
       "status": "failed",
@@ -785,102 +871,96 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-10T06:50:52Z",
-      "finished": "2026-12-10T06:52:15Z",
-      "seconds": 82.4,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (e6e86105-64c6-48c8-be7e-9967069c631c)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (28fa337e-27fe-4c2a-b7d4-801911003e20)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4c0c7538-2719-428b-978b-a6628c87eafe)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f8261be1-e685-467a-9b57-528d339dba4d)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (fec87cf5-d482-494d-9375-8d3efaa92eca)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a quiet night‑time data centre corridor illuminated by teal server lights and a distant city skyline",
-        "scene_plan": [
-          {
-            "art": "a dimly lit data centre hallway with rows of server racks, a soft glow from a central console, and a floating badge placeholder near the ceiling",
-            "mascot": "big"
-          },
-          {
-            "art": "an overhead view of a conveyor belt made of glowing data blocks moving toward a gear‑driven ops hub, with a subtle fog in the upper background",
-            "mascot": "corner"
-          },
-          {
-            "art": "a close‑up of a tangled cable labeled ‘raw data’, next to a clean, labeled pipe marked ‘processed stream’, the old cable crossed out with a red X",
-            "mascot": "corner"
-          },
-          {
-            "art": "a messy spreadsheet sheet floats left, a sleek database icon appears right, the spreadsheet fades as a checkmark pops over the database",
-            "mascot": "corner"
-          },
-          {
-            "art": "an old cron schedule chart slides out, a modern orchestrator dashboard slides in, the chart dims while a green pulse highlights the new UI",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a clean whiteboard surface with three hand‑drawn icons: a pipeline, a gear, and a cloud, the lower half reserved for the mascot",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data pipelines meet production ops",
-        "brief": "Use a dark background with green base hue (≈92) and a complementary accent at 180°. The thumbnail shows the badge in the top‑right corner, serif headline centered, one italic word highlighted. In each scene the first visual appears in the upper center: for flow a conveyor belt of data blocks slides in as the voice says \"pipeline\". When a replace line is spoken, the old element fades while the new element drops from the top and a red X crosses the old one. The badge number increments in the upper left for every replace scene. The terminal scene fades to a code window with typed commands. End with a recap slide that holds the badge and shows the whiteboard icons while the mascot looks up, inviting the next lesson.",
-        "design": {
-          "layout": "centered",
-          "background": "mesh",
-          "font_pair": "classic",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h0",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#210d0d",
-            "ink": "#f9f6f6",
-            "accent": "#4cf0f0"
-          },
-          "variety_changes": [
-            "base_hue moved to 0 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Orchestration & Scheduling",
-    "status": "failed",
-    "started": "2026-12-12T15:34:07Z",
-    "finished": "2026-12-12T15:34:09Z",
-    "seconds": 1.89,
-    "run_id": "48988413696",
-    "error": "BudgetExceeded: lesson data-engineering--m01-t01-data-engineering-overview--06 used 63669 of its 60000 model tokens; stopping it for this run",
-    "log": [],
-    "decisions": {},
-    "models": [],
+    "subject": "Handling Schema Evolution",
+    "status": "ok",
+    "started": "2026-12-12T21:46:09Z",
+    "finished": "2026-12-12T21:49:06Z",
+    "seconds": 176.7,
+    "run_id": "49029973272",
+    "error": null,
+    "log": [
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+      "cover plate: template window via Inkscape + pillow"
+    ],
+    "decisions": {
+      "world": "a modern data‑engineering office at dusk, glass walls reveal rows of humming servers and a city skyline bathed in purple‑pink light",
+      "scene_plan": [
+        {
+          "art": "a sleek dark wall with a faint gradient, centered space for a large serif headline; a bright yellow numbered badge #01 hovers above, casting a soft shadow",
+          "mascot": "big"
+        },
+        {
+          "art": "a wide‑angle view of a data centre aisle, servers lined up, a translucent schematic of a schema diagram floating mid‑air, upper half empty for text",
+          "mascot": "corner"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "a close‑up of a JSON schema file on a desk, the old version highlighted in red, a bold red X appears, then a green check replaces it",
+          "mascot": "corner"
+        },
+        {
+          "art": "a table with a Parquet schema illustration, red X over a deprecated field, green check over an added field, light spills onto the surface",
+          "mascot": "corner"
+        },
+        {
+          "art": "the same dark wall as cover, the badge #01 fades, space for a short tagline, subtle glow around the logo",
+          "mascot": "none"
+        }
+      ],
+      "concept": "Schema evolution in motion",
+      "brief": "Use the sticker layout with a light mood, base hue 340 and a 120° accent offset in vivid yellow. Background is a subtle grid; transition is a smooth zoom between scenes. Caption style is reveal, motion punchy, logo in top‑right. Cover shows a bold numbered badge #01 over a large serif headline with one *italic accent* word, the badge slides in as the voice says “Schema evolution”. Scenario illustration places a data pipeline model; the pipeline glows when mentioned. Code scene displays a clean code block, the highlighted line expands on cue. Terminal shows a terminal window, cursor types in sync. Each replace scene features the red X over the old schema and a green check over the new one, both swapping with a swipe. Recap ends with the badge fading out and a call‑to‑action text.",
+      "design": {
+        "layout": "sticker",
+        "background": "grid",
+        "font_pair": "archivo",
+        "transition": "fade",
+        "caption_style": "reveal",
+        "hue_family": "h1",
+        "mood": "light",
+        "motion": "punchy",
+        "palette": {
+          "bg": "#f9f6eb",
+          "ink": "#25200e",
+          "accent": "#0a7f66"
+        },
+        "variety_changes": [
+          "transition: zoom -> fade",
+          "base_hue moved to 47 (away from recent colours)"
+        ]
+      },
+      "illustrations": {
+        "made": 0,
+        "planned": 5,
+        "models": []
+      },
+      "design_plate": {
+        "template": "window",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
+        "raster": "pillow",
+        "illustration": false
+      }
+    },
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
     "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

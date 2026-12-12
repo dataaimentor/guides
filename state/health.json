@@ -1,27 +1,28 @@
 {
-  "checked": "2026-12-12T19:40:14Z",
+  "checked": "2026-12-12T21:55:24Z",
   "level": "amber",
   "problems": [
-    "last run failed for: art_director"
+    "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
-  "backlog": 64,
+  "ready": 3,
+  "runway_days": 1.5,
+  "backlog": 63,
   "course_progress": {
     "posted": 8,
     "planned_lessons": 74
   },
   "next_up": [
     "Monitoring & Alerting",
-    "Partitioning & Indexing Strategies"
+    "Partitioning & Indexing Strategies",
+    "Handling Schema Evolution"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-12T15:34:25Z"
+      "at": "2026-12-12T21:43:33Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +30,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-12T14:57:36Z"
+      "at": "2026-12-12T21:43:33Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,35 +38,35 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-12T14:57:53Z"
+      "at": "2026-12-12T21:43:42Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-12T14:57:53Z"
+      "at": "2026-12-12T21:43:42Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-12T15:20:44Z"
+      "status": "failed",
+      "at": "2026-12-12T21:55:09Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-12T15:27:02Z"
+      "at": "2026-12-12T21:46:09Z"
     },
     "art_director": {
-      "status": "failed",
-      "at": "2026-12-12T15:34:09Z"
+      "status": "ok",
+      "at": "2026-12-12T21:49:06Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-12T15:31:39Z"
+      "at": "2026-12-12T21:50:27Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-12T15:34:07Z"
+      "at": "2026-12-12T21:51:02Z"
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-11T20:31:29Z"
+      "at": "2026-12-12T20:24:45Z"
     },
     "flow_monitor": {
       "status": "ok",

@@ -132,5 +132,17 @@
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--08",
     "at": "2026-12-12T15:06:22Z",
     "template": "blueprint"
+  },
+  {
+    "layout": "sticker",
+    "background": "grid",
+    "font_pair": "archivo",
+    "transition": "fade",
+    "caption_style": "reveal",
+    "hue_family": "h1",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--09",
+    "at": "2026-12-12T21:51:02Z",
+    "template": "window"
   }
 ]

@@ -1,8 +1,107 @@
 {
   "agent": "video_qa",
-  "runs": 63,
+  "runs": 64,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:50:27Z",
+      "finished": "2026-12-12T21:51:02Z",
+      "seconds": 34.55,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Orchestration & Scheduling",
       "status": "ok",
@@ -1040,115 +1139,25 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:30:13Z",
-      "finished": "2026-12-09T22:31:14Z",
-      "seconds": 60.95,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: scene_sync: [{\"scene\": 2, \"drift\": -1.1}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Orchestration & Scheduling",
+    "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T15:31:39Z",
-    "finished": "2026-12-12T15:34:07Z",
-    "seconds": 147.28,
-    "run_id": "48988413696",
+    "started": "2026-12-12T21:50:27Z",
+    "finished": "2026-12-12T21:51:02Z",
+    "seconds": 34.55,
+    "run_id": "49029973272",
     "error": null,
     "log": [
-      "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
+      "APPROVED - 12/12 checks passed"
     ],
     "decisions": {
       "qa": {
-        "approved": false,
-        "passed": 11,
+        "approved": true,
+        "passed": 12,
         "total": 12,
-        "failed": [
-          "ocr_readability"
-        ],
+        "failed": [],
         "warnings": [],
         "checks": [
           {
@@ -1195,7 +1204,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": false,
+            "ok": true,
             "skipped": false,
             "advisory": false
           },
@@ -1224,18 +1233,15 @@
             "advisory": false
           }
         ]
-      },
-      "remembered": [
-        "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
-      ]
+      }
     },
     "models": [
-      "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      "google:gemma-4-31b-it"
     ],
-    "model_failures": 2
+    "model_failures": 1
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }

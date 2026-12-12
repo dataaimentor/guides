@@ -1,8 +1,38 @@
 {
   "agent": "video_producer",
-  "runs": 63,
+  "runs": 64,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Handling Schema Evolution",
+      "status": "ok",
+      "started": "2026-12-12T21:49:06Z",
+      "finished": "2026-12-12T21:50:27Z",
+      "seconds": 81.1,
+      "run_id": "49029973272",
+      "error": null,
+      "log": [
+        "rendered 68.46s, 1643 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 68.46,
+          "frames": 1643,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Orchestration & Scheduling",
       "status": "ok",
@@ -338,65 +368,32 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:28:26Z",
-      "finished": "2026-12-09T22:30:13Z",
-      "seconds": 107.43,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "rendered 65.99s, 1584 frames, voice af_heart, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 65.99,
-          "frames": 1584,
-          "voice": "af_heart",
-          "text_scale": [
-            0.92,
-            1,
-            0.96,
-            1,
-            1,
-            1,
-            0.92,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Orchestration & Scheduling",
+    "subject": "Handling Schema Evolution",
     "status": "ok",
-    "started": "2026-12-12T15:28:54Z",
-    "finished": "2026-12-12T15:31:39Z",
-    "seconds": 165.01,
-    "run_id": "48988413696",
+    "started": "2026-12-12T21:49:06Z",
+    "finished": "2026-12-12T21:50:27Z",
+    "seconds": 81.1,
+    "run_id": "49029973272",
     "error": null,
     "log": [
-      "rendered 74.56s, 1789 frames, voice am_michael, text scale 0.76-1.00"
+      "rendered 68.46s, 1643 frames, voice am_michael, text scale 0.96-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 74.56,
-        "frames": 1789,
+        "duration_sec": 68.46,
+        "frames": 1643,
         "voice": "am_michael",
         "text_scale": [
+          0.96,
           1,
           1,
           1,
           1,
           1,
-          1,
-          1,
-          0.76
+          1
         ]
       }
     },
@@ -406,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-12T15:34:25Z"
+  "updated": "2026-12-12T21:55:24Z"
 }
