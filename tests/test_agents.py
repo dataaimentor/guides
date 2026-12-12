@@ -90,6 +90,13 @@ class ContractTests(unittest.TestCase):
             with self.assertRaises(llm.LLMError):
                 llm.allowed("text")
 
+    def test_model_router_rejects_hosted_provider_even_for_open_weights(self):
+        cfg = {**store.config()}
+        cfg["models"] = {**cfg["models"], "text": [{"provider": "groq", "model": "qwen3:4b"}]}
+        with mock.patch.object(store, "config", return_value=cfg):
+            with self.assertRaises(llm.LLMError):
+                llm.allowed("text")
+
     def test_hosted_inference_providers_are_disabled(self):
         for provider in ("groq", "github", "openrouter", "cloudflare", "nvidia",
                          "mistral", "sambanova", "google", "zai", "ovh"):
