@@ -62,21 +62,11 @@ class DesignAgentTests(TempState):
 
 
 class ImageAndVoiceTests(TempState):
-    def test_flux_request_sends_no_seed_and_sdxl_returns_png(self):
-        sent = []
-
-        def fake_request(url, token, body, timeout=120):
-            sent.append((url, body))
-            if "flux" in url:
-                return json.dumps({"result": {"image": "aGVsbG8="}}).encode(), "application/json"
-            return b"\x89PNG" + b"0" * 6000, "image/png"
-
-        with mock.patch.dict("os.environ", {"CLOUDFLARE_ACCOUNT_ID": "a", "CLOUDFLARE_API_TOKEN": "t"}), \
-                mock.patch.object(imagegen, "_request", fake_request):
-            self.assertEqual(imagegen._cloudflare("@cf/black-forest-labs/flux-1-schnell", "p", 1), b"hello")
-            self.assertTrue(imagegen._cloudflare("@cf/bytedance/stable-diffusion-xl-lightning", "p", 1).startswith(b"\x89PNG"))
-        self.assertNotIn("seed", sent[0][1])
-        self.assertEqual(sent[1][1]["num_steps"], 8)
+    def test_hosted_image_generation_is_disabled(self):
+        out = self.tmp / "remote-art.png"
+        with mock.patch.dict("os.environ", {"AGENT_LLM": "real"}):
+            self.assertIsNone(imagegen.generate("an illustration", out))
+        self.assertFalse(out.exists())
 
     def test_kokoro_failure_falls_back_to_piper(self):
         out = self.tmp / "v.wav"
