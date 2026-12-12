@@ -1,0 +1,42 @@
+{
+  "query": "Handling Schema Evolution",
+  "fetched": "2026-12-12T14:57:48Z",
+  "results": [
+    {
+      "title": "Schema migration",
+      "url": "https://en.wikipedia.org/wiki/Schema_migration",
+      "publisher": "Wikipedia",
+      "date": "2026-05-21",
+      "licence": "CC BY-SA 4.0",
+      "text": "In software engineering, a schema migration refers to the management of version-controlled, incremental and sometimes reversible changes to relational database schemas. A schema migration is performed on a database whenever it is necessary to update or revert that database's schema to some newer or older version.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Attention schema theory",
+      "url": "https://en.wikipedia.org/wiki/Attention_schema_theory",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "The attention schema theory (AST) of consciousness is a neuroscientific and evolutionary theory of consciousness developed by neuroscientist Michael Graziano at Princeton University. It proposes that brains construct subjective awareness as a schematic model of the process of attention. The theory is a materialist theory of consciousness. It shares similarities with the illusionist ideas of philosophers like Daniel Dennett, Patricia Churchland, and Keith Frankish.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Fixation probability of rare nonmutator and evolution of mutation rates",
+      "url": "http://arxiv.org/abs/1501.03632v2",
+      "publisher": "arXiv",
+      "date": "2015-01-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Although mutations drive the evolutionary process, the rates at which the mutations occur are themselves subject to evolutionary forces. Our purpose here is to understand the role of selection and random genetic drift in the evolution of mutation rates, and we address this question in asexual populations at mutation-selection equilibrium neglecting selective sweeps. Using a multitype branching process, we calculate the fixation probability of a rare nonmutator in a large asexual population of mutators, and find that a nonmutator is more likely to fix when the deleterious mutation rate of the mutator population is high. Compensatory mutations in the mutator population are found to decrease th",
+      "source": "arxiv"
+    },
+    {
+      "title": "LLMATCH: A Unified Schema Matching Framework with Large Language Models",
+      "url": "http://arxiv.org/abs/2507.10897v1",
+      "publisher": "arXiv",
+      "date": "2025-07-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Schema matching is a foundational task in enterprise data integration, aiming to align disparate data sources. While traditional methods handle simple one-to-one table mappings, they often struggle with complex multi-table schema matching in real-world applications. We present LLMatch, a unified and modular schema matching framework. LLMatch decomposes schema matching into three distinct stages: schema preparation, table-candidate selection, and column-level alignment, enabling component-level evaluation and future-proof compatibility. It includes a novel two-stage optimization strategy: a Rollup module that consolidates semantically related columns into higher-order concepts, followed by a ",
+      "source": "arxiv"
+    }
+  ]
+}
