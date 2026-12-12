@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
+      OLLAMA_HOST: http://127.0.0.1:11434
       WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
@@ -30,6 +31,15 @@ jobs:
         with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - name: Start local Ollama and load open model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:11434/api/tags >/dev/null && break
+            sleep 2
+          done
+          ollama pull qwen3:4b
       - name: "Agent: Engagement Analyst"
         run: python -m agents.cli engage
       - name: "Agent: Flow Monitor (every approved reel must reach Instagram)"
