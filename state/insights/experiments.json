@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T20:24:45Z",
+  "updated": "2026-12-13T20:23:02Z",
   "metric": "3-second retention",
   "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
   "arms": {
