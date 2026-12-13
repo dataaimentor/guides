@@ -1,8 +1,92 @@
 {
   "agent": "research_agent",
-  "runs": 10,
+  "runs": 13,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts with Product Teams",
+      "status": "ok",
+      "started": "2026-12-13T14:58:44Z",
+      "finished": "2026-12-13T14:58:48Z",
+      "seconds": 3.93,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Data contracts link business and technology by specifying detailed schemas, quality rules, SLAs, and behavior.",
+          "YAML is a widely used format for expressing data contracts.",
+          "Data engineering builds systems that collect and make data usable for analysis and machine learning.",
+          "A data model organizes data elements and defines relationships between real-world entities."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T14:58:38Z",
+      "finished": "2026-12-13T14:58:44Z",
+      "seconds": 5.72,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Data warehouses serve as centralized repositories that integrate data from multiple sources for reporting and analysis.",
+          "Data engineering involves building data systems to collect, store, and prepare data for analysis and machine learning.",
+          "A database is a structured data set overseen by a DBMS, allowing users and applications to store and examine information.",
+          "Site reliability engineering focuses on automating operations to maintain high availability and performance of large software services."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-13T14:58:32Z",
+      "finished": "2026-12-13T14:58:38Z",
+      "seconds": 5.78,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Orchestration handles the automated setup, linking, rollout, and upkeep of IT systems and applications.",
+          "Non‑preemptive scheduling with release times, deadlines, and processing times is NP‑hard for any λ>1, even on two machines.",
+          "RISCBench provides a benchmark suite to measure orchestration efficiency in heterogeneous RISC‑V based accelerator systems.",
+          "Microsoft Fabric unifies data engineering, integration, warehousing, and analytics in a SaaS platform, supporting end‑to‑end pipeline orchestration."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -253,57 +337,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-11T21:41:37Z",
-      "finished": "2026-12-11T21:41:46Z",
-      "seconds": 8.57,
-      "run_id": "48881688252",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "Orchestration in system administration means automating the setup, coordination, deployment, and oversight of computers and software.",
-          "Non‑preemptive scheduling with release times, deadlines, and processing times is NP‑hard for any λ>1, even on two machines.",
-          "RISCBench provides a benchmark suite to measure orchestration efficiency in heterogeneous RISC‑V based accelerator systems.",
-          "Microsoft Fabric unifies data engineering, integration, warehousing, science, real‑time analytics, and BI in a single SaaS platform."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Handling Schema Evolution",
+    "subject": "Data Contracts with Product Teams",
     "status": "ok",
-    "started": "2026-12-12T21:43:40Z",
-    "finished": "2026-12-12T21:43:42Z",
-    "seconds": 2.03,
-    "run_id": "49029973272",
+    "started": "2026-12-13T14:58:44Z",
+    "finished": "2026-12-13T14:58:48Z",
+    "seconds": 3.93,
+    "run_id": "49124669227",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 8,
+        "found": 6,
         "approved": 6
       },
       "facts": [
-        "Schema migration means managing version‑controlled, incremental, sometimes reversible changes to relational database schemas.",
-        "Schema matching aligns different data sources; LLMatch splits the task into preparation, candidate selection, and column alignment stages.",
-        "Data engineering builds data systems to collect, store, and process data for analysis and machine‑learning use.",
-        "Schema migrations can be reversible, allowing rollback to previous schema versions."
+        "Data contracts link business and technology by specifying detailed schemas, quality rules, SLAs, and behavior.",
+        "YAML is a widely used format for expressing data contracts.",
+        "Data engineering builds systems that collect and make data usable for analysis and machine learning.",
+        "A data model organizes data elements and defines relationships between real-world entities."
       ]
     },
     "models": [
@@ -314,5 +370,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-12T21:55:24Z"
+  "updated": "2026-12-13T15:24:09Z"
 }

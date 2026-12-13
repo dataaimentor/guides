@@ -144,5 +144,41 @@
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--09",
     "at": "2026-12-12T21:51:02Z",
     "template": "window"
+  },
+  {
+    "layout": "serif",
+    "background": "mesh",
+    "font_pair": "editorial",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h9",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--06",
+    "at": "2026-12-13T15:07:35Z",
+    "template": "orbit"
+  },
+  {
+    "layout": "centered",
+    "background": "mesh",
+    "font_pair": "poster",
+    "transition": "cut",
+    "caption_style": "none",
+    "hue_family": "h3",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--10",
+    "at": "2026-12-13T15:23:47Z",
+    "template": "stripes"
+  },
+  {
+    "layout": "editorial",
+    "background": "mesh",
+    "font_pair": "grotesk",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h5",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--11",
+    "at": "2026-12-13T15:15:33Z",
+    "template": "orbit"
   }
 ]

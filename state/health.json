@@ -1,27 +1,27 @@
 {
-  "checked": "2026-12-13T14:58:18Z",
-  "level": "amber",
-  "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter"
-  ],
+  "checked": "2026-12-13T15:24:09Z",
+  "level": "green",
+  "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 63,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 60,
   "course_progress": {
     "posted": 10,
     "planned_lessons": 74
   },
   "next_up": [
-    "Handling Schema Evolution"
+    "Handling Schema Evolution",
+    "Orchestration & Scheduling",
+    "Data Contracts with Product Teams",
+    "Performance Tuning a Data Warehouse Query"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-12T21:55:24Z"
+      "at": "2026-12-13T15:19:56Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-12T21:43:33Z"
+      "at": "2026-12-13T14:58:32Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,31 +37,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-12T21:43:42Z"
+      "at": "2026-12-13T14:58:48Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-12T21:43:42Z"
+      "at": "2026-12-13T14:58:48Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-12T21:55:09Z"
+      "status": "ok",
+      "at": "2026-12-13T15:10:02Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-12T21:46:09Z"
+      "at": "2026-12-13T15:11:10Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-12T21:49:06Z"
+      "at": "2026-12-13T15:21:31Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-12T21:50:27Z"
+      "at": "2026-12-13T15:23:00Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-12T21:51:02Z"
+      "at": "2026-12-13T15:23:47Z"
     },
     "engagement_analyst": {
       "status": "ok",

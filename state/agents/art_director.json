@@ -1,8 +1,420 @@
 {
   "agent": "art_director",
-  "runs": 67,
+  "runs": 72,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T15:19:56Z",
+      "finished": "2026-12-13T15:21:31Z",
+      "seconds": 95.26,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "Warehouse query turbo boost | centered / poster / cut / mesh / vivid h3 | adjusted: transition: fade -> cut; base_hue moved to 105 (away from recent colours)",
+        "kept the existing illustrations; only the design changed",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dim data‑centre corridor at dusk, teal server lights humming, a large window framing a city skyline.",
+        "scene_plan": [
+          {
+            "art": "Rows of glowing teal racks line a dim aisle, soft light from a distant window casts a gentle gradient; space above is clear for headline text.",
+            "mascot": "big"
+          },
+          {
+            "art": "A frustrated engineer peers at a terminal displaying a slow‑running query, a large analog clock hovers above the screen ticking loudly; the scene feels tense yet focused.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A tangled mass of cables representing an inefficient query plan lies across a console, a bold red X hovers over it as a sleek, straight cable slides in to replace it.",
+            "mascot": "none"
+          },
+          {
+            "art": "An overloaded server rack emits heat waves, a red X marks it, and a cooler, organized rack with green indicator lights slides into view, suggesting optimization.",
+            "mascot": "none"
+          },
+          {
+            "art": "A cluttered whiteboard filled with overlapping SQL snippets is crossed out by a red X, then a single clean line of code appears highlighted in yellow, symbolizing simplification.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "The sunrise filters through the data‑centre window, casting warm light over calm racks; a small mascot peeks from the corner as summary text fades in.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Warehouse query turbo boost",
+        "brief": "Use a vivid palette centered on hue 38 with complementary accent at 150°, bright yellow highlights on key words. Layout is centered, poster font pair gives oversized uppercase titles. First frame (cover) shows the bold headline in large poster type with a numbered badge #01 in the top right, a red X graphic ready to appear, and a subtle teal data‑centre backdrop; the mascot stands big bottom‑left. Each scene introduces one element exactly as the voice mentions: scenario shows a slow query clock, replace scenes swap a red‑X’ed old item for a clean new one with slide‑in motion, terminal displays real command lines, recap ends with a call‑to‑follow. Motion is medium, transitions fade, captions reveal 2‑4 words, logo sits top‑left.",
+        "design": {
+          "layout": "centered",
+          "background": "mesh",
+          "font_pair": "poster",
+          "transition": "cut",
+          "caption_style": "none",
+          "hue_family": "h3",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#276911",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "transition: fade -> cut",
+            "base_hue moved to 105 (away from recent colours)"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T15:15:51Z",
+      "finished": "2026-12-13T15:17:27Z",
+      "seconds": 95.92,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "Query Speed: From Slowness to Flash | centered / poster / zoom / mesh / vivid h3 | adjusted: base_hue moved to 105 (away from recent colours)",
+        "kept the existing illustrations; only the design changed",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A sleek data‑center hallway lit by blue server LEDs, with glass walls showing rows of racks.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the data‑center hallway, floor tiles reflecting soft light, a glowing monitor displaying a slow query icon, space above for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "Close‑up of a server rack with blinking LEDs, a red warning light on a panel, empty floor space for problem text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split panel showing a legacy SQL script on the left, a modern optimized version on the right, arrows ready to appear.",
+            "mascot": "none"
+          },
+          {
+            "art": "Two stacked cards, top card labeled “Index missing”, bottom card labeled “Index added”, a red X over the top card.",
+            "mascot": "none"
+          },
+          {
+            "art": "A gauge needle moving from red zone to green, a numeric latency label dropping from 12 s to 1.2 s.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Query Speed: From Slowness to Flash",
+        "brief": "Use a centered layout with poster font, vivid palette anchored at hue 38. Background mesh, zoom transition, reveal caption style, medium motion, logo top‑right. Cover shows large title in uppercase, a numbered badge #01 in the top‑right corner, and a subtle diagonal line decoration; the title appears as the voice says it. Scenario scene places the eye on the red warning light, then the problem text slides in from left. Each replace scene introduces the numbered badge (#02, #03, #04) at top‑right, then the new element (script, index card, gauge) slides in while the old element fades out. Terminal scene displays code window with highlighted line. Recap shows bold call‑to‑action and next lesson tag. End with calm fade out.",
+        "design": {
+          "layout": "centered",
+          "background": "mesh",
+          "font_pair": "poster",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h3",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#276911",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 105 (away from recent colours)"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T15:11:10Z",
+      "finished": "2026-12-13T15:13:20Z",
+      "seconds": 129.88,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "query speed unlocked | centered / poster / cut / mesh / vivid h3 | adjusted: transition: slide -> cut; base_hue moved to 105 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a calm night‑time data centre with teal server lights and a large window overlooking a city skyline",
+        "scene_plan": [
+          {
+            "art": "a sleek data warehouse rack glows, golden lines trace a query path across shelves, soft light spills on floor",
+            "mascot": "big"
+          },
+          {
+            "art": "a dim server hall, a monitor shows a long‑running query bar, red warning icons flicker, tangled cables snake around racks, cold blue glow from consoles",
+            "mascot": "corner"
+          },
+          {
+            "art": "a rusted pipe leaking data droplets, a cracked gauge reads high latency, a clean pipe beside it shines, indicating fast flow",
+            "mascot": "none"
+          },
+          {
+            "art": "a crowded inbox overflowing with query jobs, a single sorted stack appears orderly, highlighting efficient batching",
+            "mascot": "none"
+          },
+          {
+            "art": "a tangled knot of cables untangles into a straight conduit, symbols of indexes and partitions line the path, showing optimized structure",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a sunrise spills golden light across a quiet data center aisle, servers glow softly, a distant city skyline hints at future scalability, inviting next lesson",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "query speed unlocked",
+        "brief": "Use a vivid palette centered on hue 38 with a complementary 180° accent. The thumbnail shows a glowing warehouse rack with golden query lines; the presenter stands big in the bottom‑left. Each voice line triggers a single element: the scenario scene reveals a slow‑query monitor, then a red X appears as the replace device, followed by two more replace swaps showing a clean pipe and an ordered stack. The recurring numbered badge appears in the top‑right of each replace panel. Motion is punchy: elements slide in sync with the narration. The terminal scene stays on a clean background with code only. End with a sunrise over the data centre, presenter small bottom‑right, inviting the next lesson.",
+        "design": {
+          "layout": "centered",
+          "background": "mesh",
+          "font_pair": "poster",
+          "transition": "cut",
+          "caption_style": "reveal",
+          "hue_family": "h3",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#276911",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "transition: slide -> cut",
+            "base_hue moved to 105 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Data Contracts with Product Teams",
+      "status": "ok",
+      "started": "2026-12-13T15:10:37Z",
+      "finished": "2026-12-13T15:12:54Z",
+      "seconds": 137.08,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "Contract Clash in Data Pipelines | editorial / grotesk / push / mesh / dark h5",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dim data‑center hallway lit by teal server strips, cables hanging overhead, and a glass wall showing a city skyline at night.",
+        "scene_plan": [
+          {
+            "art": "A blurred teal‑lit server aisle with a soft glowing blob at the top center, space left for a bold headline and badge.",
+            "mascot": "big"
+          },
+          {
+            "art": "A schematic of a data pipeline with pipes, a red alert icon flashing near a broken contract diagram, and a subtle city glow behind.",
+            "mascot": "corner"
+          },
+          {
+            "art": "An old JSON schema card slides out left, a red X stamps it, and a new schema card slides in from right; badge #03 floats near the new card.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Second contract swap: legacy CSV table slides left, red X appears, modern Parquet schema slides in; badge #04 appears beside it.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Two side‑by‑side panels on a dark surface; left shows a chaotic data dump, right shows a clean contract view, arrow animates between them.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A clean whiteboard surface with a single checkmark and a short recap sentence; logo slides in top‑right.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Contract Clash in Data Pipelines",
+        "brief": "Use a dark canvas with teal accents (base hue 158) and editorial left‑aligned layout. Cover: large serif headline centered, one *italic* word, numbered badge #01 top left, soft blob drifting behind; headline fades, badge slides, blob drifts. Scenario: title slides in left, illustration of a data pipeline with a red alert icon; when voice says \"contract\" an arrow draws to a broken contract icon, badge #02 appears bottom left. Replace 1: old schema card slides left, red X stamps, new schema card slides in from right, badge #03 pops. Replace 2: repeat with badge #04. Code: code block fades, highlight bar slides on spoken line. Terminal: terminal window slides up, command types char by char. Compare: left panel (before) fades in, right panel (after) fades in, arrow draws between them, badge #05 appears. Recap: final line slides up, follow call appears, logo slides into top‑right corner.",
+        "design": {
+          "layout": "editorial",
+          "background": "mesh",
+          "font_pair": "grotesk",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h5",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d211a",
+            "ink": "#f6f9f8",
+            "accent": "#f476a4"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--11/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-13T15:01:38Z",
+      "finished": "2026-12-13T15:03:59Z",
+      "seconds": 140.84,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "Orchestrating Data Pipelines Seamlessly | serif / editorial / push / mesh / light h9",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern data engineering lab with glass walls, glowing server racks, and a large whiteboard filled with flow diagrams",
+        "scene_plan": [
+          {
+            "art": "a sleek open workspace with a glass table, soft lavender lighting, and a faint data flow illustration on the wall, leaving space above for headline",
+            "mascot": "big"
+          },
+          {
+            "art": "a side view of a server rack aisle, cables forming a gentle curve, a glowing node highlighted at mid‑height, upper half clear for diagram overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a close‑up of a dated ETL box with dusty panels, contrasted by a sleek new container beside it, background muted to keep focus",
+            "mascot": "corner"
+          },
+          {
+            "art": "an old cron schedule chart torn, next to a modern orchestrator dashboard with colored timelines, lighting dim",
+            "mascot": "none"
+          },
+          {
+            "art": "a legacy server rack with blinking amber lights, replaced by a cloud icon hovering above, background soft gradient",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a wide view of the lab with all screens dimmed, a faint overlay of the #03 badge floating, space for closing headline",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Orchestrating Data Pipelines Seamlessly",
+        "brief": "Apply a light pastel palette centered on hue 278 with a mesh background. The cover shows a centered serif headline, a #01 badge in the top‑right, and a blob behind; the badge slides in as the voice says “#01”. In the flow scene a thin vertical line grows into a node diagram; the spoken step makes the matching node pulse. The code scene places a mono code block on a surface; the highlighted line fades in on cue. Each replace scene shows an old rectangle crossed by a red X, then a new rectangle slides up while the badge moves down the side. The terminal scene presents a terminal window with commands typing as spoken. The recap returns the headline and fades out the #03 badge, prompting the next lesson.",
+        "design": {
+          "layout": "serif",
+          "background": "mesh",
+          "font_pair": "editorial",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f4ebf9",
+            "ink": "#1d0e25",
+            "accent": "#637109"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--06/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -463,445 +875,42 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:13:54Z",
-      "finished": "2026-12-12T10:16:13Z",
-      "seconds": 139.34,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "Alert lights flicker over pipelines | poster / geometric / slide / mesh / vivid h7 | adjusted: base_hue moved to 215 (away from recent colours)",
-        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A dim data‑center hallway lit by amber monitoring LEDs and a faint city glow through a frosted glass wall.",
-        "scene_plan": [
-          {
-            "art": "A wide view of the data‑center hallway, amber LED strips line the ceiling, a large red alert siren hangs above a steel conduit, space left above for bold title.",
-            "mascot": "big"
-          },
-          {
-            "art": "A close‑up of a server rack with blinking warning lights, a cracked screen shows a spike in latency, the lower corner holds the presenter’s hoodie peeking.",
-            "mascot": "corner"
-          },
-          {
-            "art": "An old orange alert lamp on a control panel is crossed out by a red X, beside it a new green lamp glows, the panel surface is matte.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A dashboard screen shows a faded red alert bar fading to a bright teal status bar, the transition arrow points right, the background remains the mesh.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A calm view of the hallway with both green alert lamps lit, badge #02 floats near the top, the presenter’s silhouette leans against the wall.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Alert lights flicker over pipelines",
-        "brief": "Use poster layout with oversized uppercase type on a vivid teal‑green palette around hue 148. Background is a subtle mesh grid in dark slate. The first frame shows a bold numbered badge #01 in the top‑right, the hook title in large geometric font, and a red alert icon that pulses as the voice says “monitoring”. Each subsequent scene introduces one element at the moment it is spoken: a scenario illustration with a server rack, then a replace panel where an old alert lamp is crossed out and a new green light appears, then a clean terminal window with typed commands, followed by a second replace swap, then a code block highlighting the alert rule, and finally a recap with badge #02 and call‑to‑action. Motion is punchy slide transitions, captions reveal word by word, logo sits top‑right.",
-        "design": {
-          "layout": "poster",
-          "background": "mesh",
-          "font_pair": "geometric",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h7",
-          "mood": "vivid",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#1e5eb8",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "base_hue moved to 215 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 5,
-          "planned": 5,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--07/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-10T15:44:06Z",
-      "finished": "2026-12-10T15:44:55Z",
-      "seconds": 48.72,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (6090a8c6-8db8-4e84-91c8-1f66027285be)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (87f6e9c2-b29b-49de-a52e-717c727738df)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f2137b4c-b908-430b-850e-5a78ceca042f)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (3dda37d8-f628-428f-986d-e120f8c52544)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (89c1b827-ada5-469f-92f5-5babe76ff817)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A quiet data‑center hallway at night, blue‑tinted server racks line the walls, soft ambient glow from status LEDs, a faint city skyline through a frosted window.",
-        "scene_plan": [
-          {
-            "art": "A dim hallway with rows of glowing server racks, a subtle gradient wall, space in upper half for bold title badge, light dust particles floating.",
-            "mascot": "big"
-          },
-          {
-            "art": "A layered diagram of three transparent plates labeled Raw, Refined, Curated, stacked over a minimalist console, light beams pass through each layer, upper half clear for flow arrows.",
-            "mascot": "corner"
-          },
-          {
-            "art": "An old data bucket spilling unordered files, contrasted with a sleek container labeled Refined, a red X hovers over the bucket, arrows point to the new container.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A tangled spreadsheet maze fades, replaced by a tidy relational diagram, green checkmark appears over the new schema, background shows calm server glow.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A raw log file scrolls, then transforms into a curated dashboard widget, orange highlight outlines the widget, subtle motion of data points aligning.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Four floating cards hover at different depths, each showing an icon: cylinder, table, graph, lock, arranged left to right, soft shadows give hierarchy.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "From raw dumps to curated insights",
-        "brief": "Use a dark palette centered on hue 257 with muted blues and a contrasting accent at 180 degrees. The cover shows a bold title badge in the upper half, a numbered badge #01, and the presenter big in bottom-left; the badge slides in as the voice names the lesson. In the flow scene the eye first sees three transparent layers stacked; arrows glide upward when “Raw → Refined → Curated” is spoken, and the recurring layered flow icon pulses in the corner. Each replace scene introduces an old element, then a red X, then a new element that slides in, with the layered flow badge appearing. Points displays floating cards that pop up as each label is spoken. The recap ends with a large badge and subtle zoom out, presenter corner reacting. Transitions are smooth zooms, captions reveal word‑by‑word, motion stays calm.",
-        "design": {
-          "layout": "terminal",
-          "background": "blobs",
-          "font_pair": "syne",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h3",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#14210d",
-            "ink": "#f7f9f6",
-            "accent": "#cc84f5"
-          },
-          "variety_changes": [
-            "base_hue moved to 98 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-10T15:38:34Z",
-      "finished": "2026-12-10T15:39:36Z",
-      "seconds": 61.44,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (df1bbeef-aa2d-4432-b7e5-f9c6a84306b1)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (f0497b88-7c6a-446d-948e-de0844a510dd)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (2b406637-af77-4b23-be48-295c4896b7ee)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (de617874-e4f4-4586-9bc2-661b04f99f99)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (814a1a07-d6f5-47a5-b5bc-1365693b7e16)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a bright modern data hub with glass walls, rows of servers glowing teal, and a large whiteboard covered in sketches",
-        "scene_plan": [
-          {
-            "art": "a sleek open-plan office at sunrise, glass desk with a laptop, faint city skyline beyond, soft light spilling onto a blank wall for title",
-            "mascot": "big"
-          },
-          {
-            "art": "a high-angle view of a whiteboard with hand-drawn pipeline boxes, arrows linking ingestion, storage, processing, and serving, top half empty for overlay",
-            "mascot": "corner"
-          },
-          {
-            "art": "a close-up of a cluttered notebook page showing outdated data flow sketches, red X over a legacy arrow, space left for badge swap",
-            "mascot": "none"
-          },
-          {
-            "art": "a desk lamp illuminates a sticky note with a messy list of tools, crossed‑out “batch jobs”, room for new badge indicating modern stack",
-            "mascot": "none"
-          },
-          {
-            "art": "a server rack view with dim LEDs, a highlighted rack unit labeled “legacy ETL”, space beside it for fresh badge showing streaming pipeline",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a clean terminal window on a dark background, cursor blinking, command line ready for typed “spark-submit”, badge appears next to command",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Blueprint of a Data Engineer",
-        "brief": "Use an editorial layout with poster‑style uppercase headlines on a light palette centered on hue 17 and a complementary accent at 180°. Background is subtle dots; transition cuts between scenes; captions appear lower, revealing 2‑4 words as spoken. The cover shows the title over a sunrise office silhouette; the voice triggers the title panel to slide in. In the flow scene the eye lands on the whiteboard pipeline, arrows animate as they are named. Each replace scene introduces a badge swap: a red X fades, a new badge pops at the side. The terminal scene displays a blinking cursor while code types. The recap holds the final badge series and a call‑to‑action. Motion stays calm, logo sits top‑left.",
-        "design": {
-          "layout": "editorial",
-          "background": "dots",
-          "font_pair": "poster",
-          "transition": "cut",
-          "caption_style": "lower",
-          "hue_family": "h2",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f4f9eb",
-            "ink": "#1c250e",
-            "accent": "#5910c6"
-          },
-          "variety_changes": [
-            "base_hue moved to 84 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-10T15:37:29Z",
-      "finished": "2026-12-10T15:38:51Z",
-      "seconds": 82.15,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (696318b9-9699-4ba2-a3d0-da52da3467d0)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c0cdaacb-ba77-4aad-bf92-66418d0c3fde)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (25935d16-1bc8-432b-b4a8-5b5bc5ab6ba8)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (c28236f7-3383-4881-99ad-8b6d6eab301a)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (fdf89191-7ae7-445b-a361-c31be326f14c)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "A minimalist abstract data lab with floating translucent green geometric shapes and soft ambient lighting.",
-        "scene_plan": [
-          {
-            "art": "Abstract glowing green geometric shards floating in dark space, suggesting raw data fragments, upper half clear for text.",
-            "mascot": "big"
-          },
-          {
-            "art": "Three distinct colored streams of light converging into a single central funnel shape, no text, clean geometry.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A crumpled paper icon being replaced by a sleek, flat digital chip, soft green glow, no text.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A messy tangle of wires untangling into a straight, clean green line, symbolic of process cleanup, no text.",
-            "mascot": "none"
-          },
-          {
-            "art": "Two parallel paths, one rough and gray, one smooth and bright green, meeting at a destination node, no labels.",
-            "mascot": "none"
-          },
-          {
-            "art": "A single green arrow pointing forward into a bright, open horizon, suggesting the next step in the journey.",
-            "mascot": "big"
-          }
-        ],
-        "concept": "Data flowing green into a split channel",
-        "brief": "Vivid green (hue 137) and deep charcoal. Editorial split layout with a solid green header band. Cover: massive 'INGESTION' with 'SOURCE' highlighted, mascot bottom-left. Flow scene: animated arrows connecting source icons to a central landing zone. Replace scenes: red X strikes 'Manual CSV', green check on 'Auto Pipeline' with a hard push transition. Code scene: clean monospace, cursor types 'COPY TO S3', background stays clean terminal. Terminal scene: real command 'aws s3 cp', progress bar fills green. Compare: naive 'Script' vs production 'Orchestrator', side-by-side cards. Recap: question 'What is next?' with a subtle pulse on the CTA.",
-        "design": {
-          "layout": "split",
-          "background": "diagonal",
-          "font_pair": "editorial",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#11692a",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "background: mesh -> diagonal"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-10T06:56:38Z",
-      "finished": "2026-12-10T06:57:29Z",
-      "seconds": 50.98,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (a104fc42-52b8-4a11-9bf5-9ffa38efd082)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (1e7b33c8-ac6a-4417-a90a-bdcf1de30a76)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (72249809-f1d5-4168-98d1-00fb866116ee)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (94f08852-55fa-444e-abe2-4cce4db0166a)\",\"code\"'",
-        "[art] cloudflare HTTP 400: b'{\"errors\":[{\"message\":\"AiError: Bad input: Error: Additional or unevaluated properties \\'/seed\\' at \\'/\\' not allowed (4af41f2f-114c-49c9-8bc3-1f4653ba1377)\",\"code\"'",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)"
-      ],
-      "decisions": {
-        "world": "a modern data‑engineering workspace with glass walls, humming servers, and a large whiteboard filled with pipeline sketches",
-        "scene_plan": [
-          {
-            "art": "a sleek open‑plan office at sunrise, glass desks, a glowing monitor displaying a pipeline diagram, soft light spilling onto a wooden table",
-            "mascot": "big"
-          },
-          {
-            "art": "a panoramic view of a data centre aisle, rows of server racks with pulsing blue LEDs, a transparent overlay of arrows tracing data movement between stages",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a cluttered desk with tangled cables and a crumpled notebook, contrasted by a tidy workstation with a clean laptop screen showing a tidy script",
-            "mascot": "corner"
-          },
-          {
-            "art": "a chaotic command line terminal filled with errors, next to a sleek terminal window highlighting the corrected command in green",
-            "mascot": "corner"
-          },
-          {
-            "art": "a calm evening rooftop with city lights, a laptop open showing a completed pipeline, the engineer raising a coffee mug in celebration",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Build a data pipeline",
-        "brief": "Use a light, cool palette anchored at hue 212 with a complementary accent at 180°, applied to soft‑blue cards floating over a subtle mesh background. The cover shows a bold numbered badge #01 in the top‑right, the title in large serif with one *italic accent* word, and a yellow highlighter underline; the badge slides in as the voice names the lesson. In the flow scene the eye lands on a flowing arrow graphic that animates on cue, then the diagram tiles appear. Code and terminal panels fade in with a calm motion as the narrator types. Each replace scene swaps an old‑style tile for a new clean one, using a red X that flips to a checkmark. End with a recap card that slides up, showing the next lesson tag and a subtle pulse on the logo.",
-        "design": {
-          "layout": "cards",
-          "background": "mesh",
-          "font_pair": "wide",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h11",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebef",
-            "ink": "#250e13",
-            "accent": "#097159"
-          },
-          "variety_changes": [
-            "base_hue moved to 346 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Handling Schema Evolution",
+    "subject": "Performance Tuning a Data Warehouse Query",
     "status": "ok",
-    "started": "2026-12-12T21:46:09Z",
-    "finished": "2026-12-12T21:49:06Z",
-    "seconds": 176.7,
-    "run_id": "49029973272",
+    "started": "2026-12-13T15:19:56Z",
+    "finished": "2026-12-13T15:21:31Z",
+    "seconds": 95.26,
+    "run_id": "49124669227",
     "error": null,
     "log": [
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-      "cover plate: template window via Inkscape + pillow"
+      "Warehouse query turbo boost | centered / poster / cut / mesh / vivid h3 | adjusted: transition: fade -> cut; base_hue moved to 105 (away from recent colours)",
+      "kept the existing illustrations; only the design changed",
+      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a modern data‑engineering office at dusk, glass walls reveal rows of humming servers and a city skyline bathed in purple‑pink light",
+      "world": "A dim data‑centre corridor at dusk, teal server lights humming, a large window framing a city skyline.",
       "scene_plan": [
         {
-          "art": "a sleek dark wall with a faint gradient, centered space for a large serif headline; a bright yellow numbered badge #01 hovers above, casting a soft shadow",
+          "art": "Rows of glowing teal racks line a dim aisle, soft light from a distant window casts a gentle gradient; space above is clear for headline text.",
           "mascot": "big"
         },
         {
-          "art": "a wide‑angle view of a data centre aisle, servers lined up, a translucent schematic of a schema diagram floating mid‑air, upper half empty for text",
+          "art": "A frustrated engineer peers at a terminal displaying a slow‑running query, a large analog clock hovers above the screen ticking loudly; the scene feels tense yet focused.",
           "mascot": "corner"
         },
         {
-          "art": null,
+          "art": "A tangled mass of cables representing an inefficient query plan lies across a console, a bold red X hovers over it as a sleek, straight cable slides in to replace it.",
+          "mascot": "none"
+        },
+        {
+          "art": "An overloaded server rack emits heat waves, a red X marks it, and a cooler, organized rack with green indicator lights slides into view, suggesting optimization.",
+          "mascot": "none"
+        },
+        {
+          "art": "A cluttered whiteboard filled with overlapping SQL snippets is crossed out by a red X, then a single clean line of code appears highlighted in yellow, symbolizing simplification.",
           "mascot": "none"
         },
         {
@@ -909,49 +918,36 @@
           "mascot": "none"
         },
         {
-          "art": "a close‑up of a JSON schema file on a desk, the old version highlighted in red, a bold red X appears, then a green check replaces it",
+          "art": "The sunrise filters through the data‑centre window, casting warm light over calm racks; a small mascot peeks from the corner as summary text fades in.",
           "mascot": "corner"
-        },
-        {
-          "art": "a table with a Parquet schema illustration, red X over a deprecated field, green check over an added field, light spills onto the surface",
-          "mascot": "corner"
-        },
-        {
-          "art": "the same dark wall as cover, the badge #01 fades, space for a short tagline, subtle glow around the logo",
-          "mascot": "none"
         }
       ],
-      "concept": "Schema evolution in motion",
-      "brief": "Use the sticker layout with a light mood, base hue 340 and a 120° accent offset in vivid yellow. Background is a subtle grid; transition is a smooth zoom between scenes. Caption style is reveal, motion punchy, logo in top‑right. Cover shows a bold numbered badge #01 over a large serif headline with one *italic accent* word, the badge slides in as the voice says “Schema evolution”. Scenario illustration places a data pipeline model; the pipeline glows when mentioned. Code scene displays a clean code block, the highlighted line expands on cue. Terminal shows a terminal window, cursor types in sync. Each replace scene features the red X over the old schema and a green check over the new one, both swapping with a swipe. Recap ends with the badge fading out and a call‑to‑action text.",
+      "concept": "Warehouse query turbo boost",
+      "brief": "Use a vivid palette centered on hue 38 with complementary accent at 150°, bright yellow highlights on key words. Layout is centered, poster font pair gives oversized uppercase titles. First frame (cover) shows the bold headline in large poster type with a numbered badge #01 in the top right, a red X graphic ready to appear, and a subtle teal data‑centre backdrop; the mascot stands big bottom‑left. Each scene introduces one element exactly as the voice mentions: scenario shows a slow query clock, replace scenes swap a red‑X’ed old item for a clean new one with slide‑in motion, terminal displays real command lines, recap ends with a call‑to‑follow. Motion is medium, transitions fade, captions reveal 2‑4 words, logo sits top‑left.",
       "design": {
-        "layout": "sticker",
-        "background": "grid",
-        "font_pair": "archivo",
-        "transition": "fade",
-        "caption_style": "reveal",
-        "hue_family": "h1",
-        "mood": "light",
-        "motion": "punchy",
+        "layout": "centered",
+        "background": "mesh",
+        "font_pair": "poster",
+        "transition": "cut",
+        "caption_style": "none",
+        "hue_family": "h3",
+        "mood": "vivid",
+        "motion": "medium",
         "palette": {
-          "bg": "#f9f6eb",
-          "ink": "#25200e",
-          "accent": "#0a7f66"
+          "bg": "#276911",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
         "variety_changes": [
-          "transition: zoom -> fade",
-          "base_hue moved to 47 (away from recent colours)"
+          "transition: fade -> cut",
+          "base_hue moved to 105 (away from recent colours)"
         ]
       },
-      "illustrations": {
-        "made": 0,
-        "planned": 5,
-        "models": []
-      },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--10/design/cover_plate.png",
         "raster": "pillow",
-        "illustration": false
+        "illustration": true
       }
     },
     "models": [
@@ -962,5 +958,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-12T21:55:24Z"
+  "updated": "2026-12-13T15:24:09Z"
 }

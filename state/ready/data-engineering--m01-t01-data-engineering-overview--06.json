@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--06",
+  "title": "Orchestration & Scheduling",
+  "domain": "data-engineering",
+  "run_id": "49124669227",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--06",
+  "sha256": "496bac0e1212e213dcba14c8e55c13e1f2fbd281d38ef9396c9afc6b48b56493",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 6",
+  "hook": {
+    "spoken": "How does Airflow know which task to run next when a dependency fails?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Direct question about core scheduler logic sparks curiosity.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "question",
+      "cover_arm": "question",
+      "theta": 0.1978
+    },
+    "cover_style": "question",
+    "cover_title": "Which task runs next after a failure?"
+  },
+  "caption_preview": "Which task runs next after a failure?\n\nPipelines break when they are silent. \n\nAirflow DAGs make dependencies explicit. Idempotent tasks allow safe retries. Dyn",
+  "created": "2026-12-13T15:07:35Z",
+  "meta": {
+    "format": "Build it",
+    "device": "Numbered badge (#01, #02, #03)",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "off"
+  }
+}

@@ -1,8 +1,85 @@
 {
   "agent": "copyright_guard",
-  "runs": 10,
+  "runs": 13,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts with Product Teams",
+      "status": "ok",
+      "started": "2026-12-13T14:58:48Z",
+      "finished": "2026-12-13T14:58:48Z",
+      "seconds": 0.01,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T14:58:44Z",
+      "finished": "2026-12-13T14:58:44Z",
+      "seconds": 0.01,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-13T14:58:38Z",
+      "finished": "2026-12-13T14:58:38Z",
+      "seconds": 0.01,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -230,41 +307,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-11T21:41:46Z",
-      "finished": "2026-12-11T21:41:46Z",
-      "seconds": 0.0,
-      "run_id": "48881688252",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Handling Schema Evolution",
+    "subject": "Data Contracts with Product Teams",
     "status": "ok",
-    "started": "2026-12-12T21:43:42Z",
-    "finished": "2026-12-12T21:43:42Z",
-    "seconds": 0.02,
-    "run_id": "49029973272",
+    "started": "2026-12-13T14:58:48Z",
+    "finished": "2026-12-13T14:58:48Z",
+    "seconds": 0.01,
+    "run_id": "49124669227",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 3 sources"
@@ -275,7 +326,7 @@
         "of": 4,
         "sources": [
           "Wikipedia (open)",
-          "arXiv (open)",
+          "Wikipedia (open)",
           "Wikipedia (open)"
         ]
       }
@@ -286,5 +337,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-12T21:55:24Z"
+  "updated": "2026-12-13T15:24:09Z"
 }

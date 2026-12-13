@@ -76,5 +76,23 @@
     "pattern": "myth",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--09"
+  },
+  {
+    "spoken": "How does Airflow know which task to run next when a dependency fails?",
+    "pattern": "question",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--06"
+  },
+  {
+    "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
+    "pattern": "question",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--10"
+  },
+  {
+    "spoken": "What if you could catch a breaking schema change before the pipeline runs?",
+    "pattern": "question",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--11"
   }
 ]

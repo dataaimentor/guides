@@ -1,8 +1,140 @@
 {
   "agent": "hook_specialist",
-  "runs": 47,
+  "runs": 50,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Performance Tuning a Data Warehouse Query",
+      "status": "ok",
+      "started": "2026-12-13T15:11:06Z",
+      "finished": "2026-12-13T15:11:10Z",
+      "seconds": 3.81,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "picked [question] Is your warehouse re-computing the same aggregation every single hour? | cover question: Re-computing ==aggregations==? (score 8.0, similarity 0.06)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "question",
+          "cover_arm": "question",
+          "trials": 1
+        },
+        "cover": {
+          "style": "question",
+          "title": "Re-computing ==aggregations==?",
+          "sticker": "Check your history"
+        },
+        "hook": {
+          "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Data Contracts with Product Teams",
+      "status": "ok",
+      "started": "2026-12-13T15:10:02Z",
+      "finished": "2026-12-13T15:10:37Z",
+      "seconds": 34.86,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "picked [question] What if you could catch a breaking schema change before the pipeline runs? | cover question: Can you validate schema in CI? (score 9.0, similarity 0.19)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "question",
+          "cover_arm": "question",
+          "theta": 0.1527
+        },
+        "cover": {
+          "style": "question",
+          "title": "Can you validate schema in CI?",
+          "sticker": "Catch errors early"
+        },
+        "hook": {
+          "spoken": "What if you could catch a breaking schema change before the pipeline runs?",
+          "pattern": "question",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Orchestration & Scheduling",
+      "status": "ok",
+      "started": "2026-12-13T15:01:30Z",
+      "finished": "2026-12-13T15:01:38Z",
+      "seconds": 7.82,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "picked [question] How does Airflow know which task to run next when a dependency fails? | cover question: Which task runs *next* after a failure? (score 8.0, similarity 0.10)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "question",
+          "cover_arm": "question",
+          "theta": 0.1978
+        },
+        "cover": {
+          "style": "question",
+          "title": "Which task runs *next* after a failure?",
+          "sticker": "Dependency logic"
+        },
+        "hook": {
+          "spoken": "How does Airflow know which task to run next when a dependency fails?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Handling Schema Evolution",
       "status": "ok",
@@ -347,113 +479,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Bridging Data Science and Operations",
-      "status": "ok",
-      "started": "2026-12-10T06:50:22Z",
-      "finished": "2026-12-10T06:50:52Z",
-      "seconds": 30.01,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Storing raw CSVs in S3 caused a nightly data loss that delayed releases by four hours. | cover warning: Raw CSV dumps ==crash== pipelines (score 8.0, similarity 0.08)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "warning",
-          "title": "Raw CSV dumps ==crash== pipelines",
-          "sticker": "2‑hour outage",
-          "stamp": "Risk"
-        },
-        "hook": {
-          "spoken": "Storing raw CSVs in S3 caused a nightly data loss that delayed releases by four hours.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Sub‑second dashboard latency requirement",
-      "status": "ok",
-      "started": "2026-12-09T22:29:44Z",
-      "finished": "2026-12-09T22:29:50Z",
-      "seconds": 6.2,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "picked [story] We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred. | cover versus: Row store vs ==Columnar== (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Row store vs ==Columnar==",
-          "sticker": "5s → 200ms",
-          "a": "Row Store",
-          "b": "Columnar"
-        },
-        "hook": {
-          "spoken": "We moved the heavy aggregation to a columnar store and latency dropped from five seconds to under two hundred.",
-          "pattern": "story",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Dimensional model in Snowflake vs DynamoDB",
-      "status": "ok",
-      "started": "2026-12-09T22:03:59Z",
-      "finished": "2026-12-09T22:11:09Z",
-      "seconds": 429.56,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "picked [before_after] Before: fragile joins across three tables. After: a star schema built for those joins. | cover versus: Flat rows or ==star schema==? (score 9.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Flat rows or ==star schema==?",
-          "sticker": "Two modelling approaches",
-          "a": "Before",
-          "b": "After"
-        },
-        "hook": {
-          "spoken": "Before: fragile joins across three tables. After: a star schema built for those joins.",
-          "pattern": "before_after",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 8
-        }
-      },
-      "models": [
-        "nvidia:minimaxai/minimax-m3.1-flash"
-      ],
-      "model_failures": 4
     }
   ],
   "last": {
-    "subject": "Handling Schema Evolution",
+    "subject": "Performance Tuning a Data Warehouse Query",
     "status": "ok",
-    "started": "2026-12-12T21:45:49Z",
-    "finished": "2026-12-12T21:46:09Z",
-    "seconds": 20.37,
-    "run_id": "49029973272",
+    "started": "2026-12-13T15:11:06Z",
+    "finished": "2026-12-13T15:11:10Z",
+    "seconds": 3.81,
+    "run_id": "49124669227",
     "error": null,
     "log": [
-      "picked [myth] Myth: you must ==version== tables after change—contract docs are enough. | cover warning: Myth: you must ==version== tables after change (score 7.0, similarity 0.04)"
+      "picked [question] Is your warehouse re-computing the same aggregation every single hour? | cover question: Re-computing ==aggregations==? (score 8.0, similarity 0.06)"
     ],
     "decisions": {
       "recalled": [
@@ -466,31 +503,30 @@
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "explore",
-        "arm": "myth",
-        "cover_arm": "warning",
+        "arm": "question",
+        "cover_arm": "question",
         "trials": 1
       },
       "cover": {
-        "style": "warning",
-        "title": "Myth: you must ==version== tables after change",
-        "sticker": "Docs are enough",
-        "stamp": "MYTH"
+        "style": "question",
+        "title": "Re-computing ==aggregations==?",
+        "sticker": "Check your history"
       },
       "hook": {
-        "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
-        "pattern": "myth",
-        "score": 7.0,
-        "adjusted": 3.0,
+        "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
+        "pattern": "question",
+        "score": 8.0,
+        "adjusted": 8.0,
         "candidates": 4
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-12T21:55:24Z"
+  "updated": "2026-12-13T15:24:09Z"
 }

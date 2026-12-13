@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 45,
+  "runs": 46,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-13T14:58:32Z",
+      "finished": "2026-12-13T14:58:32Z",
+      "seconds": 0.03,
+      "run_id": "49124669227",
+      "error": null,
+      "log": [
+        "Data Engineering: 63 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 63,
+        "next_lessons": [
+          "Orchestration & Scheduling",
+          "Performance Tuning a Data Warehouse Query",
+          "Data Contracts with Product Teams",
+          "Implementing Data Quality Tests",
+          "Kafka Consumer in Python (Avro)"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-08T21:28:18Z",
-      "finished": "2026-12-08T21:28:18Z",
-      "seconds": 0.08,
-      "run_id": "48165449076",
-      "error": null,
-      "log": [
-        "Data Engineering: 19 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 19,
-        "next_lessons": [
-          "code_hint",
-          ":null",
-          "scenario",
-          ":null",
-          "Immutable storage for raw data"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-12T21:43:33Z",
-    "finished": "2026-12-12T21:43:33Z",
-    "seconds": 0.02,
-    "run_id": "49029973272",
+    "started": "2026-12-13T14:58:32Z",
+    "finished": "2026-12-13T14:58:32Z",
+    "seconds": 0.03,
+    "run_id": "49124669227",
     "error": null,
     "log": [
-      "Data Engineering: 64 lessons waiting (target 14)"
+      "Data Engineering: 63 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 64,
+      "backlog": 63,
       "next_lessons": [
         "Orchestration & Scheduling",
-        "Handling Schema Evolution",
         "Performance Tuning a Data Warehouse Query",
         "Data Contracts with Product Teams",
-        "Implementing Data Quality Tests"
+        "Implementing Data Quality Tests",
+        "Kafka Consumer in Python (Avro)"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-12T21:55:24Z"
+  "updated": "2026-12-13T15:24:09Z"
 }

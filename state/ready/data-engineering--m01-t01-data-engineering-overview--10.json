@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--10",
+  "title": "Performance Tuning a Data Warehouse Query",
+  "domain": "data-engineering",
+  "run_id": "49124669227",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--10",
+  "sha256": "6f019b256d5ba428dd828962f222cdfedba7951f94d684f1531a2ef91f48c160",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 10",
+  "hook": {
+    "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Targets a common, invisible performance leak (redundant computation) that triggers self-diagnosis.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "question",
+      "cover_arm": "question",
+      "trials": 1
+    },
+    "cover_style": "question",
+    "cover_title": "Re-computing aggregations?"
+  },
+  "caption_preview": "Re-computing aggregations?\n\nA nightly sales report was taking far longer than acceptable, hurting dashboard freshness.\n\nBy spotting the query in QUERY_HISTORY, ",
+  "created": "2026-12-13T15:23:47Z",
+  "meta": {
+    "format": "incident",
+    "device": "replace",
+    "sources": 2,
+    "template": "stripes",
+    "critique": "off"
+  }
+}

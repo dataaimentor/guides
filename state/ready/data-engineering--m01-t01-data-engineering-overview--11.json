@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--11",
+  "title": "Data Contracts with Product Teams",
+  "domain": "data-engineering",
+  "run_id": "49124669227",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--11",
+  "sha256": "89ae6ed35318b8548d9a55edd16affd6694f2364c4718131c5aff92f0d5186e5",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 11",
+  "hook": {
+    "spoken": "What if you could catch a breaking schema change before the pipeline runs?",
+    "pattern": "question",
+    "score": 9.0,
+    "why": "Provokes curiosity directly tied to the lesson.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "question",
+      "cover_arm": "question",
+      "theta": 0.1527
+    },
+    "cover_style": "question",
+    "cover_title": "Can you validate schema in CI?"
+  },
+  "caption_preview": "Can you validate schema in CI?\n\nA retail client needed a daily sales feed with strict latency and column definitions. Without a data contract, field mismatches ",
+  "created": "2026-12-13T15:15:33Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "replace",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "on",
+    "critique_points": 5
+  }
+}
