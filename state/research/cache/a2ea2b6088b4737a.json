@@ -1,0 +1,42 @@
+{
+  "query": "Data Contracts with Product Teams",
+  "fetched": "2026-12-13T14:58:45Z",
+  "results": [
+    {
+      "title": "Data contract",
+      "url": "https://en.wikipedia.org/wiki/Data_contract",
+      "publisher": "Wikipedia",
+      "date": "2025-12-25",
+      "licence": "CC BY-SA 4.0",
+      "text": "In data management, a data contract is an agreement between data producers and data consumers. It contains a detailed schema creating a link between business and technology. A data contract also describes advanced metadata, such as data quality rules, SLA, and behavior. Data contracts can take several forms, but YAML is very common.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Contract",
+      "url": "https://en.wikipedia.org/wiki/Contract",
+      "publisher": "Wikipedia",
+      "date": "2026-11-25",
+      "licence": "CC BY-SA 4.0",
+      "text": "A contract is an agreement that specifies certain legally enforceable rights and obligations pertaining to two or more parties. A contract typically involves consent to transfer of goods, services, money, or promise to transfer any of those at a future date. The activities and intentions of the parties entering into a contract may be referred to as contracting. In the event of a breach of contract, the injured party may seek judicial remedies such as damages or equitable remedies such as specific performance or rescission. A binding agreement between actors in international law is known as a treaty.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    }
+  ]
+}
