@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-13T08:27:10Z",
+  "checked": "2026-12-13T10:18:43Z",
   "level": "amber",
   "problems": [
     "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 63,
   "course_progress": {
-    "posted": 8,
+    "posted": 9,
     "planned_lessons": 74
   },
   "next_up": [
-    "Monitoring & Alerting",
     "Partitioning & Indexing Strategies",
     "Handling Schema Evolution"
   ],
@@ -74,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-12T14:56:59Z"
+      "at": "2026-12-13T10:18:43Z"
     }
   }
 }
