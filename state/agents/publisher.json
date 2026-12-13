@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 28,
+  "runs": 29,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-13T14:57:50Z",
+      "finished": "2026-12-13T14:57:56Z",
+      "seconds": 6.66,
+      "run_id": "49124621724",
+      "error": null,
+      "log": [
+        "released reel-2026-12-13-partitioning-indexing-strategies - Zapier posts it to Instagram; saved archive/reel-2026-12-13-partitioning-indexing-strategies.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-13-partitioning-indexing-strategies",
+          "title": "Partitioning & Indexing Strategies",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 8"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-13-partitioning-indexing-strategies",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -250,44 +276,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-09T15:30:24Z",
-      "finished": "2026-12-09T15:30:24Z",
-      "seconds": 0.01,
-      "run_id": "48337117518",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-13T10:18:37Z",
-    "finished": "2026-12-13T10:18:43Z",
-    "seconds": 5.93,
-    "run_id": "49097468022",
+    "started": "2026-12-13T14:57:50Z",
+    "finished": "2026-12-13T14:57:56Z",
+    "seconds": 6.66,
+    "run_id": "49124621724",
     "error": null,
     "log": [
-      "released reel-2026-12-13-monitoring-alerting - Zapier posts it to Instagram; saved archive/reel-2026-12-13-monitoring-alerting.mp4"
+      "released reel-2026-12-13-partitioning-indexing-strategies - Zapier posts it to Instagram; saved archive/reel-2026-12-13-partitioning-indexing-strategies.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-13-monitoring-alerting",
-        "title": "Monitoring & Alerting",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 7"
+        "tag": "reel-2026-12-13-partitioning-indexing-strategies",
+        "title": "Partitioning & Indexing Strategies",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 8"
       },
       "release_asset": {
-        "tag": "reel-2026-12-13-monitoring-alerting",
+        "tag": "reel-2026-12-13-partitioning-indexing-strategies",
         "verified": true,
         "attempt": 1
       }
@@ -298,5 +307,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-13T10:18:43Z"
+  "updated": "2026-12-13T14:57:56Z"
 }

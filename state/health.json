@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-13T13:51:56Z",
+  "checked": "2026-12-13T14:57:56Z",
   "level": "amber",
   "problems": [
+    "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 63,
   "course_progress": {
-    "posted": 9,
+    "posted": 10,
     "planned_lessons": 74
   },
   "next_up": [
-    "Partitioning & Indexing Strategies",
     "Handling Schema Evolution"
   ],
   "parked": [],
@@ -73,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-13T10:18:43Z"
+      "at": "2026-12-13T14:57:56Z"
     }
   }
 }
