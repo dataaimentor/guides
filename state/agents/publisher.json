@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 30,
+  "runs": 31,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-14T15:46:38Z",
+      "finished": "2026-12-14T15:46:47Z",
+      "seconds": 8.61,
+      "run_id": "49325992595",
+      "error": null,
+      "log": [
+        "released reel-2026-12-14-orchestration-scheduling - Zapier posts it to Instagram; saved archive/reel-2026-12-14-orchestration-scheduling.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-14-orchestration-scheduling",
+          "title": "Orchestration & Scheduling",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 6"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-14-orchestration-scheduling",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -268,44 +294,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-09T15:31:30Z",
-      "finished": "2026-12-09T15:31:30Z",
-      "seconds": 0.0,
-      "run_id": "48337117518",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-14T10:46:13Z",
-    "finished": "2026-12-14T10:46:18Z",
-    "seconds": 4.8,
-    "run_id": "49268387798",
+    "started": "2026-12-14T15:46:38Z",
+    "finished": "2026-12-14T15:46:47Z",
+    "seconds": 8.61,
+    "run_id": "49325992595",
     "error": null,
     "log": [
-      "released reel-2026-12-14-handling-schema-evolution - Zapier posts it to Instagram; saved archive/reel-2026-12-14-handling-schema-evolution.mp4"
+      "released reel-2026-12-14-orchestration-scheduling - Zapier posts it to Instagram; saved archive/reel-2026-12-14-orchestration-scheduling.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-14-handling-schema-evolution",
-        "title": "Handling Schema Evolution",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 9"
+        "tag": "reel-2026-12-14-orchestration-scheduling",
+        "title": "Orchestration & Scheduling",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 6"
       },
       "release_asset": {
-        "tag": "reel-2026-12-14-handling-schema-evolution",
+        "tag": "reel-2026-12-14-orchestration-scheduling",
         "verified": true,
         "attempt": 1
       }
@@ -316,5 +325,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-14T10:46:18Z"
+  "updated": "2026-12-14T15:46:47Z"
 }

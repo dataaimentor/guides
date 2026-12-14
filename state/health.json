@@ -1,18 +1,17 @@
 {
-  "checked": "2026-12-14T14:20:29Z",
+  "checked": "2026-12-14T15:46:47Z",
   "level": "green",
   "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 60,
   "course_progress": {
-    "posted": 11,
+    "posted": 12,
     "planned_lessons": 74
   },
   "next_up": [
-    "Orchestration & Scheduling",
     "Data Contracts with Product Teams",
     "Performance Tuning a Data Warehouse Query"
   ],
@@ -72,7 +71,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-14T10:46:18Z"
+      "at": "2026-12-14T15:46:47Z"
     }
   }
 }
