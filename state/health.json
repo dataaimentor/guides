@@ -1,7 +1,9 @@
 {
-  "checked": "2026-12-14T19:47:38Z",
-  "level": "green",
-  "problems": [],
+  "checked": "2026-12-14T22:06:15Z",
+  "level": "amber",
+  "problems": [
+    "last run failed for: scriptwriter"
+  ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
   "ready": 2,
@@ -19,7 +21,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-13T15:24:09Z"
+      "at": "2026-12-14T21:41:14Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -27,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-13T14:58:32Z"
+      "at": "2026-12-14T21:41:14Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -35,15 +37,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-13T14:58:48Z"
+      "at": "2026-12-14T21:41:24Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-13T14:58:48Z"
+      "at": "2026-12-14T21:41:21Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-13T15:10:02Z"
+      "status": "failed",
+      "at": "2026-12-14T22:05:51Z"
     },
     "hook_specialist": {
       "status": "ok",
@@ -63,7 +65,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-13T20:23:02Z"
+      "at": "2026-12-14T20:26:19Z"
     },
     "flow_monitor": {
       "status": "ok",

@@ -1,8 +1,55 @@
 {
   "agent": "flow_monitor",
-  "runs": 5,
+  "runs": 6,
   "failures": 0,
   "recent": [
+    {
+      "subject": "run 49399736441",
+      "status": "ok",
+      "started": "2026-12-14T22:06:15Z",
+      "finished": "2026-12-14T22:06:25Z",
+      "seconds": 10.73,
+      "run_id": "49399736441",
+      "error": null,
+      "log": [
+        "4 problems (2 high); 0/2 approved; issues: update #48 failed:scriptwriter, open none:approved, open provider:groq, update #51 provider:nvidia, close #54 failed:art_director, update #56 junk:no_illustrations"
+      ],
+      "decisions": {
+        "stats": {
+          "claimed": 2,
+          "approved": 0,
+          "tokens": 86435,
+          "tokens_per_approved": null,
+          "agents": {
+            "scriptwriter": 2,
+            "supervisor": 2,
+            "topic_scout": 1,
+            "research_agent": 2,
+            "copyright_guard": 1
+          },
+          "failed_runs": 2,
+          "qa_reels": 0,
+          "model_calls": 24,
+          "model_failures": 22
+        },
+        "problems": [
+          "failed:scriptwriter",
+          "none:approved",
+          "provider:groq",
+          "provider:nvidia"
+        ],
+        "issues": [
+          "update #48 failed:scriptwriter",
+          "open none:approved",
+          "open provider:groq",
+          "update #51 provider:nvidia",
+          "close #54 failed:art_director",
+          "update #56 junk:no_illustrations"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "run 49124669227",
       "status": "ok",
@@ -243,44 +290,46 @@
     }
   ],
   "last": {
-    "subject": "run 49124669227",
+    "subject": "run 49399736441",
     "status": "ok",
-    "started": "2026-12-13T15:24:09Z",
-    "finished": "2026-12-13T15:24:14Z",
-    "seconds": 5.16,
-    "run_id": "49124669227",
+    "started": "2026-12-14T22:06:15Z",
+    "finished": "2026-12-14T22:06:25Z",
+    "seconds": 10.73,
+    "run_id": "49399736441",
     "error": null,
     "log": [
-      "0 problems (0 high); 3/3 approved; issues: update #55 failed:scriptwriter, update #51 provider:nvidia, close #53 provider:google, update #54 failed:art_director, update #56 junk:no_illustrations"
+      "4 problems (2 high); 0/2 approved; issues: update #48 failed:scriptwriter, open none:approved, open provider:groq, update #51 provider:nvidia, close #54 failed:art_director, update #56 junk:no_illustrations"
     ],
     "decisions": {
       "stats": {
-        "claimed": 3,
-        "approved": 3,
-        "tokens": 130484,
-        "tokens_per_approved": 43495,
+        "claimed": 2,
+        "approved": 0,
+        "tokens": 86435,
+        "tokens_per_approved": null,
         "agents": {
-          "scriptwriter": 3,
-          "hook_specialist": 3,
-          "art_director": 5,
-          "video_producer": 5,
-          "video_qa": 5,
-          "supervisor": 4,
+          "scriptwriter": 2,
+          "supervisor": 2,
           "topic_scout": 1,
-          "research_agent": 3,
-          "copyright_guard": 3
+          "research_agent": 2,
+          "copyright_guard": 1
         },
-        "failed_runs": 0,
-        "qa_reels": 3,
-        "model_calls": 45,
-        "model_failures": 24
+        "failed_runs": 2,
+        "qa_reels": 0,
+        "model_calls": 24,
+        "model_failures": 22
       },
-      "problems": [],
+      "problems": [
+        "failed:scriptwriter",
+        "none:approved",
+        "provider:groq",
+        "provider:nvidia"
+      ],
       "issues": [
-        "update #55 failed:scriptwriter",
+        "update #48 failed:scriptwriter",
+        "open none:approved",
+        "open provider:groq",
         "update #51 provider:nvidia",
-        "close #53 provider:google",
-        "update #54 failed:art_director",
+        "close #54 failed:art_director",
         "update #56 junk:no_illustrations"
       ]
     },
@@ -290,5 +339,5 @@
   "name": "Flow Monitor",
   "role": "Watches every stage; raises failed, skipped or empty steps as one issue each",
   "color": "#d93025",
-  "updated": "2026-12-13T15:24:14Z"
+  "updated": "2026-12-14T22:06:25Z"
 }

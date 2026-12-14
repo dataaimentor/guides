@@ -1,8 +1,59 @@
 {
   "agent": "research_agent",
-  "runs": 13,
+  "runs": 15,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-14T21:41:21Z",
+      "finished": "2026-12-14T21:41:24Z",
+      "seconds": 2.87,
+      "run_id": "49399736441",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-14T21:41:14Z",
+      "finished": "2026-12-14T21:41:21Z",
+      "seconds": 7.06,
+      "run_id": "49399736441",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Software testing checks that a program meets its intended goals and defined expectations.",
+          "Test‑driven development begins with a failing unit test, adds minimal code to pass, then refactors.",
+          "Site reliability engineering automates monitoring to boost uptime and performance of large software services.",
+          "Data engineering uses software engineering to build pipelines enabling analysis and machine‑learning workloads."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts with Product Teams",
       "status": "ok",
@@ -281,86 +332,25 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T10:10:43Z",
-      "finished": "2026-12-12T10:10:53Z",
-      "seconds": 10.33,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "RISCBench is a new benchmark suite designed to quantify orchestration efficiency in RISC-V based heterogeneous systems.",
-          "Microsoft Fabric unifies data engineering, warehousing, and analytics into a single SaaS platform built around the OneLake data lake.",
-          "Scheduling jobs with specific release times and deadlines on parallel machines is proven to be NP-hard under certain constraints.",
-          "System orchestration refers to the automated coordination and management of software and computer infrastructure components."
-        ]
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-11T21:41:46Z",
-      "finished": "2026-12-11T21:41:51Z",
-      "seconds": 5.59,
-      "run_id": "48881688252",
-      "error": null,
-      "log": [
-        "wikipedia failed for 'Data Engineering Overview Monitoring': HTTPError: HTTP Error 429: Too Many Requests",
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Network monitoring involves constantly scanning a network to detect sluggish or failing parts and alerting admins about outages or security issues.",
-          "TriggerCit is an early flood‑alert tool that leverages multilingual social‑media posts to provide rapid, geolocated warnings.",
-          "GlycemicGPT is an open‑source AI project released in 2026 for managing diabetes through continuous glucose monitoring."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Data Contracts with Product Teams",
+    "subject": "Kafka Consumer in Python (Avro)",
     "status": "ok",
-    "started": "2026-12-13T14:58:44Z",
-    "finished": "2026-12-13T14:58:48Z",
-    "seconds": 3.93,
-    "run_id": "49124669227",
+    "started": "2026-12-14T21:41:21Z",
+    "finished": "2026-12-14T21:41:24Z",
+    "seconds": 2.87,
+    "run_id": "49399736441",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
         "found": 6,
         "approved": 6
       },
-      "facts": [
-        "Data contracts link business and technology by specifying detailed schemas, quality rules, SLAs, and behavior.",
-        "YAML is a widely used format for expressing data contracts.",
-        "Data engineering builds systems that collect and make data usable for analysis and machine learning.",
-        "A data model organizes data elements and defines relationships between real-world entities."
-      ]
+      "facts": []
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -370,5 +360,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-13T15:24:09Z"
+  "updated": "2026-12-14T22:06:15Z"
 }

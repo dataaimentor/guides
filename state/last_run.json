@@ -1,12 +1,11 @@
 {
   "workflow": "produce",
-  "run_id": "49124669227",
-  "finished": "2026-12-13T15:24:09Z",
-  "approved": [
-    "Orchestration & Scheduling",
-    "Performance Tuning a Data Warehouse Query",
-    "Data Contracts with Product Teams"
+  "run_id": "49399736441",
+  "finished": "2026-12-14T22:06:15Z",
+  "approved": [],
+  "failed": [
+    "data-engineering--m01-t01-data-engineering-overview--12",
+    "data-engineering--m01-t02-data-lifecycle--02"
   ],
-  "failed": [],
-  "events": 32
+  "events": 8
 }

@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 46,
+  "runs": 47,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-14T21:41:14Z",
+      "finished": "2026-12-14T21:41:14Z",
+      "seconds": 0.01,
+      "run_id": "49399736441",
+      "error": null,
+      "log": [
+        "Data Engineering: 60 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 60,
+        "next_lessons": [
+          "Implementing Data Quality Tests",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth",
+          "Object Storage vs Columnar Warehouse",
+          "Delta Lake on S3 with PySpark"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-09T10:37:40Z",
-      "finished": "2026-12-09T10:37:40Z",
-      "seconds": 0.03,
-      "run_id": "48282993405",
-      "error": null,
-      "log": [
-        "Data Engineering: 15 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 15,
-        "next_lessons": [
-          "Immutable storage for raw data",
-          "Listing Parquet files on HDFS vs S3",
-          "Low‑cost archival with occasional ad‑hoc queries",
-          "Billions of small files: HDFS vs S3",
-          "S3 eventual consistency causing duplicate processing"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-13T14:58:32Z",
-    "finished": "2026-12-13T14:58:32Z",
-    "seconds": 0.03,
-    "run_id": "49124669227",
+    "started": "2026-12-14T21:41:14Z",
+    "finished": "2026-12-14T21:41:14Z",
+    "seconds": 0.01,
+    "run_id": "49399736441",
     "error": null,
     "log": [
-      "Data Engineering: 63 lessons waiting (target 14)"
+      "Data Engineering: 60 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 63,
+      "backlog": 60,
       "next_lessons": [
-        "Orchestration & Scheduling",
-        "Performance Tuning a Data Warehouse Query",
-        "Data Contracts with Product Teams",
         "Implementing Data Quality Tests",
-        "Kafka Consumer in Python (Avro)"
+        "Kafka Consumer in Python (Avro)",
+        "Low‑Latency Ingestion on Limited Bandwidth",
+        "Object Storage vs Columnar Warehouse",
+        "Delta Lake on S3 with PySpark"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-13T15:24:09Z"
+  "updated": "2026-12-14T22:06:15Z"
 }

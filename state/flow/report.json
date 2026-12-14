@@ -1,26 +1,51 @@
 {
-  "run_id": "49124669227",
-  "checked": "2026-12-13T15:24:09Z",
+  "run_id": "49399736441",
+  "checked": "2026-12-14T22:06:15Z",
   "stats": {
-    "claimed": 3,
-    "approved": 3,
-    "tokens": 130484,
-    "tokens_per_approved": 43495,
+    "claimed": 2,
+    "approved": 0,
+    "tokens": 86435,
+    "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 3,
-      "hook_specialist": 3,
-      "art_director": 5,
-      "video_producer": 5,
-      "video_qa": 5,
-      "supervisor": 4,
+      "scriptwriter": 2,
+      "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 3
+      "research_agent": 2,
+      "copyright_guard": 1
     },
-    "failed_runs": 0,
-    "qa_reels": 3,
-    "model_calls": 45,
-    "model_failures": 24
+    "failed_runs": 2,
+    "qa_reels": 0,
+    "model_calls": 24,
+    "model_failures": 22
   },
-  "problems": []
+  "problems": [
+    {
+      "key": "failed:scriptwriter",
+      "title": "scriptwriter failed 2x",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+      "severity": "high"
+    },
+    {
+      "key": "none:approved",
+      "title": "Run approved no reel",
+      "detail": "0 of 2 lessons approved",
+      "severity": "high"
+    },
+    {
+      "key": "provider:groq",
+      "title": "Model provider groq fails most calls",
+      "detail": "9 of 11 calls failed",
+      "severity": "medium",
+      "retired": []
+    },
+    {
+      "key": "provider:nvidia",
+      "title": "Model provider nvidia fails most calls",
+      "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "severity": "medium",
+      "retired": [
+        "deepseek-ai/deepseek-v4.1-flash"
+      ]
+    }
+  ]
 }
