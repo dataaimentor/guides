@@ -1,0 +1,24 @@
+{
+  "query": "Kafka Consumer in Python  Avro",
+  "fetched": "2026-12-14T21:41:22Z",
+  "results": [
+    {
+      "title": "ArcadeDB in Python: An In-Process Multi-Model Database",
+      "url": "http://arxiv.org/abs/2611.07971v1",
+      "publisher": "arXiv",
+      "date": "2026-11-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Some Python workflows need transactional reads and writes over documents, traversals over a graph, and similarity search over vector embeddings. In practice these are split across separate systems (a document store, a graph engine, and a vector index), and the data is copied between them and kept consistent by application code. ArcadeDB is an open-source multi-model database engine, written in Java, that supports all three access patterns and can be embedded in a host process. We present arcadedb-embedded, a Python package that runs ArcadeDB inside the Python process via JPype, using a Java Runtime Environment bundled in the wheel. One pip install gives a database with documents, a property ",
+      "source": "arxiv"
+    },
+    {
+      "title": "ePython: An implementation of Python for the many-core Epiphany coprocessor",
+      "url": "http://arxiv.org/abs/2010.14827v1",
+      "publisher": "arXiv",
+      "date": "2020-10-28",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The Epiphany is a many-core, low power, low on-chip memory architecture and one can very cheaply gain access to a number of parallel cores which is beneficial for HPC education and prototyping. The very low power nature of these architectures also means that there is potential for their use in future HPC machines, however there is a high barrier to entry in programming them due to the associated complexities and immaturity of supporting tools. In this paper we present our work on ePython, a subset of Python for the Epiphany and similar many-core co-processors. Due to the limited on-chip memory per core we have developed a new Python interpreter and this, combined with additional support for ",
+      "source": "arxiv"
+    }
+  ]
+}
