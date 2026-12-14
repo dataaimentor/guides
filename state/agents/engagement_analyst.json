@@ -1,8 +1,45 @@
 {
   "agent": "engagement_analyst",
-  "runs": 7,
+  "runs": 8,
   "failures": 0,
   "recent": [
+    {
+      "subject": "daily scores",
+      "status": "ok",
+      "started": "2026-12-14T20:26:19Z",
+      "finished": "2026-12-14T20:26:19Z",
+      "seconds": 0.65,
+      "run_id": "49384698901",
+      "error": null,
+      "log": [
+        "windsor failed: HTTPError: HTTP Error 400: BAD REQUEST",
+        "graph: not configured or returned nothing",
+        "no live source answered; scoring from saved snapshots",
+        "scored 36 reels (4 from the pipeline) from snapshot; 5 insights saved to shared memory"
+      ],
+      "decisions": {
+        "source": "snapshot",
+        "scored": {
+          "reels": 36,
+          "pipeline_reels": 4,
+          "too_new": 0
+        },
+        "top_formats": [
+          "agent_lesson",
+          "master_explainer",
+          "roadmap_guide"
+        ],
+        "insights": [
+          "agent lesson reels keep 18% of viewers past 3 seconds (4 reels) vs 8% for comment keyword pdf; channel average 11%.",
+          "Best format by saves, shares and watch time: agent lesson (score 0.43, 4 reels).",
+          "Strong opening: 'Raw CSV dumps crash pipelines' kept 27% past 3s, 4.0s average watch.",
+          "Strong opening: 'Batch is cheaper? Think again.' kept 21% past 3s, 4.7s average watch.",
+          "Hook pattern contrarian leads the hook test: 21% past 3s over 1 reels (pipeline average 18%)."
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "daily scores",
       "status": "ok",
@@ -266,10 +303,10 @@
   "last": {
     "subject": "daily scores",
     "status": "ok",
-    "started": "2026-12-13T20:23:01Z",
-    "finished": "2026-12-13T20:23:02Z",
-    "seconds": 0.77,
-    "run_id": "49159184060",
+    "started": "2026-12-14T20:26:19Z",
+    "finished": "2026-12-14T20:26:19Z",
+    "seconds": 0.65,
+    "run_id": "49384698901",
     "error": null,
     "log": [
       "windsor failed: HTTPError: HTTP Error 400: BAD REQUEST",
@@ -303,5 +340,5 @@
   "name": "Engagement Analyst",
   "role": "Scores reels from Instagram results and runs the hook A/B test",
   "color": "#0f9d58",
-  "updated": "2026-12-13T20:23:02Z"
+  "updated": "2026-12-14T20:26:19Z"
 }
