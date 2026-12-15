@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15T22:00:54Z",
+  "checked": "2026-12-15T22:01:25Z",
   "level": "amber",
   "problems": [
     "last run failed for: scriptwriter"
@@ -22,7 +22,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-15T21:46:20Z"
+      "at": "2026-12-15T22:00:54Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -70,7 +70,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-15T15:56:40Z"
+      "at": "2026-12-15T22:01:00Z"
     },
     "publisher": {
       "status": "ok",
