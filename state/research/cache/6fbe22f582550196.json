@@ -1,0 +1,42 @@
+{
+  "query": "Data Lifecycle Object",
+  "fetched": "2026-12-15T15:30:47Z",
+  "results": [
+    {
+      "title": "Object–relational mapping",
+      "url": "https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping",
+      "publisher": "Wikipedia",
+      "date": "2026-02-26",
+      "licence": "CC BY-SA 4.0",
+      "text": "Object–relational mapping in computer science is a programming technique for converting data between a relational database and the memory of an object-oriented programming language. This creates, in effect, a virtual object database that can be used from within the program.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Digital data",
+      "url": "https://en.wikipedia.org/wiki/Digital_data",
+      "publisher": "Wikipedia",
+      "date": "2026-12-10",
+      "licence": "CC BY-SA 4.0",
+      "text": "Digital data or digital information, in information theory and information systems, is data or information represented as a string of discrete symbols, each of which can take on one of only a finite number of values from some alphabet, such as letters or digits. An example is a text document, which consists of a string of alphanumeric characters. The most common form of digital data in modern information systems is binary data, which is represented by a string of binary digits (bits) each of which can have one of two values, either 0 or 1.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "AeroGen: Enhancing Remote Sensing Object Detection with Diffusion-Driven Data Generation",
+      "url": "http://arxiv.org/abs/2411.15497v3",
+      "publisher": "arXiv",
+      "date": "2024-11-23",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Remote sensing image object detection (RSIOD) aims to identify and locate specific objects within satellite or aerial imagery. However, there is a scarcity of labeled data in current RSIOD datasets, which significantly limits the performance of current detection algorithms. Although existing techniques, e.g., data augmentation and semi-supervised learning, can mitigate this scarcity issue to some extent, they are heavily dependent on high-quality labeled data and perform worse in rare object classes. To address this issue, this paper proposes a layout-controllable diffusion generative model (i.e. AeroGen) tailored for RSIOD. To our knowledge, AeroGen is the first model to simultaneously supp",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    }
+  ]
+}

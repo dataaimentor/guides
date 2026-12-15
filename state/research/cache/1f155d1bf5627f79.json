@@ -1,0 +1,42 @@
+{
+  "query": "Object Storage vs Columnar Warehouse",
+  "fetched": "2026-12-15T15:30:39Z",
+  "results": [
+    {
+      "title": "MariaDB",
+      "url": "https://en.wikipedia.org/wiki/MariaDB",
+      "publisher": "Wikipedia",
+      "date": "2026-12-14",
+      "licence": "CC BY-SA 4.0",
+      "text": "MariaDB is an open-source relational database management system (RDBMS) sharing a common heritage with MySQL, from which it was forked in 2009 by original MySQL developers following Oracle Corporation's acquisition of Sun Microsystems, with the intent to keep it free and open-source software under the GNU General Public License.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Entity–attribute–value model",
+      "url": "https://en.wikipedia.org/wiki/Entity%E2%80%93attribute%E2%80%93value_model",
+      "publisher": "Wikipedia",
+      "date": "2026-10-11",
+      "licence": "CC BY-SA 4.0",
+      "text": "An entity–attribute–value model (EAV) is a data model optimized for the space-efficient storage of sparse—or ad-hoc—property or data values, intended for situations where runtime usage patterns are arbitrary, subject to user variation, or otherwise unforeseeable using a fixed design. The use-case targets applications which offer a large or rich system of defined property types, which are in turn appropriate to a wide set of entities, but where typically only a small, specific selection of these are instantiated for a given entity. Therefore, this type of data model relates to the mathematical notion of a sparse matrix. EAV is also known as object–attribute–value model, vertical database mode",
+      "source": "wikipedia"
+    },
+    {
+      "title": "MARL Warehouse Robots",
+      "url": "http://arxiv.org/abs/2512.04463v2",
+      "publisher": "arXiv",
+      "date": "2025-12-04",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We present a comparative study of multi-agent reinforcement learning (MARL) algorithms for cooperative warehouse robotics. We evaluate QMIX and IPPO on the Robotic Warehouse (RWARE) environment and a custom Unity 3D simulation. Our experiments reveal that QMIX's value decomposition significantly outperforms independent learning approaches (achieving 3.25 mean return vs. 0.38 for advanced IPPO), but requires extensive hyperparameter tuning -- particularly extended epsilon annealing (5M+ steps) for sparse reward discovery. We demonstrate successful deployment in Unity ML-Agents, achieving consistent package delivery after 1M training steps. While MARL shows promise for small-scale deployments ",
+      "source": "arxiv"
+    },
+    {
+      "title": "Designing and Implementing Data Warehouse for Agricultural Big Data",
+      "url": "http://arxiv.org/abs/1905.12411v1",
+      "publisher": "arXiv",
+      "date": "2019-05-29",
+      "licence": "arXiv abstract (metadata)",
+      "text": "In recent years, precision agriculture that uses modern information and communication technologies is becoming very popular. Raw and semi-processed agricultural data are usually collected through various sources, such as: Internet of Thing (IoT), sensors, satellites, weather stations, robots, farm equipment, farmers and agribusinesses, etc. Besides, agricultural datasets are very large, complex, unstructured, heterogeneous, non-standardized, and inconsistent. Hence, the agricultural data mining is considered as Big Data application in terms of volume, variety, velocity and veracity. It is a key foundation to establishing a crop intelligence platform, which will enable resource efficient agro",
+      "source": "arxiv"
+    }
+  ]
+}
