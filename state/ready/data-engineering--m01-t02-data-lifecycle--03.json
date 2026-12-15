@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--03",
+  "title": "Low‑Latency Ingestion on Limited Bandwidth",
+  "domain": "data-engineering",
+  "run_id": "49519935265",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--03",
+  "sha256": "a7a45c85a6426be950874b8c2d6de04acbead478154071c6d379a4e9c3ccba80",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 16",
+  "hook": {
+    "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
+    "pattern": "number",
+    "score": 7.0,
+    "why": "Provides a defensible ratio tied to the lesson goal.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "number",
+      "cover_arm": "number",
+      "trials": 0
+    },
+    "cover_style": "number",
+    "cover_title": "5× fewer packets keep latency <200 ms"
+  },
+  "caption_preview": "5× fewer packets keep latency <200 ms\n\nThe client wants sub-200ms latency, but the remote site only has a 2 Mbps uplink. Raw JSON won't fit.\n\nThe fix isn't more",
+  "created": "2026-12-15T11:21:43Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "Swap list",
+    "sources": 0,
+    "template": "blueprint",
+    "critique": "on",
+    "critique_points": 5
+  }
+}

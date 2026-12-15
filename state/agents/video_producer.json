@@ -1,8 +1,39 @@
 {
   "agent": "video_producer",
-  "runs": 69,
+  "runs": 70,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-15T11:17:22Z",
+      "finished": "2026-12-15T11:19:08Z",
+      "seconds": 106.06,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "rendered 66.67s, 1600 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 66.67,
+          "frames": 1600,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            0.48,
+            1,
+            1,
+            0.84,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Performance Tuning a Data Warehouse Query",
       "status": "ok",
@@ -338,61 +369,32 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-10T15:44:55Z",
-      "finished": "2026-12-10T15:46:10Z",
-      "seconds": 74.9,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "rendered 55.08s, 1322 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.08,
-          "frames": 1322,
-          "voice": "am_michael",
-          "text_scale": [
-            0.64,
-            1,
-            0.48,
-            0.48,
-            0.48,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Performance Tuning a Data Warehouse Query",
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
     "status": "ok",
-    "started": "2026-12-13T15:21:31Z",
-    "finished": "2026-12-13T15:23:00Z",
-    "seconds": 89.32,
-    "run_id": "49124669227",
+    "started": "2026-12-15T11:17:22Z",
+    "finished": "2026-12-15T11:19:08Z",
+    "seconds": 106.06,
+    "run_id": "49519935265",
     "error": null,
     "log": [
-      "rendered 52.16s, 1252 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 66.67s, 1600 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 52.16,
-        "frames": 1252,
+        "duration_sec": 66.67,
+        "frames": 1600,
         "voice": "am_michael",
         "text_scale": [
-          1,
           0.88,
           1,
           1,
+          0.48,
           1,
           1,
+          0.84,
           1
         ]
       }
@@ -403,5 +405,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-13T15:24:09Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

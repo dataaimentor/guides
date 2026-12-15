@@ -1,8 +1,99 @@
 {
   "agent": "supervisor",
-  "runs": 149,
+  "runs": 152,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-15T11:22:06Z",
+      "finished": "2026-12-15T11:22:06Z",
+      "seconds": 0.0,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "1 reels approved into the buffer, 2 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          "Low‑Latency Ingestion on Limited Bandwidth"
+        ],
+        "rejected_or_failed": [
+          "data-engineering--m01-t01-data-engineering-overview--12",
+          "data-engineering--m01-t02-data-lifecycle--02"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 6,
+          "audience_insight": 10,
+          "fact": 58,
+          "taught": 13,
+          "style_rule": 0,
+          "hook_result": 4
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-15T10:34:45Z",
+      "finished": "2026-12-15T10:34:45Z",
+      "seconds": 0.01,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Implementing Data Quality Tests",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-15T10:34:45Z",
+      "finished": "2026-12-15T10:34:45Z",
+      "seconds": 0.0,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -271,112 +362,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-12T21:43:33Z",
-      "finished": "2026-12-12T21:43:33Z",
-      "seconds": 0.01,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "claimed 2 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Orchestration & Scheduling",
-          "Handling Schema Evolution"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-12T21:43:33Z",
-      "finished": "2026-12-12T21:43:33Z",
-      "seconds": 0.0,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "buffer 2 ready, target 4 - making 2"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 278111,
-          "left_today": 221889,
-          "per_lesson": 60000,
-          "reels_that_fit": 2
-        },
-        "buffer": {
-          "ready": 2,
-          "target": 4,
-          "to_make": 2
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-12T15:34:25Z",
-      "finished": "2026-12-12T15:34:25Z",
-      "seconds": 0.0,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "1 reels approved into the buffer, 2 sent back to the backlog",
-        "shared memory: 1 new records, 0 expired"
-      ],
-      "decisions": {
-        "approved": [
-          "Partitioning & Indexing Strategies"
-        ],
-        "rejected_or_failed": [
-          "Orchestration & Scheduling",
-          "Handling Schema Evolution"
-        ],
-        "memory": {
-          "new": 1,
-          "expired": 0,
-          "qa_lesson": 4,
-          "audience_insight": 7,
-          "fact": 28,
-          "taught": 8,
-          "style_rule": 0,
-          "hook_result": 2
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-14T22:06:15Z",
-    "finished": "2026-12-14T22:06:15Z",
+    "started": "2026-12-15T11:22:06Z",
+    "finished": "2026-12-15T11:22:06Z",
     "seconds": 0.0,
-    "run_id": "49399736441",
+    "run_id": "49519935265",
     "error": null,
     "log": [
-      "0 reels approved into the buffer, 2 sent back to the backlog"
+      "1 reels approved into the buffer, 2 sent back to the backlog"
     ],
     "decisions": {
-      "approved": [],
+      "approved": [
+        "Low‑Latency Ingestion on Limited Bandwidth"
+      ],
       "rejected_or_failed": [
         "data-engineering--m01-t01-data-engineering-overview--12",
         "data-engineering--m01-t02-data-lifecycle--02"
@@ -386,8 +388,8 @@
         "expired": 0,
         "qa_lesson": 6,
         "audience_insight": 10,
-        "fact": 50,
-        "taught": 12,
+        "fact": 58,
+        "taught": 13,
         "style_rule": 0,
         "hook_result": 4
       }
@@ -398,5 +400,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-14T22:06:25Z"
+  "updated": "2026-12-15T11:22:16Z"
 }

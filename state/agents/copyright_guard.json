@@ -1,8 +1,60 @@
 {
   "agent": "copyright_guard",
-  "runs": 14,
+  "runs": 16,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-15T10:34:54Z",
+      "finished": "2026-12-15T10:34:54Z",
+      "seconds": 0.01,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T10:34:49Z",
+      "finished": "2026-12-15T10:34:49Z",
+      "seconds": 0.01,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Implementing Data Quality Tests",
       "status": "ok",
@@ -257,66 +309,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:10:56Z",
-      "finished": "2026-12-12T10:10:56Z",
-      "seconds": 0.0,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T10:10:53Z",
-      "finished": "2026-12-12T10:10:53Z",
-      "seconds": 0.0,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Implementing Data Quality Tests",
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
     "status": "ok",
-    "started": "2026-12-14T21:41:21Z",
-    "finished": "2026-12-14T21:41:21Z",
-    "seconds": 0.0,
-    "run_id": "49399736441",
+    "started": "2026-12-15T10:34:54Z",
+    "finished": "2026-12-15T10:34:54Z",
+    "seconds": 0.01,
+    "run_id": "49519935265",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -328,8 +329,8 @@
         "sources": [
           "Wikipedia (open)",
           "Wikipedia (open)",
-          "Wikipedia (open)",
-          "Wikipedia (open)"
+          "arXiv (open)",
+          "arXiv (open)"
         ]
       }
     },
@@ -339,5 +340,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-14T22:06:15Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

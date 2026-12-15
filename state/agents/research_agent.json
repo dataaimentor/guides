@@ -1,8 +1,87 @@
 {
   "agent": "research_agent",
-  "runs": 15,
+  "runs": 18,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-15T10:34:50Z",
+      "finished": "2026-12-15T10:34:54Z",
+      "seconds": 4.26,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Stream processing treats continuous event sequences as primary inputs and outputs for computation.",
+          "Tiered‑Latency DRAM adds a fast, low‑capacity near segment to reduce memory access latency.",
+          "Event‑camera pixel bandwidth scales with light intensity, limiting data rates and causing motion blur under low‑light.",
+          "USB4, released 2019, provides up to 40 Gbps throughput, enabling fast edge‑side data transport."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-15T10:34:49Z",
+      "finished": "2026-12-15T10:34:50Z",
+      "seconds": 1.02,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T10:34:45Z",
+      "finished": "2026-12-15T10:34:49Z",
+      "seconds": 3.25,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Software testing involves verifying that software fulfills its intended goals and meets expected criteria.",
+          "Test‑driven development starts with a failing automated unit test, then adds minimal code to pass it before refactoring.",
+          "Site reliability engineering focuses on automating monitoring and improving the availability and performance of deployed software services.",
+          "Data engineering applies software engineering principles to build systems that collect, store, and process data for analysis and machine learning."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Kafka Consumer in Python (Avro)",
       "status": "ok",
@@ -249,108 +328,30 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T14:57:36Z",
-      "finished": "2026-12-12T14:57:45Z",
-      "seconds": 8.38,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "RISCBench is a benchmark suite designed to quantify orchestration efficiency in RISC-V cores managing heterogeneous systems.",
-          "Microsoft Fabric unifies data engineering, warehousing, and analytics into a single SaaS platform built around the OneLake data lake.",
-          "Scheduling jobs with release times and deadlines on parallel machines is NP-hard under specific constraint conditions.",
-          "System orchestration refers to the automated setup, coordination, and management of software and computer infrastructure."
-        ]
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T10:10:56Z",
-      "finished": "2026-12-12T10:11:01Z",
-      "seconds": 5.24,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "A partition is a distinct independent part of a logical database, with each data item belonging to exactly one partition.",
-          "Database partitioning enhances manageability, performance, availability, and load balancing, particularly in distributed database systems.",
-          "Data engineering creates data systems that enable collection, storage, and analysis for downstream data science and machine‑learning tasks.",
-          "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, permitting multiple applications to run on shared hardware."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:10:53Z",
-      "finished": "2026-12-12T10:10:56Z",
-      "seconds": 2.92,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Network monitoring involves constantly scanning a network for sluggish or failing parts and notifying admins when outages or security issues arise.",
-          "An early flood alerting system called TriggerCit uses multilingual social‑media posts to provide timely geolocated warnings.",
-          "Hong Kong’s light‑pollution survey measured night‑sky brightness over 15 months using portable Sky Quality Meters."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Kafka Consumer in Python (Avro)",
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
     "status": "ok",
-    "started": "2026-12-14T21:41:21Z",
-    "finished": "2026-12-14T21:41:24Z",
-    "seconds": 2.87,
-    "run_id": "49399736441",
+    "started": "2026-12-15T10:34:50Z",
+    "finished": "2026-12-15T10:34:54Z",
+    "seconds": 4.26,
+    "run_id": "49519935265",
     "error": null,
     "log": [
-      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
+        "found": 9,
         "approved": 6
       },
-      "facts": []
+      "facts": [
+        "Stream processing treats continuous event sequences as primary inputs and outputs for computation.",
+        "Tiered‑Latency DRAM adds a fast, low‑capacity near segment to reduce memory access latency.",
+        "Event‑camera pixel bandwidth scales with light intensity, limiting data rates and causing motion blur under low‑light.",
+        "USB4, released 2019, provides up to 40 Gbps throughput, enabling fast edge‑side data transport."
+      ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -360,5 +361,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-14T22:06:15Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

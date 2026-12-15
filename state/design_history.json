@@ -180,5 +180,17 @@
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--11",
     "at": "2026-12-13T15:15:33Z",
     "template": "orbit"
+  },
+  {
+    "layout": "cards",
+    "background": "dots",
+    "font_pair": "geometric",
+    "transition": "zoom",
+    "caption_style": "reveal",
+    "hue_family": "h0",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--03",
+    "at": "2026-12-15T11:21:43Z",
+    "template": "blueprint"
   }
 ]

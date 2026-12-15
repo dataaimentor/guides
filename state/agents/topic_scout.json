@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 47,
+  "runs": 48,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-15T10:34:45Z",
+      "finished": "2026-12-15T10:34:45Z",
+      "seconds": 0.01,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "Data Engineering: 60 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 60,
+        "next_lessons": [
+          "Implementing Data Quality Tests",
+          "Kafka Consumer in Python (Avro)",
+          "Low‑Latency Ingestion on Limited Bandwidth",
+          "Object Storage vs Columnar Warehouse",
+          "Delta Lake on S3 with PySpark"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-09T10:52:03Z",
-      "finished": "2026-12-09T10:52:03Z",
-      "seconds": 0.01,
-      "run_id": "48283448593",
-      "error": null,
-      "log": [
-        "Data Engineering: 15 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 15,
-        "next_lessons": [
-          "Immutable storage for raw data",
-          "Listing Parquet files on HDFS vs S3",
-          "Low‑cost archival with occasional ad‑hoc queries",
-          "Billions of small files: HDFS vs S3",
-          "S3 eventual consistency causing duplicate processing"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-14T21:41:14Z",
-    "finished": "2026-12-14T21:41:14Z",
+    "started": "2026-12-15T10:34:45Z",
+    "finished": "2026-12-15T10:34:45Z",
     "seconds": 0.01,
-    "run_id": "49399736441",
+    "run_id": "49519935265",
     "error": null,
     "log": [
       "Data Engineering: 60 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-14T22:06:15Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

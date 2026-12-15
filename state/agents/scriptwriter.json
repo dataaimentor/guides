@@ -1,8 +1,87 @@
 {
   "agent": "scriptwriter",
-  "runs": 214,
-  "failures": 144,
+  "runs": 217,
+  "failures": 146,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-15T11:14:00Z",
+      "finished": "2026-12-15T11:14:27Z",
+      "seconds": 27.2,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten all on‑screen text in the first scene to 6 words or fewer. 2. Replace the label \"Target <200ms E2E latency vs 2 Mbps uplink constraint\" with \"<200ms E2E latency, 2 Mbps uplink\". 3. Replace ",
+        "[Incident file / Swap list] 7 scenes, 120 words: scenario > replace > replace > flow > terminal > stat > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "ff76ed100c0d",
+          "f5217a6ee5d9",
+          "f905c69cd6bb",
+          "ef2572ce75a6",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "Swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-15T10:36:46Z",
+      "finished": "2026-12-15T11:12:58Z",
+      "seconds": 2171.61,
+      "run_id": "49519935265",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: \"    'bootstrap.servers': 'kafk\" | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: 3-10 items required | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 350 (char 349)); it began '{\"format\":\"Build it\",\"device\":\"replace\",\"scenes\":[{\"type\":\"replace\",\"narration\":\"Stop handling raw bytes. Switch to Avr",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "510945cd960d",
+          "efca86242c14"
+        ]
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "failed",
+      "started": "2026-12-15T10:36:26Z",
+      "finished": "2026-12-15T11:12:39Z",
+      "seconds": 2172.79,
+      "run_id": "49519935265",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "510945cd960d",
+          "efca86242c14",
+          "413361efd1ca",
+          "b10d706a255c",
+          "89b57638c862"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 16
+    },
     {
       "subject": "Implementing Data Quality Tests",
       "status": "failed",
@@ -275,109 +354,46 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T14:59:10Z",
-      "finished": "2026-12-12T15:26:55Z",
-      "seconds": 1664.79,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "[Build it / replace] 7 scenes, 114 words: flow > code > terminal > replace > replace > points > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "5d63f26031b8",
-          "6ff3721295ea",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Build it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 16
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "failed",
-      "started": "2026-12-12T10:24:48Z",
-      "finished": "2026-12-12T10:32:55Z",
-      "seconds": 486.9,
-      "run_id": "48961639251",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].problem: 93 chars, max 90 | minimaxai/minimax-m3.1-flash: scenes[0].cause: 98 chars, max 90 | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].output: item over 40 chars or empty: 'Partition pruning: 1 of 365 pa'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "9a169fe8d2b2",
-          "36ad4d45b165",
-          "a370cdc1c0d3",
-          "e0fedf00f817",
-          "d5a42a3e148f"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "failed",
-      "started": "2026-12-12T10:12:48Z",
-      "finished": "2026-12-12T10:29:24Z",
-      "seconds": 996.18,
-      "run_id": "48961639251",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "5d63f26031b8",
-          "6ff3721295ea",
-          "d5a42a3e148f",
-          "9a169fe8d2b2",
-          "cd58ec5455aa"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 17
     }
   ],
   "last": {
-    "subject": "Implementing Data Quality Tests",
-    "status": "failed",
-    "started": "2026-12-14T21:43:15Z",
-    "finished": "2026-12-14T22:05:51Z",
-    "seconds": 1356.15,
-    "run_id": "49399736441",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: \"batch = ge.read_csv('s3://cura\" | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"batch = ge.read_csv('s3://cura\"",
-    "log": [],
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "status": "ok",
+    "started": "2026-12-15T11:14:00Z",
+    "finished": "2026-12-15T11:14:27Z",
+    "seconds": 27.2,
+    "run_id": "49519935265",
+    "error": null,
+    "log": [
+      "editor: 5 fixes applied: 1. Shorten all on‑screen text in the first scene to 6 words or fewer. 2. Replace the label \"Target <200ms E2E latency vs 2 Mbps uplink constraint\" with \"<200ms E2E latency, 2 Mbps uplink\". 3. Replace ",
+      "[Incident file / Swap list] 7 scenes, 120 words: scenario > replace > replace > flow > terminal > stat > recap"
+    ],
     "decisions": {
       "recalled": [
-        "510945cd960d",
-        "413361efd1ca",
-        "b10d706a255c",
-        "a9f354d692d8",
+        "ff76ed100c0d",
+        "f5217a6ee5d9",
+        "f905c69cd6bb",
+        "ef2572ce75a6",
         "abac9b44cf45"
       ],
-      "research_facts": 4
+      "research_facts": 4,
+      "critique": {
+        "critique": "on",
+        "critique_points": 5
+      },
+      "format": {
+        "format": "Incident file",
+        "device": "Swap list"
+      }
     },
-    "models": [],
-    "model_failures": 12
+    "models": [
+      "groq:openai/gpt-oss-20b",
+      "groq:qwen/qwen3.8-27b"
+    ],
+    "model_failures": 3
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-14T22:06:15Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

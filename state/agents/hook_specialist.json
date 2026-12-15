@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 50,
+  "runs": 51,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+      "status": "ok",
+      "started": "2026-12-15T11:14:27Z",
+      "finished": "2026-12-15T11:14:47Z",
+      "seconds": 20.3,
+      "run_id": "49519935265",
+      "error": null,
+      "log": [
+        "picked [number] Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms. | cover number: ==5×== fewer packets keep latency <200 ms (score 7.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "5ddf29a02896",
+          "49c443b0af8a",
+          "6ca33deaf459",
+          "e2fbd328146b",
+          "bc4131a6cddc"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "number",
+          "cover_arm": "number",
+          "trials": 0
+        },
+        "cover": {
+          "style": "number",
+          "title": "==5×== fewer packets keep latency <200 ms",
+          "sticker": "Edge batching wins",
+          "big": "5×"
+        },
+        "hook": {
+          "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
+          "pattern": "number",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Performance Tuning a Data Warehouse Query",
       "status": "ok",
@@ -448,85 +493,55 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Typical Day: End‑to‑End Pipeline",
-      "status": "ok",
-      "started": "2026-12-10T06:56:18Z",
-      "finished": "2026-12-10T06:56:38Z",
-      "seconds": 20.44,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "picked [contrarian] Everyone copies files manually, but a single Airflow trigger saves hours each week. | cover negative: Never copy files manually (score 7.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "negative",
-          "title": "Never copy files manually",
-          "sticker": "Automation wins",
-          "stamp": "STOP"
-        },
-        "hook": {
-          "spoken": "Everyone copies files manually, but a single Airflow trigger saves hours each week.",
-          "pattern": "contrarian",
-          "score": 7.0,
-          "adjusted": 5.5,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Performance Tuning a Data Warehouse Query",
+    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
     "status": "ok",
-    "started": "2026-12-13T15:11:06Z",
-    "finished": "2026-12-13T15:11:10Z",
-    "seconds": 3.81,
-    "run_id": "49124669227",
+    "started": "2026-12-15T11:14:27Z",
+    "finished": "2026-12-15T11:14:47Z",
+    "seconds": 20.3,
+    "run_id": "49519935265",
     "error": null,
     "log": [
-      "picked [question] Is your warehouse re-computing the same aggregation every single hour? | cover question: Re-computing ==aggregations==? (score 8.0, similarity 0.06)"
+      "picked [number] Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms. | cover number: ==5×== fewer packets keep latency <200 ms (score 7.0, similarity 0.09)"
     ],
     "decisions": {
       "recalled": [
-        "e2fbd328146b",
         "5ddf29a02896",
-        "bc4131a6cddc",
-        "798798cb66d6",
-        "499c88255512"
+        "49c443b0af8a",
+        "6ca33deaf459",
+        "e2fbd328146b",
+        "bc4131a6cddc"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "explore",
-        "arm": "question",
-        "cover_arm": "question",
-        "trials": 1
+        "arm": "number",
+        "cover_arm": "number",
+        "trials": 0
       },
       "cover": {
-        "style": "question",
-        "title": "Re-computing ==aggregations==?",
-        "sticker": "Check your history"
+        "style": "number",
+        "title": "==5×== fewer packets keep latency <200 ms",
+        "sticker": "Edge batching wins",
+        "big": "5×"
       },
       "hook": {
-        "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
-        "pattern": "question",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 4
+        "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
+        "pattern": "number",
+        "score": 7.0,
+        "adjusted": 7.0,
+        "candidates": 3
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-13T15:24:09Z"
+  "updated": "2026-12-15T11:22:06Z"
 }

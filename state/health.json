@@ -1,27 +1,25 @@
 {
-  "checked": "2026-12-15T10:34:36Z",
-  "level": "amber",
-  "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter"
-  ],
+  "checked": "2026-12-15T11:22:06Z",
+  "level": "green",
+  "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 60,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 59,
   "course_progress": {
     "posted": 13,
     "planned_lessons": 74
   },
   "next_up": [
-    "Performance Tuning a Data Warehouse Query"
+    "Performance Tuning a Data Warehouse Query",
+    "Low‑Latency Ingestion on Limited Bandwidth"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-14T22:06:15Z"
+      "at": "2026-12-15T10:34:45Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +27,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-14T21:41:14Z"
+      "at": "2026-12-15T10:34:45Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,31 +35,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-14T21:41:24Z"
+      "at": "2026-12-15T10:34:54Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-14T21:41:21Z"
+      "at": "2026-12-15T10:34:54Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-14T22:05:51Z"
+      "status": "ok",
+      "at": "2026-12-15T11:14:27Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-13T15:11:10Z"
+      "at": "2026-12-15T11:14:47Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-13T15:21:31Z"
+      "at": "2026-12-15T11:17:22Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-13T15:23:00Z"
+      "at": "2026-12-15T11:19:08Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-13T15:23:47Z"
+      "at": "2026-12-15T11:21:42Z"
     },
     "engagement_analyst": {
       "status": "ok",

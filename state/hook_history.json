@@ -94,5 +94,11 @@
     "pattern": "question",
     "cover_style": "question",
     "lesson_id": "data-engineering--m01-t01-data-engineering-overview--11"
+  },
+  {
+    "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--03"
   }
 ]
