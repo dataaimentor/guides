@@ -1,26 +1,21 @@
 {
-  "run_id": "49576584171",
-  "checked": "2026-12-15T15:56:36Z",
+  "run_id": "49655220210",
+  "checked": "2026-12-15T22:00:55Z",
   "stats": {
-    "claimed": 3,
-    "approved": 2,
-    "tokens": 97025,
-    "tokens_per_approved": 48512,
+    "claimed": 1,
+    "approved": 0,
+    "tokens": 47390,
+    "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 3,
-      "hook_specialist": 2,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 2,
+      "scriptwriter": 1,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 2
+      "research_agent": 1
     },
     "failed_runs": 1,
-    "qa_reels": 2,
-    "model_calls": 30,
-    "model_failures": 17
+    "qa_reels": 0,
+    "model_calls": 12,
+    "model_failures": 11
   },
   "problems": [
     {
@@ -30,6 +25,19 @@
       "severity": "high"
     },
     {
+      "key": "none:approved",
+      "title": "Run approved no reel",
+      "detail": "0 of 1 lessons approved",
+      "severity": "high"
+    },
+    {
+      "key": "provider:groq",
+      "title": "Model provider groq fails most calls",
+      "detail": "4 of 5 calls failed",
+      "severity": "medium",
+      "retired": []
+    },
+    {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
       "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
@@ -37,6 +45,12 @@
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"
       ]
+    },
+    {
+      "key": "junk:no_research",
+      "title": "Research found no usable facts",
+      "detail": "0 facts for 1 lessons; sources unreachable or all rejected",
+      "severity": "low"
     }
   ]
 }

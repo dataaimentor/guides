@@ -1,8 +1,31 @@
 {
   "agent": "research_agent",
-  "runs": 21,
+  "runs": 22,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-15T21:46:20Z",
+      "finished": "2026-12-15T21:46:24Z",
+      "seconds": 3.99,
+      "run_id": "49655220210",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Object Storage vs Columnar Warehouse",
       "status": "ok",
@@ -295,58 +318,25 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:43:40Z",
-      "finished": "2026-12-12T21:43:42Z",
-      "seconds": 2.03,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Schema migration means managing version‑controlled, incremental, sometimes reversible changes to relational database schemas.",
-          "Schema matching aligns different data sources; LLMatch splits the task into preparation, candidate selection, and column alignment stages.",
-          "Data engineering builds data systems to collect, store, and process data for analysis and machine‑learning use.",
-          "Schema migrations can be reversible, allowing rollback to previous schema versions."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Object Storage vs Columnar Warehouse",
+    "subject": "Kafka Consumer in Python (Avro)",
     "status": "ok",
-    "started": "2026-12-15T15:30:27Z",
-    "finished": "2026-12-15T15:30:49Z",
-    "seconds": 22.23,
-    "run_id": "49576584171",
+    "started": "2026-12-15T21:46:20Z",
+    "finished": "2026-12-15T21:46:24Z",
+    "seconds": 3.99,
+    "run_id": "49655220210",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 8,
+        "found": 6,
         "approved": 6
       },
-      "facts": [
-        "ORM translates data between relational databases and object-oriented code, forming a virtual object database usable within programs.",
-        "Digital information is encoded as strings of discrete symbols, typically binary bits that can be 0 or 1.",
-        "MariaDB is an open-source relational database system derived from MySQL after a 2009 fork by its original developers.",
-        "The entity‑attribute‑value model stores sparse, ad‑hoc properties efficiently, resembling a sparse matrix representation."
-      ]
+      "facts": []
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -356,5 +346,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-15T15:56:36Z"
+  "updated": "2026-12-15T22:00:54Z"
 }

@@ -1,43 +1,43 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 6,
+    "count": 7,
     "key": "failed:scriptwriter",
     "title": "scriptwriter failed 1x",
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
     "severity": "high",
-    "last_seen": "2026-12-15T15:56:36Z",
+    "last_seen": "2026-12-15T22:00:55Z",
     "clean_runs": 0,
     "status": "open"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 2,
+    "count": 3,
     "key": "none:approved",
     "title": "Run approved no reel",
-    "detail": "0 of 2 lessons approved",
+    "detail": "0 of 1 lessons approved",
     "severity": "high",
-    "last_seen": "2026-12-14T22:06:15Z",
-    "clean_runs": 2,
+    "last_seen": "2026-12-15T22:00:55Z",
+    "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-12T21:55:24Z"
   },
   "provider:groq": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 2,
+    "count": 3,
     "key": "provider:groq",
     "title": "Model provider groq fails most calls",
-    "detail": "9 of 11 calls failed",
+    "detail": "4 of 5 calls failed",
     "severity": "medium",
     "retired": [],
-    "last_seen": "2026-12-14T22:06:15Z",
-    "clean_runs": 2,
+    "last_seen": "2026-12-15T22:00:55Z",
+    "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-12T21:55:24Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 6,
+    "count": 7,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
     "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
@@ -45,7 +45,7 @@
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash"
     ],
-    "last_seen": "2026-12-15T15:56:36Z",
+    "last_seen": "2026-12-15T22:00:55Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -85,5 +85,16 @@
     "clean_runs": 3,
     "status": "resolved",
     "resolved": "2026-12-15T11:22:06Z"
+  },
+  "junk:no_research": {
+    "first_seen": "2026-12-15T22:00:55Z",
+    "count": 1,
+    "key": "junk:no_research",
+    "title": "Research found no usable facts",
+    "detail": "0 facts for 1 lessons; sources unreachable or all rejected",
+    "severity": "low",
+    "last_seen": "2026-12-15T22:00:55Z",
+    "clean_runs": 0,
+    "status": "open"
   }
 }

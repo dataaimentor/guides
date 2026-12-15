@@ -1,8 +1,29 @@
 {
   "agent": "scriptwriter",
-  "runs": 220,
-  "failures": 147,
+  "runs": 221,
+  "failures": 148,
   "recent": [
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-15T21:48:07Z",
+      "finished": "2026-12-15T22:00:30Z",
+      "seconds": 743.13,
+      "run_id": "49655220210",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Unterminated string starting at: line 6 column 7 (char 74)); it began '{\\n  \"format\": \"Swap list\",\\n  \"device\": \"badge\",\\n  \"scenes\": [\\n    {\\n      \"type'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 11
+    },
     {
       "subject": "Object Storage vs Columnar Warehouse",
       "status": "ok",
@@ -318,69 +339,31 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "failed",
-      "started": "2026-12-12T21:44:59Z",
-      "finished": "2026-12-12T21:55:09Z",
-      "seconds": 609.65,
-      "run_id": "49029973272",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (403b6fd3-8269-4c3a-8763-c83cae896603)\",\"code\":4006}],\"success\":false,\"result\":{},\"messa",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "5d63f26031b8",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "6ff3721295ea"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
     }
   ],
   "last": {
-    "subject": "Object Storage vs Columnar Warehouse",
-    "status": "ok",
-    "started": "2026-12-15T15:40:50Z",
-    "finished": "2026-12-15T15:41:37Z",
-    "seconds": 46.16,
-    "run_id": "49576584171",
-    "error": null,
-    "log": [
-      "editor: 2 fixes applied: 4. On-screen text exceeds 6 words in multiple scenes; labels repeat narration. 5. Scenes lack concrete examples or code; claims are generic.",
-      "[Myth vs fact / compare] 6 scenes, 97 words: compare > code > terminal > flow > quiz > recap"
-    ],
+    "subject": "Kafka Consumer in Python (Avro)",
+    "status": "failed",
+    "started": "2026-12-15T21:48:07Z",
+    "finished": "2026-12-15T22:00:30Z",
+    "seconds": 743.13,
+    "run_id": "49655220210",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Unterminated string starting at: line 6 column 7 (char 74)); it began '{\\n  \"format\": \"Swap list\",\\n  \"device\": \"badge\",\\n  \"scenes\": [\\n    {\\n      \"type'",
+    "log": [],
     "decisions": {
       "recalled": [
-        "0c51f0d1bc9f",
-        "6aacb28d99b5",
-        "680a53362519",
-        "59fe21f6e2be",
-        "abac9b44cf45"
-      ],
-      "research_facts": 4,
-      "critique": {
-        "critique": "on",
-        "critique_points": 2
-      },
-      "format": {
-        "format": "Myth vs fact",
-        "device": "compare"
-      }
+        "abac9b44cf45",
+        "c0057ac6a94d",
+        "3fedf8c3fe1d",
+        "7d27ec349a7c",
+        "510945cd960d"
+      ]
     },
-    "models": [
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b",
-      "groq:qwen/qwen3.8-27b"
-    ],
-    "model_failures": 3
+    "models": [],
+    "model_failures": 11
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-15T15:56:36Z"
+  "updated": "2026-12-15T22:00:54Z"
 }

@@ -1,8 +1,53 @@
 {
   "agent": "flow_monitor",
-  "runs": 8,
+  "runs": 9,
   "failures": 0,
   "recent": [
+    {
+      "subject": "run 49655220210",
+      "status": "ok",
+      "started": "2026-12-15T22:00:55Z",
+      "finished": "2026-12-15T22:01:00Z",
+      "seconds": 5.91,
+      "run_id": "49655220210",
+      "error": null,
+      "log": [
+        "5 problems (2 high); 0/1 approved; issues: update #55 failed:scriptwriter, update #57 none:approved, update #58 provider:groq, update #51 provider:nvidia"
+      ],
+      "decisions": {
+        "stats": {
+          "claimed": 1,
+          "approved": 0,
+          "tokens": 47390,
+          "tokens_per_approved": null,
+          "agents": {
+            "scriptwriter": 1,
+            "supervisor": 2,
+            "topic_scout": 1,
+            "research_agent": 1
+          },
+          "failed_runs": 1,
+          "qa_reels": 0,
+          "model_calls": 12,
+          "model_failures": 11
+        },
+        "problems": [
+          "failed:scriptwriter",
+          "none:approved",
+          "provider:groq",
+          "provider:nvidia",
+          "junk:no_research"
+        ],
+        "issues": [
+          "update #55 failed:scriptwriter",
+          "update #57 none:approved",
+          "update #58 provider:groq",
+          "update #51 provider:nvidia"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "run 49576584171",
       "status": "ok",
@@ -385,41 +430,39 @@
     }
   ],
   "last": {
-    "subject": "run 49576584171",
+    "subject": "run 49655220210",
     "status": "ok",
-    "started": "2026-12-15T15:56:36Z",
-    "finished": "2026-12-15T15:56:40Z",
-    "seconds": 4.71,
-    "run_id": "49576584171",
+    "started": "2026-12-15T22:00:55Z",
+    "finished": "2026-12-15T22:01:00Z",
+    "seconds": 5.91,
+    "run_id": "49655220210",
     "error": null,
     "log": [
-      "2 problems (1 high); 2/3 approved; issues: update #55 failed:scriptwriter, update #57 none:approved, update #58 provider:groq, update #51 provider:nvidia"
+      "5 problems (2 high); 0/1 approved; issues: update #55 failed:scriptwriter, update #57 none:approved, update #58 provider:groq, update #51 provider:nvidia"
     ],
     "decisions": {
       "stats": {
-        "claimed": 3,
-        "approved": 2,
-        "tokens": 97025,
-        "tokens_per_approved": 48512,
+        "claimed": 1,
+        "approved": 0,
+        "tokens": 47390,
+        "tokens_per_approved": null,
         "agents": {
-          "scriptwriter": 3,
-          "hook_specialist": 2,
-          "art_director": 2,
-          "video_producer": 2,
-          "video_qa": 2,
+          "scriptwriter": 1,
           "supervisor": 2,
           "topic_scout": 1,
-          "research_agent": 3,
-          "copyright_guard": 2
+          "research_agent": 1
         },
         "failed_runs": 1,
-        "qa_reels": 2,
-        "model_calls": 30,
-        "model_failures": 17
+        "qa_reels": 0,
+        "model_calls": 12,
+        "model_failures": 11
       },
       "problems": [
         "failed:scriptwriter",
-        "provider:nvidia"
+        "none:approved",
+        "provider:groq",
+        "provider:nvidia",
+        "junk:no_research"
       ],
       "issues": [
         "update #55 failed:scriptwriter",
@@ -434,5 +477,5 @@
   "name": "Flow Monitor",
   "role": "Watches every stage; raises failed, skipped or empty steps as one issue each",
   "color": "#d93025",
-  "updated": "2026-12-15T15:56:40Z"
+  "updated": "2026-12-15T22:01:00Z"
 }
