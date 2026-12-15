@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 31,
+  "runs": 32,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-15T10:34:04Z",
+      "finished": "2026-12-15T10:34:10Z",
+      "seconds": 6.19,
+      "run_id": "49519853915",
+      "error": null,
+      "log": [
+        "released reel-2026-12-15-data-contracts-with-product-teams - Zapier posts it to Instagram; saved archive/reel-2026-12-15-data-contracts-with-product-teams.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-15-data-contracts-with-product-teams",
+          "title": "Data Contracts with Product Teams",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 11"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-15-data-contracts-with-product-teams",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -273,48 +299,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-10T10:39:31Z",
-      "finished": "2026-12-10T10:39:36Z",
-      "seconds": 4.91,
-      "run_id": "48527254973",
-      "error": null,
-      "log": [
-        "released reel-2026-12-10-sub-second-dashboard-latency-requirement - Zapier posts it to Instagram; saved archive/reel-2026-12-10-sub-second-dashboard-latency-requirement.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-10-sub-second-dashboard-latency-requirement",
-          "title": "Sub‑second dashboard latency requirement",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 47"
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-14T15:46:38Z",
-    "finished": "2026-12-14T15:46:47Z",
-    "seconds": 8.61,
-    "run_id": "49325992595",
+    "started": "2026-12-15T10:34:04Z",
+    "finished": "2026-12-15T10:34:10Z",
+    "seconds": 6.19,
+    "run_id": "49519853915",
     "error": null,
     "log": [
-      "released reel-2026-12-14-orchestration-scheduling - Zapier posts it to Instagram; saved archive/reel-2026-12-14-orchestration-scheduling.mp4"
+      "released reel-2026-12-15-data-contracts-with-product-teams - Zapier posts it to Instagram; saved archive/reel-2026-12-15-data-contracts-with-product-teams.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-14-orchestration-scheduling",
-        "title": "Orchestration & Scheduling",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 6"
+        "tag": "reel-2026-12-15-data-contracts-with-product-teams",
+        "title": "Data Contracts with Product Teams",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 11"
       },
       "release_asset": {
-        "tag": "reel-2026-12-14-orchestration-scheduling",
+        "tag": "reel-2026-12-15-data-contracts-with-product-teams",
         "verified": true,
         "attempt": 1
       }
@@ -325,5 +330,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-14T15:46:47Z"
+  "updated": "2026-12-15T10:34:10Z"
 }
