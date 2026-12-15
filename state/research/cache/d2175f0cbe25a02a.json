@@ -1,0 +1,42 @@
+{
+  "query": "Low Latency Ingestion on Limited Bandwidth",
+  "fetched": "2026-12-15T10:34:51Z",
+  "results": [
+    {
+      "title": "Stream processing",
+      "url": "https://en.wikipedia.org/wiki/Stream_processing",
+      "publisher": "Wikipedia",
+      "date": "2026-08-27",
+      "licence": "CC BY-SA 4.0",
+      "text": "In computer science, stream processing is a programming paradigm that views streams, or sequences of events in time, as the central input and output objects of computation. Stream processing encompasses dataflow programming, reactive programming, and distributed data processing. Stream processing systems use streaming algorithms to trace parallel processing for data streams. The software stack for these systems includes components such as programming models and query languages, for expressing computation; stream management systems for distribution and scheduling; and hardware components for acceleration, including floating-point units, graphics processing units, and field-programmable gate a",
+      "source": "wikipedia"
+    },
+    {
+      "title": "USB4",
+      "url": "https://en.wikipedia.org/wiki/USB4",
+      "publisher": "Wikipedia",
+      "date": "2026-12-05",
+      "licence": "CC BY-SA 4.0",
+      "text": "Universal Serial Bus 4 (USB4), sometimes erroneously referred to as USB 4.0, is the most recent technical specification of the USB data communication standard. The USB Implementers Forum announced USB4 in 2019.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Tiered-Latency DRAM (TL-DRAM)",
+      "url": "http://arxiv.org/abs/1601.06903v1",
+      "publisher": "arXiv",
+      "date": "2016-01-26",
+      "licence": "arXiv abstract (metadata)",
+      "text": "This paper summarizes the idea of Tiered-Latency DRAM, which was published in HPCA 2013. The key goal of TL-DRAM is to provide low DRAM latency at low cost, a critical problem in modern memory systems. To this end, TL-DRAM introduces heterogeneity into the design of a DRAM subarray by segmenting the bitlines, thereby creating a low-latency, low-energy, low-capacity portion in the subarray (called the near segment), which is close to the sense amplifiers, and a high-latency, high-energy, high-capacity portion, which is farther away from the sense amplifiers. Thus, DRAM becomes heterogeneous with a small portion having lower latency and a large portion having higher latency. Various techniques",
+      "source": "arxiv"
+    },
+    {
+      "title": "Deblur e-NeRF: NeRF from Motion-Blurred Events under High-speed or Low-light Conditions",
+      "url": "http://arxiv.org/abs/2409.17988v1",
+      "publisher": "arXiv",
+      "date": "2024-09-26",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The stark contrast in the design philosophy of an event camera makes it particularly ideal for operating under high-speed, high dynamic range and low-light conditions, where standard cameras underperform. Nonetheless, event cameras still suffer from some amount of motion blur, especially under these challenging conditions, in contrary to what most think. This is attributed to the limited bandwidth of the event sensor pixel, which is mostly proportional to the light intensity. Thus, to ensure that event cameras can truly excel in such conditions where it has an edge over standard cameras, it is crucial to account for event motion blur in downstream applications, especially reconstruction. How",
+      "source": "arxiv"
+    }
+  ]
+}

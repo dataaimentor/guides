@@ -1,0 +1,51 @@
+{
+  "query": "Data Lifecycle Low",
+  "fetched": "2026-12-15T10:34:52Z",
+  "results": [
+    {
+      "title": "Product lifecycle",
+      "url": "https://en.wikipedia.org/wiki/Product_lifecycle",
+      "publisher": "Wikipedia",
+      "date": "2026-10-26",
+      "licence": "CC BY-SA 4.0",
+      "text": "In industry, product lifecycle management (PLM) is the process of managing the entire lifecycle of a product from its inception through the engineering, design, and manufacture, as well as the service and disposal of manufactured products. PLM integrates people, data, processes, and business systems and provides a product information backbone for companies and their extended enterprises.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Systems development life cycle",
+      "url": "https://en.wikipedia.org/wiki/Systems_development_life_cycle",
+      "publisher": "Wikipedia",
+      "date": "2026-12-08",
+      "licence": "CC BY-SA 4.0",
+      "text": "The systems development life cycle (SDLC) describes the typical phases and progression between phases during the development of a computer-based system. These phases progress from inception to retirement. At base, there is just one life cycle, but the taxonomy used to describe it may vary; the cycle may be classified into different numbers of phases and various names may be used for those phases. The SDLC is analogous to the life cycle of a living organism from its birth to its death. In particular, the SDLC varies by system in much the same way that each living organism has a unique path through its life.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    },
+    {
+      "title": "Show HN: The Mog Programming Language",
+      "url": "https://moglang.org",
+      "publisher": "moglang.org",
+      "date": "2026-03-09",
+      "licence": "unknown",
+      "text": "Show HN: The Mog Programming Language",
+      "source": "hackernews"
+    }
+  ]
+}
