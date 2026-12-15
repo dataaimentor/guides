@@ -192,5 +192,29 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--03",
     "at": "2026-12-15T11:21:43Z",
     "template": "blueprint"
+  },
+  {
+    "layout": "terminal",
+    "background": "rings",
+    "font_pair": "syne",
+    "transition": "slide",
+    "caption_style": "block",
+    "hue_family": "h7",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--12",
+    "at": "2026-12-15T15:39:25Z",
+    "template": "window"
+  },
+  {
+    "layout": "poster",
+    "background": "rings",
+    "font_pair": "archivo",
+    "transition": "slide",
+    "caption_style": "reveal",
+    "hue_family": "h8",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--04",
+    "at": "2026-12-15T15:46:57Z",
+    "template": "stripes"
   }
 ]

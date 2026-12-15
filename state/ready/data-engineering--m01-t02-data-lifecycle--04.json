@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--04",
+  "title": "Object Storage vs Columnar Warehouse",
+  "domain": "data-engineering",
+  "run_id": "49576584171",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--04",
+  "sha256": "fb89dccec4e8daef018a1d26a22fce8ada7bd93035a9e69fe80a388e3731342f",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 17",
+  "hook": {
+    "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
+    "pattern": "story",
+    "score": 9.0,
+    "why": "Leverages a concrete incident (schema breakage) to introduce the value proposition of Lakehouse (ACID/governance) without sounding like a vendor pitch.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "story",
+      "cover_arm": "warning",
+      "theta": 0.1918
+    },
+    "cover_style": "warning",
+    "cover_title": "One schema change broke our pipeline"
+  },
+  "caption_preview": "One schema change broke our pipeline\n\nObject stores and columnar warehouses do different jobs. One holds immutable raw data cheaply. The other speeds up analyti",
+  "created": "2026-12-15T15:46:57Z",
+  "meta": {
+    "format": "Myth vs fact",
+    "device": "compare",
+    "sources": 0,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 2
+  }
+}

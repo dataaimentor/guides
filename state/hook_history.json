@@ -100,5 +100,17 @@
     "pattern": "number",
     "cover_style": "number",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--03"
+  },
+  {
+    "spoken": "Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages.",
+    "pattern": "costly_mistake",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t01-data-engineering-overview--12"
+  },
+  {
+    "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
+    "pattern": "story",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--04"
   }
 ]

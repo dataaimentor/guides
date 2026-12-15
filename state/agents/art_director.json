@@ -1,8 +1,179 @@
 {
   "agent": "art_director",
-  "runs": 73,
+  "runs": 75,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:42:26Z",
+      "finished": "2026-12-15T15:44:19Z",
+      "seconds": 112.9,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "Flat Files Meet Columnar Peaks | poster / archivo / slide / rings / light h8",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A sleek data‑lab with glass walls, muted teal lighting, rows of storage racks and a glowing columnar server tower.",
+        "scene_plan": [
+          {
+            "art": "A minimalist data‑lab vista, glass floor reflecting a faint grid, a large floating badge #01 hovering, soft teal blobs behind the title",
+            "mascot": "big"
+          },
+          {
+            "art": "A split view of two storage pillars: on the left, dusty boxes spilling files, on the right, a sleek columnar rack glowing with organized blocks",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A dynamic arrow path winding through the lab, linking the storage pillars to a processing engine, with subtle motion lines indicating data flow",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating question card hovering over the pillars, with a checkmark icon pulsing, inviting the viewer to choose the optimal storage",
+            "mascot": "none"
+          },
+          {
+            "art": "A calm panoramic view of the lab at dusk, the badge #01 dimmed, with a subtle arrow pointing toward the next lesson banner",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Flat Files Meet Columnar Peaks",
+        "brief": "Use a poster layout with oversized uppercase type on a rings background, base hue 268° and a 150° accent offset in soft teal. The cover shows a large #01 badge and bold title centered, the mascot big in bottom-left, with a quick slide in of the badge as the voice says \"Object Storage vs Columnar Warehouse\". In the compare scene the eye lands first on the two storage pillars; a swipe reveals the myth label then the fact label while the recurring badge slides in top-right. Code and terminal frames stay on clean background with punchy motion on highlighted lines. Flow arrows animate when described, quiz card pulses, and the recap fades to a calm ending inviting follows.",
+        "design": {
+          "layout": "poster",
+          "background": "rings",
+          "font_pair": "archivo",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f2ebf9",
+            "ink": "#190e25",
+            "accent": "#716e09"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--04/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:34:32Z",
+      "finished": "2026-12-15T15:36:43Z",
+      "seconds": 131.0,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "Clean Data, Clear Results | terminal / syne / slide / rings / dark h7 | adjusted: base_hue moved to 229 (away from recent colours); mood -> light",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A quiet nighttime data centre corridor lit by amber server lights, cables hanging overhead, and a large window framing a dim city skyline.",
+        "scene_plan": [
+          {
+            "art": "A dim server rack aisle illuminated by amber strips, the upper half empty for the title badge, floor reflections hint at depth.",
+            "mascot": "big"
+          },
+          {
+            "art": "A wide view of a data pipeline rack with cables coiled, the lower half open for point tiles, subtle glow on connector ports.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A close‑up of a monitoring screen showing a failing data quality rule, red warning icon flashing, space left for the X overlay.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Same screen now displaying a corrected rule, green check mark appearing, background unchanged to highlight swap.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A 3‑D schematic of data flow between storage, processing and validation nodes, soft lighting from the center, clear paths for arrow animation.",
+            "mascot": "corner"
+          },
+          {
+            "art": "An overview of the data centre control wall with multiple screens, one highlighted for the next lesson teaser, ambient blue hue.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Clean Data, Clear Results",
+        "brief": "The reel uses a dark terminal canvas with amber base hue 28 and a cool accent hue around 208. The cover shows a bold badge and the presenter large bottom‑left; the badge pops as the voice says the lesson title. In the points slide the first bullet label appears, then each point tile slides in sync with narration. The code scene reveals a minimal Python snippet; the cursor blinks as each line is spoken. The terminal scene types a real command line, keystrokes animate with each word. The replace device shows a red X over the old test and a green check for the new one, appearing twice. The flow diagram draws arrows linking steps while the voice explains. The recap fades in the next lesson tag and the logo in the top‑right corner.",
+        "design": {
+          "layout": "terminal",
+          "background": "rings",
+          "font_pair": "syne",
+          "transition": "slide",
+          "caption_style": "block",
+          "hue_family": "h7",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d1021",
+            "ink": "#f6f6f9",
+            "accent": "#f0d24c"
+          },
+          "variety_changes": [
+            "base_hue moved to 229 (away from recent colours)",
+            "mood -> light"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--12/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -705,268 +876,81 @@
       "decisions": {},
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T15:21:04Z",
-      "finished": "2026-12-12T15:22:53Z",
-      "seconds": 109.58,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "Schema drift as a cracked table | centered / archivo / cut / diagonal / light h0 | adjusted: transition: slide -> cut; background: grid -> diagonal",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A minimalist, warm-toned digital workspace with soft ambient lighting and a clean, uncluttered desk surface.",
-        "scene_plan": [
-          {
-            "art": "A close-up of a transparent glass table structure with a visible crack running through the center, warm orange light reflecting off the edges, upper half soft and empty.",
-            "mascot": "big"
-          },
-          {
-            "art": "A 3D isometric view of a database table where one column is physically detaching and drifting away, casting a long shadow, upper half clear for text.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Two floating geometric slabs, one dull grey and crumbling, the other vibrant orange and solid, side-by-side, upper half minimal.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A broken piece of a grid being swapped by a smooth, glowing orange piece, dynamic motion blur on the movement, upper half open.",
-            "mascot": "none"
-          },
-          {
-            "art": "A continuous flow of light particles moving from a jagged left side to a smooth right side, representing data correction, upper half calm.",
-            "mascot": "none"
-          },
-          {
-            "art": "A split screen with a question mark formed by geometric shapes, warm orange and charcoal, upper half balanced.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "Schema drift as a cracked table",
-        "brief": "Palette: warm sand background (hue 25) with deep charcoal text and a burnt-orange accent. The mood is clean, technical, and calm. The recurring device is a numbered migration badge (#01, #02, #03) that stamps onto the left of each key change. Cover: A heavy, centered headline 'SCHEMA DRIFT' with a subtle crack line splitting the word, stopping the scroll. Scenario: A visual representation of a table structure where a column snaps off. Compare: Two distinct tiles, 'Hardcoded' (greyed out) vs 'Evolving' (bright). Code: Minimal, clean lines with the migration step highlighted in orange. Terminal: A command typed out, cursor blinking. Replace: An 'old' fragment is struck through, replaced by a 'new' type definition. Flow: An arrow showing data flowing from broken to fixed. Quiz: A simple binary choice. Recap: The badges stack up. Motion is medium-paced, snapping into place as the voice names each element. Captions are 'reveal' style, highlighting the spoken word in orange.",
-        "design": {
-          "layout": "centered",
-          "background": "diagonal",
-          "font_pair": "archivo",
-          "transition": "cut",
-          "caption_style": "reveal",
-          "hue_family": "h0",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9f1eb",
-            "ink": "#25180e",
-            "accent": "#0f72b8"
-          },
-          "variety_changes": [
-            "transition: slide -> cut",
-            "background: grid -> diagonal"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T15:02:10Z",
-      "finished": "2026-12-12T15:04:02Z",
-      "seconds": 112.67,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "Partitioning vs Indexing Showdown | cards / bebas / wipe / solid / dark h11 | adjusted: base_hue moved to 332 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A dimly lit data‑center hallway with rows of humming servers, teal status LEDs, and a faint city glow through a frosted window.",
-        "scene_plan": [
-          {
-            "art": "A shallow depth‑of‑field view of the hallway ceiling lights, soft neon glow, space for a floating title card centered, dark concrete walls.",
-            "mascot": "big"
-          },
-          {
-            "art": "The same hallway, camera angled toward a server rack with a flickering warning light, space on upper half for scenario text.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Close‑up of a server panel where a faulty partition icon is replaced by a sleek new index icon, highlighted with ==yellow highlighter==.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Another panel swap showing an old partition badge shattered, new index badge emerging, motion emphasizes the replacement.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Two floating cards side by side: left shows a tangled partition diagram dimmed, right shows a clean index diagram bright, subtle contrast line between.",
-            "mascot": "none"
-          },
-          {
-            "art": "A wide shot of the hallway with the presenter’s silhouette at the edge, logo in top‑right corner, text urging viewers to follow for the next guide.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Partitioning vs Indexing Showdown",
-        "brief": "Dark studio backdrop with deep indigo base hue 265, accent at 180° in muted teal. Use cards layout, Bebas font, calm motion. Cover shows bold numbered badge #01 and a floating card with the title, sticker‑style highlighter on the keyword. In scenario scene, the badge slides in as the voice mentions the data‑pipeline issue, then a red X crosses the faulty step. Replace scenes bring a new tile that slides up, highlighted with ==yellow highlighter==. Code and terminal frames stay on clean solid background, text fades in sync with spoken code. Compare uses side‑by‑side cards, one dimmed, one bright. Recap fades to logo corner, inviting the next lesson.",
-        "design": {
-          "layout": "cards",
-          "background": "solid",
-          "font_pair": "bebas",
-          "transition": "wipe",
-          "caption_style": "karaoke",
-          "hue_family": "h11",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#210d16",
-            "ink": "#f9f6f7",
-            "accent": "#4cf0a4"
-          },
-          "variety_changes": [
-            "base_hue moved to 332 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "blueprint",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--08/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T11:14:48Z",
-    "finished": "2026-12-15T11:17:22Z",
-    "seconds": 154.05,
-    "run_id": "49519935265",
+    "started": "2026-12-15T15:42:26Z",
+    "finished": "2026-12-15T15:44:19Z",
+    "seconds": 112.9,
+    "run_id": "49576584171",
     "error": null,
     "log": [
-      "Low‑Latency Ingestion on Thin Bandwidth | cards / geometric / zoom / dots / dark h0 | adjusted: base_hue moved to 23 (away from recent colours)",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      "Flat Files Meet Columnar Peaks | poster / archivo / slide / rings / light h8",
+      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a dimly lit edge data hub with flickering routers and a rain‑spattered window overlooking a city skyline",
+      "world": "A sleek data‑lab with glass walls, muted teal lighting, rows of storage racks and a glowing columnar server tower.",
       "scene_plan": [
         {
-          "art": "a high‑rise server aisle bathed in deep indigo light, subtle neon outlines on racks, with space above for a floating title card",
+          "art": "A minimalist data‑lab vista, glass floor reflecting a faint grid, a large floating badge #01 hovering, soft teal blobs behind the title",
           "mascot": "big"
         },
         {
-          "art": "a cramped edge office with a laptop showing intermittent packet loss, rain streaks on the window, muted glow from a single monitor",
-          "mascot": "corner"
-        },
-        {
-          "art": "a rusted pipe leaking data packets into a dark pool, contrasted by a sleek fiber conduit beside it, both under soft spotlight",
-          "mascot": "corner"
-        },
-        {
-          "art": "an overloaded switchboard with tangled cables, next to a compact edge router humming quietly, illuminated by cool blue light",
-          "mascot": "corner"
-        },
-        {
-          "art": "a top‑down view of a data stream flowing through a narrow canyon, particles accelerating toward a glowing gateway",
-          "mascot": "corner"
+          "art": "A split view of two storage pillars: on the left, dusty boxes spilling files, on the right, a sleek columnar rack glowing with organized blocks",
+          "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": "a minimalist rack with a single LED bar pulsing, a gauge showing 85 % bandwidth utilization, ambient shadows",
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A dynamic arrow path winding through the lab, linking the storage pillars to a processing engine, with subtle motion lines indicating data flow",
           "mascot": "corner"
         },
         {
-          "art": null,
-          "mascot": "corner"
+          "art": "A floating question card hovering over the pillars, with a checkmark icon pulsing, inviting the viewer to choose the optimal storage",
+          "mascot": "none"
+        },
+        {
+          "art": "A calm panoramic view of the lab at dusk, the badge #01 dimmed, with a subtle arrow pointing toward the next lesson banner",
+          "mascot": "none"
         }
       ],
-      "concept": "Low‑Latency Ingestion on Thin Bandwidth",
-      "brief": "Use a dark cards layout with geometric fonts, base hue 249 and an accent offset of 120 degrees. Background is subtle dots, transition zoom, caption style reveal, motion calm, logo in top‑right. The cover shows a bold title and a #01 badge that pulses as the voice names the lesson. In the scenario scene a small corner mascot reacts while a network‑issue illustration appears. Each replace scene swaps a red‑X over the old method badge for a green check on the new one, with the corner mascot pointing. The flow scene animates an arrow through a data canyon as the narration describes movement. Terminal scene displays typed commands on a clean code window. Stat scene highlights a numeric KPI in accent colour. Recap ends with a sunrise over the data centre and the mascot nodding, inviting the next lesson.",
+      "concept": "Flat Files Meet Columnar Peaks",
+      "brief": "Use a poster layout with oversized uppercase type on a rings background, base hue 268° and a 150° accent offset in soft teal. The cover shows a large #01 badge and bold title centered, the mascot big in bottom-left, with a quick slide in of the badge as the voice says \"Object Storage vs Columnar Warehouse\". In the compare scene the eye lands first on the two storage pillars; a swipe reveals the myth label then the fact label while the recurring badge slides in top-right. Code and terminal frames stay on clean background with punchy motion on highlighted lines. Flow arrows animate when described, quiz card pulses, and the recap fades to a calm ending inviting follows.",
       "design": {
-        "layout": "cards",
-        "background": "dots",
-        "font_pair": "geometric",
-        "transition": "zoom",
+        "layout": "poster",
+        "background": "rings",
+        "font_pair": "archivo",
+        "transition": "slide",
         "caption_style": "reveal",
-        "hue_family": "h0",
-        "mood": "dark",
-        "motion": "calm",
+        "hue_family": "h8",
+        "mood": "light",
+        "motion": "punchy",
         "palette": {
-          "bg": "#21150d",
-          "ink": "#f9f7f6",
-          "accent": "#4cf08b"
+          "bg": "#f2ebf9",
+          "ink": "#190e25",
+          "accent": "#716e09"
         },
-        "variety_changes": [
-          "base_hue moved to 23 (away from recent colours)"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
+        "made": 5,
+        "planned": 5,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "blueprint",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--03/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--04/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -979,5 +963,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

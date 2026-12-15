@@ -1,38 +1,38 @@
 {
-  "run_id": "49519935265",
-  "checked": "2026-12-15T11:22:06Z",
+  "run_id": "49576584171",
+  "checked": "2026-12-15T15:56:36Z",
   "stats": {
     "claimed": 3,
-    "approved": 1,
-    "tokens": 127483,
-    "tokens_per_approved": 127483,
+    "approved": 2,
+    "tokens": 97025,
+    "tokens_per_approved": 48512,
     "agents": {
       "scriptwriter": 3,
-      "hook_specialist": 1,
-      "art_director": 1,
-      "video_producer": 1,
-      "video_qa": 1,
+      "hook_specialist": 2,
+      "art_director": 2,
+      "video_producer": 2,
+      "video_qa": 2,
       "supervisor": 2,
       "topic_scout": 1,
       "research_agent": 3,
       "copyright_guard": 2
     },
-    "failed_runs": 2,
-    "qa_reels": 1,
-    "model_calls": 42,
-    "model_failures": 33
+    "failed_runs": 1,
+    "qa_reels": 2,
+    "model_calls": 30,
+    "model_failures": 17
   },
   "problems": [
     {
       "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 2x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN",
+      "title": "scriptwriter failed 1x",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
       "severity": "high"
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "11 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"

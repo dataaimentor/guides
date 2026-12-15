@@ -1,8 +1,96 @@
 {
   "agent": "hook_specialist",
-  "runs": 51,
+  "runs": 53,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:41:37Z",
+      "finished": "2026-12-15T15:42:25Z",
+      "seconds": 48.75,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "picked [story] A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail. | cover warning: One schema change ==broke== our pipeline (score 9.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "5ddf29a02896",
+          "e2fbd328146b",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "6ca33deaf459"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "story",
+          "cover_arm": "warning",
+          "theta": 0.1918
+        },
+        "cover": {
+          "style": "warning",
+          "title": "One schema change ==broke== our pipeline",
+          "sticker": "S3 is not safe alone"
+        },
+        "hook": {
+          "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
+          "pattern": "story",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:34:05Z",
+      "finished": "2026-12-15T15:34:32Z",
+      "seconds": 26.63,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages. | cover warning: Silent failures ==crash== pipelines at 2 AM (score 8.0, similarity 0.00)"
+      ],
+      "decisions": {
+        "recalled": [
+          "317c87f92b63",
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "warning",
+          "theta": 0.189
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Silent failures ==crash== pipelines at 2 AM",
+          "sticker": "Missed alerts cost hours"
+        },
+        "hook": {
+          "spoken": "Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -433,115 +521,54 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Defining the Data Engineer Role",
-      "status": "ok",
-      "started": "2026-12-10T15:38:12Z",
-      "finished": "2026-12-10T15:38:34Z",
-      "seconds": 21.86,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "picked [question] What if you could trigger the whole ingestion with a single command? | cover question: One command to ==load== all logs? (score 8.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "One command to ==load== all logs?",
-          "sticker": "Automation matters"
-        },
-        "hook": {
-          "spoken": "What if you could trigger the whole ingestion with a single command?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Ingestion: From Sources to Landing Zone",
-      "status": "ok",
-      "started": "2026-12-10T15:37:06Z",
-      "finished": "2026-12-10T15:37:29Z",
-      "seconds": 22.98,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "picked [contrarian] Think batch loads are safest? Real‑time Kafka ingestion can actually reduce errors and cost. | cover question: Batch loads safest? *Think* again? (score 8.0, similarity 0.14)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "question",
-          "title": "Batch loads safest? *Think* again?",
-          "sticker": "Challenge the norm"
-        },
-        "hook": {
-          "spoken": "Think batch loads are safest? Real‑time Kafka ingestion can actually reduce errors and cost.",
-          "pattern": "contrarian",
-          "score": 8.0,
-          "adjusted": 6.5,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T11:14:27Z",
-    "finished": "2026-12-15T11:14:47Z",
-    "seconds": 20.3,
-    "run_id": "49519935265",
+    "started": "2026-12-15T15:41:37Z",
+    "finished": "2026-12-15T15:42:25Z",
+    "seconds": 48.75,
+    "run_id": "49576584171",
     "error": null,
     "log": [
-      "picked [number] Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms. | cover number: ==5×== fewer packets keep latency <200 ms (score 7.0, similarity 0.09)"
+      "picked [story] A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail. | cover warning: One schema change ==broke== our pipeline (score 9.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
         "5ddf29a02896",
-        "49c443b0af8a",
-        "6ca33deaf459",
         "e2fbd328146b",
-        "bc4131a6cddc"
+        "bc4131a6cddc",
+        "798798cb66d6",
+        "6ca33deaf459"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "number",
-        "cover_arm": "number",
-        "trials": 0
+        "mode": "exploit",
+        "arm": "story",
+        "cover_arm": "warning",
+        "theta": 0.1918
       },
       "cover": {
-        "style": "number",
-        "title": "==5×== fewer packets keep latency <200 ms",
-        "sticker": "Edge batching wins",
-        "big": "5×"
+        "style": "warning",
+        "title": "One schema change ==broke== our pipeline",
+        "sticker": "S3 is not safe alone"
       },
       "hook": {
-        "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
-        "pattern": "number",
-        "score": 7.0,
-        "adjusted": 7.0,
-        "candidates": 3
+        "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
+        "pattern": "story",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

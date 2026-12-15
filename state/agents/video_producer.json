@@ -1,8 +1,69 @@
 {
   "agent": "video_producer",
-  "runs": 70,
+  "runs": 72,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:44:19Z",
+      "finished": "2026-12-15T15:46:18Z",
+      "seconds": 119.45,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "rendered 49.26s, 1182 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.26,
+          "frames": 1182,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:36:43Z",
+      "finished": "2026-12-15T15:38:25Z",
+      "seconds": 101.47,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "rendered 49.22s, 1181 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.22,
+          "frames": 1181,
+          "voice": "am_michael",
+          "text_scale": [
+            0.92,
+            1,
+            1,
+            1,
+            0.48,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -309,92 +370,31 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:20:39Z",
-      "finished": "2026-12-12T10:22:15Z",
-      "seconds": 96.17,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 43.28,
-          "frames": 1039,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.88,
-            0.48,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:16:13Z",
-      "finished": "2026-12-12T10:17:50Z",
-      "seconds": 96.72,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "rendered 43.28s, 1039 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 43.28,
-          "frames": 1039,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.88,
-            0.48,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T11:17:22Z",
-    "finished": "2026-12-15T11:19:08Z",
-    "seconds": 106.06,
-    "run_id": "49519935265",
+    "started": "2026-12-15T15:44:19Z",
+    "finished": "2026-12-15T15:46:18Z",
+    "seconds": 119.45,
+    "run_id": "49576584171",
     "error": null,
     "log": [
-      "rendered 66.67s, 1600 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 49.26s, 1182 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 66.67,
-        "frames": 1600,
+        "duration_sec": 49.26,
+        "frames": 1182,
         "voice": "am_michael",
         "text_scale": [
-          0.88,
           1,
           1,
-          0.48,
           1,
           1,
-          0.84,
+          1,
+          1,
           1
         ]
       }
@@ -405,5 +405,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

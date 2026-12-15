@@ -1,8 +1,60 @@
 {
   "agent": "copyright_guard",
-  "runs": 16,
+  "runs": 18,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:30:49Z",
+      "finished": "2026-12-15T15:30:49Z",
+      "seconds": 0.01,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:30:26Z",
+      "finished": "2026-12-15T15:30:26Z",
+      "seconds": 0.01,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -258,66 +310,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T14:57:45Z",
-      "finished": "2026-12-12T14:57:45Z",
-      "seconds": 0.0,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T10:11:01Z",
-      "finished": "2026-12-12T10:11:01Z",
-      "seconds": 0.0,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T10:34:54Z",
-    "finished": "2026-12-15T10:34:54Z",
+    "started": "2026-12-15T15:30:49Z",
+    "finished": "2026-12-15T15:30:49Z",
     "seconds": 0.01,
-    "run_id": "49519935265",
+    "run_id": "49576584171",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -329,8 +330,8 @@
         "sources": [
           "Wikipedia (open)",
           "Wikipedia (open)",
-          "arXiv (open)",
-          "arXiv (open)"
+          "Wikipedia (open)",
+          "Wikipedia (open)"
         ]
       }
     },
@@ -340,5 +341,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

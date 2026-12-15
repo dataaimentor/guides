@@ -1,8 +1,99 @@
 {
   "agent": "scriptwriter",
-  "runs": 217,
-  "failures": 146,
+  "runs": 220,
+  "failures": 147,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:40:50Z",
+      "finished": "2026-12-15T15:41:37Z",
+      "seconds": 46.16,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "editor: 2 fixes applied: 4. On-screen text exceeds 6 words in multiple scenes; labels repeat narration. 5. Scenes lack concrete examples or code; claims are generic.",
+        "[Myth vs fact / compare] 6 scenes, 97 words: compare > code > terminal > flow > quiz > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "0c51f0d1bc9f",
+          "6aacb28d99b5",
+          "680a53362519",
+          "59fe21f6e2be",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 2
+        },
+        "format": {
+          "format": "Myth vs fact",
+          "device": "compare"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-15T15:32:44Z",
+      "finished": "2026-12-15T15:56:15Z",
+      "seconds": 1410.25,
+      "run_id": "49576584171",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: 5-9 scenes required | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 14 column 14 (char 484)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"replace\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"code\",\\n      \"narration\": \"First, we'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 11
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:32:43Z",
+      "finished": "2026-12-15T15:34:05Z",
+      "seconds": 82.09,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "[build_it / replace] 7 scenes, 86 words: points > code > terminal > replace > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "510945cd960d",
+          "a66363b28b30",
+          "efca86242c14",
+          "413361efd1ca",
+          "9a9d805c0fdd"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "build_it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -249,144 +340,40 @@
       },
       "models": [],
       "model_failures": 12
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:44:54Z",
-      "finished": "2026-12-12T21:45:48Z",
-      "seconds": 54.8,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "editor: 2 fixes applied: 4.1 On-screen text exceeds 6 words: 'Client adds optional risk_score to event payload'. 4.2 On-screen text includes code lines in scene 2, violating the short label rule.",
-        "[Incident file / replace] 6 scenes, 128 words: scenario > code > terminal > replace > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "4dbe998246af",
-          "9e7fb57b9adf",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 2
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 4
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T15:07:37Z",
-      "finished": "2026-12-12T15:20:44Z",
-      "seconds": 787.86,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "editor: 1 fixes applied: 4. On-screen text exceeds 6 words in several scenes: scenario screen lines 3-5, terminal screen line 6, replace screen line 5. Need to shorten to ≤6 words.",
-        "[incident file / numbered migration steps] 8 scenes, 138 words: scenario > compare > code > terminal > replace > flow > quiz > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "9e7fb57b9adf",
-          "2396d0eaae7b",
-          "bbfbeec57ff9",
-          "abac9b44cf45",
-          "c0057ac6a94d"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 1
-        },
-        "format": {
-          "format": "incident file",
-          "device": "numbered migration steps"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b",
-        "nvidia:minimaxai/minimax-m3.1-flash"
-      ],
-      "model_failures": 13
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T14:59:29Z",
-      "finished": "2026-12-12T15:01:20Z",
-      "seconds": 111.71,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "[Incident file / scenario + terminal] 7 scenes, 83 words: scenario > replace > code > terminal > replace > compare > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "b3d99515e446",
-          "9a169fe8d2b2",
-          "bd976dbad579",
-          "36ad4d45b165"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "scenario + terminal"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T11:14:00Z",
-    "finished": "2026-12-15T11:14:27Z",
-    "seconds": 27.2,
-    "run_id": "49519935265",
+    "started": "2026-12-15T15:40:50Z",
+    "finished": "2026-12-15T15:41:37Z",
+    "seconds": 46.16,
+    "run_id": "49576584171",
     "error": null,
     "log": [
-      "editor: 5 fixes applied: 1. Shorten all on‑screen text in the first scene to 6 words or fewer. 2. Replace the label \"Target <200ms E2E latency vs 2 Mbps uplink constraint\" with \"<200ms E2E latency, 2 Mbps uplink\". 3. Replace ",
-      "[Incident file / Swap list] 7 scenes, 120 words: scenario > replace > replace > flow > terminal > stat > recap"
+      "editor: 2 fixes applied: 4. On-screen text exceeds 6 words in multiple scenes; labels repeat narration. 5. Scenes lack concrete examples or code; claims are generic.",
+      "[Myth vs fact / compare] 6 scenes, 97 words: compare > code > terminal > flow > quiz > recap"
     ],
     "decisions": {
       "recalled": [
-        "ff76ed100c0d",
-        "f5217a6ee5d9",
-        "f905c69cd6bb",
-        "ef2572ce75a6",
+        "0c51f0d1bc9f",
+        "6aacb28d99b5",
+        "680a53362519",
+        "59fe21f6e2be",
         "abac9b44cf45"
       ],
       "research_facts": 4,
       "critique": {
         "critique": "on",
-        "critique_points": 5
+        "critique_points": 2
       },
       "format": {
-        "format": "Incident file",
-        "device": "Swap list"
+        "format": "Myth vs fact",
+        "device": "compare"
       }
     },
     "models": [
+      "groq:openai/gpt-oss-120b",
       "groq:openai/gpt-oss-20b",
       "groq:qwen/qwen3.8-27b"
     ],
@@ -395,5 +382,5 @@
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

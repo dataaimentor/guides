@@ -1,8 +1,87 @@
 {
   "agent": "research_agent",
-  "runs": 18,
+  "runs": 21,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Object Storage vs Columnar Warehouse",
+      "status": "ok",
+      "started": "2026-12-15T15:30:27Z",
+      "finished": "2026-12-15T15:30:49Z",
+      "seconds": 22.23,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "ORM translates data between relational databases and object-oriented code, forming a virtual object database usable within programs.",
+          "Digital information is encoded as strings of discrete symbols, typically binary bits that can be 0 or 1.",
+          "MariaDB is an open-source relational database system derived from MySQL after a 2009 fork by its original developers.",
+          "The entity‑attribute‑value model stores sparse, ad‑hoc properties efficiently, resembling a sparse matrix representation."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-15T15:30:26Z",
+      "finished": "2026-12-15T15:30:27Z",
+      "seconds": 0.74,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Implementing Data Quality Tests",
+      "status": "ok",
+      "started": "2026-12-15T15:30:21Z",
+      "finished": "2026-12-15T15:30:26Z",
+      "seconds": 5.03,
+      "run_id": "49576584171",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Software testing checks whether software meets its intended goals and satisfies expectations.",
+          "Site reliability engineering focuses on automating monitoring and improving availability of deployed software services.",
+          "Data engineering applies software engineering methods to build data systems for collection, storage, and analysis.",
+          "Test-driven development writes failing unit tests first, then adds minimal code to pass them before refactoring."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Low‑Latency Ingestion on Limited Bandwidth",
       "status": "ok",
@@ -244,113 +323,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T21:43:33Z",
-      "finished": "2026-12-12T21:43:40Z",
-      "seconds": 6.67,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "Orchestration in system administration automates setting up, coordinating, deploying, and managing software and computer systems.",
-          "RISCBench provides a kernel benchmark suite that evaluates how efficiently heterogeneous RISC‑V platforms handle orchestration.",
-          "Microsoft Fabric merges Azure Synapse, Data Factory, and Power BI into one SaaS analytics solution.",
-          "MLOps aims to consistently deploy and sustain machine‑learning models in production."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T14:57:47Z",
-      "finished": "2026-12-12T14:57:53Z",
-      "seconds": 5.8,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Schema migration involves tracking and applying stepwise, possibly reversible updates to a relational database's structure.",
-          "Data engineering constructs data platforms that support collection, storage, and processing for later analysis and machine learning.",
-          "Preparing data for analysis typically requires significant compute power, storage capacity, and transformation pipelines.",
-          "LLMatch divides schema matching into preparation, candidate selection, and column‑level alignment phases."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T14:57:45Z",
-      "finished": "2026-12-12T14:57:47Z",
-      "seconds": 2.29,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "A partition is an independent segment of a logical database; each data item resides in exactly one partition.",
-          "Partitioning improves manageability, performance, availability, and load balancing in distributed database systems.",
-          "ARINC 653 defines space and time partitioning for safety‑critical avionics RTOS, enabling multiple applications of varying levels on shared hardware.",
-          "Data engineering constructs data systems for collection, storage, and processing, supporting analysis, data science, and machine‑learning workloads."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Low‑Latency Ingestion on Limited Bandwidth",
+    "subject": "Object Storage vs Columnar Warehouse",
     "status": "ok",
-    "started": "2026-12-15T10:34:50Z",
-    "finished": "2026-12-15T10:34:54Z",
-    "seconds": 4.26,
-    "run_id": "49519935265",
+    "started": "2026-12-15T15:30:27Z",
+    "finished": "2026-12-15T15:30:49Z",
+    "seconds": 22.23,
+    "run_id": "49576584171",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 9,
+        "found": 8,
         "approved": 6
       },
       "facts": [
-        "Stream processing treats continuous event sequences as primary inputs and outputs for computation.",
-        "Tiered‑Latency DRAM adds a fast, low‑capacity near segment to reduce memory access latency.",
-        "Event‑camera pixel bandwidth scales with light intensity, limiting data rates and causing motion blur under low‑light.",
-        "USB4, released 2019, provides up to 40 Gbps throughput, enabling fast edge‑side data transport."
+        "ORM translates data between relational databases and object-oriented code, forming a virtual object database usable within programs.",
+        "Digital information is encoded as strings of discrete symbols, typically binary bits that can be 0 or 1.",
+        "MariaDB is an open-source relational database system derived from MySQL after a 2009 fork by its original developers.",
+        "The entity‑attribute‑value model stores sparse, ad‑hoc properties efficiently, resembling a sparse matrix representation."
       ]
     },
     "models": [
@@ -361,5 +356,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-15T11:22:06Z"
+  "updated": "2026-12-15T15:56:36Z"
 }

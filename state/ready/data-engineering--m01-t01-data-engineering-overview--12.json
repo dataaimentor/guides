@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t01-data-engineering-overview--12",
+  "title": "Implementing Data Quality Tests",
+  "domain": "data-engineering",
+  "run_id": "49576584171",
+  "artifact": "reel-data-engineering--m01-t01-data-engineering-overview--12",
+  "sha256": "d82bd8709863922e88af6d8bc5ea2094571ccaefe9623be458ce6369c8abf314",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 12",
+  "hook": {
+    "spoken": "Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages.",
+    "pattern": "costly_mistake",
+    "score": 8.0,
+    "why": "Specific failure time and impact are clear.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "warning",
+      "theta": 0.189
+    },
+    "cover_style": "warning",
+    "cover_title": "Silent failures crash pipelines at 2 AM"
+  },
+  "caption_preview": "Silent failures crash pipelines at 2 AM\n\nData pipelines often let bad rows slip through, causing downstream errors.\nGreat Expectations lets you codify checks an",
+  "created": "2026-12-15T15:39:25Z",
+  "meta": {
+    "format": "build_it",
+    "device": "replace",
+    "sources": 2,
+    "template": "window",
+    "critique": "off"
+  }
+}
