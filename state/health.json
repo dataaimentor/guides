@@ -1,18 +1,19 @@
 {
-  "checked": "2026-12-15T14:09:02Z",
-  "level": "green",
-  "problems": [],
+  "checked": "2026-12-15T15:29:35Z",
+  "level": "amber",
+  "problems": [
+    "only 1 approved reels ready (0.5 days)"
+  ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 59,
   "course_progress": {
-    "posted": 13,
+    "posted": 14,
     "planned_lessons": 74
   },
   "next_up": [
-    "Performance Tuning a Data Warehouse Query",
     "Low‑Latency Ingestion on Limited Bandwidth"
   ],
   "parked": [],
@@ -71,7 +72,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-15T10:34:10Z"
+      "at": "2026-12-15T15:29:35Z"
     }
   }
 }

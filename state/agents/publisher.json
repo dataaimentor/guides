@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 32,
+  "runs": 33,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-15T15:29:29Z",
+      "finished": "2026-12-15T15:29:35Z",
+      "seconds": 6.11,
+      "run_id": "49576461196",
+      "error": null,
+      "log": [
+        "released reel-2026-12-15-performance-tuning-a-data-warehouse-quer - Zapier posts it to Instagram; saved archive/reel-2026-12-15-performance-tuning-a-data-warehouse-quer.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
+          "title": "Performance Tuning a Data Warehouse Query",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 10"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -278,48 +304,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-10T15:34:47Z",
-      "finished": "2026-12-10T15:34:53Z",
-      "seconds": 5.94,
-      "run_id": "48582067064",
-      "error": null,
-      "log": [
-        "released reel-2026-12-10-bridging-data-science-and-operations - Zapier posts it to Instagram; saved archive/reel-2026-12-10-bridging-data-science-and-operations.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-10-bridging-data-science-and-operations",
-          "title": "Bridging Data Science and Operations",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 2"
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-15T10:34:04Z",
-    "finished": "2026-12-15T10:34:10Z",
-    "seconds": 6.19,
-    "run_id": "49519853915",
+    "started": "2026-12-15T15:29:29Z",
+    "finished": "2026-12-15T15:29:35Z",
+    "seconds": 6.11,
+    "run_id": "49576461196",
     "error": null,
     "log": [
-      "released reel-2026-12-15-data-contracts-with-product-teams - Zapier posts it to Instagram; saved archive/reel-2026-12-15-data-contracts-with-product-teams.mp4"
+      "released reel-2026-12-15-performance-tuning-a-data-warehouse-quer - Zapier posts it to Instagram; saved archive/reel-2026-12-15-performance-tuning-a-data-warehouse-quer.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-15-data-contracts-with-product-teams",
-        "title": "Data Contracts with Product Teams",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 11"
+        "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
+        "title": "Performance Tuning a Data Warehouse Query",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 10"
       },
       "release_asset": {
-        "tag": "reel-2026-12-15-data-contracts-with-product-teams",
+        "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
         "verified": true,
         "attempt": 1
       }
@@ -330,5 +335,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-15T10:34:10Z"
+  "updated": "2026-12-15T15:29:35Z"
 }
