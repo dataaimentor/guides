@@ -1,8 +1,88 @@
 {
   "agent": "research_agent",
-  "runs": 22,
+  "runs": 25,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T14:43:32Z",
+      "finished": "2026-12-16T14:43:38Z",
+      "seconds": 5.56,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "wikipedia failed for 'Data Lifecycle Schema': HTTPError: HTTP Error 429: Too Many Requests",
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Ingres is a proprietary SQL relational database system designed for large commercial and government applications.",
+          "IBM CICS provides mixed-language application servers for online transaction management on z/OS and z/VSE mainframes.",
+          "Proximal Gradient Descent is applied in data‑parallel settings where data is partitioned across samples.",
+          "A polynomial‑time outlier‑filtering method enables robust gradient filtering under heterogeneous Byzantine attacks."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Delta Lake on S3 with PySpark",
+      "status": "ok",
+      "started": "2026-12-16T14:43:28Z",
+      "finished": "2026-12-16T14:43:32Z",
+      "seconds": 4.08,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Delta Lake appears in a 2026 compiled list of data‑engineering platforms used by data scientists.",
+          "A 2024 study showed Delta Lake tables storing tensors reduced space and time compared to traditional serialization.",
+          "Watermark objects define a reference point for incremental data sync, similar to Spark streaming checkpoints.",
+          "The paper introduced sparse encoding within Delta Lake to improve multidimensional array storage efficiency."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-16T14:43:23Z",
+      "finished": "2026-12-16T14:43:28Z",
+      "seconds": 4.78,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Kafka Consumer in Python (Avro)",
       "status": "ok",
@@ -234,109 +314,31 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T14:58:44Z",
-      "finished": "2026-12-13T14:58:48Z",
-      "seconds": 3.93,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Data contracts link business and technology by specifying detailed schemas, quality rules, SLAs, and behavior.",
-          "YAML is a widely used format for expressing data contracts.",
-          "Data engineering builds systems that collect and make data usable for analysis and machine learning.",
-          "A data model organizes data elements and defines relationships between real-world entities."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T14:58:38Z",
-      "finished": "2026-12-13T14:58:44Z",
-      "seconds": 5.72,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Data warehouses serve as centralized repositories that integrate data from multiple sources for reporting and analysis.",
-          "Data engineering involves building data systems to collect, store, and prepare data for analysis and machine learning.",
-          "A database is a structured data set overseen by a DBMS, allowing users and applications to store and examine information.",
-          "Site reliability engineering focuses on automating operations to maintain high availability and performance of large software services."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T14:58:32Z",
-      "finished": "2026-12-13T14:58:38Z",
-      "seconds": 5.78,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "Orchestration handles the automated setup, linking, rollout, and upkeep of IT systems and applications.",
-          "Non‑preemptive scheduling with release times, deadlines, and processing times is NP‑hard for any λ>1, even on two machines.",
-          "RISCBench provides a benchmark suite to measure orchestration efficiency in heterogeneous RISC‑V based accelerator systems.",
-          "Microsoft Fabric unifies data engineering, integration, warehousing, and analytics in a SaaS platform, supporting end‑to‑end pipeline orchestration."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Kafka Consumer in Python (Avro)",
+    "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-15T21:46:20Z",
-    "finished": "2026-12-15T21:46:24Z",
-    "seconds": 3.99,
-    "run_id": "49655220210",
+    "started": "2026-12-16T14:43:32Z",
+    "finished": "2026-12-16T14:43:38Z",
+    "seconds": 5.56,
+    "run_id": "49823002218",
     "error": null,
     "log": [
-      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "wikipedia failed for 'Data Lifecycle Schema': HTTPError: HTTP Error 429: Too Many Requests",
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
         "found": 6,
         "approved": 6
       },
-      "facts": []
+      "facts": [
+        "Ingres is a proprietary SQL relational database system designed for large commercial and government applications.",
+        "IBM CICS provides mixed-language application servers for online transaction management on z/OS and z/VSE mainframes.",
+        "Proximal Gradient Descent is applied in data‑parallel settings where data is partitioned across samples.",
+        "A polynomial‑time outlier‑filtering method enables robust gradient filtering under heterogeneous Byzantine attacks."
+      ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -346,5 +348,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-15T22:00:54Z"
+  "updated": "2026-12-16T15:24:54Z"
 }

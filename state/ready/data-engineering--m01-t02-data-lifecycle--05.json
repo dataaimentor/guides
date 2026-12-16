@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--05",
+  "title": "Delta Lake on S3 with PySpark",
+  "domain": "data-engineering",
+  "run_id": "49823002218",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--05",
+  "sha256": "e878069d0a8cc200a7a92c10d08b6b1137f756c9c0c42347f1175ce79e7b731f",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 18",
+  "hook": {
+    "spoken": "Delta MERGE upserts run up to ten times faster than full overwrite.",
+    "pattern": "number",
+    "score": 9.0,
+    "why": "Provides a real, measurable performance gain.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "number",
+      "cover_arm": "number",
+      "theta": 0.1685
+    },
+    "cover_style": "number",
+    "cover_title": "Delta MERGE is 10× faster than overwrite"
+  },
+  "caption_preview": "Delta MERGE is 10× faster than overwrite\n\nBuilding a lakehouse on S3? Delta Lake brings ACID transactions to object storage.\n\nThe key is configuring checkpoints",
+  "created": "2026-12-16T15:18:11Z",
+  "meta": {
+    "format": "Build it",
+    "device": "replace",
+    "sources": 1,
+    "template": "orbit",
+    "critique": "on",
+    "critique_points": 5
+  }
+}

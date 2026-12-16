@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 50,
+  "runs": 51,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-16T14:43:23Z",
+      "finished": "2026-12-16T14:43:23Z",
+      "seconds": 0.03,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "Data Engineering: 57 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 57,
+        "next_lessons": [
+          "Kafka Consumer in Python (Avro)",
+          "Delta Lake on S3 with PySpark",
+          "Schema Evolution & Partition Pruning Performance",
+          "ETL vs ELT Paradigm Shift",
+          "Spark Structured Streaming Window Aggregation"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-09T21:44:42Z",
-      "finished": "2026-12-09T21:44:42Z",
-      "seconds": 0.04,
-      "run_id": "48412484600",
-      "error": null,
-      "log": [
-        "Data Engineering: 31 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 31,
-        "next_lessons": [
-          "S3 eventual consistency causing duplicate processing",
-          "ACID vs BASE for analytics workloads",
-          "Dimensional model in Snowflake vs DynamoDB",
-          "Sub‑second dashboard latency requirement",
-          "Scaling joins across sharded PostgreSQL clusters"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-15T21:46:20Z",
-    "finished": "2026-12-15T21:46:20Z",
+    "started": "2026-12-16T14:43:23Z",
+    "finished": "2026-12-16T14:43:23Z",
     "seconds": 0.03,
-    "run_id": "49655220210",
+    "run_id": "49823002218",
     "error": null,
     "log": [
       "Data Engineering: 57 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-15T22:00:54Z"
+  "updated": "2026-12-16T15:24:54Z"
 }

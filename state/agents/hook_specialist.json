@@ -1,8 +1,97 @@
 {
   "agent": "hook_specialist",
-  "runs": 53,
+  "runs": 55,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T15:19:48Z",
+      "finished": "2026-12-16T15:20:15Z",
+      "seconds": 27.54,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "picked [question] Why does Spark read the whole lake after you add a dozen nullable columns? | cover question: Why does Spark read the ==whole== lake? (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "question",
+          "cover_arm": "question",
+          "trials": 1
+        },
+        "cover": {
+          "style": "question",
+          "title": "Why does Spark read the ==whole== lake?",
+          "sticker": "Common surprise"
+        },
+        "hook": {
+          "spoken": "Why does Spark read the whole lake after you add a dozen nullable columns?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Delta Lake on S3 with PySpark",
+      "status": "ok",
+      "started": "2026-12-16T15:14:09Z",
+      "finished": "2026-12-16T15:14:17Z",
+      "seconds": 8.26,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "picked [number] Delta MERGE upserts run up to ten times faster than full overwrite. | cover number: Delta MERGE is ==10×== faster than overwrite (score 9.0, similarity 0.16)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "number",
+          "cover_arm": "number",
+          "theta": 0.1685
+        },
+        "cover": {
+          "style": "number",
+          "title": "Delta MERGE is ==10×== faster than overwrite",
+          "sticker": "Speed matters",
+          "big": "10×"
+        },
+        "hook": {
+          "spoken": "Delta MERGE upserts run up to ten times faster than full overwrite.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Object Storage vs Columnar Warehouse",
       "status": "ok",
@@ -445,130 +534,54 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Monitoring & Alerting",
-      "status": "ok",
-      "started": "2026-12-12T10:13:20Z",
-      "finished": "2026-12-12T10:13:53Z",
-      "seconds": 33.64,
-      "run_id": "48961639251",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue. | cover warning: Your pipeline ==shuts== when an ACL flips (score 8.0, similarity 0.09)"
-      ],
-      "decisions": {
-        "recalled": [
-          "bc4131a6cddc",
-          "317c87f92b63",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "warning",
-          "theta": 0.132
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Your pipeline ==shuts== when an ACL flips",
-          "sticker": "Costly oversight"
-        },
-        "hook": {
-          "spoken": "Leaving an ACL unchanged cost us three hours of pipeline downtime and missed revenue.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Storage & Modeling: Raw, Refined, Curated",
-      "status": "ok",
-      "started": "2026-12-10T15:43:05Z",
-      "finished": "2026-12-10T15:44:06Z",
-      "seconds": 60.91,
-      "run_id": "48582140090",
-      "error": null,
-      "log": [
-        "picked [question] Do you know which layer guarantees instant analytics queries without breaking SLAs? | cover versus: Raw vs Curated: Which powers dashboards? (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "cover": {
-          "style": "versus",
-          "title": "Raw vs Curated: Which powers dashboards?",
-          "sticker": "Choose wisely",
-          "a": "Raw",
-          "b": "Curated"
-        },
-        "hook": {
-          "spoken": "Do you know which layer guarantees instant analytics queries without breaking SLAs?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Object Storage vs Columnar Warehouse",
+    "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-15T15:41:37Z",
-    "finished": "2026-12-15T15:42:25Z",
-    "seconds": 48.75,
-    "run_id": "49576584171",
+    "started": "2026-12-16T15:19:48Z",
+    "finished": "2026-12-16T15:20:15Z",
+    "seconds": 27.54,
+    "run_id": "49823002218",
     "error": null,
     "log": [
-      "picked [story] A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail. | cover warning: One schema change ==broke== our pipeline (score 9.0, similarity 0.11)"
+      "picked [question] Why does Spark read the whole lake after you add a dozen nullable columns? | cover question: Why does Spark read the ==whole== lake? (score 8.0, similarity 0.05)"
     ],
     "decisions": {
       "recalled": [
-        "5ddf29a02896",
         "e2fbd328146b",
+        "5ddf29a02896",
         "bc4131a6cddc",
         "798798cb66d6",
-        "6ca33deaf459"
+        "499c88255512"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "story",
-        "cover_arm": "warning",
-        "theta": 0.1918
+        "mode": "explore",
+        "arm": "question",
+        "cover_arm": "question",
+        "trials": 1
       },
       "cover": {
-        "style": "warning",
-        "title": "One schema change ==broke== our pipeline",
-        "sticker": "S3 is not safe alone"
+        "style": "question",
+        "title": "Why does Spark read the ==whole== lake?",
+        "sticker": "Common surprise"
       },
       "hook": {
-        "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
-        "pattern": "story",
-        "score": 9.0,
-        "adjusted": 9.0,
-        "candidates": 5
+        "spoken": "Why does Spark read the whole lake after you add a dozen nullable columns?",
+        "pattern": "question",
+        "score": 8.0,
+        "adjusted": 8.0,
+        "candidates": 3
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-15T15:56:36Z"
+  "updated": "2026-12-16T15:24:54Z"
 }

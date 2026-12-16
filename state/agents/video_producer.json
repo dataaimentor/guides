@@ -1,8 +1,52 @@
 {
   "agent": "video_producer",
-  "runs": 72,
-  "failures": 0,
+  "runs": 74,
+  "failures": 1,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "failed",
+      "started": "2026-12-16T15:22:23Z",
+      "finished": "2026-12-16T15:22:43Z",
+      "seconds": 20.27,
+      "run_id": "49823002218",
+      "error": "ValueError: operands could not be broadcast together with shapes (1551376,) (1551375,) ",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Delta Lake on S3 with PySpark",
+      "status": "ok",
+      "started": "2026-12-16T15:16:11Z",
+      "finished": "2026-12-16T15:17:21Z",
+      "seconds": 70.21,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "rendered 46.98s, 1127 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 46.98,
+          "frames": 1127,
+          "voice": "am_michael",
+          "text_scale": [
+            0.92,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Object Storage vs Columnar Warehouse",
       "status": "ok",
@@ -307,103 +351,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T15:22:54Z",
-      "finished": "2026-12-12T15:24:29Z",
-      "seconds": 95.68,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "rendered 69.53s, 1669 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 69.53,
-          "frames": 1669,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T15:04:03Z",
-      "finished": "2026-12-12T15:05:29Z",
-      "seconds": 86.5,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "rendered 48.81s, 1171 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 48.81,
-          "frames": 1171,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Object Storage vs Columnar Warehouse",
-    "status": "ok",
-    "started": "2026-12-15T15:44:19Z",
-    "finished": "2026-12-15T15:46:18Z",
-    "seconds": 119.45,
-    "run_id": "49576584171",
-    "error": null,
-    "log": [
-      "rendered 49.26s, 1182 frames, voice am_michael, text scale 1.00-1.00"
-    ],
-    "decisions": {
-      "render": {
-        "duration_sec": 49.26,
-        "frames": 1182,
-        "voice": "am_michael",
-        "text_scale": [
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ]
-      }
-    },
+    "subject": "Schema Evolution & Partition Pruning Performance",
+    "status": "failed",
+    "started": "2026-12-16T15:22:23Z",
+    "finished": "2026-12-16T15:22:43Z",
+    "seconds": 20.27,
+    "run_id": "49823002218",
+    "error": "ValueError: operands could not be broadcast together with shapes (1551376,) (1551375,) ",
+    "log": [],
+    "decisions": {},
     "models": [],
     "model_failures": 0
   },
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-15T15:56:36Z"
+  "updated": "2026-12-16T15:24:54Z"
 }

@@ -1,12 +1,12 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 7,
+    "count": 8,
     "key": "failed:scriptwriter",
     "title": "scriptwriter failed 1x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m",
     "severity": "high",
-    "last_seen": "2026-12-15T22:00:55Z",
+    "last_seen": "2026-12-16T15:24:54Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -18,7 +18,7 @@
     "detail": "0 of 1 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-15T22:00:55Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-12T21:55:24Z"
   },
@@ -31,21 +31,21 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-15T22:00:55Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-12T21:55:24Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 7,
+    "count": 8,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "detail": "9 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash"
     ],
-    "last_seen": "2026-12-15T22:00:55Z",
+    "last_seen": "2026-12-16T15:24:54Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -94,6 +94,17 @@
     "detail": "0 facts for 1 lessons; sources unreachable or all rejected",
     "severity": "low",
     "last_seen": "2026-12-15T22:00:55Z",
+    "clean_runs": 1,
+    "status": "open"
+  },
+  "failed:video_producer": {
+    "first_seen": "2026-12-16T15:24:54Z",
+    "count": 1,
+    "key": "failed:video_producer",
+    "title": "video_producer failed 1x",
+    "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
+    "severity": "high",
+    "last_seen": "2026-12-16T15:24:54Z",
     "clean_runs": 0,
     "status": "open"
   }

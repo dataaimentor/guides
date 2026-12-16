@@ -1,56 +1,48 @@
 {
-  "run_id": "49655220210",
-  "checked": "2026-12-15T22:00:55Z",
+  "run_id": "49823002218",
+  "checked": "2026-12-16T15:24:54Z",
   "stats": {
-    "claimed": 1,
-    "approved": 0,
-    "tokens": 47390,
-    "tokens_per_approved": null,
+    "claimed": 3,
+    "approved": 1,
+    "tokens": 127293,
+    "tokens_per_approved": 127293,
     "agents": {
-      "scriptwriter": 1,
+      "scriptwriter": 3,
+      "hook_specialist": 2,
+      "art_director": 2,
+      "video_producer": 2,
+      "video_qa": 1,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 1
+      "research_agent": 3,
+      "copyright_guard": 2
     },
-    "failed_runs": 1,
-    "qa_reels": 0,
-    "model_calls": 12,
-    "model_failures": 11
+    "failed_runs": 2,
+    "qa_reels": 1,
+    "model_calls": 39,
+    "model_failures": 27
   },
   "problems": [
     {
       "key": "failed:scriptwriter",
       "title": "scriptwriter failed 1x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m",
       "severity": "high"
     },
     {
-      "key": "none:approved",
-      "title": "Run approved no reel",
-      "detail": "0 of 1 lessons approved",
+      "key": "failed:video_producer",
+      "title": "video_producer failed 1x",
+      "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
       "severity": "high"
-    },
-    {
-      "key": "provider:groq",
-      "title": "Model provider groq fails most calls",
-      "detail": "4 of 5 calls failed",
-      "severity": "medium",
-      "retired": []
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "9 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"
       ]
-    },
-    {
-      "key": "junk:no_research",
-      "title": "Research found no usable facts",
-      "detail": "0 facts for 1 lessons; sources unreachable or all rejected",
-      "severity": "low"
     }
   ]
 }

@@ -1,8 +1,99 @@
 {
   "agent": "scriptwriter",
-  "runs": 221,
-  "failures": 148,
+  "runs": 224,
+  "failures": 149,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T15:19:36Z",
+      "finished": "2026-12-16T15:19:47Z",
+      "seconds": 11.71,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "[scenario / replace] 7 scenes, 135 words: scenario > replace > replace > code > terminal > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d8303738e289",
+          "0f8c13c56a2c",
+          "ab18677d14d3",
+          "abac9b44cf45",
+          "be2b85fadf12"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "scenario",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-16T14:45:20Z",
+      "finished": "2026-12-16T15:24:31Z",
+      "seconds": 2351.45,
+      "run_id": "49823002218",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting propert",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 17
+    },
+    {
+      "subject": "Delta Lake on S3 with PySpark",
+      "status": "ok",
+      "started": "2026-12-16T14:45:03Z",
+      "finished": "2026-12-16T15:14:09Z",
+      "seconds": 1745.75,
+      "run_id": "49823002218",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. In scene 2, replace the on‑screen text \"Delta adds transaction log and schema enforcement\" with \"Delta transaction log & schema enforcement\" (6 words). 2. In scene 6, replace the on‑screen text \"SQ",
+        "[Build it / replace] 7 scenes, 97 words: points > replace > code > terminal > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "f9ca923ee018",
+          "6ffd0f206cfe",
+          "149758b642cd",
+          "ab5e5145a079",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 9
+    },
     {
       "subject": "Kafka Consumer in Python (Avro)",
       "status": "failed",
@@ -236,134 +327,43 @@
       },
       "models": [],
       "model_failures": 10
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T15:09:19Z",
-      "finished": "2026-12-13T15:10:02Z",
-      "seconds": 43.14,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. In the scenario scene, replace the long descriptive lines with concise labels (e.g., 'Client scenario', 'Daily sales feed', 'Latency <2h', 'Fixed columns', 'No contract', 'Field mismatch', 'SLA mis",
-        "[Incident file / replace] 7 scenes, 123 words: scenario > replace > replace > code > terminal > compare > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "bf3afc7b3e96",
-          "ef9f09ca6af5",
-          "89fb9cbb97b2",
-          "50385570c01e",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:00:14Z",
-      "finished": "2026-12-13T15:11:06Z",
-      "seconds": 651.77,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "[incident / replace] 6 scenes, 98 words: scenario > replace > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "5600dcf5b931",
-          "d4f55b5c9247",
-          "4616c74d1933",
-          "abac9b44cf45",
-          "a942b7519142"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "incident",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b"
-      ],
-      "model_failures": 11
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T15:00:12Z",
-      "finished": "2026-12-13T15:01:30Z",
-      "seconds": 78.03,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "[Build it / Numbered badge (#01, #02, #03)] 7 scenes, 98 words: flow > code > replace > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "5d63f26031b8",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "b0008bc30949"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Build it",
-          "device": "Numbered badge (#01, #02, #03)"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Kafka Consumer in Python (Avro)",
-    "status": "failed",
-    "started": "2026-12-15T21:48:07Z",
-    "finished": "2026-12-15T22:00:30Z",
-    "seconds": 743.13,
-    "run_id": "49655220210",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Unterminated string starting at: line 6 column 7 (char 74)); it began '{\\n  \"format\": \"Swap list\",\\n  \"device\": \"badge\",\\n  \"scenes\": [\\n    {\\n      \"type'",
-    "log": [],
+    "subject": "Schema Evolution & Partition Pruning Performance",
+    "status": "ok",
+    "started": "2026-12-16T15:19:36Z",
+    "finished": "2026-12-16T15:19:47Z",
+    "seconds": 11.71,
+    "run_id": "49823002218",
+    "error": null,
+    "log": [
+      "[scenario / replace] 7 scenes, 135 words: scenario > replace > replace > code > terminal > compare > recap"
+    ],
     "decisions": {
       "recalled": [
+        "d8303738e289",
+        "0f8c13c56a2c",
+        "ab18677d14d3",
         "abac9b44cf45",
-        "c0057ac6a94d",
-        "3fedf8c3fe1d",
-        "7d27ec349a7c",
-        "510945cd960d"
-      ]
+        "be2b85fadf12"
+      ],
+      "research_facts": 4,
+      "critique": {
+        "critique": "off"
+      },
+      "format": {
+        "format": "scenario",
+        "device": "replace"
+      }
     },
-    "models": [],
-    "model_failures": 11
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-15T22:00:54Z"
+  "updated": "2026-12-16T15:24:54Z"
 }

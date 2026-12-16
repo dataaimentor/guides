@@ -1,27 +1,27 @@
 {
-  "checked": "2026-12-16T14:43:04Z",
+  "checked": "2026-12-16T15:24:54Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter"
+    "last run failed for: video_producer"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 57,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 56,
   "course_progress": {
     "posted": 16,
     "planned_lessons": 74
   },
   "next_up": [
-    "Object Storage vs Columnar Warehouse"
+    "Object Storage vs Columnar Warehouse",
+    "Delta Lake on S3 with PySpark"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-15T22:00:54Z"
+      "at": "2026-12-16T14:43:23Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-15T21:46:20Z"
+      "at": "2026-12-16T14:43:23Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,31 +37,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-15T21:46:24Z"
+      "at": "2026-12-16T14:43:38Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-15T15:30:49Z"
+      "at": "2026-12-16T14:43:38Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-15T22:00:30Z"
+      "status": "ok",
+      "at": "2026-12-16T15:19:47Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-15T15:42:25Z"
+      "at": "2026-12-16T15:20:15Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-15T15:44:19Z"
+      "at": "2026-12-16T15:22:23Z"
     },
     "video_producer": {
-      "status": "ok",
-      "at": "2026-12-15T15:46:18Z"
+      "status": "failed",
+      "at": "2026-12-16T15:22:43Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-15T15:46:56Z"
+      "at": "2026-12-16T15:18:10Z"
     },
     "engagement_analyst": {
       "status": "ok",

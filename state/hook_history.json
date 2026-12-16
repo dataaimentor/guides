@@ -112,5 +112,11 @@
     "pattern": "story",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--04"
+  },
+  {
+    "spoken": "Delta MERGE upserts run up to ten times faster than full overwrite.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--05"
   }
 ]
