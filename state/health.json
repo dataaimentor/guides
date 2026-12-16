@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-16T07:26:46Z",
+  "checked": "2026-12-16T09:43:09Z",
   "level": "amber",
   "problems": [
     "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 57,
   "course_progress": {
-    "posted": 14,
+    "posted": 15,
     "planned_lessons": 74
   },
   "next_up": [
-    "Low‑Latency Ingestion on Limited Bandwidth",
     "Implementing Data Quality Tests",
     "Object Storage vs Columnar Warehouse"
   ],
@@ -74,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-15T15:29:35Z"
+      "at": "2026-12-16T09:43:09Z"
     }
   }
 }

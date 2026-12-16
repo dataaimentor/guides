@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 33,
+  "runs": 34,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-16T09:43:03Z",
+      "finished": "2026-12-16T09:43:09Z",
+      "seconds": 5.75,
+      "run_id": "49766829935",
+      "error": null,
+      "log": [
+        "released reel-2026-12-16-low-latency-ingestion-on-limited-bandwid - Zapier posts it to Instagram; saved archive/reel-2026-12-16-low-latency-ingestion-on-limited-bandwid.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-16-low-latency-ingestion-on-limited-bandwid",
+          "title": "Low‑Latency Ingestion on Limited Bandwidth",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 16"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-16-low-latency-ingestion-on-limited-bandwid",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -283,48 +309,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-10T20:00:57Z",
-      "finished": "2026-12-10T20:00:58Z",
-      "seconds": 0.94,
-      "run_id": "48634888173",
-      "error": null,
-      "log": [
-        "dry run: would release reel-2026-12-10-typical-day-end-to-end-pipeline"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-10-typical-day-end-to-end-pipeline",
-          "title": "Typical Day: End‑to‑End Pipeline",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 3"
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-15T15:29:29Z",
-    "finished": "2026-12-15T15:29:35Z",
-    "seconds": 6.11,
-    "run_id": "49576461196",
+    "started": "2026-12-16T09:43:03Z",
+    "finished": "2026-12-16T09:43:09Z",
+    "seconds": 5.75,
+    "run_id": "49766829935",
     "error": null,
     "log": [
-      "released reel-2026-12-15-performance-tuning-a-data-warehouse-quer - Zapier posts it to Instagram; saved archive/reel-2026-12-15-performance-tuning-a-data-warehouse-quer.mp4"
+      "released reel-2026-12-16-low-latency-ingestion-on-limited-bandwid - Zapier posts it to Instagram; saved archive/reel-2026-12-16-low-latency-ingestion-on-limited-bandwid.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
-        "title": "Performance Tuning a Data Warehouse Query",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 10"
+        "tag": "reel-2026-12-16-low-latency-ingestion-on-limited-bandwid",
+        "title": "Low‑Latency Ingestion on Limited Bandwidth",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 16"
       },
       "release_asset": {
-        "tag": "reel-2026-12-15-performance-tuning-a-data-warehouse-quer",
+        "tag": "reel-2026-12-16-low-latency-ingestion-on-limited-bandwid",
         "verified": true,
         "attempt": 1
       }
@@ -335,5 +340,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-15T15:29:35Z"
+  "updated": "2026-12-16T09:43:09Z"
 }
