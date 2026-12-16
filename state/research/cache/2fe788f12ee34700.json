@@ -1,0 +1,42 @@
+{
+  "query": "Schema Evolution   Partition Pruning Performance",
+  "fetched": "2026-12-16T14:43:34Z",
+  "results": [
+    {
+      "title": "Ingres (database)",
+      "url": "https://en.wikipedia.org/wiki/Ingres_(database)",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Ingres Database is a proprietary SQL relational database management system intended to support large commercial and government applications.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "CICS",
+      "url": "https://en.wikipedia.org/wiki/CICS",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "IBM CICS is a family of mixed-language application servers that provide online transaction management and connectivity for applications on IBM mainframe systems under z/OS and z/VSE.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Fixation probability of rare nonmutator and evolution of mutation rates",
+      "url": "http://arxiv.org/abs/1501.03632v2",
+      "publisher": "arXiv",
+      "date": "2015-01-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Although mutations drive the evolutionary process, the rates at which the mutations occur are themselves subject to evolutionary forces. Our purpose here is to understand the role of selection and random genetic drift in the evolution of mutation rates, and we address this question in asexual populations at mutation-selection equilibrium neglecting selective sweeps. Using a multitype branching process, we calculate the fixation probability of a rare nonmutator in a large asexual population of mutators, and find that a nonmutator is more likely to fix when the deleterious mutation rate of the mutator population is high. Compensatory mutations in the mutator population are found to decrease th",
+      "source": "arxiv"
+    },
+    {
+      "title": "Performance of Genetic Algorithms in the Context of Software Model Refactoring",
+      "url": "http://arxiv.org/abs/2308.13875v1",
+      "publisher": "arXiv",
+      "date": "2023-08-26",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Software systems continuously evolve due to new functionalities, requirements, or maintenance activities. In the context of software evolution, software refactoring has gained a strategic relevance. The space of possible software refactoring is usually very large, as it is given by the combinations of different refactoring actions that can produce software system alternatives. Multi-objective algorithms have shown the ability to discover alternatives by pursuing different objectives simultaneously. Performance of such algorithms in the context of software model refactoring is of paramount importance. Therefore, in this paper, we conduct a performance analysis of three genetic algorithms to c",
+      "source": "arxiv"
+    }
+  ]
+}

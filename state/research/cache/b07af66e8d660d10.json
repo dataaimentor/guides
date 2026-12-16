@@ -1,0 +1,42 @@
+{
+  "query": "Delta Lake on S3 with PySpark",
+  "fetched": "2026-12-16T14:43:29Z",
+  "results": [
+    {
+      "title": "List of data science software",
+      "url": "https://en.wikipedia.org/wiki/List_of_data_science_software",
+      "publisher": "Wikipedia",
+      "date": "2026-12-15",
+      "licence": "CC BY-SA 4.0",
+      "text": "This is a list of data science software and platforms used in data science, which includes programming languages, programming environments, machine learning frameworks, data engineering tools, statistical software, data analysis, plotting, MLOps systems, and more.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "List of airline codes",
+      "url": "https://en.wikipedia.org/wiki/List_of_airline_codes",
+      "publisher": "Wikipedia",
+      "date": "2026-08-14",
+      "licence": "CC BY-SA 4.0",
+      "text": "This is a list of all airline codes. The table lists the IATA airline designators, the ICAO airline designators and the airline call signs. Historical assignments are also included for completeness.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "A systematic investigation of learnability from single child linguistic input",
+      "url": "http://arxiv.org/abs/2402.07899v2",
+      "publisher": "arXiv",
+      "date": "2024-02-12",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Language models (LMs) have demonstrated remarkable proficiency in generating linguistically coherent text, sparking discussions about their relevance to understanding human language learnability. However, a significant gap exists between the training data for these models and the linguistic input a child receives. LMs are typically trained on data that is orders of magnitude larger and fundamentally different from child-directed speech (Warstadt and Bowman, 2022; Warstadt et al., 2023; Frank, 2023a). Addressing this discrepancy, our research focuses on training LMs on subsets of a single child's linguistic input. Previously, Wang, Vong, Kim, and Lake (2023) found that LMs trained in this set",
+      "source": "arxiv"
+    },
+    {
+      "title": "Delta Tensor: Efficient Vector and Tensor Storage in Delta Lake",
+      "url": "http://arxiv.org/abs/2405.03708v3",
+      "publisher": "arXiv",
+      "date": "2024-05-03",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The exponential growth of artificial intelligence (AI) and machine learning (ML) applications has necessitated the development of efficient storage solutions for vector and tensor data. This paper presents a novel approach for tensor storage in a Lakehouse architecture using Delta Lake. By adopting the multidimensional array storage strategy from array databases and sparse encoding methods to Delta Lake tables, experiments show that this approach has demonstrated notable improvements in both space and time efficiencies when compared to traditional serialization of tensors. These results provide valuable insights for the development and implementation of optimized vector and tensor storage so",
+      "source": "arxiv"
+    }
+  ]
+}
