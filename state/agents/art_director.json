@@ -1,8 +1,90 @@
 {
   "agent": "art_director",
-  "runs": 77,
+  "runs": 78,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T21:29:35Z",
+      "finished": "2026-12-16T21:31:23Z",
+      "seconds": 108.21,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "Schema Evolution & Pruning | editorial / bebas / wipe / blobs / dark h5",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dimly lit data‑warehouse hallway with teal‑glow servers lining the walls and a faint city skyline visible through a frosted window",
+        "scene_plan": [
+          {
+            "art": "a sleek data‑center aisle bathed in dark teal ambient light, rows of glowing racks receding into depth, with a subtle gradient wall for overlay",
+            "mascot": "big"
+          },
+          {
+            "art": "a close‑up of a server console flickering red warnings, scattered logs on a glass desk, cold blue shadows highlighting a tangled cable knot",
+            "mascot": "corner"
+          },
+          {
+            "art": "a half‑filled storage shelf with outdated CSV files, contrasted by a sleek partitioned data vault glowing green, the old side crossed out with a red X",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a panoramic view of a partitioned table now indexed, rows streaming past a golden progress bar, with a subtle sunrise lighting the data lake",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a quiet server control room at dusk, screens dimmed, a single highlighted line of code floating, inviting the viewer to follow the next lesson",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Schema Evolution & Pruning",
+        "brief": "Use dark editorial layout with deep teal base hue 157 and complementary accent at 180 degrees. Background is solid color with soft blobs. The cover shows the data‑center aisle; title sits centered in large bebas headline, numbered badge #01 in top‑right corner, a yellow highlighter rectangle slides in as voice says “Schema Evolution”. In scenario the flickering console draws eye, a red warning pulse follows each spoken term. Replace scenes bring in the old‑vs‑new shelf; the red X draws first, then the green vault expands on the word “pruning”. Code panel appears with calm slide‑in of typed command; terminal window pops when “fix”. Recap fades to a dimmed room with badge #02 and a call to follow. Motion is calm, captions reveal karaoke style.",
+        "design": {
+          "layout": "editorial",
+          "background": "blobs",
+          "font_pair": "bebas",
+          "transition": "wipe",
+          "caption_style": "karaoke",
+          "hue_family": "h5",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d2119",
+            "ink": "#f6f9f8",
+            "accent": "#f476a6"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--06/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -935,51 +1017,34 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "failed",
-      "started": "2026-12-12T15:34:07Z",
-      "finished": "2026-12-12T15:34:09Z",
-      "seconds": 1.89,
-      "run_id": "48988413696",
-      "error": "BudgetExceeded: lesson data-engineering--m01-t01-data-engineering-overview--06 used 63669 of its 60000 model tokens; stopping it for this run",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-16T15:20:16Z",
-    "finished": "2026-12-16T15:22:23Z",
-    "seconds": 127.3,
-    "run_id": "49823002218",
+    "started": "2026-12-16T21:29:35Z",
+    "finished": "2026-12-16T21:31:23Z",
+    "seconds": 108.21,
+    "run_id": "49906860009",
     "error": null,
     "log": [
-      "Pruning Partitions, Boosting Queries | serif / editorial / fade / grid / dark h4 | adjusted: base_hue moved to 123 (away from recent colours)",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      "Schema Evolution & Pruning | editorial / bebas / wipe / blobs / dark h5",
+      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "The reel takes place inside a sleek midnight‑blue data‑center, its aisles illuminated by faint teal server LEDs and a distant city glow.",
+      "world": "a dimly lit data‑warehouse hallway with teal‑glow servers lining the walls and a faint city skyline visible through a frosted window",
       "scene_plan": [
         {
-          "art": "A dimly lit data‑center aisle with rows of glowing servers, a faint teal haze, and a subtle marble texture on the upper wall, leaving space for the headline.",
+          "art": "a sleek data‑center aisle bathed in dark teal ambient light, rows of glowing racks receding into depth, with a subtle gradient wall for overlay",
           "mascot": "big"
         },
         {
-          "art": "A panoramic view of a partitioned table diagram projected onto a glass board, with pastel columns fading into darkness, spotlight on a single highlighted shard.",
+          "art": "a close‑up of a server console flickering red warnings, scattered logs on a glass desk, cold blue shadows highlighting a tangled cable knot",
           "mascot": "corner"
         },
         {
-          "art": "A split‑screen of an outdated query plan on the left, cracked like old parchment, and a sleek new plan on the right, both over a muted concrete floor.",
-          "mascot": "none"
-        },
-        {
-          "art": "A close‑up of a data file folder, the old version shredded by a red X, while a fresh folder sprouts green leaves, set against a soft gradient backdrop.",
+          "art": "a half‑filled storage shelf with outdated CSV files, contrasted by a sleek partitioned data vault glowing green, the old side crossed out with a red X",
           "mascot": "none"
         },
         {
@@ -987,47 +1052,45 @@
           "mascot": "none"
         },
         {
+          "art": "a panoramic view of a partitioned table now indexed, rows streaming past a golden progress bar, with a subtle sunrise lighting the data lake",
+          "mascot": "none"
+        },
+        {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": "A side‑by‑side bar chart rendered as floating blocks, the left showing high latency bars, the right showing trimmed, low‑latency bars, with gentle shadows.",
-          "mascot": "none"
-        },
-        {
-          "art": "A roadmap signpost with arrows pointing toward the next lesson, placed against the same dim data‑center backdrop, inviting continuation.",
-          "mascot": "none"
+          "art": "a quiet server control room at dusk, screens dimmed, a single highlighted line of code floating, inviting the viewer to follow the next lesson",
+          "mascot": "corner"
         }
       ],
-      "concept": "Pruning Partitions, Boosting Queries",
-      "brief": "Use a dark editorial layout with serif headlines, one italic accent word, and soft colour blobs. The base hue 349 with a complementary 180° offset creates a subtle magenta accent. Each scene focuses on a single focal element that appears exactly when the voice names it; the first element slides in from the left, then a highlight bar sweeps across. The recurring replace device is a numbered badge that appears in the lower‑right corner of each replace scene, flipping from red X to green check. End with a calm recap panel inviting the viewer to follow for the next lesson.",
+      "concept": "Schema Evolution & Pruning",
+      "brief": "Use dark editorial layout with deep teal base hue 157 and complementary accent at 180 degrees. Background is solid color with soft blobs. The cover shows the data‑center aisle; title sits centered in large bebas headline, numbered badge #01 in top‑right corner, a yellow highlighter rectangle slides in as voice says “Schema Evolution”. In scenario the flickering console draws eye, a red warning pulse follows each spoken term. Replace scenes bring in the old‑vs‑new shelf; the red X draws first, then the green vault expands on the word “pruning”. Code panel appears with calm slide‑in of typed command; terminal window pops when “fix”. Recap fades to a dimmed room with badge #02 and a call to follow. Motion is calm, captions reveal karaoke style.",
       "design": {
-        "layout": "serif",
-        "background": "grid",
-        "font_pair": "editorial",
-        "transition": "fade",
+        "layout": "editorial",
+        "background": "blobs",
+        "font_pair": "bebas",
+        "transition": "wipe",
         "caption_style": "karaoke",
-        "hue_family": "h4",
+        "hue_family": "h5",
         "mood": "dark",
         "motion": "calm",
         "palette": {
-          "bg": "#0d210e",
-          "ink": "#f6f9f6",
-          "accent": "#f25aea"
+          "bg": "#0d2119",
+          "ink": "#f6f9f8",
+          "accent": "#f476a6"
         },
-        "variety_changes": [
-          "base_hue moved to 123 (away from recent colours)"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
+        "made": 5,
+        "planned": 5,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "blueprint",
+        "template": "window",
         "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--06/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
@@ -1041,5 +1104,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-16T21:37:32Z"
 }

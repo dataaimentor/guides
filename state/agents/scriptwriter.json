@@ -1,8 +1,61 @@
 {
   "agent": "scriptwriter",
-  "runs": 224,
-  "failures": 149,
+  "runs": 226,
+  "failures": 150,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T21:28:17Z",
+      "finished": "2026-12-16T21:28:31Z",
+      "seconds": 13.75,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "[Incident file / Numbered badge] 6 scenes, 99 words: scenario > replace > code > replace > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d8303738e289",
+          "0f8c13c56a2c",
+          "ab18677d14d3",
+          "abac9b44cf45",
+          "be2b85fadf12"
+        ],
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "Numbered badge"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-16T21:24:14Z",
+      "finished": "2026-12-16T21:37:13Z",
+      "seconds": 778.86,
+      "run_id": "49906860009",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].kicker: text required | minimaxai/minimax-m3.1-flash: scenes[2].lines: item over 36 chars or empty: \"  'schema.registry.url': 'http\" | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 10
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -284,61 +337,18 @@
       },
       "models": [],
       "model_failures": 16
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "failed",
-      "started": "2026-12-14T21:43:15Z",
-      "finished": "2026-12-14T22:05:51Z",
-      "seconds": 1356.15,
-      "run_id": "49399736441",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: \"batch = ge.read_csv('s3://cura\" | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"batch = ge.read_csv('s3://cura\"",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "510945cd960d",
-          "413361efd1ca",
-          "b10d706a255c",
-          "a9f354d692d8",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-14T21:42:42Z",
-      "finished": "2026-12-14T21:57:48Z",
-      "seconds": 906.32,
-      "run_id": "49399736441",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 1345 (char 1344)); it began '{\"format\": \"Build it\", \"device\": \"numbered_badge\", \"scenes\": [{\"type\": \"points\", \"narration\": \"We’ll build a Kafka consu' | nvidia/nemotron-3-ultra-550b-a55b: s",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "510945cd960d",
-          "7d27ec349a7c"
-        ]
-      },
-      "models": [],
-      "model_failures": 10
     }
   ],
   "last": {
     "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-16T15:19:36Z",
-    "finished": "2026-12-16T15:19:47Z",
-    "seconds": 11.71,
-    "run_id": "49823002218",
+    "started": "2026-12-16T21:28:17Z",
+    "finished": "2026-12-16T21:28:31Z",
+    "seconds": 13.75,
+    "run_id": "49906860009",
     "error": null,
     "log": [
-      "[scenario / replace] 7 scenes, 135 words: scenario > replace > replace > code > terminal > compare > recap"
+      "[Incident file / Numbered badge] 6 scenes, 99 words: scenario > replace > code > replace > terminal > recap"
     ],
     "decisions": {
       "recalled": [
@@ -348,22 +358,21 @@
         "abac9b44cf45",
         "be2b85fadf12"
       ],
-      "research_facts": 4,
       "critique": {
         "critique": "off"
       },
       "format": {
-        "format": "scenario",
-        "device": "replace"
+        "format": "Incident file",
+        "device": "Numbered badge"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 1
+    "model_failures": 3
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-16T21:37:32Z"
 }

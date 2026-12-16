@@ -1,27 +1,26 @@
 {
-  "checked": "2026-12-16T19:05:14Z",
-  "level": "amber",
-  "problems": [
-    "last run failed for: video_producer"
-  ],
+  "checked": "2026-12-16T21:37:32Z",
+  "level": "green",
+  "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
-  "backlog": 56,
+  "ready": 3,
+  "runway_days": 1.5,
+  "backlog": 55,
   "course_progress": {
     "posted": 16,
     "planned_lessons": 74
   },
   "next_up": [
     "Object Storage vs Columnar Warehouse",
-    "Delta Lake on S3 with PySpark"
+    "Delta Lake on S3 with PySpark",
+    "Schema Evolution & Partition Pruning Performance"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-16T15:24:54Z"
+      "at": "2026-12-16T21:17:02Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +28,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-16T14:43:23Z"
+      "at": "2026-12-16T21:17:02Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,7 +36,7 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-16T14:43:38Z"
+      "at": "2026-12-16T21:17:07Z"
     },
     "copyright_guard": {
       "status": "ok",
@@ -45,27 +44,27 @@
     },
     "scriptwriter": {
       "status": "ok",
-      "at": "2026-12-16T15:19:47Z"
+      "at": "2026-12-16T21:28:31Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-16T15:20:15Z"
+      "at": "2026-12-16T21:29:35Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-16T15:22:23Z"
+      "at": "2026-12-16T21:31:23Z"
     },
     "video_producer": {
-      "status": "failed",
-      "at": "2026-12-16T15:22:43Z"
+      "status": "ok",
+      "at": "2026-12-16T21:33:03Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-16T15:18:10Z"
+      "at": "2026-12-16T21:33:41Z"
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-15T20:21:54Z"
+      "at": "2026-12-16T19:42:44Z"
     },
     "flow_monitor": {
       "status": "ok",

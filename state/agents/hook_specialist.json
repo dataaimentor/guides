@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 55,
+  "runs": 56,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T21:28:31Z",
+      "finished": "2026-12-16T21:29:35Z",
+      "seconds": 63.33,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Fifty new columns. Spark full scans. Your query latency just tripled. | cover negative: You're adding columns the ==wrong== way (score 9.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "negative",
+          "theta": 0.1513
+        },
+        "cover": {
+          "style": "negative",
+          "title": "You're adding columns the ==wrong== way",
+          "sticker": "Triples latency",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Fifty new columns. Spark full scans. Your query latency just tripled.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -489,63 +534,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Partitioning & Indexing Strategies",
-      "status": "ok",
-      "started": "2026-12-12T15:01:21Z",
-      "finished": "2026-12-12T15:02:10Z",
-      "seconds": 49.01,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "picked [contrarian] Partitioning isn't just about big files. It's about which columns the optimizer actually skips. | cover negative: Partitioning is ~~not~~ just file size (score 8.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "recalled": [
-          "bc4131a6cddc",
-          "317c87f92b63",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "contrarian",
-          "cover_arm": "negative",
-          "theta": 0.1777
-        },
-        "cover": {
-          "style": "negative",
-          "title": "Partitioning is ~~not~~ just file size",
-          "sticker": "Check the plan",
-          "stamp": "Wrong"
-        },
-        "hook": {
-          "spoken": "Partitioning isn't just about big files. It's about which columns the optimizer actually skips.",
-          "pattern": "contrarian",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-16T15:19:48Z",
-    "finished": "2026-12-16T15:20:15Z",
-    "seconds": 27.54,
-    "run_id": "49823002218",
+    "started": "2026-12-16T21:28:31Z",
+    "finished": "2026-12-16T21:29:35Z",
+    "seconds": 63.33,
+    "run_id": "49906860009",
     "error": null,
     "log": [
-      "picked [question] Why does Spark read the whole lake after you add a dozen nullable columns? | cover question: Why does Spark read the ==whole== lake? (score 8.0, similarity 0.05)"
+      "picked [costly_mistake] Fifty new columns. Spark full scans. Your query latency just tripled. | cover negative: You're adding columns the ==wrong== way (score 9.0, similarity 0.09)"
     ],
     "decisions": {
       "recalled": [
@@ -557,31 +557,32 @@
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "question",
-        "cover_arm": "question",
-        "trials": 1
+        "mode": "exploit",
+        "arm": "costly_mistake",
+        "cover_arm": "negative",
+        "theta": 0.1513
       },
       "cover": {
-        "style": "question",
-        "title": "Why does Spark read the ==whole== lake?",
-        "sticker": "Common surprise"
+        "style": "negative",
+        "title": "You're adding columns the ==wrong== way",
+        "sticker": "Triples latency",
+        "stamp": "Stop"
       },
       "hook": {
-        "spoken": "Why does Spark read the whole lake after you add a dozen nullable columns?",
-        "pattern": "question",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 3
+        "spoken": "Fifty new columns. Spark full scans. Your query latency just tripled.",
+        "pattern": "costly_mistake",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 4
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 0
+    "model_failures": 2
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-16T21:37:32Z"
 }

@@ -1,8 +1,54 @@
 {
   "agent": "research_agent",
-  "runs": 25,
+  "runs": 27,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Schema Evolution & Partition Pruning Performance",
+      "status": "ok",
+      "started": "2026-12-16T21:17:06Z",
+      "finished": "2026-12-16T21:17:07Z",
+      "seconds": 0.81,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-16T21:17:02Z",
+      "finished": "2026-12-16T21:17:06Z",
+      "seconds": 3.77,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -263,82 +309,25 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-14T21:41:21Z",
-      "finished": "2026-12-14T21:41:24Z",
-      "seconds": 2.87,
-      "run_id": "49399736441",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-14T21:41:14Z",
-      "finished": "2026-12-14T21:41:21Z",
-      "seconds": 7.06,
-      "run_id": "49399736441",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Software testing checks that a program meets its intended goals and defined expectations.",
-          "Test‑driven development begins with a failing unit test, adds minimal code to pass, then refactors.",
-          "Site reliability engineering automates monitoring to boost uptime and performance of large software services.",
-          "Data engineering uses software engineering to build pipelines enabling analysis and machine‑learning workloads."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Schema Evolution & Partition Pruning Performance",
     "status": "ok",
-    "started": "2026-12-16T14:43:32Z",
-    "finished": "2026-12-16T14:43:38Z",
-    "seconds": 5.56,
-    "run_id": "49823002218",
+    "started": "2026-12-16T21:17:06Z",
+    "finished": "2026-12-16T21:17:07Z",
+    "seconds": 0.81,
+    "run_id": "49906860009",
     "error": null,
     "log": [
-      "wikipedia failed for 'Data Lifecycle Schema': HTTPError: HTTP Error 429: Too Many Requests",
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
         "found": 6,
         "approved": 6
       },
-      "facts": [
-        "Ingres is a proprietary SQL relational database system designed for large commercial and government applications.",
-        "IBM CICS provides mixed-language application servers for online transaction management on z/OS and z/VSE mainframes.",
-        "Proximal Gradient Descent is applied in data‑parallel settings where data is partitioned across samples.",
-        "A polynomial‑time outlier‑filtering method enables robust gradient filtering under heterogeneous Byzantine attacks."
-      ]
+      "facts": []
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -348,5 +337,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-16T21:37:32Z"
 }

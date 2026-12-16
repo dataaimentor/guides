@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 51,
+  "runs": 52,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-16T21:17:02Z",
+      "finished": "2026-12-16T21:17:02Z",
+      "seconds": 0.03,
+      "run_id": "49906860009",
+      "error": null,
+      "log": [
+        "Data Engineering: 56 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 56,
+        "next_lessons": [
+          "Kafka Consumer in Python (Avro)",
+          "Schema Evolution & Partition Pruning Performance",
+          "ETL vs ELT Paradigm Shift",
+          "Spark Structured Streaming Window Aggregation",
+          "Job Stalls Due to Skewed Join – Root Cause & Fix"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-10T06:48:14Z",
-      "finished": "2026-12-10T06:48:14Z",
-      "seconds": 0.03,
-      "run_id": "48490246350",
-      "error": null,
-      "log": [
-        "Data Engineering: 71 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 71,
-        "next_lessons": [
-          "Defining the Data Engineer Role",
-          "Bridging Data Science and Operations",
-          "Typical Day: End‑to‑End Pipeline",
-          "Ingestion: From Sources to Landing Zone",
-          "Storage & Modeling: Raw, Refined, Curated"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-16T14:43:23Z",
-    "finished": "2026-12-16T14:43:23Z",
+    "started": "2026-12-16T21:17:02Z",
+    "finished": "2026-12-16T21:17:02Z",
     "seconds": 0.03,
-    "run_id": "49823002218",
+    "run_id": "49906860009",
     "error": null,
     "log": [
-      "Data Engineering: 57 lessons waiting (target 14)"
+      "Data Engineering: 56 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 57,
+      "backlog": 56,
       "next_lessons": [
         "Kafka Consumer in Python (Avro)",
-        "Delta Lake on S3 with PySpark",
         "Schema Evolution & Partition Pruning Performance",
         "ETL vs ELT Paradigm Shift",
-        "Spark Structured Streaming Window Aggregation"
+        "Spark Structured Streaming Window Aggregation",
+        "Job Stalls Due to Skewed Join – Root Cause & Fix"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-16T21:37:32Z"
 }

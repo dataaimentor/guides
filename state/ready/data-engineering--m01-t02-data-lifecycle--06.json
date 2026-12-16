@@ -1,0 +1,33 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--06",
+  "title": "Schema Evolution & Partition Pruning Performance",
+  "domain": "data-engineering",
+  "run_id": "49906860009",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--06",
+  "sha256": "c44d883619afdda61cca16746fa386c647f3b29fdb9e5b0533bb14914b34f1a3",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 19",
+  "hook": {
+    "spoken": "Fifty new columns. Spark full scans. Your query latency just tripled.",
+    "pattern": "costly_mistake",
+    "score": 9.0,
+    "why": "Specific technical consequence (scans/latency) directly targets engineers who add columns naively.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "negative",
+      "theta": 0.1513
+    },
+    "cover_style": "negative",
+    "cover_title": "You're adding columns the wrong way"
+  },
+  "caption_preview": "You're adding columns the wrong way\n\nAdding columns should not break query performance.\n\nDelta Lake column mapping lets you evolve schemas without rewriting dat",
+  "created": "2026-12-16T21:33:41Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "Numbered badge",
+    "sources": 0,
+    "template": "window",
+    "critique": "off"
+  }
+}

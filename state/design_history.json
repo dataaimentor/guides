@@ -228,5 +228,17 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--05",
     "at": "2026-12-16T15:18:11Z",
     "template": "orbit"
+  },
+  {
+    "layout": "editorial",
+    "background": "blobs",
+    "font_pair": "bebas",
+    "transition": "wipe",
+    "caption_style": "karaoke",
+    "hue_family": "h5",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--06",
+    "at": "2026-12-16T21:33:41Z",
+    "template": "window"
   }
 ]
