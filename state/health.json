@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-16T13:24:14Z",
+  "checked": "2026-12-16T14:42:35Z",
   "level": "amber",
   "problems": [
+    "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 57,
   "course_progress": {
-    "posted": 15,
+    "posted": 16,
     "planned_lessons": 74
   },
   "next_up": [
-    "Implementing Data Quality Tests",
     "Object Storage vs Columnar Warehouse"
   ],
   "parked": [],
@@ -73,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-16T09:43:09Z"
+      "at": "2026-12-16T14:42:35Z"
     }
   }
 }
