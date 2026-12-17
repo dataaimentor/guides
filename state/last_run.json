@@ -1,13 +1,11 @@
 {
   "workflow": "produce",
-  "run_id": "50078294971",
-  "finished": "2026-12-17T15:57:27Z",
-  "approved": [
-    "ETL vs ELT Paradigm Shift"
-  ],
+  "run_id": "50159318069",
+  "finished": "2026-12-17T21:39:39Z",
+  "approved": [],
   "failed": [
     "data-engineering--m01-t02-data-lifecycle--02",
     "data-engineering--m01-t02-data-lifecycle--08"
   ],
-  "events": 15
+  "events": 8
 }

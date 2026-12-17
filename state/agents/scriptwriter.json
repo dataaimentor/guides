@@ -1,8 +1,51 @@
 {
   "agent": "scriptwriter",
-  "runs": 229,
-  "failures": 152,
+  "runs": 231,
+  "failures": 154,
   "recent": [
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-17T21:20:22Z",
+      "finished": "2026-12-17T21:39:08Z",
+      "seconds": 1125.77,
+      "run_id": "50159318069",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 16
+    },
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "failed",
+      "started": "2026-12-17T21:17:52Z",
+      "finished": "2026-12-17T21:32:42Z",
+      "seconds": 889.62,
+      "run_id": "50159318069",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: python in code scene does not parse: invalid syntax (<unknown>, line 1) | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 330 (char 329)); it began '{\"format\":\"Build it\",\"device\":\"replace\",\"scenes\":[{\"type\":\"replace\",\"narration\":\"Stop counting events with a simple grou'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "aecd149e26ba",
+          "44465d22866d",
+          "2974e84e9a41",
+          "7bdb9c8dd731",
+          "06d87950cf58"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "failed",
@@ -283,86 +326,31 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-15T15:32:44Z",
-      "finished": "2026-12-15T15:56:15Z",
-      "seconds": 1410.25,
-      "run_id": "49576584171",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: 5-9 scenes required | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 14 column 14 (char 484)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"replace\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"code\",\\n      \"narration\": \"First, we'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 11
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:32:43Z",
-      "finished": "2026-12-15T15:34:05Z",
-      "seconds": 82.09,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "[build_it / replace] 7 scenes, 86 words: points > code > terminal > replace > replace > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "510945cd960d",
-          "a66363b28b30",
-          "efca86242c14",
-          "413361efd1ca",
-          "9a9d805c0fdd"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "build_it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Spark Structured Streaming Window Aggregation",
+    "subject": "Kafka Consumer in Python (Avro)",
     "status": "failed",
-    "started": "2026-12-17T14:51:19Z",
-    "finished": "2026-12-17T15:56:45Z",
-    "seconds": 3925.55,
-    "run_id": "50078294971",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: zai/glm-4.7-flash HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | glm-4.5-flash: r",
+    "started": "2026-12-17T21:20:22Z",
+    "finished": "2026-12-17T21:39:08Z",
+    "seconds": 1125.77,
+    "run_id": "50159318069",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
     "log": [],
     "decisions": {
       "recalled": [
-        "aecd149e26ba",
-        "44465d22866d",
-        "2974e84e9a41",
-        "1412af4448e7",
-        "abac9b44cf45"
-      ],
-      "research_facts": 4
+        "abac9b44cf45",
+        "c0057ac6a94d",
+        "3fedf8c3fe1d",
+        "7d27ec349a7c",
+        "510945cd960d"
+      ]
     },
     "models": [],
-    "model_failures": 22
+    "model_failures": 16
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-17T21:39:39Z"
 }

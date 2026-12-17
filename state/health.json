@@ -1,14 +1,15 @@
 {
-  "checked": "2026-12-17T19:08:45Z",
+  "checked": "2026-12-17T21:39:39Z",
   "level": "amber",
   "problems": [
-    "last run failed for: scriptwriter"
+    "last run failed for: scriptwriter",
+    "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
   "ready": 2,
   "runway_days": 1.0,
-  "backlog": 54,
+  "backlog": 53,
   "course_progress": {
     "posted": 18,
     "planned_lessons": 74
@@ -17,11 +18,13 @@
     "Schema Evolution & Partition Pruning Performance",
     "ETL vs ELT Paradigm Shift"
   ],
-  "parked": [],
+  "parked": [
+    "Kafka Consumer in Python (Avro)"
+  ],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-17T15:57:27Z"
+      "at": "2026-12-17T21:15:58Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-17T14:40:18Z"
+      "at": "2026-12-17T21:15:58Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,15 +40,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-17T14:40:30Z"
+      "at": "2026-12-17T21:16:03Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-17T14:40:30Z"
+      "at": "2026-12-17T21:16:03Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-17T15:56:45Z"
+      "at": "2026-12-17T21:39:08Z"
     },
     "hook_specialist": {
       "status": "ok",
@@ -65,7 +68,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-16T19:42:44Z"
+      "at": "2026-12-17T19:43:37Z"
     },
     "flow_monitor": {
       "status": "ok",

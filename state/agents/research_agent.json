@@ -1,8 +1,59 @@
 {
   "agent": "research_agent",
-  "runs": 30,
+  "runs": 32,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-17T21:16:01Z",
+      "finished": "2026-12-17T21:16:03Z",
+      "seconds": 1.73,
+      "run_id": "50159318069",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Stream processing views time‑ordered event sequences as the core inputs and outputs of computation.",
+          "Apache Spark processes massive FITS astronomy files using a custom spark‑fits connector for distributed analysis.",
+          "Data engineering builds systems that collect, store, and prepare data for downstream analysis and machine learning.",
+          "Streaming media transmits multimedia packets in real time, unlike downloading whole files before playback."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-17T21:15:58Z",
+      "finished": "2026-12-17T21:16:01Z",
+      "seconds": 3.71,
+      "run_id": "50159318069",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -256,66 +307,15 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-15T15:30:26Z",
-      "finished": "2026-12-15T15:30:27Z",
-      "seconds": 0.74,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:30:21Z",
-      "finished": "2026-12-15T15:30:26Z",
-      "seconds": 5.03,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Software testing checks whether software meets its intended goals and satisfies expectations.",
-          "Site reliability engineering focuses on automating monitoring and improving availability of deployed software services.",
-          "Data engineering applies software engineering methods to build data systems for collection, storage, and analysis.",
-          "Test-driven development writes failing unit tests first, then adds minimal code to pass them before refactoring."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-17T14:40:26Z",
-    "finished": "2026-12-17T14:40:30Z",
-    "seconds": 3.78,
-    "run_id": "50078294971",
+    "started": "2026-12-17T21:16:01Z",
+    "finished": "2026-12-17T21:16:03Z",
+    "seconds": 1.73,
+    "run_id": "50159318069",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -326,10 +326,10 @@
         "approved": 6
       },
       "facts": [
-        "Stream processing treats time‑ordered event sequences as primary computation inputs and outputs.",
-        "Apache Spark can analyze massive astronomical FITS datasets via a custom spark-fits connector.",
-        "Data engineering builds systems that collect, store, and prepare data for analysis and machine learning.",
-        "Stream processing includes dataflow, reactive, and distributed paradigms, using streaming algorithms for parallel handling."
+        "Stream processing views time‑ordered event sequences as the core inputs and outputs of computation.",
+        "Apache Spark processes massive FITS astronomy files using a custom spark‑fits connector for distributed analysis.",
+        "Data engineering builds systems that collect, store, and prepare data for downstream analysis and machine learning.",
+        "Streaming media transmits multimedia packets in real time, unlike downloading whole files before playback."
       ]
     },
     "models": [
@@ -340,5 +340,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-17T21:39:39Z"
 }

@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 53,
+  "runs": 54,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-17T21:15:57Z",
+      "finished": "2026-12-17T21:15:58Z",
+      "seconds": 0.05,
+      "run_id": "50159318069",
+      "error": null,
+      "log": [
+        "Data Engineering: 54 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 54,
+        "next_lessons": [
+          "Kafka Consumer in Python (Avro)",
+          "Spark Structured Streaming Window Aggregation",
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Airflow DAG Design Patterns",
+          "Dynamic Task Mapping for Per‑Customer Pipelines"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-11T21:41:37Z",
-      "finished": "2026-12-11T21:41:37Z",
-      "seconds": 0.06,
-      "run_id": "48881688252",
-      "error": null,
-      "log": [
-        "Data Engineering: 66 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 66,
-        "next_lessons": [
-          "Orchestration & Scheduling",
-          "Monitoring & Alerting",
-          "Partitioning & Indexing Strategies",
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-17T14:40:18Z",
-    "finished": "2026-12-17T14:40:18Z",
-    "seconds": 0.04,
-    "run_id": "50078294971",
+    "started": "2026-12-17T21:15:57Z",
+    "finished": "2026-12-17T21:15:58Z",
+    "seconds": 0.05,
+    "run_id": "50159318069",
     "error": null,
     "log": [
-      "Data Engineering: 55 lessons waiting (target 14)"
+      "Data Engineering: 54 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 55,
+      "backlog": 54,
       "next_lessons": [
         "Kafka Consumer in Python (Avro)",
-        "ETL vs ELT Paradigm Shift",
         "Spark Structured Streaming Window Aggregation",
         "Job Stalls Due to Skewed Join – Root Cause & Fix",
-        "Airflow DAG Design Patterns"
+        "Airflow DAG Design Patterns",
+        "Dynamic Task Mapping for Per‑Customer Pipelines"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-17T21:39:39Z"
 }

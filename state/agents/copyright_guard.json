@@ -1,8 +1,34 @@
 {
   "agent": "copyright_guard",
-  "runs": 22,
+  "runs": 23,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-17T21:16:03Z",
+      "finished": "2026-12-17T21:16:03Z",
+      "seconds": 0.01,
+      "run_id": "50159318069",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -283,50 +309,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T14:58:38Z",
-      "finished": "2026-12-13T14:58:38Z",
-      "seconds": 0.01,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-17T14:40:30Z",
-    "finished": "2026-12-17T14:40:30Z",
+    "started": "2026-12-17T21:16:03Z",
+    "finished": "2026-12-17T21:16:03Z",
     "seconds": 0.01,
-    "run_id": "50078294971",
+    "run_id": "50159318069",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 3 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
+          "Wikipedia (open)",
           "Wikipedia (open)",
           "arXiv (open)",
           "Wikipedia (open)"
@@ -339,5 +340,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-17T21:39:39Z"
 }
