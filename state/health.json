@@ -1,18 +1,17 @@
 {
-  "checked": "2026-12-17T07:26:26Z",
+  "checked": "2026-12-17T09:38:26Z",
   "level": "green",
   "problems": [],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 55,
   "course_progress": {
-    "posted": 16,
+    "posted": 17,
     "planned_lessons": 74
   },
   "next_up": [
-    "Object Storage vs Columnar Warehouse",
     "Delta Lake on S3 with PySpark",
     "Schema Evolution & Partition Pruning Performance"
   ],
@@ -72,7 +71,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-16T14:42:35Z"
+      "at": "2026-12-17T09:38:26Z"
     }
   }
 }
