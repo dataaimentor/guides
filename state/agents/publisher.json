@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 36,
+  "runs": 37,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-17T14:39:20Z",
+      "finished": "2026-12-17T14:39:29Z",
+      "seconds": 9.12,
+      "run_id": "50078148109",
+      "error": null,
+      "log": [
+        "released reel-2026-12-17-delta-lake-on-s3-with-pyspark - Zapier posts it to Instagram; saved archive/reel-2026-12-17-delta-lake-on-s3-with-pyspark.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
+          "title": "Delta Lake on S3 with PySpark",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 18"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-11T15:25:55Z",
-      "finished": "2026-12-11T15:26:01Z",
-      "seconds": 5.58,
-      "run_id": "48813407431",
-      "error": null,
-      "log": [
-        "released reel-2026-12-11-ingestion-from-sources-to-landing-zone - Zapier posts it to Instagram; saved archive/reel-2026-12-11-ingestion-from-sources-to-landing-zone.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-11-ingestion-from-sources-to-landing-zone",
-          "title": "Ingestion: From Sources to Landing Zone",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 4"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-11-ingestion-from-sources-to-landing-zone",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-17T09:38:20Z",
-    "finished": "2026-12-17T09:38:26Z",
-    "seconds": 5.65,
-    "run_id": "50022533837",
+    "started": "2026-12-17T14:39:20Z",
+    "finished": "2026-12-17T14:39:29Z",
+    "seconds": 9.12,
+    "run_id": "50078148109",
     "error": null,
     "log": [
-      "released reel-2026-12-17-object-storage-vs-columnar-warehouse - Zapier posts it to Instagram; saved archive/reel-2026-12-17-object-storage-vs-columnar-warehouse.mp4"
+      "released reel-2026-12-17-delta-lake-on-s3-with-pyspark - Zapier posts it to Instagram; saved archive/reel-2026-12-17-delta-lake-on-s3-with-pyspark.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-17-object-storage-vs-columnar-warehouse",
-        "title": "Object Storage vs Columnar Warehouse",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 17"
+        "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
+        "title": "Delta Lake on S3 with PySpark",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 18"
       },
       "release_asset": {
-        "tag": "reel-2026-12-17-object-storage-vs-columnar-warehouse",
+        "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-17T09:38:26Z"
+  "updated": "2026-12-17T14:39:29Z"
 }

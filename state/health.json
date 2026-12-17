@@ -1,18 +1,19 @@
 {
-  "checked": "2026-12-17T13:22:40Z",
-  "level": "green",
-  "problems": [],
+  "checked": "2026-12-17T14:39:29Z",
+  "level": "amber",
+  "problems": [
+    "only 1 approved reels ready (0.5 days)"
+  ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 55,
   "course_progress": {
-    "posted": 17,
+    "posted": 18,
     "planned_lessons": 74
   },
   "next_up": [
-    "Delta Lake on S3 with PySpark",
     "Schema Evolution & Partition Pruning Performance"
   ],
   "parked": [],
@@ -71,7 +72,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-17T09:38:26Z"
+      "at": "2026-12-17T14:39:29Z"
     }
   }
 }
