@@ -1,8 +1,37 @@
 {
   "agent": "video_producer",
-  "runs": 75,
+  "runs": 76,
   "failures": 1,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:46:30Z",
+      "finished": "2026-12-17T14:48:48Z",
+      "seconds": 137.96,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "rendered 60.16s, 1444 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 60.16,
+          "frames": 1444,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -320,57 +349,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:49:06Z",
-      "finished": "2026-12-12T21:50:27Z",
-      "seconds": 81.1,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "rendered 68.46s, 1643 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 68.46,
-          "frames": 1643,
-          "voice": "am_michael",
-          "text_scale": [
-            0.96,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-16T21:31:23Z",
-    "finished": "2026-12-16T21:33:03Z",
-    "seconds": 99.49,
-    "run_id": "49906860009",
+    "started": "2026-12-17T14:46:30Z",
+    "finished": "2026-12-17T14:48:48Z",
+    "seconds": 137.96,
+    "run_id": "50078294971",
     "error": null,
     "log": [
-      "rendered 53.42s, 1282 frames, voice am_michael, text scale 0.84-1.00"
+      "rendered 60.16s, 1444 frames, voice am_michael, text scale 0.88-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 53.42,
-        "frames": 1282,
+        "duration_sec": 60.16,
+        "frames": 1444,
         "voice": "am_michael",
         "text_scale": [
-          1,
-          0.84,
+          0.88,
           1,
           1,
           1,
@@ -385,5 +383,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 56,
+  "runs": 57,
   "failures": 3,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:43:42Z",
+      "finished": "2026-12-17T14:44:06Z",
+      "seconds": 24.26,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "picked [number] ELT cuts data copies from five down to one, a five‑fold reduction in storage. | cover number: 5× fewer copies with ELT (score 8.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e2fbd328146b",
+          "5ddf29a02896",
+          "bc4131a6cddc",
+          "798798cb66d6",
+          "6ca33deaf459"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "number",
+          "cover_arm": "number",
+          "trials": 0
+        },
+        "cover": {
+          "style": "number",
+          "title": "5× fewer copies with ELT",
+          "sticker": "Save storage instantly",
+          "big": "5×"
+        },
+        "hook": {
+          "spoken": "ELT cuts data copies from five down to one, a five‑fold reduction in storage.",
+          "pattern": "number",
+          "score": 8.0,
+          "adjusted": 2.5,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -490,62 +535,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T15:20:45Z",
-      "finished": "2026-12-12T15:21:04Z",
-      "seconds": 19.14,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "picked [contrarian] Most engineers think every optional field requires a new versioned table – it’s a waste. | cover question: Do you need a ==new== table for each field? (score 8.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "recalled": [
-          "bc4131a6cddc",
-          "317c87f92b63",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "contrarian",
-          "cover_arm": "question",
-          "theta": 0.1994
-        },
-        "cover": {
-          "style": "question",
-          "title": "Do you need a ==new== table for each field?",
-          "sticker": "Most teams over‑engineer"
-        },
-        "hook": {
-          "spoken": "Most engineers think every optional field requires a new versioned table – it’s a waste.",
-          "pattern": "contrarian",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-16T21:28:31Z",
-    "finished": "2026-12-16T21:29:35Z",
-    "seconds": 63.33,
-    "run_id": "49906860009",
+    "started": "2026-12-17T14:43:42Z",
+    "finished": "2026-12-17T14:44:06Z",
+    "seconds": 24.26,
+    "run_id": "50078294971",
     "error": null,
     "log": [
-      "picked [costly_mistake] Fifty new columns. Spark full scans. Your query latency just tripled. | cover negative: You're adding columns the ==wrong== way (score 9.0, similarity 0.09)"
+      "picked [number] ELT cuts data copies from five down to one, a five‑fold reduction in storage. | cover number: 5× fewer copies with ELT (score 8.0, similarity 0.09)"
     ],
     "decisions": {
       "recalled": [
@@ -553,36 +554,36 @@
         "5ddf29a02896",
         "bc4131a6cddc",
         "798798cb66d6",
-        "499c88255512"
+        "6ca33deaf459"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "costly_mistake",
-        "cover_arm": "negative",
-        "theta": 0.1513
+        "mode": "explore",
+        "arm": "number",
+        "cover_arm": "number",
+        "trials": 0
       },
       "cover": {
-        "style": "negative",
-        "title": "You're adding columns the ==wrong== way",
-        "sticker": "Triples latency",
-        "stamp": "Stop"
+        "style": "number",
+        "title": "5× fewer copies with ELT",
+        "sticker": "Save storage instantly",
+        "big": "5×"
       },
       "hook": {
-        "spoken": "Fifty new columns. Spark full scans. Your query latency just tripled.",
-        "pattern": "costly_mistake",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "ELT cuts data copies from five down to one, a five‑fold reduction in storage.",
+        "pattern": "number",
+        "score": 8.0,
+        "adjusted": 2.5,
         "candidates": 4
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 2
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

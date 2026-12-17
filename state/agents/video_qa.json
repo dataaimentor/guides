@@ -1,8 +1,107 @@
 {
   "agent": "video_qa",
-  "runs": 74,
+  "runs": 75,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:48:48Z",
+      "finished": "2026-12-17T14:49:47Z",
+      "seconds": 58.76,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -1101,119 +1200,15 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T15:31:39Z",
-      "finished": "2026-12-12T15:34:07Z",
-      "seconds": 147.28,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "ocr_readability"
-          ],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"flow\", \"match\": 0.25}]"
-        ]
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-16T21:33:03Z",
-    "finished": "2026-12-16T21:33:41Z",
-    "seconds": 37.82,
-    "run_id": "49906860009",
+    "started": "2026-12-17T14:48:48Z",
+    "finished": "2026-12-17T14:49:47Z",
+    "seconds": 58.76,
+    "run_id": "50078294971",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1304,10 +1299,10 @@
     "models": [
       "google:gemma-4-31b-it"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

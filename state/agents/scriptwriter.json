@@ -1,8 +1,87 @@
 {
   "agent": "scriptwriter",
-  "runs": 226,
-  "failures": 150,
+  "runs": 229,
+  "failures": 152,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "failed",
+      "started": "2026-12-17T14:51:19Z",
+      "finished": "2026-12-17T15:56:45Z",
+      "seconds": 3925.55,
+      "run_id": "50078294971",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: zai/glm-4.7-flash HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | glm-4.5-flash: r",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "aecd149e26ba",
+          "44465d22866d",
+          "2974e84e9a41",
+          "1412af4448e7",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 22
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:42:28Z",
+      "finished": "2026-12-17T14:43:42Z",
+      "seconds": 73.74,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "editor: 1 fixes applied: 1. Recap screen text 'ELT keeps raw data in the warehouse' exceeds 6 words.",
+        "[replace / swap badge] 5 scenes, 112 words: replace > replace > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "92df82890cba",
+          "ce27969f35d3",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "on",
+          "critique_points": 1
+        },
+        "format": {
+          "format": "replace",
+          "device": "swap badge"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "failed",
+      "started": "2026-12-17T14:42:20Z",
+      "finished": "2026-12-17T14:59:16Z",
+      "seconds": 1016.23,
+      "run_id": "50078294971",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: 'import confluent_kafka.schema_' | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 595 (char 594)); it began '{\"format\":\"Build it\",\"device\":\"badge\",\"scenes\":[{\"type\":\"flow\",\"narration\":\"The consumer follows a simple loop: configur' | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "7d27ec349a7c",
+          "510945cd960d"
+        ]
+      },
+      "models": [],
+      "model_failures": 13
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -258,121 +337,32 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T11:14:00Z",
-      "finished": "2026-12-15T11:14:27Z",
-      "seconds": 27.2,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten all on‑screen text in the first scene to 6 words or fewer. 2. Replace the label \"Target <200ms E2E latency vs 2 Mbps uplink constraint\" with \"<200ms E2E latency, 2 Mbps uplink\". 3. Replace ",
-        "[Incident file / Swap list] 7 scenes, 120 words: scenario > replace > replace > flow > terminal > stat > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "ff76ed100c0d",
-          "f5217a6ee5d9",
-          "f905c69cd6bb",
-          "ef2572ce75a6",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "Swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-15T10:36:46Z",
-      "finished": "2026-12-15T11:12:58Z",
-      "seconds": 2171.61,
-      "run_id": "49519935265",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: \"    'bootstrap.servers': 'kafk\" | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: 3-10 items required | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 350 (char 349)); it began '{\"format\":\"Build it\",\"device\":\"replace\",\"scenes\":[{\"type\":\"replace\",\"narration\":\"Stop handling raw bytes. Switch to Avr",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "510945cd960d",
-          "efca86242c14"
-        ]
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "failed",
-      "started": "2026-12-15T10:36:26Z",
-      "finished": "2026-12-15T11:12:39Z",
-      "seconds": 2172.79,
-      "run_id": "49519935265",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "510945cd960d",
-          "efca86242c14",
-          "413361efd1ca",
-          "b10d706a255c",
-          "89b57638c862"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 16
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
-    "status": "ok",
-    "started": "2026-12-16T21:28:17Z",
-    "finished": "2026-12-16T21:28:31Z",
-    "seconds": 13.75,
-    "run_id": "49906860009",
-    "error": null,
-    "log": [
-      "[Incident file / Numbered badge] 6 scenes, 99 words: scenario > replace > code > replace > terminal > recap"
-    ],
+    "subject": "Spark Structured Streaming Window Aggregation",
+    "status": "failed",
+    "started": "2026-12-17T14:51:19Z",
+    "finished": "2026-12-17T15:56:45Z",
+    "seconds": 3925.55,
+    "run_id": "50078294971",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: zai/glm-4.7-flash HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | glm-4.5-flash: r",
+    "log": [],
     "decisions": {
       "recalled": [
-        "d8303738e289",
-        "0f8c13c56a2c",
-        "ab18677d14d3",
-        "abac9b44cf45",
-        "be2b85fadf12"
+        "aecd149e26ba",
+        "44465d22866d",
+        "2974e84e9a41",
+        "1412af4448e7",
+        "abac9b44cf45"
       ],
-      "critique": {
-        "critique": "off"
-      },
-      "format": {
-        "format": "Incident file",
-        "device": "Numbered badge"
-      }
+      "research_facts": 4
     },
-    "models": [
-      "groq:qwen/qwen3.8-27b"
-    ],
-    "model_failures": 3
+    "models": [],
+    "model_failures": 22
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

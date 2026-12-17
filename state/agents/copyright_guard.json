@@ -1,8 +1,57 @@
 {
   "agent": "copyright_guard",
-  "runs": 20,
+  "runs": 22,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-17T14:40:30Z",
+      "finished": "2026-12-17T14:40:30Z",
+      "seconds": 0.01,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:40:26Z",
+      "finished": "2026-12-17T14:40:26Z",
+      "seconds": 0.0,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -260,69 +309,18 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:43:42Z",
-      "finished": "2026-12-12T21:43:42Z",
-      "seconds": 0.02,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T21:43:40Z",
-      "finished": "2026-12-12T21:43:40Z",
-      "seconds": 0.04,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-16T14:43:38Z",
-    "finished": "2026-12-16T14:43:38Z",
+    "started": "2026-12-17T14:40:30Z",
+    "finished": "2026-12-17T14:40:30Z",
     "seconds": 0.01,
-    "run_id": "49823002218",
+    "run_id": "50078294971",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 4 of 4 facts from 3 sources"
     ],
     "decisions": {
       "approved": {
@@ -330,9 +328,8 @@
         "of": 4,
         "sources": [
           "Wikipedia (open)",
-          "Wikipedia (open)",
           "arXiv (open)",
-          "arXiv (open)"
+          "Wikipedia (open)"
         ]
       }
     },
@@ -342,5 +339,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-16T15:24:54Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

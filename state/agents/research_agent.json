@@ -1,8 +1,85 @@
 {
   "agent": "research_agent",
-  "runs": 27,
+  "runs": 30,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-17T14:40:26Z",
+      "finished": "2026-12-17T14:40:30Z",
+      "seconds": 3.78,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Stream processing treats time‑ordered event sequences as primary computation inputs and outputs.",
+          "Apache Spark can analyze massive astronomical FITS datasets via a custom spark-fits connector.",
+          "Data engineering builds systems that collect, store, and prepare data for analysis and machine learning.",
+          "Stream processing includes dataflow, reactive, and distributed paradigms, using streaming algorithms for parallel handling."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:40:23Z",
+      "finished": "2026-12-17T14:40:26Z",
+      "seconds": 3.5,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "ETL involves extracting data, transforming it, then loading into a target container, often automated by software.",
+          "Data engineering applies software engineering to build systems that collect, store, and prepare data for analysis and machine learning."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Kafka Consumer in Python (Avro)",
+      "status": "ok",
+      "started": "2026-12-17T14:40:18Z",
+      "finished": "2026-12-17T14:40:23Z",
+      "seconds": 4.47,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": []
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -230,104 +307,30 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T10:34:50Z",
-      "finished": "2026-12-15T10:34:54Z",
-      "seconds": 4.26,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 9,
-          "approved": 6
-        },
-        "facts": [
-          "Stream processing treats continuous event sequences as primary inputs and outputs for computation.",
-          "Tiered‑Latency DRAM adds a fast, low‑capacity near segment to reduce memory access latency.",
-          "Event‑camera pixel bandwidth scales with light intensity, limiting data rates and causing motion blur under low‑light.",
-          "USB4, released 2019, provides up to 40 Gbps throughput, enabling fast edge‑side data transport."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-15T10:34:49Z",
-      "finished": "2026-12-15T10:34:50Z",
-      "seconds": 1.02,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T10:34:45Z",
-      "finished": "2026-12-15T10:34:49Z",
-      "seconds": 3.25,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Software testing involves verifying that software fulfills its intended goals and meets expected criteria.",
-          "Test‑driven development starts with a failing automated unit test, then adds minimal code to pass it before refactoring.",
-          "Site reliability engineering focuses on automating monitoring and improving the availability and performance of deployed software services.",
-          "Data engineering applies software engineering principles to build systems that collect, store, and process data for analysis and machine learning."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-16T21:17:06Z",
-    "finished": "2026-12-16T21:17:07Z",
-    "seconds": 0.81,
-    "run_id": "49906860009",
+    "started": "2026-12-17T14:40:26Z",
+    "finished": "2026-12-17T14:40:30Z",
+    "seconds": 3.78,
+    "run_id": "50078294971",
     "error": null,
     "log": [
-      "0 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
+        "found": 8,
         "approved": 6
       },
-      "facts": []
+      "facts": [
+        "Stream processing treats time‑ordered event sequences as primary computation inputs and outputs.",
+        "Apache Spark can analyze massive astronomical FITS datasets via a custom spark-fits connector.",
+        "Data engineering builds systems that collect, store, and prepare data for analysis and machine learning.",
+        "Stream processing includes dataflow, reactive, and distributed paradigms, using streaming algorithms for parallel handling."
+      ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
@@ -337,5 +340,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

@@ -240,5 +240,17 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--06",
     "at": "2026-12-16T21:33:41Z",
     "template": "window"
+  },
+  {
+    "layout": "sticker",
+    "background": "diagonal",
+    "font_pair": "archivo",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h10",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
+    "at": "2026-12-17T14:49:48Z",
+    "template": "blueprint"
   }
 ]

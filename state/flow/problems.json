@@ -1,12 +1,12 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 9,
+    "count": 10,
     "key": "failed:scriptwriter",
-    "title": "scriptwriter failed 1x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+    "title": "scriptwriter failed 2x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN",
     "severity": "high",
-    "last_seen": "2026-12-16T21:37:32Z",
+    "last_seen": "2026-12-17T15:57:27Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -18,9 +18,9 @@
     "detail": "0 of 1 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-15T22:00:55Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-12T21:55:24Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-17T15:57:27Z"
   },
   "provider:groq": {
     "first_seen": "2026-12-11T22:02:42Z",
@@ -31,21 +31,23 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-15T22:00:55Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-12T21:55:24Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-17T15:57:27Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 9,
+    "count": 10,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "6 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
-      "deepseek-ai/deepseek-v4.1-flash"
+      "deepseek-ai/deepseek-v4.1-flash",
+      "google/gemma-4-31b-it",
+      "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-16T21:37:32Z",
+    "last_seen": "2026-12-17T15:57:27Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -94,7 +96,7 @@
     "detail": "0 facts for 2 lessons; sources unreachable or all rejected",
     "severity": "low",
     "last_seen": "2026-12-16T21:37:32Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open"
   },
   "failed:video_producer": {
@@ -105,7 +107,7 @@
     "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
     "severity": "high",
     "last_seen": "2026-12-16T15:24:54Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open"
   }
 }

@@ -1,8 +1,89 @@
 {
   "agent": "art_director",
-  "runs": 78,
+  "runs": 79,
   "failures": 5,
   "recent": [
+    {
+      "subject": "ETL vs ELT Paradigm Shift",
+      "status": "ok",
+      "started": "2026-12-17T14:44:07Z",
+      "finished": "2026-12-17T14:46:30Z",
+      "seconds": 143.34,
+      "run_id": "50078294971",
+      "error": null,
+      "log": [
+        "ETL vs ELT swap | sticker / archivo / push / diagonal / light h10 | adjusted: font_pair: archivo -> poster; transition: wipe -> push",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a bright modern data engineering workspace with glass walls, humming servers, and a large digital whiteboard displaying pipeline diagrams",
+        "scene_plan": [
+          {
+            "art": "a sleek open‑plan office bathed in soft natural light, glass desks with scattered notebooks, a large screen showing a faint data flow diagram, foreground empty for bold title",
+            "mascot": "big"
+          },
+          {
+            "art": "a close‑up view of a massive steel pipe labeled ETL, dripping with orange data packets, contrasted against a clean white background, upper half clear for overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": "a glowing glass cube representing ELT, with blue light streaming upward, floating above a minimalist desk, upper half empty for text",
+            "mascot": "none"
+          },
+          {
+            "art": "a split‑screen metaphor showing a warehouse of raw files on the left and a polished data warehouse on the right, subtle shadows, top half free",
+            "mascot": "none"
+          },
+          {
+            "art": "a dynamic conveyor belt moving raw CSV files into a sleek transformation engine, gears turning, bright accent highlights, upper area clear for labels",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "ETL vs ELT swap",
+        "brief": "Use a light mood with base hue 311 and a complementary accent at 150°, applying bold neo‑brutalist sticker style. Background is a diagonal pattern in soft gray; transitions use a clean wipe. Caption style is reveal, motion punchy. Scene 1 (cover) shows the office backdrop; the big mascot stands bottom‑left while a large #01 badge slides in from the right and the headline drops from above. Each replace scene introduces a new visual element – ETL pipe, ELT cube, split‑screen warehouse, conveyor belt – synced with the voice; the numbered swap badge appears in the upper‑right, flipping to the next number. The recap fades to a simple panel with the next lesson call‑to‑action.",
+        "design": {
+          "layout": "sticker",
+          "background": "diagonal",
+          "font_pair": "archivo",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h10",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f9ebf7",
+            "ink": "#250e21",
+            "accent": "#2a7109"
+          },
+          "variety_changes": [
+            "font_pair: archivo -> poster",
+            "transition: wipe -> push"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--07/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Schema Evolution & Partition Pruning Performance",
       "status": "ok",
@@ -931,156 +1012,69 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:46:09Z",
-      "finished": "2026-12-12T21:49:06Z",
-      "seconds": 176.7,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template window via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "a modern data‑engineering office at dusk, glass walls reveal rows of humming servers and a city skyline bathed in purple‑pink light",
-        "scene_plan": [
-          {
-            "art": "a sleek dark wall with a faint gradient, centered space for a large serif headline; a bright yellow numbered badge #01 hovers above, casting a soft shadow",
-            "mascot": "big"
-          },
-          {
-            "art": "a wide‑angle view of a data centre aisle, servers lined up, a translucent schematic of a schema diagram floating mid‑air, upper half empty for text",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a close‑up of a JSON schema file on a desk, the old version highlighted in red, a bold red X appears, then a green check replaces it",
-            "mascot": "corner"
-          },
-          {
-            "art": "a table with a Parquet schema illustration, red X over a deprecated field, green check over an added field, light spills onto the surface",
-            "mascot": "corner"
-          },
-          {
-            "art": "the same dark wall as cover, the badge #01 fades, space for a short tagline, subtle glow around the logo",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Schema evolution in motion",
-        "brief": "Use the sticker layout with a light mood, base hue 340 and a 120° accent offset in vivid yellow. Background is a subtle grid; transition is a smooth zoom between scenes. Caption style is reveal, motion punchy, logo in top‑right. Cover shows a bold numbered badge #01 over a large serif headline with one *italic accent* word, the badge slides in as the voice says “Schema evolution”. Scenario illustration places a data pipeline model; the pipeline glows when mentioned. Code scene displays a clean code block, the highlighted line expands on cue. Terminal shows a terminal window, cursor types in sync. Each replace scene features the red X over the old schema and a green check over the new one, both swapping with a swipe. Recap ends with the badge fading out and a call‑to‑action text.",
-        "design": {
-          "layout": "sticker",
-          "background": "grid",
-          "font_pair": "archivo",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h1",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#f9f6eb",
-            "ink": "#25200e",
-            "accent": "#0a7f66"
-          },
-          "variety_changes": [
-            "transition: zoom -> fade",
-            "base_hue moved to 47 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--09/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Schema Evolution & Partition Pruning Performance",
+    "subject": "ETL vs ELT Paradigm Shift",
     "status": "ok",
-    "started": "2026-12-16T21:29:35Z",
-    "finished": "2026-12-16T21:31:23Z",
-    "seconds": 108.21,
-    "run_id": "49906860009",
+    "started": "2026-12-17T14:44:07Z",
+    "finished": "2026-12-17T14:46:30Z",
+    "seconds": 143.34,
+    "run_id": "50078294971",
     "error": null,
     "log": [
-      "Schema Evolution & Pruning | editorial / bebas / wipe / blobs / dark h5",
+      "ETL vs ELT swap | sticker / archivo / push / diagonal / light h10 | adjusted: font_pair: archivo -> poster; transition: wipe -> push",
       "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a dimly lit data‑warehouse hallway with teal‑glow servers lining the walls and a faint city skyline visible through a frosted window",
+      "world": "a bright modern data engineering workspace with glass walls, humming servers, and a large digital whiteboard displaying pipeline diagrams",
       "scene_plan": [
         {
-          "art": "a sleek data‑center aisle bathed in dark teal ambient light, rows of glowing racks receding into depth, with a subtle gradient wall for overlay",
+          "art": "a sleek open‑plan office bathed in soft natural light, glass desks with scattered notebooks, a large screen showing a faint data flow diagram, foreground empty for bold title",
           "mascot": "big"
         },
         {
-          "art": "a close‑up of a server console flickering red warnings, scattered logs on a glass desk, cold blue shadows highlighting a tangled cable knot",
+          "art": "a close‑up view of a massive steel pipe labeled ETL, dripping with orange data packets, contrasted against a clean white background, upper half clear for overlay",
           "mascot": "corner"
         },
         {
-          "art": "a half‑filled storage shelf with outdated CSV files, contrasted by a sleek partitioned data vault glowing green, the old side crossed out with a red X",
+          "art": "a glowing glass cube representing ELT, with blue light streaming upward, floating above a minimalist desk, upper half empty for text",
+          "mascot": "none"
+        },
+        {
+          "art": "a split‑screen metaphor showing a warehouse of raw files on the left and a polished data warehouse on the right, subtle shadows, top half free",
+          "mascot": "none"
+        },
+        {
+          "art": "a dynamic conveyor belt moving raw CSV files into a sleek transformation engine, gears turning, bright accent highlights, upper area clear for labels",
           "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
-        },
-        {
-          "art": "a panoramic view of a partitioned table now indexed, rows streaming past a golden progress bar, with a subtle sunrise lighting the data lake",
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "a quiet server control room at dusk, screens dimmed, a single highlighted line of code floating, inviting the viewer to follow the next lesson",
-          "mascot": "corner"
         }
       ],
-      "concept": "Schema Evolution & Pruning",
-      "brief": "Use dark editorial layout with deep teal base hue 157 and complementary accent at 180 degrees. Background is solid color with soft blobs. The cover shows the data‑center aisle; title sits centered in large bebas headline, numbered badge #01 in top‑right corner, a yellow highlighter rectangle slides in as voice says “Schema Evolution”. In scenario the flickering console draws eye, a red warning pulse follows each spoken term. Replace scenes bring in the old‑vs‑new shelf; the red X draws first, then the green vault expands on the word “pruning”. Code panel appears with calm slide‑in of typed command; terminal window pops when “fix”. Recap fades to a dimmed room with badge #02 and a call to follow. Motion is calm, captions reveal karaoke style.",
+      "concept": "ETL vs ELT swap",
+      "brief": "Use a light mood with base hue 311 and a complementary accent at 150°, applying bold neo‑brutalist sticker style. Background is a diagonal pattern in soft gray; transitions use a clean wipe. Caption style is reveal, motion punchy. Scene 1 (cover) shows the office backdrop; the big mascot stands bottom‑left while a large #01 badge slides in from the right and the headline drops from above. Each replace scene introduces a new visual element – ETL pipe, ELT cube, split‑screen warehouse, conveyor belt – synced with the voice; the numbered swap badge appears in the upper‑right, flipping to the next number. The recap fades to a simple panel with the next lesson call‑to‑action.",
       "design": {
-        "layout": "editorial",
-        "background": "blobs",
-        "font_pair": "bebas",
-        "transition": "wipe",
-        "caption_style": "karaoke",
-        "hue_family": "h5",
-        "mood": "dark",
-        "motion": "calm",
+        "layout": "sticker",
+        "background": "diagonal",
+        "font_pair": "archivo",
+        "transition": "push",
+        "caption_style": "reveal",
+        "hue_family": "h10",
+        "mood": "light",
+        "motion": "punchy",
         "palette": {
-          "bg": "#0d2119",
-          "ink": "#f6f9f8",
-          "accent": "#f476a6"
+          "bg": "#f9ebf7",
+          "ink": "#250e21",
+          "accent": "#2a7109"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "font_pair: archivo -> poster",
+          "transition: wipe -> push"
+        ]
       },
       "illustrations": {
         "made": 5,
@@ -1090,8 +1084,8 @@
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--06/design/cover_plate.png",
+        "template": "blueprint",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--07/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1104,5 +1098,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-16T21:37:32Z"
+  "updated": "2026-12-17T15:57:27Z"
 }

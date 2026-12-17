@@ -1,26 +1,27 @@
 {
-  "checked": "2026-12-17T14:39:59Z",
+  "checked": "2026-12-17T15:57:27Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)"
+    "last run failed for: scriptwriter"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 55,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 54,
   "course_progress": {
     "posted": 18,
     "planned_lessons": 74
   },
   "next_up": [
-    "Schema Evolution & Partition Pruning Performance"
+    "Schema Evolution & Partition Pruning Performance",
+    "ETL vs ELT Paradigm Shift"
   ],
   "parked": [],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-16T21:37:32Z"
+      "at": "2026-12-17T14:40:18Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -28,7 +29,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-16T21:17:02Z"
+      "at": "2026-12-17T14:40:18Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -36,31 +37,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-16T21:17:07Z"
+      "at": "2026-12-17T14:40:30Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-16T14:43:38Z"
+      "at": "2026-12-17T14:40:30Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-16T21:28:31Z"
+      "status": "failed",
+      "at": "2026-12-17T15:56:45Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-16T21:29:35Z"
+      "at": "2026-12-17T14:44:06Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-16T21:31:23Z"
+      "at": "2026-12-17T14:46:30Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-16T21:33:03Z"
+      "at": "2026-12-17T14:48:48Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-16T21:33:41Z"
+      "at": "2026-12-17T14:49:47Z"
     },
     "engagement_analyst": {
       "status": "ok",
