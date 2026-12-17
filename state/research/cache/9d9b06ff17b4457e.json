@@ -1,0 +1,42 @@
+{
+  "query": "Spark Structured Streaming Window Aggregation",
+  "fetched": "2026-12-17T14:40:27Z",
+  "results": [
+    {
+      "title": "Stream processing",
+      "url": "https://en.wikipedia.org/wiki/Stream_processing",
+      "publisher": "Wikipedia",
+      "date": "2026-08-27",
+      "licence": "CC BY-SA 4.0",
+      "text": "In computer science, stream processing is a programming paradigm that views streams, or sequences of events in time, as the central input and output objects of computation. Stream processing encompasses dataflow programming, reactive programming, and distributed data processing. Stream processing systems use streaming algorithms to trace parallel processing for data streams. The software stack for these systems includes components such as programming models and query languages, for expressing computation; stream management systems for distribution and scheduling; and hardware components for acceleration, including floating-point units, graphics processing units, and field-programmable gate a",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Streaming media",
+      "url": "https://en.wikipedia.org/wiki/Streaming_media",
+      "publisher": "Wikipedia",
+      "date": "2026-12-12",
+      "licence": "CC BY-SA 4.0",
+      "text": "Streaming media is the method by which multimedia data is delivered through a network for playback using a digital media player or media player software. Media is transferred in a stream of packets from a server to a client and is rendered in real-time or near real-time; this contrasts with file downloading, a process in which the end-user obtains an entire media file before consuming the content. Streaming is more commonly used for video on demand, streaming television, and music streaming services over the Internet.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "SPARK: Synergistic Policy And Reward Co-Evolving Framework",
+      "url": "http://arxiv.org/abs/2509.22624v1",
+      "publisher": "arXiv",
+      "date": "2025-09-26",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Recent Large Language Models (LLMs) and Large Vision-Language Models (LVLMs) increasingly use Reinforcement Learning (RL) for post-pretraining, such as RL with Verifiable Rewards (RLVR) for objective tasks and RL from Human Feedback (RLHF) for subjective tasks. However, RLHF incurs high costs and potential reward-policy mismatch due to reliance on human preferences, while RLVR still wastes supervision by discarding rollouts and correctness signals after each update. To address these challenges, we introduce the Synergistic Policy And Reward Co-Evolving Framework (SPARK), an efficient, on-policy, and stable method that builds on RLVR. Instead of discarding rollouts and correctness data, SPARK",
+      "source": "arxiv"
+    },
+    {
+      "title": "FITS Data Source for Apache Spark",
+      "url": "http://arxiv.org/abs/1804.07501v2",
+      "publisher": "arXiv",
+      "date": "2018-04-20",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We investigate the performance of Apache Spark, a cluster computing framework, for analyzing data from future LSST-like galaxy surveys. Apache Spark attempts to address big data problems have hitherto proved successful in the industry, but its use in the astronomical community still remains limited. We show how to manage complex binary data structures handled in astrophysics experiments such as binary tables stored in FITS files, within a distributed environment. To this purpose, we first designed and implemented a Spark connector to handle sets of arbitrarily large FITS files, called spark-fits. The user interface is such that a simple file \"drag-and-drop\" to a cluster gives full advantage ",
+      "source": "arxiv"
+    }
+  ]
+}
