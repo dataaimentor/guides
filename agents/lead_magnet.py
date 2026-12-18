@@ -112,7 +112,9 @@ def strip_lesson_label(text):
     out = re.sub(r"[ \t]{2,}", " ", out)
     out = re.sub(r" +([,.;:!?])", r"\1", out)
     out = re.sub(r"\n{3,}", "\n\n", out)
-    return out.strip(" \t-–—·|")
+    stripped = out.strip(" \t-–—·|")
+    leading = re.match(r"[ \t]*", text).group(0)
+    return leading + stripped if leading and stripped else stripped
 
 
 def strip_lesson_labels(value):
