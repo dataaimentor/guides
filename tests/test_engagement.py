@@ -107,6 +107,9 @@ class WindsorRequestTests(TempState):
         self.assertEqual(q["select_accounts"], ["17841476956181310"])  # bare, no instagram__ prefix
         self.assertEqual(q["date_preset"], ["last_30dT"])
         self.assertIn("media_reel_skip_rate", q["fields"][0].split(","))
+        # Instagram Login rejects the whole pull if reposts is requested
+        self.assertNotIn("media_reposts", q["fields"][0].split(","))
+        self.assertIsNone(rows[0]["reposts"])  # absent field stays tolerant
         self.assertEqual(rows[0]["views"], 10.0)
 
     def test_http_error_body_is_logged_without_the_key(self):
