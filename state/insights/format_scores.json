@@ -1,85 +1,142 @@
 {
-  "updated": "2026-12-18T06:00:00Z",
+  "updated": "2026-12-18T06:08:48Z",
   "by_format": {
-    "channel_mean": 0.3888,
+    "channel_mean": 0.3824,
     "groups": {
       "agent_lesson": {
-        "n": 4,
-        "views": 1007.0,
-        "mean": 0.4833,
-        "shrunk": 0.4308
+        "n": 14,
+        "views": 2606.0,
+        "mean": 0.4548,
+        "shrunk": 0.4357
       },
       "master_explainer": {
-        "n": 16,
-        "views": 1926.0,
-        "mean": 0.4419,
-        "shrunk": 0.4293
+        "n": 19,
+        "views": 2289.0,
+        "mean": 0.3999,
+        "shrunk": 0.3963
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.4531,
-        "shrunk": 0.3995
+        "shrunk": 0.3942
       },
       "other": {
-        "n": 1,
-        "views": 24.0,
-        "mean": 0.341,
-        "shrunk": 0.3808
+        "n": 11,
+        "views": 1206.0,
+        "mean": 0.3461,
+        "shrunk": 0.3575
       },
       "comment_keyword_pdf": {
         "n": 14,
-        "views": 1640.0,
-        "mean": 0.2998,
-        "shrunk": 0.3232
+        "views": 1665.0,
+        "mean": 0.3099,
+        "shrunk": 0.329
       }
     }
   },
   "retention_by_format": {
-    "channel_mean": 0.1129,
+    "channel_mean": 0.1096,
     "groups": {
       "agent_lesson": {
-        "n": 4,
-        "views": 1007.0,
-        "mean": 0.1818,
-        "shrunk": 0.1435
-      },
-      "other": {
-        "n": 1,
-        "views": 24.0,
-        "mean": 0.227,
-        "shrunk": 0.1319
+        "n": 14,
+        "views": 2606.0,
+        "mean": 0.1442,
+        "shrunk": 0.1351
       },
       "master_explainer": {
-        "n": 16,
-        "views": 1926.0,
-        "mean": 0.1167,
-        "shrunk": 0.1158
+        "n": 19,
+        "views": 2289.0,
+        "mean": 0.1105,
+        "shrunk": 0.1103
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.087,
-        "shrunk": 0.1086
+        "shrunk": 0.1058
+      },
+      "other": {
+        "n": 11,
+        "views": 1206.0,
+        "mean": 0.0966,
+        "shrunk": 0.1007
       },
       "comment_keyword_pdf": {
         "n": 14,
-        "views": 1640.0,
-        "mean": 0.0826,
-        "shrunk": 0.0906
+        "views": 1665.0,
+        "mean": 0.0855,
+        "shrunk": 0.0918
       }
     }
   },
   "by_script_format": {
-    "channel_mean": 0.4833,
-    "groups": {}
+    "channel_mean": 0.4548,
+    "groups": {
+      "Build it": {
+        "n": 1,
+        "views": 135.0,
+        "mean": 0.5099,
+        "shrunk": 0.4639
+      },
+      "incident": {
+        "n": 1,
+        "views": 92.0,
+        "mean": 0.4955,
+        "shrunk": 0.4615
+      },
+      "Incident file": {
+        "n": 4,
+        "views": 595.0,
+        "mean": 0.444,
+        "shrunk": 0.45
+      }
+    }
   },
   "by_critique": {
-    "channel_mean": 0.4833,
-    "groups": {}
+    "channel_mean": 0.4548,
+    "groups": {
+      "off": {
+        "n": 4,
+        "views": 586.0,
+        "mean": 0.4733,
+        "shrunk": 0.463
+      },
+      "on": {
+        "n": 2,
+        "views": 236.0,
+        "mean": 0.4441,
+        "shrunk": 0.4517
+      }
+    }
   },
   "by_template": {
-    "channel_mean": 0.4833,
-    "groups": {}
+    "channel_mean": 0.4548,
+    "groups": {
+      "window": {
+        "n": 1,
+        "views": 115.0,
+        "mean": 0.6267,
+        "shrunk": 0.4834
+      },
+      "blueprint": {
+        "n": 1,
+        "views": 237.0,
+        "mean": 0.5503,
+        "shrunk": 0.4707
+      },
+      "stripes": {
+        "n": 1,
+        "views": 92.0,
+        "mean": 0.4955,
+        "shrunk": 0.4615
+      },
+      "orbit": {
+        "n": 3,
+        "views": 378.0,
+        "mean": 0.3696,
+        "shrunk": 0.4228
+      }
+    }
   }
 }
