@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-18T07:30:37Z",
+  "checked": "2026-12-18T09:37:52Z",
   "level": "amber",
   "problems": [
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 51,
   "course_progress": {
-    "posted": 19,
+    "posted": 20,
     "planned_lessons": 74
   },
   "next_up": [
-    "ETL vs ELT Paradigm Shift",
     "Airflow DAG Design Patterns",
     "Spark Structured Streaming Window Aggregation"
   ],
@@ -76,7 +75,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-18T05:51:19Z"
+      "at": "2026-12-18T09:37:52Z"
     }
   }
 }
