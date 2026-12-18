@@ -31,6 +31,7 @@ import json
 import os
 import random
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
@@ -102,8 +103,18 @@ def normalise(row: dict) -> dict:
 
 def _get_json(url: str, timeout: int = 60) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "dataaimentor-agents"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return json.loads(r.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read().decode())
+    except urllib.error.HTTPError as exc:
+        # Include the response body: Windsor/Graph explain a 400 there (bad field,
+        # unconnected account, invalid key), and without it the daily log only
+        # says "HTTP Error 400". Redact any credential echoed back.
+        body = exc.read().decode("utf-8", "replace")[:400]
+        for secret in (os.environ.get("WINDSOR_API_KEY"), os.environ.get("IG_ACCESS_TOKEN")):
+            if secret:
+                body = body.replace(secret, "<redacted>")
+        raise RuntimeError(f"HTTP {exc.code}: {body}") from exc
 
 
 def fetch_windsor(days: int = 30) -> list[dict]:
@@ -111,9 +122,12 @@ def fetch_windsor(days: int = 30) -> list[dict]:
     if not key:
         return []
     q = {"api_key": key, "date_preset": f"last_{days}dT", "fields": ",".join(WINDSOR_FIELDS)}
-    acct = cfg().get("windsor_account")
+    acct = str(cfg().get("windsor_account") or "").removeprefix("instagram__")
     if acct:
-        q["select_accounts"] = f"instagram__{acct}"
+        # Bare account ID: the "<connector>__<id>" form is only for Windsor's
+        # /all endpoint. On /instagram it matches no connected account and
+        # Windsor answers 400, which silently left us on stale snapshots.
+        q["select_accounts"] = acct
     data = _get_json("https://connectors.windsor.ai/instagram?" + urllib.parse.urlencode(q))
     return [normalise(r) for r in data.get("data", []) if r.get("media_id")]
 

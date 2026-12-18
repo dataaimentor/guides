@@ -82,3 +82,44 @@ class EngagementTests(TempState):
         a = E.choose_hook(self._ranked(), "same-seed")
         b = E.choose_hook(self._ranked(), "same-seed")
         self.assertEqual(a, b)
+
+
+class WindsorRequestTests(TempState):
+    """The daily pull 400'd for a week: select_accounts used the /all-endpoint
+    "instagram__<id>" form on the /instagram endpoint, matching no account."""
+
+    def test_fetch_windsor_sends_bare_account_id(self):
+        import os
+        import urllib.parse
+        from unittest import mock
+
+        seen = {}
+
+        def fake_get_json(url, timeout=60):
+            seen["url"] = url
+            return {"data": [{"media_id": "1", "media_type": "REELS", "media_caption": "Hook",
+                              "timestamp": "2026-12-17T10:00:00+0000", "media_views": 10}]}
+
+        with mock.patch.dict(os.environ, {"WINDSOR_API_KEY": "test-key"}), \
+                mock.patch.object(E, "_get_json", fake_get_json):
+            rows = E.fetch_windsor()
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(seen["url"]).query)
+        self.assertEqual(q["select_accounts"], ["17841476956181310"])  # bare, no instagram__ prefix
+        self.assertEqual(q["date_preset"], ["last_30dT"])
+        self.assertIn("media_reel_skip_rate", q["fields"][0].split(","))
+        self.assertEqual(rows[0]["views"], 10.0)
+
+    def test_http_error_body_is_logged_without_the_key(self):
+        import io
+        import os
+        import urllib.error
+        from unittest import mock
+
+        err = urllib.error.HTTPError("https://connectors.windsor.ai/instagram", 400, "Bad Request", None,
+                                     io.BytesIO(b'{"error":"account instagram__1 not connected, key test-key"}'))
+        with mock.patch.dict(os.environ, {"WINDSOR_API_KEY": "test-key"}), \
+                mock.patch.object(E.urllib.request, "urlopen", side_effect=err):
+            with self.assertRaises(RuntimeError) as cm:
+                E._get_json("https://connectors.windsor.ai/instagram?api_key=test-key")
+        self.assertIn("not connected", str(cm.exception))
+        self.assertNotIn("test-key", str(cm.exception))
