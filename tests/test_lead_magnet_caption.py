@@ -51,3 +51,36 @@ def test_new_formats_pdf_exists():
     data = pdf.read_bytes()
     assert data.startswith(b"%PDF-")
     assert 28 <= len(re.findall(rb"/Type /Page[^s]", data)) <= 32
+
+
+def test_follow_gate_owned_by_content_platform():
+    # Integration contract (COMMENT_TO_DM.md): guides sends no DMs; the
+    # follow gate + delivery live in dataaimentor-content-platform.
+    assert lead_magnet.FOLLOW_GATE_OWNER_REPO == "dataaimentor-content-platform"
+    assert lead_magnet.FOLLOW_GATE_DEFAULT is True
+    root = Path(__file__).resolve().parents[1]
+    assert (root / "COMMENT_TO_DM.md").exists()
+    for path in (root / "agents").glob("*.py"):
+        src = path.read_text()
+        assert "send_private_reply" not in src and "send_message(" not in src, path
+
+
+def test_every_catalog_keyword_caption_first_line():
+    for keyword, title, _pdf, _terms in lead_magnet.GUIDES:
+        lesson = {"title": _terms[0]}
+        out = lead_magnet.with_caption_cta("Hook line\n\n#data", lesson)
+        assert out.splitlines()[0].startswith(f"📘 Comment {keyword} "), (keyword, out)
+        assert title in out.splitlines()[0]
+    out = lead_magnet.with_caption_cta("Hook", {"title": "Unmatched Topic XYZ"})
+    assert out.splitlines()[0].startswith("📘 Comment ROADMAP ")
+
+
+def test_produce_and_publish_paths_apply_caption_cta():
+    # Both lesson paths must keep the keyword CTA: produce packages it,
+    # publish re-applies it before the Release Zapier posts from.
+    root = Path(__file__).resolve().parents[1]
+    pipeline = (root / "agents" / "pipeline.py").read_text()
+    assert "lead_magnet.with_caption_cta(caption" in pipeline
+    publisher = (root / "agents" / "publisher.py").read_text()
+    assert publisher.index("ensure_caption_cta(dest, item)") < publisher.index(
+        '"release", "create"')
