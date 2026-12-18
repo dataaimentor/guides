@@ -1,0 +1,601 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 441 >>
+stream
+BT /F1 20 Tf 56 760 Td (Data Formats and Storage Guide) Tj ET
+BT /F1 11.5 Tf 56 716 Td (CSV, JSON, Parquet, Avro and the storage decisions behind fast, cheap pipelines) Tj ET
+BT /F1 11.5 Tf 56 683 Td (Data AI Mentor - @dataaimentor) Tj ET
+BT /F1 11.5 Tf 56 650 Td (Comment FORMATS on any Data AI Mentor reel and this guide is sent to your DMs.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 1 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 2 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2083 >>
+stream
+BT /F1 20 Tf 56 760 Td (Contents) Tj ET
+BT /F1 11.5 Tf 56 716 Td (3. Why format choice is a cost decision) Tj ET
+BT /F1 11.5 Tf 56 691 Td (4. The format landscape at a glance) Tj ET
+BT /F1 11.5 Tf 56 666 Td (5. CSV: still everywhere, still dangerous) Tj ET
+BT /F1 11.5 Tf 56 641 Td (6. JSON and JSON Lines) Tj ET
+BT /F1 11.5 Tf 56 616 Td (7. Reading CSV vs JSON with pandas) Tj ET
+BT /F1 11.5 Tf 56 591 Td (8. Schema validation for JSON payloads) Tj ET
+BT /F1 11.5 Tf 56 566 Td (9. Parquet: the analytics default) Tj ET
+BT /F1 11.5 Tf 56 541 Td (10. Avro: the streaming default) Tj ET
+BT /F1 11.5 Tf 56 516 Td (11. Parquet vs Avro, head to head) Tj ET
+BT /F1 11.5 Tf 56 491 Td (12. Compression codecs that matter) Tj ET
+BT /F1 11.5 Tf 56 466 Td (13. Partitioning: pruning before reading) Tj ET
+BT /F1 11.5 Tf 56 441 Td (14. The small-files problem) Tj ET
+BT /F1 11.5 Tf 56 416 Td (15. Object storage vs columnar warehouse) Tj ET
+BT /F1 11.5 Tf 56 391 Td (16. Table formats: Delta, Iceberg, Hudi) Tj ET
+BT /F1 11.5 Tf 56 366 Td (17. Schema evolution without tears) Tj ET
+BT /F1 11.5 Tf 56 341 Td (18. Data types that survive the trip) Tj ET
+BT /F1 11.5 Tf 56 316 Td (19. Nested data: structs, arrays, maps) Tj ET
+BT /F1 11.5 Tf 56 291 Td (20. Choosing format by use case) Tj ET
+BT /F1 11.5 Tf 56 266 Td (21. Migrating CSV pipelines to JSON/Parquet) Tj ET
+BT /F1 11.5 Tf 56 241 Td (22. Broken schema incident playbook) Tj ET
+BT /F1 11.5 Tf 56 216 Td (23. Performance checklist for scans) Tj ET
+BT /F1 11.5 Tf 56 191 Td (24. Cost checklist for storage) Tj ET
+BT /F1 11.5 Tf 56 166 Td (25. Governance: catalogues and contracts) Tj ET
+BT /F1 11.5 Tf 56 141 Td (26. Worked example: events to lakehouse) Tj ET
+BT /F1 11.5 Tf 56 116 Td (27. Interview questions on formats) Tj ET
+BT /F1 11.5 Tf 56 91 Td (28. Common mistakes to avoid) Tj ET
+BT /F1 11.5 Tf 56 66 Td (29. Decision matrix) Tj ET
+BT /F1 11.5 Tf 56 41 Td (30. Your 7-day practice plan) Tj ET
+BT /F1 11.5 Tf 56 16 Td (31. Cheat sheet) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 2 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+6 0 obj
+<< /Length 1004 >>
+stream
+BT /F1 20 Tf 56 760 Td (Why format choice is a cost decision) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Every pipeline pays for its format three times: when data is written, when it is stored, and) Tj ET
+BT /F1 11.5 Tf 56 699 Td (every time it is read. A format that is convenient at ingestion can quietly tax every query) Tj ET
+BT /F1 11.5 Tf 56 682 Td (for years.) Tj ET
+BT /F1 11.5 Tf 56 657 Td (- Read/write latency differs by an order of magnitude between row text and columnar binary) Tj ET
+BT /F1 11.5 Tf 56 640 Td (formats.) Tj ET
+BT /F1 11.5 Tf 56 615 Td (- Schema enforcement varies: some formats carry a schema, others leave it to guesswork) Tj ET
+BT /F1 11.5 Tf 56 598 Td (downstream.) Tj ET
+BT /F1 11.5 Tf 56 573 Td (- Compression decides storage cost and scan cost at the same time.) Tj ET
+BT /F1 11.5 Tf 56 548 Td (Rule of thumb: optimise the format for the most frequent reader, not the first writer.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 3 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 6 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 769 >>
+stream
+BT /F1 20 Tf 56 760 Td (The format landscape at a glance) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Row-oriented text: CSV, JSON lines. Human readable, streamable, weak typing.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (Row-oriented binary: Avro, Protobuf. Compact, schema-first, built for events and RPC.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (Columnar binary: Parquet, ORC. Built for analytics scans over few columns and many rows.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (Table formats: Delta Lake, Iceberg, Hudi. A transaction log and metadata layer on top of) Tj ET
+BT /F1 11.5 Tf 56 624 Td (Parquet files.) Tj ET
+BT /F1 11.5 Tf 56 599 Td (Pick by access pattern first, ecosystem second, habit never.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 4 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 8 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 755 >>
+stream
+BT /F1 20 Tf 56 760 Td (CSV: still everywhere, still dangerous) Tj ET
+BT /F1 11.5 Tf 56 716 Td (CSV has no types, no schema, no standard quoting, and no null representation. Every reader) Tj ET
+BT /F1 11.5 Tf 56 699 Td (guesses.) Tj ET
+BT /F1 11.5 Tf 56 674 Td (- Dates, leading zeros and large integers are silently mangled by inference.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (- Embedded commas and newlines break naive split-based parsers.) Tj ET
+BT /F1 11.5 Tf 56 624 Td (- Use CSV only at system boundaries: exports, uploads, spreadsheets.) Tj ET
+BT /F1 11.5 Tf 56 599 Td (If CSV must land in a lake, land it raw and convert to Parquet in the first transform.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 5 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 10 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 775 >>
+stream
+BT /F1 20 Tf 56 760 Td (JSON and JSON Lines) Tj ET
+BT /F1 11.5 Tf 56 716 Td (JSON carries nested structure and self-describing keys, which makes it ideal for APIs and) Tj ET
+BT /F1 11.5 Tf 56 699 Td (events.) Tj ET
+BT /F1 11.5 Tf 56 674 Td (- Prefer JSON Lines \(one object per line\) for data: streamable, appendable, splittable.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (- A single giant JSON array cannot be streamed or parallelised.) Tj ET
+BT /F1 11.5 Tf 56 624 Td (- Keys repeat on every record, so files are large; compress with gzip or zstd for transport.) Tj ET
+BT /F1 11.5 Tf 56 599 Td (Validate inbound JSON against a JSON Schema at the edge and fail fast with a useful error.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 6 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 12 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 830 >>
+stream
+BT /F1 20 Tf 56 760 Td (Reading CSV vs JSON with pandas) Tj ET
+BT /F1 11.5 Tf 56 716 Td (df = pd.read_csv\('data.csv', dtype={'id': 'string'}, parse_dates=['event_date']\)) Tj ET
+BT /F1 11.5 Tf 56 691 Td (df = pd.read_json\('data.jsonl', lines=True\)) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Always pass explicit dtypes; inference is a bug factory.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Specify orient='records' for array JSON, lines=True for JSON Lines.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Normalise missing values in one place so CSV blanks and JSON nulls mean the same thing.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (For anything beyond a few hundred MB, switch to Polars, DuckDB or Spark and read Parquet) Tj ET
+BT /F1 11.5 Tf 56 574 Td (instead.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 7 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 14 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+16 0 obj
+<< /Length 850 >>
+stream
+BT /F1 20 Tf 56 760 Td (Schema validation for JSON payloads) Tj ET
+BT /F1 11.5 Tf 56 716 Td (A contract at ingestion is cheaper than a cleanup job every week.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Publish a versioned JSON Schema per event type.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Validate in the ingestion function; reject or quarantine failures with the error detail.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Store validated payloads in a raw zone for audit and replay.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Treat additive optional fields as compatible; removing or retyping fields is a breaking) Tj ET
+BT /F1 11.5 Tf 56 599 Td (change.) Tj ET
+BT /F1 11.5 Tf 56 574 Td (Schema registries \(Confluent, Glue\) automate compatibility checks for Avro and JSON Schema.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 8 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 16 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+18 0 obj
+<< /Length 826 >>
+stream
+BT /F1 20 Tf 56 760 Td (Parquet: the analytics default) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Parquet stores columns separately, with statistics and dictionary encoding per column chunk.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Queries read only the columns they need: wide tables stop being expensive.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Min/max statistics let engines skip whole row groups \(predicate pushdown\).) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Snappy compression is the usual default; zstd often wins on ratio for cold data.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Schema lives in the file footer; readers can evolve it within limits.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (If data is immutable and analytic-heavy, Parquet is the default answer.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 9 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 18 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 675 >>
+stream
+BT /F1 20 Tf 56 760 Td (Avro: the streaming default) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Avro is row-oriented binary with the schema stored alongside the data.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Whole-record reads are fast, which suits event consumers.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Schema evolution rules \(defaults, aliases\) are first-class and registry-friendly.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Splittable with sync markers, so batch jobs can parallelise it too.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Use Avro on the wire and in Kafka; convert to Parquet for the lakehouse.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 10 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 20 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+22 0 obj
+<< /Length 829 >>
+stream
+BT /F1 20 Tf 56 760 Td (Parquet vs Avro, head to head) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Access pattern: Parquet for scans over subsets of columns; Avro for whole records.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (Schema: both embed it; Avro registries enforce compatibility, Parquet relies on reader) Tj ET
+BT /F1 11.5 Tf 56 674 Td (discipline.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (Compression: Parquet wins on repeated column values; Avro is smaller than JSON but larger) Tj ET
+BT /F1 11.5 Tf 56 632 Td (than Parquet for analytics.) Tj ET
+BT /F1 11.5 Tf 56 607 Td (Ecosystem: Spark, DuckDB, BigQuery and Snowflake all read Parquet natively.) Tj ET
+BT /F1 11.5 Tf 56 582 Td (Many production systems use both: Avro in streaming, Parquet at rest.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 11 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 22 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+24 0 obj
+<< /Length 777 >>
+stream
+BT /F1 20 Tf 56 760 Td (Compression codecs that matter) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Snappy: fast, moderate ratio. The Parquet default for hot data.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (zstd: better ratio at similar speed; great for cold and warm tiers.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (gzip: ubiquitous but slow and not splittable in plain form; avoid for lake files.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (LZ4: very fast, modest ratio; good for intermediate shuffle data.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Measure with your data: codec choice interacts with column cardinality.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Never compress already-compressed payloads \(images, encrypted blobs\).) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 12 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 24 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+26 0 obj
+<< /Length 862 >>
+stream
+BT /F1 20 Tf 56 760 Td (Partitioning: pruning before reading) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Partitioning splits a dataset into directories by column values, e.g.) Tj ET
+BT /F1 11.5 Tf 56 699 Td (event_date=2026-12-18/region=eu.) Tj ET
+BT /F1 11.5 Tf 56 674 Td (- Partition on columns queries actually filter by, with moderate cardinality.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (- Date is the classic first partition; region or tenant can be second.) Tj ET
+BT /F1 11.5 Tf 56 624 Td (- Too many partitions create the small-files problem and slow listing.) Tj ET
+BT /F1 11.5 Tf 56 599 Td (df.write.partitionBy\('event_date', 'region'\).parquet\('s3://lake/fact/'\)) Tj ET
+BT /F1 11.5 Tf 56 574 Td (Partition pruning only helps if queries filter on the partition columns.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 13 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 26 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+28 0 obj
+<< /Length 681 >>
+stream
+BT /F1 20 Tf 56 760 Td (The small-files problem) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Thousands of tiny files turn every scan into a metadata and listing exercise.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Causes: streaming micro-batches, over-partitioning, frequent appends.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Symptoms: slow query planning, driver memory pressure, high request costs.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Fixes: compaction jobs, OPTIMIZE / rewrite_data_files, larger write batches.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Target file sizes around 128 MB to 1 GB for analytics datasets.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 14 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 28 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+30 0 obj
+<< /Length 813 >>
+stream
+BT /F1 20 Tf 56 760 Td (Object storage vs columnar warehouse) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Object stores \(S3, GCS, ADLS\) keep immutable files cheaply; warehouses add indexes, caching) Tj ET
+BT /F1 11.5 Tf 56 699 Td (and governance.) Tj ET
+BT /F1 11.5 Tf 56 674 Td (- Lakehouse table formats close much of the gap with ACID commits on object storage.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (- One schema change in raw S3 can break every downstream reader without a table format) Tj ET
+BT /F1 11.5 Tf 56 632 Td (guardrail.) Tj ET
+BT /F1 11.5 Tf 56 607 Td (- Warehouses still win on concurrency, point lookups and managed performance.) Tj ET
+BT /F1 11.5 Tf 56 582 Td (Choose per workload; most estates end up with both.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 15 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 30 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+32 0 obj
+<< /Length 748 >>
+stream
+BT /F1 20 Tf 56 760 Td (Table formats: Delta, Iceberg, Hudi) Tj ET
+BT /F1 11.5 Tf 56 716 Td (A table format adds a transaction log over Parquet files: atomic commits, time travel,) Tj ET
+BT /F1 11.5 Tf 56 699 Td (schema evolution.) Tj ET
+BT /F1 11.5 Tf 56 674 Td (- Delta MERGE upserts can run up to ten times faster than full-table overwrite.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (- Iceberg brings hidden partitioning and partition evolution.) Tj ET
+BT /F1 11.5 Tf 56 624 Td (- Hudi specialises in incremental upserts and change capture.) Tj ET
+BT /F1 11.5 Tf 56 599 Td (Any of the three beats hand-rolled file management once updates or deletes appear.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 16 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+33 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 32 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+34 0 obj
+<< /Length 698 >>
+stream
+BT /F1 20 Tf 56 760 Td (Schema evolution without tears) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Additive changes are safe: new nullable columns, new optional fields with defaults.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Renames and type widening need format support and reader upgrades first.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Never reuse a column name for a different meaning.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Version the contract, announce breaking changes, dual-write during migration.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Test evolution in CI: write with the old schema, read with the new one, and vice versa.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 17 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+35 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 34 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+36 0 obj
+<< /Length 685 >>
+stream
+BT /F1 20 Tf 56 760 Td (Data types that survive the trip) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Timestamps: store UTC, keep the timezone explicit, beware second vs millisecond precision.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Decimals for money; floats for measurements. Never floats for currency.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Strings for IDs: leading zeros and plus signs are real.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Integers widen safely; narrowing silently overflows.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Agree the type map between producer, format and warehouse before the first file lands.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 18 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+37 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 36 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+38 0 obj
+<< /Length 695 >>
+stream
+BT /F1 20 Tf 56 760 Td (Nested data: structs, arrays, maps) Tj ET
+BT /F1 11.5 Tf 56 716 Td (JSON and Avro nest naturally; Parquet supports nested types but engines vary in ergonomics.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Flatten hot fields used in filters and joins.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Keep genuinely variable payloads as a JSON string column plus extracted typed columns.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Arrays of structs are powerful for line items; document the grain clearly.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (If every query explodes the same array, model it as its own table.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 19 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+39 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 38 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+40 0 obj
+<< /Length 744 >>
+stream
+BT /F1 20 Tf 56 760 Td (Choosing format by use case) Tj ET
+BT /F1 11.5 Tf 56 716 Td (API payloads and webhooks: JSON, validated against a schema.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Kafka events: Avro or Protobuf with a registry.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Analytics lake: Parquet under Delta or Iceberg.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- ML feature snapshots: Parquet, partitioned by date.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Human handoff: CSV or Excel, generated from the governed table, never the source of truth.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Write the decision down with the workload it serves; revisit when the workload changes.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 20 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+41 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 40 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+42 0 obj
+<< /Length 729 >>
+stream
+BT /F1 20 Tf 56 760 Td (Migrating CSV pipelines to JSON/Parquet) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Map CSV columns to typed fields first; the type map is the real migration.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Introduce schema versioning from day one.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Update downstream parsers to tolerate optional fields.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Dual-run and reconcile row counts and checksums before cutover.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Benchmark I/O to verify no regressions in cost or latency.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Keep the raw CSV landing zone during migration so you can replay.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 21 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+43 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 42 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+44 0 obj
+<< /Length 703 >>
+stream
+BT /F1 20 Tf 56 760 Td (Broken schema incident playbook) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Symptom: consumer throws MissingFieldException after a producer deploy.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Root cause is usually a required field added without registry compatibility.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Fix: register the new schema version, enable backward compatibility, redeploy consumers.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Prevention: CI compatibility checks and contract tests on producers.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Quarantine bad records with the raw payload; never drop them silently.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 22 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+45 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 44 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+46 0 obj
+<< /Length 716 >>
+stream
+BT /F1 20 Tf 56 760 Td (Performance checklist for scans) Tj ET
+BT /F1 11.5 Tf 56 716 Td (- Filter on partition columns; check the plan actually prunes.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Select only needed columns; columnar formats reward restraint.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Sort or cluster by frequent filter columns inside partitions.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Watch file sizes and counts per partition.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Cache only when the same data is scanned repeatedly in one job.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Measure bytes scanned, not just seconds: bytes are the bill.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 23 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+47 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 46 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+48 0 obj
+<< /Length 618 >>
+stream
+BT /F1 20 Tf 56 760 Td (Cost checklist for storage) Tj ET
+BT /F1 11.5 Tf 56 716 Td (- Compress cold data with zstd; lifecycle-tier to infrequent access or archive.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Expire raw landing data on a schedule once curated tables exist.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Deduplicate before storage, not after.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Track cost per dataset and per team; untagged buckets grow forever.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (The cheapest byte is the one you never wrote.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 24 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+49 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 48 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+50 0 obj
+<< /Length 695 >>
+stream
+BT /F1 20 Tf 56 760 Td (Governance: catalogues and contracts) Tj ET
+BT /F1 11.5 Tf 56 716 Td (A catalogue entry per dataset: owner, schema, freshness, retention, classification.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Data contracts make producer changes visible before they break consumers.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Lineage from format conversion jobs explains where numbers came from.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- PII in raw JSON needs masking before it reaches analytics zones.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Governance is a format decision too: untyped files cannot carry policy.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 25 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+51 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 50 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+52 0 obj
+<< /Length 770 >>
+stream
+BT /F1 20 Tf 56 760 Td (Worked example: events to lakehouse) Tj ET
+BT /F1 11.5 Tf 56 716 Td (1. Webhook receives JSON, validates against schema v3, lands raw JSON Lines in S3.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (2. Streaming job reads Avro from Kafka, deduplicates on event_id.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (3. Hourly compaction writes Parquet partitioned by event_date into a Delta table.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (4. dbt models build curated marts; BI queries prune by date and read 3 of 60 columns.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Result: replayable raw data, cheap scans, and schema changes that fail in CI, not in) Tj ET
+BT /F1 11.5 Tf 56 599 Td (production.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 26 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+53 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 52 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+54 0 obj
+<< /Length 821 >>
+stream
+BT /F1 20 Tf 56 760 Td (Interview questions on formats) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Why is Parquet faster than CSV for analytics? Column pruning, statistics, compression.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (When would you choose Avro over Parquet? Whole-record streaming with registry-enforced) Tj ET
+BT /F1 11.5 Tf 56 674 Td (evolution.) Tj ET
+BT /F1 11.5 Tf 56 649 Td (What breaks when a producer adds a required field? Old consumers; fix with defaults and) Tj ET
+BT /F1 11.5 Tf 56 632 Td (compatibility modes.) Tj ET
+BT /F1 11.5 Tf 56 607 Td (How do you fix small files? Compaction, larger batches, fewer partitions.) Tj ET
+BT /F1 11.5 Tf 56 582 Td (Prepare one production story per answer; specifics beat definitions.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 27 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+55 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 54 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+56 0 obj
+<< /Length 669 >>
+stream
+BT /F1 20 Tf 56 760 Td (Common mistakes to avoid) Tj ET
+BT /F1 11.5 Tf 56 716 Td (- Storing the only copy of data as CSV exports.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (- Partitioning by a high-cardinality ID.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (- Letting schema inference decide types in production jobs.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (- Compressing with gzip and wondering why scans cannot parallelise.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (- Mixing timezones inside one timestamp column.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Each of these is cheap to prevent and expensive to unwind.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 28 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+57 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 56 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+58 0 obj
+<< /Length 760 >>
+stream
+BT /F1 20 Tf 56 760 Td (Decision matrix) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Immutable + analytic-heavy -> Parquet \(Delta/Iceberg\).) Tj ET
+BT /F1 11.5 Tf 56 691 Td (Streaming events + evolving schema -> Avro/Protobuf + registry.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (External API + human debugging -> JSON with schema validation.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (Spreadsheet handoff -> CSV generated on demand.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Point lookups + transactions -> relational database, not files.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (When unsure, prototype with Parquet for reads and JSON Lines for landing; both convert) Tj ET
+BT /F1 11.5 Tf 56 574 Td (easily.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 29 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+59 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 58 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+60 0 obj
+<< /Length 842 >>
+stream
+BT /F1 20 Tf 56 760 Td (Your 7-day practice plan) Tj ET
+BT /F1 11.5 Tf 56 716 Td (Day 1: convert a CSV dataset to Parquet and compare size and query time in DuckDB.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (Day 2: validate JSON payloads against a schema you write.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (Day 3: partition a dataset by date and prove pruning in the query plan.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (Day 4: simulate a schema change and make old and new readers both work.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Day 5: compact small files and measure the difference.) Tj ET
+BT /F1 11.5 Tf 56 591 Td (Day 6: build the events-to-lakehouse example end to end.) Tj ET
+BT /F1 11.5 Tf 56 566 Td (Day 7: write your format decision matrix for your current project.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 30 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+61 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 60 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+62 0 obj
+<< /Length 631 >>
+stream
+BT /F1 20 Tf 56 760 Td (Cheat sheet) Tj ET
+BT /F1 11.5 Tf 56 716 Td (CSV: boundary only. JSON Lines: landing and APIs. Avro: streaming. Parquet: analytics.) Tj ET
+BT /F1 11.5 Tf 56 691 Td (Partition on filter columns, moderate cardinality, files 128 MB-1 GB.) Tj ET
+BT /F1 11.5 Tf 56 666 Td (Snappy for hot, zstd for cold, avoid plain gzip in the lake.) Tj ET
+BT /F1 11.5 Tf 56 641 Td (Additive schema changes only; version everything.) Tj ET
+BT /F1 11.5 Tf 56 616 Td (Comment FORMATS on @dataaimentor reels to get this guide by DM.) Tj ET
+BT /F1 9 Tf 56 40 Td (Data Formats and Storage Guide - page 31 of 31 - @dataaimentor) Tj ET
+endstream
+endobj
+63 0 obj
+<< /Type /Page /Parent 64 0 R /MediaBox [0 0 612 792] /Contents 62 0 R /Resources << /Font << /F1 1 0 R >> >> >>
+endobj
+64 0 obj
+<< /Type /Pages /Kids [3 0 R 5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R 31 0 R 33 0 R 35 0 R 37 0 R 39 0 R 41 0 R 43 0 R 45 0 R 47 0 R 49 0 R 51 0 R 53 0 R 55 0 R 57 0 R 59 0 R 61 0 R 63 0 R] /Count 31 >>
+endobj
+65 0 obj
+<< /Type /Catalog /Pages 64 0 R >>
+endobj
+xref
+0 66
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000571 00000 n 
+0000000698 00000 n 
+0000002833 00000 n 
+0000002960 00000 n 
+0000004016 00000 n 
+0000004143 00000 n 
+0000004963 00000 n 
+0000005090 00000 n 
+0000005897 00000 n 
+0000006026 00000 n 
+0000006853 00000 n 
+0000006982 00000 n 
+0000007864 00000 n 
+0000007993 00000 n 
+0000008895 00000 n 
+0000009024 00000 n 
+0000009902 00000 n 
+0000010031 00000 n 
+0000010758 00000 n 
+0000010887 00000 n 
+0000011768 00000 n 
+0000011897 00000 n 
+0000012726 00000 n 
+0000012855 00000 n 
+0000013769 00000 n 
+0000013898 00000 n 
+0000014631 00000 n 
+0000014760 00000 n 
+0000015625 00000 n 
+0000015754 00000 n 
+0000016554 00000 n 
+0000016683 00000 n 
+0000017433 00000 n 
+0000017562 00000 n 
+0000018299 00000 n 
+0000018428 00000 n 
+0000019175 00000 n 
+0000019304 00000 n 
+0000020100 00000 n 
+0000020229 00000 n 
+0000021010 00000 n 
+0000021139 00000 n 
+0000021894 00000 n 
+0000022023 00000 n 
+0000022791 00000 n 
+0000022920 00000 n 
+0000023590 00000 n 
+0000023719 00000 n 
+0000024466 00000 n 
+0000024595 00000 n 
+0000025417 00000 n 
+0000025546 00000 n 
+0000026419 00000 n 
+0000026548 00000 n 
+0000027269 00000 n 
+0000027398 00000 n 
+0000028210 00000 n 
+0000028339 00000 n 
+0000029233 00000 n 
+0000029362 00000 n 
+0000030045 00000 n 
+0000030174 00000 n 
+0000030440 00000 n 
+trailer
+<< /Size 66 /Root 65 0 R >>
+startxref
+30491
+%%EOF

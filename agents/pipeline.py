@@ -27,7 +27,7 @@ from pathlib import Path
 
 from engine import design as D
 
-from . import art_director, budget, copyright_guard, design_agent, hook_specialist, memory, research, scriptwriter, store, topic_scout, video_producer, video_qa
+from . import art_director, budget, copyright_guard, design_agent, hook_specialist, lead_magnet, memory, research, scriptwriter, store, topic_scout, video_producer, video_qa
 from . import curriculum as C
 from .events import agent
 
@@ -328,6 +328,9 @@ def finalize(lesson_id: str) -> dict:
         creds = copyright_guard.credits(script, L.get("research") or {})
         caption = (first + "\n\n" if first else "") + script["caption"].strip() + "\n\n" + \
             " ".join("#" + h for h in script["hashtags"])
+        # One comment ask: the keyword for the matching PDF guide. The poller in
+        # dataaimentor-content-platform DMs that PDF to anyone who comments it.
+        caption = lead_magnet.with_caption_cta(caption, L["lesson"])
         caption = copyright_guard.caption_with_credits(caption, creds)
         store.write_json(pkg / "credits.json", creds)
         (pkg / "caption.txt").write_text(caption, encoding="utf-8")
