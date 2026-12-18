@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T19:12:01Z",
+  "checked": "2026-12-18T21:12:17Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
@@ -68,7 +68,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-18T06:08:48Z"
+      "at": "2026-12-18T19:47:03Z"
     },
     "flow_monitor": {
       "status": "ok",
