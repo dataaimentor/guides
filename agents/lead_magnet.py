@@ -4,11 +4,20 @@ Every lesson caption carries exactly one comment ask:
 
     📘 Comment SPARK and I'll DM you the free 20-page Apache Spark and PySpark PDF.
 
-The poller in dataaimentor-content-platform (.github/workflows/comment_to_pdf.yml)
-scans recent @dataaimentor posts for "Comment KEYWORD", matches the exact guide
-title in the caption against its config/lead_magnets.json catalog, and sends the
-commenter a private reply with the PDF link. The PDFs live in this repo under
-docs/ and are served by GitHub Pages at https://dataaimentor.github.io/guides/.
+Delivery + follow gate live in dataaimentor-content-platform, NOT here:
+this repo has no poller and sends no DMs. Its comment_to_pdf.yml poller
+(every 15 min) scans recent @dataaimentor posts -- lesson Reels included --
+for "Comment KEYWORD", resolves the PDF (per-Reel registry -> guides
+reel-<keyword>.pdf pattern -> generic catalog matched by exact guide title
+in config/lead_magnets.json), and with FOLLOW_GATE=true (the default there)
+sends ONE private reply with a "Send me the access" quick reply and NO PDF
+link. The tap opens the 24-hour messaging window + profile consent, the
+poller checks is_user_follow_business, loops a follow prompt until the
+commenter follows (fallback: ask once, then deliver if the profile field
+is unavailable), and only then DMs the PDF. FOLLOW_GATE=false in that repo
+is the only direct-PDF path. See COMMENT_TO_DM.md. The PDFs live in this
+repo under docs/ and are served by GitHub Pages at
+https://dataaimentor.github.io/guides/.
 
 So the keyword + title pairs below MUST stay in sync with that catalog. When a
 lesson topic has no matching guide, add one here, build its PDF with
@@ -19,6 +28,15 @@ same keyword/title/file entry to the content-platform catalog.
 from __future__ import annotations
 
 import re
+
+# Follow-gate ownership (integration contract, see COMMENT_TO_DM.md): the
+# gate + DM sending are implemented in dataaimentor-content-platform
+# (comment_poller.py / comment_webhook.py, FOLLOW_GATE default true).
+# Guides only guarantees the caption keyword CTA on every lesson path:
+# produce (agents/pipeline.py with_caption_cta) and publish
+# (agents/publisher.py ensure_caption_cta before the Release/Zapier post).
+FOLLOW_GATE_OWNER_REPO = "dataaimentor-content-platform"
+FOLLOW_GATE_DEFAULT = True
 
 # (keyword, exact catalog title, pdf file in docs/, topic terms) — most specific first.
 GUIDES: list[tuple[str, str, str, tuple[str, ...]]] = [
