@@ -1,0 +1,107 @@
+"""Comment-keyword PDF offer for lesson reels.
+
+Every lesson caption carries exactly one comment ask:
+
+    📘 Comment SPARK and I'll DM you the free 20-page Apache Spark and PySpark PDF.
+
+The poller in dataaimentor-content-platform (.github/workflows/comment_to_pdf.yml)
+scans recent @dataaimentor posts for "Comment KEYWORD", matches the exact guide
+title in the caption against its config/lead_magnets.json catalog, and sends the
+commenter a private reply with the PDF link. The PDFs live in this repo under
+docs/ and are served by GitHub Pages at https://dataaimentor.github.io/guides/.
+
+So the keyword + title pairs below MUST stay in sync with that catalog. When a
+lesson topic has no matching guide, add one here, build its PDF with
+scripts/build_lead_magnet_pdf.py (~30 pages), commit it under docs/, and add the
+same keyword/title/file entry to the content-platform catalog.
+"""
+
+from __future__ import annotations
+
+import re
+
+# (keyword, exact catalog title, pdf file in docs/, topic terms) — most specific first.
+GUIDES: list[tuple[str, str, str, tuple[str, ...]]] = [
+    ("SPARK", "Apache Spark and PySpark", "guide-2026-12-02-apache-spark.pdf",
+     ("spark", "pyspark", "shuffle", "repartition", "coalesce")),
+    ("LAKEHOUSE", "Databricks Lakehouse Guide", "guide-2026-12-02-databricks-lakehouse.pdf",
+     ("databricks", "delta", "lakehouse", "medallion", "unity catalog", "liquid clustering")),
+    ("SQL", "SQL for Data Engineers", "guide-2026-12-01-sql.pdf",
+     ("sql", "join", "row_number", "window function", "query plan", "index")),
+    ("RAG", "RAG Engineering Masterclass", "guide-2026-12-04-rag.pdf",
+     ("rag", "retrieval", "rerank", "chunking", "graphrag", "grounding")),
+    ("VECTOR", "Vector Databases Guide", "guide-2026-12-04-vector-databases.pdf",
+     ("vector", "embedding", "hnsw", "semantic search")),
+    ("KAFKA", "Kafka and Real Time Streaming", "guide-2026-12-03-kafka-streaming.pdf",
+     ("kafka", "streaming", "cdc", "change data capture", "debezium", "consumer lag")),
+    ("AIRFLOW", "Apache Airflow Orchestration", "guide-2026-12-03-airflow.pdf",
+     ("airflow", "dag", "orchestration", "scheduling")),
+    ("DBT", "dbt Analytics Engineering", "guide-2026-12-03-dbt.pdf",
+     ("dbt", "analytics engineering")),
+    ("PYTHON", "Python for Data Engineers", "guide-2026-12-02-python-data.pdf",
+     ("python", "pandas", "polars")),
+    ("MCP", "MCP and Agent Tools Guide", "guide-2026-11-30-mcp-tools.pdf",
+     ("mcp", "model context protocol", "function calling", "tool calling")),
+    ("AGENTS", "Agentic AI Roadmap", "guide-2026-11-29-agentic-ai.pdf",
+     ("agent", "agentic", "planner", "handoff")),
+    ("LLM", "Generative AI and LLM Engineering", "guide-2026-11-29-generative-ai-llm.pdf",
+     ("llm", "prompt", "token", "fine-tuning", "quantization", "hallucinate")),
+    ("MLOPS", "MLOps and LLMOps Roadmap", "guide-2026-12-04-mlops-llmops.pdf",
+     ("mlops", "llmops", "observability", "drift", "evals")),
+    ("ML", "Machine Learning Roadmap", "guide-2026-12-05-machine-learning.pdf",
+     ("machine learning", "model training", "overfitting")),
+    ("MODEL", "Data Modelling Masterclass", "guide-2026-11-30-data-modelling.pdf",
+     ("data modelling", "data modeling", "star schema", "snowflake schema", "dimension",
+      "surrogate", "normalisation", "normalization", "relational vs nosql", "nosql")),
+    ("CLEAN", "Data Preparation Playbook", "guide-2026-12-01-data-preparation.pdf",
+     ("data quality", "data preparation", "cleaning", "deduplicate", "null handling")),
+    # New guide built for the core-data-formats / data-storage-basics lessons, which
+    # previously had no matching PDF. Needs a matching catalog entry in
+    # dataaimentor-content-platform config/lead_magnets.json (keyword FORMATS).
+    ("FORMATS", "Data Formats and Storage Guide", "guide-2026-12-18-data-formats-storage.pdf",
+     ("data format", "parquet", "avro", "csv", "json", "columnar", "object storage",
+      "storage basics", "file format", "compression", "partitioning", "small files")),
+    ("AIDATA", "AI Data Engineering Roadmap", "guide-2026-11-29-ai-data-engineering.pdf",
+     ("ai data engineering", "feature store")),
+    ("AIENG", "AI Engineering Roadmap", "guide-2026-11-29-ai-engineering.pdf",
+     ("ai engineer", "ai engineering")),
+]
+
+DEFAULT = ("ROADMAP", "Data Engineering Roadmap", "guide-2026-11-30-data-engineering.pdf")
+
+_CTA_RE = re.compile(r"(?i)\bcomment\s+['\"‘’“”]?[A-Z][A-Z0-9]{1,14}\b")
+
+
+def guide_for_lesson(lesson: dict) -> tuple[str, str, str]:
+    """(keyword, title, pdf file) offered for a lesson; Data Engineering Roadmap by default."""
+    text = " ".join(str(lesson.get(k, "")) for k in
+                    ("title", "topic_title", "topic", "domain", "id")).lower()
+    for keyword, title, pdf, terms in GUIDES:
+        if any(re.search(rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])", text) for term in terms):
+            return keyword, title, pdf
+    return DEFAULT
+
+
+def caption_cta(lesson: dict) -> str:
+    keyword, title, _pdf = guide_for_lesson(lesson)
+    pages = 31 if keyword == "FORMATS" else 20  # new guide is ~30 pages; catalog guides are 20
+    return f"📘 Comment {keyword} and I'll DM you the free {pages}-page {title} PDF."
+
+
+def with_caption_cta(caption: str, lesson: dict) -> str:
+    """Insert the single comment-keyword CTA before the hashtag block.
+
+    Captions that already carry a "Comment KEYWORD" ask are returned unchanged,
+    so a reel never ends up with two competing comment asks.
+    """
+    if _CTA_RE.search(caption):
+        return caption
+    lines = caption.rstrip().splitlines()
+    tag_at = next((i for i, ln in enumerate(lines)
+                   if ln.strip().startswith("#") and ln.count("#") >= 2), None)
+    cta = caption_cta(lesson)
+    if tag_at is None:
+        return caption.rstrip() + "\n\n" + cta
+    head = "\n".join(lines[:tag_at]).rstrip()
+    tail = "\n".join(lines[tag_at:])
+    return f"{head}\n\n{cta}\n\n{tail}"
