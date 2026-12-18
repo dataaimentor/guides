@@ -1,8 +1,102 @@
 {
   "agent": "scriptwriter",
-  "runs": 234,
-  "failures": 157,
+  "runs": 237,
+  "failures": 158,
   "recent": [
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T07:07:50Z",
+      "finished": "2026-12-18T07:08:31Z",
+      "seconds": 41.05,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Add a hook line in scene 1, e.g. \"Tired of spaghetti DAGs?\" before the narration to immediately explain why modular TaskGroups matter. 2. In scene 6, replace the claim \"No built‑in retries\" with \"S",
+        "[replace / swap list] 7 scenes, 124 words: replace > flow > code > replace > flow > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d136e927b735",
+          "4a1ae903ddfc",
+          "589da1566286",
+          "c1498c38954a",
+          "abac9b44cf45"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T06:47:40Z",
+      "finished": "2026-12-18T07:11:28Z",
+      "seconds": 1428.31,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[swap list / replace] 6 scenes, 80 words: points > replace > replace > code > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "aecd149e26ba",
+          "44465d22866d",
+          "2974e84e9a41",
+          "7bdb9c8dd731",
+          "50774bf79835"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 15
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "failed",
+      "started": "2026-12-18T06:47:36Z",
+      "finished": "2026-12-18T07:06:12Z",
+      "seconds": 1116.54,
+      "run_id": "50242553722",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[3].rows: item over 30 chars or empty: 'More workers do not split a ke' | minimaxai/minimax-m3.1-flash: scenes[3].rows: item over 30 chars or empty: 'More workers cannot split a ke' | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: item over 36 chars or empty: '    events.salt_key == user_di'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "79870016a8d8",
+          "3c5ab17d7f5d",
+          "25dca632f330",
+          "dc3a5c3f3887",
+          "385a803023dc"
+        ],
+        "research_facts": 3
+      },
+      "models": [],
+      "model_failures": 10
+    },
     {
       "subject": "Airflow DAG Design Patterns",
       "status": "failed",
@@ -222,107 +316,46 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-16T21:24:14Z",
-      "finished": "2026-12-16T21:37:13Z",
-      "seconds": 778.86,
-      "run_id": "49906860009",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].kicker: text required | minimaxai/minimax-m3.1-flash: scenes[2].lines: item over 36 chars or empty: \"  'schema.registry.url': 'http\" | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T15:19:36Z",
-      "finished": "2026-12-16T15:19:47Z",
-      "seconds": 11.71,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "[scenario / replace] 7 scenes, 135 words: scenario > replace > replace > code > terminal > compare > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d8303738e289",
-          "0f8c13c56a2c",
-          "ab18677d14d3",
-          "abac9b44cf45",
-          "be2b85fadf12"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "scenario",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-16T14:45:20Z",
-      "finished": "2026-12-16T15:24:31Z",
-      "seconds": 2351.45,
-      "run_id": "49823002218",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting propert",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 17
     }
   ],
   "last": {
     "subject": "Airflow DAG Design Patterns",
-    "status": "failed",
-    "started": "2026-12-18T06:12:38Z",
-    "finished": "2026-12-18T06:29:34Z",
-    "seconds": 1015.81,
-    "run_id": "50235395516",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: 5-9 scenes required | minimaxai/minimax-m3.1-flash: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].new: 19 chars, max 16",
-    "log": [],
+    "status": "ok",
+    "started": "2026-12-18T07:07:50Z",
+    "finished": "2026-12-18T07:08:31Z",
+    "seconds": 41.05,
+    "run_id": "50242553722",
+    "error": null,
+    "log": [
+      "editor: 5 fixes applied: 1. Add a hook line in scene 1, e.g. \"Tired of spaghetti DAGs?\" before the narration to immediately explain why modular TaskGroups matter. 2. In scene 6, replace the claim \"No built‑in retries\" with \"S",
+      "[replace / swap list] 7 scenes, 124 words: replace > flow > code > replace > flow > compare > recap"
+    ],
     "decisions": {
       "recalled": [
+        "d136e927b735",
         "4a1ae903ddfc",
+        "589da1566286",
         "c1498c38954a",
-        "abac9b44cf45",
-        "c0057ac6a94d",
-        "3fedf8c3fe1d"
+        "abac9b44cf45"
       ],
-      "research_facts": 2
+      "research_facts": 2,
+      "critique": {
+        "critique": "on",
+        "critique_points": 5
+      },
+      "format": {
+        "format": "replace",
+        "device": "swap list"
+      }
     },
-    "models": [],
-    "model_failures": 10
+    "models": [
+      "groq:openai/gpt-oss-120b",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "model_failures": 0
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-18T06:31:10Z"
+  "updated": "2026-12-18T07:17:50Z"
 }

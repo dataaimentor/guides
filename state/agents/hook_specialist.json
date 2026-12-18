@@ -1,8 +1,97 @@
 {
   "agent": "hook_specialist",
-  "runs": 57,
+  "runs": 59,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T07:11:28Z",
+      "finished": "2026-12-18T07:11:37Z",
+      "seconds": 8.48,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "picked [number] A 1‑minute window is the sweet spot to bound Spark’s streaming state. | cover number: Set a ==1 min== watermark window (score 7.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "9e76733cf545",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "number",
+          "cover_arm": "number",
+          "trials": 0
+        },
+        "cover": {
+          "style": "number",
+          "title": "Set a ==1 min== watermark window",
+          "sticker": "Simple fix",
+          "big": "1 min"
+        },
+        "hook": {
+          "spoken": "A 1‑minute window is the sweet spot to bound Spark’s streaming state.",
+          "pattern": "number",
+          "score": 7.0,
+          "adjusted": 1.5,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T07:08:31Z",
+      "finished": "2026-12-18T07:08:35Z",
+      "seconds": 3.64,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "picked [myth] Myth: retries need custom logic. Airflow's exponential backoff handles flaky calls automatically. | cover warning: Don't build ==custom== retries (score 8.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "317c87f92b63",
+          "09dc806afad0",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "myth",
+          "cover_arm": "warning",
+          "theta": 0.1517
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Don't build ==custom== retries",
+          "sticker": "Airflow does it"
+        },
+        "hook": {
+          "spoken": "Myth: retries need custom logic. Airflow's exponential backoff handles flaky calls automatically.",
+          "pattern": "myth",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -446,115 +535,26 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Handling Schema Evolution",
-      "status": "ok",
-      "started": "2026-12-12T21:45:49Z",
-      "finished": "2026-12-12T21:46:09Z",
-      "seconds": 20.37,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: you must ==version== tables after change—contract docs are enough. | cover warning: Myth: you must ==version== tables after change (score 7.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "myth",
-          "cover_arm": "warning",
-          "trials": 1
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Myth: you must ==version== tables after change",
-          "sticker": "Docs are enough",
-          "stamp": "MYTH"
-        },
-        "hook": {
-          "spoken": "Myth: you must ==version== tables after change—contract docs are enough.",
-          "pattern": "myth",
-          "score": 7.0,
-          "adjusted": 3.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-12T15:26:55Z",
-      "finished": "2026-12-12T15:27:02Z",
-      "seconds": 7.28,
-      "run_id": "48988413696",
-      "error": null,
-      "log": [
-        "picked [contrarian] Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too. | cover question: Think Airflow is only for ==batch== jobs? (score 9.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "bc4131a6cddc",
-          "317c87f92b63",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "contrarian",
-          "cover_arm": "question",
-          "theta": 0.179
-        },
-        "cover": {
-          "style": "question",
-          "title": "Think Airflow is only for ==batch== jobs?",
-          "sticker": "Most teams miss this"
-        },
-        "hook": {
-          "spoken": "Most engineers believe Airflow only schedules nightly batches, but it can orchestrate real‑time streams too.",
-          "pattern": "contrarian",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ETL vs ELT Paradigm Shift",
+    "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-17T14:43:42Z",
-    "finished": "2026-12-17T14:44:06Z",
-    "seconds": 24.26,
-    "run_id": "50078294971",
+    "started": "2026-12-18T07:11:28Z",
+    "finished": "2026-12-18T07:11:37Z",
+    "seconds": 8.48,
+    "run_id": "50242553722",
     "error": null,
     "log": [
-      "picked [number] ELT cuts data copies from five down to one, a five‑fold reduction in storage. | cover number: 5× fewer copies with ELT (score 8.0, similarity 0.09)"
+      "picked [number] A 1‑minute window is the sweet spot to bound Spark’s streaming state. | cover number: Set a ==1 min== watermark window (score 7.0, similarity 0.05)"
     ],
     "decisions": {
       "recalled": [
-        "e2fbd328146b",
-        "5ddf29a02896",
-        "bc4131a6cddc",
-        "798798cb66d6",
-        "6ca33deaf459"
+        "9e76733cf545",
+        "499c88255512",
+        "88272056d648",
+        "59e38d040dca",
+        "6a754e89d847"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
@@ -565,16 +565,16 @@
       },
       "cover": {
         "style": "number",
-        "title": "5× fewer copies with ELT",
-        "sticker": "Save storage instantly",
-        "big": "5×"
+        "title": "Set a ==1 min== watermark window",
+        "sticker": "Simple fix",
+        "big": "1 min"
       },
       "hook": {
-        "spoken": "ELT cuts data copies from five down to one, a five‑fold reduction in storage.",
+        "spoken": "A 1‑minute window is the sweet spot to bound Spark’s streaming state.",
         "pattern": "number",
-        "score": 8.0,
-        "adjusted": 2.5,
-        "candidates": 4
+        "score": 7.0,
+        "adjusted": 1.5,
+        "candidates": 5
       }
     },
     "models": [
@@ -585,5 +585,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-18T07:17:50Z"
 }

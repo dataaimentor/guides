@@ -1,8 +1,69 @@
 {
   "agent": "video_producer",
-  "runs": 76,
+  "runs": 78,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T07:14:46Z",
+      "finished": "2026-12-18T07:15:48Z",
+      "seconds": 62.98,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "rendered 47.0s, 1128 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 47.0,
+          "frames": 1128,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            0.48,
+            1,
+            0.96,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T07:11:34Z",
+      "finished": "2026-12-18T07:13:36Z",
+      "seconds": 121.59,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "rendered 72.15s, 1732 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 72.15,
+          "frames": 1732,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -287,91 +348,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T15:12:54Z",
-      "finished": "2026-12-13T15:14:32Z",
-      "seconds": 97.29,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "rendered 62.46s, 1499 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 62.46,
-          "frames": 1499,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T15:03:59Z",
-      "finished": "2026-12-13T15:05:56Z",
-      "seconds": 116.53,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "rendered 52.46s, 1259 frames, voice am_michael, text scale 0.80-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.46,
-          "frames": 1259,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.8,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ETL vs ELT Paradigm Shift",
+    "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-17T14:46:30Z",
-    "finished": "2026-12-17T14:48:48Z",
-    "seconds": 137.96,
-    "run_id": "50078294971",
+    "started": "2026-12-18T07:14:46Z",
+    "finished": "2026-12-18T07:15:48Z",
+    "seconds": 62.98,
+    "run_id": "50242553722",
     "error": null,
     "log": [
-      "rendered 60.16s, 1444 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 47.0s, 1128 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 60.16,
-        "frames": 1444,
+        "duration_sec": 47.0,
+        "frames": 1128,
         "voice": "am_michael",
         "text_scale": [
           0.88,
           1,
+          0.48,
           1,
-          1,
+          0.96,
           1,
           1
         ]
@@ -383,5 +383,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-18T07:17:50Z"
 }

@@ -130,5 +130,17 @@
     "pattern": "number",
     "cover_style": "number",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--07"
+  },
+  {
+    "spoken": "A 1‑minute window is the sweet spot to bound Spark’s streaming state.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--08"
+  },
+  {
+    "spoken": "Myth: retries need custom logic. Airflow's exponential backoff handles flaky calls automatically.",
+    "pattern": "myth",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--10"
   }
 ]

@@ -1,22 +1,22 @@
 {
-  "checked": "2026-12-18T06:31:10Z",
+  "checked": "2026-12-18T07:17:50Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 53,
+  "ready": 3,
+  "runway_days": 1.5,
+  "backlog": 51,
   "course_progress": {
     "posted": 19,
     "planned_lessons": 74
   },
   "next_up": [
-    "ETL vs ELT Paradigm Shift"
+    "ETL vs ELT Paradigm Shift",
+    "Airflow DAG Design Patterns",
+    "Spark Structured Streaming Window Aggregation"
   ],
   "parked": [
     "Kafka Consumer in Python (Avro)"
@@ -24,7 +24,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-18T05:52:07Z"
+      "at": "2026-12-18T06:46:09Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-18T05:52:07Z"
+      "at": "2026-12-18T06:46:09Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,31 +40,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-18T05:52:20Z"
+      "at": "2026-12-18T06:46:16Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-18T05:52:20Z"
+      "at": "2026-12-18T06:46:16Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-18T06:29:34Z"
+      "status": "ok",
+      "at": "2026-12-18T07:08:31Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-17T14:44:06Z"
+      "at": "2026-12-18T07:11:37Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-17T14:46:30Z"
+      "at": "2026-12-18T07:14:45Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-17T14:48:48Z"
+      "at": "2026-12-18T07:15:48Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-17T14:49:47Z"
+      "at": "2026-12-18T07:17:12Z"
     },
     "engagement_analyst": {
       "status": "ok",
@@ -72,7 +72,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-17T21:39:47Z"
+      "at": "2026-12-18T06:31:16Z"
     },
     "publisher": {
       "status": "ok",

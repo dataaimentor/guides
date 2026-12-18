@@ -1,8 +1,182 @@
 {
   "agent": "art_director",
-  "runs": 79,
+  "runs": 81,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T07:11:37Z",
+      "finished": "2026-12-18T07:14:45Z",
+      "seconds": 188.53,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template stripes via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "A dimly lit data centre at night, rows of humming servers bathed in teal glow, with a large floor‑to‑ceiling window showing a quiet city skyline.",
+        "scene_plan": [
+          {
+            "art": "A sleek server rack silhouette against a dark wall, teal light spilling onto a matte floor; a large #01 badge hovers top‑right, leaving space for centered headline.",
+            "mascot": "big"
+          },
+          {
+            "art": "A floating glass tile appears above the racks, reflecting server LEDs; the tile glows faintly, ready for the first bullet point.",
+            "mascot": "corner"
+          },
+          {
+            "art": "An old window graphic with a thin border sits on the floor, a bold red X sweeps across as the voice mentions the mistake.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A new window tile slides in from the right, bright green border, showing a clean aggregation view; badge #02 appears bottom‑left.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A summary card floats near the centre, displaying badge #03 and a short follow‑up phrase; the background dimming emphasizes the call‑to‑action.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Sliding windows over streaming data",
+        "brief": "Use a dark palette anchored at hue 216 with deep blues and a complementary accent at hue 66. The thumbnail (cover) features a large numbered badge #01 in the top‑right, bold serif headline centered, and a subtle blob gradient behind. Each scene starts with a single focal element: the points scene shows a floating tile that slides in as the voice lists the key steps; the two replace scenes animate a red X over the old window graphic then swap to a new window tile, badge #02 and #03 appear in the same corner. Code and terminal panels fade in with calm motion. The recap ends with the badge #04 and a call‑to‑follow text that stays on screen a beat longer.",
+        "design": {
+          "layout": "terminal",
+          "background": "mesh",
+          "font_pair": "classic",
+          "transition": "cut",
+          "caption_style": "karaoke",
+          "hue_family": "h7",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d1521",
+            "ink": "#f6f7f9",
+            "accent": "#f05c4c"
+          },
+          "variety_changes": [
+            "transition: fade -> cut"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 5,
+          "models": []
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--08/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T07:08:35Z",
+      "finished": "2026-12-18T07:11:34Z",
+      "seconds": 179.51,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template stripes via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "A sleek, dark studio space with a large wall monitor displaying abstract green data streams and soft ambient lighting.",
+        "scene_plan": [
+          {
+            "art": "Abstract background with a sharp diagonal split, left side dark red static noise, right side clean green flowing light lines, upper half empty for text.",
+            "mascot": "big"
+          },
+          {
+            "art": "Close-up of a tangled red knot of wires that suddenly untangles into a straight green line, soft focus background.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Isometric view of a simple three-step conveyor belt with green glowing packages moving smoothly, dark background.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A red crumpled paper ball being replaced by a crisp green sheet of paper on a dark table, top-down view.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Abstract network of nodes lighting up in sequence, green pulses traveling along thin lines, dark void background.",
+            "mascot": "none"
+          },
+          {
+            "art": "Split screen with a cloudy grey fog on the left and clear blue sky on the right, no text or labels.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Broken pipeline vs resilient DAG",
+        "brief": "Design a high-contrast dark interface with a grotesk typeface. The background is a solid deep charcoal with a subtle green grid. Use a lime green accent (hue 96 offset 150) for active states and a muted red for deprecated patterns. The cover features a large split composition: a red 'X' over a tangled line on the left, a clean green flow on the right. In replace scenes, use a horizontal slide transition to swap the old pattern for the new, with the recurring device being a numbered badge that pulses green on success. Code scenes stay clean, highlighting specific DAG arguments. The final recap uses a calm fade to a centered card listing the three patterns. Motion is medium, snappy but not aggressive, ensuring every change aligns strictly with the voiceover timing.",
+        "design": {
+          "layout": "cards",
+          "background": "grid",
+          "font_pair": "grotesk",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h7",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#0d1021",
+            "ink": "#f6f6f9",
+            "accent": "#f0834c"
+          },
+          "variety_changes": [
+            "base_hue moved to 230 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "ETL vs ELT Paradigm Shift",
       "status": "ok",
@@ -840,254 +1014,86 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T15:10:37Z",
-      "finished": "2026-12-13T15:12:54Z",
-      "seconds": 137.08,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "Contract Clash in Data Pipelines | editorial / grotesk / push / mesh / dark h5",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A dim data‑center hallway lit by teal server strips, cables hanging overhead, and a glass wall showing a city skyline at night.",
-        "scene_plan": [
-          {
-            "art": "A blurred teal‑lit server aisle with a soft glowing blob at the top center, space left for a bold headline and badge.",
-            "mascot": "big"
-          },
-          {
-            "art": "A schematic of a data pipeline with pipes, a red alert icon flashing near a broken contract diagram, and a subtle city glow behind.",
-            "mascot": "corner"
-          },
-          {
-            "art": "An old JSON schema card slides out left, a red X stamps it, and a new schema card slides in from right; badge #03 floats near the new card.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Second contract swap: legacy CSV table slides left, red X appears, modern Parquet schema slides in; badge #04 appears beside it.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Two side‑by‑side panels on a dark surface; left shows a chaotic data dump, right shows a clean contract view, arrow animates between them.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A clean whiteboard surface with a single checkmark and a short recap sentence; logo slides in top‑right.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Contract Clash in Data Pipelines",
-        "brief": "Use a dark canvas with teal accents (base hue 158) and editorial left‑aligned layout. Cover: large serif headline centered, one *italic* word, numbered badge #01 top left, soft blob drifting behind; headline fades, badge slides, blob drifts. Scenario: title slides in left, illustration of a data pipeline with a red alert icon; when voice says \"contract\" an arrow draws to a broken contract icon, badge #02 appears bottom left. Replace 1: old schema card slides left, red X stamps, new schema card slides in from right, badge #03 pops. Replace 2: repeat with badge #04. Code: code block fades, highlight bar slides on spoken line. Terminal: terminal window slides up, command types char by char. Compare: left panel (before) fades in, right panel (after) fades in, arrow draws between them, badge #05 appears. Recap: final line slides up, follow call appears, logo slides into top‑right corner.",
-        "design": {
-          "layout": "editorial",
-          "background": "mesh",
-          "font_pair": "grotesk",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h5",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0d211a",
-            "ink": "#f6f9f8",
-            "accent": "#f476a4"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--11/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T15:01:38Z",
-      "finished": "2026-12-13T15:03:59Z",
-      "seconds": 140.84,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "Orchestrating Data Pipelines Seamlessly | serif / editorial / push / mesh / light h9",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a modern data engineering lab with glass walls, glowing server racks, and a large whiteboard filled with flow diagrams",
-        "scene_plan": [
-          {
-            "art": "a sleek open workspace with a glass table, soft lavender lighting, and a faint data flow illustration on the wall, leaving space above for headline",
-            "mascot": "big"
-          },
-          {
-            "art": "a side view of a server rack aisle, cables forming a gentle curve, a glowing node highlighted at mid‑height, upper half clear for diagram overlay",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a close‑up of a dated ETL box with dusty panels, contrasted by a sleek new container beside it, background muted to keep focus",
-            "mascot": "corner"
-          },
-          {
-            "art": "an old cron schedule chart torn, next to a modern orchestrator dashboard with colored timelines, lighting dim",
-            "mascot": "none"
-          },
-          {
-            "art": "a legacy server rack with blinking amber lights, replaced by a cloud icon hovering above, background soft gradient",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a wide view of the lab with all screens dimmed, a faint overlay of the #03 badge floating, space for closing headline",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Orchestrating Data Pipelines Seamlessly",
-        "brief": "Apply a light pastel palette centered on hue 278 with a mesh background. The cover shows a centered serif headline, a #01 badge in the top‑right, and a blob behind; the badge slides in as the voice says “#01”. In the flow scene a thin vertical line grows into a node diagram; the spoken step makes the matching node pulse. The code scene places a mono code block on a surface; the highlighted line fades in on cue. Each replace scene shows an old rectangle crossed by a red X, then a new rectangle slides up while the badge moves down the side. The terminal scene presents a terminal window with commands typing as spoken. The recap returns the headline and fades out the #03 badge, prompting the next lesson.",
-        "design": {
-          "layout": "serif",
-          "background": "mesh",
-          "font_pair": "editorial",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h9",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f4ebf9",
-            "ink": "#1d0e25",
-            "accent": "#637109"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--06/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ETL vs ELT Paradigm Shift",
+    "subject": "Spark Structured Streaming Window Aggregation",
     "status": "ok",
-    "started": "2026-12-17T14:44:07Z",
-    "finished": "2026-12-17T14:46:30Z",
-    "seconds": 143.34,
-    "run_id": "50078294971",
+    "started": "2026-12-18T07:11:37Z",
+    "finished": "2026-12-18T07:14:45Z",
+    "seconds": 188.53,
+    "run_id": "50242553722",
     "error": null,
     "log": [
-      "ETL vs ELT swap | sticker / archivo / push / diagonal / light h10 | adjusted: font_pair: archivo -> poster; transition: wipe -> push",
-      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+      "cover plate: template stripes via Inkscape + pillow"
     ],
     "decisions": {
-      "world": "a bright modern data engineering workspace with glass walls, humming servers, and a large digital whiteboard displaying pipeline diagrams",
+      "world": "A dimly lit data centre at night, rows of humming servers bathed in teal glow, with a large floor‑to‑ceiling window showing a quiet city skyline.",
       "scene_plan": [
         {
-          "art": "a sleek open‑plan office bathed in soft natural light, glass desks with scattered notebooks, a large screen showing a faint data flow diagram, foreground empty for bold title",
+          "art": "A sleek server rack silhouette against a dark wall, teal light spilling onto a matte floor; a large #01 badge hovers top‑right, leaving space for centered headline.",
           "mascot": "big"
         },
         {
-          "art": "a close‑up view of a massive steel pipe labeled ETL, dripping with orange data packets, contrasted against a clean white background, upper half clear for overlay",
+          "art": "A floating glass tile appears above the racks, reflecting server LEDs; the tile glows faintly, ready for the first bullet point.",
           "mascot": "corner"
         },
         {
-          "art": "a glowing glass cube representing ELT, with blue light streaming upward, floating above a minimalist desk, upper half empty for text",
-          "mascot": "none"
+          "art": "An old window graphic with a thin border sits on the floor, a bold red X sweeps across as the voice mentions the mistake.",
+          "mascot": "corner"
         },
         {
-          "art": "a split‑screen metaphor showing a warehouse of raw files on the left and a polished data warehouse on the right, subtle shadows, top half free",
-          "mascot": "none"
+          "art": "A new window tile slides in from the right, bright green border, showing a clean aggregation view; badge #02 appears bottom‑left.",
+          "mascot": "corner"
         },
         {
-          "art": "a dynamic conveyor belt moving raw CSV files into a sleek transformation engine, gears turning, bright accent highlights, upper area clear for labels",
+          "art": null,
           "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
+        },
+        {
+          "art": "A summary card floats near the centre, displaying badge #03 and a short follow‑up phrase; the background dimming emphasizes the call‑to‑action.",
+          "mascot": "corner"
         }
       ],
-      "concept": "ETL vs ELT swap",
-      "brief": "Use a light mood with base hue 311 and a complementary accent at 150°, applying bold neo‑brutalist sticker style. Background is a diagonal pattern in soft gray; transitions use a clean wipe. Caption style is reveal, motion punchy. Scene 1 (cover) shows the office backdrop; the big mascot stands bottom‑left while a large #01 badge slides in from the right and the headline drops from above. Each replace scene introduces a new visual element – ETL pipe, ELT cube, split‑screen warehouse, conveyor belt – synced with the voice; the numbered swap badge appears in the upper‑right, flipping to the next number. The recap fades to a simple panel with the next lesson call‑to‑action.",
+      "concept": "Sliding windows over streaming data",
+      "brief": "Use a dark palette anchored at hue 216 with deep blues and a complementary accent at hue 66. The thumbnail (cover) features a large numbered badge #01 in the top‑right, bold serif headline centered, and a subtle blob gradient behind. Each scene starts with a single focal element: the points scene shows a floating tile that slides in as the voice lists the key steps; the two replace scenes animate a red X over the old window graphic then swap to a new window tile, badge #02 and #03 appear in the same corner. Code and terminal panels fade in with calm motion. The recap ends with the badge #04 and a call‑to‑follow text that stays on screen a beat longer.",
       "design": {
-        "layout": "sticker",
-        "background": "diagonal",
-        "font_pair": "archivo",
-        "transition": "push",
-        "caption_style": "reveal",
-        "hue_family": "h10",
-        "mood": "light",
-        "motion": "punchy",
+        "layout": "terminal",
+        "background": "mesh",
+        "font_pair": "classic",
+        "transition": "cut",
+        "caption_style": "karaoke",
+        "hue_family": "h7",
+        "mood": "dark",
+        "motion": "calm",
         "palette": {
-          "bg": "#f9ebf7",
-          "ink": "#250e21",
-          "accent": "#2a7109"
+          "bg": "#0d1521",
+          "ink": "#f6f7f9",
+          "accent": "#f05c4c"
         },
         "variety_changes": [
-          "font_pair: archivo -> poster",
-          "transition: wipe -> push"
+          "transition: fade -> cut"
         ]
       },
       "illustrations": {
-        "made": 5,
+        "made": 0,
         "planned": 5,
-        "models": [
-          "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-        ]
+        "models": []
       },
       "design_plate": {
-        "template": "blueprint",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--07/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--08/design/cover_plate.png",
         "raster": "pillow",
-        "illustration": true
+        "illustration": false
       }
     },
     "models": [
@@ -1098,5 +1104,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-17T15:57:27Z"
+  "updated": "2026-12-18T07:17:50Z"
 }

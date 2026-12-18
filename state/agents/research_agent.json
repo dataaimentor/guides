@@ -1,8 +1,89 @@
 {
   "agent": "research_agent",
-  "runs": 35,
+  "runs": 38,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T06:46:15Z",
+      "finished": "2026-12-18T06:46:16Z",
+      "seconds": 1.11,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Data engineering treats building data systems as a software engineering discipline, enabling data collection for analysis and machine learning.",
+          "Recent research frames DAG structure learning as a constrained continuous optimization problem, solved through iterative subproblem optimization."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-18T06:46:13Z",
+      "finished": "2026-12-18T06:46:15Z",
+      "seconds": 1.29,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Data management organizes data so it can be analyzed for business decisions",
+          "In data‑parallel workloads, datasets are split across workers, requiring balanced partitioning",
+          "LEO traces GPU stalls back to source code, showing root‑cause analysis benefits"
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T06:46:09Z",
+      "finished": "2026-12-18T06:46:13Z",
+      "seconds": 4.26,
+      "run_id": "50242553722",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Stream processing treats sequences of events over time as the main inputs and outputs of computation.",
+          "Apache Spark processes huge astronomical FITS datasets using a custom spark-fits connector for distributed handling.",
+          "Data engineering builds data systems to collect and use data, requiring extensive computing, storage, and processing.",
+          "Streaming media sends multimedia packets for real-time playback, unlike downloading entire files before use."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Airflow DAG Design Patterns",
       "status": "ok",
@@ -235,95 +316,15 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-16T21:17:02Z",
-      "finished": "2026-12-16T21:17:06Z",
-      "seconds": 3.77,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T14:43:32Z",
-      "finished": "2026-12-16T14:43:38Z",
-      "seconds": 5.56,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "wikipedia failed for 'Data Lifecycle Schema': HTTPError: HTTP Error 429: Too Many Requests",
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Ingres is a proprietary SQL relational database system designed for large commercial and government applications.",
-          "IBM CICS provides mixed-language application servers for online transaction management on z/OS and z/VSE mainframes.",
-          "Proximal Gradient Descent is applied in data‑parallel settings where data is partitioned across samples.",
-          "A polynomial‑time outlier‑filtering method enables robust gradient filtering under heterogeneous Byzantine attacks."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T14:43:28Z",
-      "finished": "2026-12-16T14:43:32Z",
-      "seconds": 4.08,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Delta Lake appears in a 2026 compiled list of data‑engineering platforms used by data scientists.",
-          "A 2024 study showed Delta Lake tables storing tensors reduced space and time compared to traditional serialization.",
-          "Watermark objects define a reference point for incremental data sync, similar to Spark streaming checkpoints.",
-          "The paper introduced sparse encoding within Delta Lake to improve multidimensional array storage efficiency."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Airflow DAG Design Patterns",
     "status": "ok",
-    "started": "2026-12-18T05:52:16Z",
-    "finished": "2026-12-18T05:52:20Z",
-    "seconds": 4.08,
-    "run_id": "50235395516",
+    "started": "2026-12-18T06:46:15Z",
+    "finished": "2026-12-18T06:46:16Z",
+    "seconds": 1.11,
+    "run_id": "50242553722",
     "error": null,
     "log": [
       "2 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -334,8 +335,8 @@
         "approved": 6
       },
       "facts": [
-        "Data engineering treats building data systems as software engineering, enabling data collection, storage, and processing for analysis and machine learning.",
-        "Recent DAG structure learning is cast as a constrained continuous optimization problem with acyclicity constraints, solved iteratively via subproblem optimization."
+        "Data engineering treats building data systems as a software engineering discipline, enabling data collection for analysis and machine learning.",
+        "Recent research frames DAG structure learning as a constrained continuous optimization problem, solved through iterative subproblem optimization."
       ]
     },
     "models": [
@@ -346,5 +347,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-18T06:31:10Z"
+  "updated": "2026-12-18T07:17:50Z"
 }

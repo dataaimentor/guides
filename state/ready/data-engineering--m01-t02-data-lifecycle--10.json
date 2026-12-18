@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--10",
+  "title": "Airflow DAG Design Patterns",
+  "domain": "data-engineering",
+  "run_id": "50242553722",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--10",
+  "sha256": "faa460c775d75787d3f8219d5f68974a5d724c6f2544fcc913e8a0a3b6a92d34",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 23",
+  "hook": {
+    "spoken": "Myth: retries need custom logic. Airflow's exponential backoff handles flaky calls automatically.",
+    "pattern": "myth",
+    "score": 8.0,
+    "why": "Directly addresses a common workaround engineers build manually; promises a built-in solution.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "myth",
+      "cover_arm": "warning",
+      "theta": 0.1517
+    },
+    "cover_style": "warning",
+    "cover_title": "Don't build custom retries"
+  },
+  "caption_preview": "📘 Comment AIRFLOW and I'll DM you the free 20-page Apache Airflow Orchestration PDF.\n\nDon't build custom retries\n\nSpaghetti DAGs make maintenance painful, espec",
+  "created": "2026-12-18T07:15:35Z",
+  "meta": {
+    "format": "replace",
+    "device": "swap list",
+    "sources": 1,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 5
+  }
+}

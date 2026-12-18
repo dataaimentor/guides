@@ -252,5 +252,29 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
     "at": "2026-12-17T14:49:48Z",
     "template": "blueprint"
+  },
+  {
+    "layout": "terminal",
+    "background": "mesh",
+    "font_pair": "classic",
+    "transition": "cut",
+    "caption_style": "karaoke",
+    "hue_family": "h7",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--08",
+    "at": "2026-12-18T07:17:13Z",
+    "template": "stripes"
+  },
+  {
+    "layout": "cards",
+    "background": "grid",
+    "font_pair": "grotesk",
+    "transition": "slide",
+    "caption_style": "reveal",
+    "hue_family": "h7",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--10",
+    "at": "2026-12-18T07:15:35Z",
+    "template": "stripes"
   }
 ]
