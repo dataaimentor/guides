@@ -5,9 +5,10 @@ from __future__ import annotations
 
 import glob
 from datetime import timedelta
+from pathlib import Path
 
 from . import curriculum as C
-from . import budget, memory, store
+from . import budget, lead_magnet, memory, store
 from .events import REGISTRY, agent, read_events
 
 KEEP = 12
@@ -58,9 +59,25 @@ def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob
         for lid in claimed:
             r = results.get(lid)
             if r and r.get("approved"):
+                # Register the per-reel keyword (suffixing on a parallel-batch
+                # collision) and land its PDF in docs/ so commit_state.sh
+                # publishes it to GitHub Pages with the buffer state.
+                offer = r.get("lead_magnet") or {}
+                if offer.get("keyword"):
+                    try:
+                        offer = lead_magnet.register_offer(
+                            offer, {"title": r["title"], "id": lid}, store.STATE)
+                        for src in glob.glob(f"dl/*/results/{r['lead_magnet']['pdf']}"):
+                            dest = store.ROOT / "docs" / offer["pdf"]
+                            dest.parent.mkdir(parents=True, exist_ok=True)
+                            dest.write_bytes(Path(src).read_bytes())
+                            break
+                    except Exception:  # noqa: BLE001 - buffer the reel regardless
+                        pass
                 store.write_json(store.STATE / "ready" / f"{lid}.json", {
                     k: r[k] for k in ("lesson_id", "title", "domain", "run_id", "artifact", "sha256",
-                                      "series_label", "hook", "caption_preview")} | {"created": r["finished"], "meta": r.get("meta") or {}})
+                                      "series_label", "hook", "caption_preview")} | {"created": r["finished"], "meta": r.get("meta") or {},
+                                      **({"lead_magnet": offer} if offer.get("keyword") else {})})
                 dh.append({**r["fingerprint"], "lesson_id": lid, "at": r["finished"],
                            **({"template": r["meta"]["template"]} if (r.get("meta") or {}).get("template") else {})})
                 hh.append({"spoken": r["hook"]["spoken"], "pattern": r["hook"].get("pattern"),

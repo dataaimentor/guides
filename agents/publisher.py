@@ -45,16 +45,34 @@ def ensure_asset(tag: str, reel: Path, run, attempts: int = 3) -> None:
 
 
 def ensure_caption_cta(dest: Path, item: dict) -> str:
-    """Rewrite the downloaded caption.txt with the comment-keyword PDF CTA.
+    """Rewrite the downloaded caption.txt with the per-reel comment CTA.
 
-    Captions are generated at produce time, so reels buffered before the CTA
-    existed would publish without one. with_caption_cta is idempotent:
-    captions already carrying a "Comment KEYWORD" ask are left unchanged.
+    Captions are generated at produce time, so buffered reels may carry a
+    generic keyword (ROADMAP/SPARK/...) or none at all; both are replaced by
+    this lesson's specific keyword as the first caption line. The per-reel
+    PDF (docs/reel-<keyword>.pdf) is generated here if produce did not land
+    it, and the keyword registered - both fail-soft: a PDF/registry problem
+    must never block publishing (the DM poller falls back to the generic
+    catalog until the PDF is live on Pages, and commit_state.sh commits
+    docs/reel-*.pdf + state after the publish step).
     """
+    lesson = {"title": item["title"], "domain": item.get("domain"),
+              "id": item["lesson_id"],
+              "angle": (item.get("hook") or {}).get("spoken", "")}
+    offer = item.get("lead_magnet") or lead_magnet.reel_offer(
+        lesson, lead_magnet.load_registry(store.STATE))
+    offer = {**offer, "lesson_id": item["lesson_id"]}
+    try:
+        offer = lead_magnet.register_offer(offer, lesson, store.STATE)
+    except Exception:  # noqa: BLE001 - fail-soft, see docstring
+        pass
+    if offer.get("specific"):
+        try:
+            _path, offer["pages"] = lead_magnet.ensure_reel_pdf(store.ROOT, lesson, offer)
+        except Exception:  # noqa: BLE001 - fail-soft, see docstring
+            pass
     path = dest / "caption.txt"
-    caption = lead_magnet.with_caption_cta(
-        path.read_text(),
-        {"title": item["title"], "domain": item.get("domain"), "id": item["lesson_id"]})
+    caption = lead_magnet.with_caption_cta(path.read_text(), lesson, offer)
     path.write_text(caption)
     return caption
 

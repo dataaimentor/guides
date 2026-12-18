@@ -1,26 +1,32 @@
 """Comment-keyword PDF offer for lesson reels.
 
-Every lesson caption carries exactly one comment ask:
+Each lesson reel gets a SPECIFIC keyword derived from its own title/topic
+(e.g. "ETL vs ELT Paradigm Shift" -> ETL) and a per-reel PDF built for that
+lesson, hosted at https://dataaimentor.github.io/guides/reel-<keyword>.pdf
+(docs/reel-<keyword>.pdf in this repo). The caption's first line is:
 
-    📘 Comment SPARK and I'll DM you the free 20-page Apache Spark and PySpark PDF.
+    Comment ETL and I'll DM you the free 30-page ETL vs ELT Paradigm Shift Guide PDF.
+    (prefixed with the book emoji in the actual caption)
 
-The poller in dataaimentor-content-platform (.github/workflows/comment_to_pdf.yml)
-scans recent @dataaimentor posts for "Comment KEYWORD", matches the exact guide
-title in the caption against its config/lead_magnets.json catalog, and sends the
-commenter a private reply with the PDF link. The PDFs live in this repo under
-docs/ and are served by GitHub Pages at https://dataaimentor.github.io/guides/.
-
-So the keyword + title pairs below MUST stay in sync with that catalog. When a
-lesson topic has no matching guide, add one here, build its PDF with
-scripts/build_lead_magnet_pdf.py (~30 pages), commit it under docs/, and add the
-same keyword/title/file entry to the content-platform catalog.
+The poller in dataaimentor-content-platform resolves reel-<keyword>.pdf by
+that URL pattern and falls back to the generic catalog guides below when the
+per-reel PDF is not (yet) live, so GUIDES/DEFAULT stay as the fallback only.
+state/lead_magnets.json is the registry of issued keywords
+(lesson_id -> offer); it keeps a lesson's keyword stable across
+produce/publish and prevents collisions between lessons.
 """
 
 from __future__ import annotations
 
+import json
 import re
+from pathlib import Path
 
-# (keyword, exact catalog title, pdf file in docs/, topic terms) — most specific first.
+ROOT = Path(__file__).resolve().parent.parent
+REEL_PAGES = 30  # cover + contents + 28 content pages; caption states this count
+PAGES_URL = "https://dataaimentor.github.io/guides"
+
+# Generic fallback catalog: (keyword, exact catalog title, pdf file in docs/, topic terms).
 GUIDES: list[tuple[str, str, str, tuple[str, ...]]] = [
     ("SPARK", "Apache Spark and PySpark", "guide-2026-12-02-apache-spark.pdf",
      ("spark", "pyspark", "shuffle", "repartition", "coalesce")),
@@ -69,11 +75,27 @@ GUIDES: list[tuple[str, str, str, tuple[str, ...]]] = [
 
 DEFAULT = ("ROADMAP", "Data Engineering Roadmap", "guide-2026-11-30-data-engineering.pdf")
 
-_CTA_RE = re.compile(r"(?i)\bcomment\s+['\"‘’“”]?[A-Z][A-Z0-9]{1,14}\b")
+RESERVED_KEYWORDS = {g[0] for g in GUIDES} | {DEFAULT[0]}
+
+_CTA_RE = re.compile(r"(?i)\bcomment\s+['\"‘’“”]?([A-Z][A-Z0-9]{1,14})\b")
+
+# Words that say nothing specific about a lesson; stripped before deriving.
+_STOP = {
+    "the", "a", "an", "and", "or", "vs", "versus", "with", "without", "for", "to", "of", "in",
+    "on", "at", "by", "from", "into", "your", "you", "youre", "why", "how", "what", "when",
+    "is", "are", "be", "it", "its", "this", "that", "than", "then", "not", "no", "do", "does",
+    "adding", "using", "use", "used", "wrong", "way", "ways", "think", "again", "paradigm",
+    "shift", "introduction", "intro", "overview", "basics", "basic", "fundamentals",
+    "fundamental", "guide", "masterclass", "roadmap", "lesson", "explained", "complete",
+    "ultimate", "essential", "essentials", "modern", "best", "practices", "practice", "deep",
+    "dive", "data", "engineering", "engineer", "engineers", "cheaper", "really", "just",
+    "more", "most", "every", "all", "one", "two", "first", "new", "get", "getting", "make",
+    "makes", "made", "vs.", "part", "step", "steps", "tips", "tricks", "secret", "secrets",
+}
 
 
 def guide_for_lesson(lesson: dict) -> tuple[str, str, str]:
-    """(keyword, title, pdf file) offered for a lesson; Data Engineering Roadmap by default."""
+    """Generic fallback (keyword, title, pdf file); Data Engineering Roadmap by default."""
     text = " ".join(str(lesson.get(k, "")) for k in
                     ("title", "topic_title", "topic", "domain", "id")).lower()
     for keyword, title, pdf, terms in GUIDES:
@@ -82,27 +104,494 @@ def guide_for_lesson(lesson: dict) -> tuple[str, str, str]:
     return DEFAULT
 
 
-def caption_cta(lesson: dict) -> str:
-    keyword, title, _pdf = guide_for_lesson(lesson)
-    pages = 31 if keyword == "FORMATS" else 20  # new guide is ~30 pages; catalog guides are 20
-    return f"📘 Comment {keyword} and I'll DM you the free {pages}-page {title} PDF."
+def _tokens(text: str) -> list[tuple[str, bool]]:
+    """(WORD, was_acronym) tokens from a title, stopwords/generic words removed."""
+    out = []
+    for raw in re.findall(r"[A-Za-z][A-Za-z0-9]*", str(text or "")):
+        word = raw.upper()
+        if raw.lower() in _STOP or len(word) < 3:
+            continue
+        out.append((word, raw.isupper() and 3 <= len(raw) <= 4))  # ETL/SQL/CDC, not COUNT
+    return out
 
 
-def with_caption_cta(caption: str, lesson: dict) -> str:
+def derive_keyword(lesson: dict, used: set[str] | None = None) -> str | None:
+    """Specific 3-12 char uppercase keyword for this lesson, or None.
+
+    Deterministic from the title (then topic/subtopic): a leading acronym
+    wins (ETL vs ELT -> ETL); otherwise the first distinctive word, combined
+    with the next when that stays readable (Delta MERGE -> DELTAMERGE,
+    Schema Evolution -> SCHEMA). Reserved generic keywords and keywords in
+    ``used`` (already issued to other lessons) are avoided by combining with
+    the next distinctive word, then by a digit suffix (ETL2).
+    """
+    used = {u.upper() for u in (used or set())} | RESERVED_KEYWORDS
+    toks: list[tuple[str, bool]] = []
+    for key in ("title", "topic_title", "subtopic_title", "topic"):
+        toks = _tokens(lesson.get(key, ""))
+        if toks:
+            break
+    if not toks:
+        return None
+    words = [w for w, _ in toks]
+    candidates: list[str] = []
+    if toks[0][1]:  # leading acronym, e.g. ETL / SQL / CDC
+        candidates.append(words[0])
+        if len(words) > 1:
+            candidates.append((words[0] + words[1])[:12])
+    if len(words) > 1 and len(words[0]) <= 7 and len(words[0]) + len(words[1]) <= 12:
+        candidates.append(words[0] + words[1])
+    candidates.append(words[0][:12])
+    if len(words) > 1:
+        candidates.append(words[1][:12])  # e.g. SPARK (reserved) -> STRUCTURED
+        if len(words[0]) + len(words[1]) <= 12:
+            candidates.append(words[0] + words[1])
+    seen: list[str] = []
+    for cand in candidates:
+        if 3 <= len(cand) <= 12 and cand not in seen:
+            seen.append(cand)
+    for cand in seen:
+        if cand not in used:
+            return cand
+    base = seen[0][:11]
+    for n in range(2, 100):
+        if f"{base}{n}" not in used:
+            return f"{base}{n}"
+    return None
+
+
+def _lesson_id(lesson: dict) -> str:
+    return str(lesson.get("id") or lesson.get("lesson_id") or "")
+
+
+def reel_offer(lesson: dict, registry: dict | None = None) -> dict:
+    """The offer for a lesson: {keyword, title, pdf, pages, lesson_id, specific}.
+
+    A registry entry for this lesson wins (stability across produce/publish);
+    otherwise a specific keyword is derived avoiding reserved + registered
+    keywords. Only when derivation fails does the generic catalog apply.
+    """
+    registry = registry or {}
+    lid = _lesson_id(lesson)
+    if lid and isinstance(registry.get(lid), dict) and registry[lid].get("keyword"):
+        offer = dict(registry[lid])
+        offer.setdefault("lesson_id", lid)
+        offer.setdefault("specific", True)
+        return offer
+    used = {str(v.get("keyword", "")).upper() for k, v in registry.items()
+            if k != lid and isinstance(v, dict)}
+    keyword = derive_keyword(lesson, used)
+    title = str(lesson.get("title") or "").strip()
+    if keyword and title:
+        return {"keyword": keyword, "title": f"{title} Guide",
+                "pdf": f"reel-{keyword.lower()}.pdf", "pages": REEL_PAGES,
+                "lesson_id": lid, "specific": True}
+    kw, guide_title, pdf = guide_for_lesson(lesson)
+    return {"keyword": kw, "title": guide_title, "pdf": pdf,
+            "pages": 31 if kw == "FORMATS" else 20, "lesson_id": lid, "specific": False}
+
+
+def caption_cta(lesson: dict, offer: dict | None = None) -> str:
+    offer = offer or reel_offer(lesson)
+    return (f"📘 Comment {offer['keyword']} and I'll DM you the free "
+            f"{offer['pages']}-page {offer['title']} PDF.")
+
+
+def with_caption_cta(caption: str, lesson: dict, offer: dict | None = None) -> str:
     """Put the single comment-keyword CTA on the caption's first line.
 
-    First line = visible in the feed without expanding the caption. A caption
-    that already carries a "Comment KEYWORD" ask keeps that exact line, moved
-    to the top (never duplicated), so a reel never has two competing asks.
-    Idempotent: applying it twice changes nothing.
+    First line = visible in the feed without expanding the caption. An
+    existing ask for this lesson's specific keyword is kept verbatim and
+    moved to the top; a generic/stale ask (ROADMAP, SPARK, ...) is replaced
+    by the specific one, so buffered reels pick up their per-reel keyword at
+    publish time. Idempotent: applying it twice changes nothing.
     """
+    offer = offer or reel_offer(lesson)
     lines = caption.strip().splitlines()
-    cta_at = next((i for i, ln in enumerate(lines) if _CTA_RE.search(ln)), None)
-    if cta_at is not None:
-        cta = lines.pop(cta_at).strip()
-    else:
-        cta = caption_cta(lesson)
-    body = "\n".join(lines).strip()
-    # Collapse blank lines left behind by a relocated CTA.
-    body = re.sub(r"\n{3,}", "\n\n", body)
+    kept, existing = [], None
+    for ln in lines:
+        m = _CTA_RE.search(ln)
+        if m:
+            if existing is None and m.group(1).upper() == offer["keyword"].upper():
+                existing = ln.strip()
+            continue  # drop every other/stale ask: exactly one CTA survives
+        kept.append(ln)
+    cta = existing or caption_cta(lesson, offer)
+    body = re.sub(r"\n{3,}", "\n\n", "\n".join(kept).strip())
     return f"{cta}\n\n{body}" if body else cta
+
+
+# --- keyword registry (state/lead_magnets.json) ---------------------------
+
+def load_registry(state_dir: Path | None = None) -> dict:
+    path = (Path(state_dir) if state_dir else ROOT / "state") / "lead_magnets.json"
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def register_offer(offer: dict, lesson: dict | None = None,
+                   state_dir: Path | None = None) -> dict:
+    """Record an offer in the registry, suffixing on collision with another
+    lesson's keyword (parallel produce jobs can derive the same keyword).
+    Returns the final offer; raises OSError if the registry cannot be written
+    (callers on the publish path treat that as fail-soft)."""
+    state = Path(state_dir) if state_dir else ROOT / "state"
+    registry = load_registry(state)
+    lid = offer.get("lesson_id") or _lesson_id(lesson or {})
+    if lid and isinstance(registry.get(lid), dict) and registry[lid].get("keyword"):
+        return {**registry[lid], "lesson_id": lid, "specific": True}
+    used = {str(v.get("keyword", "")).upper() for k, v in registry.items()
+            if k != lid and isinstance(v, dict)}
+    offer = dict(offer)
+    if offer.get("specific") and offer["keyword"].upper() in used | RESERVED_KEYWORDS:
+        alt = derive_keyword(lesson or {"title": offer.get("title", "")}, used)
+        if alt:
+            offer["keyword"] = alt
+            offer["pdf"] = f"reel-{alt.lower()}.pdf"
+    if lid:
+        registry[lid] = {k: offer[k] for k in ("keyword", "title", "pdf", "pages")
+                         if k in offer}
+        state.mkdir(parents=True, exist_ok=True)
+        (state / "lead_magnets.json").write_text(
+            json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return offer
+
+
+# --- per-reel PDF ----------------------------------------------------------
+# Stdlib-only plain-ASCII PDF (same approach as scripts/build_lead_magnet_pdf.py)
+# so the file stays valid UTF-8 and can be pushed through text-only tooling.
+
+def _ascii(text: str) -> str:
+    text = str(text or "")
+    for a, b in (("×", "x"), ("‑", "-"), ("–", "-"), ("—", "-"), ("‘", "'"),
+                 ("’", "'"), ("“", '"'), ("”", '"'), ("…", "..."), ("→", "->"),
+                 ("•", "-"), ("📘", ""), ("\u202f", " "), ("\xa0", " ")):
+        text = text.replace(a, b)
+    return text.encode("ascii", "ignore").decode("ascii").strip()
+
+
+def _esc(s: str) -> str:
+    return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+
+
+def _wrap(s: str, width: int = 92) -> list[str]:
+    out, line = [], ""
+    for word in s.split():
+        if len(line) + len(word) + 1 > width:
+            out.append(line)
+            line = word
+        else:
+            line = f"{line} {word}".strip()
+    if line:
+        out.append(line)
+    return out
+
+
+def _page_stream(title: str, lines: list[str], footer: str) -> str:
+    parts = ["BT /F1 19 Tf 56 760 Td (%s) Tj ET" % _esc(_ascii(title)[:64])]
+    y = 714
+    for raw in lines:
+        for ln in _wrap(_ascii(raw)):
+            if y < 64:
+                break
+            parts.append("BT /F1 11.5 Tf 56 %d Td (%s) Tj ET" % (y, _esc(ln)))
+            y -= 17
+        y -= 8
+    parts.append("BT /F1 9 Tf 56 40 Td (%s) Tj ET" % _esc(_ascii(footer)[:110]))
+    return "\n".join(parts)
+
+
+def build_pdf(title: str, subtitle: str, content_pages: list[tuple[str, list[str]]],
+              keyword: str) -> bytes:
+    """Cover + contents + content_pages as a valid PDF (bytes)."""
+    pages = [(title, [subtitle, "", "Data AI Mentor - @dataaimentor", "",
+                       f"Comment {keyword} on the Data AI Mentor reel and this "
+                       "guide is sent to your DMs."]),
+             ("Contents", [f"{i + 3}. {h}" for i, (h, _) in enumerate(content_pages)])]
+    pages += [(h, list(body)) for h, body in content_pages]
+    objects: list[str] = []
+
+    def add(body: str) -> int:
+        objects.append(body)
+        return len(objects)
+
+    font = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    page_ids = []
+    for i, (page_title, lines) in enumerate(pages):
+        stream = _page_stream(page_title, lines,
+                              f"{title} - page {i + 1} of {len(pages)} - @dataaimentor")
+        content = add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
+        page_ids.append(add(
+            f"<< /Type /Page /Parent PAGES /MediaBox [0 0 612 792] "
+            f"/Contents {content} 0 R /Resources << /Font << /F1 {font} 0 R >> >> >>"))
+    kids = " ".join(f"{p} 0 R" for p in page_ids)
+    pages_id = add(f"<< /Type /Pages /Kids [{kids}] /Count {len(page_ids)} >>")
+    catalog = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>")
+    out = ["%PDF-1.4"]
+    offsets = []
+    for i, body in enumerate(objects, 1):
+        offsets.append(sum(len(x) + 1 for x in out))
+        out.append(f"{i} 0 obj\n{body.replace('PAGES', str(pages_id) + ' 0 R')}\nendobj")
+    xref = sum(len(x) + 1 for x in out)
+    out.append(f"xref\n0 {len(objects) + 1}\n0000000000 65535 f ")
+    out += [f"{o:010d} 00000 n " for o in offsets]
+    out.append(f"trailer\n<< /Size {len(objects) + 1} /Root {catalog} 0 R >>\n"
+               f"startxref\n{xref}\n%%EOF")
+    return ("\n".join(out) + "\n").encode("ascii")
+
+
+def pdf_page_count(data: bytes) -> int:
+    return len(re.findall(rb"/Type /Page[^s]", data))
+
+
+def reel_pdf_pages(lesson: dict, script: dict | None = None) -> list[tuple[str, list[str]]]:
+    """28 structured content pages built from the lesson itself: its angle,
+    key points, scenario/code hint and (when available) the reel script.
+    Templates only frame that material - no invented statistics."""
+    script = script or {}
+    title = _ascii(lesson.get("title") or "Data Engineering Lesson")
+    topic = _ascii(lesson.get("topic_title") or lesson.get("topic") or "Data Engineering")
+    angle = _ascii(lesson.get("angle") or lesson.get("objective") or
+                   f"Why {title} matters in production data systems")
+    key_points = [_ascii(k) for k in (lesson.get("key_points") or []) if _ascii(k)]
+    narration = [_ascii(s.get("narration", "")) for s in script.get("scenes", [])
+                 if isinstance(s, dict) and _ascii(s.get("narration", ""))]
+    caption = _ascii(script.get("caption") or lesson.get("caption") or "")
+    scenario = _ascii(lesson.get("scenario") or "")
+    code = [ln.rstrip() for ln in str(lesson.get("code_hint") or "").splitlines()
+            if ln.strip() and ln.strip() != "python"]
+    if not key_points:
+        key_points = [angle, f"The core trade-offs behind {title}",
+                      f"How {title} shows up in real pipelines"]
+    kp = key_points + [f"Applying {title} end to end"] * max(0, 4 - len(key_points))
+
+    pages: list[tuple[str, list[str]]] = [
+        (f"Why {title} matters", [
+            angle + ".",
+            f"This guide expands the @dataaimentor reel on {title} ({topic}) into a "
+            "working reference: the concept, a worked example, the mistakes that "
+            "hurt in production, and the interview answers that show judgement.",
+            "- Read it once for the mental model, then use the checklists at work.",
+            "- Every claim here traces back to the lesson; test it on your own data.",
+            "The goal is not memorising definitions. It is making the right call "
+            "under real constraints: latency, cost, correctness and team size."]),
+        ("The core idea in one page", [
+            f"{title}, in short:"] + [f"- {k}" for k in key_points] + [
+            "Hold those points together and the rest of this guide is detail: "
+            "when each point bites, how to implement it, and how to prove it works."]),
+    ]
+    for i, point in enumerate(kp[:4]):
+        pages.append((f"Key point {i + 1}: {point[:52]}", [
+            point + ".",
+            "Why it matters: this is where designs quietly succeed or fail. "
+            "Small choices here compound into cost, latency and correctness "
+            "differences that are expensive to reverse later.",
+            "- State the assumption behind this point for your own system.",
+            "- Find one place in your current pipeline where it applies.",
+            "- Decide what you would measure to prove it is working.",
+            "In interviews, name this point, give a concrete example, then state "
+            "the trade-off. That order signals senior judgement."]))
+    pages += [
+        ("How it works, step by step", [
+            f"A practical sequence for {title}:",
+            "1. Define the input contract: source, schema, freshness and owner.",
+            "2. Land or read the data in a form you can replay and audit.",
+            "3. Apply the transformation with explicit, testable rules.",
+            "4. Validate: row counts, key uniqueness, null and range checks.",
+            "5. Publish to a governed table with lineage and a freshness SLA.",
+            "6. Monitor volume, schema drift and cost per run; alert on change.",
+            "Skipping step 2 or 4 is how silent data loss enters a platform."]),
+        ("Worked example", [
+            scenario or (f"Take a team hitting the limits that {title} addresses. "
+                         "They map the current flow, find where copies, latency or "
+                         "manual fixes accumulate, and redesign around the key "
+                         "points in this guide."),
+            "- Before: implicit rules, hard-to-replay steps, surprises downstream.",
+            "- After: explicit contract, replayable inputs, checks before publish.",
+            "- Result to aim for: fewer moving parts and failures that announce "
+            "themselves instead of corrupting a dashboard.",
+            "Reproduce this on a small dataset first; scale only after the "
+            "checks pass on data you can inspect by hand."]),
+        ("Code and query patterns", (
+            ["From the lesson:"] + code[:14] if code else [
+                f"Patterns that recur around {title}:",
+                "- Make transforms idempotent: re-running a batch must not "
+                "duplicate rows (merge/upsert on a stable key).",
+                "- Parameterise dates and partitions; never hard-code a run day.",
+                "- Keep raw inputs immutable; derive everything else.",
+                "- Log rows in, rows out and rows rejected on every run.",
+                "Idempotency plus replayability turns incidents into re-runs."]) + [
+            "Review code for these properties before reviewing it for style."]),
+        ("Architecture decisions", [
+            f"Where {title} sits in the stack decides who owns it and what it costs.",
+            "- Put compute next to the data it scans most; movement is the tax.",
+            "- Separate raw, curated and serving layers; each has one job.",
+            "- Prefer boring, managed services for undifferentiated work.",
+            "- Design for the failure you will actually get: late files, schema "
+            "drift, duplicate deliveries and partial writes.",
+            "Write the decision and its rejected alternative down; future you "
+            "will ask why."]),
+        ("Trade-offs, honestly", [
+            "Every option here trades latency, cost, complexity and correctness.",
+            "- Faster usually means more compute, more copies or weaker checks.",
+            "- Cheaper usually means batching, pruning and accepting delay.",
+            "- Simpler usually means giving up a flexibility you may not need.",
+            f"For {title}, state your priority order before choosing tools; "
+            "the tools follow from it, not the other way round."]),
+        ("Decision framework", [
+            "Ask, in order:",
+            "1. What freshness does the consumer actually need?",
+            "2. What volume and growth rate must this survive?",
+            "3. What breaks if a run is late, duplicated or wrong?",
+            "4. Who owns the contract when the source changes?",
+            "5. What does one run cost, and who sees that number?",
+            "If you cannot answer 3 and 4, you are not ready to build it yet."]),
+        ("Common mistakes", [
+            "- Copying a pattern from a blog without its constraints.",
+            "- Transforming data before landing it raw, so bugs cannot be replayed.",
+            "- Letting schema inference decide types in production.",
+            "- No idempotency: a retry silently doubles the data.",
+            "- Optimising compute while ignoring storage copies and scan cost.",
+            "- Shipping without a freshness check anyone actually watches.",
+            "Each is cheap to prevent at design time and expensive to unwind."]),
+        ("Production checklist", [
+            "- Input contract documented and versioned.",
+            "- Raw data landed immutably and replayable.",
+            "- Transforms idempotent and parameterised by run date.",
+            "- Data quality checks gate the publish step.",
+            "- Lineage from source to serving table is visible.",
+            "- Cost and volume per run are logged and reviewed.",
+            "- Runbook covers late, duplicate and malformed inputs."]),
+        ("Data quality and contracts", [
+            "A contract is cheaper than a cleanup job every week.",
+            "- Version the schema; additive optional fields are compatible, "
+            "removals and retypes are breaking changes.",
+            "- Validate at ingestion; quarantine failures with the raw payload.",
+            "- Test uniqueness, referential integrity and freshness in CI/CD.",
+            "- Announce breaking changes before producers ship them.",
+            "Consumers should learn about changes from you, not from an error."]),
+        ("Cost and performance", [
+            "- Measure bytes scanned and copies stored, not just seconds.",
+            "- Prune partitions and columns before reaching for bigger compute.",
+            "- Compact small files; listing thousands of objects is a real cost.",
+            "- Cache only what is re-read within the same job.",
+            "- Tag datasets by owner so cost has a name attached.",
+            "The cheapest byte is the one you never wrote or scanned."]),
+        ("Security and governance", [
+            "- Classify data at landing; PII needs masking before analytics zones.",
+            "- Least-privilege access per layer: raw is not for everyone.",
+            "- Retention and deletion must work per record where law requires it.",
+            "- Audit who read what; lineage doubles as evidence.",
+            "Governance designed in beats governance bolted on after an incident."]),
+        ("Testing your pipeline", [
+            "- Unit-test transforms on small, hand-checkable fixtures.",
+            "- Contract-test producers: schema compatibility in CI.",
+            "- Reconcile row counts and checksums against the source.",
+            "- Test the retry path, not just the happy path.",
+            "- Backfill a known day and diff against production output.",
+            "If a backfill scares you, the pipeline is not finished."]),
+        ("Monitoring and incident playbook", [
+            "Watch: freshness, volume vs baseline, reject rate, schema changes, cost.",
+            "- Symptom: dashboard stale. Check source arrival, then job status, "
+            "then the quality gate - in that order.",
+            "- Symptom: numbers doubled. Suspect a non-idempotent retry first.",
+            "- Symptom: consumer errors after a deploy. Suspect schema change.",
+            "- Quarantine bad records with payloads; never drop them silently.",
+            "Write the playbook while calm; follow it while not."]),
+        ("Interview questions, part 1", [
+            f"Q: Explain {title} to a new engineer.",
+            "A: Start from the problem, then the mechanism, then the trade-off. "
+            "Use the key points on page 4 as your structure.",
+            "Q: When would you NOT use this approach?",
+            "A: Name the constraint that flips the decision - scale, latency, "
+            "team size or compliance - and what you would do instead.",
+            "Specifics from real systems beat textbook definitions every time."]),
+        ("Interview questions, part 2", [
+            "Q: How do you prove this pipeline is correct?",
+            "A: Contracts, quality gates, reconciliation and replayable raw data.",
+            "Q: What breaks first at 10x volume?",
+            "A: Usually file counts, shuffle/scan cost or a single-threaded step; "
+            "say how you would measure before optimising.",
+            "Q: How do you handle a breaking source change?",
+            "A: Versioned contract, compatibility checks, dual-run, then cut over."]),
+        ("Scenario practice", [
+            f"Scenario: your team must apply {title} under a deadline, with a "
+            "source system that changes without notice.",
+            "- Write the input contract and the failure modes first.",
+            "- Prototype on one day of real data; inspect rejects by hand.",
+            "- Add idempotency and a freshness alert before scaling volume.",
+            "- Present the trade-off you chose and the one you rejected.",
+            "Practising the explanation is part of practising the engineering."]),
+        ("From the reel: narration recap", (
+            [f"- {n}" for n in narration[:8]] if narration else
+            [f"The reel's argument, condensed: {angle}."] +
+            [f"- {k}" for k in key_points]) + [
+            caption[:400] if caption else
+            "Rewatch the reel after reading this guide; the hook will land "
+            "differently once the trade-offs are familiar."]),
+        ("Your 7-day practice plan", [
+            "Day 1: map a pipeline you know against the core idea (page 4).",
+            "Day 2: write the input contract for one source.",
+            "Day 3: make one transform idempotent and prove it with a re-run.",
+            "Day 4: add quality checks that gate publishing.",
+            "Day 5: measure bytes scanned and copies stored; cut one of them.",
+            "Day 6: rehearse the interview answers out loud, with examples.",
+            "Day 7: write your decision framework for your current project."]),
+        ("Glossary", [
+            f"- {w}: a term from this lesson; define it in your own words and "
+            "attach one example from your systems."
+            for w in list(dict.fromkeys(
+                re.findall(r"\b[A-Z][A-Za-z]{2,}\b", title + " " + " ".join(key_points))
+            ))[:8]] or ["- Contract, lineage, idempotency, freshness: define each "
+                       "in your own words with one example."]),
+        ("Scaling considerations", [
+            "- Find the first bottleneck by measurement: scan volume, file "
+            "count, shuffle, or a serial step.",
+            "- Partition and cluster by the columns consumers filter on.",
+            "- Backpressure beats buffering without limits; shed or defer "
+            "load explicitly instead of failing silently.",
+            "- Revisit copies: every replica is storage, sync and governance.",
+            f"Scale {title} by removing work per record before adding machines."]),
+        ("Cheat sheet", [f"- {k}" for k in key_points] + [
+            "- Raw first, replayable always; checks before publish.",
+            "- State the trade-off before choosing the tool.",
+            "- Measure bytes and copies, not just seconds."]),
+        ("Recap and next steps", [
+            f"You now have the mental model for {title}, a worked pattern, the "
+            "mistakes to avoid and the answers interviewers probe for.",
+            "- Apply the production checklist to one real pipeline this week.",
+            "- Follow @dataaimentor for the next lesson in this series.",
+            "- Share this guide with one engineer who is hitting this problem.",
+            "Comment on the reel with your use case; the best questions become "
+            "future lessons."]),
+    ]
+    assert len(pages) == REEL_PAGES - 2, len(pages)
+    return pages
+
+
+def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
+    subtitle = _ascii(lesson.get("angle") or
+                      f"A practical guide to {lesson.get('title', 'this lesson')}")
+    data = build_pdf(offer["title"], subtitle, reel_pdf_pages(lesson, script),
+                     offer["keyword"])
+    assert pdf_page_count(data) == REEL_PAGES
+    return data
+
+
+def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
+                    script: dict | None = None) -> tuple[Path, int]:
+    """Write docs/reel-<keyword>.pdf under root if missing; return (path, pages).
+
+    An existing PDF is kept as-is (pre-generated guides stay authoritative)
+    and its actual page count is returned so captions stay truthful.
+    """
+    path = Path(root) / "docs" / offer["pdf"]
+    if path.exists() and path.stat().st_size > 0:
+        return path, pdf_page_count(path.read_bytes())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = build_reel_pdf(lesson, offer, script)
+    path.write_bytes(data)
+    return path, pdf_page_count(data)

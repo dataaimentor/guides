@@ -54,14 +54,20 @@ class PostingTests(TempState):
             "How do you handle schema drift?\n\n#etl #elt #dataengineering")
         item = {"lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
                 "title": "ETL vs ELT Paradigm Shift", "domain": "data-engineering"}
-        out = publisher.ensure_caption_cta(dest, item)
-        self.assertIn("Comment ROADMAP and I'll DM you the free 20-page "
-                      "Data Engineering Roadmap PDF.", out)
-        self.assertTrue(out.splitlines()[0].startswith("📘 Comment ROADMAP"))
-        self.assertEqual((dest / "caption.txt").read_text(), out)
-        # Idempotent: a second publish pass adds no second ask.
-        self.assertEqual(publisher.ensure_caption_cta(dest, item), out)
-        self.assertEqual(out.count("Comment ROADMAP"), 1)
+        with mock.patch.object(store, "ROOT", self.tmp):
+            out = publisher.ensure_caption_cta(dest, item)
+            # Lesson 20 gets its specific keyword, not the generic ROADMAP.
+            self.assertEqual(
+                out.splitlines()[0],
+                "📘 Comment ETL and I'll DM you the free 30-page "
+                "ETL vs ELT Paradigm Shift Guide PDF.")
+            self.assertEqual((dest / "caption.txt").read_text(), out)
+            # Its per-reel PDF was generated for docs/ (Pages -> DM poller).
+            pdf = self.tmp / "docs" / "reel-etl.pdf"
+            self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
+            # Idempotent: a second publish pass adds no second ask.
+            self.assertEqual(publisher.ensure_caption_cta(dest, item), out)
+        self.assertEqual(out.count("Comment ETL"), 1)
 
     def test_caption_with_cta_moved_to_first_line_at_publish(self):
         dest = self.tmp / "publish"
@@ -71,10 +77,13 @@ class PostingTests(TempState):
         (dest / "caption.txt").write_text(caption)
         item = {"lesson_id": "x--01", "title": "Delta Lake on S3 with PySpark",
                 "domain": "data-engineering"}
-        out = publisher.ensure_caption_cta(dest, item)
-        self.assertTrue(out.splitlines()[0].startswith("📘 Comment SPARK"))
-        self.assertEqual(out.count("Comment SPARK"), 1)
-        self.assertEqual(publisher.ensure_caption_cta(dest, item), out)
+        with mock.patch.object(store, "ROOT", self.tmp):
+            out = publisher.ensure_caption_cta(dest, item)
+            # A generic SPARK ask is replaced by the lesson-specific keyword.
+            self.assertTrue(out.splitlines()[0].startswith("📘 Comment DELTALAKE "))
+            self.assertEqual(out.count("Comment "), 1)
+            self.assertNotIn("Comment SPARK", out)
+            self.assertEqual(publisher.ensure_caption_cta(dest, item), out)
 
     def test_instagram_read_back_confirms_or_flags(self):
         self._posted("a", "Batch is cheaper? Think again.", 30)
