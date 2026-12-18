@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 37,
+  "runs": 38,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-18T05:51:13Z",
+      "finished": "2026-12-18T05:51:19Z",
+      "seconds": 6.09,
+      "run_id": "50235324085",
+      "error": null,
+      "log": [
+        "released reel-2026-12-18-schema-evolution-partition-pruning-perfo - Zapier posts it to Instagram; saved archive/reel-2026-12-18-schema-evolution-partition-pruning-perfo.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
+          "title": "Schema Evolution & Partition Pruning Performance",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 19"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-12T10:10:00Z",
-      "finished": "2026-12-12T10:10:05Z",
-      "seconds": 5.71,
-      "run_id": "48961602513",
-      "error": null,
-      "log": [
-        "released reel-2026-12-12-defining-the-data-engineer-role - Zapier posts it to Instagram; saved archive/reel-2026-12-12-defining-the-data-engineer-role.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-12-defining-the-data-engineer-role",
-          "title": "Defining the Data Engineer Role",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 1"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-12-defining-the-data-engineer-role",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-17T14:39:20Z",
-    "finished": "2026-12-17T14:39:29Z",
-    "seconds": 9.12,
-    "run_id": "50078148109",
+    "started": "2026-12-18T05:51:13Z",
+    "finished": "2026-12-18T05:51:19Z",
+    "seconds": 6.09,
+    "run_id": "50235324085",
     "error": null,
     "log": [
-      "released reel-2026-12-17-delta-lake-on-s3-with-pyspark - Zapier posts it to Instagram; saved archive/reel-2026-12-17-delta-lake-on-s3-with-pyspark.mp4"
+      "released reel-2026-12-18-schema-evolution-partition-pruning-perfo - Zapier posts it to Instagram; saved archive/reel-2026-12-18-schema-evolution-partition-pruning-perfo.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
-        "title": "Delta Lake on S3 with PySpark",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 18"
+        "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
+        "title": "Schema Evolution & Partition Pruning Performance",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 19"
       },
       "release_asset": {
-        "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
+        "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-17T14:39:29Z"
+  "updated": "2026-12-18T05:51:19Z"
 }

@@ -1,21 +1,21 @@
 {
-  "checked": "2026-12-18T01:25:33Z",
+  "checked": "2026-12-18T05:51:19Z",
   "level": "amber",
   "problems": [
+    "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 53,
   "course_progress": {
-    "posted": 18,
+    "posted": 19,
     "planned_lessons": 74
   },
   "next_up": [
-    "Schema Evolution & Partition Pruning Performance",
     "ETL vs ELT Paradigm Shift"
   ],
   "parked": [
@@ -76,7 +76,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-17T14:39:29Z"
+      "at": "2026-12-18T05:51:19Z"
     }
   }
 }
