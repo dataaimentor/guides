@@ -89,19 +89,20 @@ def caption_cta(lesson: dict) -> str:
 
 
 def with_caption_cta(caption: str, lesson: dict) -> str:
-    """Insert the single comment-keyword CTA before the hashtag block.
+    """Put the single comment-keyword CTA on the caption's first line.
 
-    Captions that already carry a "Comment KEYWORD" ask are returned unchanged,
-    so a reel never ends up with two competing comment asks.
+    First line = visible in the feed without expanding the caption. A caption
+    that already carries a "Comment KEYWORD" ask keeps that exact line, moved
+    to the top (never duplicated), so a reel never has two competing asks.
+    Idempotent: applying it twice changes nothing.
     """
-    if _CTA_RE.search(caption):
-        return caption
-    lines = caption.rstrip().splitlines()
-    tag_at = next((i for i, ln in enumerate(lines)
-                   if ln.strip().startswith("#") and ln.count("#") >= 2), None)
-    cta = caption_cta(lesson)
-    if tag_at is None:
-        return caption.rstrip() + "\n\n" + cta
-    head = "\n".join(lines[:tag_at]).rstrip()
-    tail = "\n".join(lines[tag_at:])
-    return f"{head}\n\n{cta}\n\n{tail}"
+    lines = caption.strip().splitlines()
+    cta_at = next((i for i, ln in enumerate(lines) if _CTA_RE.search(ln)), None)
+    if cta_at is not None:
+        cta = lines.pop(cta_at).strip()
+    else:
+        cta = caption_cta(lesson)
+    body = "\n".join(lines).strip()
+    # Collapse blank lines left behind by a relocated CTA.
+    body = re.sub(r"\n{3,}", "\n\n", body)
+    return f"{cta}\n\n{body}" if body else cta

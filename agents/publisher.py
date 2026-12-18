@@ -13,7 +13,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from . import memory, store
+from . import lead_magnet, memory, store
 from .events import agent
 
 
@@ -44,6 +44,21 @@ def ensure_asset(tag: str, reel: Path, run, attempts: int = 3) -> None:
     raise RuntimeError(f"release {tag} still has no {reel.name} after {attempts} uploads; reel stays in the buffer")
 
 
+def ensure_caption_cta(dest: Path, item: dict) -> str:
+    """Rewrite the downloaded caption.txt with the comment-keyword PDF CTA.
+
+    Captions are generated at produce time, so reels buffered before the CTA
+    existed would publish without one. with_caption_cta is idempotent:
+    captions already carrying a "Comment KEYWORD" ask are left unchanged.
+    """
+    path = dest / "caption.txt"
+    caption = lead_magnet.with_caption_cta(
+        path.read_text(),
+        {"title": item["title"], "domain": item.get("domain"), "id": item["lesson_id"]})
+    path.write_text(caption)
+    return caption
+
+
 def publish(dry_run: bool = False) -> dict | None:
     ready = sorted((store.read_json(p) for p in (store.STATE / "ready").glob("*.json")), key=lambda r: r["created"])
     with agent("publisher", "next slot") as run:
@@ -72,6 +87,7 @@ def publish(dry_run: bool = False) -> dict | None:
             if dry_run:
                 run.log(f"dry run: would release {tag}")
                 return item
+            ensure_caption_cta(dest, item)
             exists = _gh("release", "view", tag, check=False).returncode == 0
             if not exists:
                 _gh("release", "create", tag, str(reel), "--title", f"{item.get('series_label', '')}: {item['title']}"[:120],

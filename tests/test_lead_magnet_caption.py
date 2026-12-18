@@ -31,12 +31,19 @@ def test_caption_has_exactly_one_catalog_cta():
     asks = re.findall(r"Comment ([A-Z][A-Z0-9]+) and I'll DM you the free \d+-page (.+?) PDF\.", out)
     assert asks == [("SPARK", "Apache Spark and PySpark")]
     assert asks[0][0] in CATALOG_KEYWORDS
-    assert out.index("Comment SPARK") < out.index("#dataengineering")
+    # CTA is the first line, visible without expanding the caption.
+    assert out.splitlines()[0] == "📘 Comment SPARK and I'll DM you the free 20-page Apache Spark and PySpark PDF."
+    assert out.splitlines()[1] == ""
+    assert lead_magnet.with_caption_cta(out, {"title": "Delta Lake on S3 with PySpark"}) == out
 
 
-def test_existing_cta_not_duplicated():
+def test_existing_cta_moved_to_first_line_not_duplicated():
     caption = "Hook\n\n📘 Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF.\n\n#sql #data"
-    assert lead_magnet.with_caption_cta(caption, {"title": "SQL joins"}) == caption
+    out = lead_magnet.with_caption_cta(caption, {"title": "SQL joins"})
+    assert out.splitlines()[0] == "📘 Comment SQL and I'll DM you the free 20-page SQL for Data Engineers PDF."
+    assert out.count("Comment SQL") == 1
+    assert "Hook" in out and "#sql #data" in out
+    assert lead_magnet.with_caption_cta(out, {"title": "SQL joins"}) == out
 
 
 def test_new_formats_pdf_exists():
