@@ -180,7 +180,7 @@ def test_no_lesson_number_label_anywhere_visible():
         "Welcome to lesson 21: Data Engineering Overview") == \
         "Welcome to Data Engineering Overview"
     lesson = {"title": "Lesson 21: Data Engineering Overview",
-              "topic_title": "Lesson 21: Data Engineering",
+              "topic_title": "Lesson 21: Pipelines",
               "id": "lesson--21", "angle": "Lesson 21: why pipelines break",
               "key_points": ["Lesson 21: contracts first"]}
     offer = lead_magnet.reel_offer(lesson)
