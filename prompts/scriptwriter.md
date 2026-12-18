@@ -35,8 +35,11 @@ single visual change it causes. Then group beats into scenes.
    - concept: use `flow`, `compare` or `replace` to SHOW the idea, not just list it.
 6. Use the recurring device 2-4 times (e.g. two `replace` scenes with badges
    #01 and #02, or `points` rows that build one at a time).
-7. End with a `recap` scene: 2-3 takeaways and a cta inviting people to follow
-   for the next lesson ($next).
+7. End with a `recap` scene: 2-3 takeaways, then end the recap narration with
+   this exact spoken CTA sentence (same keyword as the caption's first line):
+   "$spoken_cta"
+   Keep the recap takeaways short enough that the whole recap narration,
+   CTA included, stays within the scene word limit.
 8. Use inline emphasis sparingly: ==highlight==, *italic accent*, ~~strike~~.
 9. Every fact must be correct. Numbers with units, money or percentages may only appear if they are
    in the key points above; otherwise use words ("much faster", "a fraction of the cost").

@@ -328,9 +328,22 @@ def finalize(lesson_id: str) -> dict:
         creds = copyright_guard.credits(script, L.get("research") or {})
         caption = (first + "\n\n" if first else "") + script["caption"].strip() + "\n\n" + \
             " ".join("#" + h for h in script["hashtags"])
-        # One comment ask: the keyword for the matching PDF guide. The poller in
-        # dataaimentor-content-platform DMs that PDF to anyone who comments it.
-        caption = lead_magnet.with_caption_cta(caption, L["lesson"])
+        # One comment ask: this lesson's specific keyword + per-reel PDF
+        # (docs/reel-<keyword>.pdf). The poller in dataaimentor-content-platform
+        # DMs that PDF to anyone who comments the keyword, with the generic
+        # catalog as fallback. The PDF rides the result artifact to collect,
+        # which copies it into docs/ for the state commit (Pages then serves it).
+        offer = lead_magnet.reel_offer(L["lesson"], lead_magnet.load_registry(store.STATE))
+        try:
+            pdf_path, offer["pages"] = lead_magnet.ensure_reel_pdf(
+                store.ROOT, L["lesson"], offer, script)
+            shutil.copy(pdf_path, pkg / offer["pdf"])
+            results_dir = store.OUT / "results"
+            results_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy(pdf_path, results_dir / offer["pdf"])
+        except Exception:  # noqa: BLE001 - never block an approved reel on its PDF
+            pass
+        caption = lead_magnet.with_caption_cta(caption, L["lesson"], offer)
         caption = copyright_guard.caption_with_credits(caption, creds)
         store.write_json(pkg / "credits.json", creds)
         (pkg / "caption.txt").write_text(caption, encoding="utf-8")
@@ -339,7 +352,8 @@ def finalize(lesson_id: str) -> dict:
         result.update(sha256=hashlib.sha256((pkg / "reel.mp4").read_bytes()).hexdigest(),
                       artifact=f"reel-{lesson_id}", fingerprint=art["fingerprint"],
                       hook={"spoken": hook["narration"], **hook.get("meta", {})},
-                      caption_preview=caption[:160], series_label=_load(lesson_id, "plan")["series_label"],
+                      caption_preview=caption[:160], lead_magnet=offer,
+                      series_label=_load(lesson_id, "plan")["series_label"],
                       meta={"format": script.get("format"), "device": script.get("device"),
                             "sources": len(creds), "template": art.get("template"), **(script.get("meta") or {})})
     store.write_json(store.OUT / "results" / f"{lesson_id}.json", result)

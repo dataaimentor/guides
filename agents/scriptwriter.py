@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import budget, copyright_guard, editor, facts, llm, memory, prompts, research
+from . import budget, copyright_guard, editor, facts, lead_magnet, llm, memory, prompts, research
 from .curriculum import need
 
 SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
@@ -31,8 +31,14 @@ def check(lesson: dict, pack: dict | None = None):
         for i, s in enumerate(sc):
             need(s.get("type") != "hook", "do not write the hook scene; it is added separately")
             SC.check_scene(s, f"scenes[{i}]")
-            need(len(s["narration"].split()) <= 32, f"scenes[{i}] narration over 30 words - split the scene")
+            cap = 41 if s["type"] == "recap" else 32  # recap also carries the spoken CTA
+            need(len(s["narration"].split()) <= cap, f"scenes[{i}] narration over {cap - 2} words - split the scene")
         need(sc[-1]["type"] == "recap", "last scene must be recap")
+        # Spoken CTA enforcement (prompt asks for it; this guarantees it):
+        # recap narration ends "Comment KEYWORD for the free PDF, and follow
+        # @dataaimentor." with this lesson's caption keyword. Appended/fixed
+        # deterministically if the model omitted it or used a stale keyword.
+        lead_magnet.ensure_spoken_cta(d, lesson)
         allowed = facts.allowed_from(lesson)
         for i, s in enumerate(sc):
             if s["type"] in ("code", "terminal"):
@@ -41,7 +47,7 @@ def check(lesson: dict, pack: dict | None = None):
             need(not bad, f"scenes[{i}] shows numbers that are not in the lesson plan ({', '.join(sorted(bad))}); "
                           "do not invent statistics - use a non-numeric scene or a qualitative contrast")
         words = sum(len(s["narration"].split()) for s in sc)
-        need(80 <= words <= 145, f"total narration must be 85-140 words, got {words}")
+        need(80 <= words <= 154, f"total narration must be 85-140 words + spoken CTA, got {words}")
         req = NEEDS.get(lesson["kind"])
         if req:
             need(any(s["type"] == req for s in sc), f"a {lesson['kind']} lesson needs a {req} scene")
@@ -70,6 +76,8 @@ def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "", p
         scenario=("Scenario: " + lesson["scenario"]) if lesson.get("scenario") else "",
         prev=pos.get("prev") or "none - this opens the course", next=pos.get("next") or "to be announced",
         scene_guide=SC.GUIDE,
+        keyword=lead_magnet.reel_offer(lesson, lead_magnet.load_registry())["keyword"],
+        spoken_cta=lead_magnet.spoken_cta(lesson),
         feedback=("REVISION NOTES from Video QA - fix these: " + feedback) if feedback else "")
     notes = memory.recall(f"{lesson['title']} {lesson['topic_title']} {lesson['kind']} script on-screen text",
                           ["qa_lesson", "audience_insight", "style_rule", "fact", "taught"])

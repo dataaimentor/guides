@@ -1,17 +1,25 @@
-"""Build a ~30-page lead-magnet PDF for a lesson topic with no existing guide.
+"""Build lead-magnet PDFs into docs/ (served by GitHub Pages).
 
-Stdlib only. The PDF is written with plain ASCII text streams (no binary
-marker, no compression) so it stays valid UTF-8 and can be pushed through
-tooling that only carries text. Output goes to docs/, which GitHub Pages
-serves at https://dataaimentor.github.io/guides/<file>.
+Default: the generic Data Formats and Storage Guide (keyword FORMATS) from
+PAGES below. Per-reel mode builds the specific PDF for one lesson reel:
 
-Usage: python scripts/build_lead_magnet_pdf.py
-Edit PAGES below (or copy this file) for the next topic that needs a guide,
-then add the keyword/title/file to agents/lead_magnet.py GUIDES and to the
-dataaimentor-content-platform catalog (config/lead_magnets.json).
+    python scripts/build_lead_magnet_pdf.py --reel \
+        --title "ETL vs ELT Paradigm Shift" --topic "Data Lifecycle" \
+        --angle "Why moving transformations downstream matters" \
+        --key-point "..." --key-point "..."
+
+which derives the keyword (ETL), writes docs/reel-etl.pdf (30 pages) and
+registers it in state/lead_magnets.json when --lesson-id is given. The
+produce/publish pipeline does this automatically (agents/lead_magnet.py);
+this CLI is for pre-generating a buffered reel's PDF ahead of publish.
 """
 
+import argparse
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from agents import lead_magnet
 
 TITLE = "Data Formats and Storage Guide"
 SUBTITLE = "CSV, JSON, Parquet, Avro and the storage decisions behind fast, cheap pipelines"
@@ -50,60 +58,43 @@ PAGES = [
  ("Cheat sheet", ["CSV: boundary only. JSON Lines: landing and APIs. Avro: streaming. Parquet: analytics.", "Partition on filter columns, moderate cardinality, files 128 MB-1 GB.", "Snappy for hot, zstd for cold, avoid plain gzip in the lake.", "Additive schema changes only; version everything.", "Comment FORMATS on @dataaimentor reels to get this guide by DM."]),
 ]
 
-def esc(s):
-    return s.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
-
-def wrap(s, width=92):
-    out, line = [], ""
-    for word in s.split():
-        if len(line) + len(word) + 1 > width:
-            out.append(line); line = word
-        else:
-            line = f"{line} {word}".strip()
-    if line: out.append(line)
-    return out
-
-def page_stream(title, lines, footer):
-    parts = ["BT /F1 20 Tf 56 760 Td (%s) Tj ET" % esc(title)]
-    y = 716
-    for raw in lines:
-        for ln in wrap(raw):
-            parts.append("BT /F1 11.5 Tf 56 %d Td (%s) Tj ET" % (y, esc(ln)))
-            y -= 17
-        y -= 8
-    parts.append("BT /F1 9 Tf 56 40 Td (%s) Tj ET" % esc(footer))
-    return "\n".join(parts)
-
 def build():
-    pages = [(TITLE, [SUBTITLE, "", "Data AI Mentor - @dataaimentor", "",
-                       "Comment FORMATS on any Data AI Mentor reel and this guide is sent to your DMs."]),
-             ("Contents", [f"{i+3}. {h}" for i, (h, _) in enumerate(PAGES)])]
-    pages += [(h, body) for h, body in PAGES]
-    assert 28 <= len(pages) <= 32, len(pages)
-    objects = []
-    def add(body): objects.append(body); return len(objects)
-    font = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
-    page_ids = []
-    for i, (title, lines) in enumerate(pages):
-        stream = page_stream(title, lines, f"{TITLE} - page {i+1} of {len(pages)} - @dataaimentor")
-        content = add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
-        page_ids.append(add(f"<< /Type /Page /Parent PAGES /MediaBox [0 0 612 792] "
-                            f"/Contents {content} 0 R /Resources << /Font << /F1 {font} 0 R >> >> >>"))
-    kids = " ".join(f"{p} 0 R" for p in page_ids)
-    pages_id = add(f"<< /Type /Pages /Kids [{kids}] /Count {len(page_ids)} >>")
-    catalog = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>")
-    out = ["%PDF-1.4"]
-    offsets = []
-    for i, body in enumerate(objects, 1):
-        offsets.append(sum(len(x) + 1 for x in out))
-        out.append(f"{i} 0 obj\n{body.replace('PAGES', str(pages_id) + ' 0 R')}\nendobj")
-    xref = sum(len(x) + 1 for x in out)
-    out.append(f"xref\n0 {len(objects)+1}\n0000000000 65535 f ")
-    out += [f"{o:010d} 00000 n " for o in offsets]
-    out.append(f"trailer\n<< /Size {len(objects)+1} /Root {catalog} 0 R >>\nstartxref\n{xref}\n%%EOF")
+    assert 28 <= len(PAGES) + 2 <= 32, len(PAGES) + 2
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(out) + "\n", encoding="ascii")
-    print(f"wrote {OUT} ({len(pages)} pages)")
+    OUT.write_bytes(lead_magnet.build_pdf(TITLE, SUBTITLE, PAGES, "FORMATS"))
+    print(f"wrote {OUT} ({len(PAGES) + 2} pages)")
+
+
+def build_reel(args):
+    lesson = {"title": args.title, "topic_title": args.topic, "angle": args.angle,
+              "key_points": args.key_point, "id": args.lesson_id,
+              "scenario": args.scenario, "code_hint": args.code_hint}
+    registry = lead_magnet.load_registry()
+    offer = lead_magnet.reel_offer(lesson, registry)
+    if args.keyword:
+        offer = {**offer, "keyword": args.keyword.upper(),
+                 "pdf": f"reel-{args.keyword.lower()}.pdf", "specific": True}
+    if args.lesson_id:
+        offer = lead_magnet.register_offer(offer, lesson)
+    root = Path(__file__).resolve().parents[1]
+    path = root / "docs" / offer["pdf"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(lead_magnet.build_reel_pdf(lesson, offer))
+    print(f"wrote {path} ({offer['pages']} pages, keyword {offer['keyword']}, "
+          f"{lead_magnet.PAGES_URL}/{offer['pdf']})")
+    print(lead_magnet.caption_cta(lesson, offer))
+
 
 if __name__ == "__main__":
-    build()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--reel", action="store_true", help="build a per-reel PDF")
+    ap.add_argument("--title", default="")
+    ap.add_argument("--topic", default="")
+    ap.add_argument("--angle", default="")
+    ap.add_argument("--key-point", action="append", default=[])
+    ap.add_argument("--scenario", default="")
+    ap.add_argument("--code-hint", default="")
+    ap.add_argument("--lesson-id", default="")
+    ap.add_argument("--keyword", default="", help="override derived keyword")
+    args = ap.parse_args()
+    build_reel(args) if args.reel else build()
