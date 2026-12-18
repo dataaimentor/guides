@@ -4,7 +4,8 @@ Those seconds decide whether a data or AI engineer keeps watching.
 $style_bible
 
 # The reel
-Lesson: $lesson_title ($kind) — topic: $topic
+Heading: $lesson_title ($kind) — topic: $topic
+Never mention a lesson number (no "Lesson 21:" style label) in the spoken hook or cover text - heading only.
 What it teaches, scene by scene: $summary
 
 # Write 6 hooks, each a different pattern

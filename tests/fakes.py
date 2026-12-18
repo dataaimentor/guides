@@ -48,7 +48,7 @@ def script():
                      "cause": "Plain INSERT ran twice", "fix": "MERGE on order_id with a load watermark"}},
         {"type": "recap", "narration": "So remember: expect retries, merge on a real key, and track what you already loaded. Follow for the next lesson on watermarks.",
          "content": {"headline": "Remember", "items": ["Expect retries", "Merge on a business key", "Track a watermark"], "cta": "Follow for lesson 2"}}],
-        "caption": "Your pipeline will be retried. The only question is whether your data survives it.\n\nIdempotent loads make reruns safe: merge on a business key and track a watermark.\n\nHave you ever seen a double load in production?\n\nLesson 1 of Data Engineering",
+        "caption": "Your pipeline will be retried. The only question is whether your data survives it.\n\nIdempotent loads make reruns safe: merge on a business key and track a watermark.\n\nHave you ever seen a double load in production?\n\nIdempotent loads",
         "hashtags": ["dataengineering", "etl", "idempotency", "datapipelines", "python"]}
 
 

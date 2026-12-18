@@ -25,6 +25,16 @@ def check(lesson: dict, pack: dict | None = None):
                 s["type"] = str(s.get("type", "")).lower().strip()
                 if isinstance(s.get("content"), dict) and s["type"] == "code":
                     s["content"].setdefault("highlight", [])
+        # Headings only: strip any 'Lesson 21:' label from narration,
+        # on-screen content and caption before anything is rendered/spoken.
+        for s in sc if isinstance(sc, list) else []:
+            if isinstance(s, dict):
+                if isinstance(s.get("narration"), str):
+                    s["narration"] = lead_magnet.strip_lesson_label(s["narration"])
+                if isinstance(s.get("content"), dict):
+                    s["content"] = lead_magnet.strip_lesson_labels(s["content"])
+        if isinstance(d.get("caption"), str):
+            d["caption"] = lead_magnet.strip_lesson_label(d["caption"])
         if isinstance(d.get("hashtags"), str):
             d["hashtags"] = [h for h in re.split(r"[\s,#]+", d["hashtags"]) if h]
         need(isinstance(sc, list) and 5 <= len(sc) <= 9, "5-9 scenes required")
@@ -69,12 +79,14 @@ def check(lesson: dict, pack: dict | None = None):
 
 def write(lesson: dict, pos: dict, course_title: str, run, feedback: str = "", pack: dict | None = None) -> dict:
     prompt = prompts.render(
-        "scriptwriter", course_title=course_title, number=pos["number"], module=lesson["module_title"],
-        topic=lesson["topic_title"], subtopic=lesson["subtopic_title"], lesson_title=lesson["title"],
+        "scriptwriter", course_title=lead_magnet.strip_lesson_label(course_title), module=lesson["module_title"],
+        topic=lead_magnet.strip_lesson_label(lesson["topic_title"]), subtopic=lesson["subtopic_title"],
+        lesson_title=lead_magnet.strip_lesson_label(lesson["title"]),
         kind=lesson["kind"], angle=lesson.get("angle", ""), key_points="; ".join(lesson["key_points"]),
         code_hint=("Code to show: " + lesson["code_hint"]) if lesson.get("code_hint") else "",
         scenario=("Scenario: " + lesson["scenario"]) if lesson.get("scenario") else "",
-        prev=pos.get("prev") or "none - this opens the course", next=pos.get("next") or "to be announced",
+        prev=lead_magnet.strip_lesson_label(pos.get("prev") or "") or "none - this opens the course",
+        next=lead_magnet.strip_lesson_label(pos.get("next") or "") or "to be announced",
         scene_guide=SC.GUIDE,
         keyword=lead_magnet.reel_offer(lesson, lead_magnet.load_registry())["keyword"],
         spoken_cta=lead_magnet.spoken_cta(lesson),

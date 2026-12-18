@@ -5,14 +5,16 @@ what is SAID and what is SHOWN, beat by beat, so a renderer can animate it.
 $style_bible
 
 # This lesson
-Course: $course_title — lesson $number
+Course: $course_title
 Module: $module  >  Topic: $topic  >  Subtopic: $subtopic
-Lesson: $lesson_title   (kind: $kind)
+Heading: $lesson_title   (kind: $kind)
+Never mention a lesson number (no "Lesson 21:" style label) in narration,
+on-screen text or the caption - use the heading only, e.g. "Data Engineering Overview".
 Why it matters: $angle
 Key points that MUST be taught correctly: $key_points
 $code_hint
 $scenario
-Previous lesson: $prev     Next lesson: $next
+Previous: $prev     Next: $next
 
 # How to write it
 Think in BEATS before you write. A beat is one sentence of narration and the
@@ -48,8 +50,8 @@ $scene_guide
 
 # Caption and tags
 caption: 2-4 short paragraphs for Instagram: the problem, the insight, a question
-that invites engineers to share their experience, then the line
-"Lesson $number of $course_title". hashtags: 5-8 specific tags without '#'.
+that invites engineers to share their experience, then the heading
+"$lesson_title" on its own line. No lesson number anywhere. hashtags: 5-8 specific tags without '#'.
 
 Return JSON only:
 {"format": str, "device": str,
