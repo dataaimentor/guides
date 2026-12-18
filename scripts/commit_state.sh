@@ -8,6 +8,12 @@ git config user.name "dataaimentor-bot"
 git config user.email "dataaimentor-bot@users.noreply.github.com"
 mkdir -p memory
 git add -A state curriculum archive memory
+# Per-reel lead-magnet PDFs land in docs/ (produce collect / publish); Pages serves them.
+shopt -s nullglob
+reel_pdfs=(docs/reel-*.pdf)
+if [ ${#reel_pdfs[@]} -gt 0 ]; then
+  git add -- "${reel_pdfs[@]}"
+fi
 if git diff --cached --quiet; then
   echo "No state changes to commit."
   exit 0

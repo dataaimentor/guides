@@ -2,22 +2,33 @@
 
 Guides has **no poller and sends no DMs**. Comment-to-DM delivery for lesson
 Reels is handled by the **dataaimentor-content-platform** repo, behind its
-follow gate. This file is the integration contract; lesson format/pipeline
-are unchanged.
+follow gate. This file is the integration contract; lesson format is
+otherwise unchanged.
 
-## What guides guarantees (every lesson path)
+## What guides guarantees (every lesson)
 
-- Caption line 1 is exactly one keyword ask:
-  `📘 Comment KEYWORD and I'll DM you the free N-page <exact catalog title> PDF.`
-  (`agents/lead_magnet.py`: `caption_cta` / `with_caption_cta`; keyword+title
-  pairs stay in sync with content-platform `config/lead_magnets.json`.)
-- Produce path: `agents/pipeline.py` applies `with_caption_cta` when packaging
-  `caption.txt` (`produce.yml`).
-- Publish path: `agents/publisher.py` `ensure_caption_cta(dest, item)` rewrites
-  the downloaded `caption.txt` **before** creating the GitHub Release that
-  Zapier posts to Instagram (`publish.yml`, 14:30/19:30 IST), so buffered
-  reels produced before the CTA existed still publish with it. Idempotent.
-- PDFs live under `docs/`, served at https://dataaimentor.github.io/guides/.
+- **Specific keyword per lesson**, derived from the lesson title/topic
+  (ETL vs ELT -> `ETL`, Delta MERGE -> `DELTAMERGE`), collision-checked
+  against the generic catalog keywords (ROADMAP/SPARK/...) and the registry
+  of already-issued keywords (`state/lead_magnets.json`, lesson_id -> offer;
+  keeps a lesson's keyword stable across produce/publish). Generic catalog
+  is fallback only when derivation fails.
+- **Specific PDF per lesson**: 30 pages built from the lesson/script at
+  `docs/reel-<keyword>.pdf`, served at
+  https://dataaimentor.github.io/guides/reel-<keyword>.pdf
+  (produce finalize builds it, collect lands it in `docs/`, publisher
+  regenerates/registers fail-soft if missing; `commit_state.sh` commits
+  `docs/reel-*.pdf`).
+- **Caption line 1** is exactly one ask:
+  `📘 Comment KEYWORD and I'll DM you the free 30-page <Lesson Title> Guide PDF.`
+  Produce (`agents/pipeline.py` `with_caption_cta`) and publish
+  (`agents/publisher.py` `ensure_caption_cta` before the Release Zapier
+  posts from) both apply it; generic/stale asks are replaced, idempotent.
+- **Spoken CTA**: recap narration ends
+  "Comment KEYWORD for the free PDF, and follow @dataaimentor." with the
+  same keyword as the caption. The scriptwriter prompt asks for the exact
+  sentence; `lead_magnet.ensure_spoken_cta` in script validation
+  appends/fixes it deterministically if missing or stale.
 
 ## What content-platform does (follow gate, default on)
 
@@ -30,8 +41,9 @@ catalog). With `FOLLOW_GATE=true` (default):
    **no PDF link** (state `pending_access`).
 2. Tap -> opens Meta's 24-hour messaging window + User Profile consent ->
    `is_user_follow_business` check.
-3. Following -> PDF DM. Not following -> follow prompt (Visit Profile /
-   I'm following ✅), re-checked on every tap until they follow.
+3. Following -> that lesson's PDF DM. Not following -> follow prompt
+   (Visit Profile / I'm following ✅), re-checked on every tap until they
+   follow.
 4. Profile field unavailable -> ask once, then deliver on the tap
    (`fallback_used` logged); nobody is stranded.
 
