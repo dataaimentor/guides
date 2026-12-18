@@ -52,8 +52,11 @@ DEFAULTS = {
     "weights": {"retention": 0.5, "watch": 0.2, "engagement": 0.3},
     "engagement_weights": {"saves": 3, "shares": 3, "reposts": 3, "comments": 2, "likes": 1},
 }
+# No media_reposts: with an Instagram Login connection the Insights Media API
+# rejects the whole request ("does not support the metrics: reposts"); reposts
+# need a Facebook Login connection. normalise() keeps reposts=None when absent.
 WINDSOR_FIELDS = ["media_id", "timestamp", "media_type", "media_caption", "media_reach", "media_views",
-                  "media_like_count", "media_comments_count", "media_saved", "media_shares", "media_reposts",
+                  "media_like_count", "media_comments_count", "media_saved", "media_shares",
                   "media_reel_avg_watch_time", "media_reel_skip_rate"]
 GRAPH = "https://graph.instagram.com/v23.0"
 
@@ -144,7 +147,7 @@ def fetch_graph(limit: int = 50) -> list[dict]:
         row = dict(m)
         if m.get("media_product_type") == "REELS" or m.get("media_type") == "VIDEO":
             row["media_type"] = "REELS"
-            metrics = "reach,views,saved,shares,reposts,ig_reels_avg_watch_time,reels_skip_rate"
+            metrics = "reach,views,saved,shares,ig_reels_avg_watch_time,reels_skip_rate"  # no reposts: unsupported via Instagram Login
             try:
                 ins = _get_json(f"{GRAPH}/{m['id']}/insights?" + urllib.parse.urlencode(
                     {"metric": metrics, "access_token": tok})).get("data", [])
