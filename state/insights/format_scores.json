@@ -1,141 +1,147 @@
 {
-  "updated": "2026-12-18T06:08:48Z",
+  "updated": "2026-12-18T19:47:03Z",
   "by_format": {
-    "channel_mean": 0.3824,
+    "channel_mean": 0.3819,
     "groups": {
       "agent_lesson": {
-        "n": 14,
-        "views": 2606.0,
-        "mean": 0.4548,
-        "shrunk": 0.4357
+        "n": 16,
+        "views": 2870.0,
+        "mean": 0.4445,
+        "shrunk": 0.4296
       },
       "master_explainer": {
         "n": 19,
         "views": 2289.0,
         "mean": 0.3999,
-        "shrunk": 0.3963
+        "shrunk": 0.3962
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.4531,
-        "shrunk": 0.3942
+        "shrunk": 0.3938
       },
       "other": {
         "n": 11,
-        "views": 1206.0,
-        "mean": 0.3461,
-        "shrunk": 0.3575
+        "views": 1207.0,
+        "mean": 0.3458,
+        "shrunk": 0.3571
       },
       "comment_keyword_pdf": {
         "n": 14,
         "views": 1665.0,
-        "mean": 0.3099,
-        "shrunk": 0.329
+        "mean": 0.3092,
+        "shrunk": 0.3283
       }
     }
   },
   "retention_by_format": {
-    "channel_mean": 0.1096,
+    "channel_mean": 0.1101,
     "groups": {
       "agent_lesson": {
-        "n": 14,
-        "views": 2606.0,
-        "mean": 0.1442,
-        "shrunk": 0.1351
+        "n": 16,
+        "views": 2870.0,
+        "mean": 0.1424,
+        "shrunk": 0.1347
       },
       "master_explainer": {
         "n": 19,
         "views": 2289.0,
         "mean": 0.1105,
-        "shrunk": 0.1103
+        "shrunk": 0.1104
       },
       "roadmap_guide": {
         "n": 1,
         "views": 115.0,
         "mean": 0.087,
-        "shrunk": 0.1058
+        "shrunk": 0.1062
       },
       "other": {
         "n": 11,
-        "views": 1206.0,
-        "mean": 0.0966,
-        "shrunk": 0.1007
+        "views": 1207.0,
+        "mean": 0.0965,
+        "shrunk": 0.1008
       },
       "comment_keyword_pdf": {
         "n": 14,
         "views": 1665.0,
-        "mean": 0.0855,
-        "shrunk": 0.0918
+        "mean": 0.0849,
+        "shrunk": 0.0915
       }
     }
   },
   "by_script_format": {
-    "channel_mean": 0.4548,
+    "channel_mean": 0.4445,
     "groups": {
-      "Build it": {
+      "build_it": {
         "n": 1,
-        "views": 135.0,
-        "mean": 0.5099,
-        "shrunk": 0.4639
+        "views": 153.0,
+        "mean": 0.6152,
+        "shrunk": 0.473
       },
       "incident": {
         "n": 1,
-        "views": 92.0,
-        "mean": 0.4955,
-        "shrunk": 0.4615
+        "views": 93.0,
+        "mean": 0.5089,
+        "shrunk": 0.4553
+      },
+      "Build it": {
+        "n": 1,
+        "views": 139.0,
+        "mean": 0.5073,
+        "shrunk": 0.455
       },
       "Incident file": {
-        "n": 4,
-        "views": 595.0,
-        "mean": 0.444,
-        "shrunk": 0.45
+        "n": 5,
+        "views": 694.0,
+        "mean": 0.3808,
+        "shrunk": 0.4127
       }
     }
   },
   "by_critique": {
-    "channel_mean": 0.4548,
+    "channel_mean": 0.4445,
     "groups": {
       "off": {
-        "n": 4,
-        "views": 586.0,
-        "mean": 0.4733,
-        "shrunk": 0.463
+        "n": 5,
+        "views": 745.0,
+        "mean": 0.5038,
+        "shrunk": 0.4742
       },
       "on": {
-        "n": 2,
-        "views": 236.0,
-        "mean": 0.4441,
-        "shrunk": 0.4517
+        "n": 3,
+        "views": 334.0,
+        "mean": 0.3388,
+        "shrunk": 0.4049
       }
     }
   },
   "by_template": {
-    "channel_mean": 0.4548,
+    "channel_mean": 0.4445,
     "groups": {
       "window": {
-        "n": 1,
-        "views": 115.0,
-        "mean": 0.6267,
-        "shrunk": 0.4834
-      },
-      "blueprint": {
-        "n": 1,
-        "views": 237.0,
-        "mean": 0.5503,
-        "shrunk": 0.4707
+        "n": 2,
+        "views": 272.0,
+        "mean": 0.6162,
+        "shrunk": 0.4936
       },
       "stripes": {
         "n": 1,
-        "views": 92.0,
-        "mean": 0.4955,
-        "shrunk": 0.4615
+        "views": 93.0,
+        "mean": 0.5089,
+        "shrunk": 0.4553
       },
       "orbit": {
         "n": 3,
-        "views": 378.0,
-        "mean": 0.3696,
-        "shrunk": 0.4228
+        "views": 382.0,
+        "mean": 0.3686,
+        "shrunk": 0.4161
+      },
+      "blueprint": {
+        "n": 2,
+        "views": 332.0,
+        "mean": 0.3443,
+        "shrunk": 0.4159
       }
     }
   }

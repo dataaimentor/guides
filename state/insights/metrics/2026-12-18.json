@@ -1,5 +1,5 @@
 {
-  "pulled": "2026-12-18T06:08:48Z",
+  "pulled": "2026-12-18T19:47:03Z",
   "source": "windsor",
   "rows": [
     {
@@ -59,7 +59,7 @@
       "saves": 0.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 2697.0,
+      "avg_watch_ms": 2657.0,
       "skip_rate": 0.792
     },
     {
@@ -74,7 +74,7 @@
       "saves": 1.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 3008.0,
+      "avg_watch_ms": 2995.0,
       "skip_rate": 0.907
     },
     {
@@ -255,7 +255,7 @@
       "shares": 1.0,
       "reposts": null,
       "avg_watch_ms": 2203.0,
-      "skip_rate": 0.885
+      "skip_rate": 0.893
     },
     {
       "id": "18124287361980142",
@@ -359,7 +359,7 @@
       "saves": 0.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 1690.0,
+      "avg_watch_ms": 1685.0,
       "skip_rate": 0.948
     },
     {
@@ -518,14 +518,14 @@
       "type": "REELS",
       "first_line": "Batch is cheaper? Think again.",
       "reach": 607.0,
-      "views": 701.0,
+      "views": 708.0,
       "likes": 5.0,
       "comments": 0.0,
       "saves": 10.0,
       "shares": 3.0,
       "reposts": null,
-      "avg_watch_ms": 4680.0,
-      "skip_rate": 0.794
+      "avg_watch_ms": 4631.0,
+      "skip_rate": 0.797
     },
     {
       "id": "18041108336659458",
@@ -629,8 +629,8 @@
       "saves": 8.0,
       "shares": 3.0,
       "reposts": null,
-      "avg_watch_ms": 3839.0,
-      "skip_rate": 0.822
+      "avg_watch_ms": 3846.0,
+      "skip_rate": 0.825
     },
     {
       "id": "18140862397709024",
@@ -802,7 +802,7 @@
       "ts": "2026-12-12T14:44:11+0000",
       "type": "REELS",
       "first_line": "Building Idempotent AI Automation Pipelines",
-      "reach": 97.0,
+      "reach": 98.0,
       "views": 106.0,
       "likes": 1.0,
       "comments": 0.0,
@@ -832,8 +832,8 @@
       "ts": "2026-12-12T09:00:37+0000",
       "type": "CAROUSEL_ALBUM",
       "first_line": "Context Window Management and Compaction Patterns",
-      "reach": 2.0,
-      "views": 6.0,
+      "reach": 3.0,
+      "views": 8.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 0.0,
@@ -877,15 +877,15 @@
       "ts": "2026-12-13T15:12:33+0000",
       "type": "REELS",
       "first_line": "Partitioning is not just file size",
-      "reach": 193.0,
-      "views": 237.0,
+      "reach": 194.0,
+      "views": 238.0,
       "likes": 7.0,
       "comments": 0.0,
       "saves": 5.0,
       "shares": 3.0,
       "reposts": null,
-      "avg_watch_ms": 4391.0,
-      "skip_rate": 0.87
+      "avg_watch_ms": 4456.0,
+      "skip_rate": 0.871
     },
     {
       "id": "18185828311432977",
@@ -899,7 +899,7 @@
       "saves": 1.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 1552.0,
+      "avg_watch_ms": 1551.0,
       "skip_rate": 0.866
     },
     {
@@ -907,60 +907,60 @@
       "ts": "2026-12-13T04:08:17+0000",
       "type": "REELS",
       "first_line": "SQL doesn't run in the order you write it.",
-      "reach": 111.0,
-      "views": 127.0,
+      "reach": 112.0,
+      "views": 128.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 1.0,
       "shares": 1.0,
       "reposts": null,
-      "avg_watch_ms": 2520.0,
-      "skip_rate": 0.876
+      "avg_watch_ms": 2502.0,
+      "skip_rate": 0.877
     },
     {
       "id": "18130140946930212",
       "ts": "2026-12-14T15:55:06+0000",
       "type": "REELS",
       "first_line": "Which task runs next after a failure?",
-      "reach": 123.0,
-      "views": 135.0,
+      "reach": 125.0,
+      "views": 139.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 4.0,
       "shares": 2.0,
       "reposts": null,
-      "avg_watch_ms": 3431.0,
-      "skip_rate": 0.887
+      "avg_watch_ms": 3430.0,
+      "skip_rate": 0.889
     },
     {
       "id": "18003234153043935",
       "ts": "2026-12-14T10:58:28+0000",
       "type": "REELS",
       "first_line": "Myth: you must version tables after change",
-      "reach": 103.0,
-      "views": 115.0,
+      "reach": 105.0,
+      "views": 119.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 3.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 3664.0,
-      "skip_rate": 0.767
+      "avg_watch_ms": 3691.0,
+      "skip_rate": 0.771
     },
     {
       "id": "18217640482323249",
       "ts": "2026-12-15T15:35:19+0000",
       "type": "REELS",
       "first_line": "Re-computing aggregations?",
-      "reach": 85.0,
-      "views": 92.0,
+      "reach": 86.0,
+      "views": 93.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 1.0,
       "shares": 1.0,
       "reposts": null,
-      "avg_watch_ms": 3187.0,
-      "skip_rate": 0.824
+      "avg_watch_ms": 3353.0,
+      "skip_rate": 0.814
     },
     {
       "id": "18119766962216606",
@@ -974,7 +974,7 @@
       "saves": 0.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 3627.0,
+      "avg_watch_ms": 3613.0,
       "skip_rate": 0.872
     },
     {
@@ -989,7 +989,7 @@
       "saves": 3.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 3057.0,
+      "avg_watch_ms": 3089.0,
       "skip_rate": 0.919
     },
     {
@@ -997,14 +997,14 @@
       "ts": "2026-12-16T14:57:45+0000",
       "type": "REELS",
       "first_line": "Silent failures crash pipelines at 2 AM",
-      "reach": 124.0,
-      "views": 152.0,
+      "reach": 125.0,
+      "views": 153.0,
       "likes": 2.0,
       "comments": 0.0,
       "saves": 4.0,
       "shares": 2.0,
       "reposts": null,
-      "avg_watch_ms": 4337.0,
+      "avg_watch_ms": 4386.0,
       "skip_rate": 0.818
     },
     {
@@ -1012,14 +1012,14 @@
       "ts": "2026-12-16T09:58:37+0000",
       "type": "REELS",
       "first_line": "5× fewer packets keep latency <200 ms",
-      "reach": 83.0,
-      "views": 92.0,
+      "reach": 84.0,
+      "views": 94.0,
       "likes": 0.0,
       "comments": 0.0,
       "saves": 0.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 1887.0,
+      "avg_watch_ms": 1907.0,
       "skip_rate": 0.92
     },
     {
@@ -1034,7 +1034,7 @@
       "saves": 1.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 1821.0,
+      "avg_watch_ms": 1901.0,
       "skip_rate": 0.952
     },
     {
@@ -1042,75 +1042,135 @@
       "ts": "2026-12-17T14:48:53+0000",
       "type": "REELS",
       "first_line": "Delta MERGE is 10× faster than overwrite",
-      "reach": 150.0,
-      "views": 161.0,
-      "likes": 1.0,
+      "reach": 192.0,
+      "views": 220.0,
+      "likes": 3.0,
       "comments": 0.0,
-      "saves": 5.0,
+      "saves": 7.0,
       "shares": 1.0,
       "reposts": null,
-      "avg_watch_ms": 3402.0,
-      "skip_rate": 0.853
+      "avg_watch_ms": 4236.0,
+      "skip_rate": 0.834
     },
     {
       "id": "18120016397026575",
       "ts": "2026-12-17T09:43:25+0000",
       "type": "REELS",
       "first_line": "One schema change broke our pipeline",
-      "reach": 149.0,
-      "views": 158.0,
+      "reach": 151.0,
+      "views": 160.0,
       "likes": 3.0,
       "comments": 0.0,
       "saves": 2.0,
       "shares": 2.0,
       "reposts": null,
-      "avg_watch_ms": 2776.0,
-      "skip_rate": 0.868
+      "avg_watch_ms": 2789.0,
+      "skip_rate": 0.87
     },
     {
       "id": "17954168094360358",
       "ts": "2026-12-17T03:06:16+0000",
       "type": "REELS",
       "first_line": "COUNT(*) and COUNT(col) are not the same.",
-      "reach": 276.0,
-      "views": 310.0,
+      "reach": 277.0,
+      "views": 311.0,
       "likes": 3.0,
       "comments": 0.0,
       "saves": 3.0,
       "shares": 1.0,
       "reposts": null,
-      "avg_watch_ms": 3158.0,
-      "skip_rate": 0.811
+      "avg_watch_ms": 3154.0,
+      "skip_rate": 0.812
+    },
+    {
+      "id": "18112194887347349",
+      "ts": "2026-12-18T14:48:22+0000",
+      "type": "REELS",
+      "first_line": "📘 Comment SPARK and I'll DM you the free 20-page Apache Spark and PySpark PDF.",
+      "reach": 98.0,
+      "views": 107.0,
+      "likes": 2.0,
+      "comments": 0.0,
+      "saves": 2.0,
+      "shares": 0.0,
+      "reposts": null,
+      "avg_watch_ms": 2628.0,
+      "skip_rate": 0.867
+    },
+    {
+      "id": "17967779982079661",
+      "ts": "2026-12-18T09:58:17+0000",
+      "type": "REELS",
+      "first_line": "📘 Comment AIRFLOW and I'll DM you the free 20-page Apache Airflow Orchestration PDF.",
+      "reach": 120.0,
+      "views": 134.0,
+      "likes": 0.0,
+      "comments": 0.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "reposts": null,
+      "avg_watch_ms": 1442.0,
+      "skip_rate": 0.976
+    },
+    {
+      "id": "17959434909036261",
+      "ts": "2026-12-18T09:45:18+0000",
+      "type": "REELS",
+      "first_line": "📘 Comment ROADMAP and I'll DM you the free 20-page Data Engineering Roadmap PDF.",
+      "reach": 108.0,
+      "views": 124.0,
+      "likes": 0.0,
+      "comments": 4.0,
+      "saves": 1.0,
+      "shares": 2.0,
+      "reposts": null,
+      "avg_watch_ms": 3657.0,
+      "skip_rate": 0.92
+    },
+    {
+      "id": "18025389908958525",
+      "ts": "2026-12-18T06:33:16+0000",
+      "type": "REELS",
+      "first_line": "Used RANK? Your top 3 may have 4 rows.",
+      "reach": 132.0,
+      "views": 156.0,
+      "likes": 1.0,
+      "comments": 0.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "reposts": null,
+      "avg_watch_ms": 2024.0,
+      "skip_rate": 0.887
     },
     {
       "id": "17966617088999614",
       "ts": "2026-12-18T06:06:00+0000",
       "type": "REELS",
       "first_line": "You're adding columns the wrong way",
-      "reach": 0.0,
-      "views": 0.0,
+      "reach": 101.0,
+      "views": 115.0,
       "likes": 0.0,
       "comments": 0.0,
-      "saves": 0.0,
-      "shares": 0.0,
+      "saves": 1.0,
+      "shares": 1.0,
       "reposts": null,
-      "avg_watch_ms": 0.0,
-      "skip_rate": 0.0
+      "avg_watch_ms": 4070.0,
+      "skip_rate": 0.825
     },
     {
       "id": "18089432231550644",
       "ts": "2026-12-18T03:09:40+0000",
       "type": "REELS",
       "first_line": "Spark OOM? More memory won't fix it.",
-      "reach": 65.0,
-      "views": 80.0,
+      "reach": 93.0,
+      "views": 128.0,
       "likes": 0.0,
       "comments": 1.0,
-      "saves": 2.0,
+      "saves": 4.0,
       "shares": 0.0,
       "reposts": null,
-      "avg_watch_ms": 2465.0,
-      "skip_rate": 0.863
+      "avg_watch_ms": 2551.0,
+      "skip_rate": 0.831
     }
   ]
 }
