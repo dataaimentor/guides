@@ -1,0 +1,33 @@
+{
+  "query": "Job Stalls Due to Skewed Join   Root Cause   Fix",
+  "fetched": "2026-12-18T05:52:12Z",
+  "results": [
+    {
+      "title": "List of One Life to Live characters introduced in the 2000s",
+      "url": "https://en.wikipedia.org/wiki/List_of_One_Life_to_Live_characters_introduced_in_the_2000s",
+      "publisher": "Wikipedia",
+      "date": "2026-11-20",
+      "licence": "CC BY-SA 4.0",
+      "text": "This is a list of notable characters from the ABC soap opera One Life to Live that made their first appearance between 2000 and 2009.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "LEO: Tracing GPU Stall Root Causes via Cross-Vendor Backward Slicing",
+      "url": "http://arxiv.org/abs/2604.20032v2",
+      "publisher": "arXiv",
+      "date": "2026-04-21",
+      "licence": "arXiv abstract (metadata)",
+      "text": "More than half of the Top 500 supercomputers employ GPUs as accelerators. On GPU-accelerated platforms, developers face a key diagnostic gap: profilers show source lines where stalls occur, but not why they occur. Furthermore, the same kernel may have different stalls and underlying causes on different GPUs. This paper presents LEO, a root-cause analyzer for NVIDIA, AMD, and Intel GPUs that performs backward slicing from stalled instructions, considering dependencies arising from registers as well as vendor-specific synchronization mechanisms. LEO attributes GPU stalls to source instructions with the goal of explaining root causes of these inefficiencies. Across 21 workloads on three GPU pla",
+      "source": "arxiv"
+    },
+    {
+      "title": "Wafer Defect Root Cause Analysis with Partial Trajectory Regression",
+      "url": "http://arxiv.org/abs/2507.20357v1",
+      "publisher": "arXiv",
+      "date": "2025-07-27",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Identifying upstream processes responsible for wafer defects is challenging due to the combinatorial nature of process flows and the inherent variability in processing routes, which arises from factors such as rework operations and random process waiting times. This paper presents a novel framework for wafer defect root cause analysis, called Partial Trajectory Regression (PTR). The proposed framework is carefully designed to address the limitations of conventional vector-based regression models, particularly in handling variable-length processing routes that span a large number of heterogeneous physical processes. To compute the attribution score of each process given a detected high defect",
+      "source": "arxiv"
+    }
+  ]
+}

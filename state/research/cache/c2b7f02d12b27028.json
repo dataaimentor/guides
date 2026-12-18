@@ -1,0 +1,42 @@
+{
+  "query": "Airflow DAG Design Patterns",
+  "fetched": "2026-12-18T05:52:17Z",
+  "results": [
+    {
+      "title": "Data engineering",
+      "url": "https://en.wikipedia.org/wiki/Data_engineering",
+      "publisher": "Wikipedia",
+      "date": "2026-08-27",
+      "licence": "CC BY-SA 4.0",
+      "text": "Data engineering is a software engineering approach to the building of data systems, to enable the collection and usage of data. This data is usually used to enable subsequent analysis and data science, which often involves machine learning. Making the data usable usually involves substantial computing and storage, as well as data processing.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Porsche 928",
+      "url": "https://en.wikipedia.org/wiki/Porsche_928",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "The Porsche 928 is a grand touring car which was manufactured and marketed by Porsche AG of Germany from 1977 to 1995 across a single generation with an intermediate facelift. It is a 2+2 coupé with a rear hatchback. The 928 has a water-cooled engine which is mounted in the front and drives the rear wheels. It was Porsche's first production car with a V8 engine.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "DAGs with No Curl: An Efficient DAG Structure Learning Approach",
+      "url": "http://arxiv.org/abs/2106.07197v1",
+      "publisher": "arXiv",
+      "date": "2021-06-14",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Recently directed acyclic graph (DAG) structure learning is formulated as a constrained continuous optimization problem with continuous acyclicity constraints and was solved iteratively through subproblem optimization. To further improve efficiency, we propose a novel learning framework to model and learn the weighted adjacency matrices in the DAG space directly. Specifically, we first show that the set of weighted adjacency matrices of DAGs are equivalent to the set of weighted gradients of graph potential functions, and one may perform structure learning by searching in this equivalent set of DAGs. To instantiate this idea, we propose a new algorithm, DAG-NoCurl, which solves the optimizat",
+      "source": "arxiv"
+    },
+    {
+      "title": "Long-Horizon Analog Design Bench: Benchmarking Agents on Hours-Long Analog and Mixed-Signal Circuit Design Tasks",
+      "url": "http://arxiv.org/abs/2609.33356v2",
+      "publisher": "arXiv",
+      "date": "2026-09-27",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Coding agents now sustain hours-long, tool-driven loops, yet their ability to carry long-horizon analog and mixed-signal circuits to electrical specification remains unmeasured. We introduce Analog Design Bench, a long-horizon agentic benchmark of 50 transistor-level design tasks contributed by 17 chip designers. Agents work with an open-source simulator, while an isolated verifier evaluates the submitted circuit using specification-based electrical tests. We evaluate 27 agent configurations across 4,050 two-hour attempts and observe full-specification pass rates from 5.3% to 98.7%. Coding-benchmark performance correlates with analog results but leaves much of the performance spread unexplai",
+      "source": "arxiv"
+    }
+  ]
+}
