@@ -1,8 +1,42 @@
 {
   "agent": "research_agent",
-  "runs": 41,
+  "runs": 43,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:38:42Z",
+      "finished": "2026-12-18T14:38:42Z",
+      "seconds": 0.0,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "daily token budget low: skipping research (the lesson ships on its key points)"
+      ],
+      "decisions": {
+        "skipped": "daily token budget low"
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-18T14:38:42Z",
+      "finished": "2026-12-18T14:38:42Z",
+      "seconds": 0.0,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "daily token budget low: skipping research (the lesson ships on its key points)"
+      ],
+      "decisions": {
+        "skipped": "daily token budget low"
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Exactly‑Once Across Multi‑Step Pipelines",
       "status": "ok",
@@ -277,89 +311,27 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-17T21:15:58Z",
-      "finished": "2026-12-17T21:16:01Z",
-      "seconds": 3.71,
-      "run_id": "50159318069",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-17T14:40:26Z",
-      "finished": "2026-12-17T14:40:30Z",
-      "seconds": 3.78,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Stream processing treats time‑ordered event sequences as primary computation inputs and outputs.",
-          "Apache Spark can analyze massive astronomical FITS datasets via a custom spark-fits connector.",
-          "Data engineering builds systems that collect, store, and prepare data for analysis and machine learning.",
-          "Stream processing includes dataflow, reactive, and distributed paradigms, using streaming algorithms for parallel handling."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
     "status": "ok",
-    "started": "2026-12-18T09:50:01Z",
-    "finished": "2026-12-18T09:50:09Z",
-    "seconds": 8.6,
-    "run_id": "50269856989",
+    "started": "2026-12-18T14:38:42Z",
+    "finished": "2026-12-18T14:38:42Z",
+    "seconds": 0.0,
+    "run_id": "50317395063",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "daily token budget low: skipping research (the lesson ships on its key points)"
     ],
     "decisions": {
-      "sources": {
-        "found": 11,
-        "approved": 6
-      },
-      "facts": [
-        "KGpipe framework enables definition and execution of integration pipelines that combine existing tools or LLMs for knowledge graph construction.",
-        "KGpipe benchmark integrates heterogeneous data formats (RDF, JSON, text) into a seed knowledge graph to evaluate pipeline performance.",
-        "LSST Science Pipelines software orchestrates nightly prompt processing and alert production for the Vera C. Rubin Observatory's ten-year survey.",
-        "LSST pipelines generate science-ready data releases by integrating multiple components into a cohesive processing workflow."
-      ]
+      "skipped": "daily token budget low"
     },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
+    "models": [],
     "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-18T10:37:01Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

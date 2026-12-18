@@ -1,0 +1,34 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--11",
+  "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+  "domain": "data-engineering",
+  "run_id": "50317395063",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--11",
+  "sha256": "3466b29f836068d6bec70cabc3b740e53a44c4a479ff4aca3cbdaa5305303eeb",
+  "series_label": "Comprehensive Data Engineering Mastery · Lesson 24",
+  "hook": {
+    "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
+    "pattern": "story",
+    "score": 9.0,
+    "why": "Narrates a real benefit with measurable time saved.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "story",
+      "cover_arm": "versus",
+      "theta": 0.1309
+    },
+    "cover_style": "versus",
+    "cover_title": "Manual DAGs vs Dynamic mapping"
+  },
+  "caption_preview": "📘 Comment ROADMAP and I'll DM you the free 20-page Data Engineering Roadmap PDF.\n\nManual DAGs vs Dynamic mapping\n\nStatic DAGs fail when customer counts change. ",
+  "created": "2026-12-18T14:51:38Z",
+  "meta": {
+    "format": "Swap list",
+    "device": "replace",
+    "sources": 0,
+    "template": "window",
+    "critique": "on",
+    "critique_points": 5
+  }
+}

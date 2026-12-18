@@ -1,8 +1,64 @@
 {
   "agent": "scriptwriter",
-  "runs": 240,
-  "failures": 161,
+  "runs": 242,
+  "failures": 162,
   "recent": [
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "failed",
+      "started": "2026-12-18T14:40:01Z",
+      "finished": "2026-12-18T15:09:05Z",
+      "seconds": 1744.44,
+      "run_id": "50317395063",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "79870016a8d8",
+          "3c5ab17d7f5d",
+          "f9d0c79524bb",
+          "25dca632f330",
+          "dc3a5c3f3887"
+        ]
+      },
+      "models": [],
+      "model_failures": 16
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:40:00Z",
+      "finished": "2026-12-18T14:41:38Z",
+      "seconds": 98.15,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten Scene 1 on‑screen text: replace \"Static DAGs cannot handle variable customer counts.\" with a 3‑word headline such as \"Static DAGs limit scaling.\" 2. Shorten Scene 6 on‑screen text: replace ",
+        "[Swap list / replace] 7 scenes, 107 words: replace > code > code > terminal > flow > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "40a3be0851b0",
+          "1e02f9d30002",
+          "4ae0cd61789d",
+          "d954c94951c9",
+          "abac9b44cf45"
+        ],
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 5
+    },
     {
       "subject": "Exactly‑Once Across Multi‑Step Pipelines",
       "status": "failed",
@@ -249,76 +305,31 @@
       },
       "models": [],
       "model_failures": 16
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "failed",
-      "started": "2026-12-17T21:17:52Z",
-      "finished": "2026-12-17T21:32:42Z",
-      "seconds": 889.62,
-      "run_id": "50159318069",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: python in code scene does not parse: invalid syntax (<unknown>, line 1) | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 330 (char 329)); it began '{\"format\":\"Build it\",\"device\":\"replace\",\"scenes\":[{\"type\":\"replace\",\"narration\":\"Stop counting events with a simple grou'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "aecd149e26ba",
-          "44465d22866d",
-          "2974e84e9a41",
-          "7bdb9c8dd731",
-          "06d87950cf58"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "failed",
-      "started": "2026-12-17T14:51:19Z",
-      "finished": "2026-12-17T15:56:45Z",
-      "seconds": 3925.55,
-      "run_id": "50078294971",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: zai/glm-4.7-flash HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | glm-4.5-flash: r",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "aecd149e26ba",
-          "44465d22866d",
-          "2974e84e9a41",
-          "1412af4448e7",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 22
     }
   ],
   "last": {
-    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+    "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
     "status": "failed",
-    "started": "2026-12-18T10:09:02Z",
-    "finished": "2026-12-18T10:36:41Z",
-    "seconds": 1658.89,
-    "run_id": "50269856989",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].headline: 60 chars, max 56 | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (485ef000-9c72-452e-8a3b-c8c8bfcf9dc9)\",\"code\":4006}],\"success\":false,\"",
+    "started": "2026-12-18T14:40:01Z",
+    "finished": "2026-12-18T15:09:05Z",
+    "seconds": 1744.44,
+    "run_id": "50317395063",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
     "log": [],
     "decisions": {
       "recalled": [
-        "1a1d067146b3",
-        "7db01f6be362",
-        "5a179eba35be",
-        "b83020efb029",
-        "abac9b44cf45"
-      ],
-      "research_facts": 4
+        "79870016a8d8",
+        "3c5ab17d7f5d",
+        "f9d0c79524bb",
+        "25dca632f330",
+        "dc3a5c3f3887"
+      ]
     },
     "models": [],
-    "model_failures": 12
+    "model_failures": 16
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-18T10:37:01Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

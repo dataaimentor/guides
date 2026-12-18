@@ -142,5 +142,11 @@
     "pattern": "myth",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--10"
+  },
+  {
+    "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
+    "pattern": "story",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--11"
   }
 ]

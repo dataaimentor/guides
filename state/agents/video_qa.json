@@ -1,8 +1,211 @@
 {
   "agent": "video_qa",
-  "runs": 77,
+  "runs": 79,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:50:50Z",
+      "finished": "2026-12-18T14:51:38Z",
+      "seconds": 48.02,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:46:25Z",
+      "finished": "2026-12-18T14:48:00Z",
+      "seconds": 94.87,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Small descriptive text ('Variable customer counts') is difficult to read on a phone\"}, {\"scene\": 3, \"problem\": \"Code block text is too small to read comfortably on a mobil"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "vision_review"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Small descriptive text ('Variable customer counts') is difficult to read on a phone\"}, {\"scene\": 3, \"problem\": "
+        ]
+      },
+      "models": [
+        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -997,218 +1200,15 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:14:54Z",
-      "finished": "2026-12-13T15:15:51Z",
-      "seconds": 57.09,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: vision_review: {\"score\": 4, \"issues\": [{\"scene\": 2, \"problem\": \"Text in the 'Problem', 'Root cause', and 'Fix' sections is too small for comfortable reading on a mobile device.\"}, {\"scene\": 3, \"problem\": \"Text 'Out join' is overlapped "
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "vision_review"
-          ],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected a reel on vision_review: {\"score\": 4, \"issues\": [{\"scene\": 2, \"problem\": \"Text in the 'Problem', 'Root cause', and 'Fix' sections is too small for comfortable reading on a mobile device"
-        ]
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T15:14:32Z",
-      "finished": "2026-12-13T15:15:33Z",
-      "seconds": 61.16,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Spark Structured Streaming Window Aggregation",
+    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
     "status": "ok",
-    "started": "2026-12-18T07:15:49Z",
-    "finished": "2026-12-18T07:17:12Z",
-    "seconds": 83.69,
-    "run_id": "50242553722",
+    "started": "2026-12-18T14:50:50Z",
+    "finished": "2026-12-18T14:51:38Z",
+    "seconds": 48.02,
+    "run_id": "50317395063",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1297,12 +1297,12 @@
       }
     },
     "models": [
-      "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
+      "google:gemma-4-31b-it"
     ],
-    "model_failures": 2
+    "model_failures": 0
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

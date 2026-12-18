@@ -1,8 +1,54 @@
 {
   "agent": "hook_specialist",
-  "runs": 59,
+  "runs": 60,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:41:38Z",
+      "finished": "2026-12-18T14:42:12Z",
+      "seconds": 33.92,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "picked [story] When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits. | cover versus: Manual DAGs vs ==Dynamic== mapping (score 9.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "recalled": [
+          "6a754e89d847",
+          "5e3d7f34e6ac",
+          "e2fbd328146b",
+          "0354c74feca4",
+          "499c88255512"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "story",
+          "cover_arm": "versus",
+          "theta": 0.1309
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Manual DAGs vs ==Dynamic== mapping",
+          "sticker": "Saved a day",
+          "a": "Manual",
+          "b": "Dynamic"
+        },
+        "hook": {
+          "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
+          "pattern": "story",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -491,89 +537,46 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Orchestration & Scheduling",
-      "status": "ok",
-      "started": "2026-12-13T15:01:30Z",
-      "finished": "2026-12-13T15:01:38Z",
-      "seconds": 7.82,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "picked [question] How does Airflow know which task to run next when a dependency fails? | cover question: Which task runs *next* after a failure? (score 8.0, similarity 0.10)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "question",
-          "cover_arm": "question",
-          "theta": 0.1978
-        },
-        "cover": {
-          "style": "question",
-          "title": "Which task runs *next* after a failure?",
-          "sticker": "Dependency logic"
-        },
-        "hook": {
-          "spoken": "How does Airflow know which task to run next when a dependency fails?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Spark Structured Streaming Window Aggregation",
+    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
     "status": "ok",
-    "started": "2026-12-18T07:11:28Z",
-    "finished": "2026-12-18T07:11:37Z",
-    "seconds": 8.48,
-    "run_id": "50242553722",
+    "started": "2026-12-18T14:41:38Z",
+    "finished": "2026-12-18T14:42:12Z",
+    "seconds": 33.92,
+    "run_id": "50317395063",
     "error": null,
     "log": [
-      "picked [number] A 1‑minute window is the sweet spot to bound Spark’s streaming state. | cover number: Set a ==1 min== watermark window (score 7.0, similarity 0.05)"
+      "picked [story] When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits. | cover versus: Manual DAGs vs ==Dynamic== mapping (score 9.0, similarity 0.04)"
     ],
     "decisions": {
       "recalled": [
-        "9e76733cf545",
-        "499c88255512",
-        "88272056d648",
-        "59e38d040dca",
-        "6a754e89d847"
+        "6a754e89d847",
+        "5e3d7f34e6ac",
+        "e2fbd328146b",
+        "0354c74feca4",
+        "499c88255512"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "number",
-        "cover_arm": "number",
-        "trials": 0
+        "mode": "exploit",
+        "arm": "story",
+        "cover_arm": "versus",
+        "theta": 0.1309
       },
       "cover": {
-        "style": "number",
-        "title": "Set a ==1 min== watermark window",
-        "sticker": "Simple fix",
-        "big": "1 min"
+        "style": "versus",
+        "title": "Manual DAGs vs ==Dynamic== mapping",
+        "sticker": "Saved a day",
+        "a": "Manual",
+        "b": "Dynamic"
       },
       "hook": {
-        "spoken": "A 1‑minute window is the sweet spot to bound Spark’s streaming state.",
-        "pattern": "number",
-        "score": 7.0,
-        "adjusted": 1.5,
+        "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
+        "pattern": "story",
+        "score": 9.0,
+        "adjusted": 9.0,
         "candidates": 5
       }
     },
@@ -585,5 +588,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

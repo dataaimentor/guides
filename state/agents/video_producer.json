@@ -1,8 +1,70 @@
 {
   "agent": "video_producer",
-  "runs": 78,
+  "runs": 80,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:49:39Z",
+      "finished": "2026-12-18T14:50:50Z",
+      "seconds": 70.66,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "rendered 55.25s, 1326 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.25,
+          "frames": 1326,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            0.48,
+            1,
+            1,
+            1,
+            0.96,
+            0.48,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T14:45:14Z",
+      "finished": "2026-12-18T14:46:25Z",
+      "seconds": 71.3,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "rendered 55.25s, 1326 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.25,
+          "frames": 1326,
+          "voice": "am_michael",
+          "text_scale": [
+            0.84,
+            0.48,
+            1,
+            1,
+            1,
+            0.96,
+            0.48,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -288,91 +350,32 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:17:27Z",
-      "finished": "2026-12-13T15:19:01Z",
-      "seconds": 93.58,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "rendered 52.16s, 1252 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.16,
-          "frames": 1252,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:13:20Z",
-      "finished": "2026-12-13T15:14:54Z",
-      "seconds": 93.5,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "rendered 52.16s, 1252 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.16,
-          "frames": 1252,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Spark Structured Streaming Window Aggregation",
+    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
     "status": "ok",
-    "started": "2026-12-18T07:14:46Z",
-    "finished": "2026-12-18T07:15:48Z",
-    "seconds": 62.98,
-    "run_id": "50242553722",
+    "started": "2026-12-18T14:49:39Z",
+    "finished": "2026-12-18T14:50:50Z",
+    "seconds": 70.66,
+    "run_id": "50317395063",
     "error": null,
     "log": [
-      "rendered 47.0s, 1128 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 55.25s, 1326 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 47.0,
-        "frames": 1128,
+        "duration_sec": 55.25,
+        "frames": 1326,
         "voice": "am_michael",
         "text_scale": [
-          0.88,
-          1,
+          0.84,
           0.48,
           1,
-          0.96,
           1,
+          1,
+          0.96,
+          0.48,
           1
         ]
       }
@@ -383,5 +386,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

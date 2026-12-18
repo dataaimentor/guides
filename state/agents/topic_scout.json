@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 57,
+  "runs": 58,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-18T14:38:42Z",
+      "finished": "2026-12-18T14:38:42Z",
+      "seconds": 0.02,
+      "run_id": "50317395063",
+      "error": null,
+      "log": [
+        "Data Engineering: 51 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 51,
+        "next_lessons": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "Exactly‑Once Across Multi‑Step Pipelines",
+          "Data Contracts & Testing Frameworks",
+          "Great Expectations Suite for JSON Logs"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-13T14:58:32Z",
-      "finished": "2026-12-13T14:58:32Z",
-      "seconds": 0.03,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "Data Engineering: 63 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 63,
-        "next_lessons": [
-          "Orchestration & Scheduling",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests",
-          "Kafka Consumer in Python (Avro)"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-18T09:49:52Z",
-    "finished": "2026-12-18T09:49:52Z",
+    "started": "2026-12-18T14:38:42Z",
+    "finished": "2026-12-18T14:38:42Z",
     "seconds": 0.02,
-    "run_id": "50269856989",
+    "run_id": "50317395063",
     "error": null,
     "log": [
       "Data Engineering: 51 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-18T10:37:01Z"
+  "updated": "2026-12-18T15:09:26Z"
 }

@@ -276,5 +276,17 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--10",
     "at": "2026-12-18T07:15:35Z",
     "template": "stripes"
+  },
+  {
+    "layout": "poster",
+    "background": "mesh",
+    "font_pair": "syne",
+    "transition": "zoom",
+    "caption_style": "block",
+    "hue_family": "h1",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--11",
+    "at": "2026-12-18T14:51:38Z",
+    "template": "window"
   }
 ]
