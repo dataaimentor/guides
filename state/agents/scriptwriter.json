@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 231,
-  "failures": 154,
+  "runs": 234,
+  "failures": 157,
   "recent": [
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "failed",
+      "started": "2026-12-18T06:12:38Z",
+      "finished": "2026-12-18T06:29:34Z",
+      "seconds": 1015.81,
+      "run_id": "50235395516",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: 5-9 scenes required | minimaxai/minimax-m3.1-flash: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].new: 19 chars, max 16",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "4a1ae903ddfc",
+          "c1498c38954a",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d"
+        ],
+        "research_facts": 2
+      },
+      "models": [],
+      "model_failures": 10
+    },
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "failed",
+      "started": "2026-12-18T05:53:50Z",
+      "finished": "2026-12-18T06:30:32Z",
+      "seconds": 2202.75,
+      "run_id": "50235395516",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "aecd149e26ba",
+          "44465d22866d",
+          "2974e84e9a41",
+          "7bdb9c8dd731",
+          "06d87950cf58"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 18
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "failed",
+      "started": "2026-12-18T05:53:43Z",
+      "finished": "2026-12-18T06:11:10Z",
+      "seconds": 1047.64,
+      "run_id": "50235395516",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].cause: text required | minimaxai/minimax-m3.1-flash: scenes[4].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | nvidia/nemotron-3-ultra-550b-a55b: scenes[4].old: 18 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[6].cta: 38 chars, max 36",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "3c5ab17d7f5d",
+          "385a803023dc",
+          "ba4c53986289",
+          "88cd00998bd7",
+          "3fedf8c3fe1d"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 10
+    },
     {
       "subject": "Kafka Consumer in Python (Avro)",
       "status": "failed",
@@ -231,126 +297,32 @@
       },
       "models": [],
       "model_failures": 17
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T14:45:03Z",
-      "finished": "2026-12-16T15:14:09Z",
-      "seconds": 1745.75,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. In scene 2, replace the on‑screen text \"Delta adds transaction log and schema enforcement\" with \"Delta transaction log & schema enforcement\" (6 words). 2. In scene 6, replace the on‑screen text \"SQ",
-        "[Build it / replace] 7 scenes, 97 words: points > replace > code > terminal > replace > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "f9ca923ee018",
-          "6ffd0f206cfe",
-          "149758b642cd",
-          "ab5e5145a079",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Build it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 9
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-15T21:48:07Z",
-      "finished": "2026-12-15T22:00:30Z",
-      "seconds": 743.13,
-      "run_id": "49655220210",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].lines: item over 36 chars or empty: 'from confluent_kafka.schema_re' | nvidia/nemotron-3-ultra-550b-a55b: scenes[1].old: 20 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Unterminated string starting at: line 6 column 7 (char 74)); it began '{\\n  \"format\": \"Swap list\",\\n  \"device\": \"badge\",\\n  \"scenes\": [\\n    {\\n      \"type'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 11
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:40:50Z",
-      "finished": "2026-12-15T15:41:37Z",
-      "seconds": 46.16,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "editor: 2 fixes applied: 4. On-screen text exceeds 6 words in multiple scenes; labels repeat narration. 5. Scenes lack concrete examples or code; claims are generic.",
-        "[Myth vs fact / compare] 6 scenes, 97 words: compare > code > terminal > flow > quiz > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "0c51f0d1bc9f",
-          "6aacb28d99b5",
-          "680a53362519",
-          "59fe21f6e2be",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 2
-        },
-        "format": {
-          "format": "Myth vs fact",
-          "device": "compare"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Kafka Consumer in Python (Avro)",
+    "subject": "Airflow DAG Design Patterns",
     "status": "failed",
-    "started": "2026-12-17T21:20:22Z",
-    "finished": "2026-12-17T21:39:08Z",
-    "seconds": 1125.77,
-    "run_id": "50159318069",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
+    "started": "2026-12-18T06:12:38Z",
+    "finished": "2026-12-18T06:29:34Z",
+    "seconds": 1015.81,
+    "run_id": "50235395516",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: 5-9 scenes required | minimaxai/minimax-m3.1-flash: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].new: 19 chars, max 16",
     "log": [],
     "decisions": {
       "recalled": [
+        "4a1ae903ddfc",
+        "c1498c38954a",
         "abac9b44cf45",
         "c0057ac6a94d",
-        "3fedf8c3fe1d",
-        "7d27ec349a7c",
-        "510945cd960d"
-      ]
+        "3fedf8c3fe1d"
+      ],
+      "research_facts": 2
     },
     "models": [],
-    "model_failures": 16
+    "model_failures": 10
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-17T21:39:39Z"
+  "updated": "2026-12-18T06:31:10Z"
 }

@@ -1,40 +1,40 @@
 {
-  "run_id": "50159318069",
-  "checked": "2026-12-17T21:39:40Z",
+  "run_id": "50235395516",
+  "checked": "2026-12-18T06:31:10Z",
   "stats": {
-    "claimed": 2,
+    "claimed": 3,
     "approved": 0,
-    "tokens": 88656,
+    "tokens": 122392,
     "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 2,
+      "scriptwriter": 3,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 2,
-      "copyright_guard": 1
+      "research_agent": 3,
+      "copyright_guard": 3
     },
-    "failed_runs": 2,
+    "failed_runs": 3,
     "qa_reels": 0,
-    "model_calls": 30,
-    "model_failures": 28
+    "model_calls": 41,
+    "model_failures": 38
   },
   "problems": [
     {
       "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 2x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+      "title": "scriptwriter failed 3x",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: N",
       "severity": "high"
     },
     {
       "key": "none:approved",
       "title": "Run approved no reel",
-      "detail": "0 of 2 lessons approved",
+      "detail": "0 of 3 lessons approved",
       "severity": "high"
     },
     {
       "key": "provider:groq",
       "title": "Model provider groq fails most calls",
-      "detail": "10 of 12 calls failed; retired models: minimaxai/minimax-m2.7",
+      "detail": "15 of 18 calls failed; retired models: minimaxai/minimax-m2.7",
       "severity": "medium",
       "retired": [
         "minimaxai/minimax-m2.7"
@@ -43,7 +43,7 @@
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "18 of 18 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"

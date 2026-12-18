@@ -1,8 +1,83 @@
 {
   "agent": "copyright_guard",
-  "runs": 23,
+  "runs": 26,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Airflow DAG Design Patterns",
+      "status": "ok",
+      "started": "2026-12-18T05:52:20Z",
+      "finished": "2026-12-18T05:52:20Z",
+      "seconds": 0.0,
+      "run_id": "50235395516",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-18T05:52:16Z",
+      "finished": "2026-12-18T05:52:16Z",
+      "seconds": 0.01,
+      "run_id": "50235395516",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Spark Structured Streaming Window Aggregation",
+      "status": "ok",
+      "started": "2026-12-18T05:52:11Z",
+      "finished": "2026-12-18T05:52:11Z",
+      "seconds": 0.07,
+      "run_id": "50235395516",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Spark Structured Streaming Window Aggregation",
       "status": "ok",
@@ -232,105 +307,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-14T21:41:21Z",
-      "finished": "2026-12-14T21:41:21Z",
-      "seconds": 0.0,
-      "run_id": "49399736441",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T14:58:48Z",
-      "finished": "2026-12-13T14:58:48Z",
-      "seconds": 0.01,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T14:58:44Z",
-      "finished": "2026-12-13T14:58:44Z",
-      "seconds": 0.01,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Spark Structured Streaming Window Aggregation",
+    "subject": "Airflow DAG Design Patterns",
     "status": "ok",
-    "started": "2026-12-17T21:16:03Z",
-    "finished": "2026-12-17T21:16:03Z",
-    "seconds": 0.01,
-    "run_id": "50159318069",
+    "started": "2026-12-18T05:52:20Z",
+    "finished": "2026-12-18T05:52:20Z",
+    "seconds": 0.0,
+    "run_id": "50235395516",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 2 of 2 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 4,
-        "of": 4,
+        "facts": 2,
+        "of": 2,
         "sources": [
           "Wikipedia (open)",
-          "Wikipedia (open)",
-          "arXiv (open)",
-          "Wikipedia (open)"
+          "arXiv (open)"
         ]
       }
     },
@@ -340,5 +336,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-17T21:39:39Z"
+  "updated": "2026-12-18T06:31:10Z"
 }

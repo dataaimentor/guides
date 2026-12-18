@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18T05:51:48Z",
+  "checked": "2026-12-18T06:31:10Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
@@ -24,7 +24,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-17T21:39:39Z"
+      "at": "2026-12-18T05:52:07Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-17T21:15:58Z"
+      "at": "2026-12-18T05:52:07Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,15 +40,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-17T21:16:03Z"
+      "at": "2026-12-18T05:52:20Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-17T21:16:03Z"
+      "at": "2026-12-18T05:52:20Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-17T21:39:08Z"
+      "at": "2026-12-18T06:29:34Z"
     },
     "hook_specialist": {
       "status": "ok",
@@ -68,7 +68,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-17T19:43:37Z"
+      "at": "2026-12-18T06:08:48Z"
     },
     "flow_monitor": {
       "status": "ok",
