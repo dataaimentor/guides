@@ -6,16 +6,22 @@ from pathlib import Path
 
 from engine import render as R
 
+from . import lead_magnet
+
 
 def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dict, art: dict, voice: str) -> dict:
-    scenes = [hook] + [s for s in script["scenes"]]
+    # Headings only: no "Lesson 21:" label in spoken narration or overlay.
+    scenes = lead_magnet.strip_lesson_labels([hook] + [s for s in script["scenes"]])
+    hook = scenes[0]
     for s in scenes:
         s.setdefault("content", {})
     if hook["type"] == "cover":
-        hook["content"] = {**hook["content"], "kicker": f"Lesson {pos['number']} · {lesson['topic_title']}"[:48]}
+        hook["content"] = {**hook["content"],
+                           "kicker": lead_magnet.strip_lesson_label(lesson["topic_title"])[:48]}
     return {
-        "lesson_id": lesson["id"], "title": lesson["title"],
-        "series_label": f"{course_title} · Lesson {pos['number']}",
+        "lesson_id": lesson["id"],
+        "title": lead_magnet.strip_lesson_label(lesson["title"]),
+        "series_label": lead_magnet.strip_lesson_label(course_title),
         "design": art["design"], "voice": voice,
         "scenes": [{"type": s["type"], "narration": s["narration"], "content": s["content"],
                     "art": (art.get("scene_files") or [None] * len(scenes))[i] if i < len(art.get("scene_files") or []) else None,

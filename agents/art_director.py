@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from engine import design as D
 
-from . import llm, prompts
+from . import lead_magnet, llm, prompts
 from .curriculum import need
 
 SYSTEM = ("You are an art director for a technical education channel on Instagram Reels. You design clean, "
@@ -69,7 +69,8 @@ def direct(lesson: dict, script_scenes: list[dict], lane: dict, recent: list[dic
     recent_txt = "\n".join(f"- {r.get('layout')}, {r.get('font_pair')}, {r.get('transition')}, {r.get('background')}, "
                            f"{r.get('caption_style')}, {r.get('hue_family')}" for r in recent[-6:]) or "- none"
     prompt = prompts.render(
-        "art_director", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
+        "art_director", lesson_title=lead_magnet.strip_lesson_label(lesson["title"]), kind=lesson["kind"],
+        topic=lead_magnet.strip_lesson_label(lesson["topic_title"]),
         format=fmt or "free", device=device or "free", scene_list=", ".join(s["type"] for s in script_scenes),
         layout=lane["layout"], font_pair=lane["font_pair"], mood=lane["mood"], base_hue=lane["base_hue"],
         backgrounds=D.BACKGROUNDS, transitions=D.TRANSITIONS, captions=D.CAPTIONS, motions=D.MOTIONS,

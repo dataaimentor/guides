@@ -56,7 +56,7 @@ def ensure_caption_cta(dest: Path, item: dict) -> str:
     catalog until the PDF is live on Pages, and commit_state.sh commits
     docs/reel-*.pdf + state after the publish step).
     """
-    lesson = {"title": item["title"], "domain": item.get("domain"),
+    lesson = {"title": lead_magnet.strip_lesson_label(item["title"]), "domain": item.get("domain"),
               "id": item["lesson_id"],
               "angle": (item.get("hook") or {}).get("spoken", "")}
     offer = item.get("lead_magnet") or lead_magnet.reel_offer(
@@ -108,7 +108,8 @@ def publish(dry_run: bool = False) -> dict | None:
             ensure_caption_cta(dest, item)
             exists = _gh("release", "view", tag, check=False).returncode == 0
             if not exists:
-                _gh("release", "create", tag, str(reel), "--title", f"{item.get('series_label', '')}: {item['title']}"[:120],
+                _gh("release", "create", tag, str(reel), "--title", lead_magnet.strip_lesson_label(
+                        f"{item.get('series_label', '')}: {item['title']}")[:120],
                     "--notes-file", str(dest / "caption.txt"))
             ensure_asset(tag, reel, run)  # Zapier needs reel.mp4 on the release; never mark posted without it
             archive = store.ROOT / "archive"

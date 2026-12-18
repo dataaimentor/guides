@@ -7,7 +7,7 @@ import re
 
 from engine import scenes as SC
 
-from . import engagement, facts, llm, memory, prompts
+from . import engagement, facts, lead_magnet, llm, memory, prompts
 from .curriculum import need
 
 PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
@@ -37,7 +37,11 @@ def repair(d: dict, allowed: set | None = None) -> None:
     for h in d.get("hooks") or []:
         if not isinstance(h, dict) or not isinstance(h.get("cover"), dict) or not h.get("spoken"):
             continue
+        h["spoken"] = lead_magnet.strip_lesson_label(h["spoken"])
         c = h["cover"]
+        for k in list(c):
+            if isinstance(c[k], str):
+                c[k] = lead_magnet.strip_lesson_label(c[k])
         c["style"] = str(c.get("style", "")).lower().strip()
         if c["style"] == "number" and not c.get("big"):
             c["style"] = "question" if "?" in str(c.get("title", "")) else "warning"
@@ -85,7 +89,8 @@ def check(d: dict, allowed: set | None = None) -> None:
 def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
     recent_txt = "\n".join(f"- [{h['pattern']}] {h['spoken']}" for h in recent[-12:]) or "- none yet"
     prompt = prompts.render(
-        "hook", lesson_title=lesson["title"], kind=lesson["kind"], topic=lesson["topic_title"],
+        "hook", lesson_title=lead_magnet.strip_lesson_label(lesson["title"]), kind=lesson["kind"],
+        topic=lead_magnet.strip_lesson_label(lesson["topic_title"]),
         summary=" | ".join(s["narration"] for s in script["scenes"])[:1400], patterns=", ".join(PATTERNS),
         recent=recent_txt, recent_covers=", ".join(h.get("cover_style", "?") for h in recent[-4:]) or "none")
     notes = memory.recall(f"hook opening first three seconds {lesson['topic_title']} {lesson['title']}",

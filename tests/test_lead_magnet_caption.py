@@ -170,3 +170,52 @@ def test_produce_and_publish_paths_apply_caption_cta():
     assert publisher.index("ensure_caption_cta(dest, item)") < publisher.index(
         '"release", "create"')
     assert "ensure_reel_pdf" in publisher
+
+
+def test_no_lesson_number_label_anywhere_visible():
+    # Headings only: "Lesson 21: X" -> "X", caption line dropped, PDF clean.
+    assert lead_magnet.strip_lesson_label(
+        "Lesson 21: Data Engineering Overview") == "Data Engineering Overview"
+    assert lead_magnet.strip_lesson_label(
+        "Welcome to lesson 21: Data Engineering Overview") == \
+        "Welcome to Data Engineering Overview"
+    lesson = {"title": "Lesson 21: Data Engineering Overview",
+              "topic_title": "Lesson 21: Pipelines",
+              "id": "lesson--21", "angle": "Lesson 21: why pipelines break",
+              "key_points": ["Lesson 21: contracts first"]}
+    offer = lead_magnet.reel_offer(lesson)
+    assert offer["title"] == "Data Engineering Overview Guide"
+    caption = lead_magnet.with_caption_cta(
+        "Hook\n\nLesson 21 of Data Engineering\n\n#data", lesson, offer)
+    assert "Lesson 21" not in caption
+    assert caption.splitlines()[0].endswith(
+        "Data Engineering Overview Guide PDF.")
+    data = lead_magnet.build_reel_pdf(lesson, offer)
+    assert b"Lesson 21" not in data
+    assert b"Data Engineering Overview Guide" in data
+
+
+def test_video_producer_overlay_and_spoken_heading_only():
+    from agents import video_producer
+    lesson = {"id": "lesson--21", "title": "Lesson 21: Data Engineering Overview",
+              "topic_title": "Data Engineering"}
+    hook = {"type": "cover", "narration": "Lesson 21: pipelines break quietly.",
+            "content": {"title": "Lesson 21: Data Engineering Overview"}}
+    script = {"scenes": [{"type": "recap",
+                          "narration": "Lesson 21: contracts first.",
+                          "content": {"headline": "Lesson 21: Contracts"}}]}
+    art = {"design": {}, "scene_files": [], "scene_plan": []}
+    plan = video_producer.assemble(lesson, {"number": 21}, "Data Engineering",
+                                   hook, script, art, "voice")
+    assert plan["title"] == "Data Engineering Overview"
+    assert plan["series_label"] == "Data Engineering"
+    assert plan["scenes"][0]["content"]["kicker"] == "Data Engineering"
+    blob = json.dumps(plan)
+    assert "Lesson 21" not in blob
+
+
+def test_prompts_forbid_lesson_number_labels():
+    for name in ("scriptwriter.md", "hook.md", "art_director.md"):
+        prompt = (ROOT / "prompts" / name).read_text()
+        assert "Never" in prompt and "lesson number" in prompt, name
+    assert "$number" not in (ROOT / "prompts" / "scriptwriter.md").read_text()

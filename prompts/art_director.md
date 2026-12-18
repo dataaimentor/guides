@@ -5,7 +5,8 @@ hierarchy, purposeful motion, every reel distinct from the last.
 $style_bible
 
 # The reel
-Lesson: $lesson_title ($kind), topic: $topic
+Heading: $lesson_title ($kind), topic: $topic
+Never put a lesson number (no "Lesson 21:" style label) in any on-screen text - heading only.
 Format: $format    Recurring device: $device
 Scenes in order: $scene_list
 

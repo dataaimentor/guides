@@ -93,6 +93,42 @@ RESERVED_KEYWORDS = {g[0] for g in GUIDES} | {DEFAULT[0]}
 
 _CTA_RE = re.compile(r"(?i)\bcomment\s+['\"‘’“”]?([A-Z][A-Z0-9]{1,14})\b")
 
+# Headings only, never "Lesson 21:" style labels in anything visible,
+# spoken, captioned or printed. Internal lesson numbering stays internal.
+_LESSON_OF_LINE_RE = re.compile(r"(?im)^[ \t]*lesson\s+#?\d+\s+of\s+.+?[.!]?[ \t]*$\n?")
+_LESSON_LABEL_RE = re.compile(r"(?i)\blesson\s+#?\d+\s*(?:[:\-–—·|,]\s*)?")
+
+
+def strip_lesson_label(text):
+    """Remove 'Lesson 21:' / 'Lesson 21 of X' labels, keeping the heading.
+
+    'Lesson 21: Data Engineering Overview' -> 'Data Engineering Overview'.
+    Non-strings pass through unchanged so callers can apply it recursively.
+    """
+    if not isinstance(text, str):
+        return text
+    out = _LESSON_OF_LINE_RE.sub("", text)
+    out = _LESSON_LABEL_RE.sub("", out)
+    out = re.sub(r"[ \t]{2,}", " ", out)
+    out = re.sub(r" +([,.;:!?])", r"\1", out)
+    out = re.sub(r"\n{3,}", "\n\n", out)
+    stripped = out.strip(" \t-–—·|")
+    leading = re.match(r"[ \t]*", text).group(0)
+    return leading + stripped if leading and stripped else stripped
+
+
+def strip_lesson_labels(value):
+    """strip_lesson_label over every string in a nested dict/list/tuple."""
+    if isinstance(value, str):
+        return strip_lesson_label(value)
+    if isinstance(value, dict):
+        return {k: strip_lesson_labels(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [strip_lesson_labels(v) for v in value]
+    if isinstance(value, tuple):
+        return tuple(strip_lesson_labels(v) for v in value)
+    return value
+
 # Words that say nothing specific about a lesson; stripped before deriving.
 _STOP = {
     "the", "a", "an", "and", "or", "vs", "versus", "with", "without", "for", "to", "of", "in",
@@ -142,7 +178,7 @@ def derive_keyword(lesson: dict, used: set[str] | None = None) -> str | None:
     used = {u.upper() for u in (used or set())} | RESERVED_KEYWORDS
     toks: list[tuple[str, bool]] = []
     for key in ("title", "topic_title", "subtopic_title", "topic"):
-        toks = _tokens(lesson.get(key, ""))
+        toks = _tokens(strip_lesson_label(lesson.get(key, "")))
         if toks:
             break
     if not toks:
@@ -191,11 +227,12 @@ def reel_offer(lesson: dict, registry: dict | None = None) -> dict:
         offer = dict(registry[lid])
         offer.setdefault("lesson_id", lid)
         offer.setdefault("specific", True)
+        offer["title"] = strip_lesson_label(offer.get("title", ""))
         return offer
     used = {str(v.get("keyword", "")).upper() for k, v in registry.items()
             if k != lid and isinstance(v, dict)}
     keyword = derive_keyword(lesson, used)
-    title = str(lesson.get("title") or "").strip()
+    title = strip_lesson_label(str(lesson.get("title") or "").strip())
     if keyword and title:
         return {"keyword": keyword, "title": f"{title} Guide",
                 "pdf": f"reel-{keyword.lower()}.pdf", "pages": REEL_PAGES,
@@ -208,7 +245,7 @@ def reel_offer(lesson: dict, registry: dict | None = None) -> dict:
 def caption_cta(lesson: dict, offer: dict | None = None) -> str:
     offer = offer or reel_offer(lesson)
     return (f"📘 Comment {offer['keyword']} and I'll DM you the free "
-            f"{offer['pages']}-page {offer['title']} PDF.")
+            f"{offer['pages']}-page {strip_lesson_label(offer['title'])} PDF.")
 
 
 def with_caption_cta(caption: str, lesson: dict, offer: dict | None = None) -> str:
@@ -221,13 +258,13 @@ def with_caption_cta(caption: str, lesson: dict, offer: dict | None = None) -> s
     publish time. Idempotent: applying it twice changes nothing.
     """
     offer = offer or reel_offer(lesson)
-    lines = caption.strip().splitlines()
+    lines = strip_lesson_label(caption).strip().splitlines()
     kept, existing = [], None
     for ln in lines:
         m = _CTA_RE.search(ln)
         if m:
             if existing is None and m.group(1).upper() == offer["keyword"].upper():
-                existing = ln.strip()
+                existing = strip_lesson_label(ln.strip())
             continue  # drop every other/stale ask: exactly one CTA survives
         kept.append(ln)
     cta = existing or caption_cta(lesson, offer)
@@ -405,15 +442,15 @@ def reel_pdf_pages(lesson: dict, script: dict | None = None) -> list[tuple[str, 
     key points, scenario/code hint and (when available) the reel script.
     Templates only frame that material - no invented statistics."""
     script = script or {}
-    title = _ascii(lesson.get("title") or "Data Engineering Lesson")
-    topic = _ascii(lesson.get("topic_title") or lesson.get("topic") or "Data Engineering")
-    angle = _ascii(lesson.get("angle") or lesson.get("objective") or
+    title = _ascii(strip_lesson_label(lesson.get("title") or "") or "Data Engineering")
+    topic = _ascii(strip_lesson_label(lesson.get("topic_title") or lesson.get("topic") or "") or "Data Engineering")
+    angle = _ascii(strip_lesson_label(lesson.get("angle") or lesson.get("objective") or "") or
                    f"Why {title} matters in production data systems")
-    key_points = [_ascii(k) for k in (lesson.get("key_points") or []) if _ascii(k)]
-    narration = [_ascii(s.get("narration", "")) for s in script.get("scenes", [])
+    key_points = [_ascii(strip_lesson_label(k)) for k in (lesson.get("key_points") or []) if _ascii(k)]
+    narration = [_ascii(strip_lesson_label(s.get("narration", ""))) for s in script.get("scenes", [])
                  if isinstance(s, dict) and _ascii(s.get("narration", ""))]
-    caption = _ascii(script.get("caption") or lesson.get("caption") or "")
-    scenario = _ascii(lesson.get("scenario") or "")
+    caption = _ascii(strip_lesson_label(script.get("caption") or lesson.get("caption") or ""))
+    scenario = _ascii(strip_lesson_label(lesson.get("scenario") or ""))
     code = [ln.rstrip() for ln in str(lesson.get("code_hint") or "").splitlines()
             if ln.strip() and ln.strip() != "python"]
     if not key_points:
@@ -626,9 +663,9 @@ def reel_pdf_pages(lesson: dict, script: dict | None = None) -> list[tuple[str, 
 
 
 def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
-    subtitle = _ascii(lesson.get("angle") or
-                      f"A practical guide to {lesson.get('title', 'this lesson')}")
-    data = build_pdf(offer["title"], subtitle, reel_pdf_pages(lesson, script),
+    subtitle = _ascii(strip_lesson_label(lesson.get("angle") or "") or
+                      f"A practical guide to {strip_lesson_label(lesson.get('title', '')) or 'this topic'}")
+    data = build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script),
                      offer["keyword"])
     assert pdf_page_count(data) == REEL_PAGES
     return data

@@ -6,8 +6,9 @@ Inkscape (never in the pipeline) and approved through a pull request. Per reel:
   1. pick    a template by design scores from the Engagement Analyst
              (format_scores.json -> by_template), avoiding the last few used;
              untried templates are explored first
-  2. fill    the reel's palette colours and decorative text slots (lesson number,
-             topic keyword), XML-escaped and cut to each slot's max_chars
+  2. fill    the reel's palette colours and decorative text slots (topic
+             keyword; number slot left blank - headings only, no lesson
+             number), XML-escaped and cut to each slot's max_chars
   3. render  SVG -> 1080x1920 PNG with the Inkscape command line
   4. raster  GIMP in batch mode (Script-Fu) composites the FLUX illustration, if
              one was drawn for the cover, into the template's window and adds
@@ -29,7 +30,7 @@ import zlib
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-from . import store
+from . import lead_magnet, store
 
 TEMPLATES = store.ROOT / "assets" / "templates"
 DEFAULTS = {"enabled": True, "avoid_recent": 2, "grain": 10, "timeout_sec": 90}
@@ -122,7 +123,7 @@ def raster_pillow(plate: Path, art: Path | None, window: list[int], out: Path) -
 
 
 def keyword(lesson: dict) -> str:
-    return str(lesson.get("topic_title") or lesson.get("title") or "").upper()
+    return lead_magnet.strip_lesson_label(str(lesson.get("topic_title") or lesson.get("title") or "")).upper()
 
 
 def cover_plate(lesson: dict, number: int, art: dict, work: Path, recent: list[str], run) -> dict | None:
@@ -133,7 +134,7 @@ def cover_plate(lesson: dict, number: int, art: dict, work: Path, recent: list[s
     out_dir = work / "design"
     out_dir.mkdir(parents=True, exist_ok=True)
     svg = out_dir / f"{t['id']}.svg"
-    svg.write_text(fill(t, art["design"]["palette"], {"number": f"{number:02d}", "keyword": keyword(lesson)}),
+    svg.write_text(fill(t, art["design"]["palette"], {"number": "", "keyword": keyword(lesson)}),
                    encoding="utf-8")
     plate = out_dir / f"{t['id']}.png"
     try:
@@ -170,6 +171,6 @@ if __name__ == "__main__":  # quick manual preview: python -m agents.design_agen
     for t in catalogue():
         p = Path("out/design-preview") / f"{t['id']}.svg"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(fill(t, pal, {"number": "07", "keyword": "BATCH VS STREAMING"}), encoding="utf-8")
+        p.write_text(fill(t, pal, {"number": "", "keyword": "BATCH VS STREAMING"}), encoding="utf-8")
         print(p, render_svg(p, p.with_suffix(".png")))
     print(json.dumps([t["id"] for t in catalogue()]))
