@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 237,
-  "failures": 158,
+  "runs": 240,
+  "failures": 161,
   "recent": [
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "failed",
+      "started": "2026-12-18T10:09:02Z",
+      "finished": "2026-12-18T10:36:41Z",
+      "seconds": 1658.89,
+      "run_id": "50269856989",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].headline: 60 chars, max 56 | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (485ef000-9c72-452e-8a3b-c8c8bfcf9dc9)\",\"code\":4006}],\"success\":false,\"",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "1a1d067146b3",
+          "7db01f6be362",
+          "5a179eba35be",
+          "b83020efb029",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "failed",
+      "started": "2026-12-18T09:51:42Z",
+      "finished": "2026-12-18T10:07:47Z",
+      "seconds": 964.93,
+      "run_id": "50269856989",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: item over 36 chars or empty: 'from airflow.decorators import' | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0aceb0f0-3a97-4d51-b395-0f6c9d088712)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | openai/gpt-oss-20b: scenes[1].old: 2",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "40a3be0851b0",
+          "1e02f9d30002",
+          "4ae0cd61789d",
+          "d954c94951c9",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "failed",
+      "started": "2026-12-18T09:51:28Z",
+      "finished": "2026-12-18T10:09:36Z",
+      "seconds": 1088.39,
+      "run_id": "50269856989",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[4].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | minimaxai/minimax-m3.1-flash: scenes[5].new: 17 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].old: 18 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2] shows numbers that are not in the lesson plan (099); do not invent statistics - use a non-numeric scene or a qualitative contrast",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "79870016a8d8",
+          "3c5ab17d7f5d",
+          "f9d0c79524bb",
+          "25dca632f330",
+          "dc3a5c3f3887"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 10
+    },
     {
       "subject": "Airflow DAG Design Patterns",
       "status": "ok",
@@ -227,135 +293,32 @@
       },
       "models": [],
       "model_failures": 22
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-17T14:42:28Z",
-      "finished": "2026-12-17T14:43:42Z",
-      "seconds": 73.74,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "editor: 1 fixes applied: 1. Recap screen text 'ELT keeps raw data in the warehouse' exceeds 6 words.",
-        "[replace / swap badge] 5 scenes, 112 words: replace > replace > replace > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "92df82890cba",
-          "ce27969f35d3",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 2,
-        "critique": {
-          "critique": "on",
-          "critique_points": 1
-        },
-        "format": {
-          "format": "replace",
-          "device": "swap badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-17T14:42:20Z",
-      "finished": "2026-12-17T14:59:16Z",
-      "seconds": 1016.23,
-      "run_id": "50078294971",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].lines: item over 36 chars or empty: 'import confluent_kafka.schema_' | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting ',' delimiter: line 1 column 595 (char 594)); it began '{\"format\":\"Build it\",\"device\":\"badge\",\"scenes\":[{\"type\":\"flow\",\"narration\":\"The consumer follows a simple loop: configur' | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b: LLMError: empty completion | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 13
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T21:28:17Z",
-      "finished": "2026-12-16T21:28:31Z",
-      "seconds": 13.75,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "[Incident file / Numbered badge] 6 scenes, 99 words: scenario > replace > code > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d8303738e289",
-          "0f8c13c56a2c",
-          "ab18677d14d3",
-          "abac9b44cf45",
-          "be2b85fadf12"
-        ],
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "Numbered badge"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Airflow DAG Design Patterns",
-    "status": "ok",
-    "started": "2026-12-18T07:07:50Z",
-    "finished": "2026-12-18T07:08:31Z",
-    "seconds": 41.05,
-    "run_id": "50242553722",
-    "error": null,
-    "log": [
-      "editor: 5 fixes applied: 1. Add a hook line in scene 1, e.g. \"Tired of spaghetti DAGs?\" before the narration to immediately explain why modular TaskGroups matter. 2. In scene 6, replace the claim \"No built‑in retries\" with \"S",
-      "[replace / swap list] 7 scenes, 124 words: replace > flow > code > replace > flow > compare > recap"
-    ],
+    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+    "status": "failed",
+    "started": "2026-12-18T10:09:02Z",
+    "finished": "2026-12-18T10:36:41Z",
+    "seconds": 1658.89,
+    "run_id": "50269856989",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].headline: 60 chars, max 56 | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (485ef000-9c72-452e-8a3b-c8c8bfcf9dc9)\",\"code\":4006}],\"success\":false,\"",
+    "log": [],
     "decisions": {
       "recalled": [
-        "d136e927b735",
-        "4a1ae903ddfc",
-        "589da1566286",
-        "c1498c38954a",
+        "1a1d067146b3",
+        "7db01f6be362",
+        "5a179eba35be",
+        "b83020efb029",
         "abac9b44cf45"
       ],
-      "research_facts": 2,
-      "critique": {
-        "critique": "on",
-        "critique_points": 5
-      },
-      "format": {
-        "format": "replace",
-        "device": "swap list"
-      }
+      "research_facts": 4
     },
-    "models": [
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b"
-    ],
-    "model_failures": 0
+    "models": [],
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T10:37:01Z"
 }

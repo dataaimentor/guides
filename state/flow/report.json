@@ -1,51 +1,47 @@
 {
-  "run_id": "50242553722",
-  "checked": "2026-12-18T07:17:51Z",
+  "run_id": "50269856989",
+  "checked": "2026-12-18T10:37:01Z",
   "stats": {
     "claimed": 3,
-    "approved": 2,
-    "tokens": 131636,
-    "tokens_per_approved": 65818,
+    "approved": 0,
+    "tokens": 125048,
+    "tokens_per_approved": null,
     "agents": {
       "scriptwriter": 3,
-      "hook_specialist": 2,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 2,
       "supervisor": 2,
       "topic_scout": 1,
       "research_agent": 3,
       "copyright_guard": 3
     },
-    "failed_runs": 1,
-    "qa_reels": 2,
-    "model_calls": 45,
-    "model_failures": 31
+    "failed_runs": 3,
+    "qa_reels": 0,
+    "model_calls": 37,
+    "model_failures": 34
   },
   "problems": [
     {
       "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 1x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
+      "title": "scriptwriter failed 3x",
+      "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N-flash: s",
       "severity": "high"
     },
     {
-      "key": "junk:no_illustrations",
-      "title": "No illustrations were drawn",
-      "detail": "0 of 11 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
+      "key": "none:approved",
+      "title": "Run approved no reel",
+      "detail": "0 of 3 lessons approved",
       "severity": "high"
     },
     {
-      "key": "provider:google",
-      "title": "Model provider google fails most calls",
-      "detail": "4 of 5 calls failed",
+      "key": "provider:groq",
+      "title": "Model provider groq fails most calls",
+      "detail": "14 of 17 calls failed",
       "severity": "medium",
       "retired": []
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "12 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "18 of 18 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"

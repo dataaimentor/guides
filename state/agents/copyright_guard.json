@@ -1,8 +1,84 @@
 {
   "agent": "copyright_guard",
-  "runs": 29,
+  "runs": 32,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T09:50:09Z",
+      "finished": "2026-12-18T09:50:09Z",
+      "seconds": 0.01,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T09:50:01Z",
+      "finished": "2026-12-18T09:50:01Z",
+      "seconds": 0.01,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-18T09:49:56Z",
+      "finished": "2026-12-18T09:49:56Z",
+      "seconds": 0.01,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Airflow DAG Design Patterns",
       "status": "ok",
@@ -227,102 +303,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T14:43:38Z",
-      "finished": "2026-12-16T14:43:38Z",
-      "seconds": 0.01,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T14:43:32Z",
-      "finished": "2026-12-16T14:43:32Z",
-      "seconds": 0.01,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:30:49Z",
-      "finished": "2026-12-15T15:30:49Z",
-      "seconds": 0.01,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Airflow DAG Design Patterns",
+    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
     "status": "ok",
-    "started": "2026-12-18T06:46:16Z",
-    "finished": "2026-12-18T06:46:16Z",
-    "seconds": 0.0,
-    "run_id": "50242553722",
+    "started": "2026-12-18T09:50:09Z",
+    "finished": "2026-12-18T09:50:09Z",
+    "seconds": 0.01,
+    "run_id": "50269856989",
     "error": null,
     "log": [
-      "approved 2 of 2 facts from 2 sources"
+      "approved 4 of 4 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 2,
-        "of": 2,
+        "facts": 4,
+        "of": 4,
         "sources": [
-          "Wikipedia (open)",
+          "arXiv (open)",
           "arXiv (open)"
         ]
       }
@@ -333,5 +332,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T10:37:01Z"
 }

@@ -1,8 +1,9 @@
 {
-  "checked": "2026-12-18T09:49:40Z",
+  "checked": "2026-12-18T10:37:01Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
+    "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
@@ -23,7 +24,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-18T07:17:50Z"
+      "at": "2026-12-18T09:49:52Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -31,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-18T06:46:09Z"
+      "at": "2026-12-18T09:49:52Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -39,15 +40,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-18T06:46:16Z"
+      "at": "2026-12-18T09:50:09Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-18T06:46:16Z"
+      "at": "2026-12-18T09:50:09Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-18T07:08:31Z"
+      "status": "failed",
+      "at": "2026-12-18T10:36:41Z"
     },
     "hook_specialist": {
       "status": "ok",

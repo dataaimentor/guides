@@ -1,8 +1,92 @@
 {
   "agent": "research_agent",
-  "runs": 38,
+  "runs": 41,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T09:50:01Z",
+      "finished": "2026-12-18T09:50:09Z",
+      "seconds": 8.6,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 11,
+          "approved": 6
+        },
+        "facts": [
+          "KGpipe framework enables definition and execution of integration pipelines that combine existing tools or LLMs for knowledge graph construction.",
+          "KGpipe benchmark integrates heterogeneous data formats (RDF, JSON, text) into a seed knowledge graph to evaluate pipeline performance.",
+          "LSST Science Pipelines software orchestrates nightly prompt processing and alert production for the Vera C. Rubin Observatory's ten-year survey.",
+          "LSST pipelines generate science-ready data releases by integrating multiple components into a cohesive processing workflow."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "status": "ok",
+      "started": "2026-12-18T09:49:56Z",
+      "finished": "2026-12-18T09:50:01Z",
+      "seconds": 4.24,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Data lineage tracks data origins, transformations, and movements, helping pinpoint errors in analytics workflows.",
+          "Dynamic program analysis examines software behavior during execution, unlike static analysis which inspects code without running it.",
+          "Customer lifecycle management measures metrics over time to assess performance across acquisition, retention, upselling, and win‑back phases.",
+          "AI marketing employs machine learning, NLP, and computer vision to automate reasoning for marketing objectives."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-18T09:49:52Z",
+      "finished": "2026-12-18T09:49:56Z",
+      "seconds": 3.89,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "LEO attributes GPU stalls to source instructions, explaining root causes of inefficiencies across 21 workloads on three GPU platforms.",
+          "Partial Trajectory Regression handles variable-length processing routes for wafer defect root cause analysis.",
+          "Data management involves handling data as a valuable resource for organizational decision making.",
+          "Byzantine adversaries can corrupt distributed optimization, affecting gradient descent algorithms in data-parallel settings."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Airflow DAG Design Patterns",
       "status": "ok",
@@ -244,99 +328,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-17T14:40:23Z",
-      "finished": "2026-12-17T14:40:26Z",
-      "seconds": 3.5,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "ETL involves extracting data, transforming it, then loading into a target container, often automated by software.",
-          "Data engineering applies software engineering to build systems that collect, store, and prepare data for analysis and machine learning."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "ok",
-      "started": "2026-12-17T14:40:18Z",
-      "finished": "2026-12-17T14:40:23Z",
-      "seconds": 4.47,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T21:17:06Z",
-      "finished": "2026-12-16T21:17:07Z",
-      "seconds": 0.81,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Airflow DAG Design Patterns",
+    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
     "status": "ok",
-    "started": "2026-12-18T06:46:15Z",
-    "finished": "2026-12-18T06:46:16Z",
-    "seconds": 1.11,
-    "run_id": "50242553722",
+    "started": "2026-12-18T09:50:01Z",
+    "finished": "2026-12-18T09:50:09Z",
+    "seconds": 8.6,
+    "run_id": "50269856989",
     "error": null,
     "log": [
-      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 7,
+        "found": 11,
         "approved": 6
       },
       "facts": [
-        "Data engineering treats building data systems as a software engineering discipline, enabling data collection for analysis and machine learning.",
-        "Recent research frames DAG structure learning as a constrained continuous optimization problem, solved through iterative subproblem optimization."
+        "KGpipe framework enables definition and execution of integration pipelines that combine existing tools or LLMs for knowledge graph construction.",
+        "KGpipe benchmark integrates heterogeneous data formats (RDF, JSON, text) into a seed knowledge graph to evaluate pipeline performance.",
+        "LSST Science Pipelines software orchestrates nightly prompt processing and alert production for the Vera C. Rubin Observatory's ten-year survey.",
+        "LSST pipelines generate science-ready data releases by integrating multiple components into a cohesive processing workflow."
       ]
     },
     "models": [
@@ -347,5 +361,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T10:37:01Z"
 }

@@ -1,8 +1,98 @@
 {
   "agent": "supervisor",
-  "runs": 176,
+  "runs": 179,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-18T10:37:01Z",
+      "finished": "2026-12-18T10:37:01Z",
+      "seconds": 0.0,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "0 reels approved into the buffer, 3 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [],
+        "rejected_or_failed": [
+          "data-engineering--m01-t02-data-lifecycle--09",
+          "data-engineering--m01-t02-data-lifecycle--11",
+          "data-engineering--m01-t02-data-lifecycle--12"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 6,
+          "audience_insight": 14,
+          "fact": 113,
+          "taught": 21,
+          "style_rule": 0,
+          "hook_result": 16
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-18T09:49:52Z",
+      "finished": "2026-12-18T09:49:52Z",
+      "seconds": 0.01,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "Exactly‑Once Across Multi‑Step Pipelines"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-18T09:49:52Z",
+      "finished": "2026-12-18T09:49:52Z",
+      "seconds": 0.0,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 254028,
+          "left_today": 245972,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -271,125 +361,33 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-17T15:57:27Z",
-      "finished": "2026-12-17T15:57:27Z",
-      "seconds": 0.0,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "1 reels approved into the buffer, 2 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [
-          "ETL vs ELT Paradigm Shift"
-        ],
-        "rejected_or_failed": [
-          "data-engineering--m01-t02-data-lifecycle--02",
-          "data-engineering--m01-t02-data-lifecycle--08"
-        ],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 6,
-          "audience_insight": 10,
-          "fact": 79,
-          "taught": 18,
-          "style_rule": 0,
-          "hook_result": 4
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-17T14:40:18Z",
-      "finished": "2026-12-17T14:40:18Z",
-      "seconds": 0.19,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "claimed 3 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Kafka Consumer in Python (Avro)",
-          "ETL vs ELT Paradigm Shift",
-          "Spark Structured Streaming Window Aggregation"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-17T14:40:18Z",
-      "finished": "2026-12-17T14:40:18Z",
-      "seconds": 0.0,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "buffer 1 ready, target 4 - making 3"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 0,
-          "left_today": 500000,
-          "per_lesson": 60000,
-          "reels_that_fit": 3
-        },
-        "buffer": {
-          "ready": 1,
-          "target": 4,
-          "to_make": 3
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-18T07:17:50Z",
-    "finished": "2026-12-18T07:17:50Z",
+    "started": "2026-12-18T10:37:01Z",
+    "finished": "2026-12-18T10:37:01Z",
     "seconds": 0.0,
-    "run_id": "50242553722",
+    "run_id": "50269856989",
     "error": null,
     "log": [
-      "2 reels approved into the buffer, 1 sent back to the backlog"
+      "0 reels approved into the buffer, 3 sent back to the backlog"
     ],
     "decisions": {
-      "approved": [
-        "Spark Structured Streaming Window Aggregation",
-        "Airflow DAG Design Patterns"
-      ],
+      "approved": [],
       "rejected_or_failed": [
-        "data-engineering--m01-t02-data-lifecycle--09"
+        "data-engineering--m01-t02-data-lifecycle--09",
+        "data-engineering--m01-t02-data-lifecycle--11",
+        "data-engineering--m01-t02-data-lifecycle--12"
       ],
       "memory": {
         "new": 0,
         "expired": 0,
         "qa_lesson": 6,
         "audience_insight": 14,
-        "fact": 101,
-        "taught": 19,
+        "fact": 113,
+        "taught": 21,
         "style_rule": 0,
         "hook_result": 16
       }
@@ -400,5 +398,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-18T07:17:59Z"
+  "updated": "2026-12-18T10:37:08Z"
 }

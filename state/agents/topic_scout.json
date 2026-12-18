@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 56,
+  "runs": 57,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-18T09:49:52Z",
+      "finished": "2026-12-18T09:49:52Z",
+      "seconds": 0.02,
+      "run_id": "50269856989",
+      "error": null,
+      "log": [
+        "Data Engineering: 51 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 51,
+        "next_lessons": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "Exactly‑Once Across Multi‑Step Pipelines",
+          "Data Contracts & Testing Frameworks",
+          "Great Expectations Suite for JSON Logs"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-12T21:43:33Z",
-      "finished": "2026-12-12T21:43:33Z",
-      "seconds": 0.02,
-      "run_id": "49029973272",
-      "error": null,
-      "log": [
-        "Data Engineering: 64 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 64,
-        "next_lessons": [
-          "Orchestration & Scheduling",
-          "Handling Schema Evolution",
-          "Performance Tuning a Data Warehouse Query",
-          "Data Contracts with Product Teams",
-          "Implementing Data Quality Tests"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-18T06:46:09Z",
-    "finished": "2026-12-18T06:46:09Z",
-    "seconds": 0.03,
-    "run_id": "50242553722",
+    "started": "2026-12-18T09:49:52Z",
+    "finished": "2026-12-18T09:49:52Z",
+    "seconds": 0.02,
+    "run_id": "50269856989",
     "error": null,
     "log": [
-      "Data Engineering: 53 lessons waiting (target 14)"
+      "Data Engineering: 51 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 53,
+      "backlog": 51,
       "next_lessons": [
-        "Spark Structured Streaming Window Aggregation",
         "Job Stalls Due to Skewed Join – Root Cause & Fix",
-        "Airflow DAG Design Patterns",
         "Dynamic Task Mapping for Per‑Customer Pipelines",
-        "Exactly‑Once Across Multi‑Step Pipelines"
+        "Exactly‑Once Across Multi‑Step Pipelines",
+        "Data Contracts & Testing Frameworks",
+        "Great Expectations Suite for JSON Logs"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-18T07:17:50Z"
+  "updated": "2026-12-18T10:37:01Z"
 }
