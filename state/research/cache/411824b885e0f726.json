@@ -1,0 +1,42 @@
+{
+  "query": "Dynamic Task Mapping for Per Customer Pipelines",
+  "fetched": "2026-12-18T09:49:58Z",
+  "results": [
+    {
+      "title": "Artificial intelligence in marketing",
+      "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_marketing",
+      "publisher": "Wikipedia",
+      "date": "2026-12-04",
+      "licence": "CC BY-SA 4.0",
+      "text": "Artificial intelligence marketing is a form of marketing that uses artificial intelligence concepts and models such as machine learning, natural language processing, and computer vision to achieve marketing goals. The main difference between AI marketing and traditional forms of marketing resides in the reasoning, which is performed through a computer algorithm rather than a human.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data lineage",
+      "url": "https://en.wikipedia.org/wiki/Data_lineage",
+      "publisher": "Wikipedia",
+      "date": "2026-11-23",
+      "licence": "CC BY-SA 4.0",
+      "text": "Data lineage refers to the process of tracking how data is generated, transformed, transmitted and used across systems over time. It documents data's origins, transformations and movements, providing detailed visibility into its life cycle. This process simplifies the identification of errors in data analytics workflows, by enabling users to trace issues back to their root causes.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Improved Multiscale Structural Mapping with Supervertex Vision Transformer for the Detection of Alzheimer's Disease Neurodegeneration",
+      "url": "http://arxiv.org/abs/2604.14837v1",
+      "publisher": "arXiv",
+      "date": "2026-04-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Alzheimer's disease (AD) confirmation often relies on positron emission tomography (PET) or cerebrospinal fluid (CSF) analysis, which are costly and invasive. Consequently, structural MRI biomarkers such as cortical thickness (CT) are widely used for non-invasive AD screening. Multiscale structural mapping (MSSM) was recently proposed to integrate gray-white matter contrasts (GWCs) with CT from a single T1-weighted MRI (T1w) scan. Building on this framework, we propose MSSM+, together with surface supervertex mapping (SSVM) and a Supervertex Vision Transformer (SV-ViT). 3D T1w images from individuals with AD and cognitively normal (CN) controls were analyzed. MSSM+ extends MSSM by incorporat",
+      "source": "arxiv"
+    },
+    {
+      "title": "Systematic Mapping Protocol: Variability Management in Dynamic Software Product Lines for Self-Adaptive Systems",
+      "url": "http://arxiv.org/abs/2205.08487v2",
+      "publisher": "arXiv",
+      "date": "2022-05-17",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Context: The Importance of Dynamic Variability Management in Dynamic Software Product Lines. Objective: Define a protocol for conducting a systematic mapping study to summarize and synthesize evidence on dynamic variability management for Dynamic Software Product Lines in self-adaptive systems. Method: Application the protocol to conduct a systematic mapping study according the guidelines of K. Petersen. Results: A validated protocol to conduct a systematic mapping study. Conclusions: First findings show that it is necessary to visualize new ways to manage variability in dynamic software product lines.",
+      "source": "arxiv"
+    }
+  ]
+}

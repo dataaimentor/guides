@@ -1,0 +1,51 @@
+{
+  "query": "Exactly Once Across Multi Step Pipelines",
+  "fetched": "2026-12-18T09:50:02Z",
+  "results": [
+    {
+      "title": "Computation of cyclic redundancy checks",
+      "url": "https://en.wikipedia.org/wiki/Computation_of_cyclic_redundancy_checks",
+      "publisher": "Wikipedia",
+      "date": "2026-10-23",
+      "licence": "CC BY-SA 4.0",
+      "text": "Computation of a cyclic redundancy check is derived from the mathematics of polynomial division, modulo two. In practice, it resembles long division of the binary message string, with a fixed number of zeroes appended, by the \"generator polynomial\" string except that exclusive or operations replace subtractions. Division of this type is efficiently realised in hardware by a modified shift register, and in software by a series of equivalent algorithms, starting with simple code close to the mathematics and becoming faster through byte-wise parallelism and space–time tradeoffs.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Single instruction, multiple data",
+      "url": "https://en.wikipedia.org/wiki/Single_instruction%2C_multiple_data",
+      "publisher": "Wikipedia",
+      "date": "2026-11-27",
+      "licence": "CC BY-SA 4.0",
+      "text": "Single instruction, multiple data (SIMD) is a type of parallel computing (processing) in Flynn's taxonomy. SIMD describes computers with multiple processing elements that perform the same operation on multiple data points simultaneously. SIMD can be internal and it can be directly accessible through an instruction set architecture (ISA), but it should not be confused with an ISA.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "KGpipe: Generation and Evaluation of Pipelines for Data Integration into Knowledge Graphs",
+      "url": "http://arxiv.org/abs/2511.18364v1",
+      "publisher": "arXiv",
+      "date": "2025-11-23",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Building high-quality knowledge graphs (KGs) from diverse sources requires combining methods for information extraction, data transformation, ontology mapping, entity matching, and data fusion. Numerous methods and tools exist for each of these tasks, but support for combining them into reproducible and effective end-to-end pipelines is still lacking. We present a new framework, KGpipe for defining and executing integration pipelines that can combine existing tools or LLM (Large Language Model) functionality. To evaluate different pipelines and the resulting KGs, we propose a benchmark to integrate heterogeneous data of different formats (RDF, JSON, text) into a seed KG. We demonstrate the f",
+      "source": "arxiv"
+    },
+    {
+      "title": "The LSST Science Pipelines Software: Optical Survey Pipeline Reduction and Analysis Environment",
+      "url": "http://arxiv.org/abs/2610.22613v1",
+      "publisher": "arXiv",
+      "date": "2026-10-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The NSF-DOE Vera C. Rubin Observatory is executing the Legacy Survey of Space and Time (LSST) as its prime mission, producing a series of data releases over the ten-year survey. The LSST Science Pipelines Software will be used to create these data releases and to perform the nightly prompt processing and alert production. This paper provides an overview of the LSST Science Pipelines Software, describing the components and their integration into pipelines that generate science-ready data products. We do not provide detailed descriptions of individual algorithms, but instead aim to show how the pipeline software is constructed and the breadth of the system. Similarly, we do not provide details",
+      "source": "arxiv"
+    },
+    {
+      "title": "Launch HN: Spine Swarm (YC S23) – AI agents that collaborate on a visual canvas",
+      "url": "https://www.getspine.ai/",
+      "publisher": "getspine.ai",
+      "date": "2026-03-13",
+      "licence": "unknown",
+      "text": "Launch HN: Spine Swarm (YC S23) – AI agents that collaborate on a visual canvas",
+      "source": "hackernews"
+    }
+  ]
+}
