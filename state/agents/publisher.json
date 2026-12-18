@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 40,
+  "runs": 41,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-18T14:37:53Z",
+      "finished": "2026-12-18T14:37:59Z",
+      "seconds": 5.39,
+      "run_id": "50317327520",
+      "error": null,
+      "log": [
+        "released reel-2026-12-18-spark-structured-streaming-window-aggreg - Zapier posts it to Instagram; saved archive/reel-2026-12-18-spark-structured-streaming-window-aggreg.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
+          "title": "Spark Structured Streaming Window Aggregation",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 21"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-13T14:57:50Z",
-      "finished": "2026-12-13T14:57:56Z",
-      "seconds": 6.66,
-      "run_id": "49124621724",
-      "error": null,
-      "log": [
-        "released reel-2026-12-13-partitioning-indexing-strategies - Zapier posts it to Instagram; saved archive/reel-2026-12-13-partitioning-indexing-strategies.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-13-partitioning-indexing-strategies",
-          "title": "Partitioning & Indexing Strategies",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 8"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-13-partitioning-indexing-strategies",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-18T09:49:03Z",
-    "finished": "2026-12-18T09:49:08Z",
+    "started": "2026-12-18T14:37:53Z",
+    "finished": "2026-12-18T14:37:59Z",
     "seconds": 5.39,
-    "run_id": "50269760384",
+    "run_id": "50317327520",
     "error": null,
     "log": [
-      "released reel-2026-12-18-airflow-dag-design-patterns - Zapier posts it to Instagram; saved archive/reel-2026-12-18-airflow-dag-design-patterns.mp4"
+      "released reel-2026-12-18-spark-structured-streaming-window-aggreg - Zapier posts it to Instagram; saved archive/reel-2026-12-18-spark-structured-streaming-window-aggreg.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-18-airflow-dag-design-patterns",
-        "title": "Airflow DAG Design Patterns",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 23"
+        "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
+        "title": "Spark Structured Streaming Window Aggregation",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 21"
       },
       "release_asset": {
-        "tag": "reel-2026-12-18-airflow-dag-design-patterns",
+        "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-18T09:49:08Z"
+  "updated": "2026-12-18T14:37:59Z"
 }
