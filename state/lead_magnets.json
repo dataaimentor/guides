@@ -22,5 +22,11 @@
     "title": "Data Contracts & Testing Frameworks Guide",
     "pdf": "reel-contracts.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t02-data-lifecycle--11": {
+    "keyword": "DYNAMICTASK",
+    "title": "Dynamic Task Mapping for Per‑Customer Pipelines Guide",
+    "pdf": "reel-dynamictask.pdf",
+    "pages": 30
   }
 }

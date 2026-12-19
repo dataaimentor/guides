@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 41,
+  "runs": 42,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-19T09:27:48Z",
+      "finished": "2026-12-19T09:27:53Z",
+      "seconds": 4.86,
+      "run_id": "50470756743",
+      "error": null,
+      "log": [
+        "released reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi - Zapier posts it to Instagram; saved archive/reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
+          "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "series": "Comprehensive Data Engineering Mastery · Lesson 24"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-14T10:46:13Z",
-      "finished": "2026-12-14T10:46:18Z",
-      "seconds": 4.8,
-      "run_id": "49268387798",
-      "error": null,
-      "log": [
-        "released reel-2026-12-14-handling-schema-evolution - Zapier posts it to Instagram; saved archive/reel-2026-12-14-handling-schema-evolution.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-14-handling-schema-evolution",
-          "title": "Handling Schema Evolution",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 9"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-14-handling-schema-evolution",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-18T14:37:53Z",
-    "finished": "2026-12-18T14:37:59Z",
-    "seconds": 5.39,
-    "run_id": "50317327520",
+    "started": "2026-12-19T09:27:48Z",
+    "finished": "2026-12-19T09:27:53Z",
+    "seconds": 4.86,
+    "run_id": "50470756743",
     "error": null,
     "log": [
-      "released reel-2026-12-18-spark-structured-streaming-window-aggreg - Zapier posts it to Instagram; saved archive/reel-2026-12-18-spark-structured-streaming-window-aggreg.mp4"
+      "released reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi - Zapier posts it to Instagram; saved archive/reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
-        "title": "Spark Structured Streaming Window Aggregation",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 21"
+        "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
+        "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+        "series": "Comprehensive Data Engineering Mastery · Lesson 24"
       },
       "release_asset": {
-        "tag": "reel-2026-12-18-spark-structured-streaming-window-aggreg",
+        "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-18T14:37:59Z"
+  "updated": "2026-12-19T09:27:53Z"
 }

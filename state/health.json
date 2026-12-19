@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-19T07:15:35Z",
+  "checked": "2026-12-19T09:27:53Z",
   "level": "amber",
   "problems": [
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 2.0,
+  "ready": 3,
+  "runway_days": 1.5,
   "backlog": 47,
   "course_progress": {
-    "posted": 22,
+    "posted": 23,
     "planned_lessons": 74
   },
   "next_up": [
-    "Dynamic Task Mapping for Per‑Customer Pipelines",
     "Job Stalls Due to Skewed Join – Root Cause & Fix",
     "Exactly‑Once Across Multi‑Step Pipelines",
     "Data Contracts & Testing Frameworks"
@@ -77,7 +76,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-18T14:37:59Z"
+      "at": "2026-12-19T09:27:53Z"
     }
   }
 }
