@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 42,
+  "runs": 43,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-19T14:23:11Z",
+      "finished": "2026-12-19T14:23:17Z",
+      "seconds": 5.43,
+      "run_id": "50498420548",
+      "error": null,
+      "log": [
+        "released reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause - Zapier posts it to Instagram; saved archive/reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
+          "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-14T15:46:38Z",
-      "finished": "2026-12-14T15:46:47Z",
-      "seconds": 8.61,
-      "run_id": "49325992595",
-      "error": null,
-      "log": [
-        "released reel-2026-12-14-orchestration-scheduling - Zapier posts it to Instagram; saved archive/reel-2026-12-14-orchestration-scheduling.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-14-orchestration-scheduling",
-          "title": "Orchestration & Scheduling",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 6"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-14-orchestration-scheduling",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-19T09:27:48Z",
-    "finished": "2026-12-19T09:27:53Z",
-    "seconds": 4.86,
-    "run_id": "50470756743",
+    "started": "2026-12-19T14:23:11Z",
+    "finished": "2026-12-19T14:23:17Z",
+    "seconds": 5.43,
+    "run_id": "50498420548",
     "error": null,
     "log": [
-      "released reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi - Zapier posts it to Instagram; saved archive/reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi.mp4"
+      "released reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause - Zapier posts it to Instagram; saved archive/reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
-        "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
-        "series": "Comprehensive Data Engineering Mastery · Lesson 24"
+        "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
+        "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+        "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-19-dynamic-task-mapping-for-per-customer-pi",
+        "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-19T09:27:53Z"
+  "updated": "2026-12-19T14:23:17Z"
 }
