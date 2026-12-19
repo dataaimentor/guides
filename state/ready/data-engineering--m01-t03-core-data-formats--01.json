@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--01",
+  "title": "Why data format choice matters",
+  "domain": "data-engineering",
+  "run_id": "50539334548",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--01",
+  "sha256": "c9c30d57b0bcdddcd0966eaddd80335b21b2f869bbac871265c9c52cb15d4a46",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets.",
+    "pattern": "myth",
+    "score": 8.0,
+    "why": "Debunks a specific myth with factual contrast",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "myth",
+      "cover_arm": "negative",
+      "theta": 0.1611
+    },
+    "cover_style": "negative",
+    "cover_title": "Myth: CSV is fastest"
+  },
+  "caption_preview": "📘 Comment FORMATCHOICE and I'll DM you the free 30-page Why data format choice matters Guide PDF.\n\nMyth: CSV is fastest\n\nPicking a data format based on convenie",
+  "created": "2026-12-19T21:37:54Z",
+  "meta": {
+    "format": "Swap list",
+    "device": "replace scenes with badges #01-#03",
+    "sources": 1,
+    "template": "window",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "FORMATCHOICE",
+    "title": "Why data format choice matters Guide",
+    "pdf": "reel-formatchoice.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--01",
+    "specific": true
+  }
+}

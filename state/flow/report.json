@@ -1,41 +1,43 @@
 {
-  "run_id": "50454388386",
-  "checked": "2026-12-19T07:10:19Z",
+  "run_id": "50539334548",
+  "checked": "2026-12-19T21:52:28Z",
   "stats": {
-    "claimed": 3,
-    "approved": 3,
-    "tokens": 124591,
-    "tokens_per_approved": 41530,
+    "claimed": 2,
+    "approved": 1,
+    "tokens": 112532,
+    "tokens_per_approved": 112532,
     "agents": {
-      "scriptwriter": 3,
-      "hook_specialist": 3,
-      "art_director": 3,
-      "video_producer": 3,
-      "video_qa": 3,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 3
+      "research_agent": 2,
+      "copyright_guard": 2,
+      "scriptwriter": 2,
+      "hook_specialist": 2,
+      "art_director": 1,
+      "video_producer": 1,
+      "video_qa": 1
     },
-    "failed_runs": 0,
-    "qa_reels": 3,
-    "model_calls": 43,
-    "model_failures": 28
+    "failed_runs": 1,
+    "qa_reels": 1,
+    "model_calls": 46,
+    "model_failures": 38
   },
   "problems": [
     {
-      "key": "qa_skipped:vision_review",
-      "title": "QA check vision_review was skipped",
-      "detail": "skipped on 1 of 3 reels: the reel was approved without it",
+      "key": "failed:hook_specialist",
+      "title": "hook_specialist failed 1x",
+      "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-lifecycle--N used N of its N model tokens; stopping it fo",
       "severity": "high"
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "9 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
       "severity": "medium",
       "retired": [
-        "deepseek-ai/deepseek-v4.1-flash"
+        "deepseek-ai/deepseek-v4.1-flash",
+        "google/gemma-4-31b-it",
+        "openai/gpt-oss-20b"
       ]
     }
   ]

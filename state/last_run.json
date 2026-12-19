@@ -1,12 +1,12 @@
 {
   "workflow": "produce",
-  "run_id": "50454388386",
-  "finished": "2026-12-19T07:10:19Z",
+  "run_id": "50539334548",
+  "finished": "2026-12-19T21:52:28Z",
   "approved": [
-    "Job Stalls Due to Skewed Join – Root Cause & Fix",
-    "Exactly‑Once Across Multi‑Step Pipelines",
-    "Data Contracts & Testing Frameworks"
+    "Why data format choice matters"
   ],
-  "failed": [],
-  "events": 24
+  "failed": [
+    "data-engineering--m01-t02-data-lifecycle--14"
+  ],
+  "events": 14
 }

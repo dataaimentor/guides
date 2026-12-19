@@ -1,8 +1,74 @@
 {
   "agent": "hook_specialist",
-  "runs": 63,
-  "failures": 3,
+  "runs": 65,
+  "failures": 4,
   "recent": [
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "failed",
+      "started": "2026-12-19T21:52:04Z",
+      "finished": "2026-12-19T21:52:06Z",
+      "seconds": 1.94,
+      "run_id": "50539334548",
+      "error": "BudgetExceeded: lesson data-engineering--m01-t02-data-lifecycle--14 used 66930 of its 60000 model tokens; stopping it for this run",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "4778c9fa25c7",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "499c88255512",
+          "88272056d648"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:33:21Z",
+      "finished": "2026-12-19T21:33:27Z",
+      "seconds": 6.05,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "picked [myth] Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets. | cover negative: Myth: CSV is ==fastest== (score 8.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "de405dde9254",
+          "afda26b7c8c6",
+          "d49807d2730a",
+          "57c52442cfdd"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "myth",
+          "cover_arm": "negative",
+          "theta": 0.1611
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Myth: CSV is ==fastest==",
+          "sticker": "Debunked",
+          "stamp": "Wrong"
+        },
+        "hook": {
+          "spoken": "Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets.",
+          "pattern": "myth",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -450,144 +516,31 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:41:37Z",
-      "finished": "2026-12-15T15:42:25Z",
-      "seconds": 48.75,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "picked [story] A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail. | cover warning: One schema change ==broke== our pipeline (score 9.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "5ddf29a02896",
-          "e2fbd328146b",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "6ca33deaf459"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "story",
-          "cover_arm": "warning",
-          "theta": 0.1918
-        },
-        "cover": {
-          "style": "warning",
-          "title": "One schema change ==broke== our pipeline",
-          "sticker": "S3 is not safe alone"
-        },
-        "hook": {
-          "spoken": "A single schema change in raw S3 broke our analytics. Lakehouse is the guardrail.",
-          "pattern": "story",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:34:05Z",
-      "finished": "2026-12-15T15:34:32Z",
-      "seconds": 26.63,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages. | cover warning: Silent failures ==crash== pipelines at 2 AM (score 8.0, similarity 0.00)"
-      ],
-      "decisions": {
-        "recalled": [
-          "317c87f92b63",
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "warning",
-          "theta": 0.189
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Silent failures ==crash== pipelines at 2 AM",
-          "sticker": "Missed alerts cost hours"
-        },
-        "hook": {
-          "spoken": "Skipping quality checks lets bad rows break your DAGs, causing 2 AM outages.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
-    "status": "ok",
-    "started": "2026-12-19T07:04:10Z",
-    "finished": "2026-12-19T07:04:44Z",
-    "seconds": 34.24,
-    "run_id": "50454388386",
-    "error": null,
-    "log": [
-      "picked [challenge] Can you spot the difference? Custom checks vs JSON Schema contracts – which wins? | cover versus: Custom checks vs JSON Schema (score 6.0, similarity 0.05)"
-    ],
+    "subject": "Great Expectations Suite for JSON Logs",
+    "status": "failed",
+    "started": "2026-12-19T21:52:04Z",
+    "finished": "2026-12-19T21:52:06Z",
+    "seconds": 1.94,
+    "run_id": "50539334548",
+    "error": "BudgetExceeded: lesson data-engineering--m01-t02-data-lifecycle--14 used 66930 of its 60000 model tokens; stopping it for this run",
+    "log": [],
     "decisions": {
       "recalled": [
-        "cd85214a5a61",
-        "18f88d845341",
-        "317c87f92b63",
-        "09dc806afad0",
-        "5ddf29a02896"
-      ],
-      "ab_test": {
-        "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "challenge",
-        "cover_arm": "versus",
-        "trials": 2
-      },
-      "cover": {
-        "style": "versus",
-        "title": "Custom checks vs JSON Schema",
-        "sticker": "Pick the winner",
-        "a": "Custom checks",
-        "b": "JSON Schema"
-      },
-      "hook": {
-        "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
-        "pattern": "challenge",
-        "score": 6.0,
-        "adjusted": 2.0,
-        "candidates": 5
-      }
+        "4778c9fa25c7",
+        "5ddf29a02896",
+        "a371b7db58bd",
+        "499c88255512",
+        "88272056d648"
+      ]
     },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
+    "models": [],
     "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

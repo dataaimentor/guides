@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 59,
+  "runs": 60,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-19T21:03:35Z",
+      "finished": "2026-12-19T21:03:35Z",
+      "seconds": 0.05,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "Data Engineering: 47 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 47,
+        "next_lessons": [
+          "Great Expectations Suite for JSON Logs",
+          "Why data format choice matters",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-15T10:34:45Z",
-      "finished": "2026-12-15T10:34:45Z",
-      "seconds": 0.01,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "Data Engineering: 60 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 60,
-        "next_lessons": [
-          "Implementing Data Quality Tests",
-          "Kafka Consumer in Python (Avro)",
-          "Low‑Latency Ingestion on Limited Bandwidth",
-          "Object Storage vs Columnar Warehouse",
-          "Delta Lake on S3 with PySpark"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-19T06:28:28Z",
-    "finished": "2026-12-19T06:28:28Z",
+    "started": "2026-12-19T21:03:35Z",
+    "finished": "2026-12-19T21:03:35Z",
     "seconds": 0.05,
-    "run_id": "50454388386",
+    "run_id": "50539334548",
     "error": null,
     "log": [
-      "Data Engineering: 50 lessons waiting (target 14)"
+      "Data Engineering: 47 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 50,
+      "backlog": 47,
       "next_lessons": [
-        "Job Stalls Due to Skewed Join – Root Cause & Fix",
-        "Exactly‑Once Across Multi‑Step Pipelines",
-        "Data Contracts & Testing Frameworks",
         "Great Expectations Suite for JSON Logs",
-        "Why data format choice matters"
+        "Why data format choice matters",
+        "Reading CSV vs JSON with Pandas",
+        "Migrating legacy CSV pipelines to JSON",
+        "Client needs schema validation for JSON payloads"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

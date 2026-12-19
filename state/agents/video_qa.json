@@ -1,8 +1,107 @@
 {
   "agent": "video_qa",
-  "runs": 82,
+  "runs": 83,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:37:08Z",
+      "finished": "2026-12-19T21:37:54Z",
+      "seconds": 45.72,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -1095,114 +1194,15 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:38:25Z",
-      "finished": "2026-12-15T15:39:25Z",
-      "seconds": 59.76,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-19T07:09:06Z",
-    "finished": "2026-12-19T07:09:53Z",
-    "seconds": 47.97,
-    "run_id": "50454388386",
+    "started": "2026-12-19T21:37:08Z",
+    "finished": "2026-12-19T21:37:54Z",
+    "seconds": 45.72,
+    "run_id": "50539334548",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1293,10 +1293,10 @@
     "models": [
       "google:gemma-4-31b-it"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

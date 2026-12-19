@@ -1,8 +1,78 @@
 {
   "agent": "scriptwriter",
-  "runs": 245,
+  "runs": 247,
   "failures": 162,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:05:46Z",
+      "finished": "2026-12-19T21:33:21Z",
+      "seconds": 1654.57,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "[Swap list / replace scenes with badges #01-#03] 5 scenes, 95 words: replace > replace > replace > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "ccc11c1d0070",
+          "b54c9b69f4af",
+          "96cb12e6b0fc",
+          "8d7e95c9f2c0",
+          "1a1d067146b3"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace scenes with badges #01-#03"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 14
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-19T21:05:03Z",
+      "finished": "2026-12-19T21:52:04Z",
+      "seconds": 2820.43,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "editor revision failed; keeping the first draft",
+        "[Build it / replace] 7 scenes, 100 words: points > replace > code > terminal > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d474ec810bd1",
+          "31b5b45614ab",
+          "4727a62e215f",
+          "b5df06d95ff0",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 1,
+          "critique_reason": "revision failed: BudgetExceeded"
+        },
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 23
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -298,90 +368,43 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 15
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "failed",
-      "started": "2026-12-18T06:47:36Z",
-      "finished": "2026-12-18T07:06:12Z",
-      "seconds": 1116.54,
-      "run_id": "50242553722",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[3].rows: item over 30 chars or empty: 'More workers do not split a ke' | minimaxai/minimax-m3.1-flash: scenes[3].rows: item over 30 chars or empty: 'More workers cannot split a ke' | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].lines: item over 36 chars or empty: '    events.salt_key == user_di'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "79870016a8d8",
-          "3c5ab17d7f5d",
-          "25dca632f330",
-          "dc3a5c3f3887",
-          "385a803023dc"
-        ],
-        "research_facts": 3
-      },
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "failed",
-      "started": "2026-12-18T06:12:38Z",
-      "finished": "2026-12-18T06:29:34Z",
-      "seconds": 1015.81,
-      "run_id": "50235395516",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: 5-9 scenes required | minimaxai/minimax-m3.1-flash: do not write the hook scene; it is added separately | nvidia/nemotron-3-ultra-550b-a55b: scenes[0].kicker: text required | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].new: 19 chars, max 16",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "4a1ae903ddfc",
-          "c1498c38954a",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 2
-      },
-      "models": [],
-      "model_failures": 10
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-19T07:04:00Z",
-    "finished": "2026-12-19T07:04:10Z",
-    "seconds": 10.34,
-    "run_id": "50454388386",
+    "started": "2026-12-19T21:05:46Z",
+    "finished": "2026-12-19T21:33:21Z",
+    "seconds": 1654.57,
+    "run_id": "50539334548",
     "error": null,
     "log": [
-      "editor: draft ships as written",
-      "[replace / swap list] 6 scenes, 86 words: flow > replace > replace > terminal > points > recap"
+      "[Swap list / replace scenes with badges #01-#03] 5 scenes, 95 words: replace > replace > replace > compare > recap"
     ],
     "decisions": {
       "recalled": [
-        "d7c8cfcb4e40",
-        "fd87e5ab0abb",
-        "e02af250f3c5",
-        "abac9b44cf45",
-        "c0057ac6a94d"
+        "ccc11c1d0070",
+        "b54c9b69f4af",
+        "96cb12e6b0fc",
+        "8d7e95c9f2c0",
+        "1a1d067146b3"
       ],
       "research_facts": 4,
       "critique": {
-        "critique": "on",
-        "critique_points": 0
+        "critique": "off"
       },
       "format": {
-        "format": "replace",
-        "device": "swap list"
+        "format": "Swap list",
+        "device": "replace scenes with badges #01-#03"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b"
+      "google:gemma-4-31b-it"
     ],
-    "model_failures": 1
+    "model_failures": 14
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

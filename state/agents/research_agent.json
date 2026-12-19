@@ -1,8 +1,64 @@
 {
   "agent": "research_agent",
-  "runs": 46,
+  "runs": 48,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:03:41Z",
+      "finished": "2026-12-19T21:03:45Z",
+      "seconds": 4.3,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "A single‑layer DVD holds up to 4.7 GB, while a dual‑layer DVD stores up to 8.5 GB of data.",
+          "PDF files encapsulate text, fonts, vector graphics, and raster images, ensuring consistent layout across software and operating systems.",
+          "Redis keeps all data in memory, delivering sub‑millisecond read and write latency for caching and messaging workloads.",
+          "Direct Stream Digital (DSD) is Sony and Philips' trademark for the audio encoding used on Super Audio CDs."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-19T21:03:35Z",
+      "finished": "2026-12-19T21:03:41Z",
+      "seconds": 5.65,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered JSON comparisons and customizable diff scenarios, improving flexibility for JSON validation tasks.",
+          "JXES defines a JSON format for event logs, with ProM implementations using parsers like Jackson and GSON.",
+          "Performance benchmarks show significant speed differences among Simple JSON, Jackson, GSON, and Jsoninter parsers for event logs.",
+          "JYCM provides a diff-result renderer to visualize JSON differences, aiding debugging of data expectations."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -257,83 +313,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T06:46:09Z",
-      "finished": "2026-12-18T06:46:13Z",
-      "seconds": 4.26,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Stream processing treats sequences of events over time as the main inputs and outputs of computation.",
-          "Apache Spark processes huge astronomical FITS datasets using a custom spark-fits connector for distributed handling.",
-          "Data engineering builds data systems to collect and use data, requiring extensive computing, storage, and processing.",
-          "Streaming media sends multimedia packets for real-time playback, unlike downloading entire files before use."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T05:52:16Z",
-      "finished": "2026-12-18T05:52:20Z",
-      "seconds": 4.08,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Data engineering treats building data systems as software engineering, enabling data collection, storage, and processing for analysis and machine learning.",
-          "Recent DAG structure learning is cast as a constrained continuous optimization problem with acyclicity constraints, solved iteratively via subproblem optimization."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-19T06:28:33Z",
-    "finished": "2026-12-19T06:28:37Z",
-    "seconds": 4.22,
-    "run_id": "50454388386",
+    "started": "2026-12-19T21:03:41Z",
+    "finished": "2026-12-19T21:03:45Z",
+    "seconds": 4.3,
+    "run_id": "50539334548",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 9,
+        "found": 8,
         "approved": 6
       },
       "facts": [
-        "Unit testing checks isolated code to ensure it behaves as expected.",
-        "Many test automation frameworks support unit, integration, and system testing.",
-        "Data governance provides policies and standards that guide data creation, management, and reuse.",
-        "Data management involves handling data as a valuable resource for analytical decision making."
+        "A single‑layer DVD holds up to 4.7 GB, while a dual‑layer DVD stores up to 8.5 GB of data.",
+        "PDF files encapsulate text, fonts, vector graphics, and raster images, ensuring consistent layout across software and operating systems.",
+        "Redis keeps all data in memory, delivering sub‑millisecond read and write latency for caching and messaging workloads.",
+        "Direct Stream Digital (DSD) is Sony and Philips' trademark for the audio encoding used on Super Audio CDs."
       ]
     },
     "models": [
@@ -344,5 +346,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

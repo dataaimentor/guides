@@ -1,8 +1,37 @@
 {
   "agent": "video_producer",
-  "runs": 83,
+  "runs": 84,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:35:16Z",
+      "finished": "2026-12-19T21:37:08Z",
+      "seconds": 111.82,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "rendered 55.81s, 1339 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 55.81,
+          "frames": 1339,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -318,56 +347,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:44:19Z",
-      "finished": "2026-12-15T15:46:18Z",
-      "seconds": 119.45,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "rendered 49.26s, 1182 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.26,
-          "frames": 1182,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-19T07:07:16Z",
-    "finished": "2026-12-19T07:09:05Z",
-    "seconds": 109.65,
-    "run_id": "50454388386",
+    "started": "2026-12-19T21:35:16Z",
+    "finished": "2026-12-19T21:37:08Z",
+    "seconds": 111.82,
+    "run_id": "50539334548",
     "error": null,
     "log": [
-      "rendered 46.83s, 1124 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 55.81s, 1339 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 46.83,
-        "frames": 1124,
+        "duration_sec": 55.81,
+        "frames": 1339,
         "voice": "am_michael",
         "text_scale": [
-          1,
           1,
           1,
           1,
@@ -383,5 +381,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

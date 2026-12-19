@@ -7,7 +7,7 @@
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
     "severity": "high",
     "last_seen": "2026-12-18T15:09:26Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open"
   },
   "none:approved": {
@@ -18,9 +18,9 @@
     "detail": "0 of 3 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-18T10:37:01Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-17T15:57:27Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:groq": {
     "first_seen": "2026-12-11T22:02:42Z",
@@ -31,21 +31,23 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-18T10:37:01Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-17T15:57:27Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 16,
+    "count": 17,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "9 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
-      "deepseek-ai/deepseek-v4.1-flash"
+      "deepseek-ai/deepseek-v4.1-flash",
+      "google/gemma-4-31b-it",
+      "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-19T07:10:19Z",
+    "last_seen": "2026-12-19T21:52:28Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -82,7 +84,7 @@
     "detail": "0 of 5 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
     "last_seen": "2026-12-18T15:09:26Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-15T11:22:06Z"
   },
@@ -118,6 +120,17 @@
     "detail": "skipped on 1 of 3 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-19T07:10:19Z",
+    "clean_runs": 1,
+    "status": "open"
+  },
+  "failed:hook_specialist": {
+    "first_seen": "2026-12-19T21:52:28Z",
+    "count": 1,
+    "key": "failed:hook_specialist",
+    "title": "hook_specialist failed 1x",
+    "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-lifecycle--N used N of its N model tokens; stopping it fo",
+    "severity": "high",
+    "last_seen": "2026-12-19T21:52:28Z",
     "clean_runs": 0,
     "status": "open"
   }

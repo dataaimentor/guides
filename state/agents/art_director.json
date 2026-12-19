@@ -1,8 +1,86 @@
 {
   "agent": "art_director",
-  "runs": 86,
+  "runs": 87,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Why data format choice matters",
+      "status": "ok",
+      "started": "2026-12-19T21:33:27Z",
+      "finished": "2026-12-19T21:35:16Z",
+      "seconds": 108.56,
+      "run_id": "50539334548",
+      "error": null,
+      "log": [
+        "Data shape decides performance | editorial / archivo / push / blobs / vivid h8",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A quiet data‑center hallway illuminated by teal server lights, with a large window overlooking a city skyline.",
+        "scene_plan": [
+          {
+            "art": "A calm data‑center aisle with ambient teal lighting, rows of servers fading into depth, space at top for the headline.",
+            "mascot": "big"
+          },
+          {
+            "art": "A close‑up of a JSON file icon on a desk, soft shadow on the left, empty right side for text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A CSV spreadsheet spread on a monitor, columns highlighted, left margin clear for label.",
+            "mascot": "none"
+          },
+          {
+            "art": "A Parquet binary block graphic hovering over a cloud icon, subtle glow, left space for description.",
+            "mascot": "none"
+          },
+          {
+            "art": "A split view of a legacy XML document on the left and a modern Avro schema on the right, each on a tablet screen, central divider.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A minimal desktop with a sticky note on the corner, muted background, room for the final tagline.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data shape decides performance",
+        "brief": "Use an editorial layout on a vivid teal‑blue palette centered at hue 244. The background is soft blob shapes that fade toward the edges. The cover shows a large serif headline centered, with an *italic accent* word, a numbered badge #01 in the upper‑right corner, and the presenter standing big at bottom‑left; a subtle slide‑in of the badge draws attention. Each replace scene places a single bold tile on the left, the voice triggers a quick wipe of the previous tile and a slide‑in of the next tile, the badge number increments (#02, #03). The compare scene splits the frame with a vertical line, left side shows the old format, right side the new, the badge stays static. The recap fades in a short call‑to‑action with the presenter corner‑small and the badge dimmed. Motion stays calm, captions reveal 2‑4 words in sync.",
+        "design": {
+          "layout": "editorial",
+          "background": "blobs",
+          "font_pair": "archivo",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h8",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#2a1fc1",
+            "ink": "#ffffff",
+            "accent": "#f1fb6a"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Contracts & Testing Frameworks",
       "status": "ok",
@@ -938,154 +1016,66 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:42:26Z",
-      "finished": "2026-12-15T15:44:19Z",
-      "seconds": 112.9,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "Flat Files Meet Columnar Peaks | poster / archivo / slide / rings / light h8",
-        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A sleek data‑lab with glass walls, muted teal lighting, rows of storage racks and a glowing columnar server tower.",
-        "scene_plan": [
-          {
-            "art": "A minimalist data‑lab vista, glass floor reflecting a faint grid, a large floating badge #01 hovering, soft teal blobs behind the title",
-            "mascot": "big"
-          },
-          {
-            "art": "A split view of two storage pillars: on the left, dusty boxes spilling files, on the right, a sleek columnar rack glowing with organized blocks",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A dynamic arrow path winding through the lab, linking the storage pillars to a processing engine, with subtle motion lines indicating data flow",
-            "mascot": "corner"
-          },
-          {
-            "art": "A floating question card hovering over the pillars, with a checkmark icon pulsing, inviting the viewer to choose the optimal storage",
-            "mascot": "none"
-          },
-          {
-            "art": "A calm panoramic view of the lab at dusk, the badge #01 dimmed, with a subtle arrow pointing toward the next lesson banner",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Flat Files Meet Columnar Peaks",
-        "brief": "Use a poster layout with oversized uppercase type on a rings background, base hue 268° and a 150° accent offset in soft teal. The cover shows a large #01 badge and bold title centered, the mascot big in bottom-left, with a quick slide in of the badge as the voice says \"Object Storage vs Columnar Warehouse\". In the compare scene the eye lands first on the two storage pillars; a swipe reveals the myth label then the fact label while the recurring badge slides in top-right. Code and terminal frames stay on clean background with punchy motion on highlighted lines. Flow arrows animate when described, quiz card pulses, and the recap fades to a calm ending inviting follows.",
-        "design": {
-          "layout": "poster",
-          "background": "rings",
-          "font_pair": "archivo",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#f2ebf9",
-            "ink": "#190e25",
-            "accent": "#716e09"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 5,
-          "planned": 5,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--04/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Data Contracts & Testing Frameworks",
+    "subject": "Why data format choice matters",
     "status": "ok",
-    "started": "2026-12-19T07:04:45Z",
-    "finished": "2026-12-19T07:07:15Z",
-    "seconds": 150.86,
-    "run_id": "50454388386",
+    "started": "2026-12-19T21:33:27Z",
+    "finished": "2026-12-19T21:35:16Z",
+    "seconds": 108.56,
+    "run_id": "50539334548",
     "error": null,
     "log": [
-      "Contracts shape data reliability | centered / editorial / fade / dots / dark h4 | adjusted: transition: zoom -> fade",
+      "Data shape decides performance | editorial / archivo / push / blobs / vivid h8",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a dim data‑center hallway with humming racks, amber glow on the floor, and a glass wall showing a city skyline",
+      "world": "A quiet data‑center hallway illuminated by teal server lights, with a large window overlooking a city skyline.",
       "scene_plan": [
         {
-          "art": "a sleek data‑center corridor with polished concrete floor, ambient teal strip lighting, and a distant wall of server racks; upper half empty for headline",
+          "art": "A calm data‑center aisle with ambient teal lighting, rows of servers fading into depth, space at top for the headline.",
           "mascot": "big"
         },
         {
-          "art": "a top‑down view of a pipeline diagram drawn on a frosted glass panel, soft shadows under each node, background of dimmed server glow",
+          "art": "A close‑up of a JSON file icon on a desk, soft shadow on the left, empty right side for text.",
           "mascot": "corner"
         },
         {
-          "art": "a torn contract paper lying on a metal desk, a bright red X hovering above the old clause, a fresh contract sheet sliding in from the right",
+          "art": "A CSV spreadsheet spread on a monitor, columns highlighted, left margin clear for label.",
+          "mascot": "none"
+        },
+        {
+          "art": "A Parquet binary block graphic hovering over a cloud icon, subtle glow, left space for description.",
+          "mascot": "none"
+        },
+        {
+          "art": "A split view of a legacy XML document on the left and a modern Avro schema on the right, each on a tablet screen, central divider.",
           "mascot": "corner"
         },
         {
-          "art": "the same desk now shows a clean code snippet on a monitor, a green checkmark appears over the new clause, background lights pulse gently",
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "a dark wall of stacked data bricks, each brick highlighted in turn, soft spotlight from above, space left at top for bullet list",
+          "art": "A minimal desktop with a sticky note on the corner, muted background, room for the final tagline.",
           "mascot": "corner"
-        },
-        {
-          "art": "a calm server room vista at dusk, windows showing city lights, a faint glow outlines a badge labeled “next lesson”, space below for recap text",
-          "mascot": "none"
         }
       ],
-      "concept": "Contracts shape data reliability",
-      "brief": "Use a dark, muted palette anchored at hue 123, with a complementary accent at +180 degrees. Centered layout with editorial serif headlines, one *italic accent* word per title. The first frame shows a bold numbered badge #01, a high‑contrast red X over a broken contract icon, and a soft colour blob behind the headline. Each voice cue triggers a single element: the flow diagram slides in from left, the swap list tiles flip in sync with the “stop doing X, do Y” lines, the terminal window types commands with a cursor blink, the points list fades each bullet, and the recap flashes the next lesson badge. Motion stays calm, with slide transitions between scenes.",
+      "concept": "Data shape decides performance",
+      "brief": "Use an editorial layout on a vivid teal‑blue palette centered at hue 244. The background is soft blob shapes that fade toward the edges. The cover shows a large serif headline centered, with an *italic accent* word, a numbered badge #01 in the upper‑right corner, and the presenter standing big at bottom‑left; a subtle slide‑in of the badge draws attention. Each replace scene places a single bold tile on the left, the voice triggers a quick wipe of the previous tile and a slide‑in of the next tile, the badge number increments (#02, #03). The compare scene splits the frame with a vertical line, left side shows the old format, right side the new, the badge stays static. The recap fades in a short call‑to‑action with the presenter corner‑small and the badge dimmed. Motion stays calm, captions reveal 2‑4 words in sync.",
       "design": {
-        "layout": "centered",
-        "background": "dots",
-        "font_pair": "editorial",
-        "transition": "fade",
-        "caption_style": "lower",
-        "hue_family": "h4",
-        "mood": "dark",
+        "layout": "editorial",
+        "background": "blobs",
+        "font_pair": "archivo",
+        "transition": "push",
+        "caption_style": "reveal",
+        "hue_family": "h8",
+        "mood": "vivid",
         "motion": "calm",
         "palette": {
-          "bg": "#0d210e",
-          "ink": "#f6f9f6",
-          "accent": "#f25aea"
+          "bg": "#2a1fc1",
+          "ink": "#ffffff",
+          "accent": "#f1fb6a"
         },
-        "variety_changes": [
-          "transition: zoom -> fade"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
         "made": 6,
@@ -1095,8 +1085,8 @@
         ]
       },
       "design_plate": {
-        "template": "orbit",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--13/design/cover_plate.png",
+        "template": "window",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--01/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1109,5 +1099,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-19T07:10:19Z"
+  "updated": "2026-12-19T21:52:28Z"
 }

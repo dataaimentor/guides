@@ -166,5 +166,11 @@
     "pattern": "challenge",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--13"
+  },
+  {
+    "spoken": "Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets.",
+    "pattern": "myth",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--01"
   }
 ]

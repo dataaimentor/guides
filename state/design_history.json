@@ -324,5 +324,17 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--13",
     "at": "2026-12-19T07:09:54Z",
     "template": "orbit"
+  },
+  {
+    "layout": "editorial",
+    "background": "blobs",
+    "font_pair": "archivo",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h8",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--01",
+    "at": "2026-12-19T21:37:54Z",
+    "template": "window"
   }
 ]
