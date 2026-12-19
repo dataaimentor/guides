@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19T07:10:19Z",
+  "checked": "2026-12-19T07:10:51Z",
   "level": "amber",
   "problems": [
     "1 lessons parked after 3 failed attempts"
@@ -25,7 +25,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-19T06:28:28Z"
+      "at": "2026-12-19T07:10:19Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -73,7 +73,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-18T15:09:33Z"
+      "at": "2026-12-19T07:10:27Z"
     },
     "publisher": {
       "status": "ok",
