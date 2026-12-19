@@ -8,7 +8,7 @@ from unittest import mock
 
 from agents import engagement as E
 from agents import flow_monitor as F
-from agents import publisher, store
+from agents import lead_magnet, publisher, store
 from tests.test_agents import TempState
 from tests.test_critique import _Run
 
@@ -84,6 +84,45 @@ class PostingTests(TempState):
             self.assertEqual(out.count("Comment "), 1)
             self.assertNotIn("Comment SPARK", out)
             self.assertEqual(publisher.ensure_caption_cta(dest, item), out)
+
+    def test_publish_pdf_failure_falls_back_to_catalog_not_missing_pdf(self):
+        dest = self.tmp / "publish"
+        dest.mkdir()
+        (dest / "caption.txt").write_text("Hook\n\nBody\n\n#etl")
+        item = {"lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
+                "title": "ETL vs ELT Paradigm Shift", "domain": "data-engineering"}
+        with mock.patch.object(store, "ROOT", self.tmp), \
+                mock.patch.object(lead_magnet, "ensure_reel_pdf",
+                                  side_effect=OSError("disk full")):
+            out = publisher.ensure_caption_cta(dest, item)
+        # Caption promises only the generic catalog PDF that exists, and the
+        # specific keyword was not registered as if its PDF were live.
+        self.assertTrue(out.splitlines()[0].startswith("📘 Comment ROADMAP "))
+        self.assertNotIn("Comment ETL", out)
+        self.assertEqual(lead_magnet.load_registry(store.STATE), {})
+
+    def test_dry_run_validates_caption_and_pdf_without_writing(self):
+        dest = self.tmp / "publish"
+        dest.mkdir()
+        original = "Manual DAGs vs Dynamic mapping\n\nStatic DAGs fail.\n\n#airflow"
+        (dest / "caption.txt").write_text(original)
+        item = {"lesson_id": "data-engineering--m01-t02-data-lifecycle--11",
+                "title": "Dynamic Task Mapping for Per-Customer Pipelines",
+                "domain": "data-engineering",
+                "hook": {"spoken": "Dynamic mapping saves manual DAG edits."}}
+        with mock.patch.object(store, "ROOT", self.tmp):
+            out = publisher.ensure_caption_cta(dest, item, validate_only=True)
+        self.assertTrue(out.splitlines()[0].startswith("📘 Comment DYNAMICTASK "))
+        self.assertIn("30-page", out.splitlines()[0])
+        # Nothing written: caption, registry and docs/ untouched.
+        self.assertEqual((dest / "caption.txt").read_text(), original)
+        self.assertEqual(lead_magnet.load_registry(store.STATE), {})
+        self.assertFalse((self.tmp / "docs").exists())
+        # And publish(dry_run=True) routes through this validation.
+        src = (store.ROOT / "agents" / "publisher.py").read_text() \
+            if (store.ROOT / "agents" / "publisher.py").exists() else ""
+        if src:
+            self.assertIn("ensure_caption_cta(dest, item, validate_only=True)", src)
 
     def test_instagram_read_back_confirms_or_flags(self):
         self._posted("a", "Batch is cheaper? Think again.", 30)

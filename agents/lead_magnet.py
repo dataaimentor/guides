@@ -237,9 +237,20 @@ def reel_offer(lesson: dict, registry: dict | None = None) -> dict:
         return {"keyword": keyword, "title": f"{title} Guide",
                 "pdf": f"reel-{keyword.lower()}.pdf", "pages": REEL_PAGES,
                 "lesson_id": lid, "specific": True}
+    return generic_offer(lesson)
+
+
+def generic_offer(lesson: dict) -> dict:
+    """Generic catalog offer (keyword/title/PDF that already exists in docs/).
+
+    Fallback when a specific per-reel PDF cannot be generated/verified:
+    caption, DM keyword and PDF then all point at the catalog guide instead
+    of silently promising a specific PDF that is not there.
+    """
     kw, guide_title, pdf = guide_for_lesson(lesson)
     return {"keyword": kw, "title": guide_title, "pdf": pdf,
-            "pages": 31 if kw == "FORMATS" else 20, "lesson_id": lid, "specific": False}
+            "pages": 31 if kw == "FORMATS" else 20,
+            "lesson_id": _lesson_id(lesson), "specific": False}
 
 
 def caption_cta(lesson: dict, offer: dict | None = None) -> str:
@@ -322,32 +333,64 @@ def load_registry(state_dir: Path | None = None) -> dict:
         return {}
 
 
-def register_offer(offer: dict, lesson: dict | None = None,
-                   state_dir: Path | None = None) -> dict:
-    """Record an offer in the registry, suffixing on collision with another
-    lesson's keyword (parallel produce jobs can derive the same keyword).
-    Returns the final offer; raises OSError if the registry cannot be written
-    (callers on the publish path treat that as fail-soft)."""
-    state = Path(state_dir) if state_dir else ROOT / "state"
-    registry = load_registry(state)
+def preview_register(offer: dict, lesson: dict | None = None,
+                     state_dir: Path | None = None,
+                     allow_rename: bool = True) -> dict:
+    """The offer register_offer would return, without writing the registry.
+
+    Collision handling: a specific keyword already issued to another lesson
+    (parallel produce jobs can derive the same keyword) is renamed only when
+    allow_rename. Once the spoken CTA is baked into a produced reel the
+    keyword must never change, so collect/publish pass allow_rename=False
+    for baked offers: the original keyword is kept (caption == spoken ==
+    DM keyword) and the other lesson's registry entry is left untouched.
+    """
+    registry = load_registry(state_dir)
     lid = offer.get("lesson_id") or _lesson_id(lesson or {})
+    if offer.get("specific") is False:
+        return dict(offer)  # generic catalog offers are never registered
     if lid and isinstance(registry.get(lid), dict) and registry[lid].get("keyword"):
-        return {**registry[lid], "lesson_id": lid, "specific": True}
+        entry = registry[lid]
+        if allow_rename or entry["keyword"].upper() == str(offer.get("keyword", "")).upper():
+            return {**entry, "lesson_id": lid, "specific": True}
+        return dict(offer)  # baked keyword wins over a divergent registry entry
     used = {str(v.get("keyword", "")).upper() for k, v in registry.items()
             if k != lid and isinstance(v, dict)}
     offer = dict(offer)
     if offer.get("specific") and offer["keyword"].upper() in used | RESERVED_KEYWORDS:
+        if not allow_rename:
+            return offer
         alt = derive_keyword(lesson or {"title": offer.get("title", "")}, used)
         if alt:
             offer["keyword"] = alt
             offer["pdf"] = f"reel-{alt.lower()}.pdf"
-    if lid:
-        registry[lid] = {k: offer[k] for k in ("keyword", "title", "pdf", "pages")
-                         if k in offer}
-        state.mkdir(parents=True, exist_ok=True)
-        (state / "lead_magnets.json").write_text(
-            json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return offer
+
+
+def register_offer(offer: dict, lesson: dict | None = None,
+                   state_dir: Path | None = None,
+                   allow_rename: bool = True) -> dict:
+    """Record an offer in the registry (see preview_register for collision
+    and baked-keyword rules). Returns the final offer; raises OSError if the
+    registry cannot be written. A baked keyword that collides with another
+    lesson's is kept but not registered, so it cannot steal that entry."""
+    state = Path(state_dir) if state_dir else ROOT / "state"
+    registry = load_registry(state)
+    lid = offer.get("lesson_id") or _lesson_id(lesson or {})
+    final = preview_register(offer, lesson, state, allow_rename=allow_rename)
+    if final.get("specific") is False or not lid:
+        return final
+    owner = next((k for k, v in registry.items()
+                  if isinstance(v, dict)
+                  and str(v.get("keyword", "")).upper() == final["keyword"].upper()), None)
+    if owner is not None and owner != lid:
+        return final  # baked keyword kept; registry entry stays with its owner
+    registry[lid] = {k: final[k] for k in ("keyword", "title", "pdf", "pages")
+                     if k in final}
+    state.mkdir(parents=True, exist_ok=True)
+    (state / "lead_magnets.json").write_text(
+        json.dumps(registry, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return final
 
 
 # --- per-reel PDF ----------------------------------------------------------
@@ -671,17 +714,31 @@ def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> byt
     return data
 
 
+def pdf_is_valid(path: Path) -> bool:
+    """True when path is a readable PDF with at least one page."""
+    try:
+        data = Path(path).read_bytes()
+    except OSError:
+        return False
+    return data.startswith(b"%PDF-") and pdf_page_count(data) > 0
+
+
 def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
                     script: dict | None = None) -> tuple[Path, int]:
-    """Write docs/reel-<keyword>.pdf under root if missing; return (path, pages).
+    """Write docs/reel-<keyword>.pdf under root if missing/invalid; return (path, pages).
 
-    An existing PDF is kept as-is (pre-generated guides stay authoritative)
-    and its actual page count is returned so captions stay truthful.
+    A valid existing PDF is kept as-is (pre-generated guides stay
+    authoritative) and its actual page count is returned so captions stay
+    truthful. A corrupt/empty file is regenerated, and the written file is
+    verified before returning - callers must not promise the PDF in a
+    caption unless this returns successfully.
     """
     path = Path(root) / "docs" / offer["pdf"]
-    if path.exists() and path.stat().st_size > 0:
+    if pdf_is_valid(path):
         return path, pdf_page_count(path.read_bytes())
     path.parent.mkdir(parents=True, exist_ok=True)
     data = build_reel_pdf(lesson, offer, script)
     path.write_bytes(data)
+    if not pdf_is_valid(path):
+        raise OSError(f"generated PDF at {path} failed validation")
     return path, pdf_page_count(data)
