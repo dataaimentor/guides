@@ -1,6 +1,101 @@
 {
-  "updated": "2026-12-18T19:47:03Z",
+  "updated": "2026-12-19T19:38:11Z",
   "reels": [
+    {
+      "id": "17947747161383546",
+      "ts": "2026-12-19T16:35:51+0000",
+      "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+      "hook_pattern": "number",
+      "cover_style": "number",
+      "critique": "off",
+      "views": 115.0,
+      "reach": 104.0,
+      "saves": 0.0,
+      "shares": 1.0,
+      "retention": 0.094,
+      "watch_s": 2.07,
+      "engagement": 0.0385,
+      "score": 0.2744
+    },
+    {
+      "id": "17923742433466751",
+      "ts": "2026-12-19T16:35:07+0000",
+      "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+      "hook_pattern": "number",
+      "cover_style": "number",
+      "critique": "off",
+      "views": 75.0,
+      "reach": 61.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "retention": 0.13,
+      "watch_s": 1.42,
+      "engagement": 0.0,
+      "score": 0.1908
+    },
+    {
+      "id": "18214702675371325",
+      "ts": "2026-12-19T14:33:24+0000",
+      "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+      "hook_pattern": "number",
+      "cover_style": "number",
+      "critique": "off",
+      "views": 80.0,
+      "reach": 66.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "retention": 0.101,
+      "watch_s": 2.21,
+      "engagement": 0.0,
+      "score": 0.1705
+    },
+    {
+      "id": "18124026764083890",
+      "ts": "2026-12-19T14:23:39+0000",
+      "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+      "hook_pattern": "number",
+      "cover_style": "number",
+      "critique": "off",
+      "views": 76.0,
+      "reach": 63.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "retention": 0.074,
+      "watch_s": 1.9,
+      "engagement": 0.0635,
+      "score": 0.321
+    },
+    {
+      "id": "18094233326292925",
+      "ts": "2026-12-19T09:33:01+0000",
+      "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--11",
+      "hook_pattern": "story",
+      "cover_style": "versus",
+      "critique": "on",
+      "views": 119.0,
+      "reach": 112.0,
+      "saves": 1.0,
+      "shares": 1.0,
+      "retention": 0.087,
+      "watch_s": 1.85,
+      "engagement": 0.0714,
+      "score": 0.36
+    },
     {
       "id": "18112194887347349",
       "ts": "2026-12-18T14:48:22+0000",
@@ -11,14 +106,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 107.0,
-      "reach": 98.0,
-      "saves": 2.0,
+      "views": 136.0,
+      "reach": 124.0,
+      "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.133,
-      "watch_s": 2.63,
-      "engagement": 0.0816,
-      "score": 0.4637
+      "retention": 0.168,
+      "watch_s": 2.78,
+      "engagement": 0.0887,
+      "score": 0.5318
     },
     {
       "id": "17967779982079661",
@@ -35,9 +130,9 @@
       "saves": 0.0,
       "shares": 0.0,
       "retention": 0.024,
-      "watch_s": 1.44,
+      "watch_s": 1.5,
       "engagement": 0.0,
-      "score": 0.0588
+      "score": 0.0601
     },
     {
       "id": "17959434909036261",
@@ -49,14 +144,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 124.0,
-      "reach": 108.0,
-      "saves": 1.0,
+      "views": 142.0,
+      "reach": 126.0,
+      "saves": 2.0,
       "shares": 2.0,
-      "retention": 0.08,
-      "watch_s": 3.66,
-      "engagement": 0.1574,
-      "score": 0.4731
+      "retention": 0.07,
+      "watch_s": 3.86,
+      "engagement": 0.1667,
+      "score": 0.4648
     },
     {
       "id": "18025389908958525",
@@ -68,14 +163,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "negative",
       "critique": "off",
-      "views": 156.0,
-      "reach": 132.0,
+      "views": 160.0,
+      "reach": 138.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.113,
-      "watch_s": 2.02,
-      "engagement": 0.0076,
-      "score": 0.2045
+      "retention": 0.097,
+      "watch_s": 1.99,
+      "engagement": 0.0072,
+      "score": 0.1827
     },
     {
       "id": "17966617088999614",
@@ -87,14 +182,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "negative",
       "critique": "off",
-      "views": 115.0,
-      "reach": 101.0,
+      "views": 117.0,
+      "reach": 104.0,
       "saves": 1.0,
       "shares": 1.0,
-      "retention": 0.175,
-      "watch_s": 4.07,
-      "engagement": 0.0594,
-      "score": 0.4784
+      "retention": 0.171,
+      "watch_s": 4.06,
+      "engagement": 0.0673,
+      "score": 0.4969
     },
     {
       "id": "18089432231550644",
@@ -106,14 +201,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 128.0,
-      "reach": 93.0,
+      "views": 146.0,
+      "reach": 119.0,
       "saves": 4.0,
       "shares": 0.0,
-      "retention": 0.169,
-      "watch_s": 2.55,
-      "engagement": 0.1505,
-      "score": 0.5623
+      "retention": 0.088,
+      "watch_s": 2.27,
+      "engagement": 0.1176,
+      "score": 0.4553
     },
     {
       "id": "18146090938637923",
@@ -125,14 +220,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 220.0,
-      "reach": 192.0,
+      "views": 223.0,
+      "reach": 193.0,
       "saves": 7.0,
       "shares": 1.0,
-      "retention": 0.166,
-      "watch_s": 4.24,
-      "engagement": 0.1406,
-      "score": 0.5922
+      "retention": 0.163,
+      "watch_s": 4.17,
+      "engagement": 0.1399,
+      "score": 0.5871
     },
     {
       "id": "18120016397026575",
@@ -149,9 +244,9 @@
       "saves": 2.0,
       "shares": 2.0,
       "retention": 0.13,
-      "watch_s": 2.79,
+      "watch_s": 2.78,
       "engagement": 0.0993,
-      "score": 0.5163
+      "score": 0.5161
     },
     {
       "id": "17954168094360358",
@@ -164,13 +259,13 @@
       "cover_style": null,
       "critique": null,
       "views": 311.0,
-      "reach": 277.0,
+      "reach": 278.0,
       "saves": 3.0,
       "shares": 1.0,
       "retention": 0.188,
       "watch_s": 3.15,
-      "engagement": 0.0542,
-      "score": 0.4605
+      "engagement": 0.054,
+      "score": 0.4598
     },
     {
       "id": "18124086095021213",
@@ -187,9 +282,9 @@
       "saves": 4.0,
       "shares": 2.0,
       "retention": 0.182,
-      "watch_s": 4.39,
+      "watch_s": 4.37,
       "engagement": 0.16,
-      "score": 0.6152
+      "score": 0.6148
     },
     {
       "id": "17987667776904200",
@@ -206,9 +301,9 @@
       "saves": 0.0,
       "shares": 0.0,
       "retention": 0.08,
-      "watch_s": 1.91,
+      "watch_s": 1.9,
       "engagement": 0.0,
-      "score": 0.1381
+      "score": 0.1379
     },
     {
       "id": "18021884414985440",
@@ -220,14 +315,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 50.0,
-      "reach": 44.0,
+      "views": 51.0,
+      "reach": 45.0,
       "saves": 1.0,
       "shares": 0.0,
-      "retention": 0.048,
-      "watch_s": 1.9,
-      "engagement": 0.0682,
-      "score": 0.3026
+      "retention": 0.07,
+      "watch_s": 1.94,
+      "engagement": 0.0667,
+      "score": 0.3263
     },
     {
       "id": "18217640482323249",
@@ -244,9 +339,9 @@
       "saves": 1.0,
       "shares": 1.0,
       "retention": 0.186,
-      "watch_s": 3.35,
+      "watch_s": 3.33,
       "engagement": 0.0698,
-      "score": 0.5089
+      "score": 0.5083
     },
     {
       "id": "18119766962216606",
@@ -258,14 +353,14 @@
       "hook_pattern": "question",
       "cover_style": "question",
       "critique": "on",
-      "views": 121.0,
-      "reach": 104.0,
+      "views": 123.0,
+      "reach": 105.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.128,
-      "watch_s": 3.61,
-      "engagement": 0.0096,
-      "score": 0.2611
+      "retention": 0.127,
+      "watch_s": 3.6,
+      "engagement": 0.0095,
+      "score": 0.2594
     },
     {
       "id": "18215403595317859",
@@ -277,14 +372,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 155.0,
-      "reach": 123.0,
+      "views": 156.0,
+      "reach": 124.0,
       "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.081,
+      "retention": 0.088,
       "watch_s": 3.09,
-      "engagement": 0.0976,
-      "score": 0.4557
+      "engagement": 0.0968,
+      "score": 0.4621
     },
     {
       "id": "18130140946930212",
@@ -339,9 +434,9 @@
       "saves": 5.0,
       "shares": 3.0,
       "retention": 0.129,
-      "watch_s": 4.46,
+      "watch_s": 4.45,
       "engagement": 0.1598,
-      "score": 0.5504
+      "score": 0.5502
     },
     {
       "id": "18185828311432977",
@@ -353,14 +448,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": "off",
-      "views": 122.0,
-      "reach": 108.0,
+      "views": 123.0,
+      "reach": 109.0,
       "saves": 1.0,
       "shares": 0.0,
-      "retention": 0.134,
+      "retention": 0.133,
       "watch_s": 1.55,
-      "engagement": 0.0463,
-      "score": 0.3374
+      "engagement": 0.0459,
+      "score": 0.3348
     },
     {
       "id": "18174549805483314",
@@ -372,14 +467,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 128.0,
-      "reach": 112.0,
+      "views": 130.0,
+      "reach": 113.0,
       "saves": 1.0,
       "shares": 1.0,
-      "retention": 0.123,
-      "watch_s": 2.5,
-      "engagement": 0.0536,
-      "score": 0.3645
+      "retention": 0.122,
+      "watch_s": 2.51,
+      "engagement": 0.0531,
+      "score": 0.362
     },
     {
       "id": "18120346286119336",
@@ -410,14 +505,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 106.0,
-      "reach": 98.0,
+      "views": 109.0,
+      "reach": 99.0,
       "saves": 2.0,
       "shares": 0.0,
-      "retention": 0.098,
-      "watch_s": 1.29,
-      "engagement": 0.0714,
-      "score": 0.3627
+      "retention": 0.097,
+      "watch_s": 1.5,
+      "engagement": 0.0707,
+      "score": 0.3633
     },
     {
       "id": "18094795901245105",
@@ -429,14 +524,14 @@
       "hook_pattern": "question",
       "cover_style": "question",
       "critique": null,
-      "views": 162.0,
-      "reach": 141.0,
+      "views": 163.0,
+      "reach": 142.0,
       "saves": 4.0,
       "shares": 1.0,
-      "retention": 0.067,
-      "watch_s": 2.96,
-      "engagement": 0.1277,
-      "score": 0.4429
+      "retention": 0.066,
+      "watch_s": 2.94,
+      "engagement": 0.1268,
+      "score": 0.4414
     },
     {
       "id": "18083550365756693",
@@ -448,14 +543,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 120.0,
-      "reach": 102.0,
+      "views": 122.0,
+      "reach": 103.0,
       "saves": 0.0,
       "shares": 2.0,
-      "retention": 0.095,
-      "watch_s": 1.49,
-      "engagement": 0.0588,
-      "score": 0.325
+      "retention": 0.103,
+      "watch_s": 1.52,
+      "engagement": 0.0583,
+      "score": 0.3339
     },
     {
       "id": "18118147310134539",
@@ -467,14 +562,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 109.0,
-      "reach": 101.0,
+      "views": 110.0,
+      "reach": 102.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.117,
-      "watch_s": 2.15,
+      "retention": 0.125,
+      "watch_s": 2.17,
       "engagement": 0.0,
-      "score": 0.1893
+      "score": 0.1996
     },
     {
       "id": "18133549834885446",
@@ -486,14 +581,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 117.0,
-      "reach": 105.0,
+      "views": 119.0,
+      "reach": 107.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.046,
-      "watch_s": 1.9,
+      "retention": 0.054,
+      "watch_s": 1.92,
       "engagement": 0.0,
-      "score": 0.0956
+      "score": 0.106
     },
     {
       "id": "18115588064226938",
@@ -505,14 +600,14 @@
       "hook_pattern": "contrarian",
       "cover_style": "question",
       "critique": null,
-      "views": 115.0,
-      "reach": 89.0,
+      "views": 116.0,
+      "reach": 90.0,
       "saves": 1.0,
       "shares": 0.0,
       "retention": 0.093,
-      "watch_s": 3.42,
-      "engagement": 0.0449,
-      "score": 0.3194
+      "watch_s": 3.39,
+      "engagement": 0.0444,
+      "score": 0.3174
     },
     {
       "id": "18021051890985885",
@@ -524,14 +619,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 90.0,
-      "reach": 76.0,
+      "views": 92.0,
+      "reach": 77.0,
       "saves": 3.0,
       "shares": 1.0,
-      "retention": 0.116,
-      "watch_s": 1.7,
-      "engagement": 0.1974,
-      "score": 0.4791
+      "retention": 0.126,
+      "watch_s": 2.14,
+      "engagement": 0.1948,
+      "score": 0.5003
     },
     {
       "id": "18023292128949980",
@@ -657,14 +752,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": null,
-      "views": 308.0,
-      "reach": 262.0,
+      "views": 309.0,
+      "reach": 263.0,
       "saves": 8.0,
       "shares": 3.0,
-      "retention": 0.175,
-      "watch_s": 3.85,
-      "engagement": 0.1527,
-      "score": 0.5957
+      "retention": 0.174,
+      "watch_s": 3.83,
+      "engagement": 0.1521,
+      "score": 0.5941
     },
     {
       "id": "18140862397709024",
@@ -752,14 +847,14 @@
       "hook_pattern": "contrarian",
       "cover_style": "question",
       "critique": null,
-      "views": 708.0,
-      "reach": 607.0,
+      "views": 711.0,
+      "reach": 609.0,
       "saves": 10.0,
       "shares": 3.0,
-      "retention": 0.203,
-      "watch_s": 4.63,
-      "engagement": 0.0725,
-      "score": 0.5638
+      "retention": 0.202,
+      "watch_s": 4.61,
+      "engagement": 0.0722,
+      "score": 0.5615
     },
     {
       "id": "18041108336659458",
@@ -1082,7 +1177,7 @@
       "retention": 0.107,
       "watch_s": 2.2,
       "engagement": 0.1981,
-      "score": 0.4778
+      "score": 0.4777
     },
     {
       "id": "18124287361980142",
@@ -1208,14 +1303,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 119.0,
-      "reach": 99.0,
+      "views": 120.0,
+      "reach": 100.0,
       "saves": 1.0,
       "shares": 0.0,
       "retention": 0.093,
-      "watch_s": 3.0,
-      "engagement": 0.1919,
-      "score": 0.4761
+      "watch_s": 2.98,
+      "engagement": 0.19,
+      "score": 0.4758
     },
     {
       "id": "18112865969350736",
@@ -1227,14 +1322,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 115.0,
-      "reach": 101.0,
+      "views": 116.0,
+      "reach": 102.0,
       "saves": 2.0,
       "shares": 1.0,
-      "retention": 0.087,
-      "watch_s": 2.37,
-      "engagement": 0.099,
-      "score": 0.4531
+      "retention": 0.086,
+      "watch_s": 2.36,
+      "engagement": 0.098,
+      "score": 0.4488
     },
     {
       "id": "18665099797005669",
@@ -1247,12 +1342,12 @@
       "cover_style": null,
       "critique": null,
       "views": 143.0,
-      "reach": 109.0,
+      "reach": 110.0,
       "saves": 4.0,
       "shares": 1.0,
       "retention": 0.103,
       "watch_s": 8.64,
-      "engagement": 0.1376,
+      "engagement": 0.1364,
       "score": 0.6015
     },
     {
@@ -1265,14 +1360,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 168.0,
-      "reach": 131.0,
+      "views": 169.0,
+      "reach": 132.0,
       "saves": 5.0,
       "shares": 1.0,
-      "retention": 0.149,
-      "watch_s": 3.44,
-      "engagement": 0.1374,
-      "score": 0.5551
+      "retention": 0.148,
+      "watch_s": 3.43,
+      "engagement": 0.1364,
+      "score": 0.5536
     },
     {
       "id": "18141101668650846",
@@ -1284,14 +1379,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 114.0,
-      "reach": 98.0,
+      "views": 115.0,
+      "reach": 99.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.118,
-      "watch_s": 1.83,
+      "retention": 0.117,
+      "watch_s": 1.82,
       "engagement": 0.0,
-      "score": 0.1841
+      "score": 0.1826
     },
     {
       "id": "18018974039980089",
@@ -1303,14 +1398,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 127.0,
-      "reach": 95.0,
+      "views": 128.0,
+      "reach": 96.0,
       "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.179,
-      "watch_s": 2.65,
-      "engagement": 0.1158,
-      "score": 0.5767
+      "retention": 0.186,
+      "watch_s": 2.67,
+      "engagement": 0.1146,
+      "score": 0.586
     },
     {
       "id": "17925829872460450",
@@ -1322,14 +1417,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 26.0,
-      "reach": 21.0,
+      "views": 27.0,
+      "reach": 22.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.208,
+      "retention": 0.24,
       "watch_s": 2.66,
       "engagement": 0.0,
-      "score": 0.3131
+      "score": 0.3532
     }
   ]
 }
