@@ -1,0 +1,24 @@
+{
+  "query": "Great Expectations Suite for JSON Logs",
+  "fetched": "2026-12-19T21:03:37Z",
+  "results": [
+    {
+      "title": "An adaptable JSON Diff Framework",
+      "url": "http://arxiv.org/abs/2305.05865v2",
+      "publisher": "arXiv",
+      "date": "2023-05-10",
+      "licence": "arXiv abstract (metadata)",
+      "text": "In this paper, we present an implementation of JSON-diff framework JYCM, extending the existing framework by introducing the concept of \"unordered\" comparisons and allowing users to customize their comparison scenarios flexibly. Furthermore, we provide a diff-result renderer to visualize better and understand the differences between JSON objects. Our work enables more adaptable and comprehensive comparisons to accommodate a wider range of use cases and requirements.",
+      "source": "arxiv"
+    },
+    {
+      "title": "JXES: JSON Support for the XES Event Log Standard",
+      "url": "http://arxiv.org/abs/2009.06363v1",
+      "publisher": "arXiv",
+      "date": "2020-09-14",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Process mining assumes the existence of an event log where each event refers to a case, an activity, and a point in time. XES is an XML based IEEE approved standard format for event logs supported by most of the process mining tools. JSON (JavaScript Object Notation) is a lightweight data interchange format. In this paper, we present JXES, the JSON standard for the event logs and also provide implementation in ProM for importing and exporting event logs in JSON format using 4 different parsers. The evaluation results show notable performance differences between the different parsers (Simple JSON, Jackson, GSON, Jsoninter).",
+      "source": "arxiv"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "query": "Why data format choice matters",
+  "fetched": "2026-12-19T21:03:42Z",
+  "results": [
+    {
+      "title": "DVD",
+      "url": "https://en.wikipedia.org/wiki/DVD",
+      "publisher": "Wikipedia",
+      "date": "2026-12-18",
+      "licence": "CC BY-SA 4.0",
+      "text": "DVD is a digital optical disc data storage format. It was invented and developed in 1995 and first released on November 1, 1996, in Japan. The medium can store any kind of digital data and has been widely used to store video programs, software and other computer files. DVDs offer significantly higher storage capacity than compact discs (CD) while having the same dimensions. A standard single-layer DVD can store up to 4.7 GB of data, a dual-layer DVD up to 8.5 GB. Dual-layer, double-sided DVDs can store up to a maximum of 17.08 GB.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Direct Stream Digital",
+      "url": "https://en.wikipedia.org/wiki/Direct_Stream_Digital",
+      "publisher": "Wikipedia",
+      "date": "2026-09-15",
+      "licence": "CC BY-SA 4.0",
+      "text": "Direct Stream Digital (DSD) is a trademark used by Sony and Philips for their system for digitally encoding audio signals for the Super Audio CD (SACD).",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    },
+    {
+      "title": "Show HN: Fine-tuned Qwen2.5-7B on 100 films for probabilistic story graphs",
+      "url": "https://cinegraphs.ai/",
+      "publisher": "cinegraphs.ai",
+      "date": "2026-02-08",
+      "licence": "unknown",
+      "text": "Show HN: Fine-tuned Qwen2.5-7B on 100 films for probabilistic story graphs",
+      "source": "hackernews"
+    }
+  ]
+}
