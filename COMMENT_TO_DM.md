@@ -16,9 +16,15 @@ otherwise unchanged.
 - **Specific PDF per lesson**: 30 pages built from the lesson/script at
   `docs/reel-<keyword>.pdf`, served at
   https://dataaimentor.github.io/guides/reel-<keyword>.pdf
-  (produce finalize builds it, collect lands it in `docs/`, publisher
-  regenerates/registers fail-soft if missing; `commit_state.sh` commits
-  `docs/reel-*.pdf`).
+  (produce finalize builds it, collect lands/regenerates it in `docs/` and
+  registers the keyword, `commit_state.sh` commits `docs/reel-*.pdf` +
+  registry with the buffer state). The publisher is the final gate: it
+  generates/verifies the PDF before the caption promises it, and if that
+  fails the caption falls back to the generic catalog offer whose PDF
+  exists - a missing specific PDF is never silently promised. Once the
+  spoken CTA is baked, the keyword is never renamed on a registry
+  collision (caption == spoken == DM keyword). Publisher dry runs validate
+  the caption rewrite + PDF/registry resolution without writing anything.
 - **Caption line 1** is exactly one ask:
   `📘 Comment KEYWORD and I'll DM you the free 30-page <Lesson Title> Guide PDF.`
   Produce (`agents/pipeline.py` `with_caption_cta`) and publish

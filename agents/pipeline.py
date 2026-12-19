@@ -334,15 +334,22 @@ def finalize(lesson_id: str) -> dict:
         # catalog as fallback. The PDF rides the result artifact to collect,
         # which copies it into docs/ for the state commit (Pages then serves it).
         offer = lead_magnet.reel_offer(L["lesson"], lead_magnet.load_registry(store.STATE))
-        try:
-            pdf_path, offer["pages"] = lead_magnet.ensure_reel_pdf(
-                store.ROOT, L["lesson"], offer, script)
-            shutil.copy(pdf_path, pkg / offer["pdf"])
-            results_dir = store.OUT / "results"
-            results_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy(pdf_path, results_dir / offer["pdf"])
-        except Exception:  # noqa: BLE001 - never block an approved reel on its PDF
-            pass
+        if offer.get("specific"):
+            try:
+                pdf_path, offer["pages"] = lead_magnet.ensure_reel_pdf(
+                    store.ROOT, L["lesson"], offer, script)
+                shutil.copy(pdf_path, pkg / offer["pdf"])
+                results_dir = store.OUT / "results"
+                results_dir.mkdir(parents=True, exist_ok=True)
+                shutil.copy(pdf_path, results_dir / offer["pdf"])
+            except Exception as exc:  # noqa: BLE001 - spoken CTA already says this keyword
+                # Keep caption == spoken keyword here; collect regenerates
+                # the PDF into docs/ and the publisher verifies it (generic
+                # catalog fallback) before the caption is published. Loud,
+                # never silent.
+                print(f"::warning::per-reel PDF for {lesson_id} ({offer.get('pdf')}) "
+                      f"failed at produce ({type(exc).__name__}: {exc}); "
+                      "collect/publisher must regenerate it before publish")
         caption = lead_magnet.with_caption_cta(caption, L["lesson"], offer)
         caption = copyright_guard.caption_with_credits(caption, creds)
         store.write_json(pkg / "credits.json", creds)

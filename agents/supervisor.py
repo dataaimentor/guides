@@ -59,21 +59,38 @@ def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob
         for lid in claimed:
             r = results.get(lid)
             if r and r.get("approved"):
-                # Register the per-reel keyword (suffixing on a parallel-batch
-                # collision) and land its PDF in docs/ so commit_state.sh
-                # publishes it to GitHub Pages with the buffer state.
+                # Register the per-reel keyword and land its PDF in docs/ so
+                # commit_state.sh publishes it to GitHub Pages with the
+                # buffer state, before the reel is ever published. The
+                # keyword is already baked into the spoken CTA + caption, so
+                # it is never renamed here on a parallel-batch collision
+                # (allow_rename=False). PDF landing/generation is attempted
+                # regardless of the registry outcome, and regenerated here
+                # if the artifact copy is missing/corrupt; failures are loud
+                # warnings, and the publisher re-verifies (with a generic
+                # catalog fallback) before the caption promises anything.
                 offer = r.get("lead_magnet") or {}
-                if offer.get("keyword"):
+                if offer.get("keyword") and offer.get("specific") is not False:
+                    lesson = {"title": r["title"], "id": lid, "domain": r.get("domain")}
                     try:
                         offer = lead_magnet.register_offer(
-                            offer, {"title": r["title"], "id": lid}, store.STATE)
-                        for src in glob.glob(f"dl/*/results/{r['lead_magnet']['pdf']}"):
-                            dest = store.ROOT / "docs" / offer["pdf"]
-                            dest.parent.mkdir(parents=True, exist_ok=True)
-                            dest.write_bytes(Path(src).read_bytes())
-                            break
-                    except Exception:  # noqa: BLE001 - buffer the reel regardless
-                        pass
+                            offer, lesson, store.STATE, allow_rename=False)
+                    except Exception as exc:  # noqa: BLE001 - buffer the reel regardless
+                        print(f"::warning::lead-magnet registry write for {lid} "
+                              f"failed ({type(exc).__name__}: {exc})")
+                    try:
+                        dest = store.ROOT / "docs" / offer["pdf"]
+                        if not lead_magnet.pdf_is_valid(dest):
+                            for src in glob.glob(f"dl/*/results/{offer['pdf']}"):
+                                dest.parent.mkdir(parents=True, exist_ok=True)
+                                dest.write_bytes(Path(src).read_bytes())
+                                break
+                        _path, offer["pages"] = lead_magnet.ensure_reel_pdf(
+                            store.ROOT, lesson, offer)
+                    except Exception as exc:  # noqa: BLE001 - publisher is the final gate
+                        print(f"::warning::per-reel PDF for {lid} ({offer.get('pdf')}) "
+                              f"not landed in docs/ ({type(exc).__name__}: {exc}); "
+                              "publisher will regenerate or fall back to catalog")
                 store.write_json(store.STATE / "ready" / f"{lid}.json", {
                     k: r[k] for k in ("lesson_id", "title", "domain", "run_id", "artifact", "sha256",
                                       "series_label", "hook", "caption_preview")} | {"created": r["finished"], "meta": r.get("meta") or {},
