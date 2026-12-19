@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19T21:52:28Z",
+  "checked": "2026-12-19T21:53:01Z",
   "level": "amber",
   "problems": [
     "last run failed for: hook_specialist",
@@ -25,7 +25,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-19T21:03:35Z"
+      "at": "2026-12-19T21:52:28Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -73,7 +73,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-19T07:10:27Z"
+      "at": "2026-12-19T21:52:38Z"
     },
     "publisher": {
       "status": "ok",
