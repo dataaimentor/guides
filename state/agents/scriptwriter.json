@@ -1,8 +1,110 @@
 {
   "agent": "scriptwriter",
-  "runs": 242,
+  "runs": 245,
   "failures": 162,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T07:04:00Z",
+      "finished": "2026-12-19T07:04:10Z",
+      "seconds": 10.34,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[replace / swap list] 6 scenes, 86 words: flow > replace > replace > terminal > points > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d7c8cfcb4e40",
+          "fd87e5ab0abb",
+          "e02af250f3c5",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T06:30:11Z",
+      "finished": "2026-12-19T06:58:09Z",
+      "seconds": 1678.56,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "[Incident file / replace] 6 scenes, 85 words: scenario > replace > replace > replace > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "79870016a8d8",
+          "3c5ab17d7f5d",
+          "f9d0c79524bb",
+          "e300861a2c89",
+          "25dca632f330"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 8
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T06:29:58Z",
+      "finished": "2026-12-19T06:59:18Z",
+      "seconds": 1760.03,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "[Incident file / replace] 6 scenes, 118 words: scenario > replace > code > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "93a77eae572c",
+          "c662b96f975d",
+          "1a1d067146b3",
+          "7db01f6be362",
+          "fecb3a6c3643"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 16
+    },
     {
       "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
       "status": "failed",
@@ -240,96 +342,46 @@
       },
       "models": [],
       "model_failures": 10
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "failed",
-      "started": "2026-12-18T05:53:50Z",
-      "finished": "2026-12-18T06:30:32Z",
-      "seconds": 2202.75,
-      "run_id": "50235395516",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "aecd149e26ba",
-          "44465d22866d",
-          "2974e84e9a41",
-          "7bdb9c8dd731",
-          "06d87950cf58"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 18
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "failed",
-      "started": "2026-12-18T05:53:43Z",
-      "finished": "2026-12-18T06:11:10Z",
-      "seconds": 1047.64,
-      "run_id": "50235395516",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[0].cause: text required | minimaxai/minimax-m3.1-flash: scenes[4].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | nvidia/nemotron-3-ultra-550b-a55b: scenes[4].old: 18 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[6].cta: 38 chars, max 36",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "3c5ab17d7f5d",
-          "385a803023dc",
-          "ba4c53986289",
-          "88cd00998bd7",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Kafka Consumer in Python (Avro)",
-      "status": "failed",
-      "started": "2026-12-17T21:20:22Z",
-      "finished": "2026-12-17T21:39:08Z",
-      "seconds": 1125.77,
-      "run_id": "50159318069",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "7d27ec349a7c",
-          "510945cd960d"
-        ]
-      },
-      "models": [],
-      "model_failures": 16
     }
   ],
   "last": {
-    "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-    "status": "failed",
-    "started": "2026-12-18T14:40:01Z",
-    "finished": "2026-12-18T15:09:05Z",
-    "seconds": 1744.44,
-    "run_id": "50317395063",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-    "log": [],
+    "subject": "Data Contracts & Testing Frameworks",
+    "status": "ok",
+    "started": "2026-12-19T07:04:00Z",
+    "finished": "2026-12-19T07:04:10Z",
+    "seconds": 10.34,
+    "run_id": "50454388386",
+    "error": null,
+    "log": [
+      "editor: draft ships as written",
+      "[replace / swap list] 6 scenes, 86 words: flow > replace > replace > terminal > points > recap"
+    ],
     "decisions": {
       "recalled": [
-        "79870016a8d8",
-        "3c5ab17d7f5d",
-        "f9d0c79524bb",
-        "25dca632f330",
-        "dc3a5c3f3887"
-      ]
+        "d7c8cfcb4e40",
+        "fd87e5ab0abb",
+        "e02af250f3c5",
+        "abac9b44cf45",
+        "c0057ac6a94d"
+      ],
+      "research_facts": 4,
+      "critique": {
+        "critique": "on",
+        "critique_points": 0
+      },
+      "format": {
+        "format": "replace",
+        "device": "swap list"
+      }
     },
-    "models": [],
-    "model_failures": 16
+    "models": [
+      "groq:openai/gpt-oss-120b",
+      "groq:openai/gpt-oss-20b"
+    ],
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--12",
+  "title": "Exactly‑Once Across Multi‑Step Pipelines",
+  "domain": "data-engineering",
+  "run_id": "50454388386",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--12",
+  "sha256": "148eea4bf080b5fbbfd7e3a56b4890799278940137aa52568d5b341f5c3a3837",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift.",
+    "pattern": "contrarian",
+    "score": 7.0,
+    "why": "Challenges a common belief with a clear consequence.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "contrarian",
+      "cover_arm": "question",
+      "theta": 0.1468
+    },
+    "cover_style": "question",
+    "cover_title": "Is at‑least‑once really safe for pipelines?"
+  },
+  "caption_preview": "📘 Comment EXACTLYONCE and I'll DM you the free 30-page Exactly‑Once Across Multi‑Step Pipelines Guide PDF.\n\nIs at‑least‑once really safe for pipelines?\n\nStreami",
+  "created": "2026-12-19T07:04:21Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "replace",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "EXACTLYONCE",
+    "title": "Exactly‑Once Across Multi‑Step Pipelines Guide",
+    "pdf": "reel-exactlyonce.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--12",
+    "specific": true
+  }
+}

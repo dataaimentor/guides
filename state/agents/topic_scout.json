@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 58,
+  "runs": 59,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-19T06:28:28Z",
+      "finished": "2026-12-19T06:28:28Z",
+      "seconds": 0.05,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "Data Engineering: 50 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 50,
+        "next_lessons": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Exactly‑Once Across Multi‑Step Pipelines",
+          "Data Contracts & Testing Frameworks",
+          "Great Expectations Suite for JSON Logs",
+          "Why data format choice matters"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-14T21:41:14Z",
-      "finished": "2026-12-14T21:41:14Z",
-      "seconds": 0.01,
-      "run_id": "49399736441",
-      "error": null,
-      "log": [
-        "Data Engineering: 60 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 60,
-        "next_lessons": [
-          "Implementing Data Quality Tests",
-          "Kafka Consumer in Python (Avro)",
-          "Low‑Latency Ingestion on Limited Bandwidth",
-          "Object Storage vs Columnar Warehouse",
-          "Delta Lake on S3 with PySpark"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-18T14:38:42Z",
-    "finished": "2026-12-18T14:38:42Z",
-    "seconds": 0.02,
-    "run_id": "50317395063",
+    "started": "2026-12-19T06:28:28Z",
+    "finished": "2026-12-19T06:28:28Z",
+    "seconds": 0.05,
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "Data Engineering: 51 lessons waiting (target 14)"
+      "Data Engineering: 50 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 51,
+      "backlog": 50,
       "next_lessons": [
         "Job Stalls Due to Skewed Join – Root Cause & Fix",
-        "Dynamic Task Mapping for Per‑Customer Pipelines",
         "Exactly‑Once Across Multi‑Step Pipelines",
         "Data Contracts & Testing Frameworks",
-        "Great Expectations Suite for JSON Logs"
+        "Great Expectations Suite for JSON Logs",
+        "Why data format choice matters"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

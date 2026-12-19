@@ -1,8 +1,98 @@
 {
   "agent": "video_producer",
-  "runs": 80,
+  "runs": 83,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T07:07:16Z",
+      "finished": "2026-12-19T07:09:05Z",
+      "seconds": 109.65,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "rendered 46.83s, 1124 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 46.83,
+          "frames": 1124,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T07:01:19Z",
+      "finished": "2026-12-19T07:03:12Z",
+      "seconds": 113.01,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "rendered 69.23s, 1661 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 69.23,
+          "frames": 1661,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T07:00:08Z",
+      "finished": "2026-12-19T07:01:50Z",
+      "seconds": 101.77,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "rendered 46.61s, 1119 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 46.61,
+          "frames": 1119,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
       "status": "ok",
@@ -258,124 +348,31 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:36:43Z",
-      "finished": "2026-12-15T15:38:25Z",
-      "seconds": 101.47,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "rendered 49.22s, 1181 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.22,
-          "frames": 1181,
-          "voice": "am_michael",
-          "text_scale": [
-            0.92,
-            1,
-            1,
-            1,
-            0.48,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T11:17:22Z",
-      "finished": "2026-12-15T11:19:08Z",
-      "seconds": 106.06,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "rendered 66.67s, 1600 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 66.67,
-          "frames": 1600,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            0.48,
-            1,
-            1,
-            0.84,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:21:31Z",
-      "finished": "2026-12-13T15:23:00Z",
-      "seconds": 89.32,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "rendered 52.16s, 1252 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.16,
-          "frames": 1252,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T14:49:39Z",
-    "finished": "2026-12-18T14:50:50Z",
-    "seconds": 70.66,
-    "run_id": "50317395063",
+    "started": "2026-12-19T07:07:16Z",
+    "finished": "2026-12-19T07:09:05Z",
+    "seconds": 109.65,
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "rendered 55.25s, 1326 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 46.83s, 1124 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 55.25,
-        "frames": 1326,
+        "duration_sec": 46.83,
+        "frames": 1124,
         "voice": "am_michael",
         "text_scale": [
-          0.84,
-          0.48,
           1,
           1,
           1,
-          0.96,
-          0.48,
+          1,
+          1,
+          1,
           1
         ]
       }
@@ -386,5 +383,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

@@ -1,8 +1,304 @@
 {
   "agent": "video_qa",
-  "runs": 79,
+  "runs": 82,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T07:09:06Z",
+      "finished": "2026-12-19T07:09:53Z",
+      "seconds": 47.97,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T07:03:13Z",
+      "finished": "2026-12-19T07:04:21Z",
+      "seconds": 68.53,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "not run: vision_review",
+        "APPROVED - 11/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 11,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 1
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T07:01:50Z",
+      "finished": "2026-12-19T07:02:30Z",
+      "seconds": 40.51,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
       "status": "ok",
@@ -898,317 +1194,15 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T11:19:08Z",
-      "finished": "2026-12-15T11:21:42Z",
-      "seconds": 154.18,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:23:00Z",
-      "finished": "2026-12-13T15:23:47Z",
-      "seconds": 46.07,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:19:01Z",
-      "finished": "2026-12-13T15:19:56Z",
-      "seconds": 55.3,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Floating text fragment 'query.' at the bottom of the frame looks like a rendering error.\"}, {\"scene\": 3, \"problem\": \"Floating text fragment 'side is tiny.' at the bottom; "
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "vision_review"
-          ],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected a reel on vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Floating text fragment 'query.' at the bottom of the frame looks like a rendering error.\"}, {\"scene\": 3, \"probl"
-        ]
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T14:50:50Z",
-    "finished": "2026-12-18T14:51:38Z",
-    "seconds": 48.02,
-    "run_id": "50317395063",
+    "started": "2026-12-19T07:09:06Z",
+    "finished": "2026-12-19T07:09:53Z",
+    "seconds": 47.97,
+    "run_id": "50454388386",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1304,5 +1298,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

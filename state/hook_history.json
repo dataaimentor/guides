@@ -148,5 +148,23 @@
     "pattern": "story",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--11"
+  },
+  {
+    "spoken": "After salting the country key, our job dropped from 2 hours to 15 minutes.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--09"
+  },
+  {
+    "spoken": "Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift.",
+    "pattern": "contrarian",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--12"
+  },
+  {
+    "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
+    "pattern": "challenge",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--13"
   }
 ]

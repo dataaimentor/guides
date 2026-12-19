@@ -1,8 +1,86 @@
 {
   "agent": "copyright_guard",
-  "runs": 32,
+  "runs": 35,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T06:28:37Z",
+      "finished": "2026-12-19T06:28:37Z",
+      "seconds": 0.01,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T06:28:33Z",
+      "finished": "2026-12-19T06:28:33Z",
+      "seconds": 0.01,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T06:28:32Z",
+      "finished": "2026-12-19T06:28:32Z",
+      "seconds": 0.01,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Exactly‑Once Across Multi‑Step Pipelines",
       "status": "ok",
@@ -228,101 +306,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-17T21:16:03Z",
-      "finished": "2026-12-17T21:16:03Z",
-      "seconds": 0.01,
-      "run_id": "50159318069",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-17T14:40:30Z",
-      "finished": "2026-12-17T14:40:30Z",
-      "seconds": 0.01,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-17T14:40:26Z",
-      "finished": "2026-12-17T14:40:26Z",
-      "seconds": 0.0,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T09:50:09Z",
-    "finished": "2026-12-18T09:50:09Z",
+    "started": "2026-12-19T06:28:37Z",
+    "finished": "2026-12-19T06:28:37Z",
     "seconds": 0.01,
-    "run_id": "50269856989",
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 2 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
-          "arXiv (open)",
-          "arXiv (open)"
+          "Wikipedia (open)",
+          "Wikipedia (open)",
+          "Wikipedia (open)",
+          "Wikipedia (open)"
         ]
       }
     },
@@ -332,5 +337,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-18T10:37:01Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

@@ -288,5 +288,41 @@
     "lesson_id": "data-engineering--m01-t02-data-lifecycle--11",
     "at": "2026-12-18T14:51:38Z",
     "template": "window"
+  },
+  {
+    "layout": "split",
+    "background": "blobs",
+    "font_pair": "geometric",
+    "transition": "fade",
+    "caption_style": "reveal",
+    "hue_family": "h10",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+    "at": "2026-12-19T07:02:31Z",
+    "template": "orbit"
+  },
+  {
+    "layout": "serif",
+    "background": "grid",
+    "font_pair": "editorial",
+    "transition": "wipe",
+    "caption_style": "reveal",
+    "hue_family": "h4",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--12",
+    "at": "2026-12-19T07:04:21Z",
+    "template": "orbit"
+  },
+  {
+    "layout": "centered",
+    "background": "dots",
+    "font_pair": "editorial",
+    "transition": "fade",
+    "caption_style": "lower",
+    "hue_family": "h4",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--13",
+    "at": "2026-12-19T07:09:54Z",
+    "template": "orbit"
   }
 ]

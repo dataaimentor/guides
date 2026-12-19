@@ -1,22 +1,23 @@
 {
-  "checked": "2026-12-19T01:25:17Z",
+  "checked": "2026-12-19T07:10:19Z",
   "level": "amber",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
-    "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 50,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 47,
   "course_progress": {
     "posted": 22,
     "planned_lessons": 74
   },
   "next_up": [
-    "Dynamic Task Mapping for Per‑Customer Pipelines"
+    "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "Job Stalls Due to Skewed Join – Root Cause & Fix",
+    "Exactly‑Once Across Multi‑Step Pipelines",
+    "Data Contracts & Testing Frameworks"
   ],
   "parked": [
     "Kafka Consumer in Python (Avro)"
@@ -24,7 +25,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-18T15:09:26Z"
+      "at": "2026-12-19T06:28:28Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +33,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-18T14:38:42Z"
+      "at": "2026-12-19T06:28:28Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,31 +41,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-18T14:38:42Z"
+      "at": "2026-12-19T06:28:37Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-18T09:50:09Z"
+      "at": "2026-12-19T06:28:37Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-18T15:09:05Z"
+      "status": "ok",
+      "at": "2026-12-19T07:04:10Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-18T14:42:12Z"
+      "at": "2026-12-19T07:04:44Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-18T14:49:39Z"
+      "at": "2026-12-19T07:07:15Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-18T14:50:50Z"
+      "at": "2026-12-19T07:09:05Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-18T14:51:38Z"
+      "at": "2026-12-19T07:09:53Z"
     },
     "engagement_analyst": {
       "status": "ok",

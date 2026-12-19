@@ -4,5 +4,23 @@
     "title": "ETL vs ELT Paradigm Shift Guide",
     "pdf": "reel-etl.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t02-data-lifecycle--09": {
+    "keyword": "JOBSTALLS",
+    "title": "Job Stalls Due to Skewed Join – Root Cause & Fix Guide",
+    "pdf": "reel-jobstalls.pdf",
+    "pages": 30
+  },
+  "data-engineering--m01-t02-data-lifecycle--12": {
+    "keyword": "EXACTLYONCE",
+    "title": "Exactly‑Once Across Multi‑Step Pipelines Guide",
+    "pdf": "reel-exactlyonce.pdf",
+    "pages": 30
+  },
+  "data-engineering--m01-t02-data-lifecycle--13": {
+    "keyword": "CONTRACTS",
+    "title": "Data Contracts & Testing Frameworks Guide",
+    "pdf": "reel-contracts.pdf",
+    "pages": 30
   }
 }

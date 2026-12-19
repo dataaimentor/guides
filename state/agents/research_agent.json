@@ -1,8 +1,92 @@
 {
   "agent": "research_agent",
-  "runs": 43,
+  "runs": 46,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T06:28:33Z",
+      "finished": "2026-12-19T06:28:37Z",
+      "seconds": 4.22,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Unit testing checks isolated code to ensure it behaves as expected.",
+          "Many test automation frameworks support unit, integration, and system testing.",
+          "Data governance provides policies and standards that guide data creation, management, and reuse.",
+          "Data management involves handling data as a valuable resource for analytical decision making."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T06:28:32Z",
+      "finished": "2026-12-19T06:28:33Z",
+      "seconds": 1.16,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 11,
+          "approved": 6
+        },
+        "facts": [
+          "KGpipe provides a framework for defining and running reproducible multi-step data integration pipelines.",
+          "LSST Science Pipelines assemble modular components into end-to-end workflows that generate nightly alerts and data releases.",
+          "Product lifecycle management links people, data, and processes across a product’s entire lifespan.",
+          "Fact tables sit at the core of star schemas, linking measurements to dimension keys."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T06:28:28Z",
+      "finished": "2026-12-19T06:28:32Z",
+      "seconds": 3.41,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "LEO is a tool that traces GPU stalls back to the original source instructions, providing root‑cause explanations.",
+          "Data management involves handling data as a valuable resource to support analysis and decision‑making.",
+          "Partial Trajectory Regression offers a root‑cause analysis method for wafer defects, handling variable‑length process routes.",
+          "Byzantine‑resilient distributed optimization algorithms must tolerate corrupted workers while aggregating data across machines."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
       "status": "ok",
@@ -227,111 +311,38 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T05:52:11Z",
-      "finished": "2026-12-18T05:52:16Z",
-      "seconds": 4.81,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Over half of the Top 500 supercomputers now use GPU accelerators.",
-          "Developers often see where stalls happen but lack explanations for their causes.",
-          "Data management involves all practices for handling data as a valuable organizational resource.",
-          "In distributed optimization, some worker nodes may act maliciously, corrupting computations."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T05:52:07Z",
-      "finished": "2026-12-18T05:52:11Z",
-      "seconds": 4.19,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Apache Spark has been applied to LSST-like astronomical surveys, using a custom spark-fits connector for large FITS files.",
-          "Stream processing treats continuous event sequences as primary inputs and outputs, enabling real‑time dataflow and reactive computation.",
-          "Data engineering builds data pipelines and storage to make datasets ready for analysis and machine‑learning tasks.",
-          "Streaming media delivers multimedia packets in real time, contrasting with downloading whole files before playback."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-17T21:16:01Z",
-      "finished": "2026-12-17T21:16:03Z",
-      "seconds": 1.73,
-      "run_id": "50159318069",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Stream processing views time‑ordered event sequences as the core inputs and outputs of computation.",
-          "Apache Spark processes massive FITS astronomy files using a custom spark‑fits connector for distributed analysis.",
-          "Data engineering builds systems that collect, store, and prepare data for downstream analysis and machine learning.",
-          "Streaming media transmits multimedia packets in real time, unlike downloading whole files before playback."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T14:38:42Z",
-    "finished": "2026-12-18T14:38:42Z",
-    "seconds": 0.0,
-    "run_id": "50317395063",
+    "started": "2026-12-19T06:28:33Z",
+    "finished": "2026-12-19T06:28:37Z",
+    "seconds": 4.22,
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "daily token budget low: skipping research (the lesson ships on its key points)"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
-      "skipped": "daily token budget low"
+      "sources": {
+        "found": 9,
+        "approved": 6
+      },
+      "facts": [
+        "Unit testing checks isolated code to ensure it behaves as expected.",
+        "Many test automation frameworks support unit, integration, and system testing.",
+        "Data governance provides policies and standards that guide data creation, management, and reuse.",
+        "Data management involves handling data as a valuable resource for analytical decision making."
+      ]
     },
-    "models": [],
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
     "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

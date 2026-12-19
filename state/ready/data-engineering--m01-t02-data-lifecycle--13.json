@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--13",
+  "title": "Data Contracts & Testing Frameworks",
+  "domain": "data-engineering",
+  "run_id": "50454388386",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--13",
+  "sha256": "582c915a24e8e1424e7f0e421970b710384d48604b9c1ed44c8bc0e50a10f60d",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
+    "pattern": "challenge",
+    "score": 6.0,
+    "why": "Invites direct comparison, prompting engagement.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "challenge",
+      "cover_arm": "versus",
+      "trials": 2
+    },
+    "cover_style": "versus",
+    "cover_title": "Custom checks vs JSON Schema"
+  },
+  "caption_preview": "📘 Comment CONTRACTS and I'll DM you the free 30-page Data Contracts & Testing Frameworks Guide PDF.\n\nCustom checks vs JSON Schema\n\nWhen pipelines evolve, schema",
+  "created": "2026-12-19T07:09:54Z",
+  "meta": {
+    "format": "replace",
+    "device": "swap list",
+    "sources": 2,
+    "template": "orbit",
+    "critique": "on",
+    "critique_points": 0
+  },
+  "lead_magnet": {
+    "keyword": "CONTRACTS",
+    "title": "Data Contracts & Testing Frameworks Guide",
+    "pdf": "reel-contracts.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--13",
+    "specific": true
+  }
+}

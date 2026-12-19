@@ -1,8 +1,98 @@
 {
   "agent": "supervisor",
-  "runs": 183,
+  "runs": 186,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-19T07:10:19Z",
+      "finished": "2026-12-19T07:10:19Z",
+      "seconds": 0.0,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "3 reels approved into the buffer, 0 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Exactly‑Once Across Multi‑Step Pipelines",
+          "Data Contracts & Testing Frameworks"
+        ],
+        "rejected_or_failed": [],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 7,
+          "audience_insight": 15,
+          "fact": 124,
+          "taught": 22,
+          "style_rule": 0,
+          "hook_result": 20
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-19T06:28:28Z",
+      "finished": "2026-12-19T06:28:28Z",
+      "seconds": 0.0,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "Exactly‑Once Across Multi‑Step Pipelines",
+          "Data Contracts & Testing Frameworks"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-19T06:28:28Z",
+      "finished": "2026-12-19T06:28:28Z",
+      "seconds": 0.0,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -266,126 +356,35 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-18T06:46:09Z",
-      "finished": "2026-12-18T06:46:09Z",
-      "seconds": 0.0,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "buffer 1 ready, target 4 - making 3"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 122392,
-          "left_today": 377608,
-          "per_lesson": 60000,
-          "reels_that_fit": 3
-        },
-        "buffer": {
-          "ready": 1,
-          "target": 4,
-          "to_make": 3
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-18T06:31:10Z",
-      "finished": "2026-12-18T06:31:10Z",
-      "seconds": 0.0,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "0 reels approved into the buffer, 3 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [],
-        "rejected_or_failed": [
-          "data-engineering--m01-t02-data-lifecycle--08",
-          "data-engineering--m01-t02-data-lifecycle--09",
-          "data-engineering--m01-t02-data-lifecycle--10"
-        ],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 6,
-          "audience_insight": 14,
-          "fact": 92,
-          "taught": 19,
-          "style_rule": 0,
-          "hook_result": 16
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-18T05:52:07Z",
-      "finished": "2026-12-18T05:52:07Z",
-      "seconds": 0.01,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "claimed 3 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Spark Structured Streaming Window Aggregation",
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Airflow DAG Design Patterns"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-18T15:09:26Z",
-    "finished": "2026-12-18T15:09:26Z",
+    "started": "2026-12-19T07:10:19Z",
+    "finished": "2026-12-19T07:10:19Z",
     "seconds": 0.0,
-    "run_id": "50317395063",
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 1 sent back to the backlog",
-      "shared memory: 1 new records, 0 expired"
+      "3 reels approved into the buffer, 0 sent back to the backlog"
     ],
     "decisions": {
       "approved": [
-        "Dynamic Task Mapping for Per‑Customer Pipelines"
+        "Job Stalls Due to Skewed Join – Root Cause & Fix",
+        "Exactly‑Once Across Multi‑Step Pipelines",
+        "Data Contracts & Testing Frameworks"
       ],
-      "rejected_or_failed": [
-        "data-engineering--m01-t02-data-lifecycle--09"
-      ],
+      "rejected_or_failed": [],
       "memory": {
-        "new": 1,
+        "new": 0,
         "expired": 0,
         "qa_lesson": 7,
-        "audience_insight": 14,
-        "fact": 113,
+        "audience_insight": 15,
+        "fact": 124,
         "taught": 22,
         "style_rule": 0,
-        "hook_result": 16
+        "hook_result": 20
       }
     },
     "models": [],
@@ -394,5 +393,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-18T15:09:33Z"
+  "updated": "2026-12-19T07:10:27Z"
 }

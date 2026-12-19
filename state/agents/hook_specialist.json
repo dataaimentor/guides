@@ -1,8 +1,142 @@
 {
   "agent": "hook_specialist",
-  "runs": 60,
+  "runs": 63,
   "failures": 3,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T07:04:10Z",
+      "finished": "2026-12-19T07:04:44Z",
+      "seconds": 34.24,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "picked [challenge] Can you spot the difference? Custom checks vs JSON Schema contracts – which wins? | cover versus: Custom checks vs JSON Schema (score 6.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "cd85214a5a61",
+          "18f88d845341",
+          "317c87f92b63",
+          "09dc806afad0",
+          "5ddf29a02896"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "challenge",
+          "cover_arm": "versus",
+          "trials": 2
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Custom checks vs JSON Schema",
+          "sticker": "Pick the winner",
+          "a": "Custom checks",
+          "b": "JSON Schema"
+        },
+        "hook": {
+          "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
+          "pattern": "challenge",
+          "score": 6.0,
+          "adjusted": 2.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T06:59:18Z",
+      "finished": "2026-12-19T06:59:31Z",
+      "seconds": 12.46,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "picked [contrarian] Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift. | cover question: Is at‑least‑once really safe for pipelines? (score 7.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "6a754e89d847",
+          "e2fbd328146b",
+          "0354c74feca4",
+          "18f88d845341",
+          "5ddf29a02896"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "contrarian",
+          "cover_arm": "question",
+          "theta": 0.1468
+        },
+        "cover": {
+          "style": "question",
+          "title": "Is at‑least‑once really safe for pipelines?",
+          "sticker": "Think again"
+        },
+        "hook": {
+          "spoken": "Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift.",
+          "pattern": "contrarian",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T06:58:09Z",
+      "finished": "2026-12-19T06:58:18Z",
+      "seconds": 8.19,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "picked [number] After salting the country key, our job dropped from 2 hours to 15 minutes. | cover number: From 2 h to ==15 min== (score 9.0, similarity 0.08)"
+      ],
+      "decisions": {
+        "recalled": [
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "number",
+          "cover_arm": "number",
+          "theta": 0.1252
+        },
+        "cover": {
+          "style": "number",
+          "title": "From 2 h to ==15 min==",
+          "big": "15 min"
+        },
+        "hook": {
+          "spoken": "After salting the country key, our job dropped from 2 hours to 15 minutes.",
+          "pattern": "number",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
       "status": "ok",
@@ -404,179 +538,46 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T11:14:27Z",
-      "finished": "2026-12-15T11:14:47Z",
-      "seconds": 20.3,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "picked [number] Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms. | cover number: ==5×== fewer packets keep latency <200 ms (score 7.0, similarity 0.09)"
-      ],
-      "decisions": {
-        "recalled": [
-          "5ddf29a02896",
-          "49c443b0af8a",
-          "6ca33deaf459",
-          "e2fbd328146b",
-          "bc4131a6cddc"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "number",
-          "cover_arm": "number",
-          "trials": 0
-        },
-        "cover": {
-          "style": "number",
-          "title": "==5×== fewer packets keep latency <200 ms",
-          "sticker": "Edge batching wins",
-          "big": "5×"
-        },
-        "hook": {
-          "spoken": "Batching at the edge reduces outbound messages by 5×, keeping latency under 200 ms.",
-          "pattern": "number",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:11:06Z",
-      "finished": "2026-12-13T15:11:10Z",
-      "seconds": 3.81,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "picked [question] Is your warehouse re-computing the same aggregation every single hour? | cover question: Re-computing ==aggregations==? (score 8.0, similarity 0.06)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "question",
-          "cover_arm": "question",
-          "trials": 1
-        },
-        "cover": {
-          "style": "question",
-          "title": "Re-computing ==aggregations==?",
-          "sticker": "Check your history"
-        },
-        "hook": {
-          "spoken": "Is your warehouse re-computing the same aggregation every single hour?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Data Contracts with Product Teams",
-      "status": "ok",
-      "started": "2026-12-13T15:10:02Z",
-      "finished": "2026-12-13T15:10:37Z",
-      "seconds": 34.86,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "picked [question] What if you could catch a breaking schema change before the pipeline runs? | cover question: Can you validate schema in CI? (score 9.0, similarity 0.19)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "question",
-          "cover_arm": "question",
-          "theta": 0.1527
-        },
-        "cover": {
-          "style": "question",
-          "title": "Can you validate schema in CI?",
-          "sticker": "Catch errors early"
-        },
-        "hook": {
-          "spoken": "What if you could catch a breaking schema change before the pipeline runs?",
-          "pattern": "question",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T14:41:38Z",
-    "finished": "2026-12-18T14:42:12Z",
-    "seconds": 33.92,
-    "run_id": "50317395063",
+    "started": "2026-12-19T07:04:10Z",
+    "finished": "2026-12-19T07:04:44Z",
+    "seconds": 34.24,
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "picked [story] When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits. | cover versus: Manual DAGs vs ==Dynamic== mapping (score 9.0, similarity 0.04)"
+      "picked [challenge] Can you spot the difference? Custom checks vs JSON Schema contracts – which wins? | cover versus: Custom checks vs JSON Schema (score 6.0, similarity 0.05)"
     ],
     "decisions": {
       "recalled": [
-        "6a754e89d847",
-        "5e3d7f34e6ac",
-        "e2fbd328146b",
-        "0354c74feca4",
-        "499c88255512"
+        "cd85214a5a61",
+        "18f88d845341",
+        "317c87f92b63",
+        "09dc806afad0",
+        "5ddf29a02896"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "story",
+        "mode": "explore",
+        "arm": "challenge",
         "cover_arm": "versus",
-        "theta": 0.1309
+        "trials": 2
       },
       "cover": {
         "style": "versus",
-        "title": "Manual DAGs vs ==Dynamic== mapping",
-        "sticker": "Saved a day",
-        "a": "Manual",
-        "b": "Dynamic"
+        "title": "Custom checks vs JSON Schema",
+        "sticker": "Pick the winner",
+        "a": "Custom checks",
+        "b": "JSON Schema"
       },
       "hook": {
-        "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
-        "pattern": "story",
-        "score": 9.0,
-        "adjusted": 9.0,
+        "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
+        "pattern": "challenge",
+        "score": 6.0,
+        "adjusted": 2.0,
         "candidates": 5
       }
     },
@@ -588,5 +589,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }

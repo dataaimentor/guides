@@ -1,43 +1,38 @@
 {
-  "run_id": "50317395063",
-  "checked": "2026-12-18T15:09:26Z",
+  "run_id": "50454388386",
+  "checked": "2026-12-19T07:10:19Z",
   "stats": {
-    "claimed": 2,
-    "approved": 1,
-    "tokens": 91528,
-    "tokens_per_approved": 91528,
+    "claimed": 3,
+    "approved": 3,
+    "tokens": 124591,
+    "tokens_per_approved": 41530,
     "agents": {
-      "scriptwriter": 2,
-      "hook_specialist": 1,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 2,
-      "supervisor": 3,
+      "scriptwriter": 3,
+      "hook_specialist": 3,
+      "art_director": 3,
+      "video_producer": 3,
+      "video_qa": 3,
+      "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 2
+      "research_agent": 3,
+      "copyright_guard": 3
     },
-    "failed_runs": 1,
-    "qa_reels": 1,
-    "model_calls": 32,
-    "model_failures": 24
+    "failed_runs": 0,
+    "qa_reels": 3,
+    "model_calls": 43,
+    "model_failures": 28
   },
   "problems": [
     {
-      "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 1x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
-      "severity": "high"
-    },
-    {
-      "key": "junk:no_illustrations",
-      "title": "No illustrations were drawn",
-      "detail": "0 of 5 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
+      "key": "qa_skipped:vision_review",
+      "title": "QA check vision_review was skipped",
+      "detail": "skipped on 1 of 3 reels: the reel was approved without it",
       "severity": "high"
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "5 of 6 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "9 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"

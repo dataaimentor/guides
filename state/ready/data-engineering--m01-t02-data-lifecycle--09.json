@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+  "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+  "domain": "data-engineering",
+  "run_id": "50454388386",
+  "artifact": "reel-data-engineering--m01-t02-data-lifecycle--09",
+  "sha256": "cdb7bb1a0ef092c9fb2b23243c5bb8e0c012f3bb276bcc95e2da8efbe9de0f75",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "After salting the country key, our job dropped from 2 hours to 15 minutes.",
+    "pattern": "number",
+    "score": 9.0,
+    "why": "Shows a concrete, measurable improvement.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "number",
+      "cover_arm": "number",
+      "theta": 0.1252
+    },
+    "cover_style": "number",
+    "cover_title": "From 2 h to 15 min"
+  },
+  "caption_preview": "📘 Comment JOBSTALLS and I'll DM you the free 30-page Job Stalls Due to Skewed Join – Root Cause & Fix Guide PDF.\n\nFrom 2 h to 15 min\n\nNightly Spark job stalled ",
+  "created": "2026-12-19T07:02:31Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "replace",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "JOBSTALLS",
+    "title": "Job Stalls Due to Skewed Join – Root Cause & Fix Guide",
+    "pdf": "reel-jobstalls.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t02-data-lifecycle--09",
+    "specific": true
+  }
+}

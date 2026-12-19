@@ -1,8 +1,260 @@
 {
   "agent": "art_director",
-  "runs": 83,
+  "runs": 86,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Data Contracts & Testing Frameworks",
+      "status": "ok",
+      "started": "2026-12-19T07:04:45Z",
+      "finished": "2026-12-19T07:07:15Z",
+      "seconds": 150.86,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "Contracts shape data reliability | centered / editorial / fade / dots / dark h4 | adjusted: transition: zoom -> fade",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dim data‑center hallway with humming racks, amber glow on the floor, and a glass wall showing a city skyline",
+        "scene_plan": [
+          {
+            "art": "a sleek data‑center corridor with polished concrete floor, ambient teal strip lighting, and a distant wall of server racks; upper half empty for headline",
+            "mascot": "big"
+          },
+          {
+            "art": "a top‑down view of a pipeline diagram drawn on a frosted glass panel, soft shadows under each node, background of dimmed server glow",
+            "mascot": "corner"
+          },
+          {
+            "art": "a torn contract paper lying on a metal desk, a bright red X hovering above the old clause, a fresh contract sheet sliding in from the right",
+            "mascot": "corner"
+          },
+          {
+            "art": "the same desk now shows a clean code snippet on a monitor, a green checkmark appears over the new clause, background lights pulse gently",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a dark wall of stacked data bricks, each brick highlighted in turn, soft spotlight from above, space left at top for bullet list",
+            "mascot": "corner"
+          },
+          {
+            "art": "a calm server room vista at dusk, windows showing city lights, a faint glow outlines a badge labeled “next lesson”, space below for recap text",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Contracts shape data reliability",
+        "brief": "Use a dark, muted palette anchored at hue 123, with a complementary accent at +180 degrees. Centered layout with editorial serif headlines, one *italic accent* word per title. The first frame shows a bold numbered badge #01, a high‑contrast red X over a broken contract icon, and a soft colour blob behind the headline. Each voice cue triggers a single element: the flow diagram slides in from left, the swap list tiles flip in sync with the “stop doing X, do Y” lines, the terminal window types commands with a cursor blink, the points list fades each bullet, and the recap flashes the next lesson badge. Motion stays calm, with slide transitions between scenes.",
+        "design": {
+          "layout": "centered",
+          "background": "dots",
+          "font_pair": "editorial",
+          "transition": "fade",
+          "caption_style": "lower",
+          "hue_family": "h4",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d210e",
+            "ink": "#f6f9f6",
+            "accent": "#f25aea"
+          },
+          "variety_changes": [
+            "transition: zoom -> fade"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--13/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
+      "status": "ok",
+      "started": "2026-12-19T06:59:31Z",
+      "finished": "2026-12-19T07:01:19Z",
+      "seconds": 108.13,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "Broken conveyor belts in a dim factory | serif / editorial / wipe / grid / vivid h4 | adjusted: base_hue moved to 137 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A vast, dim industrial data hall with long rows of server racks glowing with soft violet light, viewed from a high angle looking down a central corridor.",
+        "scene_plan": [
+          {
+            "art": "A wide shot of the server hall, with a single highlighted rack in the center emitting a bright violet pulse, while the surrounding racks are dim and static. The floor is reflective dark concrete.",
+            "mascot": "big"
+          },
+          {
+            "art": "A close-up of a conveyor belt metaphor, where a large, jagged crack splits the visual, sending data cubes tumbling into a dark abyss below. Red warning lights reflect off the metal surfaces.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split view showing two different belt mechanisms side-by-side. The left side is cluttered and tangled with wires, while the right side is sleek, minimal, and automated with smooth, silent motion.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A macro shot of a digital latch closing securely around a data packet, with a satisfying mechanical click visualized as a ripple of light. The background is a blurred grid of server lights.",
+            "mascot": "none"
+          },
+          {
+            "art": "An overhead view of a pipeline where three distinct stations are connected by glowing violet lines. The lines pulse in sequence from left to right, indicating a stable, linear flow of data.",
+            "mascot": "none"
+          },
+          {
+            "art": "A calm, wide shot of the data hall at night, all lights steady and uniform in violet. The atmosphere is quiet and secure, suggesting the incident is resolved and the system is healthy.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Broken conveyor belts in a dim factory",
+        "brief": "The palette is deep charcoal with electric violet accents, evoking a high-stakes control room. The mood is calm but tense, like watching a live incident. For the cover, a large serif headline dominates the center, with a subtle violet glow behind it. The 'replace' device uses a sharp red slash through the old method, followed by a smooth slide-in of the new solution in white. In code scenes, the background remains a clean dark grid; the terminal cursor blinks rhythmically, and the specific line of code highlights in violet as it is spoken. The flow scene shows three distinct nodes connected by dashed lines that solidify one by one. The final recap frame settles into a stable, centered composition with the next topic teased in small, dimmed text. The lens feels like a steady, professional documentary shot, no shaky cam. Keep the upper third of every illustration clear for typography.",
+        "design": {
+          "layout": "serif",
+          "background": "grid",
+          "font_pair": "editorial",
+          "transition": "wipe",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#11692a",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 137 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--12/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+      "status": "ok",
+      "started": "2026-12-19T06:58:18Z",
+      "finished": "2026-12-19T07:00:08Z",
+      "seconds": 109.86,
+      "run_id": "50454388386",
+      "error": null,
+      "log": [
+        "skewed join slowdown | split / geometric / fade / blobs / light h10 | adjusted: base_hue moved to 310 (away from recent colours)",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dim data centre aisle at dusk, rows of humming servers bathed in soft blue light, a large monitor displaying query plans.",
+        "scene_plan": [
+          {
+            "art": "a wide view of a server rack aisle at dusk, soft blue light spilling from panels, a faint data flow diagram floating above the racks",
+            "mascot": "big"
+          },
+          {
+            "art": "a tangled network of pipes representing data streams, one pipe sharply angled causing a jam, red warning lights flicker",
+            "mascot": "corner"
+          },
+          {
+            "art": "a large tile showing a join operation with misaligned keys, a bold red X crosses it, next to a clean aligned tile",
+            "mascot": "none"
+          },
+          {
+            "art": "a code snippet panel with a slow query highlighted, the cursor moves to an indexed column, green check appears",
+            "mascot": "none"
+          },
+          {
+            "art": "a data flow chart with a bottleneck node dimmed, a new parallel path lights up, arrows animate",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "skewed join slowdown",
+        "brief": "split layout with geometric font on a light palette around hue 243, accent offset 180 adds bright contrast. top band holds the numbered badge and title, background blobs drift slowly. cover: eye catches the badge, then the header expands, big mascot appears bottom‑left as title fades in. scenario: focus on the tangled pipe illustration, red X draws on old join as voice mentions problem, corner mascot reacts. each replace: badge reappears top‑right, old tile fades, new element slides in when described. terminal: clean code window fills screen, cursor types with voice, no mascot. recap: brand block slides up, logo top‑right, call‑to‑action fades, reveal captions sync word‑by‑word.",
+        "design": {
+          "layout": "split",
+          "background": "blobs",
+          "font_pair": "geometric",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h10",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f9ebf7",
+            "ink": "#250e21",
+            "accent": "#09711b"
+          },
+          "variety_changes": [
+            "base_hue moved to 310 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--09/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
       "status": "ok",
@@ -768,289 +1020,38 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Implementing Data Quality Tests",
-      "status": "ok",
-      "started": "2026-12-15T15:34:32Z",
-      "finished": "2026-12-15T15:36:43Z",
-      "seconds": 131.0,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "Clean Data, Clear Results | terminal / syne / slide / rings / dark h7 | adjusted: base_hue moved to 229 (away from recent colours); mood -> light",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A quiet nighttime data centre corridor lit by amber server lights, cables hanging overhead, and a large window framing a dim city skyline.",
-        "scene_plan": [
-          {
-            "art": "A dim server rack aisle illuminated by amber strips, the upper half empty for the title badge, floor reflections hint at depth.",
-            "mascot": "big"
-          },
-          {
-            "art": "A wide view of a data pipeline rack with cables coiled, the lower half open for point tiles, subtle glow on connector ports.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A close‑up of a monitoring screen showing a failing data quality rule, red warning icon flashing, space left for the X overlay.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Same screen now displaying a corrected rule, green check mark appearing, background unchanged to highlight swap.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A 3‑D schematic of data flow between storage, processing and validation nodes, soft lighting from the center, clear paths for arrow animation.",
-            "mascot": "corner"
-          },
-          {
-            "art": "An overview of the data centre control wall with multiple screens, one highlighted for the next lesson teaser, ambient blue hue.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Clean Data, Clear Results",
-        "brief": "The reel uses a dark terminal canvas with amber base hue 28 and a cool accent hue around 208. The cover shows a bold badge and the presenter large bottom‑left; the badge pops as the voice says the lesson title. In the points slide the first bullet label appears, then each point tile slides in sync with narration. The code scene reveals a minimal Python snippet; the cursor blinks as each line is spoken. The terminal scene types a real command line, keystrokes animate with each word. The replace device shows a red X over the old test and a green check for the new one, appearing twice. The flow diagram draws arrows linking steps while the voice explains. The recap fades in the next lesson tag and the logo in the top‑right corner.",
-        "design": {
-          "layout": "terminal",
-          "background": "rings",
-          "font_pair": "syne",
-          "transition": "slide",
-          "caption_style": "block",
-          "hue_family": "h7",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0d1021",
-            "ink": "#f6f6f9",
-            "accent": "#f0d24c"
-          },
-          "variety_changes": [
-            "base_hue moved to 229 (away from recent colours)",
-            "mood -> light"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--12/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Low‑Latency Ingestion on Limited Bandwidth",
-      "status": "ok",
-      "started": "2026-12-15T11:14:48Z",
-      "finished": "2026-12-15T11:17:22Z",
-      "seconds": 154.05,
-      "run_id": "49519935265",
-      "error": null,
-      "log": [
-        "Low‑Latency Ingestion on Thin Bandwidth | cards / geometric / zoom / dots / dark h0 | adjusted: base_hue moved to 23 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a dimly lit edge data hub with flickering routers and a rain‑spattered window overlooking a city skyline",
-        "scene_plan": [
-          {
-            "art": "a high‑rise server aisle bathed in deep indigo light, subtle neon outlines on racks, with space above for a floating title card",
-            "mascot": "big"
-          },
-          {
-            "art": "a cramped edge office with a laptop showing intermittent packet loss, rain streaks on the window, muted glow from a single monitor",
-            "mascot": "corner"
-          },
-          {
-            "art": "a rusted pipe leaking data packets into a dark pool, contrasted by a sleek fiber conduit beside it, both under soft spotlight",
-            "mascot": "corner"
-          },
-          {
-            "art": "an overloaded switchboard with tangled cables, next to a compact edge router humming quietly, illuminated by cool blue light",
-            "mascot": "corner"
-          },
-          {
-            "art": "a top‑down view of a data stream flowing through a narrow canyon, particles accelerating toward a glowing gateway",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a minimalist rack with a single LED bar pulsing, a gauge showing 85 % bandwidth utilization, ambient shadows",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Low‑Latency Ingestion on Thin Bandwidth",
-        "brief": "Use a dark cards layout with geometric fonts, base hue 249 and an accent offset of 120 degrees. Background is subtle dots, transition zoom, caption style reveal, motion calm, logo in top‑right. The cover shows a bold title and a #01 badge that pulses as the voice names the lesson. In the scenario scene a small corner mascot reacts while a network‑issue illustration appears. Each replace scene swaps a red‑X over the old method badge for a green check on the new one, with the corner mascot pointing. The flow scene animates an arrow through a data canyon as the narration describes movement. Terminal scene displays typed commands on a clean code window. Stat scene highlights a numeric KPI in accent colour. Recap ends with a sunrise over the data centre and the mascot nodding, inviting the next lesson.",
-        "design": {
-          "layout": "cards",
-          "background": "dots",
-          "font_pair": "geometric",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h0",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#21150d",
-            "ink": "#f9f7f6",
-            "accent": "#4cf08b"
-          },
-          "variety_changes": [
-            "base_hue moved to 23 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "blueprint",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--03/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Performance Tuning a Data Warehouse Query",
-      "status": "ok",
-      "started": "2026-12-13T15:19:56Z",
-      "finished": "2026-12-13T15:21:31Z",
-      "seconds": 95.26,
-      "run_id": "49124669227",
-      "error": null,
-      "log": [
-        "Warehouse query turbo boost | centered / poster / cut / mesh / vivid h3 | adjusted: transition: fade -> cut; base_hue moved to 105 (away from recent colours)",
-        "kept the existing illustrations; only the design changed",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A dim data‑centre corridor at dusk, teal server lights humming, a large window framing a city skyline.",
-        "scene_plan": [
-          {
-            "art": "Rows of glowing teal racks line a dim aisle, soft light from a distant window casts a gentle gradient; space above is clear for headline text.",
-            "mascot": "big"
-          },
-          {
-            "art": "A frustrated engineer peers at a terminal displaying a slow‑running query, a large analog clock hovers above the screen ticking loudly; the scene feels tense yet focused.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A tangled mass of cables representing an inefficient query plan lies across a console, a bold red X hovers over it as a sleek, straight cable slides in to replace it.",
-            "mascot": "none"
-          },
-          {
-            "art": "An overloaded server rack emits heat waves, a red X marks it, and a cooler, organized rack with green indicator lights slides into view, suggesting optimization.",
-            "mascot": "none"
-          },
-          {
-            "art": "A cluttered whiteboard filled with overlapping SQL snippets is crossed out by a red X, then a single clean line of code appears highlighted in yellow, symbolizing simplification.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "The sunrise filters through the data‑centre window, casting warm light over calm racks; a small mascot peeks from the corner as summary text fades in.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Warehouse query turbo boost",
-        "brief": "Use a vivid palette centered on hue 38 with complementary accent at 150°, bright yellow highlights on key words. Layout is centered, poster font pair gives oversized uppercase titles. First frame (cover) shows the bold headline in large poster type with a numbered badge #01 in the top right, a red X graphic ready to appear, and a subtle teal data‑centre backdrop; the mascot stands big bottom‑left. Each scene introduces one element exactly as the voice mentions: scenario shows a slow query clock, replace scenes swap a red‑X’ed old item for a clean new one with slide‑in motion, terminal displays real command lines, recap ends with a call‑to‑follow. Motion is medium, transitions fade, captions reveal 2‑4 words, logo sits top‑left.",
-        "design": {
-          "layout": "centered",
-          "background": "mesh",
-          "font_pair": "poster",
-          "transition": "cut",
-          "caption_style": "none",
-          "hue_family": "h3",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#276911",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "transition: fade -> cut",
-            "base_hue moved to 105 (away from recent colours)"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t01-data-engineering-overview--10/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
+    "subject": "Data Contracts & Testing Frameworks",
     "status": "ok",
-    "started": "2026-12-18T14:48:00Z",
-    "finished": "2026-12-18T14:49:39Z",
-    "seconds": 98.96,
-    "run_id": "50317395063",
+    "started": "2026-12-19T07:04:45Z",
+    "finished": "2026-12-19T07:07:15Z",
+    "seconds": 150.86,
+    "run_id": "50454388386",
     "error": null,
     "log": [
-      "Per‑Customer Pipeline Switch | poster / syne / zoom / mesh / light h1 | adjusted: base_hue moved to 50 (away from recent colours)",
-      "kept the existing illustrations; only the design changed",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "Contracts shape data reliability | centered / editorial / fade / dots / dark h4 | adjusted: transition: zoom -> fade",
+      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A sleek, modern data‑engineer’s workspace with glass walls, soft teal lighting, and a large wall‑mounted diagram of pipelines.",
+      "world": "a dim data‑center hallway with humming racks, amber glow on the floor, and a glass wall showing a city skyline",
       "scene_plan": [
         {
-          "art": "A minimalist glass‑walled office at dusk, soft teal ambient light, a faint outline of a data pipeline on the far wall, empty space above for bold text.",
+          "art": "a sleek data‑center corridor with polished concrete floor, ambient teal strip lighting, and a distant wall of server racks; upper half empty for headline",
           "mascot": "big"
         },
         {
-          "art": "The same office view, foreground shows a rusted pipe model on a sleek desk, dimly lit; a red X hovers ready to appear.",
+          "art": "a top‑down view of a pipeline diagram drawn on a frosted glass panel, soft shadows under each node, background of dimmed server glow",
           "mascot": "corner"
         },
         {
-          "art": null,
+          "art": "a torn contract paper lying on a metal desk, a bright red X hovering above the old clause, a fresh contract sheet sliding in from the right",
+          "mascot": "corner"
+        },
+        {
+          "art": "the same desk now shows a clean code snippet on a monitor, a green checkmark appears over the new clause, background lights pulse gently",
           "mascot": "none"
         },
         {
@@ -1058,45 +1059,44 @@
           "mascot": "none"
         },
         {
-          "art": null,
+          "art": "a dark wall of stacked data bricks, each brick highlighted in turn, soft spotlight from above, space left at top for bullet list",
+          "mascot": "corner"
+        },
+        {
+          "art": "a calm server room vista at dusk, windows showing city lights, a faint glow outlines a badge labeled “next lesson”, space below for recap text",
           "mascot": "none"
-        },
-        {
-          "art": "A floating holographic flow chart projected from a central console, lines glowing teal, arrows pointing from one block to the next, dark background for contrast.",
-          "mascot": "corner"
-        },
-        {
-          "art": "Desk now holds a polished copper pipe model, highlighted with a green glow; the previous X fades, new badge #02 appears.",
-          "mascot": "corner"
-        },
-        {
-          "art": "The office view returns, lights dim slightly, a semi‑transparent banner slides up with the next lesson title; logo remains top‑right.",
-          "mascot": "corner"
         }
       ],
-      "concept": "Per‑Customer Pipeline Switch",
-      "brief": "Use a light teal‑blue palette anchored at hue 209, with a bold poster layout in uppercase Syne. Background is a subtle mesh pattern; transitions use smooth zoom. The cover shows a large uppercase title centered, a numbered badge #01 top‑right, and a red X over a faded old pipeline illustration, all animating in sync with the hook voice. Each replace scene drops the old element, flashes the red X, then slides in the new element while the badge increments. Code scenes present a crisp terminal window with highlighted line, zooming slightly on each spoken command. The terminal scene types a command line with a cursor bounce. Flow scene draws a thin arrow path that grows as steps are spoken. Recap fades to a call‑to‑action panel with the next lesson title. Motion is punchy but measured; logo sits top‑right.",
+      "concept": "Contracts shape data reliability",
+      "brief": "Use a dark, muted palette anchored at hue 123, with a complementary accent at +180 degrees. Centered layout with editorial serif headlines, one *italic accent* word per title. The first frame shows a bold numbered badge #01, a high‑contrast red X over a broken contract icon, and a soft colour blob behind the headline. Each voice cue triggers a single element: the flow diagram slides in from left, the swap list tiles flip in sync with the “stop doing X, do Y” lines, the terminal window types commands with a cursor blink, the points list fades each bullet, and the recap flashes the next lesson badge. Motion stays calm, with slide transitions between scenes.",
       "design": {
-        "layout": "poster",
-        "background": "mesh",
-        "font_pair": "syne",
-        "transition": "zoom",
-        "caption_style": "block",
-        "hue_family": "h1",
-        "mood": "light",
-        "motion": "punchy",
+        "layout": "centered",
+        "background": "dots",
+        "font_pair": "editorial",
+        "transition": "fade",
+        "caption_style": "lower",
+        "hue_family": "h4",
+        "mood": "dark",
+        "motion": "calm",
         "palette": {
-          "bg": "#f9f7eb",
-          "ink": "#25210e",
-          "accent": "#0e76aa"
+          "bg": "#0d210e",
+          "ink": "#f6f9f6",
+          "accent": "#f25aea"
         },
         "variety_changes": [
-          "base_hue moved to 50 (away from recent colours)"
+          "transition: zoom -> fade"
+        ]
+      },
+      "illustrations": {
+        "made": 6,
+        "planned": 6,
+        "models": [
+          "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--11/design/cover_plate.png",
+        "template": "orbit",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--13/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1109,5 +1109,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-18T15:09:26Z"
+  "updated": "2026-12-19T07:10:19Z"
 }
