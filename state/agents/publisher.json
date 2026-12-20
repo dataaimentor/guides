@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 43,
+  "runs": 44,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-20T09:26:48Z",
+      "finished": "2026-12-20T09:26:55Z",
+      "seconds": 6.38,
+      "run_id": "50607462477",
+      "error": null,
+      "log": [
+        "released reel-2026-12-20-exactly-once-across-multi-step-pipelines - Zapier posts it to Instagram; saved archive/reel-2026-12-20-exactly-once-across-multi-step-pipelines.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
+          "title": "Exactly‑Once Across Multi‑Step Pipelines",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-15T10:34:04Z",
-      "finished": "2026-12-15T10:34:10Z",
-      "seconds": 6.19,
-      "run_id": "49519853915",
-      "error": null,
-      "log": [
-        "released reel-2026-12-15-data-contracts-with-product-teams - Zapier posts it to Instagram; saved archive/reel-2026-12-15-data-contracts-with-product-teams.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-15-data-contracts-with-product-teams",
-          "title": "Data Contracts with Product Teams",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 11"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-15-data-contracts-with-product-teams",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-19T14:23:11Z",
-    "finished": "2026-12-19T14:23:17Z",
-    "seconds": 5.43,
-    "run_id": "50498420548",
+    "started": "2026-12-20T09:26:48Z",
+    "finished": "2026-12-20T09:26:55Z",
+    "seconds": 6.38,
+    "run_id": "50607462477",
     "error": null,
     "log": [
-      "released reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause - Zapier posts it to Instagram; saved archive/reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause.mp4"
+      "released reel-2026-12-20-exactly-once-across-multi-step-pipelines - Zapier posts it to Instagram; saved archive/reel-2026-12-20-exactly-once-across-multi-step-pipelines.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
-        "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+        "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
+        "title": "Exactly‑Once Across Multi‑Step Pipelines",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-19-job-stalls-due-to-skewed-join-root-cause",
+        "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-19T14:23:17Z"
+  "updated": "2026-12-20T09:26:55Z"
 }
