@@ -1,0 +1,24 @@
+{
+  "query": "Migrating legacy CSV pipelines to JSON",
+  "fetched": "2026-12-20T14:41:39Z",
+  "results": [
+    {
+      "title": "An adaptable JSON Diff Framework",
+      "url": "http://arxiv.org/abs/2305.05865v2",
+      "publisher": "arXiv",
+      "date": "2023-05-10",
+      "licence": "arXiv abstract (metadata)",
+      "text": "In this paper, we present an implementation of JSON-diff framework JYCM, extending the existing framework by introducing the concept of \"unordered\" comparisons and allowing users to customize their comparison scenarios flexibly. Furthermore, we provide a diff-result renderer to visualize better and understand the differences between JSON objects. Our work enables more adaptable and comprehensive comparisons to accommodate a wider range of use cases and requirements.",
+      "source": "arxiv"
+    },
+    {
+      "title": "Resource-Compatible Elision of Speculative Value Construction for Semantic JSON Decoding",
+      "url": "http://arxiv.org/abs/2612.26115v1",
+      "publisher": "arXiv",
+      "date": "2026-12-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Large language models (LLMs) are widely used to generate JSON outputs for downstream applications. Constraint engines check candidate tokens during generation to ensure that the JSON output satisfies structural and semantic requirements. These checks can temporarily construct partial values and then undo the changes, even when a candidate cannot complete a value or trigger a semantic event. We propose a method that accelerates candidate-token checks by identifying when temporary value construction and its associated undo work can be safely skipped. The method preserves the engine's constraint decisions and resource-limit behavior. We implement and evaluate our method in two constraint engine",
+      "source": "arxiv"
+    }
+  ]
+}

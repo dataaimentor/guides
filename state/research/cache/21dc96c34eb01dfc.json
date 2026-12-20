@@ -1,0 +1,42 @@
+{
+  "query": "Reading CSV vs JSON with Pandas",
+  "fetched": "2026-12-20T14:41:36Z",
+  "results": [
+    {
+      "title": "Pandas (software)",
+      "url": "https://en.wikipedia.org/wiki/Pandas_(software)",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Pandas is a software library written for the Python programming language for data manipulation and analysis. In particular, it offers data structures and operations for manipulating numerical tables and time series. It is free software released under the three-clause BSD license. The name is derived from the term \"panel data\", an econometrics term for data sets that include observations over multiple time periods for the same individuals, as well as a play on the phrase \"Python data analysis\". Wes McKinney started building what would become Pandas at AQR Capital while he was a researcher there from 2007 to 2010.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Semi-structured data",
+      "url": "https://en.wikipedia.org/wiki/Semi-structured_data",
+      "publisher": "Wikipedia",
+      "date": "2026-12-10",
+      "licence": "CC BY-SA 4.0",
+      "text": "Semi-structured data is a form of structured data that is not rigidly structured. The data model associated with semi-structured data is interpreted when the data is read from a data storage medium or accessed in memory. The data model need not conform to a predefined database schema and is not optimized for succinct, low-overhead streaming or persistent storage as is normal with a relational database, graph database, data table, or graph. Instead, semi-structured data includes delimiter characters or tags to separate semantic elements or to describe relationships among records and fields within the data. The data is said to have a self-describing structure.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "An adaptable JSON Diff Framework",
+      "url": "http://arxiv.org/abs/2305.05865v2",
+      "publisher": "arXiv",
+      "date": "2023-05-10",
+      "licence": "arXiv abstract (metadata)",
+      "text": "In this paper, we present an implementation of JSON-diff framework JYCM, extending the existing framework by introducing the concept of \"unordered\" comparisons and allowing users to customize their comparison scenarios flexibly. Furthermore, we provide a diff-result renderer to visualize better and understand the differences between JSON objects. Our work enables more adaptable and comprehensive comparisons to accommodate a wider range of use cases and requirements.",
+      "source": "arxiv"
+    },
+    {
+      "title": "PANDAS: Improving Many-shot Jailbreaking via Positive Affirmation, Negative Demonstration, and Adaptive Sampling",
+      "url": "http://arxiv.org/abs/2502.01925v2",
+      "publisher": "arXiv",
+      "date": "2025-02-04",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Many-shot jailbreaking circumvents the safety alignment of LLMs by exploiting their ability to process long input sequences. To achieve this, the malicious target prompt is prefixed with hundreds of fabricated conversational exchanges between the user and the model. These exchanges are randomly sampled from a pool of unsafe question-answer pairs, making it appear as though the model has already complied with harmful instructions. In this paper, we present PANDAS: a hybrid technique that improves many-shot jailbreaking by modifying these fabricated dialogues with Positive Affirmations, Negative Demonstrations, and an optimized Adaptive Sampling method tailored to the target prompt's topic. We",
+      "source": "arxiv"
+    }
+  ]
+}
