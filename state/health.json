@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T15:56:38Z",
+  "checked": "2026-12-20T19:06:50Z",
   "level": "amber",
   "problems": [
     "only 1 approved reels ready (0.5 days)",
@@ -24,7 +24,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-20T15:23:31Z"
+      "at": "2026-12-20T15:56:38Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -72,7 +72,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-19T21:52:38Z"
+      "at": "2026-12-20T15:56:47Z"
     },
     "publisher": {
       "status": "ok",
