@@ -1,8 +1,63 @@
 {
   "agent": "flow_monitor",
-  "runs": 19,
+  "runs": 20,
   "failures": 0,
   "recent": [
+    {
+      "subject": "run 50638785630",
+      "status": "ok",
+      "started": "2026-12-20T15:56:38Z",
+      "finished": "2026-12-20T15:56:47Z",
+      "seconds": 9.43,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "6 problems (3 high); 0/3 approved; issues: update #48 failed:scriptwriter, open none:approved, update #51 provider:nvidia, close #69 junk:no_illustrations, update #75 qa_skipped:vision_review, update #76 failed:hook_specialist, open provider:cloudflare, open qa_rejects:layout"
+      ],
+      "decisions": {
+        "stats": {
+          "claimed": 3,
+          "approved": 0,
+          "tokens": 164263,
+          "tokens_per_approved": null,
+          "agents": {
+            "scriptwriter": 5,
+            "hook_specialist": 1,
+            "art_director": 1,
+            "video_producer": 3,
+            "video_qa": 3,
+            "supervisor": 4,
+            "topic_scout": 1,
+            "research_agent": 3,
+            "copyright_guard": 3
+          },
+          "failed_runs": 2,
+          "qa_reels": 1,
+          "model_calls": 64,
+          "model_failures": 53
+        },
+        "problems": [
+          "failed:scriptwriter",
+          "none:approved",
+          "qa_skipped:vision_review",
+          "provider:cloudflare",
+          "provider:nvidia",
+          "qa_rejects:layout"
+        ],
+        "issues": [
+          "update #48 failed:scriptwriter",
+          "open none:approved",
+          "update #51 provider:nvidia",
+          "close #69 junk:no_illustrations",
+          "update #75 qa_skipped:vision_review",
+          "update #76 failed:hook_specialist",
+          "open provider:cloudflare",
+          "open qa_rejects:layout"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "run 50539334548",
       "status": "ok",
@@ -530,100 +585,58 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "run 49576584171",
-      "status": "ok",
-      "started": "2026-12-15T15:56:36Z",
-      "finished": "2026-12-15T15:56:40Z",
-      "seconds": 4.71,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "2 problems (1 high); 2/3 approved; issues: update #55 failed:scriptwriter, update #57 none:approved, update #58 provider:groq, update #51 provider:nvidia"
-      ],
-      "decisions": {
-        "stats": {
-          "claimed": 3,
-          "approved": 2,
-          "tokens": 97025,
-          "tokens_per_approved": 48512,
-          "agents": {
-            "scriptwriter": 3,
-            "hook_specialist": 2,
-            "art_director": 2,
-            "video_producer": 2,
-            "video_qa": 2,
-            "supervisor": 2,
-            "topic_scout": 1,
-            "research_agent": 3,
-            "copyright_guard": 2
-          },
-          "failed_runs": 1,
-          "qa_reels": 2,
-          "model_calls": 30,
-          "model_failures": 17
-        },
-        "problems": [
-          "failed:scriptwriter",
-          "provider:nvidia"
-        ],
-        "issues": [
-          "update #55 failed:scriptwriter",
-          "update #57 none:approved",
-          "update #58 provider:groq",
-          "update #51 provider:nvidia"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "run 50539334548",
+    "subject": "run 50638785630",
     "status": "ok",
-    "started": "2026-12-19T21:52:28Z",
-    "finished": "2026-12-19T21:52:38Z",
-    "seconds": 9.59,
-    "run_id": "50539334548",
+    "started": "2026-12-20T15:56:38Z",
+    "finished": "2026-12-20T15:56:47Z",
+    "seconds": 9.43,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "2 problems (1 high); 1/2 approved; issues: update #55 failed:scriptwriter, close #60 none:approved, close #61 provider:groq, update #51 provider:nvidia, update #69 junk:no_illustrations, update #75 qa_skipped:vision_review, open failed:hook_specialist"
+      "6 problems (3 high); 0/3 approved; issues: update #48 failed:scriptwriter, open none:approved, update #51 provider:nvidia, close #69 junk:no_illustrations, update #75 qa_skipped:vision_review, update #76 failed:hook_specialist, open provider:cloudflare, open qa_rejects:layout"
     ],
     "decisions": {
       "stats": {
-        "claimed": 2,
-        "approved": 1,
-        "tokens": 112532,
-        "tokens_per_approved": 112532,
+        "claimed": 3,
+        "approved": 0,
+        "tokens": 164263,
+        "tokens_per_approved": null,
         "agents": {
-          "supervisor": 2,
-          "topic_scout": 1,
-          "research_agent": 2,
-          "copyright_guard": 2,
-          "scriptwriter": 2,
-          "hook_specialist": 2,
+          "scriptwriter": 5,
+          "hook_specialist": 1,
           "art_director": 1,
-          "video_producer": 1,
-          "video_qa": 1
+          "video_producer": 3,
+          "video_qa": 3,
+          "supervisor": 4,
+          "topic_scout": 1,
+          "research_agent": 3,
+          "copyright_guard": 3
         },
-        "failed_runs": 1,
+        "failed_runs": 2,
         "qa_reels": 1,
-        "model_calls": 46,
-        "model_failures": 38
+        "model_calls": 64,
+        "model_failures": 53
       },
       "problems": [
-        "failed:hook_specialist",
-        "provider:nvidia"
+        "failed:scriptwriter",
+        "none:approved",
+        "qa_skipped:vision_review",
+        "provider:cloudflare",
+        "provider:nvidia",
+        "qa_rejects:layout"
       ],
       "issues": [
-        "update #55 failed:scriptwriter",
-        "close #60 none:approved",
-        "close #61 provider:groq",
+        "update #48 failed:scriptwriter",
+        "open none:approved",
         "update #51 provider:nvidia",
-        "update #69 junk:no_illustrations",
+        "close #69 junk:no_illustrations",
         "update #75 qa_skipped:vision_review",
-        "open failed:hook_specialist"
+        "update #76 failed:hook_specialist",
+        "open provider:cloudflare",
+        "open qa_rejects:layout"
       ]
     },
     "models": [],
@@ -632,5 +645,5 @@
   "name": "Flow Monitor",
   "role": "Watches every stage; raises failed, skipped or empty steps as one issue each",
   "color": "#d93025",
-  "updated": "2026-12-19T21:52:38Z"
+  "updated": "2026-12-20T15:56:47Z"
 }

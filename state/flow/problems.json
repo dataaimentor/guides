@@ -1,25 +1,25 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 15,
+    "count": 16,
     "key": "failed:scriptwriter",
-    "title": "scriptwriter failed 1x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+    "title": "scriptwriter failed 2x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open",
     "severity": "high",
-    "last_seen": "2026-12-18T15:09:26Z",
-    "clean_runs": 2,
+    "last_seen": "2026-12-20T15:56:38Z",
+    "clean_runs": 0,
     "status": "open"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 6,
+    "count": 7,
     "key": "none:approved",
     "title": "Run approved no reel",
     "detail": "0 of 3 lessons approved",
     "severity": "high",
-    "last_seen": "2026-12-18T10:37:01Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-20T15:56:38Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:groq": {
@@ -37,17 +37,17 @@
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 17,
+    "count": 18,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
+    "detail": "18 of 18 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
       "google/gemma-4-31b-it",
       "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-19T21:52:28Z",
+    "last_seen": "2026-12-20T15:56:38Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -84,9 +84,9 @@
     "detail": "0 of 5 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
     "last_seen": "2026-12-18T15:09:26Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-15T11:22:06Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-20T15:56:38Z"
   },
   "junk:no_research": {
     "first_seen": "2026-12-15T22:00:55Z",
@@ -114,13 +114,13 @@
   },
   "qa_skipped:vision_review": {
     "first_seen": "2026-12-19T07:10:19Z",
-    "count": 1,
+    "count": 2,
     "key": "qa_skipped:vision_review",
     "title": "QA check vision_review was skipped",
-    "detail": "skipped on 1 of 3 reels: the reel was approved without it",
+    "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
-    "last_seen": "2026-12-19T07:10:19Z",
-    "clean_runs": 1,
+    "last_seen": "2026-12-20T15:56:38Z",
+    "clean_runs": 0,
     "status": "open"
   },
   "failed:hook_specialist": {
@@ -131,6 +131,29 @@
     "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-lifecycle--N used N of its N model tokens; stopping it fo",
     "severity": "high",
     "last_seen": "2026-12-19T21:52:28Z",
+    "clean_runs": 1,
+    "status": "open"
+  },
+  "provider:cloudflare": {
+    "first_seen": "2026-12-20T15:56:38Z",
+    "count": 1,
+    "key": "provider:cloudflare",
+    "title": "Model provider cloudflare fails most calls",
+    "detail": "5 of 6 calls failed",
+    "severity": "medium",
+    "retired": [],
+    "last_seen": "2026-12-20T15:56:38Z",
+    "clean_runs": 0,
+    "status": "open"
+  },
+  "qa_rejects:layout": {
+    "first_seen": "2026-12-20T15:56:38Z",
+    "count": 1,
+    "key": "qa_rejects:layout",
+    "title": "QA check layout rejects most reels",
+    "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
+    "severity": "medium",
+    "last_seen": "2026-12-20T15:56:38Z",
     "clean_runs": 0,
     "status": "open"
   }

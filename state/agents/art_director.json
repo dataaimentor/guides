@@ -1,8 +1,93 @@
 {
   "agent": "art_director",
-  "runs": 87,
+  "runs": 88,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:14:13Z",
+      "finished": "2026-12-20T15:16:22Z",
+      "seconds": 129.22,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "CSV vs JSON Showdown | cards / grotesk / slide / mesh / dark h10 | adjusted: transition: wipe -> slide; base_hue moved to 312 (away from recent colours)",
+        "illustrations: 3 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dim data lab with teal server racks humming, soft glow from monitors on a concrete floor",
+        "scene_plan": [
+          {
+            "art": "a sleek desk with a matte monitor, teal backlight, space above for title, subtle shadows, a floating badge on the left",
+            "mascot": "big"
+          },
+          {
+            "art": "two floating cards on a dark table, left card shows a sheet of lined paper, right card a sleek JSON file icon, soft light from above",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a single card with a brief recap text, muted teal border, space for logo at bottom right",
+            "mascot": "none"
+          }
+        ],
+        "concept": "CSV vs JSON Showdown",
+        "brief": "Dark background with teal base hue 178, accent offset 180 for bright highlight. Cover uses large serif title centered, bold numbered badge #01 slides in from left, accent highlight appears behind title. Compare scene shows two floating cards left and right, eye lands on big type label on each card, when voice says \"CSV\" a red X crosses the CSV card, then \"JSON\" a green check appears. Code scene displays a terminal window with code, focus on highlighted line as voice names it. Replace scenes repeat the numbered badge, old element fades out, new element slides up, badge pulses. Terminal scene types command line, cursor blinks as voice reads. Recap shows calm card with call to follow, fade out.",
+        "design": {
+          "layout": "cards",
+          "background": "mesh",
+          "font_pair": "grotesk",
+          "transition": "slide",
+          "caption_style": "block",
+          "hue_family": "h10",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#210d1d",
+            "ink": "#f9f6f8",
+            "accent": "#4cf06d"
+          },
+          "variety_changes": [
+            "transition: wipe -> slide",
+            "base_hue moved to 312 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 3,
+          "planned": 3,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--02/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -928,165 +1013,84 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T15:14:17Z",
-      "finished": "2026-12-16T15:16:11Z",
-      "seconds": 113.27,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "Lifecycle streams on cloud | centered / editorial / fade / grid / vivid h2 | adjusted: base_hue moved to 70 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A bright data engineering lab with glass walls, blue LED server racks and a large digital whiteboard showing a schematic of an S3 bucket.",
-        "scene_plan": [
-          {
-            "art": "A sleek lab workstation with a glowing S3 bucket icon hovering above a laptop, soft blue light spilling onto a clean desk.",
-            "mascot": "big"
-          },
-          {
-            "art": "A floating whiteboard panel against a muted wall, showing three outlined icons: a lake, a spark, and a folder, each spaced evenly.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split screen with the left side showing a raw CSV file, right side a Delta Lake table icon, both on a neutral backdrop.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A before‑after panel where a messy folder with many small files morphs into a compact Delta Lake folder with a single glowing lock.",
-            "mascot": "none"
-          },
-          {
-            "art": "A stylized flow diagram hovering over a glass table, arrows moving from S3 bucket to Spark engine to Delta Lake, each node highlighted as spoken.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A final card with a bold checkmark and the next lesson title, set against a soft gradient, inviting the viewer forward.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Lifecycle streams on cloud",
-        "brief": "Use a centered layout with editorial serif headlines, one *italic accent* word per title, and a vivid palette anchored at hue 229 with a complementary 180° offset. The cover features a large numbered badge #01 in the top‑right, the title text slides in from the left while the S3 bucket icon fades up. In points, each bullet icon appears one by one, the voice highlights the italic word and the badge pulses. The replace device shows a red X over the old element then swaps to the new one, repeated twice. Code and terminal panels stay on a clean background, with typed commands typing out in sync. Flow arrows draw across the screen as the narration explains the pipeline, ending on a calm recap card with the next lesson tease.",
-        "design": {
-          "layout": "centered",
-          "background": "grid",
-          "font_pair": "editorial",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h2",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#536010",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "base_hue moved to 70 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--05/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Reading CSV vs JSON with Pandas",
     "status": "ok",
-    "started": "2026-12-19T21:33:27Z",
-    "finished": "2026-12-19T21:35:16Z",
-    "seconds": 108.56,
-    "run_id": "50539334548",
+    "started": "2026-12-20T15:14:13Z",
+    "finished": "2026-12-20T15:16:22Z",
+    "seconds": 129.22,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "Data shape decides performance | editorial / archivo / push / blobs / vivid h8",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "CSV vs JSON Showdown | cards / grotesk / slide / mesh / dark h10 | adjusted: transition: wipe -> slide; base_hue moved to 312 (away from recent colours)",
+      "illustrations: 3 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A quiet data‑center hallway illuminated by teal server lights, with a large window overlooking a city skyline.",
+      "world": "a dim data lab with teal server racks humming, soft glow from monitors on a concrete floor",
       "scene_plan": [
         {
-          "art": "A calm data‑center aisle with ambient teal lighting, rows of servers fading into depth, space at top for the headline.",
+          "art": "a sleek desk with a matte monitor, teal backlight, space above for title, subtle shadows, a floating badge on the left",
           "mascot": "big"
         },
         {
-          "art": "A close‑up of a JSON file icon on a desk, soft shadow on the left, empty right side for text.",
+          "art": "two floating cards on a dark table, left card shows a sheet of lined paper, right card a sleek JSON file icon, soft light from above",
           "mascot": "corner"
         },
         {
-          "art": "A CSV spreadsheet spread on a monitor, columns highlighted, left margin clear for label.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "A Parquet binary block graphic hovering over a cloud icon, subtle glow, left space for description.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "A split view of a legacy XML document on the left and a modern Avro schema on the right, each on a tablet screen, central divider.",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
         },
         {
-          "art": "A minimal desktop with a sticky note on the corner, muted background, room for the final tagline.",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "a single card with a brief recap text, muted teal border, space for logo at bottom right",
+          "mascot": "none"
         }
       ],
-      "concept": "Data shape decides performance",
-      "brief": "Use an editorial layout on a vivid teal‑blue palette centered at hue 244. The background is soft blob shapes that fade toward the edges. The cover shows a large serif headline centered, with an *italic accent* word, a numbered badge #01 in the upper‑right corner, and the presenter standing big at bottom‑left; a subtle slide‑in of the badge draws attention. Each replace scene places a single bold tile on the left, the voice triggers a quick wipe of the previous tile and a slide‑in of the next tile, the badge number increments (#02, #03). The compare scene splits the frame with a vertical line, left side shows the old format, right side the new, the badge stays static. The recap fades in a short call‑to‑action with the presenter corner‑small and the badge dimmed. Motion stays calm, captions reveal 2‑4 words in sync.",
+      "concept": "CSV vs JSON Showdown",
+      "brief": "Dark background with teal base hue 178, accent offset 180 for bright highlight. Cover uses large serif title centered, bold numbered badge #01 slides in from left, accent highlight appears behind title. Compare scene shows two floating cards left and right, eye lands on big type label on each card, when voice says \"CSV\" a red X crosses the CSV card, then \"JSON\" a green check appears. Code scene displays a terminal window with code, focus on highlighted line as voice names it. Replace scenes repeat the numbered badge, old element fades out, new element slides up, badge pulses. Terminal scene types command line, cursor blinks as voice reads. Recap shows calm card with call to follow, fade out.",
       "design": {
-        "layout": "editorial",
-        "background": "blobs",
-        "font_pair": "archivo",
-        "transition": "push",
-        "caption_style": "reveal",
-        "hue_family": "h8",
-        "mood": "vivid",
-        "motion": "calm",
+        "layout": "cards",
+        "background": "mesh",
+        "font_pair": "grotesk",
+        "transition": "slide",
+        "caption_style": "block",
+        "hue_family": "h10",
+        "mood": "dark",
+        "motion": "medium",
         "palette": {
-          "bg": "#2a1fc1",
-          "ink": "#ffffff",
-          "accent": "#f1fb6a"
+          "bg": "#210d1d",
+          "ink": "#f9f6f8",
+          "accent": "#4cf06d"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "transition: wipe -> slide",
+          "base_hue moved to 312 (away from recent colours)"
+        ]
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
+        "made": 3,
+        "planned": 3,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--01/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--02/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1099,5 +1103,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

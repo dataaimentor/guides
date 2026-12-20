@@ -1,8 +1,82 @@
 {
   "agent": "copyright_guard",
-  "runs": 37,
+  "runs": 40,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-20T14:41:41Z",
+      "finished": "2026-12-20T14:41:41Z",
+      "seconds": 0.01,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T14:41:38Z",
+      "finished": "2026-12-20T14:41:38Z",
+      "seconds": 0.02,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-20T14:41:35Z",
+      "finished": "2026-12-20T14:41:35Z",
+      "seconds": 0.02,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -230,103 +304,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T06:46:15Z",
-      "finished": "2026-12-18T06:46:15Z",
-      "seconds": 0.01,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "arXiv (open)",
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T06:46:13Z",
-      "finished": "2026-12-18T06:46:13Z",
-      "seconds": 0.01,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T05:52:20Z",
-      "finished": "2026-12-18T05:52:20Z",
-      "seconds": 0.0,
-      "run_id": "50235395516",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "ok",
-    "started": "2026-12-19T21:03:45Z",
-    "finished": "2026-12-19T21:03:45Z",
+    "started": "2026-12-20T14:41:41Z",
+    "finished": "2026-12-20T14:41:41Z",
     "seconds": 0.01,
-    "run_id": "50539334548",
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 2 of 2 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 4,
-        "of": 4,
+        "facts": 2,
+        "of": 2,
         "sources": [
-          "Wikipedia (open)",
-          "Wikipedia (open)",
-          "Wikipedia (open)",
-          "Wikipedia (open)"
+          "arXiv (open)",
+          "arXiv (open)"
         ]
       }
     },
@@ -336,5 +333,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

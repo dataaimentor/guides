@@ -1,8 +1,161 @@
 {
   "agent": "supervisor",
-  "runs": 189,
+  "runs": 194,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-20T15:56:38Z",
+      "finished": "2026-12-20T15:56:38Z",
+      "seconds": 0.01,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "0 reels approved into the buffer, 3 sent back to the backlog",
+        "shared memory: 1 new records, 0 expired"
+      ],
+      "decisions": {
+        "approved": [],
+        "rejected_or_failed": [
+          "data-engineering--m01-t02-data-lifecycle--14",
+          "Reading CSV vs JSON with Pandas",
+          "data-engineering--m01-t03-core-data-formats--03"
+        ],
+        "memory": {
+          "new": 1,
+          "expired": 0,
+          "qa_lesson": 8,
+          "audience_insight": 15,
+          "fact": 142,
+          "taught": 26,
+          "style_rule": 0,
+          "hook_result": 23
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 2",
+      "status": "ok",
+      "started": "2026-12-20T15:23:31Z",
+      "finished": "2026-12-20T15:23:31Z",
+      "seconds": 0.0,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "QA rejected (layout); patch scenes [0]"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 2,
+          "failed": [
+            "layout"
+          ],
+          "plan": {
+            "rewrite": false,
+            "patch": [
+              0
+            ],
+            "redesign": false,
+            "revoice": false
+          },
+          "tokens_left": 2132
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "revision 1",
+      "status": "ok",
+      "started": "2026-12-20T15:21:01Z",
+      "finished": "2026-12-20T15:21:01Z",
+      "seconds": 0.0,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "QA rejected (layout); patch scenes [0]"
+      ],
+      "decisions": {
+        "revision": {
+          "attempt": 1,
+          "failed": [
+            "layout"
+          ],
+          "plan": {
+            "rewrite": false,
+            "patch": [
+              0
+            ],
+            "redesign": false,
+            "revoice": false
+          },
+          "tokens_left": 5543
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-20T14:41:31Z",
+      "finished": "2026-12-20T14:41:31Z",
+      "seconds": 0.01,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Great Expectations Suite for JSON Logs",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-20T14:41:31Z",
+      "finished": "2026-12-20T14:41:31Z",
+      "seconds": 0.0,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -214,173 +367,34 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-18T14:48:00Z",
-      "finished": "2026-12-18T14:48:00Z",
-      "seconds": 0.0,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "QA rejected (vision_review); no text change; redesign"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "failed": [
-            "vision_review"
-          ],
-          "plan": {
-            "rewrite": false,
-            "patch": [],
-            "redesign": true,
-            "revoice": false
-          },
-          "tokens_left": 10360
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-18T14:38:42Z",
-      "finished": "2026-12-18T14:38:42Z",
-      "seconds": 0.0,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "claimed 2 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Dynamic Task Mapping for Per‑Customer Pipelines"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-18T14:38:42Z",
-      "finished": "2026-12-18T14:38:42Z",
-      "seconds": 0.0,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "token budget: 120924 tokens left today, enough for 2 of 4 reels",
-        "buffer 0 ready, target 4 - making 2"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 379076,
-          "left_today": 120924,
-          "per_lesson": 60000,
-          "reels_that_fit": 2
-        },
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 2
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-18T10:37:01Z",
-      "finished": "2026-12-18T10:37:01Z",
-      "seconds": 0.0,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "0 reels approved into the buffer, 3 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [],
-        "rejected_or_failed": [
-          "data-engineering--m01-t02-data-lifecycle--09",
-          "data-engineering--m01-t02-data-lifecycle--11",
-          "data-engineering--m01-t02-data-lifecycle--12"
-        ],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 6,
-          "audience_insight": 14,
-          "fact": 113,
-          "taught": 21,
-          "style_rule": 0,
-          "hook_result": 16
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-18T09:49:52Z",
-      "finished": "2026-12-18T09:49:52Z",
-      "seconds": 0.01,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "claimed 3 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Dynamic Task Mapping for Per‑Customer Pipelines",
-          "Exactly‑Once Across Multi‑Step Pipelines"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-19T21:52:28Z",
-    "finished": "2026-12-19T21:52:28Z",
+    "started": "2026-12-20T15:56:38Z",
+    "finished": "2026-12-20T15:56:38Z",
     "seconds": 0.01,
-    "run_id": "50539334548",
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 1 sent back to the backlog"
+      "0 reels approved into the buffer, 3 sent back to the backlog",
+      "shared memory: 1 new records, 0 expired"
     ],
     "decisions": {
-      "approved": [
-        "Why data format choice matters"
-      ],
+      "approved": [],
       "rejected_or_failed": [
-        "data-engineering--m01-t02-data-lifecycle--14"
+        "data-engineering--m01-t02-data-lifecycle--14",
+        "Reading CSV vs JSON with Pandas",
+        "data-engineering--m01-t03-core-data-formats--03"
       ],
       "memory": {
-        "new": 0,
+        "new": 1,
         "expired": 0,
-        "qa_lesson": 7,
+        "qa_lesson": 8,
         "audience_insight": 15,
-        "fact": 132,
-        "taught": 24,
+        "fact": 142,
+        "taught": 26,
         "style_rule": 0,
         "hook_result": 23
       }
@@ -391,5 +405,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-19T21:52:38Z"
+  "updated": "2026-12-20T15:56:47Z"
 }

@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 60,
+  "runs": 61,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-20T14:41:31Z",
+      "finished": "2026-12-20T14:41:31Z",
+      "seconds": 0.01,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "Data Engineering: 46 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 46,
+        "next_lessons": [
+          "Great Expectations Suite for JSON Logs",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-15T15:30:21Z",
-      "finished": "2026-12-15T15:30:21Z",
-      "seconds": 0.02,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "Data Engineering: 59 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 59,
-        "next_lessons": [
-          "Implementing Data Quality Tests",
-          "Kafka Consumer in Python (Avro)",
-          "Object Storage vs Columnar Warehouse",
-          "Delta Lake on S3 with PySpark",
-          "Schema Evolution & Partition Pruning Performance"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-19T21:03:35Z",
-    "finished": "2026-12-19T21:03:35Z",
-    "seconds": 0.05,
-    "run_id": "50539334548",
+    "started": "2026-12-20T14:41:31Z",
+    "finished": "2026-12-20T14:41:31Z",
+    "seconds": 0.01,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "Data Engineering: 47 lessons waiting (target 14)"
+      "Data Engineering: 46 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 47,
+      "backlog": 46,
       "next_lessons": [
         "Great Expectations Suite for JSON Logs",
-        "Why data format choice matters",
         "Reading CSV vs JSON with Pandas",
         "Migrating legacy CSV pipelines to JSON",
-        "Client needs schema validation for JSON payloads"
+        "Client needs schema validation for JSON payloads",
+        "Parquet vs Avro: compression and schema"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

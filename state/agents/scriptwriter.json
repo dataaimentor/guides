@@ -1,8 +1,130 @@
 {
   "agent": "scriptwriter",
-  "runs": 247,
-  "failures": 162,
+  "runs": 252,
+  "failures": 164,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "failed",
+      "started": "2026-12-20T15:27:06Z",
+      "finished": "2026-12-20T15:55:59Z",
+      "seconds": 1733.8,
+      "run_id": "50638785630",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: '        out.write(json.dumps(r' | @cf/openai/gpt-oss-120b: scenes[5].rows: 2-4 items required | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: '            out.write(json.dum'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "e0320585dd31",
+          "832b02e709d2",
+          "1a1d067146b3",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 2
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:23:31Z",
+      "finished": "2026-12-20T15:23:32Z",
+      "seconds": 1.5,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "rewrote only scene(s) 0 after QA feedback"
+      ],
+      "decisions": {
+        "patched_scenes": [
+          0
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:21:01Z",
+      "finished": "2026-12-20T15:21:05Z",
+      "seconds": 3.76,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "rewrote only scene(s) 0 after QA feedback"
+      ],
+      "decisions": {
+        "patched_scenes": [
+          0
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T14:43:36Z",
+      "finished": "2026-12-20T15:14:03Z",
+      "seconds": 1827.16,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Decision guide / replace] 6 scenes, 101 words: compare > code > replace > replace > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "bfbbc3c4d719",
+          "60063da16174",
+          "d58e6d16ba32",
+          "84d843fc5de9",
+          "1a1d067146b3"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Decision guide",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 13
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "failed",
+      "started": "2026-12-20T14:43:13Z",
+      "finished": "2026-12-20T15:31:45Z",
+      "seconds": 2911.64,
+      "run_id": "50638785630",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: reply was not valid JSON (Unterminated string starting at: line 8 column 7 (char 209)); it began '\\n{\\n  \"format\": \"build it\",\\n  \"device\": \"numbered_",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "ae146cdd5172",
+          "d474ec810bd1",
+          "702d4046b718",
+          "160da3be662c",
+          "b957f949e95c"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 21
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -230,181 +352,32 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 5
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "failed",
-      "started": "2026-12-18T10:09:02Z",
-      "finished": "2026-12-18T10:36:41Z",
-      "seconds": 1658.89,
-      "run_id": "50269856989",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[0].headline: 60 chars, max 56 | nvidia/nemotron-3-ultra-550b-a55b: nvidia/nvidia/nemotron-3-ultra-550b-a55b: LLMError: empty completion | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (485ef000-9c72-452e-8a3b-c8c8bfcf9dc9)\",\"code\":4006}],\"success\":false,\"",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "1a1d067146b3",
-          "7db01f6be362",
-          "5a179eba35be",
-          "b83020efb029",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "failed",
-      "started": "2026-12-18T09:51:42Z",
-      "finished": "2026-12-18T10:07:47Z",
-      "seconds": 964.93,
-      "run_id": "50269856989",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[1].lines: item over 36 chars or empty: 'from airflow.decorators import' | @cf/openai/gpt-oss-120b: cloudflare/@cf/openai/gpt-oss-120b HTTP 429: {\"errors\":[{\"message\":\"AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers Paid plan if you would like to continue usage. (0aceb0f0-3a97-4d51-b395-0f6c9d088712)\",\"code\":4006}],\"success\":false,\"result\":{},\"messages\":[]} | openai/gpt-oss-20b: scenes[1].old: 2",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "40a3be0851b0",
-          "1e02f9d30002",
-          "4ae0cd61789d",
-          "d954c94951c9",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "failed",
-      "started": "2026-12-18T09:51:28Z",
-      "finished": "2026-12-18T10:09:36Z",
-      "seconds": 1088.39,
-      "run_id": "50269856989",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m3.1-flash: scenes[4].lines: item over 36 chars or empty: 'from pyspark.sql import functi' | minimaxai/minimax-m3.1-flash: scenes[5].new: 17 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[3].old: 18 chars, max 16 | nvidia/nemotron-3-ultra-550b-a55b: scenes[2] shows numbers that are not in the lesson plan (099); do not invent statistics - use a non-numeric scene or a qualitative contrast",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "79870016a8d8",
-          "3c5ab17d7f5d",
-          "f9d0c79524bb",
-          "25dca632f330",
-          "dc3a5c3f3887"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 10
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T07:07:50Z",
-      "finished": "2026-12-18T07:08:31Z",
-      "seconds": 41.05,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Add a hook line in scene 1, e.g. \"Tired of spaghetti DAGs?\" before the narration to immediately explain why modular TaskGroups matter. 2. In scene 6, replace the claim \"No built‑in retries\" with \"S",
-        "[replace / swap list] 7 scenes, 124 words: replace > flow > code > replace > flow > compare > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d136e927b735",
-          "4a1ae903ddfc",
-          "589da1566286",
-          "c1498c38954a",
-          "abac9b44cf45"
-        ],
-        "research_facts": 2,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T06:47:40Z",
-      "finished": "2026-12-18T07:11:28Z",
-      "seconds": 1428.31,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "editor: draft ships as written",
-        "[swap list / replace] 6 scenes, 80 words: points > replace > replace > code > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "aecd149e26ba",
-          "44465d22866d",
-          "2974e84e9a41",
-          "7bdb9c8dd731",
-          "50774bf79835"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 0
-        },
-        "format": {
-          "format": "swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 15
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
-    "status": "ok",
-    "started": "2026-12-19T21:05:46Z",
-    "finished": "2026-12-19T21:33:21Z",
-    "seconds": 1654.57,
-    "run_id": "50539334548",
-    "error": null,
-    "log": [
-      "[Swap list / replace scenes with badges #01-#03] 5 scenes, 95 words: replace > replace > replace > compare > recap"
-    ],
+    "subject": "Migrating legacy CSV pipelines to JSON",
+    "status": "failed",
+    "started": "2026-12-20T15:27:06Z",
+    "finished": "2026-12-20T15:55:59Z",
+    "seconds": 1733.8,
+    "run_id": "50638785630",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: '        out.write(json.dumps(r' | @cf/openai/gpt-oss-120b: scenes[5].rows: 2-4 items required | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: '            out.write(json.dum'",
+    "log": [],
     "decisions": {
       "recalled": [
-        "ccc11c1d0070",
-        "b54c9b69f4af",
-        "96cb12e6b0fc",
-        "8d7e95c9f2c0",
-        "1a1d067146b3"
+        "e0320585dd31",
+        "832b02e709d2",
+        "1a1d067146b3",
+        "abac9b44cf45",
+        "c0057ac6a94d"
       ],
-      "research_facts": 4,
-      "critique": {
-        "critique": "off"
-      },
-      "format": {
-        "format": "Swap list",
-        "device": "replace scenes with badges #01-#03"
-      }
+      "research_facts": 2
     },
-    "models": [
-      "google:gemma-4-31b-it"
-    ],
-    "model_failures": 14
+    "models": [],
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

@@ -1,8 +1,325 @@
 {
   "agent": "video_qa",
-  "runs": 83,
+  "runs": 86,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:25:18Z",
+      "finished": "2026-12-20T15:25:35Z",
+      "seconds": 17.25,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "not run: vision_review",
+        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 9,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "warnings": [
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:22:54Z",
+      "finished": "2026-12-20T15:23:31Z",
+      "seconds": 36.69,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "warnings": [
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
+        ]
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:18:09Z",
+      "finished": "2026-12-20T15:21:01Z",
+      "seconds": 172.33,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "layout"
+          ],
+          "warnings": [
+            "scene_sync"
+          ],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": false,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
+        ]
+      },
+      "models": [
+        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
+      ],
+      "model_failures": 4
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -897,323 +1214,31 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T21:33:03Z",
-      "finished": "2026-12-16T21:33:41Z",
-      "seconds": 37.82,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T15:17:21Z",
-      "finished": "2026-12-16T15:18:10Z",
-      "seconds": 49.17,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Object Storage vs Columnar Warehouse",
-      "status": "ok",
-      "started": "2026-12-15T15:46:18Z",
-      "finished": "2026-12-15T15:46:56Z",
-      "seconds": 38.1,
-      "run_id": "49576584171",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Reading CSV vs JSON with Pandas",
     "status": "ok",
-    "started": "2026-12-19T21:37:08Z",
-    "finished": "2026-12-19T21:37:54Z",
-    "seconds": 45.72,
-    "run_id": "50539334548",
+    "started": "2026-12-20T15:25:18Z",
+    "finished": "2026-12-20T15:25:35Z",
+    "seconds": 17.25,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "APPROVED - 12/12 checks passed"
+      "not run: vision_review",
+      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
     ],
     "decisions": {
       "qa": {
-        "approved": true,
-        "passed": 12,
+        "approved": false,
+        "passed": 9,
         "total": 12,
-        "failed": [],
-        "warnings": [],
+        "failed": [
+          "layout"
+        ],
+        "warnings": [
+          "scene_sync"
+        ],
         "checks": [
           {
             "check": "container",
@@ -1235,7 +1260,7 @@
           },
           {
             "check": "layout",
-            "ok": true,
+            "ok": false,
             "skipped": false,
             "advisory": false
           },
@@ -1277,26 +1302,27 @@
           },
           {
             "check": "scene_sync",
-            "ok": true,
+            "ok": false,
             "skipped": false,
             "advisory": true
           },
           {
             "check": "vision_review",
             "ok": true,
-            "skipped": false,
+            "skipped": true,
             "advisory": false
           }
         ]
-      }
+      },
+      "remembered": [
+        "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
+      ]
     },
-    "models": [
-      "google:gemma-4-31b-it"
-    ],
-    "model_failures": 1
+    "models": [],
+    "model_failures": 0
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

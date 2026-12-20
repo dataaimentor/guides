@@ -1,8 +1,90 @@
 {
   "agent": "research_agent",
-  "runs": 48,
+  "runs": 51,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-20T14:41:38Z",
+      "finished": "2026-12-20T14:41:41Z",
+      "seconds": 2.99,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios, with a visual renderer for result inspection.",
+          "Constraint engines can skip temporary value construction during JSON token checks, speeding up validation without altering constraint decisions."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T14:41:35Z",
+      "finished": "2026-12-20T14:41:38Z",
+      "seconds": 3.25,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Pandas provides Python data structures and functions for manipulating tabular and time‑series data, released under a three‑clause BSD license.",
+          "Semi‑structured data uses delimiters or tags to separate elements, allowing self‑describing structures without a fixed schema.",
+          "The JYCM framework adds unordered JSON comparisons and customizable diff rendering for more flexible JSON analysis.",
+          "Digital data is represented as strings of discrete symbols, commonly binary bits, forming the basis for modern information systems."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-20T14:41:31Z",
+      "finished": "2026-12-20T14:41:35Z",
+      "seconds": 4.1,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered JSON comparisons and lets users customize comparison scenarios.",
+          "JYCM includes a renderer that visualizes JSON diff results for easier analysis.",
+          "JXES defines a JSON format for event logs, with ProM import/export support via four parsers.",
+          "Performance varies widely among Simple JSON, Jackson, GSON, and Jsoninter parsers for JXES logs."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -232,110 +314,27 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T09:49:52Z",
-      "finished": "2026-12-18T09:49:56Z",
-      "seconds": 3.89,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "LEO attributes GPU stalls to source instructions, explaining root causes of inefficiencies across 21 workloads on three GPU platforms.",
-          "Partial Trajectory Regression handles variable-length processing routes for wafer defect root cause analysis.",
-          "Data management involves handling data as a valuable resource for organizational decision making.",
-          "Byzantine adversaries can corrupt distributed optimization, affecting gradient descent algorithms in data-parallel settings."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T06:46:15Z",
-      "finished": "2026-12-18T06:46:16Z",
-      "seconds": 1.11,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Data engineering treats building data systems as a software engineering discipline, enabling data collection for analysis and machine learning.",
-          "Recent research frames DAG structure learning as a constrained continuous optimization problem, solved through iterative subproblem optimization."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T06:46:13Z",
-      "finished": "2026-12-18T06:46:15Z",
-      "seconds": 1.29,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Data management organizes data so it can be analyzed for business decisions",
-          "In data‑parallel workloads, datasets are split across workers, requiring balanced partitioning",
-          "LEO traces GPU stalls back to source code, showing root‑cause analysis benefits"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "ok",
-    "started": "2026-12-19T21:03:41Z",
-    "finished": "2026-12-19T21:03:45Z",
-    "seconds": 4.3,
-    "run_id": "50539334548",
+    "started": "2026-12-20T14:41:38Z",
+    "finished": "2026-12-20T14:41:41Z",
+    "seconds": 2.99,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 8,
+        "found": 6,
         "approved": 6
       },
       "facts": [
-        "A single‑layer DVD holds up to 4.7 GB, while a dual‑layer DVD stores up to 8.5 GB of data.",
-        "PDF files encapsulate text, fonts, vector graphics, and raster images, ensuring consistent layout across software and operating systems.",
-        "Redis keeps all data in memory, delivering sub‑millisecond read and write latency for caching and messaging workloads.",
-        "Direct Stream Digital (DSD) is Sony and Philips' trademark for the audio encoding used on Super Audio CDs."
+        "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios, with a visual renderer for result inspection.",
+        "Constraint engines can skip temporary value construction during JSON token checks, speeding up validation without altering constraint decisions."
       ]
     },
     "models": [
@@ -346,5 +345,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }

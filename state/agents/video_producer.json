@@ -1,8 +1,98 @@
 {
   "agent": "video_producer",
-  "runs": 84,
+  "runs": 87,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:23:32Z",
+      "finished": "2026-12-20T15:25:18Z",
+      "seconds": 105.87,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.52,
+          "frames": 1477,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:21:05Z",
+      "finished": "2026-12-20T15:22:54Z",
+      "seconds": 108.91,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.52,
+          "frames": 1477,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T15:16:22Z",
+      "finished": "2026-12-20T15:18:09Z",
+      "seconds": 106.42,
+      "run_id": "50638785630",
+      "error": null,
+      "log": [
+        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 61.52,
+          "frames": 1477,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Why data format choice matters",
       "status": "ok",
@@ -273,99 +363,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T21:31:23Z",
-      "finished": "2026-12-16T21:33:03Z",
-      "seconds": 99.49,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "rendered 53.42s, 1282 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 53.42,
-          "frames": 1282,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "failed",
-      "started": "2026-12-16T15:22:23Z",
-      "finished": "2026-12-16T15:22:43Z",
-      "seconds": 20.27,
-      "run_id": "49823002218",
-      "error": "ValueError: operands could not be broadcast together with shapes (1551376,) (1551375,) ",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Delta Lake on S3 with PySpark",
-      "status": "ok",
-      "started": "2026-12-16T15:16:11Z",
-      "finished": "2026-12-16T15:17:21Z",
-      "seconds": 70.21,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "rendered 46.98s, 1127 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 46.98,
-          "frames": 1127,
-          "voice": "am_michael",
-          "text_scale": [
-            0.92,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Why data format choice matters",
+    "subject": "Reading CSV vs JSON with Pandas",
     "status": "ok",
-    "started": "2026-12-19T21:35:16Z",
-    "finished": "2026-12-19T21:37:08Z",
-    "seconds": 111.82,
-    "run_id": "50539334548",
+    "started": "2026-12-20T15:23:32Z",
+    "finished": "2026-12-20T15:25:18Z",
+    "seconds": 105.87,
+    "run_id": "50638785630",
     "error": null,
     "log": [
-      "rendered 55.81s, 1339 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 55.81,
-        "frames": 1339,
+        "duration_sec": 61.52,
+        "frames": 1477,
         "voice": "am_michael",
         "text_scale": [
+          1,
           1,
           1,
           1,
@@ -381,5 +398,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-19T21:52:28Z"
+  "updated": "2026-12-20T15:56:38Z"
 }
