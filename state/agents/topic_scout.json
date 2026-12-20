@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 61,
+  "runs": 62,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-20T21:24:06Z",
+      "finished": "2026-12-20T21:24:06Z",
+      "seconds": 0.02,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "Data Engineering: 46 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 46,
+        "next_lessons": [
+          "Great Expectations Suite for JSON Logs",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Client needs schema validation for JSON payloads",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-15T21:46:20Z",
-      "finished": "2026-12-15T21:46:20Z",
-      "seconds": 0.03,
-      "run_id": "49655220210",
-      "error": null,
-      "log": [
-        "Data Engineering: 57 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 57,
-        "next_lessons": [
-          "Kafka Consumer in Python (Avro)",
-          "Delta Lake on S3 with PySpark",
-          "Schema Evolution & Partition Pruning Performance",
-          "ETL vs ELT Paradigm Shift",
-          "Spark Structured Streaming Window Aggregation"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-20T14:41:31Z",
-    "finished": "2026-12-20T14:41:31Z",
-    "seconds": 0.01,
-    "run_id": "50638785630",
+    "started": "2026-12-20T21:24:06Z",
+    "finished": "2026-12-20T21:24:06Z",
+    "seconds": 0.02,
+    "run_id": "50681780595",
     "error": null,
     "log": [
       "Data Engineering: 46 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-20T22:27:26Z"
 }

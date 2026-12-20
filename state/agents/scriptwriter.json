@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 252,
-  "failures": 164,
+  "runs": 255,
+  "failures": 167,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "failed",
+      "started": "2026-12-20T21:58:21Z",
+      "finished": "2026-12-20T22:26:59Z",
+      "seconds": 1718.82,
+      "run_id": "50681780595",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | @cf/openai/gpt-oss-120b: scenes[4].new: 21 chars, max 16 | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "24aac68093a1",
+          "432713161333",
+          "e0320585dd31",
+          "832b02e709d2",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 2
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "failed",
+      "started": "2026-12-20T21:25:39Z",
+      "finished": "2026-12-20T21:56:45Z",
+      "seconds": 1866.0,
+      "run_id": "50681780595",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[1].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting ',' delimiter: line 49 column 6 (char 1740)); it began '{\\n  \"format\": \"build_it\",\\n  \"device\": \"replace\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"replace\",\\n      \"narration\": \"Instea' | openai/gpt-oss-20b: scenes[0].new: 17 chars, max 16 | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: 'b=ctx.add_batch(ge.dataset.Pan'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "1b938a861488",
+          "a9de3c55d198",
+          "1cee9cc21ff9",
+          "d474ec810bd1",
+          "ae146cdd5172"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "failed",
+      "started": "2026-12-20T21:25:33Z",
+      "finished": "2026-12-20T22:08:14Z",
+      "seconds": 2560.69,
+      "run_id": "50681780595",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items required | glm-4.7-flash: scenes[4].cta: 62 chars, max 36",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "4927dfe9f47a",
+          "8de455040ad1",
+          "d2bfb5c7a71b",
+          "05347782b536",
+          "91d5a54023a1"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 22
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "failed",
@@ -263,113 +329,24 @@
         "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
       ],
       "model_failures": 8
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T06:29:58Z",
-      "finished": "2026-12-19T06:59:18Z",
-      "seconds": 1760.03,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "[Incident file / replace] 6 scenes, 118 words: scenario > replace > code > replace > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "93a77eae572c",
-          "c662b96f975d",
-          "1a1d067146b3",
-          "7db01f6be362",
-          "fecb3a6c3643"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 16
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "failed",
-      "started": "2026-12-18T14:40:01Z",
-      "finished": "2026-12-18T15:09:05Z",
-      "seconds": 1744.44,
-      "run_id": "50317395063",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "79870016a8d8",
-          "3c5ab17d7f5d",
-          "f9d0c79524bb",
-          "25dca632f330",
-          "dc3a5c3f3887"
-        ]
-      },
-      "models": [],
-      "model_failures": 16
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:40:00Z",
-      "finished": "2026-12-18T14:41:38Z",
-      "seconds": 98.15,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten Scene 1 on‑screen text: replace \"Static DAGs cannot handle variable customer counts.\" with a 3‑word headline such as \"Static DAGs limit scaling.\" 2. Shorten Scene 6 on‑screen text: replace ",
-        "[Swap list / replace] 7 scenes, 107 words: replace > code > code > terminal > flow > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "40a3be0851b0",
-          "1e02f9d30002",
-          "4ae0cd61789d",
-          "d954c94951c9",
-          "abac9b44cf45"
-        ],
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 5
     }
   ],
   "last": {
     "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "failed",
-    "started": "2026-12-20T15:27:06Z",
-    "finished": "2026-12-20T15:55:59Z",
-    "seconds": 1733.8,
-    "run_id": "50638785630",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: '        out.write(json.dumps(r' | @cf/openai/gpt-oss-120b: scenes[5].rows: 2-4 items required | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: '            out.write(json.dum'",
+    "started": "2026-12-20T21:58:21Z",
+    "finished": "2026-12-20T22:26:59Z",
+    "seconds": 1718.82,
+    "run_id": "50681780595",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | @cf/openai/gpt-oss-120b: scenes[4].new: 21 chars, max 16 | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
     "log": [],
     "decisions": {
       "recalled": [
+        "24aac68093a1",
+        "432713161333",
         "e0320585dd31",
         "832b02e709d2",
-        "1a1d067146b3",
-        "abac9b44cf45",
-        "c0057ac6a94d"
+        "4927dfe9f47a"
       ],
       "research_facts": 2
     },
@@ -379,5 +356,5 @@
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-20T22:27:26Z"
 }

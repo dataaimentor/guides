@@ -1,32 +1,28 @@
 {
-  "run_id": "50638785630",
-  "checked": "2026-12-20T15:56:38Z",
+  "run_id": "50681780595",
+  "checked": "2026-12-20T22:27:26Z",
   "stats": {
     "claimed": 3,
     "approved": 0,
-    "tokens": 164263,
+    "tokens": 155586,
     "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 5,
-      "hook_specialist": 1,
-      "art_director": 1,
-      "video_producer": 3,
-      "video_qa": 3,
-      "supervisor": 4,
+      "scriptwriter": 3,
+      "supervisor": 2,
       "topic_scout": 1,
       "research_agent": 3,
       "copyright_guard": 3
     },
-    "failed_runs": 2,
-    "qa_reels": 1,
-    "model_calls": 64,
-    "model_failures": 53
+    "failed_runs": 3,
+    "qa_reels": 0,
+    "model_calls": 49,
+    "model_failures": 46
   },
   "problems": [
     {
       "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 2x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open",
+      "title": "scriptwriter failed 3x",
+      "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open",
       "severity": "high"
     },
     {
@@ -36,34 +32,31 @@
       "severity": "high"
     },
     {
-      "key": "qa_skipped:vision_review",
-      "title": "QA check vision_review was skipped",
-      "detail": "skipped on 1 of 1 reels: the reel was approved without it",
-      "severity": "high"
-    },
-    {
       "key": "provider:cloudflare",
       "title": "Model provider cloudflare fails most calls",
-      "detail": "5 of 6 calls failed",
+      "detail": "6 of 6 calls failed",
       "severity": "medium",
       "retired": []
     },
     {
+      "key": "provider:groq",
+      "title": "Model provider groq fails most calls",
+      "detail": "18 of 21 calls failed; retired models: minimaxai/minimax-m2.7",
+      "severity": "medium",
+      "retired": [
+        "minimaxai/minimax-m2.7"
+      ]
+    },
+    {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "18 of 18 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
+      "detail": "16 of 16 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash",
         "google/gemma-4-31b-it",
         "openai/gpt-oss-20b"
       ]
-    },
-    {
-      "key": "qa_rejects:layout",
-      "title": "QA check layout rejects most reels",
-      "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
-      "severity": "medium"
     }
   ]
 }

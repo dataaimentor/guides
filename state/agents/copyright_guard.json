@@ -1,8 +1,82 @@
 {
   "agent": "copyright_guard",
-  "runs": 40,
+  "runs": 43,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-20T21:24:13Z",
+      "finished": "2026-12-20T21:24:13Z",
+      "seconds": 0.06,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T21:24:12Z",
+      "finished": "2026-12-20T21:24:12Z",
+      "seconds": 0.47,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-20T21:24:10Z",
+      "finished": "2026-12-20T21:24:11Z",
+      "seconds": 0.15,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -228,91 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T09:50:01Z",
-      "finished": "2026-12-18T09:50:01Z",
-      "seconds": 0.01,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T09:49:56Z",
-      "finished": "2026-12-18T09:49:56Z",
-      "seconds": 0.01,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T06:46:16Z",
-      "finished": "2026-12-18T06:46:16Z",
-      "seconds": 0.0,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "ok",
-    "started": "2026-12-20T14:41:41Z",
-    "finished": "2026-12-20T14:41:41Z",
-    "seconds": 0.01,
-    "run_id": "50638785630",
+    "started": "2026-12-20T21:24:13Z",
+    "finished": "2026-12-20T21:24:13Z",
+    "seconds": 0.06,
+    "run_id": "50681780595",
     "error": null,
     "log": [
       "approved 2 of 2 facts from 2 sources"
@@ -333,5 +331,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-20T22:27:26Z"
 }

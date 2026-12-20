@@ -1,8 +1,90 @@
 {
   "agent": "research_agent",
-  "runs": 51,
+  "runs": 54,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-20T21:24:12Z",
+      "finished": "2026-12-20T21:24:13Z",
+      "seconds": 1.09,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered JSON comparisons and customizable diff scenarios, plus a visual renderer for JSON differences.",
+          "Constraint engines can skip temporary value construction during token checks, speeding up JSON generation while preserving constraints."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-20T21:24:11Z",
+      "finished": "2026-12-20T21:24:12Z",
+      "seconds": 1.05,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Pandas is a Python library for data manipulation and analysis.",
+          "Semi-structured data includes delimiters or tags that separate records and fields.",
+          "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios.",
+          "Digital data is represented as strings of discrete symbols, often binary bits."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-20T21:24:06Z",
+      "finished": "2026-12-20T21:24:10Z",
+      "seconds": 4.37,
+      "run_id": "50681780595",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM introduces unordered JSON comparisons and flexible scenario customization",
+          "JYCM includes a renderer that visualizes JSON diff results",
+          "JXES establishes a JSON standard for event logs, with ProM import/export support",
+          "Benchmarking shows notable performance differences among parsers like Simple JSON, Jackson, GSON, and Jsoninter"
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -241,88 +323,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-18T14:38:42Z",
-      "finished": "2026-12-18T14:38:42Z",
-      "seconds": 0.0,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "daily token budget low: skipping research (the lesson ships on its key points)"
-      ],
-      "decisions": {
-        "skipped": "daily token budget low"
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T09:50:01Z",
-      "finished": "2026-12-18T09:50:09Z",
-      "seconds": 8.6,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 11,
-          "approved": 6
-        },
-        "facts": [
-          "KGpipe framework enables definition and execution of integration pipelines that combine existing tools or LLMs for knowledge graph construction.",
-          "KGpipe benchmark integrates heterogeneous data formats (RDF, JSON, text) into a seed knowledge graph to evaluate pipeline performance.",
-          "LSST Science Pipelines software orchestrates nightly prompt processing and alert production for the Vera C. Rubin Observatory's ten-year survey.",
-          "LSST pipelines generate science-ready data releases by integrating multiple components into a cohesive processing workflow."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T09:49:56Z",
-      "finished": "2026-12-18T09:50:01Z",
-      "seconds": 4.24,
-      "run_id": "50269856989",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "Data lineage tracks data origins, transformations, and movements, helping pinpoint errors in analytics workflows.",
-          "Dynamic program analysis examines software behavior during execution, unlike static analysis which inspects code without running it.",
-          "Customer lifecycle management measures metrics over time to assess performance across acquisition, retention, upselling, and win‑back phases.",
-          "AI marketing employs machine learning, NLP, and computer vision to automate reasoning for marketing objectives."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "ok",
-    "started": "2026-12-20T14:41:38Z",
-    "finished": "2026-12-20T14:41:41Z",
-    "seconds": 2.99,
-    "run_id": "50638785630",
+    "started": "2026-12-20T21:24:12Z",
+    "finished": "2026-12-20T21:24:13Z",
+    "seconds": 1.09,
+    "run_id": "50681780595",
     "error": null,
     "log": [
       "2 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -333,8 +342,8 @@
         "approved": 6
       },
       "facts": [
-        "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios, with a visual renderer for result inspection.",
-        "Constraint engines can skip temporary value construction during JSON token checks, speeding up validation without altering constraint decisions."
+        "JYCM adds unordered JSON comparisons and customizable diff scenarios, plus a visual renderer for JSON differences.",
+        "Constraint engines can skip temporary value construction during token checks, speeding up JSON generation while preserving constraints."
       ]
     },
     "models": [
@@ -345,5 +354,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-20T22:27:26Z"
 }
