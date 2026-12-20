@@ -1,121 +1,121 @@
 {
-  "updated": "2026-12-19T19:38:11Z",
+  "updated": "2026-12-20T19:41:45Z",
   "pattern": {
-    "channel_mean": 0.1426,
+    "channel_mean": 0.1342,
     "groups": {
       "myth": {
         "n": 1,
         "views": 119.0,
         "mean": 0.229,
-        "shrunk": 0.157
-      },
-      "costly_mistake": {
-        "n": 4,
-        "views": 704.0,
-        "mean": 0.1492,
-        "shrunk": 0.1455
+        "shrunk": 0.15
       },
       "contrarian": {
         "n": 4,
         "views": 1215.0,
         "mean": 0.149,
-        "shrunk": 0.1454
+        "shrunk": 0.1408
+      },
+      "costly_mistake": {
+        "n": 6,
+        "views": 982.0,
+        "mean": 0.144,
+        "shrunk": 0.1396
       },
       "story": {
         "n": 2,
-        "views": 272.0,
-        "mean": 0.1405,
-        "shrunk": 0.142
-      },
-      "number": {
-        "n": 2,
-        "views": 317.0,
-        "mean": 0.1215,
-        "shrunk": 0.1365
+        "views": 273.0,
+        "mean": 0.14,
+        "shrunk": 0.1359
       },
       "question": {
         "n": 5,
         "views": 635.0,
         "mean": 0.124,
-        "shrunk": 0.1333
+        "shrunk": 0.1291
+      },
+      "number": {
+        "n": 5,
+        "views": 743.0,
+        "mean": 0.0996,
+        "shrunk": 0.1169
       }
     }
   },
   "cover_style": {
-    "channel_mean": 0.1426,
+    "channel_mean": 0.1342,
     "groups": {
       "warning": {
         "n": 5,
         "views": 864.0,
         "mean": 0.1696,
-        "shrunk": 0.1561
+        "shrunk": 0.1519
       },
       "versus": {
         "n": 2,
-        "views": 229.0,
-        "mean": 0.1405,
-        "shrunk": 0.142
+        "views": 230.0,
+        "mean": 0.14,
+        "shrunk": 0.1359
       },
       "negative": {
-        "n": 3,
-        "views": 507.0,
-        "mean": 0.1363,
-        "shrunk": 0.1402
-      },
-      "number": {
-        "n": 2,
-        "views": 317.0,
-        "mean": 0.1215,
-        "shrunk": 0.1365
+        "n": 5,
+        "views": 785.0,
+        "mean": 0.1352,
+        "shrunk": 0.1347
       },
       "question": {
         "n": 6,
         "views": 1345.0,
         "mean": 0.1308,
-        "shrunk": 0.1362
+        "shrunk": 0.1324
+      },
+      "number": {
+        "n": 5,
+        "views": 743.0,
+        "mean": 0.0996,
+        "shrunk": 0.1169
       }
     }
   },
   "pattern_score": {
-    "channel_mean": 0.4557,
+    "channel_mean": 0.4305,
     "groups": {
       "myth": {
         "n": 1,
         "views": 119.0,
         "mean": 0.6172,
-        "shrunk": 0.4826
-      },
-      "costly_mistake": {
-        "n": 4,
-        "views": 704.0,
-        "mean": 0.4936,
-        "shrunk": 0.4725
+        "shrunk": 0.4616
       },
       "contrarian": {
         "n": 4,
         "views": 1215.0,
         "mean": 0.477,
-        "shrunk": 0.4652
+        "shrunk": 0.4512
+      },
+      "costly_mistake": {
+        "n": 6,
+        "views": 982.0,
+        "mean": 0.4417,
+        "shrunk": 0.4366
       },
       "question": {
         "n": 5,
         "views": 635.0,
         "mean": 0.4426,
-        "shrunk": 0.4492
+        "shrunk": 0.4366
       },
       "story": {
         "n": 2,
-        "views": 272.0,
-        "mean": 0.3826,
-        "shrunk": 0.4348
+        "views": 273.0,
+        "mean": 0.3818,
+        "shrunk": 0.4166
       },
       "number": {
-        "n": 2,
-        "views": 317.0,
-        "mean": 0.3625,
-        "shrunk": 0.4291
+        "n": 5,
+        "views": 743.0,
+        "mean": 0.35,
+        "shrunk": 0.3902
       }
     }
   },
-  "reels": 18
+  "reels": 23
 }

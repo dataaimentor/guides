@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-19T19:38:11Z",
+  "updated": "2026-12-20T19:41:46Z",
   "metric": "3-second retention",
   "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
   "arms": {
     "pattern": {
       "arms": {
         "costly_mistake": {
-          "reels": 4,
-          "kept": 110.8,
-          "skipped": 593.2,
-          "retention": 0.1574
+          "reels": 6,
+          "kept": 146.3,
+          "skipped": 835.7,
+          "retention": 0.149
         },
         "contrarian": {
           "reels": 4,
@@ -19,9 +19,9 @@
         },
         "story": {
           "reels": 2,
-          "kept": 37.7,
-          "skipped": 234.3,
-          "retention": 0.1386
+          "kept": 37.8,
+          "skipped": 235.2,
+          "retention": 0.1383
         },
         "question": {
           "reels": 5,
@@ -36,10 +36,10 @@
           "retention": 0.229
         },
         "number": {
-          "reels": 2,
-          "kept": 43.9,
-          "skipped": 273.1,
-          "retention": 0.1384
+          "reels": 5,
+          "kept": 80.9,
+          "skipped": 662.1,
+          "retention": 0.1089
         }
       },
       "leader": "myth"
@@ -47,10 +47,10 @@
     "cover_style": {
       "arms": {
         "negative": {
-          "reels": 3,
-          "kept": 69.4,
-          "skipped": 437.6,
-          "retention": 0.1368
+          "reels": 5,
+          "kept": 104.9,
+          "skipped": 680.1,
+          "retention": 0.1336
         },
         "question": {
           "reels": 6,
@@ -66,15 +66,15 @@
         },
         "versus": {
           "reels": 2,
-          "kept": 32.1,
-          "skipped": 196.9,
-          "retention": 0.1403
+          "kept": 32.2,
+          "skipped": 197.8,
+          "retention": 0.1398
         },
         "number": {
-          "reels": 2,
-          "kept": 43.9,
-          "skipped": 273.1,
-          "retention": 0.1384
+          "reels": 5,
+          "kept": 80.9,
+          "skipped": 662.1,
+          "retention": 0.1089
         }
       },
       "leader": "warning"
