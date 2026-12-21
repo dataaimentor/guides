@@ -1,0 +1,33 @@
+{
+  "query": "Parquet vs Avro  compression and schema",
+  "fetched": "2026-12-21T14:45:22Z",
+  "results": [
+    {
+      "title": "List of file formats",
+      "url": "https://en.wikipedia.org/wiki/List_of_file_formats",
+      "publisher": "Wikipedia",
+      "date": "2026-12-14",
+      "licence": "CC BY-SA 4.0",
+      "text": "This is a list of computer file formats, categorized by domain. Some formats are listed under multiple categories. Most of the file endings are traditionally written lower case",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Modified Levenberg-Marquardt Algorithm For Tensor CP Decomposition in Image Compression",
+      "url": "http://arxiv.org/abs/2401.04670v1",
+      "publisher": "arXiv",
+      "date": "2024-01-09",
+      "licence": "arXiv abstract (metadata)",
+      "text": "This paper explores a new version of the Levenberg-Marquardt algorithm used for Tensor Canonical Polyadic (CP) decomposition with an emphasis on image compression and reconstruction. Tensor computation, especially CP decomposition, holds significant applications in data compression and analysis. In this study, we formulate CP as a nonlinear least squares optimization problem. Then, we present an iterative Levenberg-Marquardt (LM) based algorithm for computing the CP decomposition. Ultimately, we test the algorithm on various datasets, including randomly generated tensors and RGB images. The proposed method proves to be both efficient and effective, offering a reduced computational burden whe",
+      "source": "arxiv"
+    },
+    {
+      "title": "LLMATCH: A Unified Schema Matching Framework with Large Language Models",
+      "url": "http://arxiv.org/abs/2507.10897v1",
+      "publisher": "arXiv",
+      "date": "2025-07-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Schema matching is a foundational task in enterprise data integration, aiming to align disparate data sources. While traditional methods handle simple one-to-one table mappings, they often struggle with complex multi-table schema matching in real-world applications. We present LLMatch, a unified and modular schema matching framework. LLMatch decomposes schema matching into three distinct stages: schema preparation, table-candidate selection, and column-level alignment, enabling component-level evaluation and future-proof compatibility. It includes a novel two-stage optimization strategy: a Rollup module that consolidates semantically related columns into higher-order concepts, followed by a ",
+      "source": "arxiv"
+    }
+  ]
+}
