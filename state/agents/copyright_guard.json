@@ -1,8 +1,106 @@
 {
   "agent": "copyright_guard",
-  "runs": 47,
+  "runs": 51,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-21T14:45:25Z",
+      "finished": "2026-12-21T14:45:25Z",
+      "seconds": 0.01,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-21T14:45:21Z",
+      "finished": "2026-12-21T14:45:21Z",
+      "seconds": 0.23,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-21T14:45:19Z",
+      "finished": "2026-12-21T14:45:20Z",
+      "seconds": 0.47,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T14:45:18Z",
+      "finished": "2026-12-21T14:45:18Z",
+      "seconds": 0.04,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Client needs schema validation for JSON payloads",
       "status": "ok",
@@ -199,127 +297,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T14:41:38Z",
-      "finished": "2026-12-20T14:41:38Z",
-      "seconds": 0.02,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-20T14:41:35Z",
-      "finished": "2026-12-20T14:41:35Z",
-      "seconds": 0.02,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:03:45Z",
-      "finished": "2026-12-19T21:03:45Z",
-      "seconds": 0.01,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-19T21:03:41Z",
-      "finished": "2026-12-19T21:03:41Z",
-      "seconds": 0.01,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Client needs schema validation for JSON payloads",
+    "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T09:49:20Z",
-    "finished": "2026-12-21T09:49:20Z",
+    "started": "2026-12-21T14:45:25Z",
+    "finished": "2026-12-21T14:45:25Z",
     "seconds": 0.01,
-    "run_id": "50773580779",
+    "run_id": "50825457242",
     "error": null,
     "log": [
-      "approved 3 of 3 facts from 3 sources"
+      "approved 4 of 4 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 3,
-        "of": 3,
+        "facts": 4,
+        "of": 4,
         "sources": [
           "Wikipedia (open)",
-          "arXiv (open)",
-          "arXiv (open)"
+          "Wikipedia (open)"
         ]
       }
     },
@@ -329,5 +326,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-21T10:55:25Z"
+  "updated": "2026-12-21T16:01:11Z"
 }

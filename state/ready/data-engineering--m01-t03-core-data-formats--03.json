@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--03",
+  "title": "Migrating legacy CSV pipelines to JSON",
+  "domain": "data-engineering",
+  "run_id": "50825457242",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--03",
+  "sha256": "c5d0a307164404aa9c8d36e034ffe7f7b3c8d0f876b17932d022903a2845a1a8",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Myth: CSV is always the fastest format for raw logs; in reality JSON adds structure with no speed penalty.",
+    "pattern": "myth",
+    "score": 8.0,
+    "why": "Names a common myth and promises a factual correction.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "myth",
+      "cover_arm": "versus",
+      "trials": 3
+    },
+    "cover_style": "versus",
+    "cover_title": "CSV vs JSON: Which is truly faster?"
+  },
+  "caption_preview": "📘 Comment MIGRATING and I'll DM you the free 30-page Migrating legacy CSV pipelines to JSON Guide PDF.\n\nCSV vs JSON: Which is truly faster?\n\nLegacy CSV pipeline",
+  "created": "2026-12-21T15:30:18Z",
+  "meta": {
+    "format": "Build it",
+    "device": "Segmented progress bar",
+    "sources": 0,
+    "template": "orbit",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "MIGRATING",
+    "title": "Migrating legacy CSV pipelines to JSON Guide",
+    "pdf": "reel-migrating.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--03",
+    "specific": true
+  }
+}

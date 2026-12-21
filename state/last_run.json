@@ -1,14 +1,14 @@
 {
   "workflow": "produce",
-  "run_id": "50773580779",
-  "finished": "2026-12-21T10:55:25Z",
+  "run_id": "50825457242",
+  "finished": "2026-12-21T16:01:11Z",
   "approved": [
-    "Client needs schema validation for JSON payloads"
+    "Reading CSV vs JSON with Pandas",
+    "Migrating legacy CSV pipelines to JSON"
   ],
   "failed": [
-    "Great Expectations Suite for JSON Logs",
-    "data-engineering--m01-t03-core-data-formats--02",
-    "data-engineering--m01-t03-core-data-formats--03"
+    "data-engineering--m01-t02-data-lifecycle--14",
+    "data-engineering--m01-t03-core-data-formats--05"
   ],
-  "events": 31
+  "events": 23
 }

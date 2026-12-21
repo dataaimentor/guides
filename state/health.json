@@ -1,27 +1,30 @@
 {
-  "checked": "2026-12-21T14:44:54Z",
-  "level": "red",
+  "checked": "2026-12-21T16:01:11Z",
+  "level": "amber",
   "problems": [
-    "only 0 approved reels ready (0.0 days)",
+    "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 0,
-  "runway_days": 0.0,
-  "backlog": 45,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 43,
   "course_progress": {
     "posted": 28,
     "planned_lessons": 74
   },
-  "next_up": [],
+  "next_up": [
+    "Reading CSV vs JSON with Pandas",
+    "Migrating legacy CSV pipelines to JSON"
+  ],
   "parked": [
     "Kafka Consumer in Python (Avro)"
   ],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-21T10:55:25Z"
+      "at": "2026-12-21T14:45:14Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -29,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-21T09:49:09Z"
+      "at": "2026-12-21T14:45:14Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -37,31 +40,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-21T09:49:20Z"
+      "at": "2026-12-21T14:45:25Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-21T09:49:20Z"
+      "at": "2026-12-21T14:45:25Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-21T10:22:58Z"
+      "status": "failed",
+      "at": "2026-12-21T16:00:14Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-21T10:23:03Z"
+      "at": "2026-12-21T15:24:39Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-21T10:51:58Z"
+      "at": "2026-12-21T15:27:28Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-21T10:54:00Z"
+      "at": "2026-12-21T15:29:11Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-21T10:54:51Z"
+      "at": "2026-12-21T15:30:17Z"
     },
     "engagement_analyst": {
       "status": "ok",

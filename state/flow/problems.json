@@ -1,12 +1,12 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 18,
+    "count": 19,
     "key": "failed:scriptwriter",
     "title": "scriptwriter failed 2x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: reply ",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes",
     "severity": "high",
-    "last_seen": "2026-12-21T10:55:25Z",
+    "last_seen": "2026-12-21T16:01:11Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -18,7 +18,7 @@
     "detail": "0 of 3 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
@@ -33,22 +33,23 @@
       "minimaxai/minimax-m2.7"
     ],
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 20,
+    "count": 21,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
+    "detail": "16 of 16 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
-      "google/gemma-4-31b-it"
+      "google/gemma-4-31b-it",
+      "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-21T10:55:25Z",
+    "last_seen": "2026-12-21T16:01:11Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -79,14 +80,14 @@
   },
   "junk:no_illustrations": {
     "first_seen": "2026-12-12T21:55:24Z",
-    "count": 3,
+    "count": 4,
     "key": "junk:no_illustrations",
     "title": "No illustrations were drawn",
-    "detail": "0 of 5 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
+    "detail": "0 of 10 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
-    "last_seen": "2026-12-18T15:09:26Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-21T16:01:11Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-20T15:56:38Z"
   },
   "junk:no_research": {
@@ -121,8 +122,9 @@
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-20T15:56:38Z",
-    "clean_runs": 2,
-    "status": "open"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-21T16:01:11Z"
   },
   "failed:hook_specialist": {
     "first_seen": "2026-12-19T21:52:28Z",
@@ -145,7 +147,7 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open"
   },
   "qa_rejects:layout": {
@@ -156,8 +158,9 @@
     "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
     "severity": "medium",
     "last_seen": "2026-12-20T15:56:38Z",
-    "clean_runs": 2,
-    "status": "open"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-21T16:01:11Z"
   },
   "qa_rejects:ocr_readability": {
     "first_seen": "2026-12-21T10:55:25Z",
@@ -167,7 +170,7 @@
     "detail": "rejected 1 of 2 reels in this run; check for a false alarm before more revisions burn tokens",
     "severity": "medium",
     "last_seen": "2026-12-21T10:55:25Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open"
   }
 }

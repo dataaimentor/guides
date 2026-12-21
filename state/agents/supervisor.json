@@ -1,8 +1,101 @@
 {
   "agent": "supervisor",
-  "runs": 202,
+  "runs": 205,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-21T16:01:11Z",
+      "finished": "2026-12-21T16:01:11Z",
+      "seconds": 0.0,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "2 reels approved into the buffer, 2 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON"
+        ],
+        "rejected_or_failed": [
+          "data-engineering--m01-t02-data-lifecycle--14",
+          "data-engineering--m01-t03-core-data-formats--05"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 9,
+          "audience_insight": 16,
+          "fact": 179,
+          "taught": 28,
+          "style_rule": 0,
+          "hook_result": 28
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-21T14:45:14Z",
+      "finished": "2026-12-21T14:45:14Z",
+      "seconds": 0.02,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "claimed 4 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Great Expectations Suite for JSON Logs",
+          "Reading CSV vs JSON with Pandas",
+          "Migrating legacy CSV pipelines to JSON",
+          "Parquet vs Avro: compression and schema"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-21T14:45:14Z",
+      "finished": "2026-12-21T14:45:14Z",
+      "seconds": 0.0,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "buffer 0 ready, target 4 - making 4"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 172866,
+          "left_today": 327134,
+          "per_lesson": 60000,
+          "reels_that_fit": 4
+        },
+        "buffer": {
+          "ready": 0,
+          "target": 4,
+          "to_make": 4
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -277,119 +370,35 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "revision 2",
-      "status": "ok",
-      "started": "2026-12-20T15:23:31Z",
-      "finished": "2026-12-20T15:23:31Z",
-      "seconds": 0.0,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "QA rejected (layout); patch scenes [0]"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 2,
-          "failed": [
-            "layout"
-          ],
-          "plan": {
-            "rewrite": false,
-            "patch": [
-              0
-            ],
-            "redesign": false,
-            "revoice": false
-          },
-          "tokens_left": 2132
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 1",
-      "status": "ok",
-      "started": "2026-12-20T15:21:01Z",
-      "finished": "2026-12-20T15:21:01Z",
-      "seconds": 0.0,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "QA rejected (layout); patch scenes [0]"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 1,
-          "failed": [
-            "layout"
-          ],
-          "plan": {
-            "rewrite": false,
-            "patch": [
-              0
-            ],
-            "redesign": false,
-            "revoice": false
-          },
-          "tokens_left": 5543
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-20T14:41:31Z",
-      "finished": "2026-12-20T14:41:31Z",
-      "seconds": 0.01,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "claimed 3 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Great Expectations Suite for JSON Logs",
-          "Reading CSV vs JSON with Pandas",
-          "Migrating legacy CSV pipelines to JSON"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-21T10:55:25Z",
-    "finished": "2026-12-21T10:55:25Z",
-    "seconds": 0.01,
-    "run_id": "50773580779",
+    "started": "2026-12-21T16:01:11Z",
+    "finished": "2026-12-21T16:01:11Z",
+    "seconds": 0.0,
+    "run_id": "50825457242",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 3 sent back to the backlog",
-      "shared memory: 1 new records, 0 expired"
+      "2 reels approved into the buffer, 2 sent back to the backlog"
     ],
     "decisions": {
       "approved": [
-        "Client needs schema validation for JSON payloads"
+        "Reading CSV vs JSON with Pandas",
+        "Migrating legacy CSV pipelines to JSON"
       ],
       "rejected_or_failed": [
-        "Great Expectations Suite for JSON Logs",
-        "data-engineering--m01-t03-core-data-formats--02",
-        "data-engineering--m01-t03-core-data-formats--03"
+        "data-engineering--m01-t02-data-lifecycle--14",
+        "data-engineering--m01-t03-core-data-formats--05"
       ],
       "memory": {
-        "new": 1,
+        "new": 0,
         "expired": 0,
         "qa_lesson": 9,
         "audience_insight": 16,
-        "fact": 166,
-        "taught": 27,
+        "fact": 179,
+        "taught": 28,
         "style_rule": 0,
         "hook_result": 28
       }
@@ -400,5 +409,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-21T10:55:34Z"
+  "updated": "2026-12-21T16:01:24Z"
 }

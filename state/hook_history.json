@@ -178,5 +178,17 @@
     "pattern": "challenge",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t03-core-data-formats--04"
+  },
+  {
+    "spoken": "Only one argument is needed to correctly read JSON lines with Pandas.",
+    "pattern": "number",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--02"
+  },
+  {
+    "spoken": "Myth: CSV is always the fastest format for raw logs; in reality JSON adds structure with no speed penalty.",
+    "pattern": "myth",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--03"
   }
 ]

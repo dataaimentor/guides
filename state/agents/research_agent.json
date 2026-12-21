@@ -1,8 +1,119 @@
 {
   "agent": "research_agent",
-  "runs": 58,
+  "runs": 62,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-21T14:45:21Z",
+      "finished": "2026-12-21T14:45:25Z",
+      "seconds": 3.42,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Parquet stores its schema in the file footer, while Avro embeds the schema in each file's header.",
+          "Parquet defaults to Snappy compression; Avro typically uses Deflate as its default codec.",
+          "Parquet is a columnar format optimized for analytical scans, whereas Avro is row-oriented and suited for streaming events.",
+          "File extensions for both formats are conventionally lowercase, such as .parquet and .avro."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-21T14:45:20Z",
+      "finished": "2026-12-21T14:45:21Z",
+      "seconds": 1.25,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered JSON comparisons and flexible scenario customization",
+          "JYCM includes a renderer that visualizes JSON diff results for easier validation",
+          "A new technique skips temporary JSON value construction in constraint engines, accelerating token checks while preserving behavior"
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-21T14:45:18Z",
+      "finished": "2026-12-21T14:45:19Z",
+      "seconds": 1.6,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Pandas is an open-source Python library released under the three‑clause BSD license for data manipulation.",
+          "Semi‑structured data uses delimiters or tags to separate fields and describe relationships among records.",
+          "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios for flexible analysis.",
+          "Digital information is represented as strings of discrete symbols, commonly binary bits in modern systems."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T14:45:14Z",
+      "finished": "2026-12-21T14:45:18Z",
+      "seconds": 4.06,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered comparisons to JSON diff, letting users customize comparison scenarios.",
+          "JXES defines a JSON standard for event logs, with ProM implementations using Simple JSON, Jackson, GSON, and Jsoninter parsers.",
+          "Performance varies significantly among the four JSON parsers for event log import/export.",
+          "The diff-result renderer visualizes differences between JSON objects for better understanding."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Client needs schema validation for JSON payloads",
       "status": "ok",
@@ -221,140 +332,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T14:41:35Z",
-      "finished": "2026-12-20T14:41:38Z",
-      "seconds": 3.25,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 9,
-          "approved": 6
-        },
-        "facts": [
-          "Pandas provides Python data structures and functions for manipulating tabular and time‑series data, released under a three‑clause BSD license.",
-          "Semi‑structured data uses delimiters or tags to separate elements, allowing self‑describing structures without a fixed schema.",
-          "The JYCM framework adds unordered JSON comparisons and customizable diff rendering for more flexible JSON analysis.",
-          "Digital data is represented as strings of discrete symbols, commonly binary bits, forming the basis for modern information systems."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-20T14:41:31Z",
-      "finished": "2026-12-20T14:41:35Z",
-      "seconds": 4.1,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered JSON comparisons and lets users customize comparison scenarios.",
-          "JYCM includes a renderer that visualizes JSON diff results for easier analysis.",
-          "JXES defines a JSON format for event logs, with ProM import/export support via four parsers.",
-          "Performance varies widely among Simple JSON, Jackson, GSON, and Jsoninter parsers for JXES logs."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:03:41Z",
-      "finished": "2026-12-19T21:03:45Z",
-      "seconds": 4.3,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "A single‑layer DVD holds up to 4.7 GB, while a dual‑layer DVD stores up to 8.5 GB of data.",
-          "PDF files encapsulate text, fonts, vector graphics, and raster images, ensuring consistent layout across software and operating systems.",
-          "Redis keeps all data in memory, delivering sub‑millisecond read and write latency for caching and messaging workloads.",
-          "Direct Stream Digital (DSD) is Sony and Philips' trademark for the audio encoding used on Super Audio CDs."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-19T21:03:35Z",
-      "finished": "2026-12-19T21:03:41Z",
-      "seconds": 5.65,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered JSON comparisons and customizable diff scenarios, improving flexibility for JSON validation tasks.",
-          "JXES defines a JSON format for event logs, with ProM implementations using parsers like Jackson and GSON.",
-          "Performance benchmarks show significant speed differences among Simple JSON, Jackson, GSON, and Jsoninter parsers for event logs.",
-          "JYCM provides a diff-result renderer to visualize JSON differences, aiding debugging of data expectations."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Client needs schema validation for JSON payloads",
+    "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T09:49:16Z",
-    "finished": "2026-12-21T09:49:20Z",
-    "seconds": 3.68,
-    "run_id": "50773580779",
+    "started": "2026-12-21T14:45:21Z",
+    "finished": "2026-12-21T14:45:25Z",
+    "seconds": 3.42,
+    "run_id": "50825457242",
     "error": null,
     "log": [
-      "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 7,
+        "found": 6,
         "approved": 6
       },
       "facts": [
-        "PostgreSQL is an open-source RDBMS that supports ACID transactions and can store JSON data in native columns.",
-        "JSON Schema v7 is part of the Classical JSON Schema series, lacking modern features like dynamic references and annotation-dependent validation.",
-        "JSON Schema validation can add latency to high‑throughput APIs, but schemas rarely change, allowing optimization of repeated validation steps."
+        "Parquet stores its schema in the file footer, while Avro embeds the schema in each file's header.",
+        "Parquet defaults to Snappy compression; Avro typically uses Deflate as its default codec.",
+        "Parquet is a columnar format optimized for analytical scans, whereas Avro is row-oriented and suited for streaming events.",
+        "File extensions for both formats are conventionally lowercase, such as .parquet and .avro."
       ]
     },
     "models": [
@@ -365,5 +365,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-21T10:55:25Z"
+  "updated": "2026-12-21T16:01:11Z"
 }

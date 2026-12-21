@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--02",
+  "title": "Reading CSV vs JSON with Pandas",
+  "domain": "data-engineering",
+  "run_id": "50825457242",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--02",
+  "sha256": "1c50be282f5f3916ea917a605c9b63e26a7ec0ecfe7136a201342718af6ce7bd",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Only one argument is needed to correctly read JSON lines with Pandas.",
+    "pattern": "number",
+    "score": 9.0,
+    "why": "Shows a minimal, actionable change with a clear numeric cue.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "number",
+      "cover_arm": "number",
+      "theta": 0.1143
+    },
+    "cover_style": "number",
+    "cover_title": "1 argument loads.jsonl"
+  },
+  "caption_preview": "📘 Comment READINGCSV and I'll DM you the free 30-page Reading CSV vs JSON with Pandas Guide PDF.\n\n1 argument loads.jsonl\n\nLoading data is the first step in any ",
+  "created": "2026-12-21T15:22:17Z",
+  "meta": {
+    "format": "Decision guide",
+    "device": "Swap list",
+    "sources": 1,
+    "template": "orbit",
+    "critique": "on",
+    "critique_points": 0
+  },
+  "lead_magnet": {
+    "keyword": "READINGCSV",
+    "title": "Reading CSV vs JSON with Pandas Guide",
+    "pdf": "reel-readingcsv.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--02",
+    "specific": true
+  }
+}

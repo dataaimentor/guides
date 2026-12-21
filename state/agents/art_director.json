@@ -1,8 +1,189 @@
 {
   "agent": "art_director",
-  "runs": 92,
+  "runs": 94,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-21T15:24:39Z",
+      "finished": "2026-12-21T15:27:28Z",
+      "seconds": 168.88,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template orbit via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "A modern data engineering workspace with glass walls, rows of servers glowing teal, and a large digital whiteboard displaying pipeline diagrams.",
+        "scene_plan": [
+          {
+            "art": "A sleek open office view, glass walls revealing rows of teal‑lit servers, a digital whiteboard on the far wall, soft morning light spilling onto a polished desk.",
+            "mascot": "big"
+          },
+          {
+            "art": "Close‑up of a terminal screen on a laptop, CSV file icon hovering left, JSON file icon faintly outlined right, a faint grid overlay background.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A whiteboard sketch shows a pipeline diagram, arrows moving from a CSV box to a JSON box, small gear icons turning, muted teal background.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "Wide view of the same office, all servers now displaying green JSON logs, progress bar glowing fully on a floating panel, sunrise light brightening the space.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "CSV to JSON migration",
+        "brief": "Use split layout with a solid accent header band in vivid teal near hue 156. Background grid, slide transition, karaoke caption style. First frame shows bold headline on top band, large serif type with one italic accent word, sticker badge #01 on right, soft blob decoration behind. Eye lands on headline, then badge slides in as voice says “CSV pipelines”. Segmented progress bar appears at bottom, three segments lighting up per step. Replace scenes display a single tile that flips from CSV icon to JSON icon, badge #02 appears, mascot reacts in corner. Code scene presents clean monospaced block, terminal scene shows typed command cursor. Recap shows badge #03, progress bar full, call to follow.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "syne",
+          "transition": "slide",
+          "caption_style": "karaoke",
+          "hue_family": "h11",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#210d0e",
+            "ink": "#f9f6f6",
+            "accent": "#4cf0e8"
+          },
+          "variety_changes": [
+            "base_hue moved to 357 (away from recent colours)",
+            "mood -> dark"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 4,
+          "models": []
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--03/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-21T15:16:58Z",
+      "finished": "2026-12-21T15:19:49Z",
+      "seconds": 171.12,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template orbit via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "a bright modern coworking space with glass walls, green plants, and a panoramic city view at sunrise",
+        "scene_plan": [
+          {
+            "art": "a sleek office desk with a large monitor displaying a blank spreadsheet, soft window light, a coffee mug, and a pastel gradient wall",
+            "mascot": "big"
+          },
+          {
+            "art": "a split view of a data pipeline, left side a CSV file icon, right side a JSON tree, floating above a wooden table, morning light",
+            "mascot": "corner"
+          },
+          {
+            "art": "a whiteboard with a sticky note crossed out in red, another highlighted in yellow, a pen nearby, bright lamp overhead",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a desk with two stacked notebooks, one labeled CSV with a red X, the other JSON with a green check, soft desk lamp glow",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a corkboard with three swap cards, each showing an old format crossed out and a new one highlighted, subtle shadows",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a floating question card with a check‑box list, a subtle pulse around the selected option, ambient light from a desk lamp",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "CSV vs JSON Showdown",
+        "brief": "Use a poster layout with oversized uppercase type on a solid light background, base hue 66 and accent offset 150. The cover shows a bold title badge in the center, the presenter big in the bottom left, and a subtle geometric pattern behind. In compare scenes the eye lands first on the split icon, then the CSV and JSON icons slide in as the voice names them. Each replace scene features a sticky‑note badge that flips from red X to green check when spoken. Code scenes appear on a clean dark terminal panel with highlighted lines appearing on cue. The quiz shows a question card that flips, and the recap ends with a large call‑to‑action badge at bottom right, motion calm but punchy.",
+        "design": {
+          "layout": "poster",
+          "background": "solid",
+          "font_pair": "geometric",
+          "transition": "slide",
+          "caption_style": "reveal",
+          "hue_family": "h2",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f8f9eb",
+            "ink": "#23250e",
+            "accent": "#1059c6"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 6,
+          "models": []
+        },
+        "design_plate": {
+          "template": "orbit",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--02/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Client needs schema validation for JSON payloads",
       "status": "ok",
@@ -838,209 +1019,33 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:42:12Z",
-      "finished": "2026-12-18T14:45:14Z",
-      "seconds": 181.81,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template window via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A minimalist white office space with soft blue ambient lighting and a large window showing a blurred cityscape.",
-        "scene_plan": [
-          {
-            "art": "A large, abstract blue geometric prism floating in a white void, casting a soft yellow shadow, upper half completely empty for text.",
-            "mascot": "big"
-          },
-          {
-            "art": "A rigid grid of grey blocks, one block slightly broken, upper half calm and white for the red cross animation.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Three distinct light beams splitting from a central point, each a different shade of blue, lower half only, upper half empty.",
-            "mascot": "none"
-          },
-          {
-            "art": "A single blue arrow transforming into three yellow arrows, drawn with clean vector lines, upper half empty for the replace effect.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A clean white desk surface with a single floating blue card, soft shadow, upper half empty for the recap text.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Static pipelines versus dynamic customer routing",
-        "brief": "Premium light-mode aesthetic using Syne typography. Base hue 209 (cool blue) with a 90-degree accent (yellow) for high contrast. The cover displays massive uppercase 'DYNAMIC MAPPING' with a subtle geometric grid. In the replace scenes, a red cross strikes through the 'STATIC LIST' text, followed by a smooth slide-in of the 'DYNAMIC MAP' tile. Code scenes feature a clean white card with syntax highlighting; the cursor blinks at the exact moment the voice mentions the variable. The flow scene uses a central node that splits into three distinct colored paths, animating sequentially. Motion is medium-paced: elements snap into place with a slight ease-out. The final recap scene features a bold 'FOLLOW' button with a pulsing ring, ensuring clear hierarchy throughout.",
-        "design": {
-          "layout": "poster",
-          "background": "dots",
-          "font_pair": "syne",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h1",
-          "mood": "light",
-          "motion": "medium",
-          "palette": {
-            "bg": "#f9f7eb",
-            "ink": "#25210e",
-            "accent": "#0a7f31"
-          },
-          "variety_changes": [
-            "transition: slide -> zoom",
-            "base_hue moved to 50 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--11/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T07:11:37Z",
-      "finished": "2026-12-18T07:14:45Z",
-      "seconds": 188.53,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template stripes via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A dimly lit data centre at night, rows of humming servers bathed in teal glow, with a large floor‑to‑ceiling window showing a quiet city skyline.",
-        "scene_plan": [
-          {
-            "art": "A sleek server rack silhouette against a dark wall, teal light spilling onto a matte floor; a large #01 badge hovers top‑right, leaving space for centered headline.",
-            "mascot": "big"
-          },
-          {
-            "art": "A floating glass tile appears above the racks, reflecting server LEDs; the tile glows faintly, ready for the first bullet point.",
-            "mascot": "corner"
-          },
-          {
-            "art": "An old window graphic with a thin border sits on the floor, a bold red X sweeps across as the voice mentions the mistake.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A new window tile slides in from the right, bright green border, showing a clean aggregation view; badge #02 appears bottom‑left.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A summary card floats near the centre, displaying badge #03 and a short follow‑up phrase; the background dimming emphasizes the call‑to‑action.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Sliding windows over streaming data",
-        "brief": "Use a dark palette anchored at hue 216 with deep blues and a complementary accent at hue 66. The thumbnail (cover) features a large numbered badge #01 in the top‑right, bold serif headline centered, and a subtle blob gradient behind. Each scene starts with a single focal element: the points scene shows a floating tile that slides in as the voice lists the key steps; the two replace scenes animate a red X over the old window graphic then swap to a new window tile, badge #02 and #03 appear in the same corner. Code and terminal panels fade in with calm motion. The recap ends with the badge #04 and a call‑to‑follow text that stays on screen a beat longer.",
-        "design": {
-          "layout": "terminal",
-          "background": "mesh",
-          "font_pair": "classic",
-          "transition": "cut",
-          "caption_style": "karaoke",
-          "hue_family": "h7",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#0d1521",
-            "ink": "#f6f7f9",
-            "accent": "#f05c4c"
-          },
-          "variety_changes": [
-            "transition: fade -> cut"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--08/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Client needs schema validation for JSON payloads",
+    "subject": "Migrating legacy CSV pipelines to JSON",
     "status": "ok",
-    "started": "2026-12-21T10:23:04Z",
-    "finished": "2026-12-21T10:51:58Z",
-    "seconds": 1734.32,
-    "run_id": "50773580779",
+    "started": "2026-12-21T15:24:39Z",
+    "finished": "2026-12-21T15:27:28Z",
+    "seconds": 168.88,
+    "run_id": "50825457242",
     "error": null,
     "log": [
-      "Validate JSON with schema guards | cards / bebas / cut / rings / vivid h6 | adjusted: transition: push -> cut; base_hue moved to 182 (away from recent colours)",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+      "cover plate: template orbit via Inkscape + pillow"
     ],
     "decisions": {
-      "world": "a modern data‑engineering lab with glass walls, green LED strips, and a central whiteboard covered in JSON snippets.",
+      "world": "A modern data engineering workspace with glass walls, rows of servers glowing teal, and a large digital whiteboard displaying pipeline diagrams.",
       "scene_plan": [
         {
-          "art": "the lab’s glass wall background, green LED strips forming a subtle halo, space above for a floating card with headline; lower left empty for the big mascot.",
+          "art": "A sleek open office view, glass walls revealing rows of teal‑lit servers, a digital whiteboard on the far wall, soft morning light spilling onto a polished desk.",
           "mascot": "big"
         },
         {
-          "art": "a close‑up of the whiteboard showing a broken JSON payload with missing fields, soft light from ceiling; space left for a scenario card.",
-          "mascot": "corner"
-        },
-        {
-          "art": "the whiteboard now displays the same JSON with a red X over the invalid part and a green check beside the corrected schema.",
+          "art": "Close‑up of a terminal screen on a laptop, CSV file icon hovering left, JSON file icon faintly outlined right, a faint grid overlay background.",
           "mascot": "corner"
         },
         {
@@ -1052,60 +1057,58 @@
           "mascot": "none"
         },
         {
-          "art": "a second replace card appears, this time swapping a manual validation step with an automatic schema validator icon, red X and green check overlay.",
+          "art": "A whiteboard sketch shows a pipeline diagram, arrows moving from a CSV box to a JSON box, small gear icons turning, muted teal background.",
           "mascot": "corner"
         },
         {
-          "art": "a schematic flow diagram on the wall, arrows from incoming payload to validator to clean data, highlighted with orange accent lines.",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
         },
         {
-          "art": "the lab view again, cards stacked with badge #03 and a short call‑to‑action, green LED strip glows brighter.",
-          "mascot": "big"
+          "art": "Wide view of the same office, all servers now displaying green JSON logs, progress bar glowing fully on a floating panel, sunrise light brightening the space.",
+          "mascot": "corner"
         }
       ],
-      "concept": "Validate JSON with schema guards",
-      "brief": "Use a vivid teal‑green palette centered on hue 115 with a complementary orange accent at 295°. The background is a soft ring mesh that fades to depth. Each card floats with a subtle drop shadow; the first thing the eye sees is the numbered badge #01 in the top‑right corner, then a large headline in Bebas. When the voice says “scenario”, the scenario card slides in from the left while the badge flips to #02. Replace scenes drop a red X over the old element and a green check on the new one. Code and terminal panels appear with a calm zoom. The flow diagram draws a line from input to output. The recap holds the badge #03 and a call‑to‑action, ending with a gentle push transition.",
+      "concept": "CSV to JSON migration",
+      "brief": "Use split layout with a solid accent header band in vivid teal near hue 156. Background grid, slide transition, karaoke caption style. First frame shows bold headline on top band, large serif type with one italic accent word, sticker badge #01 on right, soft blob decoration behind. Eye lands on headline, then badge slides in as voice says “CSV pipelines”. Segmented progress bar appears at bottom, three segments lighting up per step. Replace scenes display a single tile that flips from CSV icon to JSON icon, badge #02 appears, mascot reacts in corner. Code scene presents clean monospaced block, terminal scene shows typed command cursor. Recap shows badge #03, progress bar full, call to follow.",
       "design": {
-        "layout": "cards",
-        "background": "rings",
-        "font_pair": "bebas",
-        "transition": "cut",
+        "layout": "split",
+        "background": "grid",
+        "font_pair": "syne",
+        "transition": "slide",
         "caption_style": "karaoke",
-        "hue_family": "h6",
-        "mood": "vivid",
+        "hue_family": "h11",
+        "mood": "dark",
         "motion": "medium",
         "palette": {
-          "bg": "#116669",
-          "ink": "#ffffff",
-          "accent": "#ffe14d"
+          "bg": "#210d0e",
+          "ink": "#f9f6f6",
+          "accent": "#4cf0e8"
         },
         "variety_changes": [
-          "transition: push -> cut",
-          "base_hue moved to 182 (away from recent colours)"
+          "base_hue moved to 357 (away from recent colours)",
+          "mood -> dark"
         ]
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
-        "models": [
-          "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-        ]
+        "made": 0,
+        "planned": 4,
+        "models": []
       },
       "design_plate": {
-        "template": "stripes",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--04/design/cover_plate.png",
+        "template": "orbit",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--03/design/cover_plate.png",
         "raster": "pillow",
-        "illustration": true
+        "illustration": false
       }
     },
     "models": [
-      "cloudflare:@cf/openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 6
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-21T10:55:25Z"
+  "updated": "2026-12-21T16:01:11Z"
 }

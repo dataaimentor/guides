@@ -1,8 +1,121 @@
 {
   "agent": "scriptwriter",
-  "runs": 259,
-  "failures": 169,
+  "runs": 263,
+  "failures": 171,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "failed",
+      "started": "2026-12-21T15:32:27Z",
+      "finished": "2026-12-21T16:00:14Z",
+      "seconds": 1667.02,
+      "run_id": "50825457242",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].rows: 2-4 items required | @cf/openai/gpt-oss-120b: scenes[4].rows: 2-4 items required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "53b26533c5f5",
+          "58e985838fb5",
+          "fe00f6acbefc",
+          "300c83c42f53",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-21T15:23:49Z",
+      "finished": "2026-12-21T15:24:12Z",
+      "seconds": 23.58,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "[Build it / Segmented progress bar] 6 scenes, 80 words: replace > code > terminal > replace > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "f985a810baab",
+          "b05604127601",
+          "0ba7210c40b3",
+          "7f51bda5a4b0",
+          "24aac68093a1"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Build it",
+          "device": "Segmented progress bar"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-21T14:48:02Z",
+      "finished": "2026-12-21T15:16:51Z",
+      "seconds": 1729.13,
+      "run_id": "50825457242",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Decision guide / Swap list] 9 scenes, 107 words: compare > replace > code > replace > code > replace > terminal > quiz > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "4927dfe9f47a",
+          "8de455040ad1",
+          "884a1aded594",
+          "d2bfb5c7a71b",
+          "05347782b536"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Decision guide",
+          "device": "Swap list"
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 14
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "failed",
+      "started": "2026-12-21T14:46:55Z",
+      "finished": "2026-12-21T15:32:47Z",
+      "seconds": 2752.33,
+      "run_id": "50825457242",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: zai/glm-4.7-flash HTTP 429: {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}} | glm-4.5-flash: r",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "1b938a861488",
+          "a9de3c55d198",
+          "1cee9cc21ff9",
+          "8bf220a3d861",
+          "d474ec810bd1"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 22
+    },
     {
       "subject": "Client needs schema validation for JSON payloads",
       "status": "ok",
@@ -206,146 +319,32 @@
       },
       "models": [],
       "model_failures": 12
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:23:31Z",
-      "finished": "2026-12-20T15:23:32Z",
-      "seconds": 1.5,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "rewrote only scene(s) 0 after QA feedback"
-      ],
-      "decisions": {
-        "patched_scenes": [
-          0
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:21:01Z",
-      "finished": "2026-12-20T15:21:05Z",
-      "seconds": 3.76,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "rewrote only scene(s) 0 after QA feedback"
-      ],
-      "decisions": {
-        "patched_scenes": [
-          0
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T14:43:36Z",
-      "finished": "2026-12-20T15:14:03Z",
-      "seconds": 1827.16,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "editor: draft ships as written",
-        "[Decision guide / replace] 6 scenes, 101 words: compare > code > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "bfbbc3c4d719",
-          "60063da16174",
-          "d58e6d16ba32",
-          "84d843fc5de9",
-          "1a1d067146b3"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 0
-        },
-        "format": {
-          "format": "Decision guide",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 13
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-20T14:43:13Z",
-      "finished": "2026-12-20T15:31:45Z",
-      "seconds": 2911.64,
-      "run_id": "50638785630",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: reply was not valid JSON (Unterminated string starting at: line 8 column 7 (char 209)); it began '\\n{\\n  \"format\": \"build it\",\\n  \"device\": \"numbered_",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "ae146cdd5172",
-          "d474ec810bd1",
-          "702d4046b718",
-          "160da3be662c",
-          "b957f949e95c"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 21
     }
   ],
   "last": {
-    "subject": "Client needs schema validation for JSON payloads",
-    "status": "ok",
-    "started": "2026-12-21T10:22:02Z",
-    "finished": "2026-12-21T10:22:58Z",
-    "seconds": 55.95,
-    "run_id": "50773580779",
-    "error": null,
-    "log": [
-      "editor: draft ships as written",
-      "[Incident file / numbered badge (#01, #02, #03)] 7 scenes, 117 words: scenario > replace > code > terminal > replace > flow > recap"
-    ],
+    "subject": "Parquet vs Avro: compression and schema",
+    "status": "failed",
+    "started": "2026-12-21T15:32:27Z",
+    "finished": "2026-12-21T16:00:14Z",
+    "seconds": 1667.02,
+    "run_id": "50825457242",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].rows: 2-4 items required | @cf/openai/gpt-oss-120b: scenes[4].rows: 2-4 items required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
+    "log": [],
     "decisions": {
       "recalled": [
-        "9fcb5241ce94",
-        "13c47adebc67",
-        "da8c37e2e612",
-        "abac9b44cf45",
-        "c0057ac6a94d"
+        "53b26533c5f5",
+        "58e985838fb5",
+        "fe00f6acbefc",
+        "300c83c42f53",
+        "4927dfe9f47a"
       ],
-      "research_facts": 3,
-      "critique": {
-        "critique": "on",
-        "critique_points": 0
-      },
-      "format": {
-        "format": "Incident file",
-        "device": "numbered badge (#01, #02, #03)"
-      }
+      "research_facts": 4
     },
-    "models": [
-      "groq:openai/gpt-oss-20b",
-      "groq:qwen/qwen3.8-27b"
-    ],
-    "model_failures": 3
+    "models": [],
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-21T10:55:25Z"
+  "updated": "2026-12-21T16:01:11Z"
 }
