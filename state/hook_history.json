@@ -172,5 +172,11 @@
     "pattern": "myth",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t03-core-data-formats--01"
+  },
+  {
+    "spoken": "Can you spot the invalid field before it reaches your data lake?",
+    "pattern": "challenge",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--04"
   }
 ]

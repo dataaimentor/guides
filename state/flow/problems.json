@@ -1,12 +1,12 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 17,
+    "count": 18,
     "key": "failed:scriptwriter",
-    "title": "scriptwriter failed 3x",
-    "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-Nb: nvidia/open",
+    "title": "scriptwriter failed 2x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: reply ",
     "severity": "high",
-    "last_seen": "2026-12-20T22:27:26Z",
+    "last_seen": "2026-12-21T10:55:25Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -18,7 +18,7 @@
     "detail": "0 of 3 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
@@ -33,23 +33,22 @@
       "minimaxai/minimax-m2.7"
     ],
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 19,
+    "count": 20,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "16 of 16 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
+    "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
-      "google/gemma-4-31b-it",
-      "openai/gpt-oss-20b"
+      "google/gemma-4-31b-it"
     ],
-    "last_seen": "2026-12-20T22:27:26Z",
+    "last_seen": "2026-12-21T10:55:25Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -122,7 +121,7 @@
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-20T15:56:38Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open"
   },
   "failed:hook_specialist": {
@@ -133,8 +132,9 @@
     "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-lifecycle--N used N of its N model tokens; stopping it fo",
     "severity": "high",
     "last_seen": "2026-12-19T21:52:28Z",
-    "clean_runs": 2,
-    "status": "open"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-21T10:55:25Z"
   },
   "provider:cloudflare": {
     "first_seen": "2026-12-20T15:56:38Z",
@@ -145,7 +145,7 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-20T22:27:26Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open"
   },
   "qa_rejects:layout": {
@@ -156,7 +156,18 @@
     "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
     "severity": "medium",
     "last_seen": "2026-12-20T15:56:38Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
+    "status": "open"
+  },
+  "qa_rejects:ocr_readability": {
+    "first_seen": "2026-12-21T10:55:25Z",
+    "count": 1,
+    "key": "qa_rejects:ocr_readability",
+    "title": "QA check ocr_readability rejects most reels",
+    "detail": "rejected 1 of 2 reels in this run; check for a false alarm before more revisions burn tokens",
+    "severity": "medium",
+    "last_seen": "2026-12-21T10:55:25Z",
+    "clean_runs": 0,
     "status": "open"
   }
 }

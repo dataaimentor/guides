@@ -336,5 +336,17 @@
     "lesson_id": "data-engineering--m01-t03-core-data-formats--01",
     "at": "2026-12-19T21:37:54Z",
     "template": "window"
+  },
+  {
+    "layout": "cards",
+    "background": "rings",
+    "font_pair": "bebas",
+    "transition": "cut",
+    "caption_style": "karaoke",
+    "hue_family": "h6",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--04",
+    "at": "2026-12-21T10:54:52Z",
+    "template": "stripes"
   }
 ]

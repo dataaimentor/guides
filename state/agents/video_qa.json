@@ -1,8 +1,419 @@
 {
   "agent": "video_qa",
-  "runs": 86,
+  "runs": 90,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "ok",
+      "started": "2026-12-21T10:54:00Z",
+      "finished": "2026-12-21T10:54:51Z",
+      "seconds": 50.96,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T10:08:03Z",
+      "finished": "2026-12-21T10:09:37Z",
+      "seconds": 93.17,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+        ]
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T10:01:41Z",
+      "finished": "2026-12-21T10:04:50Z",
+      "seconds": 188.58,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+        ]
+      },
+      "models": [
+        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
+      ],
+      "model_failures": 4
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:56:47Z",
+      "finished": "2026-12-21T09:58:18Z",
+      "seconds": 91.59,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"points\", \"match\": 0.17}]"
+        ]
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Reading CSV vs JSON with Pandas",
       "status": "ok",
@@ -813,432 +1224,26 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:46:25Z",
-      "finished": "2026-12-18T14:48:00Z",
-      "seconds": 94.87,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "REJECTED - 11/12 checks passed; fix: vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Small descriptive text ('Variable customer counts') is difficult to read on a phone\"}, {\"scene\": 3, \"problem\": \"Code block text is too small to read comfortably on a mobil"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 11,
-          "total": 12,
-          "failed": [
-            "vision_review"
-          ],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected a reel on vision_review: {\"score\": 6, \"issues\": [{\"scene\": 2, \"problem\": \"Small descriptive text ('Variable customer counts') is difficult to read on a phone\"}, {\"scene\": 3, \"problem\": "
-        ]
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T07:15:49Z",
-      "finished": "2026-12-18T07:17:12Z",
-      "seconds": 83.69,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T07:13:36Z",
-      "finished": "2026-12-18T07:15:35Z",
-      "seconds": 118.8,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3.5-super-vl-120b-a12b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-17T14:48:48Z",
-      "finished": "2026-12-17T14:49:47Z",
-      "seconds": 58.76,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Reading CSV vs JSON with Pandas",
+    "subject": "Client needs schema validation for JSON payloads",
     "status": "ok",
-    "started": "2026-12-20T15:25:18Z",
-    "finished": "2026-12-20T15:25:35Z",
-    "seconds": 17.25,
-    "run_id": "50638785630",
+    "started": "2026-12-21T10:54:00Z",
+    "finished": "2026-12-21T10:54:51Z",
+    "seconds": 50.96,
+    "run_id": "50773580779",
     "error": null,
     "log": [
-      "not run: vision_review",
-      "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
+      "APPROVED - 12/12 checks passed"
     ],
     "decisions": {
       "qa": {
-        "approved": false,
-        "passed": 9,
+        "approved": true,
+        "passed": 12,
         "total": 12,
-        "failed": [
-          "layout"
-        ],
-        "warnings": [
-          "scene_sync"
-        ],
+        "failed": [],
+        "warnings": [],
         "checks": [
           {
             "check": "container",
@@ -1260,7 +1265,7 @@
           },
           {
             "check": "layout",
-            "ok": false,
+            "ok": true,
             "skipped": false,
             "advisory": false
           },
@@ -1302,27 +1307,26 @@
           },
           {
             "check": "scene_sync",
-            "ok": false,
+            "ok": true,
             "skipped": false,
             "advisory": true
           },
           {
             "check": "vision_review",
             "ok": true,
-            "skipped": true,
+            "skipped": false,
             "advisory": false
           }
         ]
-      },
-      "remembered": [
-        "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
-      ]
+      }
     },
-    "models": [],
+    "models": [
+      "google:gemma-4-31b-it"
+    ],
     "model_failures": 0
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-21T10:55:25Z"
 }

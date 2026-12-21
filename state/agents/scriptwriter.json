@@ -1,8 +1,124 @@
 {
   "agent": "scriptwriter",
-  "runs": 255,
-  "failures": 167,
+  "runs": 259,
+  "failures": 169,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "ok",
+      "started": "2026-12-21T10:22:02Z",
+      "finished": "2026-12-21T10:22:58Z",
+      "seconds": 55.95,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Incident file / numbered badge (#01, #02, #03)] 7 scenes, 117 words: scenario > replace > code > terminal > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9fcb5241ce94",
+          "13c47adebc67",
+          "da8c37e2e612",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "numbered badge (#01, #02, #03)"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "failed",
+      "started": "2026-12-21T10:11:08Z",
+      "finished": "2026-12-21T10:40:17Z",
+      "seconds": 1748.9,
+      "run_id": "50773580779",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting ',' delimiter: line 15 column 6 (char 360)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"replace\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"points\",\\n      \"narration\": \"First, ' | @cf/openai/gpt-oss-120b: scenes[1].lines: item over 36 chars or empty: \"with open('old.csv') as f, ope\" | openai/gpt-oss-20b: scenes[7].cta: 61 chars, max 36 | openai/gpt-oss-20b: python in code scene does not parse: invalid syntax (<unknown>, line 4)",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "b05604127601",
+          "0ba7210c40b3",
+          "7f51bda5a4b0",
+          "24aac68093a1",
+          "432713161333"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "failed",
+      "started": "2026-12-21T09:51:20Z",
+      "finished": "2026-12-21T10:20:34Z",
+      "seconds": 1753.72,
+      "run_id": "50773580779",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].lines: item over 36 chars or empty: \"json_df = pd.read_json('data.j\" | @cf/openai/gpt-oss-120b: scenes[4].cta: 62 chars, max 36 | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "4927dfe9f47a",
+          "8de455040ad1",
+          "884a1aded594",
+          "d2bfb5c7a71b",
+          "05347782b536"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:51:10Z",
+      "finished": "2026-12-21T09:52:52Z",
+      "seconds": 101.62,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Build it / Progress bar] 7 scenes, 105 words: points > code > code > replace > replace > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "1b938a861488",
+          "a9de3c55d198",
+          "1cee9cc21ff9",
+          "d474ec810bd1",
+          "ae146cdd5172"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Build it",
+          "device": "Progress bar"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 3
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "failed",
@@ -190,171 +306,46 @@
       },
       "models": [],
       "model_failures": 21
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:05:46Z",
-      "finished": "2026-12-19T21:33:21Z",
-      "seconds": 1654.57,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "[Swap list / replace scenes with badges #01-#03] 5 scenes, 95 words: replace > replace > replace > compare > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "ccc11c1d0070",
-          "b54c9b69f4af",
-          "96cb12e6b0fc",
-          "8d7e95c9f2c0",
-          "1a1d067146b3"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace scenes with badges #01-#03"
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 14
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-19T21:05:03Z",
-      "finished": "2026-12-19T21:52:04Z",
-      "seconds": 2820.43,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "editor revision failed; keeping the first draft",
-        "[Build it / replace] 7 scenes, 100 words: points > replace > code > terminal > replace > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d474ec810bd1",
-          "31b5b45614ab",
-          "4727a62e215f",
-          "b5df06d95ff0",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 1,
-          "critique_reason": "revision failed: BudgetExceeded"
-        },
-        "format": {
-          "format": "Build it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 23
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-19T07:04:00Z",
-      "finished": "2026-12-19T07:04:10Z",
-      "seconds": 10.34,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "editor: draft ships as written",
-        "[replace / swap list] 6 scenes, 86 words: flow > replace > replace > terminal > points > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d7c8cfcb4e40",
-          "fd87e5ab0abb",
-          "e02af250f3c5",
-          "abac9b44cf45",
-          "c0057ac6a94d"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 0
-        },
-        "format": {
-          "format": "replace",
-          "device": "swap list"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-19T06:30:11Z",
-      "finished": "2026-12-19T06:58:09Z",
-      "seconds": 1678.56,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "[Incident file / replace] 6 scenes, 85 words: scenario > replace > replace > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "79870016a8d8",
-          "3c5ab17d7f5d",
-          "f9d0c79524bb",
-          "e300861a2c89",
-          "25dca632f330"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 8
     }
   ],
   "last": {
-    "subject": "Migrating legacy CSV pipelines to JSON",
-    "status": "failed",
-    "started": "2026-12-20T21:58:21Z",
-    "finished": "2026-12-20T22:26:59Z",
-    "seconds": 1718.82,
-    "run_id": "50681780595",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | @cf/openai/gpt-oss-120b: scenes[4].new: 21 chars, max 16 | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
-    "log": [],
+    "subject": "Client needs schema validation for JSON payloads",
+    "status": "ok",
+    "started": "2026-12-21T10:22:02Z",
+    "finished": "2026-12-21T10:22:58Z",
+    "seconds": 55.95,
+    "run_id": "50773580779",
+    "error": null,
+    "log": [
+      "editor: draft ships as written",
+      "[Incident file / numbered badge (#01, #02, #03)] 7 scenes, 117 words: scenario > replace > code > terminal > replace > flow > recap"
+    ],
     "decisions": {
       "recalled": [
-        "24aac68093a1",
-        "432713161333",
-        "e0320585dd31",
-        "832b02e709d2",
-        "4927dfe9f47a"
+        "9fcb5241ce94",
+        "13c47adebc67",
+        "da8c37e2e612",
+        "abac9b44cf45",
+        "c0057ac6a94d"
       ],
-      "research_facts": 2
+      "research_facts": 3,
+      "critique": {
+        "critique": "on",
+        "critique_points": 0
+      },
+      "format": {
+        "format": "Incident file",
+        "device": "numbered badge (#01, #02, #03)"
+      }
     },
-    "models": [],
-    "model_failures": 12
+    "models": [
+      "groq:openai/gpt-oss-20b",
+      "groq:qwen/qwen3.8-27b"
+    ],
+    "model_failures": 3
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-20T22:27:26Z"
+  "updated": "2026-12-21T10:55:25Z"
 }

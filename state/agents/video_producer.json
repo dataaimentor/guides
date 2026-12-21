@@ -1,8 +1,132 @@
 {
   "agent": "video_producer",
-  "runs": 87,
+  "runs": 91,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "ok",
+      "started": "2026-12-21T10:51:58Z",
+      "finished": "2026-12-21T10:54:00Z",
+      "seconds": 121.77,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "rendered 54.32s, 1304 frames, voice am_michael, text scale 0.76-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 54.32,
+          "frames": 1304,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.76
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T10:06:24Z",
+      "finished": "2026-12-21T10:08:03Z",
+      "seconds": 99.24,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.54,
+          "frames": 1213,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            0.8,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:59:54Z",
+      "finished": "2026-12-21T10:01:41Z",
+      "seconds": 106.95,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.54,
+          "frames": 1213,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            0.8,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:55:05Z",
+      "finished": "2026-12-21T09:56:47Z",
+      "seconds": 102.03,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.54,
+          "frames": 1213,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            0.8,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Reading CSV vs JSON with Pandas",
       "status": "ok",
@@ -242,144 +366,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:45:14Z",
-      "finished": "2026-12-18T14:46:25Z",
-      "seconds": 71.3,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "rendered 55.25s, 1326 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.25,
-          "frames": 1326,
-          "voice": "am_michael",
-          "text_scale": [
-            0.84,
-            0.48,
-            1,
-            1,
-            1,
-            0.96,
-            0.48,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Spark Structured Streaming Window Aggregation",
-      "status": "ok",
-      "started": "2026-12-18T07:14:46Z",
-      "finished": "2026-12-18T07:15:48Z",
-      "seconds": 62.98,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "rendered 47.0s, 1128 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 47.0,
-          "frames": 1128,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            0.48,
-            1,
-            0.96,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Airflow DAG Design Patterns",
-      "status": "ok",
-      "started": "2026-12-18T07:11:34Z",
-      "finished": "2026-12-18T07:13:36Z",
-      "seconds": 121.59,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "rendered 72.15s, 1732 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 72.15,
-          "frames": 1732,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "ETL vs ELT Paradigm Shift",
-      "status": "ok",
-      "started": "2026-12-17T14:46:30Z",
-      "finished": "2026-12-17T14:48:48Z",
-      "seconds": 137.96,
-      "run_id": "50078294971",
-      "error": null,
-      "log": [
-        "rendered 60.16s, 1444 frames, voice am_michael, text scale 0.88-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 60.16,
-          "frames": 1444,
-          "voice": "am_michael",
-          "text_scale": [
-            0.88,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Reading CSV vs JSON with Pandas",
+    "subject": "Client needs schema validation for JSON payloads",
     "status": "ok",
-    "started": "2026-12-20T15:23:32Z",
-    "finished": "2026-12-20T15:25:18Z",
-    "seconds": 105.87,
-    "run_id": "50638785630",
+    "started": "2026-12-21T10:51:58Z",
+    "finished": "2026-12-21T10:54:00Z",
+    "seconds": 121.77,
+    "run_id": "50773580779",
     "error": null,
     "log": [
-      "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 54.32s, 1304 frames, voice am_michael, text scale 0.76-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 61.52,
-        "frames": 1477,
+        "duration_sec": 54.32,
+        "frames": 1304,
         "voice": "am_michael",
         "text_scale": [
           1,
@@ -388,7 +391,8 @@
           1,
           1,
           1,
-          1
+          1,
+          0.76
         ]
       }
     },
@@ -398,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-21T10:55:25Z"
 }

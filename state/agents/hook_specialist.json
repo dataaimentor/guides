@@ -1,8 +1,98 @@
 {
   "agent": "hook_specialist",
-  "runs": 66,
+  "runs": 68,
   "failures": 4,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "ok",
+      "started": "2026-12-21T10:22:58Z",
+      "finished": "2026-12-21T10:23:03Z",
+      "seconds": 5.38,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "picked [challenge] Can you spot the invalid field before it reaches your data lake? | cover versus: Validate ==or== Store? (score 9.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "cd85214a5a61",
+          "59e38d040dca",
+          "de405dde9254",
+          "afda26b7c8c6",
+          "d49807d2730a"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "challenge",
+          "cover_arm": "versus",
+          "trials": 2
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Validate ==or== Store?",
+          "sticker": "Pick one",
+          "a": "Validate",
+          "b": "Store"
+        },
+        "hook": {
+          "spoken": "Can you spot the invalid field before it reaches your data lake?",
+          "pattern": "challenge",
+          "score": 9.0,
+          "adjusted": 3.5,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:52:52Z",
+      "finished": "2026-12-21T09:52:57Z",
+      "seconds": 5.28,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "picked [myth] Engineers assume raw JSON logs are self‑valid, but missing fields silently kill jobs. | cover warning: Myth: Logs don’t need schema ==validation== (score 6.0, similarity 0.07)"
+      ],
+      "decisions": {
+        "recalled": [
+          "4778c9fa25c7",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "myth",
+          "cover_arm": "warning",
+          "trials": 6
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Myth: Logs don’t need schema ==validation==",
+          "sticker": "Debunked"
+        },
+        "hook": {
+          "spoken": "Engineers assume raw JSON logs are self‑valid, but missing fields silently kill jobs.",
+          "pattern": "myth",
+          "score": 6.0,
+          "adjusted": 4.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Reading CSV vs JSON with Pandas",
       "status": "ok",
@@ -426,143 +516,56 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T21:28:31Z",
-      "finished": "2026-12-16T21:29:35Z",
-      "seconds": 63.33,
-      "run_id": "49906860009",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Fifty new columns. Spark full scans. Your query latency just tripled. | cover negative: You're adding columns the ==wrong== way (score 9.0, similarity 0.09)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "negative",
-          "theta": 0.1513
-        },
-        "cover": {
-          "style": "negative",
-          "title": "You're adding columns the ==wrong== way",
-          "sticker": "Triples latency",
-          "stamp": "Stop"
-        },
-        "hook": {
-          "spoken": "Fifty new columns. Spark full scans. Your query latency just tripled.",
-          "pattern": "costly_mistake",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Schema Evolution & Partition Pruning Performance",
-      "status": "ok",
-      "started": "2026-12-16T15:19:48Z",
-      "finished": "2026-12-16T15:20:15Z",
-      "seconds": 27.54,
-      "run_id": "49823002218",
-      "error": null,
-      "log": [
-        "picked [question] Why does Spark read the whole lake after you add a dozen nullable columns? | cover question: Why does Spark read the ==whole== lake? (score 8.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e2fbd328146b",
-          "5ddf29a02896",
-          "bc4131a6cddc",
-          "798798cb66d6",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "question",
-          "cover_arm": "question",
-          "trials": 1
-        },
-        "cover": {
-          "style": "question",
-          "title": "Why does Spark read the ==whole== lake?",
-          "sticker": "Common surprise"
-        },
-        "hook": {
-          "spoken": "Why does Spark read the whole lake after you add a dozen nullable columns?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Reading CSV vs JSON with Pandas",
+    "subject": "Client needs schema validation for JSON payloads",
     "status": "ok",
-    "started": "2026-12-20T15:14:03Z",
-    "finished": "2026-12-20T15:14:13Z",
-    "seconds": 9.16,
-    "run_id": "50638785630",
+    "started": "2026-12-21T10:22:58Z",
+    "finished": "2026-12-21T10:23:03Z",
+    "seconds": 5.38,
+    "run_id": "50773580779",
     "error": null,
     "log": [
-      "picked [costly_mistake] Reading JSON without lines=True makes your pipeline crash at 2 AM. | cover warning: Wrong JSON flag ==crashes== pipelines (score 8.0, similarity 0.10)"
+      "picked [challenge] Can you spot the invalid field before it reaches your data lake? | cover versus: Validate ==or== Store? (score 9.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
-        "6a754e89d847",
-        "e2fbd328146b",
-        "0354c74feca4",
-        "462e61c5ba38",
-        "5ddf29a02896"
+        "cd85214a5a61",
+        "59e38d040dca",
+        "de405dde9254",
+        "afda26b7c8c6",
+        "d49807d2730a"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "costly_mistake",
-        "cover_arm": "warning",
-        "theta": 0.1263
+        "mode": "explore",
+        "arm": "challenge",
+        "cover_arm": "versus",
+        "trials": 2
       },
       "cover": {
-        "style": "warning",
-        "title": "Wrong JSON flag ==crashes== pipelines",
-        "sticker": "Most miss this"
+        "style": "versus",
+        "title": "Validate ==or== Store?",
+        "sticker": "Pick one",
+        "a": "Validate",
+        "b": "Store"
       },
       "hook": {
-        "spoken": "Reading JSON without lines=True makes your pipeline crash at 2 AM.",
-        "pattern": "costly_mistake",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 6
+        "spoken": "Can you spot the invalid field before it reaches your data lake?",
+        "pattern": "challenge",
+        "score": 9.0,
+        "adjusted": 3.5,
+        "candidates": 4
       }
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-20T15:56:38Z"
+  "updated": "2026-12-21T10:55:25Z"
 }

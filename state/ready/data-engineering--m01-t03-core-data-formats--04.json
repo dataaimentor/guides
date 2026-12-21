@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--04",
+  "title": "Client needs schema validation for JSON payloads",
+  "domain": "data-engineering",
+  "run_id": "50773580779",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--04",
+  "sha256": "bbc63addf542ee9c3aed6446db31ed6eee3852da40709b0c593e4d20ae10bf07",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Can you spot the invalid field before it reaches your data lake?",
+    "pattern": "challenge",
+    "score": 9.0,
+    "why": "Directly invites the viewer to test their own skill.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "challenge",
+      "cover_arm": "versus",
+      "trials": 2
+    },
+    "cover_style": "versus",
+    "cover_title": "Validate or Store?"
+  },
+  "caption_preview": "📘 Comment CLIENTNEEDS and I'll DM you the free 30-page Client needs schema validation for JSON payloads Guide PDF.\n\nValidate or Store?\n\nYour client sends JSON, ",
+  "created": "2026-12-21T10:54:52Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "numbered badge (#01, #02, #03)",
+    "sources": 1,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 0
+  },
+  "lead_magnet": {
+    "keyword": "CLIENTNEEDS",
+    "title": "Client needs schema validation for JSON payloads Guide",
+    "pdf": "reel-clientneeds.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--04",
+    "specific": true
+  }
+}

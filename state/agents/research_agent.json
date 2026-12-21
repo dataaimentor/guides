@@ -1,8 +1,119 @@
 {
   "agent": "research_agent",
-  "runs": 54,
+  "runs": 58,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Client needs schema validation for JSON payloads",
+      "status": "ok",
+      "started": "2026-12-21T09:49:16Z",
+      "finished": "2026-12-21T09:49:20Z",
+      "seconds": 3.68,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "PostgreSQL is an open-source RDBMS that supports ACID transactions and can store JSON data in native columns.",
+          "JSON Schema v7 is part of the Classical JSON Schema series, lacking modern features like dynamic references and annotation-dependent validation.",
+          "JSON Schema validation can add latency to high‑throughput APIs, but schemas rarely change, allowing optimization of repeated validation steps."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Migrating legacy CSV pipelines to JSON",
+      "status": "ok",
+      "started": "2026-12-21T09:49:15Z",
+      "finished": "2026-12-21T09:49:16Z",
+      "seconds": 1.02,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered JSON comparisons and customizable diff scenarios.",
+          "It includes a renderer that visualizes JSON differences for easier analysis.",
+          "Constraint engines can skip temporary value construction when safe, speeding up JSON token validation.",
+          "The method preserves constraint decisions and resource-limit behavior while accelerating checks."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Reading CSV vs JSON with Pandas",
+      "status": "ok",
+      "started": "2026-12-21T09:49:13Z",
+      "finished": "2026-12-21T09:49:15Z",
+      "seconds": 1.47,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Pandas is a Python library for manipulating and analyzing data tables and time series.",
+          "Semi-structured data includes delimiters or tags that separate semantic elements without requiring a fixed schema.",
+          "The JYCM framework adds unordered comparisons to JSON-diff, allowing flexible, customizable JSON difference analysis.",
+          "Digital data is represented as strings of discrete symbols from a finite alphabet, such as binary bits."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T09:49:09Z",
+      "finished": "2026-12-21T09:49:13Z",
+      "seconds": 3.93,
+      "run_id": "50773580779",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM extends JSON diff by supporting unordered comparisons and offers a visual renderer for diff results.",
+          "JXES provides a JSON schema for event logs, with ProM tools enabling import/export using multiple parsers.",
+          "Performance varies among JSON parsers like Simple JSON, Jackson, GSON, and Jsoninter when handling event logs.",
+          "JSON is a lightweight data interchange format widely used for representing structured information."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -222,128 +333,28 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-19T06:28:33Z",
-      "finished": "2026-12-19T06:28:37Z",
-      "seconds": 4.22,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 9,
-          "approved": 6
-        },
-        "facts": [
-          "Unit testing checks isolated code to ensure it behaves as expected.",
-          "Many test automation frameworks support unit, integration, and system testing.",
-          "Data governance provides policies and standards that guide data creation, management, and reuse.",
-          "Data management involves handling data as a valuable resource for analytical decision making."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T06:28:32Z",
-      "finished": "2026-12-19T06:28:33Z",
-      "seconds": 1.16,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 11,
-          "approved": 6
-        },
-        "facts": [
-          "KGpipe provides a framework for defining and running reproducible multi-step data integration pipelines.",
-          "LSST Science Pipelines assemble modular components into end-to-end workflows that generate nightly alerts and data releases.",
-          "Product lifecycle management links people, data, and processes across a product’s entire lifespan.",
-          "Fact tables sit at the core of star schemas, linking measurements to dimension keys."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-19T06:28:28Z",
-      "finished": "2026-12-19T06:28:32Z",
-      "seconds": 3.41,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "LEO is a tool that traces GPU stalls back to the original source instructions, providing root‑cause explanations.",
-          "Data management involves handling data as a valuable resource to support analysis and decision‑making.",
-          "Partial Trajectory Regression offers a root‑cause analysis method for wafer defects, handling variable‑length process routes.",
-          "Byzantine‑resilient distributed optimization algorithms must tolerate corrupted workers while aggregating data across machines."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:38:42Z",
-      "finished": "2026-12-18T14:38:42Z",
-      "seconds": 0.0,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "daily token budget low: skipping research (the lesson ships on its key points)"
-      ],
-      "decisions": {
-        "skipped": "daily token budget low"
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Migrating legacy CSV pipelines to JSON",
+    "subject": "Client needs schema validation for JSON payloads",
     "status": "ok",
-    "started": "2026-12-20T21:24:12Z",
-    "finished": "2026-12-20T21:24:13Z",
-    "seconds": 1.09,
-    "run_id": "50681780595",
+    "started": "2026-12-21T09:49:16Z",
+    "finished": "2026-12-21T09:49:20Z",
+    "seconds": 3.68,
+    "run_id": "50773580779",
     "error": null,
     "log": [
-      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "3 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
+        "found": 7,
         "approved": 6
       },
       "facts": [
-        "JYCM adds unordered JSON comparisons and customizable diff scenarios, plus a visual renderer for JSON differences.",
-        "Constraint engines can skip temporary value construction during token checks, speeding up JSON generation while preserving constraints."
+        "PostgreSQL is an open-source RDBMS that supports ACID transactions and can store JSON data in native columns.",
+        "JSON Schema v7 is part of the Classical JSON Schema series, lacking modern features like dynamic references and annotation-dependent validation.",
+        "JSON Schema validation can add latency to high‑throughput APIs, but schemas rarely change, allowing optimization of repeated validation steps."
       ]
     },
     "models": [
@@ -354,5 +365,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-20T22:27:26Z"
+  "updated": "2026-12-21T10:55:25Z"
 }
