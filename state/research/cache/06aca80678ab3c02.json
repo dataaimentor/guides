@@ -1,0 +1,33 @@
+{
+  "query": "Client needs schema validation for JSON payloads",
+  "fetched": "2026-12-21T09:49:17Z",
+  "results": [
+    {
+      "title": "PostgreSQL",
+      "url": "https://en.wikipedia.org/wiki/PostgreSQL",
+      "publisher": "Wikipedia",
+      "date": "2026-12-18",
+      "licence": "CC BY-SA 4.0",
+      "text": "PostgreSQL, also known as Postgres, is a free and open-source relational database management system (RDBMS) emphasizing extensibility and SQL compliance. PostgreSQL features transactions with atomicity, consistency, isolation, durability (ACID) properties, automatically updatable views, materialized views, triggers, foreign keys, and stored procedures. It is supported on all major operating systems, including Windows, Linux, macOS, FreeBSD, OpenBSD and NetBSD, and handles a range of workloads from single machines to data warehouses, data lakes, or web services with many concurrent users.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Validation of Modern JSON Schema: Formalization and Complexity",
+      "url": "http://arxiv.org/abs/2307.10034v2",
+      "publisher": "arXiv",
+      "date": "2023-07-19",
+      "licence": "arXiv abstract (metadata)",
+      "text": "JSON Schema is the de-facto standard schema language for JSON data. The language went through many minor revisions, but the most recent versions of the language added two novel features, dynamic references and annotation-dependent validation, that change the evaluation model. Modern JSON Schema is the name used to indicate all versions from Draft 2019-09, which are characterized by these new features, while Classical JSON Schema is used to indicate the previous versions. These new \"modern\" features make the schema language quite difficult to understand, and have generated many discussions about the correct interpretation of their official specifications; for this reason we undertook the task",
+      "source": "arxiv"
+    },
+    {
+      "title": "Blaze: Compiling JSON Schema for 10x Faster Validation",
+      "url": "http://arxiv.org/abs/2503.02770v2",
+      "publisher": "arXiv",
+      "date": "2025-03-04",
+      "licence": "arXiv abstract (metadata)",
+      "text": "JSON Schemas provide useful guardrails for developers of Web APIs to guarantee that the semi-structured JSON input provided by clients matches a predefined structure. This is important both to ensure the correctness of the data received as input and also to avoid potential security issues from processing input that is not correctly validated. However, this validation process can be time-consuming and adds overhead to every request. Different keywords in the JSON Schema specification have complex interactions that may increase validation time. Since popular APIs may process thousands of requests per second and schemas change infrequently, we observe that we can resolve some of the complexity ",
+      "source": "arxiv"
+    }
+  ]
+}
