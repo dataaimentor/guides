@@ -1,8 +1,62 @@
 {
   "agent": "research_agent",
-  "runs": 62,
+  "runs": 64,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-21T21:16:56Z",
+      "finished": "2026-12-21T21:16:57Z",
+      "seconds": 1.19,
+      "run_id": "50900989792",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Parquet stores its schema in the file footer, enabling column‑wise metadata access.",
+          "Avro embeds the full schema in each file’s header, allowing self‑describing records.",
+          "Snappy is the default compression algorithm for Parquet files.",
+          "Deflate is the default compression used by Avro when no codec is specified."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T21:16:52Z",
+      "finished": "2026-12-21T21:16:56Z",
+      "seconds": 3.92,
+      "run_id": "50900989792",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered comparison capability to JSON-diff, letting users flexibly customize comparison scenarios.",
+          "JXES defines a JSON format for event logs; ProM supports import/export via Simple JSON, Jackson, GSON, and Jsoninter parsers with varying performance."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -278,69 +332,15 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-20T21:24:06Z",
-      "finished": "2026-12-20T21:24:10Z",
-      "seconds": 4.37,
-      "run_id": "50681780595",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM introduces unordered JSON comparisons and flexible scenario customization",
-          "JYCM includes a renderer that visualizes JSON diff results",
-          "JXES establishes a JSON standard for event logs, with ProM import/export support",
-          "Benchmarking shows notable performance differences among parsers like Simple JSON, Jackson, GSON, and Jsoninter"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-20T14:41:38Z",
-      "finished": "2026-12-20T14:41:41Z",
-      "seconds": 2.99,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios, with a visual renderer for result inspection.",
-          "Constraint engines can skip temporary value construction during JSON token checks, speeding up validation without altering constraint decisions."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T14:45:21Z",
-    "finished": "2026-12-21T14:45:25Z",
-    "seconds": 3.42,
-    "run_id": "50825457242",
+    "started": "2026-12-21T21:16:56Z",
+    "finished": "2026-12-21T21:16:57Z",
+    "seconds": 1.19,
+    "run_id": "50900989792",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -351,10 +351,10 @@
         "approved": 6
       },
       "facts": [
-        "Parquet stores its schema in the file footer, while Avro embeds the schema in each file's header.",
-        "Parquet defaults to Snappy compression; Avro typically uses Deflate as its default codec.",
-        "Parquet is a columnar format optimized for analytical scans, whereas Avro is row-oriented and suited for streaming events.",
-        "File extensions for both formats are conventionally lowercase, such as .parquet and .avro."
+        "Parquet stores its schema in the file footer, enabling column‑wise metadata access.",
+        "Avro embeds the full schema in each file’s header, allowing self‑describing records.",
+        "Snappy is the default compression algorithm for Parquet files.",
+        "Deflate is the default compression used by Avro when no codec is specified."
       ]
     },
     "models": [
@@ -365,5 +365,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-21T22:33:00Z"
 }

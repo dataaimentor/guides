@@ -1,8 +1,55 @@
 {
   "agent": "copyright_guard",
-  "runs": 51,
+  "runs": 53,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-21T21:16:57Z",
+      "finished": "2026-12-21T21:16:57Z",
+      "seconds": 0.09,
+      "run_id": "50900989792",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 1 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-21T21:16:56Z",
+      "finished": "2026-12-21T21:16:56Z",
+      "seconds": 0.01,
+      "run_id": "50900989792",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -249,73 +296,24 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-20T21:24:10Z",
-      "finished": "2026-12-20T21:24:11Z",
-      "seconds": 0.15,
-      "run_id": "50681780595",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-20T14:41:41Z",
-      "finished": "2026-12-20T14:41:41Z",
-      "seconds": 0.01,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T14:45:25Z",
-    "finished": "2026-12-21T14:45:25Z",
-    "seconds": 0.01,
-    "run_id": "50825457242",
+    "started": "2026-12-21T21:16:57Z",
+    "finished": "2026-12-21T21:16:57Z",
+    "seconds": 0.09,
+    "run_id": "50900989792",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 2 sources"
+      "approved 4 of 4 facts from 1 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
-          "Wikipedia (open)",
           "Wikipedia (open)"
         ]
       }
@@ -326,5 +324,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-21T22:33:00Z"
 }

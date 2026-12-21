@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-21T19:12:49Z",
+  "checked": "2026-12-21T22:33:00Z",
   "level": "amber",
   "problems": [
     "last run failed for: scriptwriter",
@@ -24,7 +24,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-21T16:01:11Z"
+      "at": "2026-12-21T21:16:52Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +32,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-21T14:45:14Z"
+      "at": "2026-12-21T21:16:52Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,15 +40,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-21T14:45:25Z"
+      "at": "2026-12-21T21:16:57Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-21T14:45:25Z"
+      "at": "2026-12-21T21:16:57Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-21T16:00:14Z"
+      "at": "2026-12-21T21:55:05Z"
     },
     "hook_specialist": {
       "status": "ok",
@@ -68,7 +68,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-20T19:41:46Z"
+      "at": "2026-12-21T19:48:45Z"
     },
     "flow_monitor": {
       "status": "ok",

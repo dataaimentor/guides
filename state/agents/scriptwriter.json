@@ -1,8 +1,30 @@
 {
   "agent": "scriptwriter",
-  "runs": 263,
-  "failures": 171,
+  "runs": 264,
+  "failures": 172,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "failed",
+      "started": "2026-12-21T21:19:18Z",
+      "finished": "2026-12-21T21:55:05Z",
+      "seconds": 2146.72,
+      "run_id": "50900989792",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b: LLMError: empty completion | openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items requir",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "53b26533c5f5",
+          "58e985838fb5",
+          "42a111fe2f31",
+          "fe00f6acbefc",
+          "ed5383bb5dd5"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 21
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "failed",
@@ -297,54 +319,32 @@
       },
       "models": [],
       "model_failures": 22
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "failed",
-      "started": "2026-12-20T15:27:06Z",
-      "finished": "2026-12-20T15:55:59Z",
-      "seconds": 1733.8,
-      "run_id": "50638785630",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: '        out.write(json.dumps(r' | @cf/openai/gpt-oss-120b: scenes[5].rows: 2-4 items required | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: '            out.write(json.dum'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "e0320585dd31",
-          "832b02e709d2",
-          "1a1d067146b3",
-          "abac9b44cf45",
-          "c0057ac6a94d"
-        ],
-        "research_facts": 2
-      },
-      "models": [],
-      "model_failures": 12
     }
   ],
   "last": {
     "subject": "Parquet vs Avro: compression and schema",
     "status": "failed",
-    "started": "2026-12-21T15:32:27Z",
-    "finished": "2026-12-21T16:00:14Z",
-    "seconds": 1667.02,
-    "run_id": "50825457242",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].rows: 2-4 items required | @cf/openai/gpt-oss-120b: scenes[4].rows: 2-4 items required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
+    "started": "2026-12-21T21:19:18Z",
+    "finished": "2026-12-21T21:55:05Z",
+    "seconds": 2146.72,
+    "run_id": "50900989792",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b: LLMError: empty completion | openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items requir",
     "log": [],
     "decisions": {
       "recalled": [
         "53b26533c5f5",
         "58e985838fb5",
+        "42a111fe2f31",
         "fe00f6acbefc",
-        "300c83c42f53",
-        "4927dfe9f47a"
+        "ed5383bb5dd5"
       ],
       "research_facts": 4
     },
     "models": [],
-    "model_failures": 12
+    "model_failures": 21
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-21T22:33:00Z"
 }
