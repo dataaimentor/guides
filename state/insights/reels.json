@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T19:41:45Z",
+  "updated": "2026-12-21T19:48:45Z",
   "reels": [
     {
       "id": "17954261847084494",
@@ -194,12 +194,12 @@
     {
       "id": "17967779982079661",
       "ts": "2026-12-18T09:58:17+0000",
-      "title": "ETL vs ELT Paradigm Shift",
+      "title": "Airflow DAG Design Patterns",
       "format": "agent_lesson",
       "pipeline": true,
-      "lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
-      "hook_pattern": "number",
-      "cover_style": "number",
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--10",
+      "hook_pattern": "myth",
+      "cover_style": "warning",
       "critique": "on",
       "views": 135.0,
       "reach": 120.0,
