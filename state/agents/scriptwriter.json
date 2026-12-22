@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 264,
-  "failures": 172,
+  "runs": 267,
+  "failures": 175,
   "recent": [
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "failed",
+      "started": "2026-12-22T10:17:54Z",
+      "finished": "2026-12-22T10:50:06Z",
+      "seconds": 1931.73,
+      "run_id": "51024963699",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[5].cta: 62 chars, max 36 | @cf/openai/gpt-oss-120b: scenes[0].old: 18 chars, max 16 | @cf/openai/gpt-oss-120b: scenes[2].lines: 3-10 items required | openai/gpt-oss-20b: 5-9 scenes required",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "3998efc13d8e",
+          "7e97a2b2260a",
+          "232e57a62134",
+          "896aadccf3aa",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "failed",
+      "started": "2026-12-22T09:44:24Z",
+      "finished": "2026-12-22T10:16:02Z",
+      "seconds": 1897.14,
+      "run_id": "51024963699",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting ',' del",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "53b26533c5f5",
+          "ccb94f490939",
+          "2b39eafe7d65",
+          "83e68fdc2576",
+          "58e985838fb5"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 17
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "failed",
+      "started": "2026-12-22T09:44:19Z",
+      "finished": "2026-12-22T10:20:52Z",
+      "seconds": 2192.85,
+      "run_id": "51024963699",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting propert",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "d474ec810bd1",
+          "1b938a861488",
+          "a9de3c55d198",
+          "1cee9cc21ff9",
+          "8bf220a3d861"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 17
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "failed",
@@ -253,98 +319,32 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "failed",
-      "started": "2026-12-20T21:58:21Z",
-      "finished": "2026-12-20T22:26:59Z",
-      "seconds": 1718.82,
-      "run_id": "50681780595",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[2].lines: item over 36 chars or empty: \"    with open('new.jsonl','w')\" | @cf/openai/gpt-oss-120b: scenes[4].new: 21 chars, max 16 | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "24aac68093a1",
-          "432713161333",
-          "e0320585dd31",
-          "832b02e709d2",
-          "4927dfe9f47a"
-        ],
-        "research_facts": 2
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-20T21:25:39Z",
-      "finished": "2026-12-20T21:56:45Z",
-      "seconds": 1866.0,
-      "run_id": "50681780595",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[1].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting ',' delimiter: line 49 column 6 (char 1740)); it began '{\\n  \"format\": \"build_it\",\\n  \"device\": \"replace\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"replace\",\\n      \"narration\": \"Instea' | openai/gpt-oss-20b: scenes[0].new: 17 chars, max 16 | openai/gpt-oss-20b: scenes[1].lines: item over 36 chars or empty: 'b=ctx.add_batch(ge.dataset.Pan'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "1b938a861488",
-          "a9de3c55d198",
-          "1cee9cc21ff9",
-          "d474ec810bd1",
-          "ae146cdd5172"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "failed",
-      "started": "2026-12-20T21:25:33Z",
-      "finished": "2026-12-20T22:08:14Z",
-      "seconds": 2560.69,
-      "run_id": "50681780595",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items required | glm-4.7-flash: scenes[4].cta: 62 chars, max 36",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "4927dfe9f47a",
-          "8de455040ad1",
-          "d2bfb5c7a71b",
-          "05347782b536",
-          "91d5a54023a1"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 22
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Optimizing Spark job with Parquet partitioning",
     "status": "failed",
-    "started": "2026-12-21T21:19:18Z",
-    "finished": "2026-12-21T21:55:05Z",
-    "seconds": 2146.72,
-    "run_id": "50900989792",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b: LLMError: empty completion | openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items requir",
+    "started": "2026-12-22T10:17:54Z",
+    "finished": "2026-12-22T10:50:06Z",
+    "seconds": 1931.73,
+    "run_id": "51024963699",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[5].cta: 62 chars, max 36 | @cf/openai/gpt-oss-120b: scenes[0].old: 18 chars, max 16 | @cf/openai/gpt-oss-120b: scenes[2].lines: 3-10 items required | openai/gpt-oss-20b: 5-9 scenes required",
     "log": [],
     "decisions": {
       "recalled": [
-        "53b26533c5f5",
-        "58e985838fb5",
-        "42a111fe2f31",
-        "fe00f6acbefc",
-        "ed5383bb5dd5"
+        "3998efc13d8e",
+        "7e97a2b2260a",
+        "232e57a62134",
+        "896aadccf3aa",
+        "abac9b44cf45"
       ],
       "research_facts": 4
     },
     "models": [],
-    "model_failures": 21
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-21T22:33:00Z"
+  "updated": "2026-12-22T10:50:52Z"
 }

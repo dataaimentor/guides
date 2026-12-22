@@ -1,8 +1,98 @@
 {
   "agent": "supervisor",
-  "runs": 208,
+  "runs": 211,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-22T10:50:52Z",
+      "finished": "2026-12-22T10:50:52Z",
+      "seconds": 0.0,
+      "run_id": "51024963699",
+      "error": null,
+      "log": [
+        "0 reels approved into the buffer, 3 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [],
+        "rejected_or_failed": [
+          "data-engineering--m01-t02-data-lifecycle--14",
+          "data-engineering--m01-t03-core-data-formats--05",
+          "data-engineering--m01-t03-core-data-formats--06"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 9,
+          "audience_insight": 18,
+          "fact": 197,
+          "taught": 29,
+          "style_rule": 0,
+          "hook_result": 32
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-22T09:42:41Z",
+      "finished": "2026-12-22T09:42:41Z",
+      "seconds": 0.01,
+      "run_id": "51024963699",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Great Expectations Suite for JSON Logs",
+          "Parquet vs Avro: compression and schema",
+          "Optimizing Spark job with Parquet partitioning"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-22T09:42:41Z",
+      "finished": "2026-12-22T09:42:41Z",
+      "seconds": 0.0,
+      "run_id": "51024963699",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -276,123 +366,33 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-21T09:49:09Z",
-      "finished": "2026-12-21T09:49:09Z",
-      "seconds": 0.01,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Great Expectations Suite for JSON Logs",
-          "Reading CSV vs JSON with Pandas",
-          "Migrating legacy CSV pipelines to JSON",
-          "Client needs schema validation for JSON payloads"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-21T09:49:09Z",
-      "finished": "2026-12-21T09:49:09Z",
-      "seconds": 0.0,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 0,
-          "left_today": 500000,
-          "per_lesson": 60000,
-          "reels_that_fit": 4
-        },
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-20T22:27:26Z",
-      "finished": "2026-12-20T22:27:26Z",
-      "seconds": 0.01,
-      "run_id": "50681780595",
-      "error": null,
-      "log": [
-        "0 reels approved into the buffer, 3 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [],
-        "rejected_or_failed": [
-          "data-engineering--m01-t02-data-lifecycle--14",
-          "data-engineering--m01-t03-core-data-formats--02",
-          "data-engineering--m01-t03-core-data-formats--03"
-        ],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 8,
-          "audience_insight": 16,
-          "fact": 152,
-          "taught": 26,
-          "style_rule": 0,
-          "hook_result": 28
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-21T22:33:00Z",
-    "finished": "2026-12-21T22:33:00Z",
+    "started": "2026-12-22T10:50:52Z",
+    "finished": "2026-12-22T10:50:52Z",
     "seconds": 0.0,
-    "run_id": "50900989792",
+    "run_id": "51024963699",
     "error": null,
     "log": [
-      "0 reels approved into the buffer, 2 sent back to the backlog"
+      "0 reels approved into the buffer, 3 sent back to the backlog"
     ],
     "decisions": {
       "approved": [],
       "rejected_or_failed": [
         "data-engineering--m01-t02-data-lifecycle--14",
-        "data-engineering--m01-t03-core-data-formats--05"
+        "data-engineering--m01-t03-core-data-formats--05",
+        "data-engineering--m01-t03-core-data-formats--06"
       ],
       "memory": {
         "new": 0,
         "expired": 0,
         "qa_lesson": 9,
         "audience_insight": 18,
-        "fact": 185,
-        "taught": 28,
+        "fact": 197,
+        "taught": 29,
         "style_rule": 0,
         "hook_result": 32
       }
@@ -403,5 +403,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-21T22:33:08Z"
+  "updated": "2026-12-22T10:51:02Z"
 }
