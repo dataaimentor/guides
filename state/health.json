@@ -1,21 +1,21 @@
 {
-  "checked": "2026-12-22T07:34:51Z",
+  "checked": "2026-12-22T09:41:34Z",
   "level": "amber",
   "problems": [
+    "only 1 approved reels ready (0.5 days)",
     "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
+  "ready": 1,
+  "runway_days": 0.5,
   "backlog": 43,
   "course_progress": {
-    "posted": 28,
+    "posted": 29,
     "planned_lessons": 74
   },
   "next_up": [
-    "Reading CSV vs JSON with Pandas",
     "Migrating legacy CSV pipelines to JSON"
   ],
   "parked": [
@@ -76,7 +76,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-21T14:44:14Z"
+      "at": "2026-12-22T09:41:34Z"
     }
   }
 }
