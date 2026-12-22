@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 48,
+  "runs": 49,
   "failures": 17,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-22T14:40:53Z",
+      "finished": "2026-12-22T14:41:00Z",
+      "seconds": 7.1,
+      "run_id": "51085049690",
+      "error": null,
+      "log": [
+        "released reel-2026-12-22-migrating-legacy-csv-pipelines-to-json - Zapier posts it to Instagram; saved archive/reel-2026-12-22-migrating-legacy-csv-pipelines-to-json.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
+          "title": "Migrating legacy CSV pipelines to JSON",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-17T14:39:20Z",
-      "finished": "2026-12-17T14:39:29Z",
-      "seconds": 9.12,
-      "run_id": "50078148109",
-      "error": null,
-      "log": [
-        "released reel-2026-12-17-delta-lake-on-s3-with-pyspark - Zapier posts it to Instagram; saved archive/reel-2026-12-17-delta-lake-on-s3-with-pyspark.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
-          "title": "Delta Lake on S3 with PySpark",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 18"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-17-delta-lake-on-s3-with-pyspark",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-22T09:41:30Z",
-    "finished": "2026-12-22T09:41:34Z",
-    "seconds": 4.19,
-    "run_id": "51024853475",
+    "started": "2026-12-22T14:40:53Z",
+    "finished": "2026-12-22T14:41:00Z",
+    "seconds": 7.1,
+    "run_id": "51085049690",
     "error": null,
     "log": [
-      "released reel-2026-12-22-reading-csv-vs-json-with-pandas - Zapier posts it to Instagram; saved archive/reel-2026-12-22-reading-csv-vs-json-with-pandas.mp4"
+      "released reel-2026-12-22-migrating-legacy-csv-pipelines-to-json - Zapier posts it to Instagram; saved archive/reel-2026-12-22-migrating-legacy-csv-pipelines-to-json.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-22-reading-csv-vs-json-with-pandas",
-        "title": "Reading CSV vs JSON with Pandas",
+        "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
+        "title": "Migrating legacy CSV pipelines to JSON",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-22-reading-csv-vs-json-with-pandas",
+        "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-22T09:41:34Z"
+  "updated": "2026-12-22T14:41:00Z"
 }

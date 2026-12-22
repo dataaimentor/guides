@@ -1,23 +1,21 @@
 {
-  "checked": "2026-12-22T13:26:59Z",
-  "level": "amber",
+  "checked": "2026-12-22T14:41:00Z",
+  "level": "red",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
+    "only 0 approved reels ready (0.0 days)",
     "last run failed for: scriptwriter",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
+  "ready": 0,
+  "runway_days": 0.0,
   "backlog": 43,
   "course_progress": {
-    "posted": 29,
+    "posted": 30,
     "planned_lessons": 74
   },
-  "next_up": [
-    "Migrating legacy CSV pipelines to JSON"
-  ],
+  "next_up": [],
   "parked": [
     "Kafka Consumer in Python (Avro)"
   ],
@@ -76,7 +74,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-22T09:41:34Z"
+      "at": "2026-12-22T14:41:00Z"
     }
   }
 }
