@@ -1,8 +1,182 @@
 {
   "agent": "art_director",
-  "runs": 94,
-  "failures": 5,
+  "runs": 97,
+  "failures": 6,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "failed",
+      "started": "2026-12-22T15:24:47Z",
+      "finished": "2026-12-22T15:24:47Z",
+      "seconds": 0.01,
+      "run_id": "51085249317",
+      "error": "BudgetExceeded: lesson data-engineering--m01-t03-core-data-formats--05 used 60821 of its 60000 model tokens; stopping it for this run",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:19:57Z",
+      "finished": "2026-12-22T15:21:33Z",
+      "seconds": 96.19,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "Swap formats, keep data tight | sticker / archivo / zoom / mesh / dark h9 | adjusted: base_hue moved to 290 (away from recent colours)",
+        "kept the existing illustrations; only the design changed",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dimly lit data-center aisle with rows of servers blinking teal and a glass wall showing a city skyline at dusk",
+        "scene_plan": [
+          {
+            "art": "a data-center aisle with tall server racks, soft teal glow, glass wall behind, space on upper half empty for headline, floor reflected light",
+            "mascot": "big"
+          },
+          {
+            "art": "split view of two server racks, left rack labeled Parquet with stacked boxes, right rack labeled Avro with streamlined cylinders, muted lighting, central aisle cleared for text",
+            "mascot": "none"
+          },
+          {
+            "art": "single server rack labeled Parquet, dust particles floating, a red X overlay appears, then fades as a green check labeled Avro emerges, spotlight on rack",
+            "mascot": "corner"
+          },
+          {
+            "art": "same rack now showing side-by-side Parquet and Avro icons, arrows swapping direction, subtle motion lines, background remains mesh",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "data-center view from outside window, city lights, silhouette of presenter small bottom-right, space on upper half for recap headline, gentle lens flare",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Swap formats, keep data tight",
+        "brief": "Use dark background with deep charcoal, accent hue 89 yellow highlighter. Apply sticker layout: heavy black sans tiles with thick outlines, numbered badge #01 appears top-left on every scene. Background mesh pattern subtle. Transition zoom between scenes. Caption reveal style, two-word blocks lighting on spoken words. Scene 1 cover: large centered headline on top half, badge #01 below, animated underline draws as voice says title, presenter big bottom-left. Scene 2 compare: split panel left old format, right new format, large type labels, badge #02 slides in, panel slides horizontally on cue. Scene 3 replace: tile with “Stop using Parquet” fades out, badge #03 pops, then “Use Avro” slides in. Scene 4 replace: similar swap with badge #04. Scenes 5-6 terminal: code window appears, cursor types command, badge #05/06 stays static. Scene 7 recap: headline “Next: columnar storage”, badge #07 fades, presenter corner reacts, zoom out to logo top-right.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "zoom",
+          "caption_style": "block",
+          "hue_family": "h9",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#1e0d21",
+            "ink": "#f8f6f9",
+            "accent": "#67f04c"
+          },
+          "variety_changes": [
+            "base_hue moved to 290 (away from recent colours)"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--05/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:12:24Z",
+      "finished": "2026-12-22T15:17:08Z",
+      "seconds": 284.08,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "Compressed columns, clear schema | sticker / archivo / zoom / mesh / dark h9 | adjusted: base_hue moved to 290 (away from recent colours)",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a sleek data engineering lab with glass walls, dim ambient light, and rows of servers humming",
+        "scene_plan": [
+          {
+            "art": "a large open notebook on a dark desk, a glowing Parquet feather and an Avro brick floating above, soft light from a side lamp",
+            "mascot": "big"
+          },
+          {
+            "art": "half of the frame shows a dense stack of tiny blue cubes representing Parquet compression, the other half a stack of red cylinders representing Avro, with a central split line",
+            "mascot": "corner"
+          },
+          {
+            "art": "a cluttered CSV sheet spilling over a desk, a red X hovering over it, next to a sleek Parquet file glowing green",
+            "mascot": "none"
+          },
+          {
+            "art": "an old Avro schema diagram cracked, a red X over it, beside a clean Parquet schema blueprint shining with highlighted fields",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a simple whiteboard with two checkmarks, one beside a Parquet icon, another beside an Avro icon, light from a ceiling panel",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Compressed columns, clear schema",
+        "brief": "Use a dark matte background with a muted teal accent hue near 89. The sticker layout drives bold black sans tiles, thick outlines and a yellow highlighter for key words. In the cover the eye lands on the floating Parquet feather and Avro brick; they pop as the voice says the title, while the numbered badge slides in from the left. In the compare scene the split line appears first, then the blue cubes and red cylinders slide outward as each format is named. Each replace scene drops a red X then the new file icon fades in. Terminal panels slide up with typed commands synced to speech. The recap fades in a whiteboard with checkmarks as the final call to follow.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h9",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#1e0d21",
+            "ink": "#f8f6f9",
+            "accent": "#67f04c"
+          },
+          "variety_changes": [
+            "base_hue moved to 290 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--05/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -770,345 +944,23 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T06:59:31Z",
-      "finished": "2026-12-19T07:01:19Z",
-      "seconds": 108.13,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "Broken conveyor belts in a dim factory | serif / editorial / wipe / grid / vivid h4 | adjusted: base_hue moved to 137 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A vast, dim industrial data hall with long rows of server racks glowing with soft violet light, viewed from a high angle looking down a central corridor.",
-        "scene_plan": [
-          {
-            "art": "A wide shot of the server hall, with a single highlighted rack in the center emitting a bright violet pulse, while the surrounding racks are dim and static. The floor is reflective dark concrete.",
-            "mascot": "big"
-          },
-          {
-            "art": "A close-up of a conveyor belt metaphor, where a large, jagged crack splits the visual, sending data cubes tumbling into a dark abyss below. Red warning lights reflect off the metal surfaces.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A split view showing two different belt mechanisms side-by-side. The left side is cluttered and tangled with wires, while the right side is sleek, minimal, and automated with smooth, silent motion.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A macro shot of a digital latch closing securely around a data packet, with a satisfying mechanical click visualized as a ripple of light. The background is a blurred grid of server lights.",
-            "mascot": "none"
-          },
-          {
-            "art": "An overhead view of a pipeline where three distinct stations are connected by glowing violet lines. The lines pulse in sequence from left to right, indicating a stable, linear flow of data.",
-            "mascot": "none"
-          },
-          {
-            "art": "A calm, wide shot of the data hall at night, all lights steady and uniform in violet. The atmosphere is quiet and secure, suggesting the incident is resolved and the system is healthy.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Broken conveyor belts in a dim factory",
-        "brief": "The palette is deep charcoal with electric violet accents, evoking a high-stakes control room. The mood is calm but tense, like watching a live incident. For the cover, a large serif headline dominates the center, with a subtle violet glow behind it. The 'replace' device uses a sharp red slash through the old method, followed by a smooth slide-in of the new solution in white. In code scenes, the background remains a clean dark grid; the terminal cursor blinks rhythmically, and the specific line of code highlights in violet as it is spoken. The flow scene shows three distinct nodes connected by dashed lines that solidify one by one. The final recap frame settles into a stable, centered composition with the next topic teased in small, dimmed text. The lens feels like a steady, professional documentary shot, no shaky cam. Keep the upper third of every illustration clear for typography.",
-        "design": {
-          "layout": "serif",
-          "background": "grid",
-          "font_pair": "editorial",
-          "transition": "wipe",
-          "caption_style": "reveal",
-          "hue_family": "h4",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#11692a",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "base_hue moved to 137 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--12/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-19T06:58:18Z",
-      "finished": "2026-12-19T07:00:08Z",
-      "seconds": 109.86,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "skewed join slowdown | split / geometric / fade / blobs / light h10 | adjusted: base_hue moved to 310 (away from recent colours)",
-        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template orbit via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a dim data centre aisle at dusk, rows of humming servers bathed in soft blue light, a large monitor displaying query plans.",
-        "scene_plan": [
-          {
-            "art": "a wide view of a server rack aisle at dusk, soft blue light spilling from panels, a faint data flow diagram floating above the racks",
-            "mascot": "big"
-          },
-          {
-            "art": "a tangled network of pipes representing data streams, one pipe sharply angled causing a jam, red warning lights flicker",
-            "mascot": "corner"
-          },
-          {
-            "art": "a large tile showing a join operation with misaligned keys, a bold red X crosses it, next to a clean aligned tile",
-            "mascot": "none"
-          },
-          {
-            "art": "a code snippet panel with a slow query highlighted, the cursor moves to an indexed column, green check appears",
-            "mascot": "none"
-          },
-          {
-            "art": "a data flow chart with a bottleneck node dimmed, a new parallel path lights up, arrows animate",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "skewed join slowdown",
-        "brief": "split layout with geometric font on a light palette around hue 243, accent offset 180 adds bright contrast. top band holds the numbered badge and title, background blobs drift slowly. cover: eye catches the badge, then the header expands, big mascot appears bottom‑left as title fades in. scenario: focus on the tangled pipe illustration, red X draws on old join as voice mentions problem, corner mascot reacts. each replace: badge reappears top‑right, old tile fades, new element slides in when described. terminal: clean code window fills screen, cursor types with voice, no mascot. recap: brand block slides up, logo top‑right, call‑to‑action fades, reveal captions sync word‑by‑word.",
-        "design": {
-          "layout": "split",
-          "background": "blobs",
-          "font_pair": "geometric",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "light",
-          "motion": "calm",
-          "palette": {
-            "bg": "#f9ebf7",
-            "ink": "#250e21",
-            "accent": "#09711b"
-          },
-          "variety_changes": [
-            "base_hue moved to 310 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 5,
-          "planned": 5,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--09/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:48:00Z",
-      "finished": "2026-12-18T14:49:39Z",
-      "seconds": 98.96,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "Per‑Customer Pipeline Switch | poster / syne / zoom / mesh / light h1 | adjusted: base_hue moved to 50 (away from recent colours)",
-        "kept the existing illustrations; only the design changed",
-        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A sleek, modern data‑engineer’s workspace with glass walls, soft teal lighting, and a large wall‑mounted diagram of pipelines.",
-        "scene_plan": [
-          {
-            "art": "A minimalist glass‑walled office at dusk, soft teal ambient light, a faint outline of a data pipeline on the far wall, empty space above for bold text.",
-            "mascot": "big"
-          },
-          {
-            "art": "The same office view, foreground shows a rusted pipe model on a sleek desk, dimly lit; a red X hovers ready to appear.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A floating holographic flow chart projected from a central console, lines glowing teal, arrows pointing from one block to the next, dark background for contrast.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Desk now holds a polished copper pipe model, highlighted with a green glow; the previous X fades, new badge #02 appears.",
-            "mascot": "corner"
-          },
-          {
-            "art": "The office view returns, lights dim slightly, a semi‑transparent banner slides up with the next lesson title; logo remains top‑right.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Per‑Customer Pipeline Switch",
-        "brief": "Use a light teal‑blue palette anchored at hue 209, with a bold poster layout in uppercase Syne. Background is a subtle mesh pattern; transitions use smooth zoom. The cover shows a large uppercase title centered, a numbered badge #01 top‑right, and a red X over a faded old pipeline illustration, all animating in sync with the hook voice. Each replace scene drops the old element, flashes the red X, then slides in the new element while the badge increments. Code scenes present a crisp terminal window with highlighted line, zooming slightly on each spoken command. The terminal scene types a command line with a cursor bounce. Flow scene draws a thin arrow path that grows as steps are spoken. Recap fades to a call‑to‑action panel with the next lesson title. Motion is punchy but measured; logo sits top‑right.",
-        "design": {
-          "layout": "poster",
-          "background": "mesh",
-          "font_pair": "syne",
-          "transition": "zoom",
-          "caption_style": "block",
-          "hue_family": "h1",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#f9f7eb",
-            "ink": "#25210e",
-            "accent": "#0e76aa"
-          },
-          "variety_changes": [
-            "base_hue moved to 50 (away from recent colours)"
-          ]
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--11/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Migrating legacy CSV pipelines to JSON",
-    "status": "ok",
-    "started": "2026-12-21T15:24:39Z",
-    "finished": "2026-12-21T15:27:28Z",
-    "seconds": 168.88,
-    "run_id": "50825457242",
-    "error": null,
-    "log": [
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-      "cover plate: template orbit via Inkscape + pillow"
-    ],
-    "decisions": {
-      "world": "A modern data engineering workspace with glass walls, rows of servers glowing teal, and a large digital whiteboard displaying pipeline diagrams.",
-      "scene_plan": [
-        {
-          "art": "A sleek open office view, glass walls revealing rows of teal‑lit servers, a digital whiteboard on the far wall, soft morning light spilling onto a polished desk.",
-          "mascot": "big"
-        },
-        {
-          "art": "Close‑up of a terminal screen on a laptop, CSV file icon hovering left, JSON file icon faintly outlined right, a faint grid overlay background.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "A whiteboard sketch shows a pipeline diagram, arrows moving from a CSV box to a JSON box, small gear icons turning, muted teal background.",
-          "mascot": "corner"
-        },
-        {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "Wide view of the same office, all servers now displaying green JSON logs, progress bar glowing fully on a floating panel, sunrise light brightening the space.",
-          "mascot": "corner"
-        }
-      ],
-      "concept": "CSV to JSON migration",
-      "brief": "Use split layout with a solid accent header band in vivid teal near hue 156. Background grid, slide transition, karaoke caption style. First frame shows bold headline on top band, large serif type with one italic accent word, sticker badge #01 on right, soft blob decoration behind. Eye lands on headline, then badge slides in as voice says “CSV pipelines”. Segmented progress bar appears at bottom, three segments lighting up per step. Replace scenes display a single tile that flips from CSV icon to JSON icon, badge #02 appears, mascot reacts in corner. Code scene presents clean monospaced block, terminal scene shows typed command cursor. Recap shows badge #03, progress bar full, call to follow.",
-      "design": {
-        "layout": "split",
-        "background": "grid",
-        "font_pair": "syne",
-        "transition": "slide",
-        "caption_style": "karaoke",
-        "hue_family": "h11",
-        "mood": "dark",
-        "motion": "medium",
-        "palette": {
-          "bg": "#210d0e",
-          "ink": "#f9f6f6",
-          "accent": "#4cf0e8"
-        },
-        "variety_changes": [
-          "base_hue moved to 357 (away from recent colours)",
-          "mood -> dark"
-        ]
-      },
-      "illustrations": {
-        "made": 0,
-        "planned": 4,
-        "models": []
-      },
-      "design_plate": {
-        "template": "orbit",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--03/design/cover_plate.png",
-        "raster": "pillow",
-        "illustration": false
-      }
-    },
-    "models": [
-      "groq:openai/gpt-oss-120b"
-    ],
+    "subject": "Parquet vs Avro: compression and schema",
+    "status": "failed",
+    "started": "2026-12-22T15:24:47Z",
+    "finished": "2026-12-22T15:24:47Z",
+    "seconds": 0.01,
+    "run_id": "51085249317",
+    "error": "BudgetExceeded: lesson data-engineering--m01-t03-core-data-formats--05 used 60821 of its 60000 model tokens; stopping it for this run",
+    "log": [],
+    "decisions": {},
+    "models": [],
     "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-22T16:10:04Z"
 }

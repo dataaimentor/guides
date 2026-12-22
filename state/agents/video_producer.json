@@ -1,8 +1,68 @@
 {
   "agent": "video_producer",
-  "runs": 93,
+  "runs": 95,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:21:33Z",
+      "finished": "2026-12-22T15:23:35Z",
+      "seconds": 122.02,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 53.84,
+          "frames": 1292,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:17:08Z",
+      "finished": "2026-12-22T15:19:14Z",
+      "seconds": 125.89,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 53.84,
+          "frames": 1292,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -308,90 +368,30 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-19T07:07:16Z",
-      "finished": "2026-12-19T07:09:05Z",
-      "seconds": 109.65,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "rendered 46.83s, 1124 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 46.83,
-          "frames": 1124,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T07:01:19Z",
-      "finished": "2026-12-19T07:03:12Z",
-      "seconds": 113.01,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "rendered 69.23s, 1661 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 69.23,
-          "frames": 1661,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Migrating legacy CSV pipelines to JSON",
+    "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T15:27:28Z",
-    "finished": "2026-12-21T15:29:11Z",
-    "seconds": 103.15,
-    "run_id": "50825457242",
+    "started": "2026-12-22T15:21:33Z",
+    "finished": "2026-12-22T15:23:35Z",
+    "seconds": 122.02,
+    "run_id": "51085249317",
     "error": null,
     "log": [
-      "rendered 51.11s, 1227 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 51.11,
-        "frames": 1227,
+        "duration_sec": 53.84,
+        "frames": 1292,
         "voice": "am_michael",
         "text_scale": [
-          0.84,
           1,
           1,
           1,
-          0.48,
+          1,
+          1,
           1,
           1
         ]
@@ -403,5 +403,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-22T16:10:04Z"
 }

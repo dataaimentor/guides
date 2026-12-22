@@ -1,9 +1,9 @@
 {
-  "checked": "2026-12-22T14:41:59Z",
+  "checked": "2026-12-22T16:10:04Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
-    "last run failed for: scriptwriter",
+    "last run failed for: scriptwriter, art_director",
     "1 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
@@ -22,7 +22,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-22T10:50:52Z"
+      "at": "2026-12-22T15:24:47Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -30,7 +30,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-22T09:42:41Z"
+      "at": "2026-12-22T14:42:03Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -38,31 +38,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-22T09:42:50Z"
+      "at": "2026-12-22T14:42:20Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-22T09:42:50Z"
+      "at": "2026-12-22T14:42:20Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-22T10:50:06Z"
+      "at": "2026-12-22T16:09:12Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-21T15:24:39Z"
+      "at": "2026-12-22T15:12:24Z"
     },
     "art_director": {
-      "status": "ok",
-      "at": "2026-12-21T15:27:28Z"
+      "status": "failed",
+      "at": "2026-12-22T15:24:47Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-21T15:29:11Z"
+      "at": "2026-12-22T15:23:35Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-21T15:30:17Z"
+      "at": "2026-12-22T15:24:47Z"
     },
     "engagement_analyst": {
       "status": "ok",

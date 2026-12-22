@@ -1,8 +1,215 @@
 {
   "agent": "video_qa",
-  "runs": 92,
+  "runs": 94,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:23:35Z",
+      "finished": "2026-12-22T15:24:47Z",
+      "seconds": 72.43,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "not run: vision_review",
+        "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 10,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
+        ]
+      },
+      "models": [],
+      "model_failures": 1
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T15:19:15Z",
+      "finished": "2026-12-22T15:19:57Z",
+      "seconds": 41.86,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "REJECTED - 11/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.44}]"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": false,
+          "passed": 11,
+          "total": 12,
+          "failed": [
+            "ocr_readability"
+          ],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": false,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        },
+        "remembered": [
+          "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.44}]"
+        ]
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Migrating legacy CSV pipelines to JSON",
       "status": "ok",
@@ -1027,222 +1234,28 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-19T07:09:06Z",
-      "finished": "2026-12-19T07:09:53Z",
-      "seconds": 47.97,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T07:03:13Z",
-      "finished": "2026-12-19T07:04:21Z",
-      "seconds": 68.53,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "not run: vision_review",
-        "APPROVED - 11/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 11,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Migrating legacy CSV pipelines to JSON",
+    "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-21T15:29:12Z",
-    "finished": "2026-12-21T15:30:17Z",
-    "seconds": 65.51,
-    "run_id": "50825457242",
+    "started": "2026-12-22T15:23:35Z",
+    "finished": "2026-12-22T15:24:47Z",
+    "seconds": 72.43,
+    "run_id": "51085249317",
     "error": null,
     "log": [
-      "APPROVED - 12/12 checks passed"
+      "not run: vision_review",
+      "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
     ],
     "decisions": {
       "qa": {
-        "approved": true,
-        "passed": 12,
+        "approved": false,
+        "passed": 10,
         "total": 12,
-        "failed": [],
+        "failed": [
+          "ocr_readability"
+        ],
         "warnings": [],
         "checks": [
           {
@@ -1289,7 +1302,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": true,
+            "ok": false,
             "skipped": false,
             "advisory": false
           },
@@ -1314,19 +1327,20 @@
           {
             "check": "vision_review",
             "ok": true,
-            "skipped": false,
+            "skipped": true,
             "advisory": false
           }
         ]
-      }
+      },
+      "remembered": [
+        "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
+      ]
     },
-    "models": [
-      "google:gemma-4-31b-it"
-    ],
-    "model_failures": 0
+    "models": [],
+    "model_failures": 1
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-21T16:01:11Z"
+  "updated": "2026-12-22T16:10:04Z"
 }

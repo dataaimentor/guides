@@ -1,8 +1,107 @@
 {
   "agent": "copyright_guard",
-  "runs": 56,
+  "runs": 60,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-22T14:42:20Z",
+      "finished": "2026-12-22T14:42:20Z",
+      "seconds": 0.02,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-22T14:42:10Z",
+      "finished": "2026-12-22T14:42:10Z",
+      "seconds": 0.02,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T14:42:09Z",
+      "finished": "2026-12-22T14:42:09Z",
+      "seconds": 0.02,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-22T14:42:08Z",
+      "finished": "2026-12-22T14:42:08Z",
+      "seconds": 0.02,
+      "run_id": "51085249317",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Optimizing Spark job with Parquet partitioning",
       "status": "ok",
@@ -194,123 +293,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T14:45:18Z",
-      "finished": "2026-12-21T14:45:18Z",
-      "seconds": 0.04,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Client needs schema validation for JSON payloads",
-      "status": "ok",
-      "started": "2026-12-21T09:49:20Z",
-      "finished": "2026-12-21T09:49:20Z",
-      "seconds": 0.01,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-21T09:49:16Z",
-      "finished": "2026-12-21T09:49:16Z",
-      "seconds": 0.01,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-21T09:49:15Z",
-      "finished": "2026-12-21T09:49:15Z",
-      "seconds": 0.25,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Optimizing Spark job with Parquet partitioning",
+    "subject": "Broken Avro schema causing downstream failures",
     "status": "ok",
-    "started": "2026-12-22T09:42:50Z",
-    "finished": "2026-12-22T09:42:50Z",
+    "started": "2026-12-22T14:42:20Z",
+    "finished": "2026-12-22T14:42:20Z",
     "seconds": 0.02,
-    "run_id": "51024963699",
+    "run_id": "51085249317",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 2 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
+          "arXiv (open)",
+          "arXiv (open)",
           "Wikipedia (open)",
           "arXiv (open)"
         ]
@@ -322,5 +324,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-22T10:50:52Z"
+  "updated": "2026-12-22T16:10:04Z"
 }

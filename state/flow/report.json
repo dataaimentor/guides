@@ -1,60 +1,73 @@
 {
-  "run_id": "51024963699",
-  "checked": "2026-12-22T10:50:52Z",
+  "run_id": "51085249317",
+  "checked": "2026-12-22T16:10:04Z",
   "stats": {
-    "claimed": 3,
+    "claimed": 4,
     "approved": 0,
-    "tokens": 145514,
+    "tokens": 202010,
     "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 3,
-      "supervisor": 2,
+      "scriptwriter": 4,
+      "supervisor": 5,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 3
+      "research_agent": 4,
+      "copyright_guard": 4,
+      "hook_specialist": 1,
+      "art_director": 3,
+      "video_producer": 2,
+      "video_qa": 2
     },
-    "failed_runs": 3,
-    "qa_reels": 0,
-    "model_calls": 49,
-    "model_failures": 46
+    "failed_runs": 4,
+    "qa_reels": 1,
+    "model_calls": 62,
+    "model_failures": 51
   },
   "problems": [
     {
+      "key": "failed:art_director",
+      "title": "art_director failed 1x",
+      "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-core-data-formats--N used N of its N model tokens; stopping it",
+      "severity": "high"
+    },
+    {
       "key": "failed:scriptwriter",
       "title": "scriptwriter failed 3x",
-      "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN",
+      "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m",
       "severity": "high"
     },
     {
       "key": "none:approved",
       "title": "Run approved no reel",
-      "detail": "0 of 3 lessons approved",
+      "detail": "0 of 4 lessons approved",
+      "severity": "high"
+    },
+    {
+      "key": "qa_skipped:vision_review",
+      "title": "QA check vision_review was skipped",
+      "detail": "skipped on 1 of 1 reels: the reel was approved without it",
       "severity": "high"
     },
     {
       "key": "provider:cloudflare",
       "title": "Model provider cloudflare fails most calls",
-      "detail": "5 of 5 calls failed",
+      "detail": "6 of 6 calls failed",
       "severity": "medium",
       "retired": []
     },
     {
-      "key": "provider:groq",
-      "title": "Model provider groq fails most calls",
-      "detail": "18 of 21 calls failed; retired models: minimaxai/minimax-m2.7",
-      "severity": "medium",
-      "retired": [
-        "minimaxai/minimax-m2.7"
-      ]
-    },
-    {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "15 of 15 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "detail": "19 of 20 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash"
       ]
+    },
+    {
+      "key": "qa_rejects:ocr_readability",
+      "title": "QA check ocr_readability rejects most reels",
+      "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
+      "severity": "medium"
     }
   ]
 }

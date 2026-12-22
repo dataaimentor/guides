@@ -1,23 +1,23 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 21,
+    "count": 22,
     "key": "failed:scriptwriter",
     "title": "scriptwriter failed 3x",
-    "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN",
+    "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m",
     "severity": "high",
-    "last_seen": "2026-12-22T10:50:52Z",
+    "last_seen": "2026-12-22T16:10:04Z",
     "clean_runs": 0,
     "status": "open"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 10,
+    "count": 11,
     "key": "none:approved",
     "title": "Run approved no reel",
-    "detail": "0 of 3 lessons approved",
+    "detail": "0 of 4 lessons approved",
     "severity": "high",
-    "last_seen": "2026-12-22T10:50:52Z",
+    "last_seen": "2026-12-22T16:10:04Z",
     "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
@@ -33,21 +33,21 @@
       "minimaxai/minimax-m2.7"
     ],
     "last_seen": "2026-12-22T10:50:52Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-21T22:33:01Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 23,
+    "count": 24,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "15 of 15 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "detail": "19 of 20 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash"
     ],
-    "last_seen": "2026-12-22T10:50:52Z",
+    "last_seen": "2026-12-22T16:10:04Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -66,14 +66,14 @@
   },
   "failed:art_director": {
     "first_seen": "2026-12-12T15:34:25Z",
-    "count": 1,
+    "count": 2,
     "key": "failed:art_director",
-    "title": "art_director failed 2x",
-    "detail": "2x BudgetExceeded: lesson data-engineering--mN-tN-data-engineering-overview--N used N of its N model tokens; sto",
+    "title": "art_director failed 1x",
+    "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-core-data-formats--N used N of its N model tokens; stopping it",
     "severity": "high",
-    "last_seen": "2026-12-12T15:34:25Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-22T16:10:04Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-14T22:06:15Z"
   },
   "junk:no_illustrations": {
@@ -84,9 +84,9 @@
     "detail": "0 of 10 planned images across 2 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
     "last_seen": "2026-12-21T16:01:11Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-20T15:56:38Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-22T16:10:04Z"
   },
   "junk:no_research": {
     "first_seen": "2026-12-15T22:00:55Z",
@@ -114,14 +114,14 @@
   },
   "qa_skipped:vision_review": {
     "first_seen": "2026-12-19T07:10:19Z",
-    "count": 2,
+    "count": 3,
     "key": "qa_skipped:vision_review",
     "title": "QA check vision_review was skipped",
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
-    "last_seen": "2026-12-20T15:56:38Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-22T16:10:04Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-21T16:01:11Z"
   },
   "failed:hook_specialist": {
@@ -138,13 +138,13 @@
   },
   "provider:cloudflare": {
     "first_seen": "2026-12-20T15:56:38Z",
-    "count": 3,
+    "count": 4,
     "key": "provider:cloudflare",
     "title": "Model provider cloudflare fails most calls",
-    "detail": "5 of 5 calls failed",
+    "detail": "6 of 6 calls failed",
     "severity": "medium",
     "retired": [],
-    "last_seen": "2026-12-22T10:50:52Z",
+    "last_seen": "2026-12-22T16:10:04Z",
     "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-21T22:33:01Z"
@@ -163,14 +163,14 @@
   },
   "qa_rejects:ocr_readability": {
     "first_seen": "2026-12-21T10:55:25Z",
-    "count": 1,
+    "count": 2,
     "key": "qa_rejects:ocr_readability",
     "title": "QA check ocr_readability rejects most reels",
-    "detail": "rejected 1 of 2 reels in this run; check for a false alarm before more revisions burn tokens",
+    "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
     "severity": "medium",
-    "last_seen": "2026-12-21T10:55:25Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-22T16:10:04Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-22T10:50:52Z"
   }
 }
