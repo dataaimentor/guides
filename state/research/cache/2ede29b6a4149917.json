@@ -1,0 +1,42 @@
+{
+  "query": "Core Data Formats Broken",
+  "fetched": "2026-12-22T14:42:19Z",
+  "results": [
+    {
+      "title": "Data warehouse",
+      "url": "https://en.wikipedia.org/wiki/Data_warehouse",
+      "publisher": "Wikipedia",
+      "date": "2026-11-26",
+      "licence": "CC BY-SA 4.0",
+      "text": "In computing, a data warehouse, also known as an enterprise data warehouse (EDW), is a system used for reporting and data analysis and is a core component of business intelligence. Data warehouses are central repositories of data integrated from disparate sources. They store current and historical data organized in a way that is optimized for data analysis, generation of reports, and developing insights across the integrated data. They are intended to be used by analysts and managers to help make organizational decisions.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Linear Tape-Open",
+      "url": "https://en.wikipedia.org/wiki/Linear_Tape-Open",
+      "publisher": "Wikipedia",
+      "date": "2026-12-18",
+      "licence": "CC BY-SA 4.0",
+      "text": "Linear Tape-Open (LTO), also known as the LTO Ultrium format, is a magnetic tape data storage technology used for backup, data archiving, and data transfer. It was originally developed in the late 1990s as an open-standard alternative to the proprietary magnetic tape formats available at the time. Upon introduction, LTO rapidly defined the super tape market segment and has consistently been the best-selling super-tape format. The latest generation as of 2026, LTO-10, defines two unique cartridge types which can hold 30 TB or 40 TB each.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    }
+  ]
+}

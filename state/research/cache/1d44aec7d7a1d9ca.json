@@ -1,0 +1,24 @@
+{
+  "query": "Broken Avro schema causing downstream failures",
+  "fetched": "2026-12-22T14:42:14Z",
+  "results": [
+    {
+      "title": "LLMATCH: A Unified Schema Matching Framework with Large Language Models",
+      "url": "http://arxiv.org/abs/2507.10897v1",
+      "publisher": "arXiv",
+      "date": "2025-07-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Schema matching is a foundational task in enterprise data integration, aiming to align disparate data sources. While traditional methods handle simple one-to-one table mappings, they often struggle with complex multi-table schema matching in real-world applications. We present LLMatch, a unified and modular schema matching framework. LLMatch decomposes schema matching into three distinct stages: schema preparation, table-candidate selection, and column-level alignment, enabling component-level evaluation and future-proof compatibility. It includes a novel two-stage optimization strategy: a Rollup module that consolidates semantically related columns into higher-order concepts, followed by a ",
+      "source": "arxiv"
+    },
+    {
+      "title": "Schema Extraction on Semi-structured Data",
+      "url": "http://arxiv.org/abs/2012.08105v2",
+      "publisher": "arXiv",
+      "date": "2020-12-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "With the continuous development of NoSQL databases, more and more developers choose to use semi-structured data for development and data management, which puts forward requirements for schema management of semi-structured data stored in NoSQL databases. Schema extraction plays an important role in understanding schemas, optimizing queries, and validating data consistency. Therefore, in this survey we investigate structural methods based on tree and graph and statistical methods based on distributed architecture and machine learning to extract schemas. The schemas obtained by the structural methods are more interpretable, and the statistical methods have better applicability and generalizatio",
+      "source": "arxiv"
+    }
+  ]
+}
