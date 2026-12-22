@@ -1,0 +1,42 @@
+{
+  "query": "Optimizing Spark job with Parquet partitioning",
+  "fetched": "2026-12-22T09:42:47Z",
+  "results": [
+    {
+      "title": "Apache Hive",
+      "url": "https://en.wikipedia.org/wiki/Apache_Hive",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Apache Hive is a data warehouse software project. It is built on top of Apache Hadoop for providing data query and analysis. Hive gives an SQL-like interface to query data stored in various databases and file systems that integrate with Hadoop. Traditional SQL queries must be implemented in the MapReduce Java API to execute SQL applications and queries over distributed data.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "List of Apache Software Foundation projects",
+      "url": "https://en.wikipedia.org/wiki/List_of_Apache_Software_Foundation_projects",
+      "publisher": "Wikipedia",
+      "date": "2026-12-09",
+      "licence": "CC BY-SA 4.0",
+      "text": "This list of Apache Software Foundation projects includes the software development initiatives maintained by the Apache Software Foundation (ASF).",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Zero-Execution Retrieval-Augmented Configuration Tuning of Spark Applications",
+      "url": "http://arxiv.org/abs/2503.03826v1",
+      "publisher": "arXiv",
+      "date": "2025-03-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Large-scale data processing is increasingly done using distributed computing frameworks like Apache Spark, which have a considerable number of configurable parameters that affect runtime performance. For optimal performance, these parameters must be tuned to the specific job being run. Tuning commonly requires multiple executions to collect runtime information for updating parameters. This is infeasible for ad hoc queries that are run once or infrequently. Zero-execution tuning, where parameters are automatically set before a job's first run, can provide significant savings for all types of applications, but is more challenging since runtime information is not available. In this work, we pro",
+      "source": "arxiv"
+    },
+    {
+      "title": "Detecting coalitions by optimally partitioning signed networks of political collaboration",
+      "url": "http://arxiv.org/abs/1906.01696v3",
+      "publisher": "arXiv",
+      "date": "2019-06-04",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We propose new mathematical programming models for optimal partitioning of a signed graph into cohesive groups. To demonstrate the approach's utility, we apply it to identify coalitions in US Congress since 1979 and examine the impact of polarized coalitions on the effectiveness of passing bills. Our models produce a globally optimal solution to the NP-hard problem of minimizing the total number of intra-group negative and inter-group positive edges. We tackle the intensive computations of dense signed networks by providing upper and lower bounds, then solving an optimization model which closes the gap between the two bounds and returns the optimal partitioning of vertices. Our substantive f",
+      "source": "arxiv"
+    }
+  ]
+}
