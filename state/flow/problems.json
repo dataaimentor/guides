@@ -1,53 +1,55 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 22,
+    "count": 23,
     "key": "failed:scriptwriter",
-    "title": "scriptwriter failed 3x",
-    "detail": "2x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N-ultra-Nb-aN; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/m",
+    "title": "scriptwriter failed 2x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): glm-N.N-flash: scenes[N].lines:; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
     "severity": "high",
-    "last_seen": "2026-12-22T16:10:04Z",
+    "last_seen": "2026-12-22T22:04:36Z",
     "clean_runs": 0,
     "status": "open"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 11,
+    "count": 12,
     "key": "none:approved",
     "title": "Run approved no reel",
-    "detail": "0 of 4 lessons approved",
+    "detail": "0 of 2 lessons approved",
     "severity": "high",
-    "last_seen": "2026-12-22T16:10:04Z",
+    "last_seen": "2026-12-22T22:04:36Z",
     "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-19T21:52:28Z"
   },
   "provider:groq": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 8,
+    "count": 9,
     "key": "provider:groq",
     "title": "Model provider groq fails most calls",
-    "detail": "18 of 21 calls failed; retired models: minimaxai/minimax-m2.7",
+    "detail": "13 of 15 calls failed; retired models: minimaxai/minimax-m2.7",
     "severity": "medium",
     "retired": [
       "minimaxai/minimax-m2.7"
     ],
-    "last_seen": "2026-12-22T10:50:52Z",
-    "clean_runs": 1,
+    "last_seen": "2026-12-22T22:04:36Z",
+    "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-21T22:33:01Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 24,
+    "count": 25,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "19 of 20 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+    "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
-      "deepseek-ai/deepseek-v4.1-flash"
+      "deepseek-ai/deepseek-v4.1-flash",
+      "google/gemma-4-31b-it",
+      "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-22T16:10:04Z",
+    "last_seen": "2026-12-22T22:04:36Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -72,7 +74,7 @@
     "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-core-data-formats--N used N of its N model tokens; stopping it",
     "severity": "high",
     "last_seen": "2026-12-22T16:10:04Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-14T22:06:15Z"
   },
@@ -120,7 +122,7 @@
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-22T16:10:04Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-21T16:01:11Z"
   },
@@ -145,7 +147,7 @@
     "severity": "medium",
     "retired": [],
     "last_seen": "2026-12-22T16:10:04Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-21T22:33:01Z"
   },
@@ -169,7 +171,7 @@
     "detail": "rejected 1 of 1 reels in this run; check for a false alarm before more revisions burn tokens",
     "severity": "medium",
     "last_seen": "2026-12-22T16:10:04Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-22T10:50:52Z"
   }

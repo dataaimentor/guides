@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 67,
+  "runs": 68,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-22T21:15:24Z",
+      "finished": "2026-12-22T21:15:24Z",
+      "seconds": 0.02,
+      "run_id": "51171606668",
+      "error": null,
+      "log": [
+        "Data Engineering: 43 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 43,
+        "next_lessons": [
+          "Great Expectations Suite for JSON Logs",
+          "Parquet vs Avro: compression and schema",
+          "Optimizing Spark job with Parquet partitioning",
+          "Broken Avro schema causing downstream failures",
+          "Decision matrix for storage vs transfer"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,40 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-18T06:46:09Z",
-      "finished": "2026-12-18T06:46:09Z",
-      "seconds": 0.03,
-      "run_id": "50242553722",
-      "error": null,
-      "log": [
-        "Data Engineering: 53 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 53,
-        "next_lessons": [
-          "Spark Structured Streaming Window Aggregation",
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Airflow DAG Design Patterns",
-          "Dynamic Task Mapping for Per‑Customer Pipelines",
-          "Exactly‑Once Across Multi‑Step Pipelines"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-22T14:42:03Z",
-    "finished": "2026-12-22T14:42:03Z",
-    "seconds": 0.01,
-    "run_id": "51085249317",
+    "started": "2026-12-22T21:15:24Z",
+    "finished": "2026-12-22T21:15:24Z",
+    "seconds": 0.02,
+    "run_id": "51171606668",
     "error": null,
     "log": [
       "Data Engineering: 43 lessons waiting (target 14)"
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-22T16:10:04Z"
+  "updated": "2026-12-22T22:04:36Z"
 }

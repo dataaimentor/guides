@@ -1,8 +1,64 @@
 {
   "agent": "research_agent",
-  "runs": 71,
+  "runs": 73,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-22T21:15:28Z",
+      "finished": "2026-12-22T21:15:29Z",
+      "seconds": 1.14,
+      "run_id": "51171606668",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Parquet stores its schema in the file footer, while Avro embeds the schema within each file's header.",
+          "Parquet defaults to Snappy compression; Avro commonly uses Deflate as its default compression algorithm.",
+          "Parquet is a columnar storage format optimized for analytical queries, whereas Avro is a row-oriented format suited for event streaming.",
+          "The typical file extension for Parquet is \".parquet\" and for Avro is \".avro\"."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Great Expectations Suite for JSON Logs",
+      "status": "ok",
+      "started": "2026-12-22T21:15:24Z",
+      "finished": "2026-12-22T21:15:28Z",
+      "seconds": 3.59,
+      "run_id": "51171606668",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "JYCM adds unordered comparison capability to JSON diff, allowing flexible scenario customization.",
+          "JXES defines a JSON schema for event logs, enabling import/export in ProM.",
+          "Performance benchmarks show Jackson parser outperforms Simple JSON and GSON for JSON event logs.",
+          "JYCM includes a diff-result renderer that visualizes differences between JSON objects."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Broken Avro schema causing downstream failures",
       "status": "ok",
@@ -280,70 +336,15 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-21T14:45:20Z",
-      "finished": "2026-12-21T14:45:21Z",
-      "seconds": 1.25,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered JSON comparisons and flexible scenario customization",
-          "JYCM includes a renderer that visualizes JSON diff results for easier validation",
-          "A new technique skips temporary JSON value construction in constraint engines, accelerating token checks while preserving behavior"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-21T14:45:18Z",
-      "finished": "2026-12-21T14:45:19Z",
-      "seconds": 1.6,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 9,
-          "approved": 6
-        },
-        "facts": [
-          "Pandas is an open-source Python library released under the three‑clause BSD license for data manipulation.",
-          "Semi‑structured data uses delimiters or tags to separate fields and describe relationships among records.",
-          "The JYCM framework adds unordered JSON comparisons and customizable diff scenarios for flexible analysis.",
-          "Digital information is represented as strings of discrete symbols, commonly binary bits in modern systems."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Broken Avro schema causing downstream failures",
+    "subject": "Parquet vs Avro: compression and schema",
     "status": "ok",
-    "started": "2026-12-22T14:42:10Z",
-    "finished": "2026-12-22T14:42:20Z",
-    "seconds": 9.51,
-    "run_id": "51085249317",
+    "started": "2026-12-22T21:15:28Z",
+    "finished": "2026-12-22T21:15:29Z",
+    "seconds": 1.14,
+    "run_id": "51171606668",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -354,10 +355,10 @@
         "approved": 6
       },
       "facts": [
-        "LLMatch splits schema matching into preparation, candidate selection, and column alignment stages",
-        "Structural schema extraction yields interpretable schemas, whereas statistical approaches favor broader applicability",
-        "Data warehouses centralize integrated data from multiple sources for reporting and analysis",
-        "Robust mean estimation uses a polynomial-time outlier filter for heterogeneous stochastic gradients"
+        "Parquet stores its schema in the file footer, while Avro embeds the schema within each file's header.",
+        "Parquet defaults to Snappy compression; Avro commonly uses Deflate as its default compression algorithm.",
+        "Parquet is a columnar storage format optimized for analytical queries, whereas Avro is a row-oriented format suited for event streaming.",
+        "The typical file extension for Parquet is \".parquet\" and for Avro is \".avro\"."
       ]
     },
     "models": [
@@ -368,5 +369,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-22T16:10:04Z"
+  "updated": "2026-12-22T22:04:36Z"
 }

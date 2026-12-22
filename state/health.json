@@ -1,28 +1,29 @@
 {
-  "checked": "2026-12-22T19:17:23Z",
+  "checked": "2026-12-22T22:04:36Z",
   "level": "red",
   "problems": [
     "only 0 approved reels ready (0.0 days)",
     "last run failed for: scriptwriter, art_director",
-    "1 lessons parked after 3 failed attempts"
+    "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
   "ready": 0,
   "runway_days": 0.0,
-  "backlog": 43,
+  "backlog": 42,
   "course_progress": {
     "posted": 30,
     "planned_lessons": 74
   },
   "next_up": [],
   "parked": [
-    "Kafka Consumer in Python (Avro)"
+    "Kafka Consumer in Python (Avro)",
+    "Great Expectations Suite for JSON Logs"
   ],
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-22T16:10:04Z"
+      "at": "2026-12-22T21:15:24Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -30,7 +31,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-22T14:42:03Z"
+      "at": "2026-12-22T21:15:24Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -38,15 +39,15 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-22T14:42:20Z"
+      "at": "2026-12-22T21:15:29Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-22T14:42:20Z"
+      "at": "2026-12-22T21:15:29Z"
     },
     "scriptwriter": {
       "status": "failed",
-      "at": "2026-12-22T16:09:12Z"
+      "at": "2026-12-22T21:39:20Z"
     },
     "hook_specialist": {
       "status": "ok",
@@ -66,7 +67,7 @@
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-21T19:48:45Z"
+      "at": "2026-12-22T19:53:43Z"
     },
     "flow_monitor": {
       "status": "ok",
