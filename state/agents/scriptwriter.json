@@ -1,8 +1,148 @@
 {
   "agent": "scriptwriter",
-  "runs": 273,
+  "runs": 277,
   "failures": 180,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T10:26:56Z",
+      "finished": "2026-12-23T10:27:16Z",
+      "seconds": 19.7,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "[replace / badge] 7 scenes, 110 words: flow > replace > replace > compare > code > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "bba65c6ef80f",
+          "bd22babee9bb",
+          "75e5155d91fb",
+          "2d75263ba857",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "replace",
+          "device": "badge"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T09:54:30Z",
+      "finished": "2026-12-23T10:23:03Z",
+      "seconds": 1712.81,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "editor: 1 fixes applied: 4. On-screen text in scene 1 is too long and repeats narration; keep labels under 6 words and avoid duplication.",
+        "[Incident file / Numbered badge (#01, #02)] 5 scenes, 91 words: scenario > terminal > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "8ce45424ebe4",
+          "8f8f93d66c91",
+          "ab97a91edf14",
+          "3b7c58b1d755",
+          "cac2d4bba0b0"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 1
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "Numbered badge (#01, #02)"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 10
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T09:46:01Z",
+      "finished": "2026-12-23T10:14:44Z",
+      "seconds": 1722.85,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten scene 2 on‑screen text that exceeds 6 words – e.g., replace \"Columnar Parquet for scans, row‑oriented Avro for streams\" with a 5‑word headline such as \"Parquet for scans, Avro for streams\".",
+        "[Swap list / replace] 5 scenes, 90 words: replace > replace > replace > code > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "53b26533c5f5",
+          "03ab46f4361d",
+          "adf43bedda46",
+          "ccb94f490939",
+          "435efef686d7"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 7
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:45:15Z",
+      "finished": "2026-12-23T09:46:04Z",
+      "seconds": 48.4,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "[incident file / replace] 6 scenes, 111 words: scenario > replace > code > terminal > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "42b5eb314167",
+          "3998efc13d8e",
+          "7e97a2b2260a",
+          "bb3d87952046",
+          "d89bc0ef7d22"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "failed",
@@ -193,131 +333,43 @@
       },
       "models": [],
       "model_failures": 17
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-22T09:44:19Z",
-      "finished": "2026-12-22T10:20:52Z",
-      "seconds": 2192.85,
-      "run_id": "51024963699",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting propert",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "d474ec810bd1",
-          "1b938a861488",
-          "a9de3c55d198",
-          "1cee9cc21ff9",
-          "8bf220a3d861"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 17
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "failed",
-      "started": "2026-12-21T21:19:18Z",
-      "finished": "2026-12-21T21:55:05Z",
-      "seconds": 2146.72,
-      "run_id": "50900989792",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-super-vl-120b-a12b: nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b: LLMError: empty completion | openai/gpt-oss-20b: nvidia/openai/gpt-oss-20b HTTP 410: {\"type\":\"about:blank\",\"title\":\"Gone\",\"status\":410,\"detail\":\"The model 'openai/gpt-oss-20b' has reached its end of life on 2026-11-18T08:00:00Z and is no longer available.\"}\n | nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items requir",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "58e985838fb5",
-          "42a111fe2f31",
-          "fe00f6acbefc",
-          "ed5383bb5dd5"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 21
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "failed",
-      "started": "2026-12-21T15:32:27Z",
-      "finished": "2026-12-21T16:00:14Z",
-      "seconds": 1667.02,
-      "run_id": "50825457242",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].rows: 2-4 items required | @cf/openai/gpt-oss-120b: scenes[4].rows: 2-4 items required | openai/gpt-oss-20b: 5-9 scenes required | openai/gpt-oss-20b: 5-9 scenes required",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "58e985838fb5",
-          "fe00f6acbefc",
-          "300c83c42f53",
-          "4927dfe9f47a"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-21T15:23:49Z",
-      "finished": "2026-12-21T15:24:12Z",
-      "seconds": 23.58,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "[Build it / Segmented progress bar] 6 scenes, 80 words: replace > code > terminal > replace > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "f985a810baab",
-          "b05604127601",
-          "0ba7210c40b3",
-          "7f51bda5a4b0",
-          "24aac68093a1"
-        ],
-        "research_facts": 3,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Build it",
-          "device": "Segmented progress bar"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
-    "status": "failed",
-    "started": "2026-12-22T21:17:42Z",
-    "finished": "2026-12-22T21:39:20Z",
-    "seconds": 1298.65,
-    "run_id": "51171606668",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-    "log": [],
+    "subject": "Decision matrix for storage vs transfer",
+    "status": "ok",
+    "started": "2026-12-23T10:26:56Z",
+    "finished": "2026-12-23T10:27:16Z",
+    "seconds": 19.7,
+    "run_id": "51300736272",
+    "error": null,
+    "log": [
+      "[replace / badge] 7 scenes, 110 words: flow > replace > replace > compare > code > terminal > recap"
+    ],
     "decisions": {
       "recalled": [
-        "53b26533c5f5",
-        "03ab46f4361d",
-        "ccb94f490939",
-        "adf43bedda46",
-        "435efef686d7"
+        "bba65c6ef80f",
+        "bd22babee9bb",
+        "75e5155d91fb",
+        "2d75263ba857",
+        "4927dfe9f47a"
       ],
-      "research_facts": 4
+      "research_facts": 4,
+      "critique": {
+        "critique": "off"
+      },
+      "format": {
+        "format": "replace",
+        "device": "badge"
+      }
     },
-    "models": [],
-    "model_failures": 16
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-22T22:04:36Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--05",
+  "title": "Parquet vs Avro: compression and schema",
+  "domain": "data-engineering",
+  "run_id": "51300736272",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--05",
+  "sha256": "f21841ed987c1a99522636c503b4fd2082485603998d22000029155951e23624",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes.",
+    "pattern": "costly_mistake",
+    "score": 8.0,
+    "why": "Shows concrete failure that engineers fear.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "warning",
+      "theta": 0.1534
+    },
+    "cover_style": "warning",
+    "cover_title": "Avro row reads crash your analytics job"
+  },
+  "caption_preview": "📘 Comment PARQUETAVRO and I'll DM you the free 30-page Parquet vs Avro: compression and schema Guide PDF.\n\nAvro row reads crash your analytics job\n\nChoosing bet",
+  "created": "2026-12-23T10:24:25Z",
+  "meta": {
+    "format": "Swap list",
+    "device": "replace",
+    "sources": 1,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 5
+  },
+  "lead_magnet": {
+    "keyword": "PARQUETAVRO",
+    "title": "Parquet vs Avro: compression and schema Guide",
+    "pdf": "reel-parquetavro.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--05",
+    "specific": true
+  }
+}

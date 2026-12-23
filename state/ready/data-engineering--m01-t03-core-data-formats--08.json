@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--08",
+  "title": "Decision matrix for storage vs transfer",
+  "domain": "data-engineering",
+  "run_id": "51300736272",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--08",
+  "sha256": "dfe8315ebad75a674ca98e78fdeab1f18648072f56b3fab767723a4292f3c8a4",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Can you name the best format for lightweight data transfer?",
+    "pattern": "challenge",
+    "score": 7.0,
+    "why": "Invites active recall; the audience data shows 'quiz'/'challenge' formats perform well for retention.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "challenge",
+      "cover_arm": "versus",
+      "trials": 5
+    },
+    "cover_style": "versus",
+    "cover_title": "Storage vs Transfer: Which wins?"
+  },
+  "caption_preview": "📘 Comment DECISION and I'll DM you the free 30-page Decision matrix for storage vs transfer Guide PDF.\n\nStorage vs Transfer: Which wins?\n\nChoosing the right fil",
+  "created": "2026-12-23T10:33:07Z",
+  "meta": {
+    "format": "replace",
+    "device": "badge",
+    "sources": 1,
+    "template": "stripes",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "DECISION",
+    "title": "Decision matrix for storage vs transfer Guide",
+    "pdf": "reel-decision.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--08",
+    "specific": true
+  }
+}

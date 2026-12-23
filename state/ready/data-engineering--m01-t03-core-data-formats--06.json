@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--06",
+  "title": "Optimizing Spark job with Parquet partitioning",
+  "domain": "data-engineering",
+  "run_id": "51300736272",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--06",
+  "sha256": "73f2f0c9220437069e48343cf0b8a0373072ccdb30d3a03cc5c8ed21fb6380ce",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "We missed yesterday’s SLA because the Spark job scanned the whole lake; adding partitionBy fixed it in minutes.",
+    "pattern": "story",
+    "score": 7.0,
+    "why": "Story shows real pain and fix.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "story",
+      "cover_arm": "warning",
+      "trials": 8
+    },
+    "cover_style": "warning",
+    "cover_title": "Missing SLA due to single Parquet scan"
+  },
+  "caption_preview": "📘 Comment OPTIMIZING and I'll DM you the free 30-page Optimizing Spark job with Parquet partitioning Guide PDF.\n\nMissing SLA due to single Parquet scan\n\nWe had ",
+  "created": "2026-12-23T09:52:41Z",
+  "meta": {
+    "format": "incident file",
+    "device": "replace",
+    "sources": 2,
+    "template": "stripes",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "OPTIMIZING",
+    "title": "Optimizing Spark job with Parquet partitioning Guide",
+    "pdf": "reel-optimizing.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--06",
+    "specific": true
+  }
+}

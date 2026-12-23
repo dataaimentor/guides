@@ -190,5 +190,29 @@
     "pattern": "myth",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t03-core-data-formats--03"
+  },
+  {
+    "spoken": "Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes.",
+    "pattern": "costly_mistake",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--05"
+  },
+  {
+    "spoken": "We missed yesterday’s SLA because the Spark job scanned the whole lake; adding partitionBy fixed it in minutes.",
+    "pattern": "story",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--06"
+  },
+  {
+    "spoken": "Your consumer crashes with MissingFieldException at 2 AM because you added a required field without updating the schema registry.",
+    "pattern": "costly_mistake",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--07"
+  },
+  {
+    "spoken": "Can you name the best format for lightweight data transfer?",
+    "pattern": "challenge",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--08"
   }
 ]

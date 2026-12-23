@@ -1,54 +1,42 @@
 {
-  "run_id": "51171606668",
-  "checked": "2026-12-22T22:04:36Z",
+  "run_id": "51300736272",
+  "checked": "2026-12-23T10:34:08Z",
   "stats": {
-    "claimed": 2,
-    "approved": 0,
-    "tokens": 95054,
-    "tokens_per_approved": null,
+    "claimed": 4,
+    "approved": 4,
+    "tokens": 151356,
+    "tokens_per_approved": 37839,
     "agents": {
+      "scriptwriter": 4,
+      "hook_specialist": 4,
+      "art_director": 4,
+      "video_producer": 4,
+      "video_qa": 4,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 2,
-      "copyright_guard": 2,
-      "scriptwriter": 2
+      "research_agent": 4,
+      "copyright_guard": 4
     },
-    "failed_runs": 2,
-    "qa_reels": 0,
-    "model_calls": 42,
-    "model_failures": 40
+    "failed_runs": 0,
+    "qa_reels": 4,
+    "model_calls": 56,
+    "model_failures": 34
   },
   "problems": [
     {
-      "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 2x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): glm-N.N-flash: scenes[N].lines:; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+      "key": "qa_skipped:vision_review",
+      "title": "QA check vision_review was skipped",
+      "detail": "skipped on 2 of 4 reels: the reel was approved without it",
       "severity": "high"
-    },
-    {
-      "key": "none:approved",
-      "title": "Run approved no reel",
-      "detail": "0 of 2 lessons approved",
-      "severity": "high"
-    },
-    {
-      "key": "provider:groq",
-      "title": "Model provider groq fails most calls",
-      "detail": "13 of 15 calls failed; retired models: minimaxai/minimax-m2.7",
-      "severity": "medium",
-      "retired": [
-        "minimaxai/minimax-m2.7"
-      ]
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, openai/gpt-oss-20b",
+      "detail": "10 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash",
-        "google/gemma-4-31b-it",
-        "openai/gpt-oss-20b"
+        "google/gemma-4-31b-it"
       ]
     }
   ]

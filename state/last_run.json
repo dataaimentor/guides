@@ -1,11 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "51171606668",
-  "finished": "2026-12-22T22:04:36Z",
-  "approved": [],
-  "failed": [
-    "data-engineering--m01-t02-data-lifecycle--14",
-    "data-engineering--m01-t03-core-data-formats--05"
+  "run_id": "51300736272",
+  "finished": "2026-12-23T10:34:08Z",
+  "approved": [
+    "Parquet vs Avro: compression and schema",
+    "Optimizing Spark job with Parquet partitioning",
+    "Broken Avro schema causing downstream failures",
+    "Decision matrix for storage vs transfer"
   ],
-  "events": 9
+  "failed": [],
+  "events": 31
 }

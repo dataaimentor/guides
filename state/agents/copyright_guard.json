@@ -1,8 +1,107 @@
 {
   "agent": "copyright_guard",
-  "runs": 62,
+  "runs": 66,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T09:43:39Z",
+      "finished": "2026-12-23T09:43:39Z",
+      "seconds": 0.01,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T09:43:36Z",
+      "finished": "2026-12-23T09:43:36Z",
+      "seconds": 0.01,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:43:34Z",
+      "finished": "2026-12-23T09:43:34Z",
+      "seconds": 0.01,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T09:43:33Z",
+      "finished": "2026-12-23T09:43:33Z",
+      "seconds": 0.01,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 1 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -196,119 +295,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T09:42:45Z",
-      "finished": "2026-12-22T09:42:45Z",
-      "seconds": 0.02,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-21T21:16:57Z",
-      "finished": "2026-12-21T21:16:57Z",
-      "seconds": 0.09,
-      "run_id": "50900989792",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 1 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T21:16:56Z",
-      "finished": "2026-12-21T21:16:56Z",
-      "seconds": 0.01,
-      "run_id": "50900989792",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-21T14:45:25Z",
-      "finished": "2026-12-21T14:45:25Z",
-      "seconds": 0.01,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-22T21:15:29Z",
-    "finished": "2026-12-22T21:15:29Z",
-    "seconds": 0.08,
-    "run_id": "51171606668",
+    "started": "2026-12-23T09:43:39Z",
+    "finished": "2026-12-23T09:43:39Z",
+    "seconds": 0.01,
+    "run_id": "51300736272",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 2 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
+          "Wikipedia (open)",
+          "Wikipedia (open)",
           "Wikipedia (open)",
           "Wikipedia (open)"
         ]
@@ -320,5 +326,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-22T22:04:36Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

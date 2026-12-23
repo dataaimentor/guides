@@ -1,8 +1,402 @@
 {
   "agent": "video_qa",
-  "runs": 94,
+  "runs": 98,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T10:31:55Z",
+      "finished": "2026-12-23T10:33:07Z",
+      "seconds": 71.39,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T10:28:07Z",
+      "finished": "2026-12-23T10:28:28Z",
+      "seconds": 21.19,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "not run: vision_review",
+        "APPROVED - 11/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 11,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T10:19:00Z",
+      "finished": "2026-12-23T10:24:25Z",
+      "seconds": 324.94,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "not run: vision_review",
+        "APPROVED - 11/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 11,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": true,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 10
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:51:41Z",
+      "finished": "2026-12-23T09:52:41Z",
+      "seconds": 59.25,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "google:gemma-4-31b-it"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -818,444 +1212,25 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:25:18Z",
-      "finished": "2026-12-20T15:25:35Z",
-      "seconds": 17.25,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "not run: vision_review",
-        "REJECTED - 9/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 9,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "warnings": [
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:22:54Z",
-      "finished": "2026-12-20T15:23:31Z",
-      "seconds": 36.69,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "warnings": [
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
-        ]
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:18:09Z",
-      "finished": "2026-12-20T15:21:01Z",
-      "seconds": 172.33,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "REJECTED - 10/12 checks passed; fix: layout: [{\"scene\": 1, \"type\": \"compare\", \"kind\": \"outside_safe_zone\", \"text\": \"JSON handles ==semi-structured== data with more flexibility.\", \"rect\": [64, 1370, 830, 1570]}]"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": false,
-          "passed": 10,
-          "total": 12,
-          "failed": [
-            "layout"
-          ],
-          "warnings": [
-            "scene_sync"
-          ],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": false,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": false,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        },
-        "remembered": [
-          "Video QA rejected outside_safe_zone on a compare scene (text: 'JSON handles ==semi-structured== data with more fl', 60 chars); keep that scene type's on-screen text shorter."
-        ]
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 4
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:37:08Z",
-      "finished": "2026-12-19T21:37:54Z",
-      "seconds": 45.72,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-22T15:23:35Z",
-    "finished": "2026-12-22T15:24:47Z",
-    "seconds": 72.43,
-    "run_id": "51085249317",
+    "started": "2026-12-23T10:31:55Z",
+    "finished": "2026-12-23T10:33:07Z",
+    "seconds": 71.39,
+    "run_id": "51300736272",
     "error": null,
     "log": [
-      "not run: vision_review",
-      "REJECTED - 10/12 checks passed; fix: ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
+      "APPROVED - 12/12 checks passed"
     ],
     "decisions": {
       "qa": {
-        "approved": false,
-        "passed": 10,
+        "approved": true,
+        "passed": 12,
         "total": 12,
-        "failed": [
-          "ocr_readability"
-        ],
+        "failed": [],
         "warnings": [],
         "checks": [
           {
@@ -1302,7 +1277,7 @@
           },
           {
             "check": "ocr_readability",
-            "ok": false,
+            "ok": true,
             "skipped": false,
             "advisory": false
           },
@@ -1327,20 +1302,19 @@
           {
             "check": "vision_review",
             "ok": true,
-            "skipped": true,
+            "skipped": false,
             "advisory": false
           }
         ]
-      },
-      "remembered": [
-        "Video QA rejected a reel on ocr_readability: [{\"scene\": 1, \"type\": \"compare\", \"match\": 0.22}]"
-      ]
+      }
     },
-    "models": [],
-    "model_failures": 1
+    "models": [
+      "google:gemma-4-31b-it"
+    ],
+    "model_failures": 0
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-22T16:10:04Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

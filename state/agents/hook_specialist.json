@@ -1,8 +1,188 @@
 {
   "agent": "hook_specialist",
-  "runs": 71,
+  "runs": 75,
   "failures": 4,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T10:27:16Z",
+      "finished": "2026-12-23T10:27:20Z",
+      "seconds": 3.98,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "picked [challenge] Can you name the best format for lightweight data transfer? | cover versus: Storage vs Transfer: Which ==wins==? (score 7.0, similarity 0.13)"
+      ],
+      "decisions": {
+        "recalled": [
+          "a4e88549c2a8",
+          "60661d5e50c7",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "bc4131a6cddc"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "challenge",
+          "cover_arm": "versus",
+          "trials": 5
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Storage vs Transfer: Which ==wins==?",
+          "sticker": "Test your knowledge",
+          "a": "Parquet",
+          "b": "JSON"
+        },
+        "hook": {
+          "spoken": "Can you name the best format for lightweight data transfer?",
+          "pattern": "challenge",
+          "score": 7.0,
+          "adjusted": 3.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T10:23:03Z",
+      "finished": "2026-12-23T10:23:43Z",
+      "seconds": 39.29,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Your consumer crashes with MissingFieldException at 2 AM because you added a required field without updating the schema registry. | cover warning: MissingField ==crashes== pipeline at 2 AM (score 9.0, similarity 0.08)"
+      ],
+      "decisions": {
+        "recalled": [
+          "18f88d845341",
+          "cd85214a5a61",
+          "5e3d7f34e6ac",
+          "fe6ee513e315",
+          "28360510540a"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "warning",
+          "theta": 0.1497
+        },
+        "cover": {
+          "style": "warning",
+          "title": "MissingField ==crashes== pipeline at 2 AM",
+          "sticker": "Costs downtime",
+          "stamp": "Warning"
+        },
+        "hook": {
+          "spoken": "Your consumer crashes with MissingFieldException at 2 AM because you added a required field without updating the schema registry.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T10:14:44Z",
+      "finished": "2026-12-23T10:14:51Z",
+      "seconds": 7.31,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes. | cover warning: Avro row reads ==crash== your analytics job (score 8.0, similarity 0.08)"
+      ],
+      "decisions": {
+        "recalled": [
+          "cd85214a5a61",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "bc4131a6cddc",
+          "798798cb66d6"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "warning",
+          "theta": 0.1534
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Avro row reads ==crash== your analytics job",
+          "sticker": "Late night OOM",
+          "big": "OOM"
+        },
+        "hook": {
+          "spoken": "Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:46:04Z",
+      "finished": "2026-12-23T09:47:00Z",
+      "seconds": 56.44,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "picked [story] We missed yesterday’s SLA because the Spark job scanned the whole lake; adding partitionBy fixed it in minutes. | cover warning: Missing SLA due to ==single== Parquet scan (score 7.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "285b9b484c19",
+          "f1bd40b72bde",
+          "fe6ee513e315",
+          "3aaea52560fe",
+          "2bd5f7c8df6c"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "story",
+          "cover_arm": "warning",
+          "trials": 8
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Missing SLA due to ==single== Parquet scan",
+          "sticker": "Avoid costly scans"
+        },
+        "hook": {
+          "spoken": "We missed yesterday’s SLA because the Spark job scanned the whole lake; adding partitionBy fixed it in minutes.",
+          "pattern": "story",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -337,234 +517,56 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Data Contracts & Testing Frameworks",
-      "status": "ok",
-      "started": "2026-12-19T07:04:10Z",
-      "finished": "2026-12-19T07:04:44Z",
-      "seconds": 34.24,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "picked [challenge] Can you spot the difference? Custom checks vs JSON Schema contracts – which wins? | cover versus: Custom checks vs JSON Schema (score 6.0, similarity 0.05)"
-      ],
-      "decisions": {
-        "recalled": [
-          "cd85214a5a61",
-          "18f88d845341",
-          "317c87f92b63",
-          "09dc806afad0",
-          "5ddf29a02896"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "challenge",
-          "cover_arm": "versus",
-          "trials": 2
-        },
-        "cover": {
-          "style": "versus",
-          "title": "Custom checks vs JSON Schema",
-          "sticker": "Pick the winner",
-          "a": "Custom checks",
-          "b": "JSON Schema"
-        },
-        "hook": {
-          "spoken": "Can you spot the difference? Custom checks vs JSON Schema contracts – which wins?",
-          "pattern": "challenge",
-          "score": 6.0,
-          "adjusted": 2.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Exactly‑Once Across Multi‑Step Pipelines",
-      "status": "ok",
-      "started": "2026-12-19T06:59:18Z",
-      "finished": "2026-12-19T06:59:31Z",
-      "seconds": 12.46,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "picked [contrarian] Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift. | cover question: Is at‑least‑once really safe for pipelines? (score 7.0, similarity 0.09)"
-      ],
-      "decisions": {
-        "recalled": [
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "18f88d845341",
-          "5ddf29a02896"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "contrarian",
-          "cover_arm": "question",
-          "theta": 0.1468
-        },
-        "cover": {
-          "style": "question",
-          "title": "Is at‑least‑once really safe for pipelines?",
-          "sticker": "Think again"
-        },
-        "hook": {
-          "spoken": "Most engineers trust at‑least‑once delivery; in reality it’s the #1 cause of silent data drift.",
-          "pattern": "contrarian",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Job Stalls Due to Skewed Join – Root Cause & Fix",
-      "status": "ok",
-      "started": "2026-12-19T06:58:09Z",
-      "finished": "2026-12-19T06:58:18Z",
-      "seconds": 8.19,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "picked [number] After salting the country key, our job dropped from 2 hours to 15 minutes. | cover number: From 2 h to ==15 min== (score 9.0, similarity 0.08)"
-      ],
-      "decisions": {
-        "recalled": [
-          "5ddf29a02896",
-          "a371b7db58bd",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "number",
-          "cover_arm": "number",
-          "theta": 0.1252
-        },
-        "cover": {
-          "style": "number",
-          "title": "From 2 h to ==15 min==",
-          "big": "15 min"
-        },
-        "hook": {
-          "spoken": "After salting the country key, our job dropped from 2 hours to 15 minutes.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Dynamic Task Mapping for Per‑Customer Pipelines",
-      "status": "ok",
-      "started": "2026-12-18T14:41:38Z",
-      "finished": "2026-12-18T14:42:12Z",
-      "seconds": 33.92,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "picked [story] When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits. | cover versus: Manual DAGs vs ==Dynamic== mapping (score 9.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "recalled": [
-          "6a754e89d847",
-          "5e3d7f34e6ac",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "499c88255512"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "story",
-          "cover_arm": "versus",
-          "theta": 0.1309
-        },
-        "cover": {
-          "style": "versus",
-          "title": "Manual DAGs vs ==Dynamic== mapping",
-          "sticker": "Saved a day",
-          "a": "Manual",
-          "b": "Dynamic"
-        },
-        "hook": {
-          "spoken": "When we switched to dynamic mapping, a new client’s data started flowing instantly, saving a day of manual DAG edits.",
-          "pattern": "story",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-22T15:12:14Z",
-    "finished": "2026-12-22T15:12:24Z",
-    "seconds": 9.76,
-    "run_id": "51085249317",
+    "started": "2026-12-23T10:27:16Z",
+    "finished": "2026-12-23T10:27:20Z",
+    "seconds": 3.98,
+    "run_id": "51300736272",
     "error": null,
     "log": [
-      "picked [question] Which format lets you read only three columns from a terabyte table in half the time? | cover question: Parquet vs Avro – which scans faster? (score 8.0, similarity 0.10)"
+      "picked [challenge] Can you name the best format for lightweight data transfer? | cover versus: Storage vs Transfer: Which ==wins==? (score 7.0, similarity 0.13)"
     ],
     "decisions": {
       "recalled": [
-        "cd85214a5a61",
+        "a4e88549c2a8",
+        "60661d5e50c7",
         "5ddf29a02896",
         "a371b7db58bd",
-        "bc4131a6cddc",
-        "798798cb66d6"
+        "bc4131a6cddc"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "question",
-        "cover_arm": "question",
-        "theta": 0.1336
+        "mode": "explore",
+        "arm": "challenge",
+        "cover_arm": "versus",
+        "trials": 5
       },
       "cover": {
-        "style": "question",
-        "title": "Parquet vs Avro – which scans faster?",
-        "sticker": "Pick the winner"
+        "style": "versus",
+        "title": "Storage vs Transfer: Which ==wins==?",
+        "sticker": "Test your knowledge",
+        "a": "Parquet",
+        "b": "JSON"
       },
       "hook": {
-        "spoken": "Which format lets you read only three columns from a terabyte table in half the time?",
-        "pattern": "question",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 3
+        "spoken": "Can you name the best format for lightweight data transfer?",
+        "pattern": "challenge",
+        "score": 7.0,
+        "adjusted": 3.0,
+        "candidates": 6
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
     "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-22T16:10:04Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

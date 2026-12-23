@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--07",
+  "title": "Broken Avro schema causing downstream failures",
+  "domain": "data-engineering",
+  "run_id": "51300736272",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--07",
+  "sha256": "6d50badbf3fa6ccf22d13e53a40330d118a0620712fc60725416acbeb3a7fc06",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Your consumer crashes with MissingFieldException at 2 AM because you added a required field without updating the schema registry.",
+    "pattern": "costly_mistake",
+    "score": 9.0,
+    "why": "Specific failure time and concrete cause grabs engineers immediately.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "warning",
+      "theta": 0.1497
+    },
+    "cover_style": "warning",
+    "cover_title": "MissingField crashes pipeline at 2 AM"
+  },
+  "caption_preview": "📘 Comment BROKENAVRO and I'll DM you the free 30-page Broken Avro schema causing downstream failures Guide PDF.\n\nMissingField crashes pipeline at 2 AM\n\nA single",
+  "created": "2026-12-23T10:28:28Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "Numbered badge (#01, #02)",
+    "sources": 0,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 1
+  },
+  "lead_magnet": {
+    "keyword": "BROKENAVRO",
+    "title": "Broken Avro schema causing downstream failures Guide",
+    "pdf": "reel-brokenavro.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--07",
+    "specific": true
+  }
+}

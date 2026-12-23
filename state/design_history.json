@@ -372,5 +372,53 @@
     "lesson_id": "data-engineering--m01-t03-core-data-formats--03",
     "at": "2026-12-21T15:30:18Z",
     "template": "orbit"
+  },
+  {
+    "layout": "sticker",
+    "background": "mesh",
+    "font_pair": "archivo",
+    "transition": "zoom",
+    "caption_style": "block",
+    "hue_family": "h9",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--05",
+    "at": "2026-12-23T10:24:25Z",
+    "template": "stripes"
+  },
+  {
+    "layout": "serif",
+    "background": "dots",
+    "font_pair": "editorial",
+    "transition": "fade",
+    "caption_style": "block",
+    "hue_family": "h9",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--06",
+    "at": "2026-12-23T09:52:41Z",
+    "template": "stripes"
+  },
+  {
+    "layout": "terminal",
+    "background": "mesh",
+    "font_pair": "poster",
+    "transition": "zoom",
+    "caption_style": "block",
+    "hue_family": "h8",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--07",
+    "at": "2026-12-23T10:28:28Z",
+    "template": "stripes"
+  },
+  {
+    "layout": "centered",
+    "background": "solid",
+    "font_pair": "editorial",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h8",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--08",
+    "at": "2026-12-23T10:33:07Z",
+    "template": "stripes"
   }
 ]

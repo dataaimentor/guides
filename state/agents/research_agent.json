@@ -1,8 +1,119 @@
 {
   "agent": "research_agent",
-  "runs": 73,
+  "runs": 77,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T09:43:36Z",
+      "finished": "2026-12-23T09:43:39Z",
+      "seconds": 3.58,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 9,
+          "approved": 6
+        },
+        "facts": [
+          "Hybrid drives pair a fast SSD cache with a larger HDD, using the SSD to store frequently accessed data for quicker reads.",
+          "Digital information is encoded as sequences of discrete symbols, typically binary bits that can be either 0 or 1.",
+          "Computer file formats are organized by application area, often appearing in multiple categories, and their extensions are usually lowercase.",
+          "QR codes consist of black and white squares arranged in a grid, read by cameras and decoded using Reed–Solomon error correction."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T09:43:34Z",
+      "finished": "2026-12-23T09:43:36Z",
+      "seconds": 1.11,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Schema matching can be broken into preparation, candidate selection, and column alignment stages.",
+          "Structural schema extraction yields more interpretable results than statistical approaches.",
+          "A data warehouse consolidates data from multiple sources for analysis and reporting.",
+          "LTO-10 tape cartridges store up to 40 TB of data as of 2026."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:43:33Z",
+      "finished": "2026-12-23T09:43:34Z",
+      "seconds": 1.32,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Spark jobs have many configurable parameters that significantly affect runtime performance and must be tuned for each specific job.",
+          "Zero‑execution tuning automatically selects Spark settings before the first run, offering large savings for infrequent or ad‑hoc queries.",
+          "Hive provides an SQL‑like interface on Hadoop, enabling queries over data stored in file systems such as Parquet."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T09:43:29Z",
+      "finished": "2026-12-23T09:43:33Z",
+      "seconds": 3.94,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "Parquet stores its schema in the file footer, enabling column‑wise reads without scanning entire file.",
+          "Avro embeds the full schema with each data file, allowing self‑describing records.",
+          "The default compression for Parquet files is Snappy, offering fast, lightweight reduction.",
+          "Avro commonly uses Deflate compression as its default, balancing size and speed."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -226,139 +337,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T09:42:41Z",
-      "finished": "2026-12-22T09:42:45Z",
-      "seconds": 3.51,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered comparison capability to JSON diffing, letting users flexibly compare log entries without order constraints.",
-          "The framework also includes a diff-result renderer that visualizes JSON differences for easier analysis of log changes.",
-          "JXES defines a JSON schema for event logs, enabling import/export in ProM with multiple parsers.",
-          "Performance tests show Jackson and GSON parsers handle JSON logs faster than Simple JSON and Jsoninter."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-21T21:16:56Z",
-      "finished": "2026-12-21T21:16:57Z",
-      "seconds": 1.19,
-      "run_id": "50900989792",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Parquet stores its schema in the file footer, enabling column‑wise metadata access.",
-          "Avro embeds the full schema in each file’s header, allowing self‑describing records.",
-          "Snappy is the default compression algorithm for Parquet files.",
-          "Deflate is the default compression used by Avro when no codec is specified."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T21:16:52Z",
-      "finished": "2026-12-21T21:16:56Z",
-      "seconds": 3.92,
-      "run_id": "50900989792",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered comparison capability to JSON-diff, letting users flexibly customize comparison scenarios.",
-          "JXES defines a JSON format for event logs; ProM supports import/export via Simple JSON, Jackson, GSON, and Jsoninter parsers with varying performance."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-21T14:45:21Z",
-      "finished": "2026-12-21T14:45:25Z",
-      "seconds": 3.42,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Parquet stores its schema in the file footer, while Avro embeds the schema in each file's header.",
-          "Parquet defaults to Snappy compression; Avro typically uses Deflate as its default codec.",
-          "Parquet is a columnar format optimized for analytical scans, whereas Avro is row-oriented and suited for streaming events.",
-          "File extensions for both formats are conventionally lowercase, such as .parquet and .avro."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-22T21:15:28Z",
-    "finished": "2026-12-22T21:15:29Z",
-    "seconds": 1.14,
-    "run_id": "51171606668",
+    "started": "2026-12-23T09:43:36Z",
+    "finished": "2026-12-23T09:43:39Z",
+    "seconds": 3.58,
+    "run_id": "51300736272",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
+        "found": 9,
         "approved": 6
       },
       "facts": [
-        "Parquet stores its schema in the file footer, while Avro embeds the schema within each file's header.",
-        "Parquet defaults to Snappy compression; Avro commonly uses Deflate as its default compression algorithm.",
-        "Parquet is a columnar storage format optimized for analytical queries, whereas Avro is a row-oriented format suited for event streaming.",
-        "The typical file extension for Parquet is \".parquet\" and for Avro is \".avro\"."
+        "Hybrid drives pair a fast SSD cache with a larger HDD, using the SSD to store frequently accessed data for quicker reads.",
+        "Digital information is encoded as sequences of discrete symbols, typically binary bits that can be either 0 or 1.",
+        "Computer file formats are organized by application area, often appearing in multiple categories, and their extensions are usually lowercase.",
+        "QR codes consist of black and white squares arranged in a grid, read by cameras and decoded using Reed–Solomon error correction."
       ]
     },
     "models": [
@@ -369,5 +370,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-22T22:04:36Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

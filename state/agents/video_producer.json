@@ -1,8 +1,127 @@
 {
   "agent": "video_producer",
-  "runs": 95,
+  "runs": 99,
   "failures": 1,
   "recent": [
+    {
+      "subject": "Decision matrix for storage vs transfer",
+      "status": "ok",
+      "started": "2026-12-23T10:30:30Z",
+      "finished": "2026-12-23T10:31:55Z",
+      "seconds": 84.58,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "rendered 58.56s, 1405 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 58.56,
+          "frames": 1405,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Broken Avro schema causing downstream failures",
+      "status": "ok",
+      "started": "2026-12-23T10:26:32Z",
+      "finished": "2026-12-23T10:28:06Z",
+      "seconds": 94.54,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "rendered 53.08s, 1274 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 53.08,
+          "frames": 1274,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.96,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Parquet vs Avro: compression and schema",
+      "status": "ok",
+      "started": "2026-12-23T10:17:43Z",
+      "finished": "2026-12-23T10:18:59Z",
+      "seconds": 76.72,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "rendered 50.58s, 1214 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 50.58,
+          "frames": 1214,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Optimizing Spark job with Parquet partitioning",
+      "status": "ok",
+      "started": "2026-12-23T09:49:17Z",
+      "finished": "2026-12-23T09:51:41Z",
+      "seconds": 144.53,
+      "run_id": "51300736272",
+      "error": null,
+      "log": [
+        "rendered 63.72s, 1529 frames, voice am_michael, text scale 0.84-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 63.72,
+          "frames": 1529,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            0.84,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Parquet vs Avro: compression and schema",
       "status": "ok",
@@ -249,144 +368,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:23:32Z",
-      "finished": "2026-12-20T15:25:18Z",
-      "seconds": 105.87,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.52,
-          "frames": 1477,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:21:05Z",
-      "finished": "2026-12-20T15:22:54Z",
-      "seconds": 108.91,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.52,
-          "frames": 1477,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:16:22Z",
-      "finished": "2026-12-20T15:18:09Z",
-      "seconds": 106.42,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "rendered 61.52s, 1477 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 61.52,
-          "frames": 1477,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:35:16Z",
-      "finished": "2026-12-19T21:37:08Z",
-      "seconds": 111.82,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "rendered 55.81s, 1339 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 55.81,
-          "frames": 1339,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Parquet vs Avro: compression and schema",
+    "subject": "Decision matrix for storage vs transfer",
     "status": "ok",
-    "started": "2026-12-22T15:21:33Z",
-    "finished": "2026-12-22T15:23:35Z",
-    "seconds": 122.02,
-    "run_id": "51085249317",
+    "started": "2026-12-23T10:30:30Z",
+    "finished": "2026-12-23T10:31:55Z",
+    "seconds": 84.58,
+    "run_id": "51300736272",
     "error": null,
     "log": [
-      "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 58.56s, 1405 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 53.84,
-        "frames": 1292,
+        "duration_sec": 58.56,
+        "frames": 1405,
         "voice": "am_michael",
         "text_scale": [
+          1,
           1,
           1,
           1,
@@ -403,5 +404,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-22T16:10:04Z"
+  "updated": "2026-12-23T10:34:08Z"
 }

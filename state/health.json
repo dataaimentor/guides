@@ -1,21 +1,25 @@
 {
-  "checked": "2026-12-23T09:43:54Z",
-  "level": "red",
+  "checked": "2026-12-23T10:34:08Z",
+  "level": "amber",
   "problems": [
-    "only 0 approved reels ready (0.0 days)",
-    "last run failed for: scriptwriter, art_director, publisher",
+    "last run failed for: publisher",
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 0,
-  "runway_days": 0.0,
-  "backlog": 42,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 38,
   "course_progress": {
     "posted": 30,
     "planned_lessons": 74
   },
-  "next_up": [],
+  "next_up": [
+    "Optimizing Spark job with Parquet partitioning",
+    "Parquet vs Avro: compression and schema",
+    "Broken Avro schema causing downstream failures",
+    "Decision matrix for storage vs transfer"
+  ],
   "parked": [
     "Kafka Consumer in Python (Avro)",
     "Great Expectations Suite for JSON Logs"
@@ -23,7 +27,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-22T22:04:36Z"
+      "at": "2026-12-23T09:43:29Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -31,7 +35,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-22T21:15:24Z"
+      "at": "2026-12-23T09:43:29Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -39,31 +43,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-22T21:15:29Z"
+      "at": "2026-12-23T09:43:39Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-22T21:15:29Z"
+      "at": "2026-12-23T09:43:39Z"
     },
     "scriptwriter": {
-      "status": "failed",
-      "at": "2026-12-22T21:39:20Z"
+      "status": "ok",
+      "at": "2026-12-23T10:27:16Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-22T15:12:24Z"
+      "at": "2026-12-23T10:27:20Z"
     },
     "art_director": {
-      "status": "failed",
-      "at": "2026-12-22T15:24:47Z"
+      "status": "ok",
+      "at": "2026-12-23T10:30:30Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-22T15:23:35Z"
+      "at": "2026-12-23T10:31:55Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-22T15:24:47Z"
+      "at": "2026-12-23T10:33:07Z"
     },
     "engagement_analyst": {
       "status": "ok",
