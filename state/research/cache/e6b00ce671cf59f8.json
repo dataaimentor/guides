@@ -1,0 +1,42 @@
+{
+  "query": "Decision matrix for storage vs transfer",
+  "fetched": "2026-12-23T09:43:37Z",
+  "results": [
+    {
+      "title": "QR code",
+      "url": "https://en.wikipedia.org/wiki/QR_code",
+      "publisher": "Wikipedia",
+      "date": "2026-12-12",
+      "licence": "CC BY-SA 4.0",
+      "text": "A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for labelling automobile parts. It features white (\"0\") and black (\"1\") squares within a square grid featuring fiducial markers on the corners, readable by imaging devices like cameras, and processed using Reed–Solomon error correction until the image can be appropriately interpreted. The required data is then extracted from patterns that are present in both the horizontal and the vertical components of the QR image.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Hybrid drive",
+      "url": "https://en.wikipedia.org/wiki/Hybrid_drive",
+      "publisher": "Wikipedia",
+      "date": "2026-11-04",
+      "licence": "CC BY-SA 4.0",
+      "text": "A hybrid drive is a logical or physical computer storage device that combines a faster storage medium such as solid-state drive (SSD) with a higher-capacity hard disk drive (HDD). The intent is adding some of the speed of SSDs to the cost-effective storage capacity of traditional HDDs. The purpose of the SSD in a hybrid drive is to act as a cache for the data stored on the HDD, improving the overall performance by keeping copies of the most frequently used data on the faster SSD.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Chance-Constrained Generic Energy Storage Operations under Decision-Dependent Uncertainty",
+      "url": "http://arxiv.org/abs/2201.06407v4",
+      "publisher": "arXiv",
+      "date": "2022-01-17",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Compared with large-scale physical batteries, aggregated and coordinated generic energy storage (GES) resources provide low-cost, but uncertain, flexibility for power grid operations. While GES can be characterized by different types of uncertainty, the literature mostly focuses on decision-independent uncertainties (DIUs), such as exogenous stochastic disturbances caused by weather conditions. Instead, this manuscript focuses on newly-introduced decision-dependent uncertainties (DDUs) and considers an optimal GES dispatch that accounts for uncertain available state-of-charge (SoC) bounds that are affected by incentive signals and discomfort levels. To incorporate DDUs, we present a novel ch",
+      "source": "arxiv"
+    },
+    {
+      "title": "On the transfer matrix of the supersymmetric eight-vertex model. I. Periodic boundary conditions",
+      "url": "http://arxiv.org/abs/1711.04397v2",
+      "publisher": "arXiv",
+      "date": "2017-11-13",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The square-lattice eight-vertex model with vertex weights $a,b,c,d$ obeying the relation $(a^2+ab)(b^2+ab) = (c^2+ab)(d^2+ab)$ and periodic boundary conditions is considered. It is shown that the transfer matrix of the model for $L=2n+1$ vertical lines and periodic boundary conditions along the horizontal direction possesses the doubly degenerate eigenvalue $Θ_n = (a+b)^{2n+1}$. This proves a conjecture by Stroganov from 2001. The proof uses the supersymmetry of a related XYZ spin-chain Hamiltonian. The eigenstates of the transfer matrix corresponding to $Θ_n$ are shown to be the ground states of the spin-chain Hamiltonian. Moreover, for positive vertex weights $Θ_n$ is the largest eigenvalu",
+      "source": "arxiv"
+    }
+  ]
+}
