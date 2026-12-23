@@ -1,8 +1,25 @@
 {
   "agent": "publisher",
-  "runs": 49,
-  "failures": 17,
+  "runs": 50,
+  "failures": 18,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "failed",
+      "started": "2026-12-23T09:42:27Z",
+      "finished": "2026-12-23T09:42:27Z",
+      "seconds": 0.04,
+      "run_id": "51300549728",
+      "error": "RuntimeError: Buffer empty: no approved reel to publish",
+      "log": [
+        "nothing approved in the buffer - skipping this slot"
+      ],
+      "decisions": {
+        "published": null
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,56 +305,21 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-18T05:51:13Z",
-      "finished": "2026-12-18T05:51:19Z",
-      "seconds": 6.09,
-      "run_id": "50235324085",
-      "error": null,
-      "log": [
-        "released reel-2026-12-18-schema-evolution-partition-pruning-perfo - Zapier posts it to Instagram; saved archive/reel-2026-12-18-schema-evolution-partition-pruning-perfo.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
-          "title": "Schema Evolution & Partition Pruning Performance",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 19"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-18-schema-evolution-partition-pruning-perfo",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
-    "status": "ok",
-    "started": "2026-12-22T14:40:53Z",
-    "finished": "2026-12-22T14:41:00Z",
-    "seconds": 7.1,
-    "run_id": "51085049690",
-    "error": null,
+    "status": "failed",
+    "started": "2026-12-23T09:42:27Z",
+    "finished": "2026-12-23T09:42:27Z",
+    "seconds": 0.04,
+    "run_id": "51300549728",
+    "error": "RuntimeError: Buffer empty: no approved reel to publish",
     "log": [
-      "released reel-2026-12-22-migrating-legacy-csv-pipelines-to-json - Zapier posts it to Instagram; saved archive/reel-2026-12-22-migrating-legacy-csv-pipelines-to-json.mp4"
+      "nothing approved in the buffer - skipping this slot"
     ],
     "decisions": {
-      "release": {
-        "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
-        "title": "Migrating legacy CSV pipelines to JSON",
-        "series": "Comprehensive Data Engineering Mastery"
-      },
-      "release_asset": {
-        "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
-        "verified": true,
-        "attempt": 1
-      }
+      "published": null
     },
     "models": [],
     "model_failures": 0
@@ -345,5 +327,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-22T14:41:00Z"
+  "updated": "2026-12-23T09:42:27Z"
 }
