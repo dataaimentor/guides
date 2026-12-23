@@ -1,8 +1,25 @@
 {
   "agent": "publisher",
-  "runs": 50,
-  "failures": 18,
+  "runs": 51,
+  "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "failed",
+      "started": "2026-12-23T09:43:07Z",
+      "finished": "2026-12-23T09:43:07Z",
+      "seconds": 0.0,
+      "run_id": "51300549728",
+      "error": "RuntimeError: Buffer empty: no approved reel to publish",
+      "log": [
+        "nothing approved in the buffer - skipping this slot"
+      ],
+      "decisions": {
+        "published": null
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "failed",
@@ -279,40 +296,14 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-18T09:37:46Z",
-      "finished": "2026-12-18T09:37:52Z",
-      "seconds": 5.59,
-      "run_id": "50267952935",
-      "error": null,
-      "log": [
-        "released reel-2026-12-18-etl-vs-elt-paradigm-shift - Zapier posts it to Instagram; saved archive/reel-2026-12-18-etl-vs-elt-paradigm-shift.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-18-etl-vs-elt-paradigm-shift",
-          "title": "ETL vs ELT Paradigm Shift",
-          "series": "Comprehensive Data Engineering Mastery · Lesson 20"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-18-etl-vs-elt-paradigm-shift",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "failed",
-    "started": "2026-12-23T09:42:27Z",
-    "finished": "2026-12-23T09:42:27Z",
-    "seconds": 0.04,
+    "started": "2026-12-23T09:43:07Z",
+    "finished": "2026-12-23T09:43:07Z",
+    "seconds": 0.0,
     "run_id": "51300549728",
     "error": "RuntimeError: Buffer empty: no approved reel to publish",
     "log": [
@@ -327,5 +318,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-23T09:42:27Z"
+  "updated": "2026-12-23T09:43:07Z"
 }
