@@ -1,21 +1,19 @@
 {
-  "checked": "2026-12-23T13:27:05Z",
+  "checked": "2026-12-23T14:42:40Z",
   "level": "amber",
   "problems": [
-    "last run failed for: publisher",
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 2.0,
+  "ready": 3,
+  "runway_days": 1.5,
   "backlog": 38,
   "course_progress": {
-    "posted": 30,
+    "posted": 31,
     "planned_lessons": 74
   },
   "next_up": [
-    "Optimizing Spark job with Parquet partitioning",
     "Parquet vs Avro: compression and schema",
     "Broken Avro schema causing downstream failures",
     "Decision matrix for storage vs transfer"
@@ -78,8 +76,8 @@
       "at": "2026-12-23T10:34:16Z"
     },
     "publisher": {
-      "status": "failed",
-      "at": "2026-12-23T09:43:07Z"
+      "status": "ok",
+      "at": "2026-12-23T14:42:40Z"
     }
   }
 }
