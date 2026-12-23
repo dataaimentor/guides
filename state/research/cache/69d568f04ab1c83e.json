@@ -1,0 +1,42 @@
+{
+  "query": "code_hint",
+  "fetched": "2026-12-23T21:15:17Z",
+  "results": [
+    {
+      "title": "Code smell",
+      "url": "https://en.wikipedia.org/wiki/Code_smell",
+      "publisher": "Wikipedia",
+      "date": "2026-12-16",
+      "licence": "CC BY-SA 4.0",
+      "text": "In computer programming, a code smell is any characteristic of source code that hints at a deeper problem. Determining if there is a code smell is subjective and varies by language, developer, and development methodology.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Client Hints",
+      "url": "https://en.wikipedia.org/wiki/Client_Hints",
+      "publisher": "Wikipedia",
+      "date": "2026-11-06",
+      "licence": "CC BY-SA 4.0",
+      "text": "Client Hints is an extension to the HTTP protocol that allows servers to ask the client for information about its configuration. This helps the server tailor its responses to the client; for example, a server can choose to send a smaller image if a client advertises that they have a very small screen. The client can choose to respond to this request by advertising the requested information about itself by sending the data using a specific part of the HTTP protocol called HTTP header fields or by exposing the same information to the JavaScript code being executed on a web page.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Show HN: QR code renderer in a TrueType font",
+      "url": "https://qr.jim.sh/",
+      "publisher": "qr.jim.sh",
+      "date": "2026-06-28",
+      "licence": "unknown",
+      "text": "Show HN: QR code renderer in a TrueType font",
+      "source": "hackernews"
+    },
+    {
+      "title": "Show HN: PgDog – Scale Postgres without changing the app",
+      "url": "https://github.com/pgdogdev/pgdog",
+      "publisher": "github.com",
+      "date": "2026-02-23",
+      "licence": "unknown",
+      "text": "Show HN: PgDog – Scale Postgres without changing the app",
+      "source": "hackernews"
+    }
+  ]
+}
