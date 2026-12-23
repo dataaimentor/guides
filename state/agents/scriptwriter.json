@@ -1,8 +1,41 @@
 {
   "agent": "scriptwriter",
-  "runs": 277,
+  "runs": 278,
   "failures": 180,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-23T21:17:25Z",
+      "finished": "2026-12-23T21:17:38Z",
+      "seconds": 13.26,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "[Myth vs fact / compare rows that build one at a time] 6 scenes, 84 words: compare > points > replace > terminal > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9e66c592bcbf",
+          "532155520850",
+          "b174e2e78a91",
+          "4444b7a1ccfb",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Myth vs fact",
+          "device": "compare rows that build one at a time"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -311,65 +344,43 @@
       },
       "models": [],
       "model_failures": 12
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "failed",
-      "started": "2026-12-22T09:44:24Z",
-      "finished": "2026-12-22T10:16:02Z",
-      "seconds": 1897.14,
-      "run_id": "51024963699",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting ',' del",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "ccb94f490939",
-          "2b39eafe7d65",
-          "83e68fdc2576",
-          "58e985838fb5"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 17
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-23T10:26:56Z",
-    "finished": "2026-12-23T10:27:16Z",
-    "seconds": 19.7,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:17:25Z",
+    "finished": "2026-12-23T21:17:38Z",
+    "seconds": 13.26,
+    "run_id": "51439643107",
     "error": null,
     "log": [
-      "[replace / badge] 7 scenes, 110 words: flow > replace > replace > compare > code > terminal > recap"
+      "[Myth vs fact / compare rows that build one at a time] 6 scenes, 84 words: compare > points > replace > terminal > replace > recap"
     ],
     "decisions": {
       "recalled": [
-        "bba65c6ef80f",
-        "bd22babee9bb",
-        "75e5155d91fb",
-        "2d75263ba857",
-        "4927dfe9f47a"
+        "9e66c592bcbf",
+        "532155520850",
+        "b174e2e78a91",
+        "4444b7a1ccfb",
+        "abac9b44cf45"
       ],
       "research_facts": 4,
       "critique": {
         "critique": "off"
       },
       "format": {
-        "format": "replace",
-        "device": "badge"
+        "format": "Myth vs fact",
+        "device": "compare rows that build one at a time"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 1
+    "model_failures": 2
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }

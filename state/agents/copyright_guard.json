@@ -1,8 +1,34 @@
 {
   "agent": "copyright_guard",
-  "runs": 66,
+  "runs": 67,
   "failures": 0,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-23T21:15:25Z",
+      "finished": "2026-12-23T21:15:25Z",
+      "seconds": 0.02,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "github.com (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -272,38 +298,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T09:42:46Z",
-      "finished": "2026-12-22T09:42:46Z",
-      "seconds": 0.02,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 1 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-23T09:43:39Z",
-    "finished": "2026-12-23T09:43:39Z",
-    "seconds": 0.01,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:15:25Z",
+    "finished": "2026-12-23T21:15:25Z",
+    "seconds": 0.02,
+    "run_id": "51439643107",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -315,7 +318,7 @@
         "sources": [
           "Wikipedia (open)",
           "Wikipedia (open)",
-          "Wikipedia (open)",
+          "github.com (open)",
           "Wikipedia (open)"
         ]
       }
@@ -326,5 +329,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }

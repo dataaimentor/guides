@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 69,
+  "runs": 70,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-23T21:15:16Z",
+      "finished": "2026-12-23T21:15:16Z",
+      "seconds": 0.03,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "Data Engineering: 38 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 38,
+        "next_lessons": [
+          "code_hint",
+          ":null",
+          "scenario",
+          ":null",
+          "Immutable storage for raw data"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-18T14:38:42Z",
-      "finished": "2026-12-18T14:38:42Z",
-      "seconds": 0.02,
-      "run_id": "50317395063",
-      "error": null,
-      "log": [
-        "Data Engineering: 51 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 51,
-        "next_lessons": [
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Dynamic Task Mapping for Per‑Customer Pipelines",
-          "Exactly‑Once Across Multi‑Step Pipelines",
-          "Data Contracts & Testing Frameworks",
-          "Great Expectations Suite for JSON Logs"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-23T09:43:29Z",
-    "finished": "2026-12-23T09:43:29Z",
-    "seconds": 0.02,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:15:16Z",
+    "finished": "2026-12-23T21:15:16Z",
+    "seconds": 0.03,
+    "run_id": "51439643107",
     "error": null,
     "log": [
-      "Data Engineering: 42 lessons waiting (target 14)"
+      "Data Engineering: 38 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 42,
+      "backlog": 38,
       "next_lessons": [
-        "Parquet vs Avro: compression and schema",
-        "Optimizing Spark job with Parquet partitioning",
-        "Broken Avro schema causing downstream failures",
-        "Decision matrix for storage vs transfer",
-        "code_hint"
+        "code_hint",
+        ":null",
+        "scenario",
+        ":null",
+        "Immutable storage for raw data"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }

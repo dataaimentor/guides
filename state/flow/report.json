@@ -1,43 +1,26 @@
 {
-  "run_id": "51300736272",
-  "checked": "2026-12-23T10:34:08Z",
+  "run_id": "51439643107",
+  "checked": "2026-12-23T21:22:46Z",
   "stats": {
-    "claimed": 4,
-    "approved": 4,
-    "tokens": 151356,
-    "tokens_per_approved": 37839,
+    "claimed": 1,
+    "approved": 1,
+    "tokens": 30044,
+    "tokens_per_approved": 30044,
     "agents": {
-      "scriptwriter": 4,
-      "hook_specialist": 4,
-      "art_director": 4,
-      "video_producer": 4,
-      "video_qa": 4,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 4,
-      "copyright_guard": 4
+      "research_agent": 1,
+      "copyright_guard": 1,
+      "scriptwriter": 1,
+      "hook_specialist": 1,
+      "art_director": 1,
+      "video_producer": 1,
+      "video_qa": 1
     },
     "failed_runs": 0,
-    "qa_reels": 4,
-    "model_calls": 56,
-    "model_failures": 34
+    "qa_reels": 1,
+    "model_calls": 8,
+    "model_failures": 3
   },
-  "problems": [
-    {
-      "key": "qa_skipped:vision_review",
-      "title": "QA check vision_review was skipped",
-      "detail": "skipped on 2 of 4 reels: the reel was approved without it",
-      "severity": "high"
-    },
-    {
-      "key": "provider:nvidia",
-      "title": "Model provider nvidia fails most calls",
-      "detail": "10 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
-      "severity": "medium",
-      "retired": [
-        "deepseek-ai/deepseek-v4.1-flash",
-        "google/gemma-4-31b-it"
-      ]
-    }
-  ]
+  "problems": []
 }

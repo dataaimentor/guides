@@ -1,8 +1,38 @@
 {
   "agent": "video_producer",
-  "runs": 99,
+  "runs": 100,
   "failures": 1,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-23T21:20:06Z",
+      "finished": "2026-12-23T21:21:10Z",
+      "seconds": 64.29,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "rendered 44.48s, 1068 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 44.48,
+          "frames": 1068,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -337,57 +367,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T09:55:05Z",
-      "finished": "2026-12-21T09:56:47Z",
-      "seconds": 102.03,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.54,
-          "frames": 1213,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            0.8,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-23T10:30:30Z",
-    "finished": "2026-12-23T10:31:55Z",
-    "seconds": 84.58,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:20:06Z",
+    "finished": "2026-12-23T21:21:10Z",
+    "seconds": 64.29,
+    "run_id": "51439643107",
     "error": null,
     "log": [
-      "rendered 58.56s, 1405 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 44.48s, 1068 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 58.56,
-        "frames": 1405,
+        "duration_sec": 44.48,
+        "frames": 1068,
         "voice": "am_michael",
         "text_scale": [
-          1,
           1,
           1,
           1,
@@ -404,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }

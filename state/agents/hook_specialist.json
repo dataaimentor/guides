@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 75,
+  "runs": 76,
   "failures": 4,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-23T21:17:38Z",
+      "finished": "2026-12-23T21:17:46Z",
+      "seconds": 8.03,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "picked [contrarian] Code smells are not facts. They are just hints that you need to check. | cover negative: Smells aren't ==objective== bugs (score 9.0, similarity 0.05)"
+      ],
+      "decisions": {
+        "recalled": [
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847",
+          "c43d7844a23d"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "contrarian",
+          "cover_arm": "negative",
+          "theta": 0.1522
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Smells aren't ==objective== bugs",
+          "sticker": "It depends on context",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Code smells are not facts. They are just hints that you need to check.",
+          "pattern": "contrarian",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -472,92 +517,46 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Why data format choice matters",
-      "status": "ok",
-      "started": "2026-12-19T21:33:21Z",
-      "finished": "2026-12-19T21:33:27Z",
-      "seconds": 6.05,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "picked [myth] Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets. | cover negative: Myth: CSV is ==fastest== (score 8.0, similarity 0.04)"
-      ],
-      "decisions": {
-        "recalled": [
-          "59e38d040dca",
-          "de405dde9254",
-          "afda26b7c8c6",
-          "d49807d2730a",
-          "57c52442cfdd"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "myth",
-          "cover_arm": "negative",
-          "theta": 0.1611
-        },
-        "cover": {
-          "style": "negative",
-          "title": "Myth: CSV is ==fastest==",
-          "sticker": "Debunked",
-          "stamp": "Wrong"
-        },
-        "hook": {
-          "spoken": "Many assume CSV reads fastest, but compression and columnar layout often outperform it for large datasets.",
-          "pattern": "myth",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-23T10:27:16Z",
-    "finished": "2026-12-23T10:27:20Z",
-    "seconds": 3.98,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:17:38Z",
+    "finished": "2026-12-23T21:17:46Z",
+    "seconds": 8.03,
+    "run_id": "51439643107",
     "error": null,
     "log": [
-      "picked [challenge] Can you name the best format for lightweight data transfer? | cover versus: Storage vs Transfer: Which ==wins==? (score 7.0, similarity 0.13)"
+      "picked [contrarian] Code smells are not facts. They are just hints that you need to check. | cover negative: Smells aren't ==objective== bugs (score 9.0, similarity 0.05)"
     ],
     "decisions": {
       "recalled": [
-        "a4e88549c2a8",
-        "60661d5e50c7",
-        "5ddf29a02896",
-        "a371b7db58bd",
-        "bc4131a6cddc"
+        "499c88255512",
+        "88272056d648",
+        "59e38d040dca",
+        "6a754e89d847",
+        "c43d7844a23d"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "challenge",
-        "cover_arm": "versus",
-        "trials": 5
+        "mode": "exploit",
+        "arm": "contrarian",
+        "cover_arm": "negative",
+        "theta": 0.1522
       },
       "cover": {
-        "style": "versus",
-        "title": "Storage vs Transfer: Which ==wins==?",
-        "sticker": "Test your knowledge",
-        "a": "Parquet",
-        "b": "JSON"
+        "style": "negative",
+        "title": "Smells aren't ==objective== bugs",
+        "sticker": "It depends on context",
+        "stamp": "Stop"
       },
       "hook": {
-        "spoken": "Can you name the best format for lightweight data transfer?",
-        "pattern": "challenge",
-        "score": 7.0,
-        "adjusted": 3.0,
-        "candidates": 6
+        "spoken": "Code smells are not facts. They are just hints that you need to check.",
+        "pattern": "contrarian",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
       }
     },
     "models": [
@@ -568,5 +567,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }

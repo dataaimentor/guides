@@ -76,5 +76,11 @@
     "title": "Decision matrix for storage vs transfer Guide",
     "pdf": "reel-decision.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t03-core-data-formats--09": {
+    "keyword": "CODEHINT",
+    "title": "code_hint Guide",
+    "pdf": "reel-codehint.pdf",
+    "pages": 30
   }
 }

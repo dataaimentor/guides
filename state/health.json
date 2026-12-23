@@ -1,14 +1,14 @@
 {
-  "checked": "2026-12-23T19:17:22Z",
+  "checked": "2026-12-23T21:22:46Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
-  "backlog": 38,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 37,
   "course_progress": {
     "posted": 31,
     "planned_lessons": 74
@@ -16,7 +16,8 @@
   "next_up": [
     "Parquet vs Avro: compression and schema",
     "Broken Avro schema causing downstream failures",
-    "Decision matrix for storage vs transfer"
+    "Decision matrix for storage vs transfer",
+    "code_hint"
   ],
   "parked": [
     "Kafka Consumer in Python (Avro)",
@@ -25,7 +26,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-23T10:34:08Z"
+      "at": "2026-12-23T21:15:16Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -33,7 +34,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-23T09:43:29Z"
+      "at": "2026-12-23T21:15:16Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -41,35 +42,35 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-23T09:43:39Z"
+      "at": "2026-12-23T21:15:25Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-23T09:43:39Z"
+      "at": "2026-12-23T21:15:25Z"
     },
     "scriptwriter": {
       "status": "ok",
-      "at": "2026-12-23T10:27:16Z"
+      "at": "2026-12-23T21:17:38Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-23T10:27:20Z"
+      "at": "2026-12-23T21:17:46Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-23T10:30:30Z"
+      "at": "2026-12-23T21:20:06Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-23T10:31:55Z"
+      "at": "2026-12-23T21:21:10Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-23T10:33:07Z"
+      "at": "2026-12-23T21:22:00Z"
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-22T19:53:43Z"
+      "at": "2026-12-23T19:50:23Z"
     },
     "flow_monitor": {
       "status": "ok",

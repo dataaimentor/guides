@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--09",
+  "title": "code_hint",
+  "domain": "data-engineering",
+  "run_id": "51439643107",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--09",
+  "sha256": "4d9e27a722f3ff1803ab896909a402d02dcc9b81f5c996173c401d11c4581226",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Code smells are not facts. They are just hints that you need to check.",
+    "pattern": "contrarian",
+    "score": 9.0,
+    "why": "Challenges the 'objective truth' assumption with precise language.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "contrarian",
+      "cover_arm": "negative",
+      "theta": 0.1522
+    },
+    "cover_style": "negative",
+    "cover_title": "Smells aren't objective bugs"
+  },
+  "caption_preview": "📘 Comment CODEHINT and I'll DM you the free 30-page code_hint Guide PDF.\n\nSmells aren't objective bugs\n\nDo you treat every linter warning as a critical error?\n\n",
+  "created": "2026-12-23T21:22:00Z",
+  "meta": {
+    "format": "Myth vs fact",
+    "device": "compare rows that build one at a time",
+    "sources": 1,
+    "template": "window",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "CODEHINT",
+    "title": "code_hint Guide",
+    "pdf": "reel-codehint.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--09",
+    "specific": true
+  }
+}

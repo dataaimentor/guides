@@ -1,8 +1,36 @@
 {
   "agent": "research_agent",
-  "runs": 77,
+  "runs": 78,
   "failures": 0,
   "recent": [
+    {
+      "subject": "code_hint",
+      "status": "ok",
+      "started": "2026-12-23T21:15:16Z",
+      "finished": "2026-12-23T21:15:25Z",
+      "seconds": 9.27,
+      "run_id": "51439643107",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "Code smell describes code traits that suggest underlying issues, and its identification varies by language and developer.",
+          "Client Hints let servers request client configuration data via HTTP headers, enabling tailored responses like smaller images for tiny screens.",
+          "PgDog is a tool that scales PostgreSQL workloads without requiring application code modifications.",
+          "The ISO base media file format defines a generic container for time-based multimedia, standardized as MPEG‑4 Part 12."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Decision matrix for storage vs transfer",
       "status": "ok",
@@ -309,57 +337,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T09:42:45Z",
-      "finished": "2026-12-22T09:42:46Z",
-      "seconds": 0.94,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Parquet keeps the schema in the file footer",
-          "Avro embeds its schema inside each file",
-          "Snappy is the default compression codec for Parquet",
-          "Avro typically defaults to Deflate compression"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Decision matrix for storage vs transfer",
+    "subject": "code_hint",
     "status": "ok",
-    "started": "2026-12-23T09:43:36Z",
-    "finished": "2026-12-23T09:43:39Z",
-    "seconds": 3.58,
-    "run_id": "51300736272",
+    "started": "2026-12-23T21:15:16Z",
+    "finished": "2026-12-23T21:15:25Z",
+    "seconds": 9.27,
+    "run_id": "51439643107",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 9,
+        "found": 8,
         "approved": 6
       },
       "facts": [
-        "Hybrid drives pair a fast SSD cache with a larger HDD, using the SSD to store frequently accessed data for quicker reads.",
-        "Digital information is encoded as sequences of discrete symbols, typically binary bits that can be either 0 or 1.",
-        "Computer file formats are organized by application area, often appearing in multiple categories, and their extensions are usually lowercase.",
-        "QR codes consist of black and white squares arranged in a grid, read by cameras and decoded using Reed–Solomon error correction."
+        "Code smell describes code traits that suggest underlying issues, and its identification varies by language and developer.",
+        "Client Hints let servers request client configuration data via HTTP headers, enabling tailored responses like smaller images for tiny screens.",
+        "PgDog is a tool that scales PostgreSQL workloads without requiring application code modifications.",
+        "The ISO base media file format defines a generic container for time-based multimedia, standardized as MPEG‑4 Part 12."
       ]
     },
     "models": [
@@ -370,5 +370,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-23T10:34:08Z"
+  "updated": "2026-12-23T21:22:46Z"
 }
