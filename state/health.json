@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-24T07:34:27Z",
+  "checked": "2026-12-24T09:42:23Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 2.0,
+  "ready": 3,
+  "runway_days": 1.5,
   "backlog": 37,
   "course_progress": {
-    "posted": 31,
+    "posted": 32,
     "planned_lessons": 74
   },
   "next_up": [
-    "Parquet vs Avro: compression and schema",
     "Broken Avro schema causing downstream failures",
     "Decision matrix for storage vs transfer",
     "code_hint"
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-23T14:42:40Z"
+      "at": "2026-12-24T09:42:23Z"
     }
   }
 }

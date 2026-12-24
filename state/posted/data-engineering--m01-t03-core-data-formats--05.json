@@ -38,5 +38,9 @@
     "pages": 30,
     "lesson_id": "data-engineering--m01-t03-core-data-formats--05",
     "specific": true
-  }
+  },
+  "tag": "reel-2026-12-24-parquet-vs-avro-compression-and-schema",
+  "posted": "2026-12-24T09:42:23Z",
+  "publish_run": "51557949549",
+  "archive": "archive/reel-2026-12-24-parquet-vs-avro-compression-and-schema.mp4"
 }
