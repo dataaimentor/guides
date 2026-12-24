@@ -38,5 +38,9 @@
     "pages": 30,
     "lesson_id": "data-engineering--m01-t03-core-data-formats--07",
     "specific": true
-  }
+  },
+  "tag": "reel-2026-12-24-broken-avro-schema-causing-downstream-fa",
+  "posted": "2026-12-24T14:41:03Z",
+  "publish_run": "51606703472",
+  "archive": "archive/reel-2026-12-24-broken-avro-schema-causing-downstream-fa.mp4"
 }
