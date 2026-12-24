@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T19:50:23Z",
+  "updated": "2026-12-24T19:47:01Z",
   "metric": "3-second retention",
   "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
   "arms": {
@@ -13,9 +13,9 @@
         },
         "contrarian": {
           "reels": 6,
-          "kept": 187.5,
-          "skipped": 999.5,
-          "retention": 0.1579
+          "kept": 186.6,
+          "skipped": 1023.4,
+          "retention": 0.1542
         },
         "story": {
           "reels": 3,
@@ -30,39 +30,39 @@
           "retention": 0.117
         },
         "myth": {
-          "reels": 1,
-          "kept": 27.3,
-          "skipped": 91.7,
-          "retention": 0.229
+          "reels": 4,
+          "kept": 44.4,
+          "skipped": 317.6,
+          "retention": 0.1226
         },
         "number": {
-          "reels": 9,
-          "kept": 121.6,
-          "skipped": 1061.4,
-          "retention": 0.1028
+          "reels": 11,
+          "kept": 137.0,
+          "skipped": 1281.0,
+          "retention": 0.0966
         },
         "challenge": {
-          "reels": 1,
-          "kept": 6.7,
-          "skipped": 52.3,
-          "retention": 0.113
+          "reels": 2,
+          "kept": 27.6,
+          "skipped": 177.4,
+          "retention": 0.1345
         }
       },
-      "leader": "myth"
+      "leader": "contrarian"
     },
     "cover_style": {
       "arms": {
         "negative": {
-          "reels": 5,
-          "kept": 104.9,
-          "skipped": 680.1,
-          "retention": 0.1336
+          "reels": 7,
+          "kept": 111.3,
+          "skipped": 801.7,
+          "retention": 0.1219
         },
         "question": {
           "reels": 8,
-          "kept": 190.1,
-          "skipped": 1126.9,
-          "retention": 0.1443
+          "kept": 189.2,
+          "skipped": 1150.8,
+          "retention": 0.1412
         },
         "warning": {
           "reels": 5,
@@ -71,16 +71,16 @@
           "retention": 0.169
         },
         "versus": {
-          "reels": 4,
-          "kept": 50.1,
-          "skipped": 371.9,
-          "retention": 0.1188
+          "reels": 6,
+          "kept": 81.7,
+          "skipped": 601.3,
+          "retention": 0.1197
         },
         "number": {
-          "reels": 9,
-          "kept": 121.6,
-          "skipped": 1061.4,
-          "retention": 0.1028
+          "reels": 11,
+          "kept": 137.0,
+          "skipped": 1281.0,
+          "retention": 0.0966
         }
       },
       "leader": "warning"
