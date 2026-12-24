@@ -1,0 +1,60 @@
+{
+  "query": "scenario",
+  "fetched": "2026-12-24T21:15:03Z",
+  "results": [
+    {
+      "title": "Scenario",
+      "url": "https://en.wikipedia.org/wiki/Scenario",
+      "publisher": "Wikipedia",
+      "date": "2026-12-06",
+      "licence": "CC BY-SA 4.0",
+      "text": "Scenario or scenarios may refer to:",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Dream Scenario",
+      "url": "https://en.wikipedia.org/wiki/Dream_Scenario",
+      "publisher": "Wikipedia",
+      "date": "2026-12-15",
+      "licence": "CC BY-SA 4.0",
+      "text": "Dream Scenario is a 2023 American surreal satirical comedy drama film written, directed, and edited by Kristoffer Borgli. It stars Nicolas Cage as a mild-mannered university professor whose life is thrown into turmoil when people begin telling him that he keeps appearing in their dreams. Julianne Nicholson, Michael Cera, Tim Meadows, Dylan Gelula, and Dylan Baker also star. The film was produced by Ari Aster, Lars Knudsen, Cage, Jacob Jaffke, and Tyler Campellone.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "AutoMine Solution for AV2 2026 Scenario Mining Challenge",
+      "url": "http://arxiv.org/abs/2606.11874v1",
+      "publisher": "arXiv",
+      "date": "2026-06-10",
+      "licence": "arXiv abstract (metadata)",
+      "text": "With the development of autonomous driving systems, mining high-value, safety-critical, and planning-relevant scenarios from large-scale driving logs has become essential for data-driven evaluation. In this paper, we propose AutoMine, a robust self-refining scenario mining method based on LLMs and VLMs. AutoMine uses semantics-preserving prompt augmentation to reduce LLM prompt sensitivity, combines robust trajectory atomic functions with VLM-based functions to handle perception noise and open-world visual cues, and refines generated code through execution feedback from real logs. In the Argoverse 2 Scenario Mining Competition at CVPR 2026, AutoMine achieves a HOTA-Temporal score of 36.38 an",
+      "source": "arxiv"
+    },
+    {
+      "title": "MSSM Higgs Boson Searches at the LHC: Benchmark Scenarios for Run 2 and Beyond",
+      "url": "http://arxiv.org/abs/1808.07542v2",
+      "publisher": "arXiv",
+      "date": "2018-08-22",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We propose six new benchmark scenarios for Higgs boson searches in the Minimal Supersymmetric Standard Model. Our calculations follow the recommendations of the LHC Higgs Cross Section Working Group, and benefit from recent developments in the predictions for the Higgs-boson masses and mixing. All of the proposed scenarios are compatible with the most recent results from Run 2 of the LHC. In particular, they feature a scalar with mass and couplings compatible with those of the observed Higgs boson, and a significant portion of their parameter space is allowed by the limits from the searches for SUSY particles and additional Higgs bosons. We define a scenario where all SUSY particles are rela",
+      "source": "arxiv"
+    },
+    {
+      "title": "Worst-case glacial lake flood scenarios in a transboundary Himalayan basin 2022",
+      "url": "https://nhess.copernicus.org/articles/22/3765/2022/nhess-22-3765-2022.html",
+      "publisher": "nhess.copernicus.org",
+      "date": "2026-08-26",
+      "licence": "unknown",
+      "text": "Worst-case glacial lake flood scenarios in a transboundary Himalayan basin 2022",
+      "source": "hackernews"
+    },
+    {
+      "title": "Big Tech Has Suddenly Flipped on the AI Jobs Wipeout Scenario",
+      "url": "https://www.wsj.com/tech/ai/ai-workers-tech-ceos-job-losses-afc71e15",
+      "publisher": "wsj.com",
+      "date": "2026-07-06",
+      "licence": "unknown",
+      "text": "Big Tech Has Suddenly Flipped on the AI Jobs Wipeout Scenario",
+      "source": "hackernews"
+    }
+  ]
+}

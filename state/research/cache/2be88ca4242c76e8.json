@@ -1,0 +1,60 @@
+{
+  "query": "null",
+  "fetched": "2026-12-24T21:14:55Z",
+  "results": [
+    {
+      "title": "Null",
+      "url": "https://en.wikipedia.org/wiki/Null",
+      "publisher": "Wikipedia",
+      "date": "2026-09-23",
+      "licence": "CC BY-SA 4.0",
+      "text": "Null may refer to:",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Null²",
+      "url": "https://en.wikipedia.org/wiki/Null%C2%B2",
+      "publisher": "Wikipedia",
+      "date": "2026-08-29",
+      "licence": "CC BY-SA 4.0",
+      "text": "null² was a Signature Pavilion at the Expo 2025 Osaka, Kansai, Japan, held on Yumeshima Island in Osaka. It was produced by media artist Yoichi Ochiai as part of the official thematic projects of the Japan Association for the 2025 World Exposition.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Null-null components of the generalized Einstein tensor for Lovelock models",
+      "url": "http://arxiv.org/abs/1503.01884v3",
+      "publisher": "arXiv",
+      "date": "2015-03-06",
+      "licence": "arXiv abstract (metadata)",
+      "text": "For spherical symmetry, we provide expressions for the radial null-null components of the generalized Einstein tensor $E_{ab}$ for Lovelock models for diagonal $E_{ab}$ in terms of the metric and of the radial null-null components of the Ricci tensor. We show they can be usefully employed for example in obtaining the Birkhoff-like theorem for Lovelock models, as well as in providing a relation between the null energy and null convergence conditions for the same models.",
+      "source": "arxiv"
+    },
+    {
+      "title": "Non existence of closed and bounded null geodesics in Kerr spacetimes",
+      "url": "http://arxiv.org/abs/2308.09631v3",
+      "publisher": "arXiv",
+      "date": "2023-08-18",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The Kerr-star spacetime is the extension over the horizons and in the negative radial region of the slowly rotating Kerr black hole. It is known that below the inner horizon, there exist both timelike and null (lightlike) closed curves. Nevertheless, we prove that null geodesics can be neither closed nor even contained in a compact subset of the Kerr-star spacetime.",
+      "source": "arxiv"
+    },
+    {
+      "title": "Nullsoft, 1997-2004 (2004)",
+      "url": "https://slate.com/technology/2004/11/the-death-of-the-last-maverick-tech-company.html",
+      "publisher": "slate.com",
+      "date": "2026-05-08",
+      "licence": "unknown",
+      "text": "Nullsoft, 1997-2004 (2004)",
+      "source": "hackernews"
+    },
+    {
+      "title": "An algebraic quantization of gravity from the null cone",
+      "url": "https://arxiv.org/abs/2611.34924",
+      "publisher": "arxiv.org",
+      "date": "2026-11-26",
+      "licence": "unknown",
+      "text": "An algebraic quantization of gravity from the null cone",
+      "source": "hackernews"
+    }
+  ]
+}
