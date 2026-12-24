@@ -1,8 +1,96 @@
 {
   "agent": "supervisor",
-  "runs": 226,
+  "runs": 229,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-24T21:50:37Z",
+      "finished": "2026-12-24T21:50:37Z",
+      "seconds": 0.0,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "2 reels approved into the buffer, 0 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          ":null",
+          "scenario"
+        ],
+        "rejected_or_failed": [],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 10,
+          "audience_insight": 20,
+          "fact": 246,
+          "taught": 33,
+          "style_rule": 0,
+          "hook_result": 43
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-24T21:14:54Z",
+      "finished": "2026-12-24T21:14:54Z",
+      "seconds": 0.0,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "claimed 2 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          ":null",
+          "scenario"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-24T21:14:54Z",
+      "finished": "2026-12-24T21:14:54Z",
+      "seconds": 0.0,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "buffer 2 ready, target 4 - making 2"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 2
+        },
+        "buffer": {
+          "ready": 2,
+          "target": 4,
+          "to_make": 2
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -269,111 +357,34 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-22T16:10:04Z",
-      "finished": "2026-12-22T16:10:04Z",
-      "seconds": 0.01,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "0 reels approved into the buffer, 4 sent back to the backlog",
-        "shared memory: 1 new records, 0 expired"
-      ],
-      "decisions": {
-        "approved": [],
-        "rejected_or_failed": [
-          "data-engineering--m01-t02-data-lifecycle--14",
-          "Parquet vs Avro: compression and schema",
-          "data-engineering--m01-t03-core-data-formats--06",
-          "data-engineering--m01-t03-core-data-formats--07"
-        ],
-        "memory": {
-          "new": 1,
-          "expired": 0,
-          "qa_lesson": 10,
-          "audience_insight": 18,
-          "fact": 213,
-          "taught": 30,
-          "style_rule": 0,
-          "hook_result": 32
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 2 stopped",
-      "status": "ok",
-      "started": "2026-12-22T15:24:47Z",
-      "finished": "2026-12-22T15:24:47Z",
-      "seconds": 0.0,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "stopping revisions: BudgetExceeded: lesson data-engineering--m01-t03-core-data-formats--05 used 60821 of its 60000 model tokens; stopping it for this run"
-      ],
-      "decisions": {},
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "revision 2",
-      "status": "ok",
-      "started": "2026-12-22T15:24:47Z",
-      "finished": "2026-12-22T15:24:47Z",
-      "seconds": 0.0,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "QA rejected (ocr_readability); no text change; redesign"
-      ],
-      "decisions": {
-        "revision": {
-          "attempt": 2,
-          "failed": [
-            "ocr_readability"
-          ],
-          "plan": {
-            "rewrite": false,
-            "patch": [],
-            "redesign": true,
-            "revoice": false
-          },
-          "tokens_left": 0
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-23T21:22:46Z",
-    "finished": "2026-12-23T21:22:46Z",
-    "seconds": 0.01,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:50:37Z",
+    "finished": "2026-12-24T21:50:37Z",
+    "seconds": 0.0,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 0 sent back to the backlog"
+      "2 reels approved into the buffer, 0 sent back to the backlog"
     ],
     "decisions": {
       "approved": [
-        "code_hint"
+        ":null",
+        "scenario"
       ],
       "rejected_or_failed": [],
       "memory": {
         "new": 0,
         "expired": 0,
         "qa_lesson": 10,
-        "audience_insight": 19,
-        "fact": 238,
-        "taught": 31,
+        "audience_insight": 20,
+        "fact": 246,
+        "taught": 33,
         "style_rule": 0,
-        "hook_result": 35
+        "hook_result": 43
       }
     },
     "models": [],
@@ -382,5 +393,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-23T21:22:57Z"
+  "updated": "2026-12-24T21:50:46Z"
 }

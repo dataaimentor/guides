@@ -432,5 +432,29 @@
     "lesson_id": "data-engineering--m01-t03-core-data-formats--09",
     "at": "2026-12-23T21:22:00Z",
     "template": "window"
+  },
+  {
+    "layout": "poster",
+    "background": "rings",
+    "font_pair": "syne",
+    "transition": "cut",
+    "caption_style": "reveal",
+    "hue_family": "h10",
+    "mood": "light",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--10",
+    "at": "2026-12-24T21:24:40Z",
+    "template": "blueprint"
+  },
+  {
+    "layout": "editorial",
+    "background": "rings",
+    "font_pair": "wide",
+    "transition": "slide",
+    "caption_style": "lower",
+    "hue_family": "h2",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--11",
+    "at": "2026-12-24T21:50:01Z",
+    "template": "blueprint"
   }
 ]

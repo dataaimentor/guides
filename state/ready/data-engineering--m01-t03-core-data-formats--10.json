@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--10",
+  "title": ":null",
+  "domain": "data-engineering",
+  "run_id": "51668061813",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--10",
+  "sha256": "ffb8fb71afbda81ac4beea03d76cb4ce5e6c2f9fe64a58af8001cd7045525d20",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive.",
+    "pattern": "story",
+    "score": 7.0,
+    "why": "Brief incident that shows Avro’s resilience",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "story",
+      "cover_arm": "warning",
+      "trials": 8
+    },
+    "cover_style": "warning",
+    "cover_title": "Schema change broke pipeline – Avro saved us"
+  },
+  "caption_preview": "📘 Comment NULL and I'll DM you the free 30-page :null Guide PDF.\n\nSchema change broke pipeline – Avro saved us\n\nMost data pipelines fail because the storage for",
+  "created": "2026-12-24T21:24:40Z",
+  "meta": {
+    "format": "Decision guide",
+    "device": "compare",
+    "sources": 0,
+    "template": "blueprint",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "NULL",
+    "title": ":null Guide",
+    "pdf": "reel-null.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--10",
+    "specific": true
+  }
+}

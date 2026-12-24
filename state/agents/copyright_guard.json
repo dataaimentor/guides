@@ -1,8 +1,60 @@
 {
   "agent": "copyright_guard",
-  "runs": 67,
+  "runs": 69,
   "failures": 0,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:15:07Z",
+      "finished": "2026-12-24T21:15:07Z",
+      "seconds": 0.02,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:15:01Z",
+      "finished": "2026-12-24T21:15:01Z",
+      "seconds": 0.02,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)",
+            "arxiv.org (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -250,63 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T14:42:08Z",
-      "finished": "2026-12-22T14:42:08Z",
-      "seconds": 0.02,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-22T09:42:50Z",
-      "finished": "2026-12-22T09:42:50Z",
-      "seconds": 0.02,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:15:25Z",
-    "finished": "2026-12-23T21:15:25Z",
+    "started": "2026-12-24T21:15:07Z",
+    "finished": "2026-12-24T21:15:07Z",
     "seconds": 0.02,
-    "run_id": "51439643107",
+    "run_id": "51668061813",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -318,8 +322,8 @@
         "sources": [
           "Wikipedia (open)",
           "Wikipedia (open)",
-          "github.com (open)",
-          "Wikipedia (open)"
+          "arXiv (open)",
+          "arXiv (open)"
         ]
       }
     },
@@ -329,5 +333,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

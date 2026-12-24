@@ -1,8 +1,64 @@
 {
   "agent": "research_agent",
-  "runs": 78,
+  "runs": 80,
   "failures": 0,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:15:01Z",
+      "finished": "2026-12-24T21:15:07Z",
+      "seconds": 6.2,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "A scenario refers to a possible situation or sequence of events.",
+          "Dream Scenario (2023) is a surreal comedy where Nicolas Cage’s professor character appears in others’ dreams.",
+          "AutoMine mines high‑value, safety‑critical driving scenarios using LLMs and VLMs, scoring 36.38 HOTA‑Temporal at CVPR 2026.",
+          "Six new MSSM Higgs‑boson benchmark scenarios align with LHC Run 2 data and include a scalar matching the observed Higgs."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:14:54Z",
+      "finished": "2026-12-24T21:15:01Z",
+      "seconds": 6.46,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "null² was a Signature Pavilion at Expo 2025 Osaka, created by media artist Yoichi Ochiai.",
+          "The radial null‑null components of the Einstein tensor in Lovelock gravity can be expressed using the metric and Ricci tensor.",
+          "In Kerr-star spacetime, null geodesics cannot form closed loops or stay within a compact region.",
+          "A recent paper proposes an algebraic quantization of gravity based on the null cone."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -281,85 +337,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T14:42:04Z",
-      "finished": "2026-12-22T14:42:08Z",
-      "seconds": 4.07,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered comparison to JSON diff, enabling flexible validation of JSON logs",
-          "JYCM includes a renderer that visualizes differences between JSON objects, helpful for debugging expectations",
-          "JXES defines a JSON format for event logs, supporting import and export in ProM",
-          "Parser performance differs among Simple JSON, Jackson, GSON, and Jsoninter when processing event logs"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-22T09:42:46Z",
-      "finished": "2026-12-22T09:42:50Z",
-      "seconds": 4.25,
-      "run_id": "51024963699",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Spark performance depends on many configurable parameters that influence runtime.",
-          "Effective tuning often requires several job runs to gather runtime metrics.",
-          "Zero‑execution tuning sets parameters before the first run, saving time for ad‑hoc queries.",
-          "Hive offers an SQL‑like layer to query data stored in Hadoop-compatible file systems."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:15:16Z",
-    "finished": "2026-12-23T21:15:25Z",
-    "seconds": 9.27,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:15:01Z",
+    "finished": "2026-12-24T21:15:07Z",
+    "seconds": 6.2,
+    "run_id": "51668061813",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 8,
+        "found": 10,
         "approved": 6
       },
       "facts": [
-        "Code smell describes code traits that suggest underlying issues, and its identification varies by language and developer.",
-        "Client Hints let servers request client configuration data via HTTP headers, enabling tailored responses like smaller images for tiny screens.",
-        "PgDog is a tool that scales PostgreSQL workloads without requiring application code modifications.",
-        "The ISO base media file format defines a generic container for time-based multimedia, standardized as MPEG‑4 Part 12."
+        "A scenario refers to a possible situation or sequence of events.",
+        "Dream Scenario (2023) is a surreal comedy where Nicolas Cage’s professor character appears in others’ dreams.",
+        "AutoMine mines high‑value, safety‑critical driving scenarios using LLMs and VLMs, scoring 36.38 HOTA‑Temporal at CVPR 2026.",
+        "Six new MSSM Higgs‑boson benchmark scenarios align with LHC Run 2 data and include a scalar matching the observed Higgs."
       ]
     },
     "models": [
@@ -370,5 +370,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

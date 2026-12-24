@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--11",
+  "title": "scenario",
+  "domain": "data-engineering",
+  "run_id": "51668061813",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--11",
+  "sha256": "cad465ee5d360ad8bfa3729d788703b662e1f89c1496352031a8f437a264fa3a",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Directly asks a knowledge gap that the reel will fill.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "question",
+      "cover_arm": "question",
+      "theta": 0.1336
+    },
+    "cover_style": "question",
+    "cover_title": "Which format auto‑validates schema?"
+  },
+  "caption_preview": "📘 Comment SCENARIO and I'll DM you the free 30-page scenario Guide PDF.\n\nWhich format auto‑validates schema?\n\nWhen a CSV schema changes, ETL pipelines can crash",
+  "created": "2026-12-24T21:50:01Z",
+  "meta": {
+    "format": "scenario",
+    "device": "replace",
+    "sources": 1,
+    "template": "blueprint",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "SCENARIO",
+    "title": "scenario Guide",
+    "pdf": "reel-scenario.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--11",
+    "specific": true
+  }
+}

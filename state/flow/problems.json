@@ -7,8 +7,9 @@
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): glm-N.N-flash: scenes[N].lines:; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
     "severity": "high",
     "last_seen": "2026-12-22T22:04:36Z",
-    "clean_runs": 2,
-    "status": "open"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-24T21:50:37Z"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
@@ -18,9 +19,9 @@
     "detail": "0 of 2 lessons approved",
     "severity": "high",
     "last_seen": "2026-12-22T22:04:36Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-19T21:52:28Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-24T21:50:37Z"
   },
   "provider:groq": {
     "first_seen": "2026-12-11T22:02:42Z",
@@ -33,23 +34,24 @@
       "minimaxai/minimax-m2.7"
     ],
     "last_seen": "2026-12-22T22:04:36Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-21T22:33:01Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-24T21:50:37Z"
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 26,
+    "count": 27,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "10 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
+    "detail": "8 of 8 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
-      "google/gemma-4-31b-it"
+      "google/gemma-4-31b-it",
+      "nvidia/nemotron-3-ultra-550b-a55b"
     ],
-    "last_seen": "2026-12-23T10:34:08Z",
-    "clean_runs": 1,
+    "last_seen": "2026-12-24T21:50:37Z",
+    "clean_runs": 0,
     "status": "open"
   },
   "provider:google": {
@@ -121,7 +123,7 @@
     "detail": "skipped on 2 of 4 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-23T10:34:08Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-21T16:01:11Z"
   },

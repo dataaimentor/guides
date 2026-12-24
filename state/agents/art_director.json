@@ -1,8 +1,180 @@
 {
   "agent": "art_director",
-  "runs": 102,
+  "runs": 104,
   "failures": 6,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:43:42Z",
+      "finished": "2026-12-24T21:45:29Z",
+      "seconds": 107.21,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "Data formats as interchangeable blocks | editorial / wide / slide / rings / vivid h2 | adjusted: base_hue moved to 68 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a sleek data center corridor with ambient teal lighting and rows of glass‑encased servers",
+        "scene_plan": [
+          {
+            "art": "soft teal background with a subtle blob shape, space for headline and badge",
+            "mascot": "big"
+          },
+          {
+            "art": "calm server room, glass cabinets, ambient light, focus on a floating data cylinder",
+            "mascot": "corner"
+          },
+          {
+            "art": "illustration of an old CSV file icon fading out, red X appearing, then a Parquet icon sliding in with green check",
+            "mascot": "none"
+          },
+          {
+            "art": "illustration of an old JSON blob dissolving, red X, then an Avro schema icon emerging with green check",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "flow diagram with arrows connecting data ingestion, transformation, storage nodes, accent color highlights each step",
+            "mascot": "none"
+          },
+          {
+            "art": "minimal background, accent band at top, bold call‑to‑action text, logo in corner",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Data formats as interchangeable blocks",
+        "brief": "Use editorial layout with vivid palette centered on a soft teal base hue near 1. Cover shows a bold numbered badge #01 over a large serif headline, *italic accent* word highlighted, with a subtle blob behind; the badge slides in as voice says \"Core Data Formats\". Scenario scene places a calm server room illustration; the eye first sees a floating data cylinder, then a label fades in when mentioned. Each replace scene swaps an old file icon for a new format icon, red X over old, green check over new, motion timed to voice. Code scene presents clean code window, terminal shows typed command, flow diagram animates arrows linking steps. Recap ends with a centered call to follow, background dimming to emphasize logo.",
+        "design": {
+          "layout": "editorial",
+          "background": "rings",
+          "font_pair": "wide",
+          "transition": "slide",
+          "caption_style": "lower",
+          "hue_family": "h2",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#566010",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 68 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--11/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:17:41Z",
+      "finished": "2026-12-24T21:19:53Z",
+      "seconds": 132.38,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "Choosing the right data format | poster / syne / cut / rings / light h10 | adjusted: base_hue moved to 308 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern data‑engineer workspace with dimmed walls, neon‑blue server racks and a large glass window overlooking a city skyline at dusk",
+        "scene_plan": [
+          {
+            "art": "a high‑contrast vertical banner with a large #01 badge, bold uppercase title, soft teal blobs behind, space for headline",
+            "mascot": "big"
+          },
+          {
+            "art": "split-screen of CSV icon on left and Parquet icon on right, each on floating card with soft shadow, accent band across top",
+            "mascot": "corner"
+          },
+          {
+            "art": "a crumpled CSV sheet being torn apart, replaced by a sleek Parquet block, light rays highlighting the new block",
+            "mascot": "none"
+          },
+          {
+            "art": "a tangled JSON tree being swapped for a compact Avro cube, subtle glow on the Avro shape",
+            "mascot": "none"
+          },
+          {
+            "art": "side‑by‑side view of Avro and ORC icons on floating cards, numbered badge #03 appears top‑right",
+            "mascot": "corner"
+          },
+          {
+            "art": "large question mark over a data lake, two tiled options labeled A and B below, badge #04 flips when answer spoken",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          }
+        ],
+        "concept": "Choosing the right data format",
+        "brief": "Poster layout with light mood, base hue 241, accent hue offset 180. Use oversized uppercase type in syne, punchy motion. Cover shows bold headline over a floating numbered badge; badge pulses when voice says \"compare\". Each compare scene places a split card front‑center, left side old format, right side new format, badge #02 or #03 appears top‑right and slides in sync with narration. Replace scenes feature a crumpled old‑format icon transforming into a sleek new‑format icon, motion follows voice cue. Quiz scene shows two tiled options A and B under a large question mark; badge flips to indicate answer. Recap ends with a forward arrow and call‑to‑follow, logo in top‑right.",
+        "design": {
+          "layout": "poster",
+          "background": "rings",
+          "font_pair": "syne",
+          "transition": "cut",
+          "caption_style": "reveal",
+          "hue_family": "h10",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#f9ebf7",
+            "ink": "#250e22",
+            "accent": "#097117"
+          },
+          "variety_changes": [
+            "base_hue moved to 308 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -775,242 +947,75 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Client needs schema validation for JSON payloads",
-      "status": "ok",
-      "started": "2026-12-21T10:23:04Z",
-      "finished": "2026-12-21T10:51:58Z",
-      "seconds": 1734.32,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "Validate JSON with schema guards | cards / bebas / cut / rings / vivid h6 | adjusted: transition: push -> cut; base_hue moved to 182 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a modern data‑engineering lab with glass walls, green LED strips, and a central whiteboard covered in JSON snippets.",
-        "scene_plan": [
-          {
-            "art": "the lab’s glass wall background, green LED strips forming a subtle halo, space above for a floating card with headline; lower left empty for the big mascot.",
-            "mascot": "big"
-          },
-          {
-            "art": "a close‑up of the whiteboard showing a broken JSON payload with missing fields, soft light from ceiling; space left for a scenario card.",
-            "mascot": "corner"
-          },
-          {
-            "art": "the whiteboard now displays the same JSON with a red X over the invalid part and a green check beside the corrected schema.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a second replace card appears, this time swapping a manual validation step with an automatic schema validator icon, red X and green check overlay.",
-            "mascot": "corner"
-          },
-          {
-            "art": "a schematic flow diagram on the wall, arrows from incoming payload to validator to clean data, highlighted with orange accent lines.",
-            "mascot": "corner"
-          },
-          {
-            "art": "the lab view again, cards stacked with badge #03 and a short call‑to‑action, green LED strip glows brighter.",
-            "mascot": "big"
-          }
-        ],
-        "concept": "Validate JSON with schema guards",
-        "brief": "Use a vivid teal‑green palette centered on hue 115 with a complementary orange accent at 295°. The background is a soft ring mesh that fades to depth. Each card floats with a subtle drop shadow; the first thing the eye sees is the numbered badge #01 in the top‑right corner, then a large headline in Bebas. When the voice says “scenario”, the scenario card slides in from the left while the badge flips to #02. Replace scenes drop a red X over the old element and a green check on the new one. Code and terminal panels appear with a calm zoom. The flow diagram draws a line from input to output. The recap holds the badge #03 and a call‑to‑action, ending with a gentle push transition.",
-        "design": {
-          "layout": "cards",
-          "background": "rings",
-          "font_pair": "bebas",
-          "transition": "cut",
-          "caption_style": "karaoke",
-          "hue_family": "h6",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#116669",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "transition: push -> cut",
-            "base_hue moved to 182 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--04/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b"
-      ],
-      "model_failures": 6
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T10:04:50Z",
-      "finished": "2026-12-21T10:06:24Z",
-      "seconds": 94.63,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "JSON Logs Made Simple | sticker / archivo / cut / solid / vivid h6 | adjusted: font_pair: archivo -> classic",
-        "kept the existing illustrations; only the design changed",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a sleek data centre hallway with teal‑lit server racks, subtle gradient walls, and ambient glow, providing a tech‑forward backdrop for each scene",
-        "scene_plan": [
-          {
-            "art": "a sleek data centre hallway with teal‑lit server racks, a subtle gradient wall, and soft ambient glow, leaving upper half empty for bold title",
-            "mascot": "big"
-          },
-          {
-            "art": "a modern office desk with a large monitor displaying a raw JSON file, scattered sticky notes, and a faint neon outline, upper half clear for bullet points",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a split-screen view of a legacy logging pipeline on the left and a sleek new JSON schema on the right, with a red X over the old side",
-            "mascot": "corner"
-          },
-          {
-            "art": "another side-by-side comparison showing old manual parsing scripts versus an automated parser, highlighted arrows pointing to the streamlined flow on the right",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a relaxed engineer’s workstation at dusk, soft backlight from a monitor, a coffee mug steaming, and a subtle data flow diagram faintly projected behind",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "JSON Logs Made Simple",
-        "brief": "Use a vivid, neo‑brutalist sticker style with heavy black sans type, thick outlined tiles and ==yellow highlighter== accents. Background is solid teal near hue 205, accent offset 180°. The cover shows the title in large centered serif headline with *italic accent* word, over the data centre hallway illustration, and a big mascot in bottom‑left. In points scene the eye lands first on bold bullet tiles that appear as the voice lists them; the text animates with reveal caption style. Code scenes sit on clean background, showing typed commands while the progress bar slides in at the top, growing with each step. Replace scenes swap old and new tiles, red X animates over the old, progress bar continues. Terminal scene displays a terminal window with typed commands; progress bar reaches 100%. Recap shows a calm workstation, mascot corner, and a final call‑to‑action tile, with motion punchy but calm for text fades.",
-        "design": {
-          "layout": "sticker",
-          "background": "solid",
-          "font_pair": "archivo",
-          "transition": "cut",
-          "caption_style": "karaoke",
-          "hue_family": "h6",
-          "mood": "vivid",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#186195",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "font_pair: archivo -> classic"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t02-data-lifecycle--14/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:17:46Z",
-    "finished": "2026-12-23T21:20:06Z",
-    "seconds": 139.95,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:43:42Z",
+    "finished": "2026-12-24T21:45:29Z",
+    "seconds": 107.21,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "Data formats myth vs reality | split / grotesk / wipe / blobs / dark h0 | adjusted: transition: push -> wipe; base_hue moved to 23 (away from recent colours)",
+      "Data formats as interchangeable blocks | editorial / wide / slide / rings / vivid h2 | adjusted: base_hue moved to 68 (away from recent colours)",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A dim data lab at night, with glowing monitors displaying file streams and a faint city skyline beyond a frosted window.",
+      "world": "a sleek data center corridor with ambient teal lighting and rows of glass‑encased servers",
       "scene_plan": [
         {
-          "art": "A sleek desk surface with a matte black laptop, scattered CSV and JSON icons floating, soft neon glow from a monitor, night city silhouette above.",
+          "art": "soft teal background with a subtle blob shape, space for headline and badge",
           "mascot": "big"
         },
         {
-          "art": "A glass table with two stacked data crates, one labeled CSV, the other Parquet, subtle shadows, overhead light highlighting the left crate.",
+          "art": "calm server room, glass cabinets, ambient light, focus on a floating data cylinder",
           "mascot": "corner"
         },
         {
-          "art": "A whiteboard wall with hand-drawn arrows pointing from raw files to structured tables, a single red marker tip rests near the top.",
-          "mascot": "corner"
+          "art": "illustration of an old CSV file icon fading out, red X appearing, then a Parquet icon sliding in with green check",
+          "mascot": "none"
         },
         {
-          "art": "A conveyor belt moving old XML boxes out, new Avro containers sliding in, red X hovering over the outgoing box.",
-          "mascot": "corner"
+          "art": "illustration of an old JSON blob dissolving, red X, then an Avro schema icon emerging with green check",
+          "mascot": "none"
         },
         {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": "A digital dashboard screen swapping a flat file icon with a columnar storage icon, green checkmark appearing on the new icon.",
-          "mascot": "corner"
+          "art": null,
+          "mascot": "none"
         },
         {
-          "art": "A minimalist podium with a glowing scroll titled 'Core Data Formats', soft spotlight, faint data stream background.",
-          "mascot": "corner"
+          "art": "flow diagram with arrows connecting data ingestion, transformation, storage nodes, accent color highlights each step",
+          "mascot": "none"
+        },
+        {
+          "art": "minimal background, accent band at top, bold call‑to‑action text, logo in corner",
+          "mascot": "none"
         }
       ],
-      "concept": "Data formats myth vs reality",
-      "brief": "Use a split layout with a violet header band (hue 316) and a teal accent offset. Background blobs, motion calm. In cover title sits in top band, a numbered badge slides from left while a glow pulses behind presenter at bottom‑left. In compare scene left side shows a CSV tile, then right side slides a Parquet tile as voice names, badge on each tile. Points appear as a bullet that fades then slides up. Replace scenes swap old file icons with new ones using a cross‑fade and a red X or green check that scales up. Terminal scene shows a code window with commands typing line by line. End with recap where title fades in, badge pulses, and corner avatar glows, inviting a follow.",
+      "concept": "Data formats as interchangeable blocks",
+      "brief": "Use editorial layout with vivid palette centered on a soft teal base hue near 1. Cover shows a bold numbered badge #01 over a large serif headline, *italic accent* word highlighted, with a subtle blob behind; the badge slides in as voice says \"Core Data Formats\". Scenario scene places a calm server room illustration; the eye first sees a floating data cylinder, then a label fades in when mentioned. Each replace scene swaps an old file icon for a new format icon, red X over old, green check over new, motion timed to voice. Code scene presents clean code window, terminal shows typed command, flow diagram animates arrows linking steps. Recap ends with a centered call to follow, background dimming to emphasize logo.",
       "design": {
-        "layout": "split",
-        "background": "blobs",
-        "font_pair": "grotesk",
-        "transition": "wipe",
-        "caption_style": "reveal",
-        "hue_family": "h0",
-        "mood": "dark",
+        "layout": "editorial",
+        "background": "rings",
+        "font_pair": "wide",
+        "transition": "slide",
+        "caption_style": "lower",
+        "hue_family": "h2",
+        "mood": "vivid",
         "motion": "calm",
         "palette": {
-          "bg": "#21150d",
-          "ink": "#f9f7f6",
-          "accent": "#4cf0dd"
+          "bg": "#566010",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
         "variety_changes": [
-          "transition: push -> wipe",
-          "base_hue moved to 23 (away from recent colours)"
+          "base_hue moved to 68 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -1021,8 +1026,8 @@
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--09/design/cover_plate.png",
+        "template": "blueprint",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--11/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1035,5 +1040,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

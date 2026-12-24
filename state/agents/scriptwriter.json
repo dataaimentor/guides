@@ -1,8 +1,74 @@
 {
   "agent": "scriptwriter",
-  "runs": 278,
+  "runs": 280,
   "failures": 180,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:16:54Z",
+      "finished": "2026-12-24T21:43:36Z",
+      "seconds": 1602.34,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "[scenario / replace] 7 scenes, 96 words: scenario > replace > replace > code > terminal > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "4927dfe9f47a",
+          "ccc11c1d0070"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "scenario",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b"
+      ],
+      "model_failures": 8
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:16:45Z",
+      "finished": "2026-12-24T21:16:58Z",
+      "seconds": 13.13,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "[Decision guide / compare] 6 scenes, 107 words: compare > replace > replace > compare > quiz > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "4927dfe9f47a",
+          "3fcf52735e4d"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Decision guide",
+          "device": "compare"
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -285,102 +351,43 @@
       },
       "models": [],
       "model_failures": 17
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T14:44:04Z",
-      "finished": "2026-12-22T15:12:14Z",
-      "seconds": 1689.73,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten on‑screen text in scenes 2 and 3 to 6 words or fewer, removing narrative sentences. 2. Replace generic advice lines with concrete code snippets or example commands that illustrate the forma",
-        "[Swap list / replace] 6 scenes, 95 words: compare > replace > replace > terminal > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "ccb94f490939",
-          "03ab46f4361d",
-          "435efef686d7",
-          "2b39eafe7d65"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 9
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "failed",
-      "started": "2026-12-22T10:17:54Z",
-      "finished": "2026-12-22T10:50:06Z",
-      "seconds": 1931.73,
-      "run_id": "51024963699",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[5].cta: 62 chars, max 36 | @cf/openai/gpt-oss-120b: scenes[0].old: 18 chars, max 16 | @cf/openai/gpt-oss-120b: scenes[2].lines: 3-10 items required | openai/gpt-oss-20b: 5-9 scenes required",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "3998efc13d8e",
-          "7e97a2b2260a",
-          "232e57a62134",
-          "896aadccf3aa",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:17:25Z",
-    "finished": "2026-12-23T21:17:38Z",
-    "seconds": 13.26,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:16:54Z",
+    "finished": "2026-12-24T21:43:36Z",
+    "seconds": 1602.34,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "[Myth vs fact / compare rows that build one at a time] 6 scenes, 84 words: compare > points > replace > terminal > replace > recap"
+      "[scenario / replace] 7 scenes, 96 words: scenario > replace > replace > code > terminal > flow > recap"
     ],
     "decisions": {
       "recalled": [
-        "9e66c592bcbf",
-        "532155520850",
-        "b174e2e78a91",
-        "4444b7a1ccfb",
-        "abac9b44cf45"
+        "abac9b44cf45",
+        "c0057ac6a94d",
+        "3fedf8c3fe1d",
+        "4927dfe9f47a",
+        "ccc11c1d0070"
       ],
       "research_facts": 4,
       "critique": {
         "critique": "off"
       },
       "format": {
-        "format": "Myth vs fact",
-        "device": "compare rows that build one at a time"
+        "format": "scenario",
+        "device": "replace"
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "cloudflare:@cf/openai/gpt-oss-120b"
     ],
-    "model_failures": 2
+    "model_failures": 8
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

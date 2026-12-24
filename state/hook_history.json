@@ -220,5 +220,17 @@
     "pattern": "contrarian",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t03-core-data-formats--09"
+  },
+  {
+    "spoken": "A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive.",
+    "pattern": "story",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--10"
+  },
+  {
+    "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
+    "pattern": "question",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--11"
   }
 ]

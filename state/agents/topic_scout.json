@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 70,
+  "runs": 71,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-24T21:14:54Z",
+      "finished": "2026-12-24T21:14:54Z",
+      "seconds": 0.01,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "Data Engineering: 37 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 37,
+        "next_lessons": [
+          ":null",
+          "scenario",
+          ":null",
+          "Immutable storage for raw data",
+          "Listing Parquet files on HDFS vs S3"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-19T06:28:28Z",
-      "finished": "2026-12-19T06:28:28Z",
-      "seconds": 0.05,
-      "run_id": "50454388386",
-      "error": null,
-      "log": [
-        "Data Engineering: 50 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 50,
-        "next_lessons": [
-          "Job Stalls Due to Skewed Join – Root Cause & Fix",
-          "Exactly‑Once Across Multi‑Step Pipelines",
-          "Data Contracts & Testing Frameworks",
-          "Great Expectations Suite for JSON Logs",
-          "Why data format choice matters"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-23T21:15:16Z",
-    "finished": "2026-12-23T21:15:16Z",
-    "seconds": 0.03,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:14:54Z",
+    "finished": "2026-12-24T21:14:54Z",
+    "seconds": 0.01,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "Data Engineering: 38 lessons waiting (target 14)"
+      "Data Engineering: 37 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 38,
+      "backlog": 37,
       "next_lessons": [
-        "code_hint",
         ":null",
         "scenario",
         ":null",
-        "Immutable storage for raw data"
+        "Immutable storage for raw data",
+        "Listing Parquet files on HDFS vs S3"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

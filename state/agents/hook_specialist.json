@@ -1,8 +1,96 @@
 {
   "agent": "hook_specialist",
-  "runs": 76,
+  "runs": 78,
   "failures": 4,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:43:36Z",
+      "finished": "2026-12-24T21:43:42Z",
+      "seconds": 5.68,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "picked [question] Which file format validates schema automatically and saves you a nightly debugging session? | cover question: Which format ==auto‑validates== schema? (score 8.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e15c12c2e67b",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "question",
+          "cover_arm": "question",
+          "theta": 0.1336
+        },
+        "cover": {
+          "style": "question",
+          "title": "Which format ==auto‑validates== schema?",
+          "sticker": "Pick the right one"
+        },
+        "hook": {
+          "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
+          "pattern": "question",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:16:58Z",
+      "finished": "2026-12-24T21:17:41Z",
+      "seconds": 42.82,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "picked [story] A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive. | cover warning: Schema change broke pipeline – Avro ==saved== us (score 7.0, similarity 0.28)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e15c12c2e67b",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "story",
+          "cover_arm": "warning",
+          "trials": 8
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Schema change broke pipeline – Avro ==saved== us",
+          "sticker": "Live data"
+        },
+        "hook": {
+          "spoken": "A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive.",
+          "pattern": "story",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -452,120 +540,54 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-20T15:14:03Z",
-      "finished": "2026-12-20T15:14:13Z",
-      "seconds": 9.16,
-      "run_id": "50638785630",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Reading JSON without lines=True makes your pipeline crash at 2 AM. | cover warning: Wrong JSON flag ==crashes== pipelines (score 8.0, similarity 0.10)"
-      ],
-      "decisions": {
-        "recalled": [
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "462e61c5ba38",
-          "5ddf29a02896"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "warning",
-          "theta": 0.1263
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Wrong JSON flag ==crashes== pipelines",
-          "sticker": "Most miss this"
-        },
-        "hook": {
-          "spoken": "Reading JSON without lines=True makes your pipeline crash at 2 AM.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-19T21:52:04Z",
-      "finished": "2026-12-19T21:52:06Z",
-      "seconds": 1.94,
-      "run_id": "50539334548",
-      "error": "BudgetExceeded: lesson data-engineering--m01-t02-data-lifecycle--14 used 66930 of its 60000 model tokens; stopping it for this run",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "4778c9fa25c7",
-          "5ddf29a02896",
-          "a371b7db58bd",
-          "499c88255512",
-          "88272056d648"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:17:38Z",
-    "finished": "2026-12-23T21:17:46Z",
-    "seconds": 8.03,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:43:36Z",
+    "finished": "2026-12-24T21:43:42Z",
+    "seconds": 5.68,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "picked [contrarian] Code smells are not facts. They are just hints that you need to check. | cover negative: Smells aren't ==objective== bugs (score 9.0, similarity 0.05)"
+      "picked [question] Which file format validates schema automatically and saves you a nightly debugging session? | cover question: Which format ==auto‑validates== schema? (score 8.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
+        "e15c12c2e67b",
         "499c88255512",
         "88272056d648",
         "59e38d040dca",
-        "6a754e89d847",
-        "c43d7844a23d"
+        "6a754e89d847"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "exploit",
-        "arm": "contrarian",
-        "cover_arm": "negative",
-        "theta": 0.1522
+        "arm": "question",
+        "cover_arm": "question",
+        "theta": 0.1336
       },
       "cover": {
-        "style": "negative",
-        "title": "Smells aren't ==objective== bugs",
-        "sticker": "It depends on context",
-        "stamp": "Stop"
+        "style": "question",
+        "title": "Which format ==auto‑validates== schema?",
+        "sticker": "Pick the right one"
       },
       "hook": {
-        "spoken": "Code smells are not facts. They are just hints that you need to check.",
-        "pattern": "contrarian",
-        "score": 9.0,
-        "adjusted": 9.0,
-        "candidates": 5
+        "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
+        "pattern": "question",
+        "score": 8.0,
+        "adjusted": 8.0,
+        "candidates": 4
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

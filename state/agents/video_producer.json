@@ -1,8 +1,69 @@
 {
   "agent": "video_producer",
-  "runs": 100,
+  "runs": 102,
   "failures": 1,
   "recent": [
+    {
+      "subject": "scenario",
+      "status": "ok",
+      "started": "2026-12-24T21:45:29Z",
+      "finished": "2026-12-24T21:47:30Z",
+      "seconds": 121.0,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "rendered 51.84s, 1244 frames, voice am_michael, text scale 0.96-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 51.84,
+          "frames": 1244,
+          "voice": "am_michael",
+          "text_scale": [
+            0.96,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-24T21:19:53Z",
+      "finished": "2026-12-24T21:21:51Z",
+      "seconds": 117.28,
+      "run_id": "51668061813",
+      "error": null,
+      "log": [
+        "rendered 52.52s, 1261 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 52.52,
+          "frames": 1261,
+          "voice": "am_michael",
+          "text_scale": [
+            0.8,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "code_hint",
       "status": "ok",
@@ -305,87 +366,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T10:06:24Z",
-      "finished": "2026-12-21T10:08:03Z",
-      "seconds": 99.24,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.54,
-          "frames": 1213,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            0.8,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T09:59:54Z",
-      "finished": "2026-12-21T10:01:41Z",
-      "seconds": 106.95,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "rendered 50.54s, 1213 frames, voice am_michael, text scale 0.80-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.54,
-          "frames": 1213,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            0.8,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "code_hint",
+    "subject": "scenario",
     "status": "ok",
-    "started": "2026-12-23T21:20:06Z",
-    "finished": "2026-12-23T21:21:10Z",
-    "seconds": 64.29,
-    "run_id": "51439643107",
+    "started": "2026-12-24T21:45:29Z",
+    "finished": "2026-12-24T21:47:30Z",
+    "seconds": 121.0,
+    "run_id": "51668061813",
     "error": null,
     "log": [
-      "rendered 44.48s, 1068 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 51.84s, 1244 frames, voice am_michael, text scale 0.96-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 44.48,
-        "frames": 1068,
+        "duration_sec": 51.84,
+        "frames": 1244,
         "voice": "am_michael",
         "text_scale": [
+          0.96,
           1,
           1,
           1,
@@ -402,5 +402,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-23T21:22:46Z"
+  "updated": "2026-12-24T21:50:37Z"
 }

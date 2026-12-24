@@ -82,5 +82,17 @@
     "title": "code_hint Guide",
     "pdf": "reel-codehint.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t03-core-data-formats--10": {
+    "keyword": "NULL",
+    "title": ":null Guide",
+    "pdf": "reel-null.pdf",
+    "pages": 30
+  },
+  "data-engineering--m01-t03-core-data-formats--11": {
+    "keyword": "SCENARIO",
+    "title": "scenario Guide",
+    "pdf": "reel-scenario.pdf",
+    "pages": 30
   }
 }

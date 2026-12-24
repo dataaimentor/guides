@@ -1,21 +1,23 @@
 {
-  "checked": "2026-12-24T19:11:49Z",
+  "checked": "2026-12-24T21:50:37Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 2,
-  "runway_days": 1.0,
-  "backlog": 37,
+  "ready": 4,
+  "runway_days": 2.0,
+  "backlog": 35,
   "course_progress": {
     "posted": 33,
     "planned_lessons": 74
   },
   "next_up": [
     "Decision matrix for storage vs transfer",
-    "code_hint"
+    "code_hint",
+    ":null",
+    "scenario"
   ],
   "parked": [
     "Kafka Consumer in Python (Avro)",
@@ -24,7 +26,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-23T21:22:46Z"
+      "at": "2026-12-24T21:14:54Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +34,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-23T21:15:16Z"
+      "at": "2026-12-24T21:14:54Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,35 +42,35 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-23T21:15:25Z"
+      "at": "2026-12-24T21:15:07Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-23T21:15:25Z"
+      "at": "2026-12-24T21:15:07Z"
     },
     "scriptwriter": {
       "status": "ok",
-      "at": "2026-12-23T21:17:38Z"
+      "at": "2026-12-24T21:43:36Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-23T21:17:46Z"
+      "at": "2026-12-24T21:43:42Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-23T21:20:06Z"
+      "at": "2026-12-24T21:45:29Z"
     },
     "video_producer": {
       "status": "ok",
-      "at": "2026-12-23T21:21:10Z"
+      "at": "2026-12-24T21:47:30Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-23T21:22:00Z"
+      "at": "2026-12-24T21:50:00Z"
     },
     "engagement_analyst": {
       "status": "ok",
-      "at": "2026-12-23T19:50:23Z"
+      "at": "2026-12-24T19:47:01Z"
     },
     "flow_monitor": {
       "status": "ok",
