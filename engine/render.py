@@ -18,7 +18,7 @@ import numpy as np
 import soundfile as sf
 
 from . import design as D
-from . import tts
+from . import tts, voice_clone
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = Path(__file__).resolve().parent / "template.html"
@@ -36,9 +36,14 @@ def ffmpeg() -> str:
 def build_audio(scenes: list[dict], voice: str, work: Path, use_tts: bool = True, seed: int = 0):
     work.mkdir(parents=True, exist_ok=True)
     parts, timings, cursor = [np.zeros(int(tts.SR * LEAD), np.float32)], [], LEAD
+    # 25 Dec 2026 (owner): his cloned voice first (IndicF5, then Chatterbox);
+    # None means it is off or failed, and Kokoro -> Piper speak as before.
+    cloned = voice_clone.synth_scenes([tts.spoken(sc["narration"]) for sc in scenes], work) if use_tts else None
     for i, sc in enumerate(scenes):
         wav = work / f"scene_{i}.wav"
-        if use_tts:
+        if cloned:
+            shutil.copyfile(cloned[i], wav)
+        elif use_tts:
             tts.synth(sc["narration"], voice, wav)
         else:
             tts.silence(max(2.0, len(sc["narration"].split()) / 2.6), wav)

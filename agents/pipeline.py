@@ -307,6 +307,9 @@ def step_revise(lesson_id: str, use_tts: bool = True, use_asr: bool = True, use_
                 sup.log(f"stopping revisions: {type(exc).__name__}: {str(exc)[:240]}")
             break
         if fix["revoice"]:
+            # QA rejected the voice: if it was the owner's clone, the next render
+            # uses the Kokoro voices instead (25 Dec 2026, clone is the default).
+            os.environ["VOICE_CLONE"] = "off"
             voice = voices[(voices.index(voice) + 1) % len(voices)] if voice in voices else voices[0]
         step_render(lesson_id, use_tts, voice)
         rep = step_qa(lesson_id, use_asr, use_vision)
