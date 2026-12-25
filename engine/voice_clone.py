@@ -39,7 +39,8 @@ def enabled() -> bool:
 
 
 def engines() -> list[str]:
-    raw = os.environ.get("VOICE_ENGINES", "indicf5,chatterbox")
+    # Owner, 25 Dec 2026: "Only indus is good. Then kokoro." Chatterbox only when named.
+    raw = os.environ.get("VOICE_ENGINES", "indicf5")
     return [e.strip() for e in raw.split(",") if e.strip() in ("indicf5", "chatterbox")]
 
 
