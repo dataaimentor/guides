@@ -1,8 +1,88 @@
 {
   "agent": "research_agent",
-  "runs": 80,
+  "runs": 83,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T14:40:18Z",
+      "finished": "2026-12-25T14:40:23Z",
+      "seconds": 5.66,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "In cloud data warehouses, scanning data and the associated storage round trips consume about half of the overall query execution time.",
+          "Parquet dominates as the leading columnar format for analytics, providing native compression and column‑level filtering.",
+          "In column‑oriented storage, data is stored per column, which improves compression and speeds up selective column reads."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T14:40:14Z",
+      "finished": "2026-12-25T14:40:17Z",
+      "seconds": 3.66,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "1 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Rust’s design incorporates immutability, promoting safe handling of data without unintended modifications."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T14:40:10Z",
+      "finished": "2026-12-25T14:40:14Z",
+      "seconds": 3.72,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Wikipedia lists multiple meanings for 'null', including the concept of no value or empty reference.",
+          "The 'null²' pavilion, designed by Yoichi Ochiai, was exhibited at Expo 2025 Osaka on Yumeshima Island.",
+          "Lovelock models use radial null‑null Einstein tensor components to prove a Birkhoff‑like theorem for these theories.",
+          "In Kerr‑star spacetime, null geodesics cannot be closed nor confined to any compact subset."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -253,122 +333,37 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "ok",
-      "started": "2026-12-22T14:42:10Z",
-      "finished": "2026-12-22T14:42:20Z",
-      "seconds": 9.51,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "LLMatch splits schema matching into preparation, candidate selection, and column alignment stages",
-          "Structural schema extraction yields interpretable schemas, whereas statistical approaches favor broader applicability",
-          "Data warehouses centralize integrated data from multiple sources for reporting and analysis",
-          "Robust mean estimation uses a polynomial-time outlier filter for heterogeneous stochastic gradients"
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-22T14:42:09Z",
-      "finished": "2026-12-22T14:42:10Z",
-      "seconds": 1.34,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Hive offers an SQL‑like interface to query data across Hadoop‑compatible storage systems.",
-          "Spark includes numerous configurable parameters that significantly influence job runtime.",
-          "Zero‑execution tuning automatically selects Spark settings before the first execution, saving time for ad‑hoc jobs.",
-          "The Apache Software Foundation oversees a broad portfolio of open‑source projects."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T14:42:08Z",
-      "finished": "2026-12-22T14:42:09Z",
-      "seconds": 1.32,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Parquet files typically use the .parquet extension in lower‑case letters.",
-          "Parquet stores its schema in the file footer, whereas Avro embeds the schema in the file header.",
-          "The default compression for Parquet is Snappy, while Avro defaults to Deflate compression.",
-          "Parquet’s columnar layout suits analytical scans, while Avro’s row‑oriented format fits event streaming."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
+    "subject": "Listing Parquet files on HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-24T21:15:01Z",
-    "finished": "2026-12-24T21:15:07Z",
-    "seconds": 6.2,
-    "run_id": "51668061813",
+    "started": "2026-12-25T14:40:18Z",
+    "finished": "2026-12-25T14:40:23Z",
+    "seconds": 5.66,
+    "run_id": "51801065029",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "3 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 10,
+        "found": 7,
         "approved": 6
       },
       "facts": [
-        "A scenario refers to a possible situation or sequence of events.",
-        "Dream Scenario (2023) is a surreal comedy where Nicolas Cage’s professor character appears in others’ dreams.",
-        "AutoMine mines high‑value, safety‑critical driving scenarios using LLMs and VLMs, scoring 36.38 HOTA‑Temporal at CVPR 2026.",
-        "Six new MSSM Higgs‑boson benchmark scenarios align with LHC Run 2 data and include a scalar matching the observed Higgs."
+        "In cloud data warehouses, scanning data and the associated storage round trips consume about half of the overall query execution time.",
+        "Parquet dominates as the leading columnar format for analytics, providing native compression and column‑level filtering.",
+        "In column‑oriented storage, data is stored per column, which improves compression and speeds up selective column reads."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

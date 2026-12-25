@@ -1,8 +1,174 @@
 {
   "agent": "art_director",
-  "runs": 104,
+  "runs": 106,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T15:10:58Z",
+      "finished": "2026-12-25T15:12:54Z",
+      "seconds": 116.41,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "Immutable raw data vault | sticker / archivo / fade / grid / light h5 | adjusted: transition: slide -> fade; base_hue moved to 156 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A sleek data‑lake office at dusk, glass walls reveal rows of storage racks glowing soft amber.",
+        "scene_plan": [
+          {
+            "art": "A wide view of the office floor with a clean glass wall, soft amber light spilling onto a minimalist desk; upper half empty for headline.",
+            "mascot": "big"
+          },
+          {
+            "art": "A close‑up of a server rack labeled ‘raw bucket’, a red X hovers over a leaking bucket, new sealed container appears beside it.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A floating tile shows a data file icon, the old version fades, a bright checkmark slides in, highlighting the immutable flag.",
+            "mascot": "none"
+          },
+          {
+            "art": "A schematic diagram of a storage pipeline, the cracked pipe morphs into a solid pipe, arrows animate to illustrate the swap.",
+            "mascot": "none"
+          },
+          {
+            "art": "A hand‑drawn ledger page flips, the mutable entry is crossed out, a new immutable entry glows, reinforcing the rule.",
+            "mascot": "none"
+          },
+          {
+            "art": "The office view returns, the sealed container sits prominently on the desk, a subtle pulse emphasizes the call‑to‑follow.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Immutable raw data vault",
+        "brief": "Use a light palette centered on hue 89 with soft amber accents. Cover shows a bold sticker headline in heavy black sans, numbered badge #01 top‑left, and a bright yellow highlighter underline. Each replace scene introduces one tile or icon; the eye lands first on the central graphic, then a motion cue follows the spoken word, swapping the old element for the new. The recurring numbered badge appears in the upper right of every replace panel, incrementing. Motion stays punchy with quick slide transitions. Recap returns to the office view, badge #05 fades in, and a subtle pulse invites the viewer to follow for more.",
+        "design": {
+          "layout": "sticker",
+          "background": "grid",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h5",
+          "mood": "light",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#ebf9f4",
+            "ink": "#0e251c",
+            "accent": "#c610b4"
+          },
+          "variety_changes": [
+            "transition: slide -> fade",
+            "base_hue moved to 156 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T15:09:19Z",
+      "finished": "2026-12-25T15:12:04Z",
+      "seconds": 165.21,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "Data formats as physical blocks | terminal / bebas / zoom / grid / dark h5 | adjusted: transition: cut -> zoom; base_hue moved to 170 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dark, minimalist void with faint magenta grid lines hovering in the background, resembling a 3D design canvas.",
+        "scene_plan": [
+          {
+            "art": "A chaotic pile of crumpled, semi-transparent paper sheets and tangled wires in the lower third, lit by a single harsh magenta spot from above.",
+            "mascot": "big"
+          },
+          {
+            "art": "A single crumpled paper ball dissolving into dust on the left, while a perfect, glowing magenta cube materializes on the right, floating in mid-air.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A messy, unstructured cloud of beige particles coalescing into a rigid, transparent grid structure that locks into place.",
+            "mascot": "none"
+          },
+          {
+            "art": "A jagged, broken stone slab being replaced by a smooth, reflective glass block with internal magenta light pulsing softly.",
+            "mascot": "none"
+          },
+          {
+            "art": "Two distinct zones: left side is a dim, cluttered shelf; right side is a bright, empty, clean pedestal with a spotlight.",
+            "mascot": "none"
+          },
+          {
+            "art": "A vertical conveyor belt moving perfectly identical magenta cubes upward in a seamless, rhythmic loop against a dark background.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Data formats as physical blocks",
+        "brief": "Dark purple background with bright magenta accents. Use a terminal layout where data appears as physical 3D blocks. In replace scenes, show old formats as crumpled, messy paper being swapped for clean, glowing grid blocks. The eye lands on the swap action. Final frame shows a neatly stacked column of data blocks. Motion is medium, precise, and mechanical. No text in illustrations, only the 3D shape metaphors. The mascot stands bottom-left on the cover, reacting to the mess. Ensure high contrast between the dark background and the magenta data elements.",
+        "design": {
+          "layout": "terminal",
+          "background": "grid",
+          "font_pair": "bebas",
+          "transition": "zoom",
+          "caption_style": "reveal",
+          "hue_family": "h5",
+          "mood": "dark",
+          "motion": "medium",
+          "palette": {
+            "bg": "#0d211e",
+            "ink": "#f6f9f8",
+            "accent": "#f4768b"
+          },
+          "variety_changes": [
+            "transition: cut -> zoom",
+            "base_hue moved to 170 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--12/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -766,256 +932,68 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-21T15:24:39Z",
-      "finished": "2026-12-21T15:27:28Z",
-      "seconds": 168.88,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template orbit via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A modern data engineering workspace with glass walls, rows of servers glowing teal, and a large digital whiteboard displaying pipeline diagrams.",
-        "scene_plan": [
-          {
-            "art": "A sleek open office view, glass walls revealing rows of teal‑lit servers, a digital whiteboard on the far wall, soft morning light spilling onto a polished desk.",
-            "mascot": "big"
-          },
-          {
-            "art": "Close‑up of a terminal screen on a laptop, CSV file icon hovering left, JSON file icon faintly outlined right, a faint grid overlay background.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A whiteboard sketch shows a pipeline diagram, arrows moving from a CSV box to a JSON box, small gear icons turning, muted teal background.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "Wide view of the same office, all servers now displaying green JSON logs, progress bar glowing fully on a floating panel, sunrise light brightening the space.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "CSV to JSON migration",
-        "brief": "Use split layout with a solid accent header band in vivid teal near hue 156. Background grid, slide transition, karaoke caption style. First frame shows bold headline on top band, large serif type with one italic accent word, sticker badge #01 on right, soft blob decoration behind. Eye lands on headline, then badge slides in as voice says “CSV pipelines”. Segmented progress bar appears at bottom, three segments lighting up per step. Replace scenes display a single tile that flips from CSV icon to JSON icon, badge #02 appears, mascot reacts in corner. Code scene presents clean monospaced block, terminal scene shows typed command cursor. Recap shows badge #03, progress bar full, call to follow.",
-        "design": {
-          "layout": "split",
-          "background": "grid",
-          "font_pair": "syne",
-          "transition": "slide",
-          "caption_style": "karaoke",
-          "hue_family": "h11",
-          "mood": "dark",
-          "motion": "medium",
-          "palette": {
-            "bg": "#210d0e",
-            "ink": "#f9f6f6",
-            "accent": "#4cf0e8"
-          },
-          "variety_changes": [
-            "base_hue moved to 357 (away from recent colours)",
-            "mood -> dark"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 4,
-          "models": []
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--03/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-21T15:16:58Z",
-      "finished": "2026-12-21T15:19:49Z",
-      "seconds": 171.12,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template orbit via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "a bright modern coworking space with glass walls, green plants, and a panoramic city view at sunrise",
-        "scene_plan": [
-          {
-            "art": "a sleek office desk with a large monitor displaying a blank spreadsheet, soft window light, a coffee mug, and a pastel gradient wall",
-            "mascot": "big"
-          },
-          {
-            "art": "a split view of a data pipeline, left side a CSV file icon, right side a JSON tree, floating above a wooden table, morning light",
-            "mascot": "corner"
-          },
-          {
-            "art": "a whiteboard with a sticky note crossed out in red, another highlighted in yellow, a pen nearby, bright lamp overhead",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a desk with two stacked notebooks, one labeled CSV with a red X, the other JSON with a green check, soft desk lamp glow",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a corkboard with three swap cards, each showing an old format crossed out and a new one highlighted, subtle shadows",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a floating question card with a check‑box list, a subtle pulse around the selected option, ambient light from a desk lamp",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "CSV vs JSON Showdown",
-        "brief": "Use a poster layout with oversized uppercase type on a solid light background, base hue 66 and accent offset 150. The cover shows a bold title badge in the center, the presenter big in the bottom left, and a subtle geometric pattern behind. In compare scenes the eye lands first on the split icon, then the CSV and JSON icons slide in as the voice names them. Each replace scene features a sticky‑note badge that flips from red X to green check when spoken. Code scenes appear on a clean dark terminal panel with highlighted lines appearing on cue. The quiz shows a question card that flips, and the recap ends with a large call‑to‑action badge at bottom right, motion calm but punchy.",
-        "design": {
-          "layout": "poster",
-          "background": "solid",
-          "font_pair": "geometric",
-          "transition": "slide",
-          "caption_style": "reveal",
-          "hue_family": "h2",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#f8f9eb",
-            "ink": "#23250e",
-            "accent": "#1059c6"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        },
-        "design_plate": {
-          "template": "orbit",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--02/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-24T21:43:42Z",
-    "finished": "2026-12-24T21:45:29Z",
-    "seconds": 107.21,
-    "run_id": "51668061813",
+    "started": "2026-12-25T15:10:58Z",
+    "finished": "2026-12-25T15:12:54Z",
+    "seconds": 116.41,
+    "run_id": "51801065029",
     "error": null,
     "log": [
-      "Data formats as interchangeable blocks | editorial / wide / slide / rings / vivid h2 | adjusted: base_hue moved to 68 (away from recent colours)",
+      "Immutable raw data vault | sticker / archivo / fade / grid / light h5 | adjusted: transition: slide -> fade; base_hue moved to 156 (away from recent colours)",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a sleek data center corridor with ambient teal lighting and rows of glass‑encased servers",
+      "world": "A sleek data‑lake office at dusk, glass walls reveal rows of storage racks glowing soft amber.",
       "scene_plan": [
         {
-          "art": "soft teal background with a subtle blob shape, space for headline and badge",
+          "art": "A wide view of the office floor with a clean glass wall, soft amber light spilling onto a minimalist desk; upper half empty for headline.",
           "mascot": "big"
         },
         {
-          "art": "calm server room, glass cabinets, ambient light, focus on a floating data cylinder",
+          "art": "A close‑up of a server rack labeled ‘raw bucket’, a red X hovers over a leaking bucket, new sealed container appears beside it.",
           "mascot": "corner"
         },
         {
-          "art": "illustration of an old CSV file icon fading out, red X appearing, then a Parquet icon sliding in with green check",
+          "art": "A floating tile shows a data file icon, the old version fades, a bright checkmark slides in, highlighting the immutable flag.",
           "mascot": "none"
         },
         {
-          "art": "illustration of an old JSON blob dissolving, red X, then an Avro schema icon emerging with green check",
+          "art": "A schematic diagram of a storage pipeline, the cracked pipe morphs into a solid pipe, arrows animate to illustrate the swap.",
           "mascot": "none"
         },
         {
-          "art": null,
+          "art": "A hand‑drawn ledger page flips, the mutable entry is crossed out, a new immutable entry glows, reinforcing the rule.",
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "flow diagram with arrows connecting data ingestion, transformation, storage nodes, accent color highlights each step",
-          "mascot": "none"
-        },
-        {
-          "art": "minimal background, accent band at top, bold call‑to‑action text, logo in corner",
-          "mascot": "none"
+          "art": "The office view returns, the sealed container sits prominently on the desk, a subtle pulse emphasizes the call‑to‑follow.",
+          "mascot": "corner"
         }
       ],
-      "concept": "Data formats as interchangeable blocks",
-      "brief": "Use editorial layout with vivid palette centered on a soft teal base hue near 1. Cover shows a bold numbered badge #01 over a large serif headline, *italic accent* word highlighted, with a subtle blob behind; the badge slides in as voice says \"Core Data Formats\". Scenario scene places a calm server room illustration; the eye first sees a floating data cylinder, then a label fades in when mentioned. Each replace scene swaps an old file icon for a new format icon, red X over old, green check over new, motion timed to voice. Code scene presents clean code window, terminal shows typed command, flow diagram animates arrows linking steps. Recap ends with a centered call to follow, background dimming to emphasize logo.",
+      "concept": "Immutable raw data vault",
+      "brief": "Use a light palette centered on hue 89 with soft amber accents. Cover shows a bold sticker headline in heavy black sans, numbered badge #01 top‑left, and a bright yellow highlighter underline. Each replace scene introduces one tile or icon; the eye lands first on the central graphic, then a motion cue follows the spoken word, swapping the old element for the new. The recurring numbered badge appears in the upper right of every replace panel, incrementing. Motion stays punchy with quick slide transitions. Recap returns to the office view, badge #05 fades in, and a subtle pulse invites the viewer to follow for more.",
       "design": {
-        "layout": "editorial",
-        "background": "rings",
-        "font_pair": "wide",
-        "transition": "slide",
-        "caption_style": "lower",
-        "hue_family": "h2",
-        "mood": "vivid",
-        "motion": "calm",
+        "layout": "sticker",
+        "background": "grid",
+        "font_pair": "archivo",
+        "transition": "fade",
+        "caption_style": "reveal",
+        "hue_family": "h5",
+        "mood": "light",
+        "motion": "punchy",
         "palette": {
-          "bg": "#566010",
-          "ink": "#ffffff",
-          "accent": "#ffe14d"
+          "bg": "#ebf9f4",
+          "ink": "#0e251c",
+          "accent": "#c610b4"
         },
         "variety_changes": [
-          "base_hue moved to 68 (away from recent colours)"
+          "transition: slide -> fade",
+          "base_hue moved to 156 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -1026,8 +1004,8 @@
         ]
       },
       "design_plate": {
-        "template": "blueprint",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--11/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1040,5 +1018,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

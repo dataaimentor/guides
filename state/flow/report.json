@@ -1,32 +1,44 @@
 {
-  "run_id": "51668061813",
-  "checked": "2026-12-24T21:50:37Z",
+  "run_id": "51801065029",
+  "checked": "2026-12-25T15:45:46Z",
   "stats": {
-    "claimed": 2,
-    "approved": 2,
-    "tokens": 50388,
-    "tokens_per_approved": 25194,
+    "claimed": 3,
+    "approved": 1,
+    "tokens": 132469,
+    "tokens_per_approved": 132469,
     "agents": {
-      "scriptwriter": 2,
+      "scriptwriter": 3,
       "hook_specialist": 2,
       "art_director": 2,
       "video_producer": 2,
-      "video_qa": 2,
+      "video_qa": 1,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 2,
-      "copyright_guard": 2
+      "research_agent": 3,
+      "copyright_guard": 3
     },
-    "failed_runs": 0,
-    "qa_reels": 2,
-    "model_calls": 26,
-    "model_failures": 16
+    "failed_runs": 2,
+    "qa_reels": 1,
+    "model_calls": 52,
+    "model_failures": 38
   },
   "problems": [
     {
+      "key": "failed:scriptwriter",
+      "title": "scriptwriter failed 1x",
+      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes",
+      "severity": "high"
+    },
+    {
+      "key": "failed:video_producer",
+      "title": "video_producer failed 1x",
+      "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
+      "severity": "high"
+    },
+    {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "8 of 8 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
+      "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash",

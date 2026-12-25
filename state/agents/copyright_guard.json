@@ -1,8 +1,82 @@
 {
   "agent": "copyright_guard",
-  "runs": 69,
+  "runs": 72,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T14:40:23Z",
+      "finished": "2026-12-25T14:40:23Z",
+      "seconds": 0.01,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T14:40:17Z",
+      "finished": "2026-12-25T14:40:18Z",
+      "seconds": 0.12,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "approved 1 of 1 facts from 1 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 1,
+          "of": 1,
+          "sources": [
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T14:40:14Z",
+      "finished": "2026-12-25T14:40:14Z",
+      "seconds": 0.02,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -227,103 +301,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "ok",
-      "started": "2026-12-22T14:42:20Z",
-      "finished": "2026-12-22T14:42:20Z",
-      "seconds": 0.02,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-22T14:42:10Z",
-      "finished": "2026-12-22T14:42:10Z",
-      "seconds": 0.02,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T14:42:09Z",
-      "finished": "2026-12-22T14:42:09Z",
-      "seconds": 0.02,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
+    "subject": "Listing Parquet files on HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-24T21:15:07Z",
-    "finished": "2026-12-24T21:15:07Z",
-    "seconds": 0.02,
-    "run_id": "51668061813",
+    "started": "2026-12-25T14:40:23Z",
+    "finished": "2026-12-25T14:40:23Z",
+    "seconds": 0.01,
+    "run_id": "51801065029",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 3 of 3 facts from 3 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 4,
-        "of": 4,
+        "facts": 3,
+        "of": 3,
         "sources": [
-          "Wikipedia (open)",
-          "Wikipedia (open)",
           "arXiv (open)",
-          "arXiv (open)"
+          "arXiv (open)",
+          "Wikipedia (open)"
         ]
       }
     },
@@ -333,5 +331,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

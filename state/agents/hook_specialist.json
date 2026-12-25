@@ -1,8 +1,98 @@
 {
   "agent": "hook_specialist",
-  "runs": 78,
+  "runs": 80,
   "failures": 4,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T15:09:44Z",
+      "finished": "2026-12-25T15:10:58Z",
+      "seconds": 74.27,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] One accidental overwrite breaks your entire audit trail. Immutable storage stops this. | cover negative: ~~Overwriting~~ raw data is a ==fatal== error (score 9.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "a4e88549c2a8",
+          "6a754e89d847",
+          "e2fbd328146b",
+          "0354c74feca4",
+          "462e61c5ba38"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "negative",
+          "theta": 0.1349
+        },
+        "cover": {
+          "style": "negative",
+          "title": "~~Overwriting~~ raw data is a ==fatal== error",
+          "sticker": "Breaks reproducibility",
+          "stamp": "STOP"
+        },
+        "hook": {
+          "spoken": "One accidental overwrite breaks your entire audit trail. Immutable storage stops this.",
+          "pattern": "costly_mistake",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T15:09:14Z",
+      "finished": "2026-12-25T15:09:18Z",
+      "seconds": 4.22,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Treating empty strings as data adds hidden NULLs, causing nightly join failures that stall pipelines. | cover negative: Stop treating ==empty strings== as data (score 8.0, similarity 0.12)"
+      ],
+      "decisions": {
+        "recalled": [
+          "e15c12c2e67b",
+          "499c88255512",
+          "88272056d648",
+          "59e38d040dca",
+          "6a754e89d847"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "negative",
+          "theta": 0.1321
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Stop treating ==empty strings== as data",
+          "sticker": "Most pipelines leak this",
+          "stamp": "STOP"
+        },
+        "hook": {
+          "spoken": "Treating empty strings as data adds hidden NULLs, causing nightly join failures that stall pipelines.",
+          "pattern": "costly_mistake",
+          "score": 8.0,
+          "adjusted": 8.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -450,144 +540,55 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Client needs schema validation for JSON payloads",
-      "status": "ok",
-      "started": "2026-12-21T10:22:58Z",
-      "finished": "2026-12-21T10:23:03Z",
-      "seconds": 5.38,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "picked [challenge] Can you spot the invalid field before it reaches your data lake? | cover versus: Validate ==or== Store? (score 9.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "cd85214a5a61",
-          "59e38d040dca",
-          "de405dde9254",
-          "afda26b7c8c6",
-          "d49807d2730a"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "challenge",
-          "cover_arm": "versus",
-          "trials": 2
-        },
-        "cover": {
-          "style": "versus",
-          "title": "Validate ==or== Store?",
-          "sticker": "Pick one",
-          "a": "Validate",
-          "b": "Store"
-        },
-        "hook": {
-          "spoken": "Can you spot the invalid field before it reaches your data lake?",
-          "pattern": "challenge",
-          "score": 9.0,
-          "adjusted": 3.5,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-21T09:52:52Z",
-      "finished": "2026-12-21T09:52:57Z",
-      "seconds": 5.28,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "picked [myth] Engineers assume raw JSON logs are self‑valid, but missing fields silently kill jobs. | cover warning: Myth: Logs don’t need schema ==validation== (score 6.0, similarity 0.07)"
-      ],
-      "decisions": {
-        "recalled": [
-          "4778c9fa25c7",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca",
-          "6a754e89d847"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "myth",
-          "cover_arm": "warning",
-          "trials": 6
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Myth: Logs don’t need schema ==validation==",
-          "sticker": "Debunked"
-        },
-        "hook": {
-          "spoken": "Engineers assume raw JSON logs are self‑valid, but missing fields silently kill jobs.",
-          "pattern": "myth",
-          "score": 6.0,
-          "adjusted": 4.5,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-24T21:43:36Z",
-    "finished": "2026-12-24T21:43:42Z",
-    "seconds": 5.68,
-    "run_id": "51668061813",
+    "started": "2026-12-25T15:09:44Z",
+    "finished": "2026-12-25T15:10:58Z",
+    "seconds": 74.27,
+    "run_id": "51801065029",
     "error": null,
     "log": [
-      "picked [question] Which file format validates schema automatically and saves you a nightly debugging session? | cover question: Which format ==auto‑validates== schema? (score 8.0, similarity 0.11)"
+      "picked [costly_mistake] One accidental overwrite breaks your entire audit trail. Immutable storage stops this. | cover negative: ~~Overwriting~~ raw data is a ==fatal== error (score 9.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
-        "e15c12c2e67b",
-        "499c88255512",
-        "88272056d648",
-        "59e38d040dca",
-        "6a754e89d847"
+        "a4e88549c2a8",
+        "6a754e89d847",
+        "e2fbd328146b",
+        "0354c74feca4",
+        "462e61c5ba38"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "exploit",
-        "arm": "question",
-        "cover_arm": "question",
-        "theta": 0.1336
+        "arm": "costly_mistake",
+        "cover_arm": "negative",
+        "theta": 0.1349
       },
       "cover": {
-        "style": "question",
-        "title": "Which format ==auto‑validates== schema?",
-        "sticker": "Pick the right one"
+        "style": "negative",
+        "title": "~~Overwriting~~ raw data is a ==fatal== error",
+        "sticker": "Breaks reproducibility",
+        "stamp": "STOP"
       },
       "hook": {
-        "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
-        "pattern": "question",
-        "score": 8.0,
-        "adjusted": 8.0,
-        "candidates": 4
+        "spoken": "One accidental overwrite breaks your entire audit trail. Immutable storage stops this.",
+        "pattern": "costly_mistake",
+        "score": 9.0,
+        "adjusted": 9.0,
+        "candidates": 5
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 0
+    "model_failures": 2
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

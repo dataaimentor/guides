@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 71,
+  "runs": 72,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-25T14:40:10Z",
+      "finished": "2026-12-25T14:40:10Z",
+      "seconds": 0.01,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "Data Engineering: 35 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 35,
+        "next_lessons": [
+          ":null",
+          "Immutable storage for raw data",
+          "Listing Parquet files on HDFS vs S3",
+          "Low‑cost archival with occasional ad‑hoc queries",
+          "Billions of small files: HDFS vs S3"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-19T21:03:35Z",
-      "finished": "2026-12-19T21:03:35Z",
-      "seconds": 0.05,
-      "run_id": "50539334548",
-      "error": null,
-      "log": [
-        "Data Engineering: 47 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 47,
-        "next_lessons": [
-          "Great Expectations Suite for JSON Logs",
-          "Why data format choice matters",
-          "Reading CSV vs JSON with Pandas",
-          "Migrating legacy CSV pipelines to JSON",
-          "Client needs schema validation for JSON payloads"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-24T21:14:54Z",
-    "finished": "2026-12-24T21:14:54Z",
+    "started": "2026-12-25T14:40:10Z",
+    "finished": "2026-12-25T14:40:10Z",
     "seconds": 0.01,
-    "run_id": "51668061813",
+    "run_id": "51801065029",
     "error": null,
     "log": [
-      "Data Engineering: 37 lessons waiting (target 14)"
+      "Data Engineering: 35 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 37,
+      "backlog": 35,
       "next_lessons": [
         ":null",
-        "scenario",
-        ":null",
         "Immutable storage for raw data",
-        "Listing Parquet files on HDFS vs S3"
+        "Listing Parquet files on HDFS vs S3",
+        "Low‑cost archival with occasional ad‑hoc queries",
+        "Billions of small files: HDFS vs S3"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

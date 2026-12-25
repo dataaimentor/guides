@@ -1,14 +1,14 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 23,
+    "count": 24,
     "key": "failed:scriptwriter",
-    "title": "scriptwriter failed 2x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): glm-N.N-flash: scenes[N].lines:; 1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-mN.N: groq/mi",
+    "title": "scriptwriter failed 1x",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes",
     "severity": "high",
-    "last_seen": "2026-12-22T22:04:36Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-25T15:45:46Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-24T21:50:37Z"
   },
   "none:approved": {
@@ -40,17 +40,17 @@
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 27,
+    "count": 28,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "8 of 8 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
+    "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
       "google/gemma-4-31b-it",
       "nvidia/nemotron-3-ultra-550b-a55b"
     ],
-    "last_seen": "2026-12-24T21:50:37Z",
+    "last_seen": "2026-12-25T15:45:46Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -105,14 +105,14 @@
   },
   "failed:video_producer": {
     "first_seen": "2026-12-16T15:24:54Z",
-    "count": 1,
+    "count": 2,
     "key": "failed:video_producer",
     "title": "video_producer failed 1x",
     "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
     "severity": "high",
-    "last_seen": "2026-12-16T15:24:54Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2026-12-25T15:45:46Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-17T21:39:40Z"
   },
   "qa_skipped:vision_review": {
@@ -123,9 +123,9 @@
     "detail": "skipped on 2 of 4 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-23T10:34:08Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-21T16:01:11Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-25T15:45:46Z"
   },
   "failed:hook_specialist": {
     "first_seen": "2026-12-19T21:52:28Z",

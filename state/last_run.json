@@ -1,11 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "51668061813",
-  "finished": "2026-12-24T21:50:37Z",
+  "run_id": "51801065029",
+  "finished": "2026-12-25T15:45:46Z",
   "approved": [
-    ":null",
-    "scenario"
+    ":null"
   ],
-  "failed": [],
-  "events": 17
+  "failed": [
+    "data-engineering--m01-t04-data-storage-basics--01",
+    "data-engineering--m01-t04-data-storage-basics--02"
+  ],
+  "events": 19
 }

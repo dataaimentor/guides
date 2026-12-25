@@ -1,8 +1,104 @@
 {
   "agent": "scriptwriter",
-  "runs": 280,
-  "failures": 180,
+  "runs": 283,
+  "failures": 181,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "failed",
+      "started": "2026-12-25T15:15:21Z",
+      "finished": "2026-12-25T15:45:07Z",
+      "seconds": 1785.4,
+      "run_id": "51801065029",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 4 column 12 (char 67)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"numbered badge\",\\n  \"scenes\":' | openai/gpt-oss-20b: scenes[0].old: 20 chars, max 16 | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: 'spark = SparkSession.builder.g'",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "0c75a01b75b0",
+          "f37bf7ca77ac",
+          "3e08e4b02ae3",
+          "4927dfe9f47a",
+          "abac9b44cf45"
+        ],
+        "research_facts": 3
+      },
+      "models": [],
+      "model_failures": 12
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T14:42:30Z",
+      "finished": "2026-12-25T15:09:14Z",
+      "seconds": 1603.85,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Scenes do not reflect the lesson title \"null (concept)\" – they discuss CSV/Parquet/JSON/Avro instead of null handling. 2. The hook in the first two scenes fails to explain why null matters; start w",
+        "[replace / replace] 6 scenes, 90 words: replace > replace > replace > compare > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "d38577a391b9",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "replace",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 9
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T14:42:16Z",
+      "finished": "2026-12-25T15:09:43Z",
+      "seconds": 1647.69,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten on‑screen text in scenes 2‑4 to 6 words or fewer. 2. Replace the sentence \"Jobs can re‑read original files, guaranteeing same results.\" with a concise phrase such as \"Re‑read original files",
+        "[Swap list / replace] 5 scenes, 121 words: replace > replace > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "2f3189fb4866",
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "9de2e31c2ea9"
+        ],
+        "research_facts": 1,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 10
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -285,109 +381,32 @@
       },
       "models": [],
       "model_failures": 24
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "failed",
-      "started": "2026-12-22T15:34:37Z",
-      "finished": "2026-12-22T16:09:12Z",
-      "seconds": 2075.64,
-      "run_id": "51085249317",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: item over 36 chars or empty: 'val df = spark.read.parquet(\"s' | nvidia/nemotron-3-ultra-550b-a55b: scenes[2].lines: item over 36 chars or empty: '  .partitionBy(\"event_date\",\"r' | @cf/openai/gpt-oss-120b: scenes[0].old: 19 chars, max 16 | @cf/openai/gpt-oss-120b: scenes[1].problem: 102 chars, max 90",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "42b5eb314167",
-          "3998efc13d8e",
-          "7e97a2b2260a",
-          "d89bc0ef7d22",
-          "391d68062d60"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 11
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "failed",
-      "started": "2026-12-22T15:26:39Z",
-      "finished": "2026-12-22T15:57:45Z",
-      "seconds": 1865.9,
-      "run_id": "51085249317",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3-ultra-550b-a55b: scenes[1].output: item over 40 chars or empty: 'Caused by: org.apache.avro.Avr' | @cf/openai/gpt-oss-120b: scenes[0].fix: 118 chars, max 90 | @cf/openai/gpt-oss-120b: scenes[4].cta: 62 chars, max 36 | openai/gpt-oss-20b: scenes[4].lines: item over 36 chars or empty: 'import confluent_kafka.schema_'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "ab97a91edf14",
-          "cac2d4bba0b0",
-          "d7568835a4f1",
-          "4608462cc813",
-          "3fedf8c3fe1d"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 12
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-22T14:44:09Z",
-      "finished": "2026-12-22T15:24:34Z",
-      "seconds": 2425.11,
-      "run_id": "51085249317",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTTP 403: {\"object\":\"error\",\"message\":\"This model is not available in your subscription tier\",\"type\":\"tier_not_allowed\",\"param\":null,\"code\":\"1910\",\"raw_status_code\":403} | gemma-4-31b-it: reply was not valid JSON (Expecting propert",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "d474ec810bd1",
-          "557ce268e443",
-          "1b938a861488",
-          "a9de3c55d198",
-          "1cee9cc21ff9"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 17
     }
   ],
   "last": {
-    "subject": "scenario",
-    "status": "ok",
-    "started": "2026-12-24T21:16:54Z",
-    "finished": "2026-12-24T21:43:36Z",
-    "seconds": 1602.34,
-    "run_id": "51668061813",
-    "error": null,
-    "log": [
-      "[scenario / replace] 7 scenes, 96 words: scenario > replace > replace > code > terminal > flow > recap"
-    ],
+    "subject": "Listing Parquet files on HDFS vs S3",
+    "status": "failed",
+    "started": "2026-12-25T15:15:21Z",
+    "finished": "2026-12-25T15:45:07Z",
+    "seconds": 1785.4,
+    "run_id": "51801065029",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 4 column 12 (char 67)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"numbered badge\",\\n  \"scenes\":' | openai/gpt-oss-20b: scenes[0].old: 20 chars, max 16 | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: 'spark = SparkSession.builder.g'",
+    "log": [],
     "decisions": {
       "recalled": [
-        "abac9b44cf45",
-        "c0057ac6a94d",
-        "3fedf8c3fe1d",
+        "0c75a01b75b0",
+        "f37bf7ca77ac",
+        "3e08e4b02ae3",
         "4927dfe9f47a",
-        "ccc11c1d0070"
+        "abac9b44cf45"
       ],
-      "research_facts": 4,
-      "critique": {
-        "critique": "off"
-      },
-      "format": {
-        "format": "scenario",
-        "device": "replace"
-      }
+      "research_facts": 3
     },
-    "models": [
-      "cloudflare:@cf/openai/gpt-oss-120b"
-    ],
-    "model_failures": 8
+    "models": [],
+    "model_failures": 12
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

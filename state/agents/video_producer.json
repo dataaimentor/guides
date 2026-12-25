@@ -1,8 +1,51 @@
 {
   "agent": "video_producer",
-  "runs": 102,
-  "failures": 1,
+  "runs": 104,
+  "failures": 2,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "failed",
+      "started": "2026-12-25T15:12:55Z",
+      "finished": "2026-12-25T15:13:23Z",
+      "seconds": 28.53,
+      "run_id": "51801065029",
+      "error": "ValueError: operands could not be broadcast together with shapes (1678352,) (1678351,) ",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": ":null",
+      "status": "ok",
+      "started": "2026-12-25T15:12:04Z",
+      "finished": "2026-12-25T15:13:30Z",
+      "seconds": 86.54,
+      "run_id": "51801065029",
+      "error": null,
+      "log": [
+        "rendered 49.2s, 1181 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 49.2,
+          "frames": 1181,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "scenario",
       "status": "ok",
@@ -302,105 +345,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-21T15:19:49Z",
-      "finished": "2026-12-21T15:21:30Z",
-      "seconds": 100.73,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "rendered 64.34s, 1544 frames, voice am_michael, text scale 0.48-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 64.34,
-          "frames": 1544,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.48,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Client needs schema validation for JSON payloads",
-      "status": "ok",
-      "started": "2026-12-21T10:51:58Z",
-      "finished": "2026-12-21T10:54:00Z",
-      "seconds": 121.77,
-      "run_id": "50773580779",
-      "error": null,
-      "log": [
-        "rendered 54.32s, 1304 frames, voice am_michael, text scale 0.76-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 54.32,
-          "frames": 1304,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.76
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "scenario",
-    "status": "ok",
-    "started": "2026-12-24T21:45:29Z",
-    "finished": "2026-12-24T21:47:30Z",
-    "seconds": 121.0,
-    "run_id": "51668061813",
-    "error": null,
-    "log": [
-      "rendered 51.84s, 1244 frames, voice am_michael, text scale 0.96-1.00"
-    ],
-    "decisions": {
-      "render": {
-        "duration_sec": 51.84,
-        "frames": 1244,
-        "voice": "am_michael",
-        "text_scale": [
-          0.96,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1,
-          1
-        ]
-      }
-    },
+    "subject": "Immutable storage for raw data",
+    "status": "failed",
+    "started": "2026-12-25T15:12:55Z",
+    "finished": "2026-12-25T15:13:23Z",
+    "seconds": 28.53,
+    "run_id": "51801065029",
+    "error": "ValueError: operands could not be broadcast together with shapes (1678352,) (1678351,) ",
+    "log": [],
+    "decisions": {},
     "models": [],
     "model_failures": 0
   },
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-24T21:50:37Z"
+  "updated": "2026-12-25T15:45:46Z"
 }

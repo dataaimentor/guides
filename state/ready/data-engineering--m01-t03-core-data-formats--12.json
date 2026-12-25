@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t03-core-data-formats--12",
+  "title": ":null",
+  "domain": "data-engineering",
+  "run_id": "51801065029",
+  "artifact": "reel-data-engineering--m01-t03-core-data-formats--12",
+  "sha256": "140f121b8f2ea76189bf6199b99078b585f9d3b60e461079a964450762b69fd1",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Treating empty strings as data adds hidden NULLs, causing nightly join failures that stall pipelines.",
+    "pattern": "costly_mistake",
+    "score": 8.0,
+    "why": "Specific failure and clear cost at 2 AM builds urgency.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "costly_mistake",
+      "cover_arm": "negative",
+      "theta": 0.1321
+    },
+    "cover_style": "negative",
+    "cover_title": "Stop treating empty strings as data"
+  },
+  "caption_preview": "📘 Comment NULL2 and I'll DM you the free 30-page :null Guide PDF.\n\nStop treating empty strings as data\n\nMissing values silently corrupt pipelines when they’re s",
+  "created": "2026-12-25T15:16:03Z",
+  "meta": {
+    "format": "replace",
+    "device": "replace",
+    "sources": 1,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 5
+  },
+  "lead_magnet": {
+    "keyword": "NULL2",
+    "title": ":null Guide",
+    "pdf": "reel-null2.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--12",
+    "specific": true
+  }
+}

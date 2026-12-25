@@ -94,5 +94,11 @@
     "title": "scenario Guide",
     "pdf": "reel-scenario.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t03-core-data-formats--12": {
+    "keyword": "NULL2",
+    "title": ":null Guide",
+    "pdf": "reel-null2.pdf",
+    "pages": 30
   }
 }

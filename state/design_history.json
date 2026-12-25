@@ -456,5 +456,17 @@
     "lesson_id": "data-engineering--m01-t03-core-data-formats--11",
     "at": "2026-12-24T21:50:01Z",
     "template": "blueprint"
+  },
+  {
+    "layout": "terminal",
+    "background": "grid",
+    "font_pair": "bebas",
+    "transition": "zoom",
+    "caption_style": "reveal",
+    "hue_family": "h5",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t03-core-data-formats--12",
+    "at": "2026-12-25T15:16:03Z",
+    "template": "stripes"
   }
 ]

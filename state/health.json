@@ -1,21 +1,22 @@
 {
-  "checked": "2026-12-25T14:39:55Z",
-  "level": "amber",
+  "checked": "2026-12-25T15:45:46Z",
+  "level": "red",
   "problems": [
-    "only 1 approved reels ready (0.5 days)",
+    "last run failed for: scriptwriter, video_producer",
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 1,
-  "runway_days": 0.5,
-  "backlog": 35,
+  "ready": 2,
+  "runway_days": 1.0,
+  "backlog": 34,
   "course_progress": {
     "posted": 36,
     "planned_lessons": 74
   },
   "next_up": [
-    "scenario"
+    "scenario",
+    ":null"
   ],
   "parked": [
     "Kafka Consumer in Python (Avro)",
@@ -24,7 +25,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-24T21:50:37Z"
+      "at": "2026-12-25T14:40:10Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -32,7 +33,7 @@
     },
     "topic_scout": {
       "status": "ok",
-      "at": "2026-12-24T21:14:54Z"
+      "at": "2026-12-25T14:40:10Z"
     },
     "lesson_planner": {
       "status": "ok",
@@ -40,31 +41,31 @@
     },
     "research_agent": {
       "status": "ok",
-      "at": "2026-12-24T21:15:07Z"
+      "at": "2026-12-25T14:40:23Z"
     },
     "copyright_guard": {
       "status": "ok",
-      "at": "2026-12-24T21:15:07Z"
+      "at": "2026-12-25T14:40:23Z"
     },
     "scriptwriter": {
-      "status": "ok",
-      "at": "2026-12-24T21:43:36Z"
+      "status": "failed",
+      "at": "2026-12-25T15:45:07Z"
     },
     "hook_specialist": {
       "status": "ok",
-      "at": "2026-12-24T21:43:42Z"
+      "at": "2026-12-25T15:10:58Z"
     },
     "art_director": {
       "status": "ok",
-      "at": "2026-12-24T21:45:29Z"
+      "at": "2026-12-25T15:12:54Z"
     },
     "video_producer": {
-      "status": "ok",
-      "at": "2026-12-24T21:47:30Z"
+      "status": "failed",
+      "at": "2026-12-25T15:13:23Z"
     },
     "video_qa": {
       "status": "ok",
-      "at": "2026-12-24T21:50:00Z"
+      "at": "2026-12-25T15:16:02Z"
     },
     "engagement_analyst": {
       "status": "ok",
