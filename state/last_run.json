@@ -1,13 +1,12 @@
 {
   "workflow": "produce",
-  "run_id": "51801065029",
-  "finished": "2026-12-25T15:45:46Z",
+  "run_id": "51848736193",
+  "finished": "2026-12-25T21:56:12Z",
   "approved": [
-    ":null"
+    "Listing Parquet files on HDFS vs S3"
   ],
   "failed": [
-    "data-engineering--m01-t04-data-storage-basics--01",
-    "data-engineering--m01-t04-data-storage-basics--02"
+    "data-engineering--m01-t04-data-storage-basics--01"
   ],
-  "events": 19
+  "events": 14
 }

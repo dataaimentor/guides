@@ -1,49 +1,56 @@
 {
-  "run_id": "51801065029",
-  "checked": "2026-12-25T15:45:46Z",
+  "run_id": "51848736193",
+  "checked": "2026-12-25T21:56:12Z",
   "stats": {
-    "claimed": 3,
+    "claimed": 2,
     "approved": 1,
-    "tokens": 132469,
-    "tokens_per_approved": 132469,
+    "tokens": 87065,
+    "tokens_per_approved": 87065,
     "agents": {
-      "scriptwriter": 3,
-      "hook_specialist": 2,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 1,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 3
+      "research_agent": 2,
+      "copyright_guard": 2,
+      "scriptwriter": 2,
+      "hook_specialist": 2,
+      "art_director": 1,
+      "video_producer": 1,
+      "video_qa": 1
     },
-    "failed_runs": 2,
+    "failed_runs": 1,
     "qa_reels": 1,
-    "model_calls": 52,
-    "model_failures": 38
+    "model_calls": 39,
+    "model_failures": 32
   },
   "problems": [
     {
-      "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 1x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes",
+      "key": "failed:hook_specialist",
+      "title": "hook_specialist failed 1x",
+      "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-storage-basics--N used N of its N model tokens; stopping ",
       "severity": "high"
     },
     {
-      "key": "failed:video_producer",
-      "title": "video_producer failed 1x",
-      "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
+      "key": "junk:no_illustrations",
+      "title": "No illustrations were drawn",
+      "detail": "0 of 5 planned images across 1 reels; check the image chain (Cloudflare FLUX/SDXL)",
+      "severity": "high"
+    },
+    {
+      "key": "qa_skipped:vision_review",
+      "title": "QA check vision_review was skipped",
+      "detail": "skipped on 1 of 1 reels: the reel was approved without it",
       "severity": "high"
     },
     {
       "key": "provider:nvidia",
       "title": "Model provider nvidia fails most calls",
-      "detail": "14 of 14 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
+      "detail": "10 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b, openai/gpt-oss-20b",
       "severity": "medium",
       "retired": [
         "deepseek-ai/deepseek-v4.1-flash",
         "google/gemma-4-31b-it",
-        "nvidia/nemotron-3-ultra-550b-a55b"
+        "nvidia/nemotron-3-ultra-550b-a55b",
+        "openai/gpt-oss-20b"
       ]
     }
   ]

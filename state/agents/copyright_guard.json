@@ -1,8 +1,58 @@
 {
   "agent": "copyright_guard",
-  "runs": 72,
+  "runs": 74,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T21:13:28Z",
+      "finished": "2026-12-25T21:13:28Z",
+      "seconds": 0.02,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T21:13:27Z",
+      "finished": "2026-12-25T21:13:27Z",
+      "seconds": 0.02,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "github.com (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -253,72 +303,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T21:15:29Z",
-      "finished": "2026-12-22T21:15:29Z",
-      "seconds": 0.08,
-      "run_id": "51171606668",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T21:15:28Z",
-      "finished": "2026-12-22T21:15:28Z",
-      "seconds": 0.03,
-      "run_id": "51171606668",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Listing Parquet files on HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T14:40:23Z",
-    "finished": "2026-12-25T14:40:23Z",
-    "seconds": 0.01,
-    "run_id": "51801065029",
+    "started": "2026-12-25T21:13:28Z",
+    "finished": "2026-12-25T21:13:28Z",
+    "seconds": 0.02,
+    "run_id": "51848736193",
     "error": null,
     "log": [
-      "approved 3 of 3 facts from 3 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 3,
-        "of": 3,
+        "facts": 4,
+        "of": 4,
         "sources": [
+          "Wikipedia (open)",
           "arXiv (open)",
           "arXiv (open)",
           "Wikipedia (open)"
@@ -331,5 +334,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-25T15:45:46Z"
+  "updated": "2026-12-25T21:56:12Z"
 }

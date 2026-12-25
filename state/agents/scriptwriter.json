@@ -1,8 +1,78 @@
 {
   "agent": "scriptwriter",
-  "runs": 283,
+  "runs": 285,
   "failures": 181,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T21:15:12Z",
+      "finished": "2026-12-25T21:16:07Z",
+      "seconds": 55.37,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "[build_it / replace] 6 scenes, 109 words: replace > replace > code > terminal > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "a94e5e52cc9d",
+          "e825eb1f968a",
+          "bffb89efcbf0",
+          "0c75a01b75b0",
+          "f37bf7ca77ac"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "build_it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T21:15:00Z",
+      "finished": "2026-12-25T21:55:31Z",
+      "seconds": 2431.66,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "editor revision failed; keeping the first draft",
+        "[replace / badge] 6 scenes, 88 words: replace > replace > replace > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "2f3189fb4866",
+          "51a1f14b70a8",
+          "70eb57a82130",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5,
+          "critique_reason": "revision failed: LLMError"
+        },
+        "format": {
+          "format": "replace",
+          "device": "badge"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 22
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "failed",
@@ -337,76 +407,43 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "failed",
-      "started": "2026-12-22T21:17:42Z",
-      "finished": "2026-12-22T21:39:20Z",
-      "seconds": 1298.65,
-      "run_id": "51171606668",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): minimaxai/minimax-m2.7: groq/minimaxai/minimax-m2.7 HTTP 404: {\"error\":{\"message\":\"The model `minimaxai/minimax-m2.7` does not exist or you do not have access to it.\",\"type\":\"invalid_request_error\",\"code\":\"model_not_found\"}}\n | mistral-small-latest: mistral/mistral-small-latest HTTP 402: {\"object\":\"error\",\"message\":\"You need a subscription to access this API.\",\"type\":\"billing_no_api_budget_configured\",\"param\":null,\"code\":\"2314\",\"raw_status_code\":402} | mistral-large-latest: mistral/mistral-large-latest HTT",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "03ab46f4361d",
-          "ccb94f490939",
-          "adf43bedda46",
-          "435efef686d7"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 16
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "failed",
-      "started": "2026-12-22T21:17:09Z",
-      "finished": "2026-12-22T22:03:48Z",
-      "seconds": 2798.25,
-      "run_id": "51171606668",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): glm-4.7-flash: scenes[1].lines: item over 36 chars or empty: 'suite=context.create_expectati' | glm-4.7-flash: zai/glm-4.7-flash: LLMError: empty completion | glm-4.5-flash: scenes[1].lines: item over 36 chars or empty: 'suite=context.create_expectati' | glm-4.5-flash: scenes[1].lines: item over 36 chars or empty: 'suite=context.create_expectati'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "d474ec810bd1",
-          "557ce268e443",
-          "1b938a861488",
-          "a9de3c55d198",
-          "14a922825aaa"
-        ],
-        "research_facts": 4
-      },
-      "models": [],
-      "model_failures": 24
     }
   ],
   "last": {
     "subject": "Listing Parquet files on HDFS vs S3",
-    "status": "failed",
-    "started": "2026-12-25T15:15:21Z",
-    "finished": "2026-12-25T15:45:07Z",
-    "seconds": 1785.4,
-    "run_id": "51801065029",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 4 column 12 (char 67)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"numbered badge\",\\n  \"scenes\":' | openai/gpt-oss-20b: scenes[0].old: 20 chars, max 16 | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: 'spark = SparkSession.builder.g'",
-    "log": [],
+    "status": "ok",
+    "started": "2026-12-25T21:15:12Z",
+    "finished": "2026-12-25T21:16:07Z",
+    "seconds": 55.37,
+    "run_id": "51848736193",
+    "error": null,
+    "log": [
+      "[build_it / replace] 6 scenes, 109 words: replace > replace > code > terminal > flow > recap"
+    ],
     "decisions": {
       "recalled": [
+        "a94e5e52cc9d",
+        "e825eb1f968a",
+        "bffb89efcbf0",
         "0c75a01b75b0",
-        "f37bf7ca77ac",
-        "3e08e4b02ae3",
-        "4927dfe9f47a",
-        "abac9b44cf45"
+        "f37bf7ca77ac"
       ],
-      "research_facts": 3
+      "research_facts": 4,
+      "critique": {
+        "critique": "off"
+      },
+      "format": {
+        "format": "build_it",
+        "device": "replace"
+      }
     },
-    "models": [],
-    "model_failures": 12
+    "models": [
+      "groq:openai/gpt-oss-120b"
+    ],
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-25T15:45:46Z"
+  "updated": "2026-12-25T21:56:12Z"
 }

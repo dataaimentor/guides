@@ -1,8 +1,75 @@
 {
   "agent": "hook_specialist",
-  "runs": 80,
-  "failures": 4,
+  "runs": 82,
+  "failures": 5,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "failed",
+      "started": "2026-12-25T21:55:32Z",
+      "finished": "2026-12-25T21:55:33Z",
+      "seconds": 1.87,
+      "run_id": "51848736193",
+      "error": "BudgetExceeded: lesson data-engineering--m01-t04-data-storage-basics--01 used 61611 of its 60000 model tokens; stopping it for this run",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "a4e88549c2a8",
+          "6a754e89d847",
+          "e2fbd328146b",
+          "0354c74feca4",
+          "462e61c5ba38"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T21:16:07Z",
+      "finished": "2026-12-25T21:16:28Z",
+      "seconds": 20.77,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "picked [story] A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min. | cover versus: Runtime: 2 h vs 5 min (score 9.0, similarity 0.16)"
+      ],
+      "decisions": {
+        "recalled": [
+          "a4e88549c2a8",
+          "60661d5e50c7",
+          "afb26254a725",
+          "5ddf29a02896",
+          "a371b7db58bd"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "story",
+          "cover_arm": "versus",
+          "theta": 0.1127
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Runtime: 2 h vs 5 min",
+          "sticker": "Speed boost",
+          "a": "2 h",
+          "b": "5 min"
+        },
+        "hook": {
+          "spoken": "A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min.",
+          "pattern": "story",
+          "score": 9.0,
+          "adjusted": 9.0,
+          "candidates": 6
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -449,110 +516,17 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Migrating legacy CSV pipelines to JSON",
-      "status": "ok",
-      "started": "2026-12-21T15:24:12Z",
-      "finished": "2026-12-21T15:24:39Z",
-      "seconds": 26.59,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "picked [myth] Myth: CSV is always the fastest format for raw logs; in reality JSON adds structure with no speed penalty. | cover versus: CSV vs JSON: Which is truly faster? (score 8.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "462e61c5ba38",
-          "18f88d845341"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "myth",
-          "cover_arm": "versus",
-          "trials": 3
-        },
-        "cover": {
-          "style": "versus",
-          "title": "CSV vs JSON: Which is truly faster?",
-          "sticker": "Most choose CSV",
-          "a": "CSV",
-          "b": "JSON"
-        },
-        "hook": {
-          "spoken": "Myth: CSV is always the fastest format for raw logs; in reality JSON adds structure with no speed penalty.",
-          "pattern": "myth",
-          "score": 8.0,
-          "adjusted": 2.5,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Reading CSV vs JSON with Pandas",
-      "status": "ok",
-      "started": "2026-12-21T15:16:51Z",
-      "finished": "2026-12-21T15:16:58Z",
-      "seconds": 6.54,
-      "run_id": "50825457242",
-      "error": null,
-      "log": [
-        "picked [number] Only one argument is needed to correctly read JSON lines with Pandas. | cover number: ==1== argument loads.jsonl (score 9.0, similarity 0.06)"
-      ],
-      "decisions": {
-        "recalled": [
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "462e61c5ba38",
-          "5ddf29a02896"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "number",
-          "cover_arm": "number",
-          "theta": 0.1143
-        },
-        "cover": {
-          "style": "number",
-          "title": "==1== argument loads.jsonl",
-          "sticker": "Simple fix",
-          "big": "1"
-        },
-        "hook": {
-          "spoken": "Only one argument is needed to correctly read JSON lines with Pandas.",
-          "pattern": "number",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Immutable storage for raw data",
-    "status": "ok",
-    "started": "2026-12-25T15:09:44Z",
-    "finished": "2026-12-25T15:10:58Z",
-    "seconds": 74.27,
-    "run_id": "51801065029",
-    "error": null,
-    "log": [
-      "picked [costly_mistake] One accidental overwrite breaks your entire audit trail. Immutable storage stops this. | cover negative: ~~Overwriting~~ raw data is a ==fatal== error (score 9.0, similarity 0.11)"
-    ],
+    "status": "failed",
+    "started": "2026-12-25T21:55:32Z",
+    "finished": "2026-12-25T21:55:33Z",
+    "seconds": 1.87,
+    "run_id": "51848736193",
+    "error": "BudgetExceeded: lesson data-engineering--m01-t04-data-storage-basics--01 used 61611 of its 60000 model tokens; stopping it for this run",
+    "log": [],
     "decisions": {
       "recalled": [
         "a4e88549c2a8",
@@ -560,35 +534,13 @@
         "e2fbd328146b",
         "0354c74feca4",
         "462e61c5ba38"
-      ],
-      "ab_test": {
-        "experiment": "hook_pattern+cover_style",
-        "mode": "exploit",
-        "arm": "costly_mistake",
-        "cover_arm": "negative",
-        "theta": 0.1349
-      },
-      "cover": {
-        "style": "negative",
-        "title": "~~Overwriting~~ raw data is a ==fatal== error",
-        "sticker": "Breaks reproducibility",
-        "stamp": "STOP"
-      },
-      "hook": {
-        "spoken": "One accidental overwrite breaks your entire audit trail. Immutable storage stops this.",
-        "pattern": "costly_mistake",
-        "score": 9.0,
-        "adjusted": 9.0,
-        "candidates": 5
-      }
+      ]
     },
-    "models": [
-      "groq:qwen/qwen3.8-27b"
-    ],
-    "model_failures": 2
+    "models": [],
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-25T15:45:46Z"
+  "updated": "2026-12-25T21:56:12Z"
 }

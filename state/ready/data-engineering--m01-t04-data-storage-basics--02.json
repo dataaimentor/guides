@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--02",
+  "title": "Listing Parquet files on HDFS vs S3",
+  "domain": "data-engineering",
+  "run_id": "51848736193",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--02",
+  "sha256": "bac2c10488a9624cfd8afa98fe81af87a43c02e52964a8e1618a8c59f01943dd",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min.",
+    "pattern": "story",
+    "score": 9.0,
+    "why": "Shows dramatic before/after impact",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "story",
+      "cover_arm": "versus",
+      "theta": 0.1127
+    },
+    "cover_style": "versus",
+    "cover_title": "Runtime: 2 h vs 5 min"
+  },
+  "caption_preview": "📘 Comment LISTING and I'll DM you the free 30-page Listing Parquet files on HDFS vs S3 Guide PDF.\n\nRuntime: 2 h vs 5 min\n\nSpark can read Parquet from both HDFS ",
+  "created": "2026-12-25T21:38:27Z",
+  "meta": {
+    "format": "build_it",
+    "device": "replace",
+    "sources": 2,
+    "template": "window",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "LISTING",
+    "title": "Listing Parquet files on HDFS vs S3 Guide",
+    "pdf": "reel-listing.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--02",
+    "specific": true
+  }
+}

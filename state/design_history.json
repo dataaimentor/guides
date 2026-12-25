@@ -468,5 +468,17 @@
     "lesson_id": "data-engineering--m01-t03-core-data-formats--12",
     "at": "2026-12-25T15:16:03Z",
     "template": "stripes"
+  },
+  {
+    "layout": "centered",
+    "background": "dots",
+    "font_pair": "archivo",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h7",
+    "mood": "vivid",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--02",
+    "at": "2026-12-25T21:38:27Z",
+    "template": "window"
   }
 ]

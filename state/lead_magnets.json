@@ -100,5 +100,11 @@
     "title": ":null Guide",
     "pdf": "reel-null2.pdf",
     "pages": 30
+  },
+  "data-engineering--m01-t04-data-storage-basics--02": {
+    "keyword": "LISTING",
+    "title": "Listing Parquet files on HDFS vs S3 Guide",
+    "pdf": "reel-listing.pdf",
+    "pages": 30
   }
 }

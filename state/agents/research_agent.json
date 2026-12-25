@@ -1,8 +1,62 @@
 {
   "agent": "research_agent",
-  "runs": 83,
+  "runs": 85,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T21:13:27Z",
+      "finished": "2026-12-25T21:13:28Z",
+      "seconds": 1.04,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Scanning storage accounts for about 50% of query runtime in cloud data warehouses.",
+          "Parquet is the leading columnar file format for large‑scale analytics.",
+          "Apache Drill enables interactive analysis of massive datasets using distributed query execution.",
+          "Column‑oriented storage stores data by fields, improving compression and scan efficiency."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-25T21:13:23Z",
+      "finished": "2026-12-25T21:13:27Z",
+      "seconds": 3.98,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Turbolite provides a SQLite VFS that runs sub‑250 ms cold JOIN queries directly on data stored in Amazon S3.",
+          "Rust’s language design includes immutable data structures, helping developers avoid accidental overwrites in code."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -277,74 +331,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T21:15:28Z",
-      "finished": "2026-12-22T21:15:29Z",
-      "seconds": 1.14,
-      "run_id": "51171606668",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 6,
-          "approved": 6
-        },
-        "facts": [
-          "Parquet stores its schema in the file footer, while Avro embeds the schema within each file's header.",
-          "Parquet defaults to Snappy compression; Avro commonly uses Deflate as its default compression algorithm.",
-          "Parquet is a columnar storage format optimized for analytical queries, whereas Avro is a row-oriented format suited for event streaming.",
-          "The typical file extension for Parquet is \".parquet\" and for Avro is \".avro\"."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Great Expectations Suite for JSON Logs",
-      "status": "ok",
-      "started": "2026-12-22T21:15:24Z",
-      "finished": "2026-12-22T21:15:28Z",
-      "seconds": 3.59,
-      "run_id": "51171606668",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "JYCM adds unordered comparison capability to JSON diff, allowing flexible scenario customization.",
-          "JXES defines a JSON schema for event logs, enabling import/export in ProM.",
-          "Performance benchmarks show Jackson parser outperforms Simple JSON and GSON for JSON event logs.",
-          "JYCM includes a diff-result renderer that visualizes differences between JSON objects."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Listing Parquet files on HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T14:40:18Z",
-    "finished": "2026-12-25T14:40:23Z",
-    "seconds": 5.66,
-    "run_id": "51801065029",
+    "started": "2026-12-25T21:13:27Z",
+    "finished": "2026-12-25T21:13:28Z",
+    "seconds": 1.04,
+    "run_id": "51848736193",
     "error": null,
     "log": [
-      "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
@@ -352,18 +350,19 @@
         "approved": 6
       },
       "facts": [
-        "In cloud data warehouses, scanning data and the associated storage round trips consume about half of the overall query execution time.",
-        "Parquet dominates as the leading columnar format for analytics, providing native compression and column‑level filtering.",
-        "In column‑oriented storage, data is stored per column, which improves compression and speeds up selective column reads."
+        "Scanning storage accounts for about 50% of query runtime in cloud data warehouses.",
+        "Parquet is the leading columnar file format for large‑scale analytics.",
+        "Apache Drill enables interactive analysis of massive datasets using distributed query execution.",
+        "Column‑oriented storage stores data by fields, improving compression and scan efficiency."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-25T15:45:46Z"
+  "updated": "2026-12-25T21:56:12Z"
 }

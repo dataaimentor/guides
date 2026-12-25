@@ -1,8 +1,97 @@
 {
   "agent": "supervisor",
-  "runs": 232,
+  "runs": 235,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-25T21:56:12Z",
+      "finished": "2026-12-25T21:56:12Z",
+      "seconds": 0.01,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "1 reels approved into the buffer, 1 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          "Listing Parquet files on HDFS vs S3"
+        ],
+        "rejected_or_failed": [
+          "data-engineering--m01-t04-data-storage-basics--01"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 10,
+          "audience_insight": 20,
+          "fact": 260,
+          "taught": 36,
+          "style_rule": 0,
+          "hook_result": 44
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-25T21:13:23Z",
+      "finished": "2026-12-25T21:13:23Z",
+      "seconds": 0.0,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "claimed 2 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Immutable storage for raw data",
+          "Listing Parquet files on HDFS vs S3"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-25T21:13:23Z",
+      "finished": "2026-12-25T21:13:23Z",
+      "seconds": 0.0,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "buffer 2 ready, target 4 - making 2"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 132469,
+          "left_today": 367531,
+          "per_lesson": 60000,
+          "reels_that_fit": 2
+        },
+        "buffer": {
+          "ready": 2,
+          "target": 4,
+          "to_make": 2
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -267,128 +356,35 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-23T10:34:08Z",
-      "finished": "2026-12-23T10:34:08Z",
-      "seconds": 0.01,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "4 reels approved into the buffer, 0 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ],
-        "rejected_or_failed": [],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 10,
-          "audience_insight": 19,
-          "fact": 234,
-          "taught": 30,
-          "style_rule": 0,
-          "hook_result": 35
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-23T09:43:29Z",
-      "finished": "2026-12-23T09:43:29Z",
-      "seconds": 0.02,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "claimed 4 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-23T09:43:29Z",
-      "finished": "2026-12-23T09:43:29Z",
-      "seconds": 0.0,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "buffer 0 ready, target 4 - making 4"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 0,
-          "left_today": 500000,
-          "per_lesson": 60000,
-          "reels_that_fit": 4
-        },
-        "buffer": {
-          "ready": 0,
-          "target": 4,
-          "to_make": 4
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-25T15:45:46Z",
-    "finished": "2026-12-25T15:45:46Z",
+    "started": "2026-12-25T21:56:12Z",
+    "finished": "2026-12-25T21:56:12Z",
     "seconds": 0.01,
-    "run_id": "51801065029",
+    "run_id": "51848736193",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 2 sent back to the backlog"
+      "1 reels approved into the buffer, 1 sent back to the backlog"
     ],
     "decisions": {
       "approved": [
-        ":null"
+        "Listing Parquet files on HDFS vs S3"
       ],
       "rejected_or_failed": [
-        "data-engineering--m01-t04-data-storage-basics--01",
-        "data-engineering--m01-t04-data-storage-basics--02"
+        "data-engineering--m01-t04-data-storage-basics--01"
       ],
       "memory": {
         "new": 0,
         "expired": 0,
         "qa_lesson": 10,
         "audience_insight": 20,
-        "fact": 254,
+        "fact": 260,
         "taught": 36,
         "style_rule": 0,
-        "hook_result": 43
+        "hook_result": 44
       }
     },
     "models": [],
@@ -397,5 +393,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-25T15:45:52Z"
+  "updated": "2026-12-25T21:56:20Z"
 }

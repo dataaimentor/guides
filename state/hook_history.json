@@ -238,5 +238,11 @@
     "pattern": "costly_mistake",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t03-core-data-formats--12"
+  },
+  {
+    "spoken": "A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min.",
+    "pattern": "story",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--02"
   }
 ]

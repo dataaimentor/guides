@@ -1,8 +1,93 @@
 {
   "agent": "art_director",
-  "runs": 106,
+  "runs": 107,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Listing Parquet files on HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-25T21:16:28Z",
+      "finished": "2026-12-25T21:19:25Z",
+      "seconds": 176.18,
+      "run_id": "51848736193",
+      "error": null,
+      "log": [
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+        "cover plate: template window via Inkscape + pillow"
+      ],
+      "decisions": {
+        "world": "A sleek data‑engineer workspace with muted teal walls, a glass desk, and glowing server racks beyond the window.",
+        "scene_plan": [
+          {
+            "art": "A minimal white panel with a large centered badge #01, a bold title in Archivo, and a subtle diagonal teal gradient; lower‑left space reserved for the mascot.",
+            "mascot": "big"
+          },
+          {
+            "art": "A calm half‑frame showing a file‑folder icon on the left, empty space on right; a red X will appear over the old HDFS icon when spoken.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Same layout mirrored, now a cloud icon representing S3 appears; the red X fades, highlighting the new icon.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A simple flow diagram on a light slate background, arrows moving from a terminal to storage nodes; the voice triggers each arrow’s slide.",
+            "mascot": "none"
+          },
+          {
+            "art": "A clean card with a check‑mark badge, the title recap, and a faint pulse on the badge; the background darkens slightly for emphasis.",
+            "mascot": "none"
+          }
+        ],
+        "concept": "Parquet Paths: HDFS vs S3",
+        "brief": "Use a vivid, teal‑leaning palette anchored at hue 216 with a 150° complementary offset. Layout is centered, clean, and neutral; Archivo font provides editorial weight with a single *italic accent* per headline. Cover shows the badge #01 and title front‑and‑center, a diagonal teal gradient and the mascot big in bottom‑left. In each replace scene the eye lands on the old storage icon, then a red X slides in as the voice names it, followed by the new icon sliding in; the recurring badge stays top‑right. Code and terminal panels stay on a plain background while the flow diagram animates arrows in sync with narration. Recap ends on a check‑mark badge with a subtle pulse, inviting the viewer to follow for the next lesson.",
+        "design": {
+          "layout": "centered",
+          "background": "dots",
+          "font_pair": "archivo",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h7",
+          "mood": "vivid",
+          "motion": "calm",
+          "palette": {
+            "bg": "#1e5cb8",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "transition: slide -> push"
+          ]
+        },
+        "illustrations": {
+          "made": 0,
+          "planned": 5,
+          "models": []
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--02/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": false
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -848,166 +933,86 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T15:12:24Z",
-      "finished": "2026-12-22T15:17:08Z",
-      "seconds": 284.08,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "Compressed columns, clear schema | sticker / archivo / zoom / mesh / dark h9 | adjusted: base_hue moved to 290 (away from recent colours)",
-        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a sleek data engineering lab with glass walls, dim ambient light, and rows of servers humming",
-        "scene_plan": [
-          {
-            "art": "a large open notebook on a dark desk, a glowing Parquet feather and an Avro brick floating above, soft light from a side lamp",
-            "mascot": "big"
-          },
-          {
-            "art": "half of the frame shows a dense stack of tiny blue cubes representing Parquet compression, the other half a stack of red cylinders representing Avro, with a central split line",
-            "mascot": "corner"
-          },
-          {
-            "art": "a cluttered CSV sheet spilling over a desk, a red X hovering over it, next to a sleek Parquet file glowing green",
-            "mascot": "none"
-          },
-          {
-            "art": "an old Avro schema diagram cracked, a red X over it, beside a clean Parquet schema blueprint shining with highlighted fields",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "a simple whiteboard with two checkmarks, one beside a Parquet icon, another beside an Avro icon, light from a ceiling panel",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Compressed columns, clear schema",
-        "brief": "Use a dark matte background with a muted teal accent hue near 89. The sticker layout drives bold black sans tiles, thick outlines and a yellow highlighter for key words. In the cover the eye lands on the floating Parquet feather and Avro brick; they pop as the voice says the title, while the numbered badge slides in from the left. In the compare scene the split line appears first, then the blue cubes and red cylinders slide outward as each format is named. Each replace scene drops a red X then the new file icon fades in. Terminal panels slide up with typed commands synced to speech. The recap fades in a whiteboard with checkmarks as the final call to follow.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h9",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#1e0d21",
-            "ink": "#f8f6f9",
-            "accent": "#67f04c"
-          },
-          "variety_changes": [
-            "base_hue moved to 290 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 5,
-          "planned": 5,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--05/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "Listing Parquet files on HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T15:10:58Z",
-    "finished": "2026-12-25T15:12:54Z",
-    "seconds": 116.41,
-    "run_id": "51801065029",
+    "started": "2026-12-25T21:16:28Z",
+    "finished": "2026-12-25T21:19:25Z",
+    "seconds": 176.18,
+    "run_id": "51848736193",
     "error": null,
     "log": [
-      "Immutable raw data vault | sticker / archivo / fade / grid / light h5 | adjusted: transition: slide -> fade; base_hue moved to 156 (away from recent colours)",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
+      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
+      "cover plate: template window via Inkscape + pillow"
     ],
     "decisions": {
-      "world": "A sleek data‑lake office at dusk, glass walls reveal rows of storage racks glowing soft amber.",
+      "world": "A sleek data‑engineer workspace with muted teal walls, a glass desk, and glowing server racks beyond the window.",
       "scene_plan": [
         {
-          "art": "A wide view of the office floor with a clean glass wall, soft amber light spilling onto a minimalist desk; upper half empty for headline.",
+          "art": "A minimal white panel with a large centered badge #01, a bold title in Archivo, and a subtle diagonal teal gradient; lower‑left space reserved for the mascot.",
           "mascot": "big"
         },
         {
-          "art": "A close‑up of a server rack labeled ‘raw bucket’, a red X hovers over a leaking bucket, new sealed container appears beside it.",
+          "art": "A calm half‑frame showing a file‑folder icon on the left, empty space on right; a red X will appear over the old HDFS icon when spoken.",
           "mascot": "corner"
         },
         {
-          "art": "A floating tile shows a data file icon, the old version fades, a bright checkmark slides in, highlighting the immutable flag.",
+          "art": "Same layout mirrored, now a cloud icon representing S3 appears; the red X fades, highlighting the new icon.",
           "mascot": "none"
         },
         {
-          "art": "A schematic diagram of a storage pipeline, the cracked pipe morphs into a solid pipe, arrows animate to illustrate the swap.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "A hand‑drawn ledger page flips, the mutable entry is crossed out, a new immutable entry glows, reinforcing the rule.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "The office view returns, the sealed container sits prominently on the desk, a subtle pulse emphasizes the call‑to‑follow.",
-          "mascot": "corner"
+          "art": "A simple flow diagram on a light slate background, arrows moving from a terminal to storage nodes; the voice triggers each arrow’s slide.",
+          "mascot": "none"
+        },
+        {
+          "art": "A clean card with a check‑mark badge, the title recap, and a faint pulse on the badge; the background darkens slightly for emphasis.",
+          "mascot": "none"
         }
       ],
-      "concept": "Immutable raw data vault",
-      "brief": "Use a light palette centered on hue 89 with soft amber accents. Cover shows a bold sticker headline in heavy black sans, numbered badge #01 top‑left, and a bright yellow highlighter underline. Each replace scene introduces one tile or icon; the eye lands first on the central graphic, then a motion cue follows the spoken word, swapping the old element for the new. The recurring numbered badge appears in the upper right of every replace panel, incrementing. Motion stays punchy with quick slide transitions. Recap returns to the office view, badge #05 fades in, and a subtle pulse invites the viewer to follow for more.",
+      "concept": "Parquet Paths: HDFS vs S3",
+      "brief": "Use a vivid, teal‑leaning palette anchored at hue 216 with a 150° complementary offset. Layout is centered, clean, and neutral; Archivo font provides editorial weight with a single *italic accent* per headline. Cover shows the badge #01 and title front‑and‑center, a diagonal teal gradient and the mascot big in bottom‑left. In each replace scene the eye lands on the old storage icon, then a red X slides in as the voice names it, followed by the new icon sliding in; the recurring badge stays top‑right. Code and terminal panels stay on a plain background while the flow diagram animates arrows in sync with narration. Recap ends on a check‑mark badge with a subtle pulse, inviting the viewer to follow for the next lesson.",
       "design": {
-        "layout": "sticker",
-        "background": "grid",
+        "layout": "centered",
+        "background": "dots",
         "font_pair": "archivo",
-        "transition": "fade",
+        "transition": "push",
         "caption_style": "reveal",
-        "hue_family": "h5",
-        "mood": "light",
-        "motion": "punchy",
+        "hue_family": "h7",
+        "mood": "vivid",
+        "motion": "calm",
         "palette": {
-          "bg": "#ebf9f4",
-          "ink": "#0e251c",
-          "accent": "#c610b4"
+          "bg": "#1e5cb8",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
         "variety_changes": [
-          "transition: slide -> fade",
-          "base_hue moved to 156 (away from recent colours)"
+          "transition: slide -> push"
         ]
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
-        "models": [
-          "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-        ]
+        "made": 0,
+        "planned": 5,
+        "models": []
       },
       "design_plate": {
-        "template": "stripes",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
+        "template": "window",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--02/design/cover_plate.png",
         "raster": "pillow",
-        "illustration": true
+        "illustration": false
       }
     },
     "models": [
@@ -1018,5 +1023,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-25T15:45:46Z"
+  "updated": "2026-12-25T21:56:12Z"
 }
