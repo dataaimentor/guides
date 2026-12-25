@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-25T15:45:46Z",
+  "checked": "2026-12-25T19:07:26Z",
   "level": "red",
   "problems": [
     "last run failed for: scriptwriter, video_producer",
@@ -25,7 +25,7 @@
   "agents": {
     "supervisor": {
       "status": "ok",
-      "at": "2026-12-25T14:40:10Z"
+      "at": "2026-12-25T15:45:46Z"
     },
     "curriculum_architect": {
       "status": "ok",
@@ -73,7 +73,7 @@
     },
     "flow_monitor": {
       "status": "ok",
-      "at": "2026-12-24T21:50:46Z"
+      "at": "2026-12-25T15:45:52Z"
     },
     "publisher": {
       "status": "ok",
