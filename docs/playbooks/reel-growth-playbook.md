@@ -60,3 +60,21 @@ Film or superhero clips, face-swaps of real people, people-search, temporary-num
 ## Skill repos the analysis names (checked 25 Dec 2026, none installed)
 
 heygen-com/hyperframes (Apache-2.0, free local renderer), lottiefiles/motion-design-skill (MIT, markdown only), blader/humanizer (MIT, ships scripts), Jakeschincariol/instagram-agent-skill (MIT, local Python tools, never posts), coreyhaines31/marketingskills, anthropics/skills, remotion-dev/skills. Read a repo's scripts before installing it; none may post, like, follow or DM from our account. Nothing paid.
+
+## Sound like the owner explaining (added 25 Dec 2026)
+
+- Narration is written the way he talks: short spoken sentences, one idea per line, contractions.
+- Every scene has a mood: excited (hook, call to action), curious (questions), surprised (the reveal), serious (warnings), calm (the fix). A scene can set `emotion` itself; otherwise `engine/expressive.py` tags it.
+- Pauses after each scene are uneven on purpose: longer after a question and before the reveal, short inside an explanation.
+- His cloned voice follows the mood: Chatterbox acts it out more or less; IndicF5 uses his clip for that mood when he records one (secrets `VOICE_REF_EXCITED_B64`, `VOICE_REF_CURIOUS_B64`, `VOICE_REF_CALM_B64`, `VOICE_REF_SURPRISED_B64`, `VOICE_REF_SERIOUS_B64`). Kokoro, the backup, changes pace with the mood.
+- Never robotic: a clone that comes out flat (pitch spread under 1 semitone) is skipped for the next voice.
+- Sound: the existing ambient bed under the whole reel, a whoosh on each scene change, a pop on key lines, one reaction sound at the reveal, a chime on the fix, all well under the voice.
+- Sound effects only from `engine/sfx.py` (synthesised by us: faaah, bruh, boom, sad trombone, buzzer, correct, record scratch, dun-dun, crickets, ta-da, whoosh, pop) or CC0 / royalty-free files listed in `assets/sfx/library.json`. Never ripped film, TV, song or meme audio.
+- Switches: `VOICE_EXPRESSIVE=off`, `SFX=off`.
+
+## News-style reels (added 25 Dec 2026)
+
+- A funny hook about the news, our own stickers and animations, and a take that starts a debate.
+- The take is framed as an opinion or a question ("Hot take: ...?"), never stated as fact.
+- Facts stay exact: source and date on screen, no exaggerated numbers for the joke.
+- Never tag, mention or show another account's content unless the owner names it; never mock a real person.

@@ -70,20 +70,36 @@ def wer(ref: str, hyp: str) -> float:
     return d[len(h)] / len(r)
 
 
-def indicf5(lines: list[str], ref: Path, out_dir: Path, budget: float, max_wer: float) -> None:
+# Mood -> Chatterbox expressiveness (0.5 is neutral), same as engine/expressive.py.
+EXAGGERATION = {"excited": 0.7, "surprised": 0.65, "curious": 0.5, "serious": 0.38, "calm": 0.3}
+
+
+def indicf5(lines: list[str], ref: Path, out_dir: Path, budget: float, max_wer: float,
+            moods: list | None = None, ref_dir: Path | None = None) -> None:
     import numpy as np
     from transformers import AutoModel
     started = time.monotonic()
     ref_text = _transcribe(ref)
     if len(ref_text.split()) < 5:
         raise RuntimeError("could not transcribe the reference clip")
+    refs = {None: (ref, ref_text)}
+
+    def _ref_for(mood):
+        # his clip for this mood when recorded (IndicF5 copies the clip's mood)
+        if mood not in refs:
+            clip = ref_dir / f"ref_{mood}.wav" if ref_dir and mood else None
+            words = _transcribe(clip) if clip and clip.exists() else ""
+            refs[mood] = (clip, words) if len(words.split()) >= 5 else refs[None]
+        return refs[mood]
+
     model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
     for k, text in enumerate(lines):
         pieces = []
+        clip, words = _ref_for((moods or [None] * len(lines))[k])
         for sent in _sentences(text):
             if time.monotonic() - started > budget:
                 raise TimeoutError(f"indicf5 over {budget:.0f}s budget at line {k}")
-            a = np.asarray(model(sent, ref_audio_path=str(ref), ref_text=ref_text))
+            a = np.asarray(model(sent, ref_audio_path=str(clip), ref_text=words))
             if a.dtype == np.int16:
                 a = a.astype("float32") / 32768.0
             pieces += [a.astype("float32").reshape(-1), np.zeros(int(24000 * 0.08), dtype="float32")]
@@ -95,7 +111,7 @@ def indicf5(lines: list[str], ref: Path, out_dir: Path, budget: float, max_wer: 
             raise RuntimeError(f"indicf5 English unclear on line {k} (word error rate {score:.2f} > {max_wer})")
 
 
-def chatterbox(lines: list[str], ref: Path, out_dir: Path, budget: float) -> None:
+def chatterbox(lines: list[str], ref: Path, out_dir: Path, budget: float, moods: list | None = None) -> None:
     import numpy as np
     import torch
     from chatterbox.tts import ChatterboxTTS
@@ -109,7 +125,8 @@ def chatterbox(lines: list[str], ref: Path, out_dir: Path, budget: float) -> Non
         for sent in _sentences(text, limit=260):
             if time.monotonic() - started > budget:
                 raise TimeoutError(f"chatterbox over {budget:.0f}s budget at line {k}")
-            wav = model.generate(sent, exaggeration=0.4, cfg_weight=0.3, temperature=0.7)
+            ex = EXAGGERATION.get((moods or [None] * len(lines))[k] or "", 0.4)
+            wav = model.generate(sent, exaggeration=ex, cfg_weight=0.3, temperature=0.7)
             pieces += [wav.squeeze(0).cpu().numpy().astype("float32"), gap]
         _write(out_dir / f"line_{k}.wav", np.concatenate(pieces), model.sr)
 
@@ -122,13 +139,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--budget", type=float, default=600.0)
     ap.add_argument("--max-wer", type=float, default=0.25)
+    ap.add_argument("--moods", type=Path, help="JSON list of one mood per line")
+    ap.add_argument("--ref-dir", type=Path, help="folder of ref_<mood>.wav clips (indicf5)")
     a = ap.parse_args(argv)
     lines = json.loads(a.lines.read_text(encoding="utf-8"))
+    moods = json.loads(a.moods.read_text(encoding="utf-8")) if a.moods else None
     a.out_dir.mkdir(parents=True, exist_ok=True)
     if a.mode == "indicf5":
-        indicf5(lines, a.ref, a.out_dir, a.budget, a.max_wer)
+        indicf5(lines, a.ref, a.out_dir, a.budget, a.max_wer, moods, a.ref_dir)
     else:
-        chatterbox(lines, a.ref, a.out_dir, a.budget)
+        chatterbox(lines, a.ref, a.out_dir, a.budget, moods)
     return 0
 
 
