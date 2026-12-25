@@ -1,0 +1,33 @@
+{
+  "query": "Listing Parquet files on HDFS vs S3",
+  "fetched": "2026-12-25T14:40:19Z",
+  "results": [
+    {
+      "title": "Apache Drill",
+      "url": "https://en.wikipedia.org/wiki/Apache_Drill",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Apache Drill is an open-source software framework that supports data-intensive distributed applications for interactive analysis of large-scale datasets. Built chiefly by contributions from developers from MapR, Drill is inspired by Google's Dremel system. Drill is an Apache top-level project.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Oasis: Hiding the Cost of Querying Parquet Files in the Datapath",
+      "url": "http://arxiv.org/abs/2608.02268v1",
+      "publisher": "arXiv",
+      "date": "2026-08-03",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Cloud-native database systems disaggregate compute and storage resources to improve cost efficiency over traditional monolithic architectures through elasticity and resource pooling. Studies of production data warehouse workloads show that scans (including round trips to storage) account for roughly half of total query runtime. Data lakes and lakehouses amplify this bottleneck through per-query decoding of storage-optimized, compressed file formats such as Parquet. As storage and network bandwidth continue to outpace CPU cost-performance, the CPU cycles spent on decoding increasingly undermine the cloud's cost-efficiency promise. This has led to a wave of specialization across the stack with",
+      "source": "arxiv"
+    },
+    {
+      "title": "Spatial Parquet: A Column File Format for Geospatial Data Lakes [Extended Version]",
+      "url": "http://arxiv.org/abs/2209.02158v1",
+      "publisher": "arXiv",
+      "date": "2022-09-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Modern data analytics applications prefer to use column-storage formats due to their improved storage efficiency through encoding and compression. Parquet is the most popular file format for column data storage that provides several of these benefits out of the box. However, geospatial data is not readily supported by Parquet. This paper introduces Spatial Parquet, a Parquet extension that efficiently supports geospatial data. Spatial Parquet inherits all the advantages of Parquet for non-spatial data, such as rich data types, compression, and column/row filtering. Additionally, it adds three new features to accommodate geospatial data. First, it introduces a geospatial data type that can en",
+      "source": "arxiv"
+    }
+  ]
+}
