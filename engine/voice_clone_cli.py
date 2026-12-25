@@ -92,7 +92,7 @@ def indicf5(lines: list[str], ref: Path, out_dir: Path, budget: float, max_wer: 
             refs[mood] = (clip, words) if len(words.split()) >= 5 else refs[None]
         return refs[mood]
 
-    model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True)
+    model = AutoModel.from_pretrained("ai4bharat/IndicF5", trust_remote_code=True, low_cpu_mem_usage=False)  # build on CPU, not the "meta" device
     for k, text in enumerate(lines):
         pieces = []
         clip, words = _ref_for((moods or [None] * len(lines))[k])

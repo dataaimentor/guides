@@ -37,7 +37,7 @@ Two reels broke out (171K and 87K plays): a big, specific result in the first 2 
 - Each element animates in under a second with ease-out timing.
 - Motion vocabulary: word-by-word title for the hook, word-pop captions with key words in one accent colour, bars that count up for numbers, a ring counter for progress, a cursor zoom for tool demos.
 - One accent colour per frame; headline under 8 words, body under 25 words; keep the top and bottom safe zones clear.
-- Voice: the owner's cloned voice by default (IndicF5, then Chatterbox), Kokoro then Piper as backup (see `engine/voice_clone.py`); short chunks, punctuation for pauses, respell terms that come out wrong.
+- Voice: the owner's cloned voice by IndicF5 first, then Kokoro, then Piper (owner, 25 Dec: Chatterbox doesn't sound like him) (see `engine/voice_clone.py`); short chunks, punctuation for pauses, respell terms that come out wrong.
 
 ## Video QA
 

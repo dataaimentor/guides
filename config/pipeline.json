@@ -294,10 +294,9 @@
       },
       "clone": {
         "engines": [
-          "indicf5",
-          "chatterbox"
+          "indicf5"
         ],
-        "note": "Owner's cloned voice, default since 25 Dec 2026 when the VOICE_REF_B64 secret is set (engine/voice_clone.py). IndicF5 (MIT, gated on Hugging Face: needs HF_TOKEN with access) then Chatterbox (MIT); Kokoro then Piper stay as the backup. VOICE_CLONE=off turns it off."
+        "note": "Owner's cloned voice by IndicF5 (MIT, gated on Hugging Face: needs HF_TOKEN with access) when the VOICE_REF_B64 secret is set (engine/voice_clone.py); otherwise, or if it fails, Kokoro then Piper. Owner, 25 Dec 2026: 'Only indus is good. Then kokoro.' Chatterbox only if VOICE_ENGINES names it. VOICE_CLONE=off turns the clone off."
       }
     },
     "asr": {

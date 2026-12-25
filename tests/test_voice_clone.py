@@ -57,8 +57,19 @@ class VoiceCloneTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"VOICE_REF_B64": "abc", "VOICE_CLONE": "off"}):
             self.assertFalse(voice_clone.enabled())
 
+    def test_default_is_indicf5_then_kokoro(self):
+        """Owner, 25 Dec 2026: "Only indus is good. Then kokoro." for all repos."""
+        env = {"VOICE_REF_B64": _ref_b64(self.tmp), "VOICE_CLONE": "on",
+               "VOICE_INDICF5_PYTHON": sys.executable, "VOICE_CLONE_PYTHON": sys.executable}
+        with mock.patch.dict(os.environ, env):
+            os.environ.pop("VOICE_ENGINES", None)
+            self.assertEqual(voice_clone.engines(), ["indicf5"])
+            with mock.patch.object(voice_clone, "CLI", self.cli):  # fake IndicF5 is gated
+                self.assertIsNone(voice_clone.synth_scenes(["one line"], self.tmp / "d"))  # Kokoro speaks
+
     def test_indicf5_first_then_chatterbox_when_gated(self):
         env = {"VOICE_REF_B64": _ref_b64(self.tmp), "VOICE_CLONE": "on",
+               "VOICE_ENGINES": "indicf5,chatterbox",  # Chatterbox only when named (25 Dec)
                "VOICE_INDICF5_PYTHON": sys.executable, "VOICE_CLONE_PYTHON": sys.executable,
                "VOICE_TEMPO": "1.1",
                # the fake writes a pure tone, which the flat-voice check rightly

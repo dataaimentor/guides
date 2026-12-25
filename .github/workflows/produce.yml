@@ -101,7 +101,7 @@ jobs:
           path: |
             ~/voiceclone
             ~/indicf5
-          key: guides-voiceclone-v1-py311
+          key: guides-voiceclone-v3-py311
       - name: Install cloned voice (only when VOICE_REF_B64 is set)
         env:
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
@@ -111,13 +111,13 @@ jobs:
             echo "Cloned voice off (no VOICE_REF_B64 secret, or VOICE_CLONE=off): Kokoro speaks."
             exit 0
           fi
-          if ! "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+          if ! "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper, datasets" 2>/dev/null; then
             rm -rf "$HOME/indicf5"; python -m venv "$HOME/indicf5"
             "$HOME/indicf5/bin/pip" install -q --upgrade pip
             "$HOME/indicf5/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-            "$HOME/indicf5/bin/pip" install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile || echo "IndicF5 install failed: Chatterbox will speak"
+            "$HOME/indicf5/bin/pip" install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile "pyarrow<18" "transformers<4.50" || echo "IndicF5 install failed: Chatterbox will speak"
           fi
-          if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+          if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper, datasets" 2>/dev/null; then
             echo "VOICE_INDICF5_PYTHON=$HOME/indicf5/bin/python" >> "$GITHUB_ENV"
           fi
           if ! "$HOME/voiceclone/bin/python" -c "import chatterbox" 2>/dev/null; then
