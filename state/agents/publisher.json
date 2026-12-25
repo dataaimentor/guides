@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 56,
+  "runs": 57,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-25T14:39:01Z",
+      "finished": "2026-12-25T14:39:07Z",
+      "seconds": 6.3,
+      "run_id": "51800948621",
+      "error": null,
+      "log": [
+        "released reel-2026-12-25-null - Zapier posts it to Instagram; saved archive/reel-2026-12-25-null.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-25-null",
+          "title": ":null",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-25-null",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -270,53 +296,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-20T14:40:16Z",
-      "finished": "2026-12-20T14:40:23Z",
-      "seconds": 7.09,
-      "run_id": "50638725431",
-      "error": null,
-      "log": [
-        "released reel-2026-12-20-data-contracts-testing-frameworks - Zapier posts it to Instagram; saved archive/reel-2026-12-20-data-contracts-testing-frameworks.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-20-data-contracts-testing-frameworks",
-          "title": "Data Contracts & Testing Frameworks",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-20-data-contracts-testing-frameworks",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-25T10:32:33Z",
-    "finished": "2026-12-25T10:32:38Z",
-    "seconds": 4.6,
-    "run_id": "51770926071",
+    "started": "2026-12-25T14:39:01Z",
+    "finished": "2026-12-25T14:39:07Z",
+    "seconds": 6.3,
+    "run_id": "51800948621",
     "error": null,
     "log": [
-      "released reel-2026-12-25-code-hint - Zapier posts it to Instagram; saved archive/reel-2026-12-25-code-hint.mp4"
+      "released reel-2026-12-25-null - Zapier posts it to Instagram; saved archive/reel-2026-12-25-null.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-25-code-hint",
-        "title": "code_hint",
+        "tag": "reel-2026-12-25-null",
+        "title": ":null",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-25-code-hint",
+        "tag": "reel-2026-12-25-null",
         "verified": true,
         "attempt": 1
       }
@@ -327,5 +327,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-25T10:32:38Z"
+  "updated": "2026-12-25T14:39:07Z"
 }
