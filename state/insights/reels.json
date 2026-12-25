@@ -1,6 +1,82 @@
 {
-  "updated": "2026-12-24T19:47:01Z",
+  "updated": "2026-12-25T19:45:19Z",
   "reels": [
+    {
+      "id": "17921539263515038",
+      "ts": "2026-12-25T14:48:45+0000",
+      "title": ":null",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t03-core-data-formats--10",
+      "hook_pattern": "story",
+      "cover_style": "warning",
+      "critique": "off",
+      "views": 35.0,
+      "reach": 32.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "retention": 0.094,
+      "watch_s": 1.51,
+      "engagement": 0.0,
+      "score": 0.1478
+    },
+    {
+      "id": "18111963431322733",
+      "ts": "2026-12-25T10:36:11+0000",
+      "title": "code_hint",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t03-core-data-formats--09",
+      "hook_pattern": "contrarian",
+      "cover_style": "negative",
+      "critique": "off",
+      "views": 80.0,
+      "reach": 74.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "retention": 0.154,
+      "watch_s": 2.25,
+      "engagement": 0.0541,
+      "score": 0.3996
+    },
+    {
+      "id": "18119749031125371",
+      "ts": "2026-12-25T09:51:23+0000",
+      "title": "Decision matrix for storage vs transfer",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t03-core-data-formats--08",
+      "hook_pattern": "challenge",
+      "cover_style": "versus",
+      "critique": "off",
+      "views": 122.0,
+      "reach": 95.0,
+      "saves": 3.0,
+      "shares": 0.0,
+      "retention": 0.126,
+      "watch_s": 4.41,
+      "engagement": 0.1158,
+      "score": 0.5456
+    },
+    {
+      "id": "18130854376919464",
+      "ts": "2026-12-25T03:31:17+0000",
+      "title": "This query loses a day of sales",
+      "format": "other",
+      "pipeline": false,
+      "lesson_id": null,
+      "hook_pattern": null,
+      "cover_style": null,
+      "critique": null,
+      "views": 139.0,
+      "reach": 116.0,
+      "saves": 2.0,
+      "shares": 0.0,
+      "retention": 0.082,
+      "watch_s": 2.69,
+      "engagement": 0.0603,
+      "score": 0.3374
+    },
     {
       "id": "18135183280691287",
       "ts": "2026-12-24T14:50:27+0000",
@@ -11,14 +87,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": "on",
-      "views": 53.0,
-      "reach": 45.0,
-      "saves": 0.0,
+      "views": 107.0,
+      "reach": 100.0,
+      "saves": 2.0,
       "shares": 0.0,
-      "retention": 0.122,
-      "watch_s": 2.67,
-      "engagement": 0.0444,
-      "score": 0.3392
+      "retention": 0.099,
+      "watch_s": 3.49,
+      "engagement": 0.1,
+      "score": 0.4936
     },
     {
       "id": "18121836134277974",
@@ -30,14 +106,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": "on",
-      "views": 31.0,
-      "reach": 26.0,
-      "saves": 0.0,
+      "views": 66.0,
+      "reach": 59.0,
+      "saves": 1.0,
       "shares": 0.0,
-      "retention": 0.214,
-      "watch_s": 2.87,
-      "engagement": 0.0,
-      "score": 0.3249
+      "retention": 0.161,
+      "watch_s": 2.35,
+      "engagement": 0.0678,
+      "score": 0.4515
     },
     {
       "id": "17973124884239269",
@@ -49,14 +125,14 @@
       "hook_pattern": "story",
       "cover_style": "warning",
       "critique": "off",
-      "views": 51.0,
-      "reach": 46.0,
+      "views": 53.0,
+      "reach": 48.0,
       "saves": 1.0,
       "shares": 0.0,
-      "retention": 0.022,
-      "watch_s": 4.08,
-      "engagement": 0.0652,
-      "score": 0.3047
+      "retention": 0.043,
+      "watch_s": 4.11,
+      "engagement": 0.0625,
+      "score": 0.3234
     },
     {
       "id": "17893895127622449",
@@ -68,14 +144,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 70.0,
-      "reach": 58.0,
+      "views": 72.0,
+      "reach": 59.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.115,
-      "watch_s": 12.33,
-      "engagement": 0.0345,
-      "score": 0.4472
+      "retention": 0.129,
+      "watch_s": 12.39,
+      "engagement": 0.0339,
+      "score": 0.4629
     },
     {
       "id": "18119259995608168",
@@ -87,14 +163,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 114.0,
-      "reach": 103.0,
+      "views": 115.0,
+      "reach": 104.0,
       "saves": 0.0,
       "shares": 0.0,
       "retention": 0.028,
       "watch_s": 1.15,
       "engagement": 0.0,
-      "score": 0.058
+      "score": 0.0581
     },
     {
       "id": "18123283874095533",
@@ -125,14 +201,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 114.0,
-      "reach": 85.0,
+      "views": 116.0,
+      "reach": 86.0,
       "saves": 0.0,
       "shares": 1.0,
       "retention": 0.057,
       "watch_s": 1.77,
-      "engagement": 0.0588,
-      "score": 0.2831
+      "engagement": 0.0581,
+      "score": 0.281
     },
     {
       "id": "18032619794869406",
@@ -151,7 +227,7 @@
       "retention": 0.074,
       "watch_s": 2.42,
       "engagement": 0.0101,
-      "score": 0.1713
+      "score": 0.1711
     },
     {
       "id": "18120199409127610",
@@ -163,14 +239,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 136.0,
-      "reach": 125.0,
+      "views": 137.0,
+      "reach": 126.0,
       "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.113,
-      "watch_s": 2.93,
-      "engagement": 0.088,
-      "score": 0.4639
+      "retention": 0.12,
+      "watch_s": 2.94,
+      "engagement": 0.0873,
+      "score": 0.4706
     },
     {
       "id": "18121217633115193",
@@ -182,14 +258,14 @@
       "hook_pattern": "challenge",
       "cover_style": "versus",
       "critique": "on",
-      "views": 67.0,
-      "reach": 59.0,
+      "views": 73.0,
+      "reach": 61.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.148,
-      "watch_s": 2.3,
+      "retention": 0.159,
+      "watch_s": 2.52,
       "engagement": 0.0,
-      "score": 0.2309
+      "score": 0.2492
     },
     {
       "id": "18163023451586321",
@@ -220,14 +296,14 @@
       "hook_pattern": "myth",
       "cover_style": "negative",
       "critique": "off",
-      "views": 75.0,
-      "reach": 71.0,
+      "views": 76.0,
+      "reach": 72.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.086,
-      "watch_s": 1.83,
+      "retention": 0.099,
+      "watch_s": 1.87,
       "engagement": 0.0,
-      "score": 0.1441
+      "score": 0.1611
     },
     {
       "id": "18115394618224536",
@@ -258,14 +334,14 @@
       "hook_pattern": "challenge",
       "cover_style": "versus",
       "critique": "on",
-      "views": 138.0,
-      "reach": 125.0,
+      "views": 140.0,
+      "reach": 127.0,
       "saves": 2.0,
       "shares": 1.0,
-      "retention": 0.128,
-      "watch_s": 3.23,
-      "engagement": 0.112,
-      "score": 0.5246
+      "retention": 0.134,
+      "watch_s": 3.27,
+      "engagement": 0.1102,
+      "score": 0.5329
     },
     {
       "id": "18132571745482939",
@@ -296,14 +372,14 @@
       "hook_pattern": "contrarian",
       "cover_style": "question",
       "critique": "off",
-      "views": 112.0,
-      "reach": 100.0,
+      "views": 113.0,
+      "reach": 101.0,
       "saves": 0.0,
       "shares": 0.0,
-      "retention": 0.103,
-      "watch_s": 2.88,
-      "engagement": 0.01,
-      "score": 0.2162
+      "retention": 0.102,
+      "watch_s": 2.85,
+      "engagement": 0.0099,
+      "score": 0.2143
     },
     {
       "id": "18137673292839880",
@@ -391,14 +467,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "off",
-      "views": 123.0,
-      "reach": 105.0,
+      "views": 124.0,
+      "reach": 106.0,
       "saves": 2.0,
       "shares": 0.0,
-      "retention": 0.054,
-      "watch_s": 1.64,
-      "engagement": 0.0762,
-      "score": 0.3289
+      "retention": 0.053,
+      "watch_s": 1.63,
+      "engagement": 0.0755,
+      "score": 0.3253
     },
     {
       "id": "18094233326292925",
@@ -410,14 +486,14 @@
       "hook_pattern": "story",
       "cover_style": "versus",
       "critique": "on",
-      "views": 133.0,
-      "reach": 126.0,
+      "views": 135.0,
+      "reach": 128.0,
       "saves": 2.0,
       "shares": 1.0,
-      "retention": 0.085,
-      "watch_s": 1.82,
-      "engagement": 0.0873,
-      "score": 0.4045
+      "retention": 0.084,
+      "watch_s": 1.81,
+      "engagement": 0.0859,
+      "score": 0.399
     },
     {
       "id": "18112194887347349",
@@ -467,14 +543,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 142.0,
-      "reach": 126.0,
+      "views": 143.0,
+      "reach": 127.0,
       "saves": 2.0,
       "shares": 2.0,
       "retention": 0.07,
-      "watch_s": 3.86,
-      "engagement": 0.1667,
-      "score": 0.4648
+      "watch_s": 3.84,
+      "engagement": 0.1654,
+      "score": 0.4643
     },
     {
       "id": "18025389908958525",
@@ -506,13 +582,13 @@
       "cover_style": "negative",
       "critique": "off",
       "views": 117.0,
-      "reach": 104.0,
+      "reach": 105.0,
       "saves": 1.0,
       "shares": 1.0,
       "retention": 0.171,
       "watch_s": 4.06,
-      "engagement": 0.0673,
-      "score": 0.4969
+      "engagement": 0.0667,
+      "score": 0.495
     },
     {
       "id": "18089432231550644",
@@ -525,12 +601,12 @@
       "cover_style": null,
       "critique": null,
       "views": 147.0,
-      "reach": 120.0,
+      "reach": 121.0,
       "saves": 4.0,
       "shares": 0.0,
       "retention": 0.088,
       "watch_s": 2.26,
-      "engagement": 0.1167,
+      "engagement": 0.1157,
       "score": 0.4552
     },
     {
@@ -1075,14 +1151,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": null,
-      "views": 309.0,
-      "reach": 263.0,
+      "views": 310.0,
+      "reach": 264.0,
       "saves": 8.0,
       "shares": 3.0,
-      "retention": 0.174,
-      "watch_s": 3.83,
-      "engagement": 0.1521,
-      "score": 0.5941
+      "retention": 0.173,
+      "watch_s": 3.81,
+      "engagement": 0.1515,
+      "score": 0.5926
     },
     {
       "id": "18140862397709024",
@@ -1175,9 +1251,9 @@
       "saves": 10.0,
       "shares": 3.0,
       "retention": 0.202,
-      "watch_s": 4.61,
+      "watch_s": 4.67,
       "engagement": 0.0722,
-      "score": 0.5615
+      "score": 0.5626
     },
     {
       "id": "18041108336659458",
@@ -1747,7 +1823,7 @@
       "retention": 0.231,
       "watch_s": 2.88,
       "engagement": 0.0435,
-      "score": 0.4769
+      "score": 0.4767
     }
   ]
 }

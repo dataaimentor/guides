@@ -1,13 +1,9 @@
 {
-  "checked": "2026-12-24T19:47:01Z",
+  "checked": "2026-12-25T19:45:19Z",
   "confirmed": [
-    "data-engineering--m01-t03-core-data-formats--01",
-    "data-engineering--m01-t03-core-data-formats--02",
-    "data-engineering--m01-t03-core-data-formats--03",
-    "data-engineering--m01-t03-core-data-formats--04",
-    "data-engineering--m01-t03-core-data-formats--05",
-    "data-engineering--m01-t03-core-data-formats--06",
-    "data-engineering--m01-t03-core-data-formats--07"
+    "data-engineering--m01-t03-core-data-formats--08",
+    "data-engineering--m01-t03-core-data-formats--09",
+    "data-engineering--m01-t03-core-data-formats--10"
   ],
   "waiting": [],
   "missing": []
