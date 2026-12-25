@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-25T09:40:03Z",
+  "checked": "2026-12-25T10:32:38Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 35,
   "course_progress": {
-    "posted": 34,
+    "posted": 35,
     "planned_lessons": 74
   },
   "next_up": [
-    "code_hint",
     ":null",
     "scenario"
   ],
@@ -77,7 +76,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-25T09:39:24Z"
+      "at": "2026-12-25T10:32:38Z"
     }
   }
 }

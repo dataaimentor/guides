@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 55,
+  "runs": 56,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-25T10:32:33Z",
+      "finished": "2026-12-25T10:32:38Z",
+      "seconds": 4.6,
+      "run_id": "51770926071",
+      "error": null,
+      "log": [
+        "released reel-2026-12-25-code-hint - Zapier posts it to Instagram; saved archive/reel-2026-12-25-code-hint.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-25-code-hint",
+          "title": "code_hint",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-25-code-hint",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -270,53 +296,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-20T09:26:48Z",
-      "finished": "2026-12-20T09:26:55Z",
-      "seconds": 6.38,
-      "run_id": "50607462477",
-      "error": null,
-      "log": [
-        "released reel-2026-12-20-exactly-once-across-multi-step-pipelines - Zapier posts it to Instagram; saved archive/reel-2026-12-20-exactly-once-across-multi-step-pipelines.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
-          "title": "Exactly‑Once Across Multi‑Step Pipelines",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-20-exactly-once-across-multi-step-pipelines",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-25T09:39:10Z",
-    "finished": "2026-12-25T09:39:24Z",
-    "seconds": 13.68,
-    "run_id": "51764361896",
+    "started": "2026-12-25T10:32:33Z",
+    "finished": "2026-12-25T10:32:38Z",
+    "seconds": 4.6,
+    "run_id": "51770926071",
     "error": null,
     "log": [
-      "released reel-2026-12-25-decision-matrix-for-storage-vs-transfer - Zapier posts it to Instagram; saved archive/reel-2026-12-25-decision-matrix-for-storage-vs-transfer.mp4"
+      "released reel-2026-12-25-code-hint - Zapier posts it to Instagram; saved archive/reel-2026-12-25-code-hint.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-25-decision-matrix-for-storage-vs-transfer",
-        "title": "Decision matrix for storage vs transfer",
+        "tag": "reel-2026-12-25-code-hint",
+        "title": "code_hint",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-25-decision-matrix-for-storage-vs-transfer",
+        "tag": "reel-2026-12-25-code-hint",
         "verified": true,
         "attempt": 1
       }
@@ -327,5 +327,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-25T09:39:24Z"
+  "updated": "2026-12-25T10:32:38Z"
 }
