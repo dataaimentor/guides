@@ -291,6 +291,13 @@
         "engine": "piper",
         "voice": "en_US-lessac-medium",
         "note": "Used only when Kokoro fails: Piper (MIT, CPU). Voices from huggingface.co/rhasspy/piper-voices."
+      },
+      "clone": {
+        "engines": [
+          "indicf5",
+          "chatterbox"
+        ],
+        "note": "Owner's cloned voice, default since 25 Dec 2026 when the VOICE_REF_B64 secret is set (engine/voice_clone.py). IndicF5 (MIT, gated on Hugging Face: needs HF_TOKEN with access) then Chatterbox (MIT); Kokoro then Piper stay as the backup. VOICE_CLONE=off turns it off."
       }
     },
     "asr": {

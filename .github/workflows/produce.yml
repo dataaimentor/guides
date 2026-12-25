@@ -93,6 +93,42 @@ jobs:
         with: { path: ~/.cache/piper, key: piper-en_US-lessac-medium }
       - uses: actions/cache@v4
         with: { path: ~/.cache/huggingface, key: whisper-base-en-v1 }
+      # Owner's cloned voice (25 Dec 2026): IndicF5 first, then Chatterbox, each
+      # in its own venv; Kokoro -> Piper stay as the backup. Skipped when the
+      # VOICE_REF_B64 secret is missing or the VOICE_CLONE variable is "off".
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/voiceclone
+            ~/indicf5
+          key: guides-voiceclone-v1-py311
+      - name: Install cloned voice (only when VOICE_REF_B64 is set)
+        env:
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+        run: |
+          if [ -z "$VOICE_REF_B64" ] || [ "$VOICE_CLONE" = "off" ]; then
+            echo "Cloned voice off (no VOICE_REF_B64 secret, or VOICE_CLONE=off): Kokoro speaks."
+            exit 0
+          fi
+          if ! "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+            rm -rf "$HOME/indicf5"; python -m venv "$HOME/indicf5"
+            "$HOME/indicf5/bin/pip" install -q --upgrade pip
+            "$HOME/indicf5/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            "$HOME/indicf5/bin/pip" install -q "git+https://github.com/ai4bharat/IndicF5.git" faster-whisper soundfile || echo "IndicF5 install failed: Chatterbox will speak"
+          fi
+          if "$HOME/indicf5/bin/python" -c "import f5_tts, faster_whisper" 2>/dev/null; then
+            echo "VOICE_INDICF5_PYTHON=$HOME/indicf5/bin/python" >> "$GITHUB_ENV"
+          fi
+          if ! "$HOME/voiceclone/bin/python" -c "import chatterbox" 2>/dev/null; then
+            rm -rf "$HOME/voiceclone"; python -m venv "$HOME/voiceclone"
+            "$HOME/voiceclone/bin/pip" install -q --upgrade pip
+            "$HOME/voiceclone/bin/pip" install -q torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+            "$HOME/voiceclone/bin/pip" install -q chatterbox-tts==0.1.7 soundfile || echo "Chatterbox install failed: Kokoro will speak"
+          fi
+          if "$HOME/voiceclone/bin/python" -c "import chatterbox" 2>/dev/null; then
+            echo "VOICE_CLONE_PYTHON=$HOME/voiceclone/bin/python" >> "$GITHUB_ENV"
+          fi
       - uses: actions/download-artifact@v4
         with: { name: plan-batch, path: out/lessons/ }
       - name: "Agent: Scriptwriter"
@@ -102,10 +138,18 @@ jobs:
       - name: "Agent: Art Director"
         run: python -m agents.cli art --lesson "${{ matrix.lesson }}"
       - name: "Agent: Video Producer"
+        env:
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+          VOICE_CLONE_BUDGET_SECONDS: "600"
         run: python -m agents.cli render --lesson "${{ matrix.lesson }}"
       - name: "Agent: Video QA"
         run: python -m agents.cli qa --lesson "${{ matrix.lesson }}"
       - name: "Agent: Revision loop (QA feedback)"
+        env:
+          VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
+          VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
+          VOICE_CLONE_BUDGET_SECONDS: "600"
         run: python -m agents.cli revise --lesson "${{ matrix.lesson }}"
       - name: "Agent: Supervisor (package)"
         id: fin
