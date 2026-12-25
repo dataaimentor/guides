@@ -1,3 +1,6 @@
+# PREVIEW ONLY (25 Dec 2026): a branch copy of produce.yml that renders reels
+# and uploads them as artifacts, with no buffer, no commits and no issues,
+# so nothing it makes is ever published. Never merge this branch.
 name: Produce reels (agents)
 
 # Builds approved reels ahead of time into a buffer. Publishing happens
@@ -14,13 +17,12 @@ on:
         default: ""
 
 permissions:
-  contents: write
+  contents: read
   actions: read
   models: read
-  issues: write
 
 concurrency:
-  group: produce
+  group: produce-preview
   cancel-in-progress: false
 
 env:
@@ -46,7 +48,6 @@ jobs:
       count: ${{ steps.plan.outputs.count }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip, cache-dependency-path: requirements.txt }
       - run: pip install -r requirements.txt
@@ -55,10 +56,6 @@ jobs:
         env:
           COUNT: ${{ github.event.inputs.count }}
         run: python -m agents.cli plan ${COUNT:+--count "$COUNT"}
-      - name: Save plan state (claims, curriculum)
-        if: always()
-        run: >-
-          bash scripts/commit_state.sh "chore(agents): plan reel batch"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: events-plan, path: out/events.jsonl, if-no-files-found: ignore, retention-days: 7 }
@@ -79,7 +76,6 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip, cache-dependency-path: requirements.txt }
       - name: Install tools
@@ -180,34 +176,3 @@ jobs:
             out/lessons/${{ matrix.lesson }}/render/keyframes/
           if-no-files-found: warn
           retention-days: 14
-
-  collect:
-    needs: [plan, reel]
-    if: always() && needs.plan.outputs.count != '0' && needs.plan.outputs.count != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: main }
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.11" }
-      - uses: actions/download-artifact@v4
-        with: { pattern: "result-*", path: dl/ }
-      - uses: actions/download-artifact@v4
-        with: { name: events-plan, path: dl/events-plan/ }
-        continue-on-error: true
-      - name: "Agent: Supervisor (collect, audit)"
-        env:
-          CLAIMED: ${{ toJSON(fromJSON(needs.plan.outputs.matrix).lesson) }}
-        run: |
-          git pull -q --rebase origin main
-          python -m agents.cli collect
-      - name: "Agent: Flow Monitor (failed, skipped or empty stages -> one issue each)"
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          CLAIMED: ${{ toJSON(fromJSON(needs.plan.outputs.matrix).lesson) }}
-        run: python -m agents.cli flow
-      - name: Save buffer and agent status
-        run: >-
-          bash scripts/commit_state.sh "chore(agents): add approved reels to buffer"
