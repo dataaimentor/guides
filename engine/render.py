@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import shutil
 import subprocess
 import zlib
@@ -18,7 +19,7 @@ import numpy as np
 import soundfile as sf
 
 from . import design as D
-from . import tts, voice_clone
+from . import expressive, sfx, tts, voice_clone
 
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = Path(__file__).resolve().parent / "template.html"
@@ -38,22 +39,28 @@ def build_audio(scenes: list[dict], voice: str, work: Path, use_tts: bool = True
     parts, timings, cursor = [np.zeros(int(tts.SR * LEAD), np.float32)], [], LEAD
     # 25 Dec 2026 (owner): his cloned voice first (IndicF5, then Chatterbox);
     # None means it is off or failed, and Kokoro -> Piper speak as before.
-    cloned = voice_clone.synth_scenes([tts.spoken(sc["narration"]) for sc in scenes], work) if use_tts else None
+    # 25 Dec 2026 (owner): a mood and an uneven pause per scene, never robotic.
+    expressive_on = os.environ.get("VOICE_EXPRESSIVE", "on") != "off"
+    moods = expressive.plan(scenes) if expressive_on else [{"emotion": None, "pause": GAP} for _ in scenes]
+    cloned = voice_clone.synth_scenes([tts.spoken(sc["narration"]) for sc in scenes], work,
+                                      moods=[m["emotion"] for m in moods] if expressive_on else None) if use_tts else None
     for i, sc in enumerate(scenes):
         wav = work / f"scene_{i}.wav"
+        gap = moods[i]["pause"]
         if cloned:
             shutil.copyfile(cloned[i], wav)
         elif use_tts:
-            tts.synth(sc["narration"], voice, wav)
+            tts.synth(sc["narration"], voice, wav, speed=expressive.KOKORO_SPEED.get(moods[i]["emotion"], 1.02))
         else:
             tts.silence(max(2.0, len(sc["narration"].split()) / 2.6), wav)
         audio, sr = sf.read(wav, dtype="float32")
         assert sr == tts.SR, sr
         dur = len(audio) / sr
         start = cursor if i else 0.0
-        end = cursor + dur + GAP
-        timings.append({"start": round(start, 3), "end": round(end, 3), "speech": [round(cursor, 3), round(cursor + dur, 3)]})
-        parts += [audio, np.zeros(int(tts.SR * GAP), np.float32)]
+        end = cursor + dur + gap
+        timings.append({"start": round(start, 3), "end": round(end, 3), "speech": [round(cursor, 3), round(cursor + dur, 3)],
+                        "emotion": moods[i]["emotion"]})
+        parts += [audio, np.zeros(int(tts.SR * gap), np.float32)]
         cursor = end
     parts.append(np.zeros(int(tts.SR * TAIL), np.float32))
     voice_track = np.concatenate(parts)
@@ -64,6 +71,10 @@ def build_audio(scenes: list[dict], voice: str, work: Path, use_tts: bool = True
     env = np.convolve(env, np.ones(3) / 3, mode="same")  # smooth so the bob looks natural
     timings[-1]["end"] = round(total, 3)
     mix = voice_track + tts.ambient_bed(total, seed)
+    if use_tts and expressive_on and os.environ.get("SFX", "on") != "off":
+        # whoosh on scene changes, one reaction at the reveal, chime on the fix:
+        # all synthesised by engine/sfx.py, well under the voice
+        mix = sfx.mix(mix, tts.SR, sfx.cues(moods, timings, [sc["narration"] for sc in scenes]))
     raw = work / "mix.wav"
     sf.write(raw, np.clip(mix, -1, 1), tts.SR)
     master = work / "master.wav"

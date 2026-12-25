@@ -142,6 +142,11 @@ jobs:
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
           VOICE_CLONE_BUDGET_SECONDS: "600"
+          VOICE_REF_EXCITED_B64: ${{ secrets.VOICE_REF_EXCITED_B64 }}
+          VOICE_REF_CURIOUS_B64: ${{ secrets.VOICE_REF_CURIOUS_B64 }}
+          VOICE_REF_CALM_B64: ${{ secrets.VOICE_REF_CALM_B64 }}
+          VOICE_REF_SURPRISED_B64: ${{ secrets.VOICE_REF_SURPRISED_B64 }}
+          VOICE_REF_SERIOUS_B64: ${{ secrets.VOICE_REF_SERIOUS_B64 }}
         run: python -m agents.cli render --lesson "${{ matrix.lesson }}"
       - name: "Agent: Video QA"
         run: python -m agents.cli qa --lesson "${{ matrix.lesson }}"
@@ -150,6 +155,11 @@ jobs:
           VOICE_REF_B64: ${{ secrets.VOICE_REF_B64 }}
           VOICE_CLONE: ${{ vars.VOICE_CLONE || 'on' }}
           VOICE_CLONE_BUDGET_SECONDS: "600"
+          VOICE_REF_EXCITED_B64: ${{ secrets.VOICE_REF_EXCITED_B64 }}
+          VOICE_REF_CURIOUS_B64: ${{ secrets.VOICE_REF_CURIOUS_B64 }}
+          VOICE_REF_CALM_B64: ${{ secrets.VOICE_REF_CALM_B64 }}
+          VOICE_REF_SURPRISED_B64: ${{ secrets.VOICE_REF_SURPRISED_B64 }}
+          VOICE_REF_SERIOUS_B64: ${{ secrets.VOICE_REF_SERIOUS_B64 }}
         run: python -m agents.cli revise --lesson "${{ matrix.lesson }}"
       - name: "Agent: Supervisor (package)"
         id: fin

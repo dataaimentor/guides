@@ -61,6 +61,46 @@ def prepare_reference(work: Path) -> Path:
     return ref
 
 
+MOODS = ("excited", "curious", "calm", "surprised", "serious")
+
+
+def prepare_mood_refs(work: Path) -> Path | None:
+    """His optional per-mood clips (VOICE_REF_EXCITED_B64, ..._CURIOUS_, ...)
+    cleaned to work/refs/ref_<mood>.wav; None when he has recorded none."""
+    folder = work / "refs"
+    found = 0
+    for mood in MOODS:
+        b64 = os.environ.get(f"VOICE_REF_{mood.upper()}_B64", "").strip()
+        if not b64:
+            continue
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            raw = folder / f"{mood}.bin"
+            raw.write_bytes(base64.b64decode(b64))
+            subprocess.run([_ffmpeg(), "-y", "-loglevel", "error", "-i", str(raw), "-t", "15", "-af", CLEAN_FILTER,
+                            "-ar", str(SR), "-ac", "1", str(folder / f"ref_{mood}.wav")], check=True)
+            raw.unlink(missing_ok=True)
+            found += 1
+        except Exception as exc:  # noqa: BLE001 - that mood uses the main clip
+            print(f"[voice] {mood} clip unusable ({type(exc).__name__}); main clip for that mood", flush=True)
+    return folder if found else None
+
+
+def _flat(wavs: list[Path], work: Path) -> bool:
+    """True when the clone's voice is monotone across the reel (owner: never robotic)."""
+    try:
+        import numpy as np
+        import soundfile as sf
+        from .prosody import pitch_spread
+        joined = work / "flat_check.wav"
+        sf.write(joined, np.concatenate([sf.read(p, dtype="float32")[0] for p in wavs]), SR)
+        spread = pitch_spread(joined, _ffmpeg())
+        joined.unlink(missing_ok=True)
+        return spread is not None and spread < float(os.environ.get("VOICE_MIN_PITCH_SEMITONES", "1.0") or 1.0)
+    except Exception:  # noqa: BLE001 - an unmeasurable voice is not rejected
+        return False
+
+
 def _finish(src: Path, dst: Path, tempo: float) -> None:
     """24 kHz mono, sped up a little with pitch kept (owner: Kokoro's pace)."""
     af = f"atempo={tempo}" if abs(tempo - 1.0) > 1e-3 else "anull"
@@ -68,7 +108,7 @@ def _finish(src: Path, dst: Path, tempo: float) -> None:
                     "-ar", str(SR), "-ac", "1", "-c:a", "pcm_f32le", str(dst)], check=True)
 
 
-def synth_scenes(texts: list[str], work: Path) -> list[Path] | None:
+def synth_scenes(texts: list[str], work: Path, moods: list | None = None) -> list[Path] | None:
     """One WAV per scene in his voice, or None so the caller uses Kokoro/Piper."""
     if not enabled() or not texts:
         return None
@@ -79,6 +119,16 @@ def synth_scenes(texts: list[str], work: Path) -> list[Path] | None:
         return None
     lines = work / "clone" / "lines.json"
     lines.write_text(json.dumps(texts), encoding="utf-8")
+    extra: list[str] = []
+    if moods:
+        # One mood per line: Chatterbox expressiveness follows it, IndicF5 uses
+        # his clip for that mood when he has recorded one (VOICE_REF_<MOOD>_B64).
+        mood_file = work / "clone" / "moods.json"
+        mood_file.write_text(json.dumps(moods), encoding="utf-8")
+        extra = ["--moods", str(mood_file)]
+        refs = prepare_mood_refs(work / "clone")
+        if refs is not None:
+            extra += ["--ref-dir", str(refs)]
     budget = float(os.environ.get("VOICE_CLONE_BUDGET_SECONDS", "600"))
     tempo = float(os.environ.get("VOICE_TEMPO", "1.1"))
     for engine in engines():
@@ -89,7 +139,7 @@ def synth_scenes(texts: list[str], work: Path) -> list[Path] | None:
         out_dir = work / "clone" / engine
         shutil.rmtree(out_dir, ignore_errors=True)
         cmd = [py, str(CLI), "--mode", engine, "--ref", str(ref), "--lines", str(lines),
-               "--out-dir", str(out_dir), "--budget", str(budget)]
+               "--out-dir", str(out_dir), "--budget", str(budget), *extra]
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=budget + 300)
         except subprocess.TimeoutExpired:
@@ -105,6 +155,9 @@ def synth_scenes(texts: list[str], work: Path) -> list[Path] | None:
             dst = work / f"clone_scene_{i}.wav"
             _finish(p, dst, tempo)
             final.append(dst)
+        if _flat(final, work / "clone"):
+            print(f"[voice] {engine} came out flat (monotone); next voice", flush=True)
+            continue
         print(f"[voice] owner's cloned voice by {engine}", flush=True)
         return final
     return None
