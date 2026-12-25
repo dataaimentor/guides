@@ -1,3 +1,4 @@
+import unittest
 import json
 import re
 import sys
@@ -263,3 +264,29 @@ def test_ensure_reel_pdf_regenerates_corrupt_file(tmp_path=None):
     offer = lead_magnet.reel_offer(lesson)
     path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
     assert pages == 30 and lead_magnet.pdf_is_valid(path)
+
+
+class BrandRuleTests(unittest.TestCase):
+    """Owner (25 Dec 2026): every book has our logo on the cover, and our logo,
+    clickable links to our Instagram accounts and a follow line on the last page."""
+
+    def test_reel_pdf_has_logo_pages_links_and_follow_line(self):
+        lesson = {"id": "b1", "title": "ETL vs ELT Paradigm Shift", "angle": "When to transform",
+                  "key_points": ["Extract", "Load", "Transform"]}
+        data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
+        self.assertEqual(lead_magnet.brand_problems(data), [])
+        self.assertEqual(lead_magnet.pdf_page_count(data), lead_magnet.REEL_PAGES)
+        for _, _, url in lead_magnet.FOLLOW_ACCOUNTS:
+            self.assertIn(url.encode(), data)
+
+    def test_unbranded_pdf_is_caught_and_rebuilt(self):
+        import tempfile
+        bare = b"%PDF-1.4\n1 0 obj\n<< /Type /Page >>\nendobj\n"
+        self.assertTrue(lead_magnet.brand_problems(bare))
+        root = Path(tempfile.mkdtemp())
+        lesson = {"id": "b2", "title": "Data Lifecycle", "angle": "From raw to retired", "key_points": ["Raw"]}
+        offer = lead_magnet.reel_offer(lesson, {})
+        (root / "docs").mkdir()
+        (root / "docs" / offer["pdf"]).write_bytes(bare)
+        path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
+        self.assertEqual(lead_magnet.brand_problems(path.read_bytes()), [])

@@ -423,8 +423,11 @@ def _wrap(s: str, width: int = 92) -> list[str]:
     return out
 
 
-def _page_stream(title: str, lines: list[str], footer: str) -> str:
+def _page_stream(title: str, lines: list[str], footer: str, logo: bool = False) -> str:
     parts = ["BT /F1 19 Tf 56 760 Td (%s) Tj ET" % _esc(_ascii(title)[:64])]
+    if logo:  # small logo top right and an accent rule under the heading
+        parts += ["q 30 0 0 30 526 750 cm /Logo Do Q",
+                  "0.557 0.471 1.0 rg 56 744 60 3 re f 0 0 0 rg"]
     y = 714
     for raw in lines:
         for ln in _wrap(_ascii(raw)):
@@ -437,43 +440,153 @@ def _page_stream(title: str, lines: list[str], footer: str) -> str:
     return "\n".join(parts)
 
 
+LOGO = ROOT / "assets" / "logo.png"
+FOLLOW_ACCOUNTS = [  # owner (25 Dec 2026): every book links our accounts on its last page
+    ("@dataaimentor", "Instagram, Facebook and Threads - tap to follow", "https://www.instagram.com/dataaimentor/"),
+    ("@dataainews", "Daily Data & AI news on Instagram - tap to follow", "https://www.instagram.com/dataainews/"),
+]
+FOLLOW_LINE = "Follow our accounts"
+BRAND_MARK = "BRAND logo-cover logo-closing"
+NAVY, ACCENT = "0.106 0.090 0.247", "0.557 0.471 1.0"
+
+
+def _logo_object() -> tuple[bytes, int] | None:
+    """Our logo as an RGB image XObject (flattened on white), or None."""
+    if not LOGO.exists():
+        return None
+    import zlib
+    from PIL import Image
+    im = Image.open(LOGO).convert("RGBA").resize((240, 240))
+    bg = Image.new("RGB", im.size, (255, 255, 255))
+    bg.paste(im, mask=im.split()[3])
+    data = zlib.compress(bg.tobytes(), 9)
+    head = (f"<< /Type /XObject /Subtype /Image /Width 240 /Height 240 /ColorSpace /DeviceRGB "
+            f"/BitsPerComponent 8 /Filter /FlateDecode /Length {len(data)} >>\nstream\n").encode()
+    return head + data + b"\nendstream", 240
+
+
+def _band(title: str) -> str:
+    """Navy band with our logo and name across the top of a page."""
+    return "\n".join([f"{NAVY} rg 0 712 612 80 re f",
+                      "q 56 0 0 56 40 724 cm /Logo Do Q",
+                      "1 1 1 rg BT /F2 18 Tf 108 752 Td (Data AI Mentor) Tj ET",
+                      "0.8 0.8 1 rg BT /F1 10 Tf 108 734 Td (Data | AI | Cloud | Career) Tj ET",
+                      "0 0 0 rg"])
+
+
+def _cover_stream(title: str, lines: list[str]) -> str:
+    parts = [_band(title), f"{ACCENT} rg 56 520 6 120 re f 0 0 0 rg"]
+    y = 610
+    for ln in _wrap(_ascii(title), 34)[:3]:
+        parts.append("BT /F2 28 Tf 74 %d Td (%s) Tj ET" % (y, _esc(ln))); y -= 36
+    y -= 16
+    for raw in lines:
+        for ln in _wrap(_ascii(raw), 70):
+            parts.append("BT /F1 13 Tf 74 %d Td (%s) Tj ET" % (y, _esc(ln))); y -= 20
+        y -= 6
+    parts.append(f"{NAVY} rg 56 96 500 70 re f 1 1 1 rg")
+    parts.append("BT /F2 11 Tf 76 144 Td (%s) Tj ET" % _esc(FOLLOW_LINE.upper()))
+    parts.append("BT /F2 15 Tf 76 118 Td (@dataaimentor   @dataainews) Tj ET 0 0 0 rg")
+    return "\n".join(parts)
+
+
+def _closing_stream(title: str, lines: list[str], footer: str) -> str:
+    parts = [f"{NAVY} rg 0 0 612 792 re f", "q 150 0 0 150 231 560 cm /Logo Do Q",
+             "1 1 1 rg BT /F2 24 Tf 56 510 Td (%s) Tj ET" % _esc(_ascii(title)[:40])]
+    y = 478
+    for raw in lines:
+        for ln in _wrap(_ascii(raw), 80):
+            if y < 300:
+                break
+            parts.append("0.85 0.85 1 rg BT /F1 11 Tf 56 %d Td (%s) Tj ET" % (y, _esc(ln))); y -= 16
+        y -= 4
+    parts.append(f"0.18 0.16 0.38 rg 56 96 500 180 re f")
+    parts.append(f"{ACCENT} rg BT /F2 12 Tf 76 250 Td (%s) Tj ET" % _esc(FOLLOW_LINE.upper()))
+    for i, (handle, where, _) in enumerate(FOLLOW_ACCOUNTS):
+        yy = 212 - i * 60
+        parts.append("1 1 1 rg BT /F2 20 Tf 76 %d Td (%s) Tj ET" % (yy, _esc(handle)))
+        parts.append("0.8 0.8 1 rg BT /F1 11 Tf 76 %d Td (%s) Tj ET" % (yy - 18, _esc(_ascii(where))))
+    parts.append("0.8 0.8 1 rg BT /F1 9 Tf 56 40 Td (%s) Tj ET 0 0 0 rg" % _esc(_ascii(footer)[:110]))
+    return "\n".join(parts)
+
+
 def build_pdf(title: str, subtitle: str, content_pages: list[tuple[str, list[str]]],
               keyword: str) -> bytes:
-    """Cover + contents + content_pages as a valid PDF (bytes)."""
-    pages = [(title, [subtitle, "", "Data AI Mentor - @dataaimentor", "",
-                       f"Comment {keyword} on the Data AI Mentor reel and this "
-                       "guide is sent to your DMs."]),
+    """Cover + contents + content_pages as a valid PDF (bytes).
+
+    Owner's rule (25 Dec 2026) for every book: our logo on the cover, and on
+    the last page our logo, clickable links to our Instagram accounts and a
+    follow line. The last content page is drawn as that closing page."""
+    cover_lines = [subtitle, "", f"Comment {keyword} on the Data AI Mentor reel and this "
+                   "guide is sent to your DMs."]
+    pages = [(title, cover_lines),
              ("Contents", [f"{i + 3}. {h}" for i, (h, _) in enumerate(content_pages)])]
     pages += [(h, list(body)) for h, body in content_pages]
-    objects: list[str] = []
+    objects: list = []
 
-    def add(body: str) -> int:
+    def add(body) -> int:
         objects.append(body)
         return len(objects)
 
     font = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    bold = add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>")
+    logo = _logo_object()
+    logo_id = add(logo[0]) if logo else None
+    xobj = f" /XObject << /Logo {logo_id} 0 R >>" if logo_id else ""
     page_ids = []
+    last = len(pages) - 1
     for i, (page_title, lines) in enumerate(pages):
-        stream = _page_stream(page_title, lines,
-                              f"{title} - page {i + 1} of {len(pages)} - @dataaimentor")
+        footer = f"{title} - page {i + 1} of {len(pages)} - @dataaimentor"
+        annots = ""
+        if i == 0 and logo_id:
+            stream = _cover_stream(page_title, lines)
+            annots = f" /Annots [{add(_link(56, 96, 500, 70, FOLLOW_ACCOUNTS[0][2]))} 0 R]"
+        elif i == last and logo_id:
+            stream = _closing_stream(page_title, lines, footer)
+            ids = [add(_link(56, 186 - n * 60, 500, 56, url)) for n, (_, _, url) in enumerate(FOLLOW_ACCOUNTS)]
+            annots = " /Annots [" + " ".join(f"{a} 0 R" for a in ids) + "]"
+        else:
+            stream = _page_stream(page_title, lines, footer, logo=bool(logo_id))
         content = add(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
         page_ids.append(add(
-            f"<< /Type /Page /Parent PAGES /MediaBox [0 0 612 792] "
-            f"/Contents {content} 0 R /Resources << /Font << /F1 {font} 0 R >> >> >>"))
+            f"<< /Type /Page /Parent PAGES /MediaBox [0 0 612 792] /Contents {content} 0 R{annots} "
+            f"/Resources << /Font << /F1 {font} 0 R /F2 {bold} 0 R >>{xobj} >> >>"))
     kids = " ".join(f"{p} 0 R" for p in page_ids)
     pages_id = add(f"<< /Type /Pages /Kids [{kids}] /Count {len(page_ids)} >>")
     catalog = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>")
-    out = ["%PDF-1.4"]
+    info = add(f"<< /Title (Data AI Mentor) /Keywords ({BRAND_MARK if logo_id else ''}) >>")
+    out = bytearray(b"%PDF-1.4\n")
     offsets = []
     for i, body in enumerate(objects, 1):
-        offsets.append(sum(len(x) + 1 for x in out))
-        out.append(f"{i} 0 obj\n{body.replace('PAGES', str(pages_id) + ' 0 R')}\nendobj")
-    xref = sum(len(x) + 1 for x in out)
-    out.append(f"xref\n0 {len(objects) + 1}\n0000000000 65535 f ")
-    out += [f"{o:010d} 00000 n " for o in offsets]
-    out.append(f"trailer\n<< /Size {len(objects) + 1} /Root {catalog} 0 R >>\n"
-               f"startxref\n{xref}\n%%EOF")
-    return ("\n".join(out) + "\n").encode("ascii")
+        offsets.append(len(out))
+        if isinstance(body, bytes):
+            out += f"{i} 0 obj\n".encode() + body + b"\nendobj\n"
+        else:
+            out += f"{i} 0 obj\n{body.replace('PAGES', str(pages_id) + ' 0 R')}\nendobj\n".encode("ascii")
+    xref = len(out)
+    out += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    out += b"".join(f"{o:010d} 00000 n \n".encode() for o in offsets)
+    out += (f"trailer\n<< /Size {len(objects) + 1} /Root {catalog} 0 R /Info {info} 0 R >>\n"
+            f"startxref\n{xref}\n%%EOF\n").encode()
+    return bytes(out)
+
+
+def _link(x: float, y: float, w: float, h: float, url: str) -> str:
+    return (f"<< /Type /Annot /Subtype /Link /Border [0 0 0] /Rect [{x} {y} {x + w} {y + h}] "
+            f"/A << /S /URI /URI ({url}) >> >>")
+
+
+def brand_problems(data: bytes) -> list[str]:
+    """What a PDF misses of the owner's brand rule (empty when it has it all)."""
+    probs = []
+    for handle, _, url in FOLLOW_ACCOUNTS:
+        if f"/URI ({url})".encode() not in data:
+            probs.append(f"no clickable link to {handle}")
+    if BRAND_MARK.encode() not in data:
+        probs.append("logo missing on the cover or the last page")
+    if FOLLOW_LINE.upper().encode() not in data:
+        probs.append("no follow line")
+    return probs
 
 
 def pdf_page_count(data: bytes) -> int:
@@ -711,6 +824,7 @@ def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> byt
     data = build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script),
                      offer["keyword"])
     assert pdf_page_count(data) == REEL_PAGES
+    assert not brand_problems(data), brand_problems(data)
     return data
 
 
@@ -734,8 +848,9 @@ def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
     caption unless this returns successfully.
     """
     path = Path(root) / "docs" / offer["pdf"]
-    if pdf_is_valid(path):
+    if pdf_is_valid(path) and not brand_problems(path.read_bytes()):
         return path, pdf_page_count(path.read_bytes())
+    # an older PDF without our logo pages and links is rebuilt (owner, 25 Dec 2026)
     path.parent.mkdir(parents=True, exist_ok=True)
     data = build_reel_pdf(lesson, offer, script)
     path.write_bytes(data)
