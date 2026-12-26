@@ -10,7 +10,9 @@ from engine import scenes as SC
 from . import engagement, facts, lead_magnet, llm, memory, prompts
 from .curriculum import need
 
-PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after"]
+PATTERNS = ["costly_mistake", "contrarian", "question", "number", "story", "challenge", "myth", "before_after",
+            "start_over", "stopped_habit", "worst_advice", "result_no_extra"]
+VIRAL_PATTERNS = ("start_over", "stopped_habit", "worst_advice", "result_no_extra")
 SYSTEM = ("You are a short-form video strategist for technical education. Hooks must be specific, honest and "
           "earn attention in under 3 seconds. No clickbait that the lesson does not deliver.")
 
@@ -107,7 +109,7 @@ def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:
         sim = max((similarity(h["spoken"], r["spoken"]) for r in recent[-30:]), default=0)
         penalty = (3 if sim > 0.45 else 0) + (1.5 if h["pattern"] in last_patterns else 0) + \
             (4 if h["cover"]["style"] in last_covers else 0)
-        ranked.append((h["score"] - penalty, sim, h))
+        ranked.append((h["score"] - penalty + (0.5 if h["pattern"] in VIRAL_PATTERNS else 0), sim, h))
     ranked.sort(key=lambda x: -x[0])
     (best_score, sim, best), ab = engagement.choose_hook(ranked, f"{lesson.get('id', lesson['title'])}:{len(recent)}")
     run.decide("ab_test", ab)
