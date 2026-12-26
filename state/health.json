@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T07:25:41Z",
+  "checked": "2026-12-26T09:28:18Z",
   "level": "amber",
   "problems": [
     "last run failed for: hook_specialist",
@@ -7,15 +7,14 @@
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 1.5,
+  "ready": 2,
+  "runway_days": 1.0,
   "backlog": 33,
   "course_progress": {
-    "posted": 36,
+    "posted": 37,
     "planned_lessons": 74
   },
   "next_up": [
-    "scenario",
     ":null",
     "Listing Parquet files on HDFS vs S3"
   ],
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-25T14:39:07Z"
+      "at": "2026-12-26T09:28:18Z"
     }
   }
 }
