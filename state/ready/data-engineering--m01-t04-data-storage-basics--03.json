@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--03",
+  "title": "Low‑cost archival with occasional ad‑hoc queries",
+  "domain": "data-engineering",
+  "run_id": "51960843760",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--03",
+  "sha256": "10da9ab4bad9aa764753d74efd5bdb79322816170a72255196f84e8498227497",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Is your archive strategy automatically deleting data you still need to query?",
+    "pattern": "question",
+    "score": 8.0,
+    "why": "Challenges the assumption that archival means inaccessibility.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "question",
+      "cover_arm": "question",
+      "theta": 0.1334
+    },
+    "cover_style": "question",
+    "cover_title": "Does your archive delete active data?"
+  },
+  "caption_preview": "📘 Comment LOWCOST and I'll DM you the free 30-page Low‑cost archival with occasional ad‑hoc queries Guide PDF.\n\nDoes your archive delete active data?\n\nA client ",
+  "created": "2026-12-26T15:02:43Z",
+  "meta": {
+    "format": "Swap list",
+    "device": "replace",
+    "sources": 0,
+    "template": "blueprint",
+    "critique": "on",
+    "critique_points": 5
+  },
+  "lead_magnet": {
+    "keyword": "LOWCOST",
+    "title": "Low‑cost archival with occasional ad‑hoc queries Guide",
+    "pdf": "reel-lowcost.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--03",
+    "specific": true
+  }
+}

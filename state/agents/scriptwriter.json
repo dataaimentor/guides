@@ -1,8 +1,99 @@
 {
   "agent": "scriptwriter",
-  "runs": 285,
-  "failures": 181,
+  "runs": 288,
+  "failures": 182,
   "recent": [
+    {
+      "subject": "Billions of small files: HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-26T15:04:23Z",
+      "finished": "2026-12-26T15:36:26Z",
+      "seconds": 1923.42,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "[Incident file / replace] 7 scenes, 96 words: scenario > replace > code > terminal > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "cd011ffc4558",
+          "beecbe1534b6",
+          "408bc6213c1d",
+          "a94e5e52cc9d",
+          "e825eb1f968a"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 11
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "failed",
+      "started": "2026-12-26T14:28:01Z",
+      "finished": "2026-12-26T15:15:18Z",
+      "seconds": 2837.3,
+      "run_id": "51960843760",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items required | glm-4.7-flash: scenes[4].cta: 61 chars, max 36 | glm-4.5-flash: scenes[5].cta: 61 chars, max 36",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "2f3189fb4866",
+          "51a1f14b70a8",
+          "ea5c2908ef24",
+          "266495af7af3",
+          "70eb57a82130"
+        ],
+        "research_facts": 2
+      },
+      "models": [],
+      "model_failures": 22
+    },
+    {
+      "subject": "Low‑cost archival with occasional ad‑hoc queries",
+      "status": "ok",
+      "started": "2026-12-26T14:27:46Z",
+      "finished": "2026-12-26T14:55:49Z",
+      "seconds": 1683.15,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten all on‑screen text to 6 words or fewer; e.g., replace \"Store massive logs cheaply while allowing occasional ad‑hoc Spark queries.\" with \"Cheap logs, occasional Spark queries.\" 2. Replace \"U",
+        "[Swap list / replace] 6 scenes, 108 words: scenario > replace > replace > terminal > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "abac9b44cf45",
+          "c0057ac6a94d",
+          "3fedf8c3fe1d",
+          "896aadccf3aa",
+          "6aacb28d99b5"
+        ],
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 11
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -300,150 +391,43 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "ok",
-      "started": "2026-12-23T09:54:30Z",
-      "finished": "2026-12-23T10:23:03Z",
-      "seconds": 1712.81,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "editor: 1 fixes applied: 4. On-screen text in scene 1 is too long and repeats narration; keep labels under 6 words and avoid duplication.",
-        "[Incident file / Numbered badge (#01, #02)] 5 scenes, 91 words: scenario > terminal > replace > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "8ce45424ebe4",
-          "8f8f93d66c91",
-          "ab97a91edf14",
-          "3b7c58b1d755",
-          "cac2d4bba0b0"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 1
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "Numbered badge (#01, #02)"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b",
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 10
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-23T09:46:01Z",
-      "finished": "2026-12-23T10:14:44Z",
-      "seconds": 1722.85,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten scene 2 on‑screen text that exceeds 6 words – e.g., replace \"Columnar Parquet for scans, row‑oriented Avro for streams\" with a 5‑word headline such as \"Parquet for scans, Avro for streams\".",
-        "[Swap list / replace] 5 scenes, 90 words: replace > replace > replace > code > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "53b26533c5f5",
-          "03ab46f4361d",
-          "adf43bedda46",
-          "ccb94f490939",
-          "435efef686d7"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
-      ],
-      "model_failures": 7
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-23T09:45:15Z",
-      "finished": "2026-12-23T09:46:04Z",
-      "seconds": 48.4,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "[incident file / replace] 6 scenes, 111 words: scenario > replace > code > terminal > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "42b5eb314167",
-          "3998efc13d8e",
-          "7e97a2b2260a",
-          "bb3d87952046",
-          "d89bc0ef7d22"
-        ],
-        "research_facts": 3,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Listing Parquet files on HDFS vs S3",
+    "subject": "Billions of small files: HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T21:15:12Z",
-    "finished": "2026-12-25T21:16:07Z",
-    "seconds": 55.37,
-    "run_id": "51848736193",
+    "started": "2026-12-26T15:04:23Z",
+    "finished": "2026-12-26T15:36:26Z",
+    "seconds": 1923.42,
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "[build_it / replace] 6 scenes, 109 words: replace > replace > code > terminal > flow > recap"
+      "[Incident file / replace] 7 scenes, 96 words: scenario > replace > code > terminal > replace > flow > recap"
     ],
     "decisions": {
       "recalled": [
+        "cd011ffc4558",
+        "beecbe1534b6",
+        "408bc6213c1d",
         "a94e5e52cc9d",
-        "e825eb1f968a",
-        "bffb89efcbf0",
-        "0c75a01b75b0",
-        "f37bf7ca77ac"
+        "e825eb1f968a"
       ],
-      "research_facts": 4,
+      "research_facts": 3,
       "critique": {
         "critique": "off"
       },
       "format": {
-        "format": "build_it",
+        "format": "Incident file",
         "device": "replace"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 1
+    "model_failures": 11
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-25T21:56:12Z"
+  "updated": "2026-12-26T15:44:20Z"
 }

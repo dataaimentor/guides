@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 73,
+  "runs": 74,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-26T14:25:51Z",
+      "finished": "2026-12-26T14:25:51Z",
+      "seconds": 0.01,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "Data Engineering: 33 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 33,
+        "next_lessons": [
+          "Immutable storage for raw data",
+          "Low‑cost archival with occasional ad‑hoc queries",
+          "Billions of small files: HDFS vs S3",
+          "S3 eventual consistency causing duplicate processing",
+          "ACID vs BASE for analytics workloads"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-20T21:24:06Z",
-      "finished": "2026-12-20T21:24:06Z",
-      "seconds": 0.02,
-      "run_id": "50681780595",
-      "error": null,
-      "log": [
-        "Data Engineering: 46 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 46,
-        "next_lessons": [
-          "Great Expectations Suite for JSON Logs",
-          "Reading CSV vs JSON with Pandas",
-          "Migrating legacy CSV pipelines to JSON",
-          "Client needs schema validation for JSON payloads",
-          "Parquet vs Avro: compression and schema"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-25T21:13:23Z",
-    "finished": "2026-12-25T21:13:23Z",
-    "seconds": 0.02,
-    "run_id": "51848736193",
+    "started": "2026-12-26T14:25:51Z",
+    "finished": "2026-12-26T14:25:51Z",
+    "seconds": 0.01,
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "Data Engineering: 34 lessons waiting (target 14)"
+      "Data Engineering: 33 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 34,
+      "backlog": 33,
       "next_lessons": [
         "Immutable storage for raw data",
-        "Listing Parquet files on HDFS vs S3",
         "Low‑cost archival with occasional ad‑hoc queries",
         "Billions of small files: HDFS vs S3",
-        "S3 eventual consistency causing duplicate processing"
+        "S3 eventual consistency causing duplicate processing",
+        "ACID vs BASE for analytics workloads"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-25T21:56:12Z"
+  "updated": "2026-12-26T15:44:20Z"
 }

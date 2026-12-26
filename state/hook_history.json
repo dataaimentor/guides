@@ -244,5 +244,17 @@
     "pattern": "story",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--02"
+  },
+  {
+    "spoken": "Is your archive strategy automatically deleting data you still need to query?",
+    "pattern": "question",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--03"
+  },
+  {
+    "spoken": "Before: a billion files, NameNode OOM. After: 128 MB partitions, smooth runs.",
+    "pattern": "before_after",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--04"
   }
 ]

@@ -1,12 +1,13 @@
 {
   "workflow": "produce",
-  "run_id": "51848736193",
-  "finished": "2026-12-25T21:56:12Z",
+  "run_id": "51960843760",
+  "finished": "2026-12-26T15:44:20Z",
   "approved": [
-    "Listing Parquet files on HDFS vs S3"
+    "Low‑cost archival with occasional ad‑hoc queries",
+    "Billions of small files: HDFS vs S3"
   ],
   "failed": [
     "data-engineering--m01-t04-data-storage-basics--01"
   ],
-  "events": 14
+  "events": 19
 }

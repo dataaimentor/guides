@@ -1,8 +1,69 @@
 {
   "agent": "video_producer",
-  "runs": 105,
+  "runs": 107,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Billions of small files: HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-26T15:38:20Z",
+      "finished": "2026-12-26T15:40:41Z",
+      "seconds": 140.86,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "rendered 58.06s, 1393 frames, voice am_michael, text scale 0.68-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 58.06,
+          "frames": 1393,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.68,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Low‑cost archival with occasional ad‑hoc queries",
+      "status": "ok",
+      "started": "2026-12-26T14:58:01Z",
+      "finished": "2026-12-26T15:00:06Z",
+      "seconds": 124.86,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "rendered 54.91s, 1318 frames, voice am_michael, text scale 0.92-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 54.91,
+          "frames": 1318,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.92,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -285,83 +346,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T15:21:33Z",
-      "finished": "2026-12-22T15:23:35Z",
-      "seconds": 122.02,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 53.84,
-          "frames": 1292,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T15:17:08Z",
-      "finished": "2026-12-22T15:19:14Z",
-      "seconds": 125.89,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "rendered 53.84s, 1292 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 53.84,
-          "frames": 1292,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Listing Parquet files on HDFS vs S3",
+    "subject": "Billions of small files: HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T21:19:25Z",
-    "finished": "2026-12-25T21:20:57Z",
-    "seconds": 92.36,
-    "run_id": "51848736193",
+    "started": "2026-12-26T15:38:20Z",
+    "finished": "2026-12-26T15:40:41Z",
+    "seconds": 140.86,
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "rendered 58.81s, 1411 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 58.06s, 1393 frames, voice am_michael, text scale 0.68-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 58.81,
-        "frames": 1411,
+        "duration_sec": 58.06,
+        "frames": 1393,
         "voice": "am_michael",
         "text_scale": [
           1,
@@ -370,6 +371,7 @@
           1,
           1,
           1,
+          0.68,
           1
         ]
       }
@@ -380,5 +382,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-25T21:56:12Z"
+  "updated": "2026-12-26T15:44:20Z"
 }

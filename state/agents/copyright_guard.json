@@ -1,8 +1,56 @@
 {
   "agent": "copyright_guard",
-  "runs": 74,
+  "runs": 76,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Billions of small files: HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-26T14:26:01Z",
+      "finished": "2026-12-26T14:26:01Z",
+      "seconds": 0.02,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T14:25:54Z",
+      "finished": "2026-12-26T14:25:54Z",
+      "seconds": 0.01,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "github.com (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -256,75 +304,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-23T09:43:34Z",
-      "finished": "2026-12-23T09:43:34Z",
-      "seconds": 0.01,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-23T09:43:33Z",
-      "finished": "2026-12-23T09:43:33Z",
-      "seconds": 0.01,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 1 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Listing Parquet files on HDFS vs S3",
+    "subject": "Billions of small files: HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T21:13:28Z",
-    "finished": "2026-12-25T21:13:28Z",
+    "started": "2026-12-26T14:26:01Z",
+    "finished": "2026-12-26T14:26:01Z",
     "seconds": 0.02,
-    "run_id": "51848736193",
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 3 of 3 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 4,
-        "of": 4,
+        "facts": 3,
+        "of": 3,
         "sources": [
           "Wikipedia (open)",
-          "arXiv (open)",
-          "arXiv (open)",
-          "Wikipedia (open)"
+          "arXiv (open)"
         ]
       }
     },
@@ -334,5 +333,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-25T21:56:12Z"
+  "updated": "2026-12-26T15:44:20Z"
 }

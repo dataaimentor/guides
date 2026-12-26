@@ -1,13 +1,13 @@
 {
   "failed:scriptwriter": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 24,
+    "count": 25,
     "key": "failed:scriptwriter",
     "title": "scriptwriter failed 1x",
-    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-Nb: scenes",
+    "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N.N-lightning-N",
     "severity": "high",
-    "last_seen": "2026-12-25T15:45:46Z",
-    "clean_runs": 1,
+    "last_seen": "2026-12-26T15:44:20Z",
+    "clean_runs": 0,
     "status": "open",
     "resolved": "2026-12-24T21:50:37Z"
   },
@@ -40,10 +40,10 @@
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 29,
+    "count": 30,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "10 of 10 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b, openai/gpt-oss-20b",
+    "detail": "20 of 20 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b, openai/gpt-oss-20b",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
@@ -51,7 +51,7 @@
       "nvidia/nemotron-3-ultra-550b-a55b",
       "openai/gpt-oss-20b"
     ],
-    "last_seen": "2026-12-25T21:56:12Z",
+    "last_seen": "2026-12-26T15:44:20Z",
     "clean_runs": 0,
     "status": "open"
   },
@@ -88,7 +88,7 @@
     "detail": "0 of 5 planned images across 1 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-22T16:10:04Z"
   },
@@ -112,7 +112,7 @@
     "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
     "severity": "high",
     "last_seen": "2026-12-25T15:45:46Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-17T21:39:40Z"
   },
@@ -124,7 +124,7 @@
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-25T15:45:46Z"
   },
@@ -136,7 +136,7 @@
     "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-storage-basics--N used N of its N model tokens; stopping ",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-21T10:55:25Z"
   },

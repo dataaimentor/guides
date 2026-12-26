@@ -1,8 +1,99 @@
 {
   "agent": "supervisor",
-  "runs": 235,
+  "runs": 238,
   "failures": 0,
   "recent": [
+    {
+      "subject": "collect",
+      "status": "ok",
+      "started": "2026-12-26T15:44:20Z",
+      "finished": "2026-12-26T15:44:20Z",
+      "seconds": 0.01,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "2 reels approved into the buffer, 1 sent back to the backlog"
+      ],
+      "decisions": {
+        "approved": [
+          "Low‑cost archival with occasional ad‑hoc queries",
+          "Billions of small files: HDFS vs S3"
+        ],
+        "rejected_or_failed": [
+          "data-engineering--m01-t04-data-storage-basics--01"
+        ],
+        "memory": {
+          "new": 0,
+          "expired": 0,
+          "qa_lesson": 10,
+          "audience_insight": 20,
+          "fact": 265,
+          "taught": 38,
+          "style_rule": 0,
+          "hook_result": 44
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "hand-off",
+      "status": "ok",
+      "started": "2026-12-26T14:25:51Z",
+      "finished": "2026-12-26T14:25:51Z",
+      "seconds": 0.01,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "claimed 3 lessons from Data Engineering"
+      ],
+      "decisions": {
+        "claimed": [
+          "Immutable storage for raw data",
+          "Low‑cost archival with occasional ad‑hoc queries",
+          "Billions of small files: HDFS vs S3"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "pre-flight",
+      "status": "ok",
+      "started": "2026-12-26T14:25:51Z",
+      "finished": "2026-12-26T14:25:51Z",
+      "seconds": 0.0,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "buffer 1 ready, target 4 - making 3"
+      ],
+      "decisions": {
+        "token_budget": {
+          "used_today": 0,
+          "left_today": 500000,
+          "per_lesson": 60000,
+          "reels_that_fit": 3
+        },
+        "buffer": {
+          "ready": 1,
+          "target": 4,
+          "to_make": 3
+        },
+        "model_credentials": [
+          "GROQ_API_KEY",
+          "NVIDIA_API_KEY",
+          "CLOUDFLARE_API_TOKEN",
+          "MISTRAL_API_KEY",
+          "GEMINI_API_KEY",
+          "ZAI_API_KEY",
+          "OPENROUTER_API_KEY",
+          "GITHUB_MODELS_TOKEN"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "collect",
       "status": "ok",
@@ -270,108 +361,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "collect",
-      "status": "ok",
-      "started": "2026-12-23T21:22:46Z",
-      "finished": "2026-12-23T21:22:46Z",
-      "seconds": 0.01,
-      "run_id": "51439643107",
-      "error": null,
-      "log": [
-        "1 reels approved into the buffer, 0 sent back to the backlog"
-      ],
-      "decisions": {
-        "approved": [
-          "code_hint"
-        ],
-        "rejected_or_failed": [],
-        "memory": {
-          "new": 0,
-          "expired": 0,
-          "qa_lesson": 10,
-          "audience_insight": 19,
-          "fact": 238,
-          "taught": 31,
-          "style_rule": 0,
-          "hook_result": 35
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "hand-off",
-      "status": "ok",
-      "started": "2026-12-23T21:15:16Z",
-      "finished": "2026-12-23T21:15:16Z",
-      "seconds": 0.0,
-      "run_id": "51439643107",
-      "error": null,
-      "log": [
-        "claimed 1 lessons from Data Engineering"
-      ],
-      "decisions": {
-        "claimed": [
-          "code_hint"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "pre-flight",
-      "status": "ok",
-      "started": "2026-12-23T21:15:16Z",
-      "finished": "2026-12-23T21:15:16Z",
-      "seconds": 0.0,
-      "run_id": "51439643107",
-      "error": null,
-      "log": [
-        "buffer 3 ready, target 4 - making 1"
-      ],
-      "decisions": {
-        "token_budget": {
-          "used_today": 151356,
-          "left_today": 348644,
-          "per_lesson": 60000,
-          "reels_that_fit": 1
-        },
-        "buffer": {
-          "ready": 3,
-          "target": 4,
-          "to_make": 1
-        },
-        "model_credentials": [
-          "GROQ_API_KEY",
-          "NVIDIA_API_KEY",
-          "CLOUDFLARE_API_TOKEN",
-          "MISTRAL_API_KEY",
-          "GEMINI_API_KEY",
-          "ZAI_API_KEY",
-          "OPENROUTER_API_KEY",
-          "GITHUB_MODELS_TOKEN"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "collect",
     "status": "ok",
-    "started": "2026-12-25T21:56:12Z",
-    "finished": "2026-12-25T21:56:12Z",
+    "started": "2026-12-26T15:44:20Z",
+    "finished": "2026-12-26T15:44:20Z",
     "seconds": 0.01,
-    "run_id": "51848736193",
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "1 reels approved into the buffer, 1 sent back to the backlog"
+      "2 reels approved into the buffer, 1 sent back to the backlog"
     ],
     "decisions": {
       "approved": [
-        "Listing Parquet files on HDFS vs S3"
+        "Low‑cost archival with occasional ad‑hoc queries",
+        "Billions of small files: HDFS vs S3"
       ],
       "rejected_or_failed": [
         "data-engineering--m01-t04-data-storage-basics--01"
@@ -381,8 +387,8 @@
         "expired": 0,
         "qa_lesson": 10,
         "audience_insight": 20,
-        "fact": 260,
-        "taught": 36,
+        "fact": 265,
+        "taught": 38,
         "style_rule": 0,
         "hook_result": 44
       }
@@ -393,5 +399,5 @@
   "name": "Supervisor",
   "role": "Pre-flight checks, budgets, hand-offs and the end-of-run audit",
   "color": "#2f5bea",
-  "updated": "2026-12-25T21:56:20Z"
+  "updated": "2026-12-26T15:44:27Z"
 }

@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--04",
+  "title": "Billions of small files: HDFS vs S3",
+  "domain": "data-engineering",
+  "run_id": "51960843760",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--04",
+  "sha256": "026eba1eb4b9c9811569375209841df27644ca0bb0249d8250c90b488fe57701",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Before: a billion files, NameNode OOM. After: 128 MB partitions, smooth runs.",
+    "pattern": "before_after",
+    "score": 9.0,
+    "why": "Shows stark contrast and solution.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "before_after",
+      "cover_arm": "warning",
+      "trials": 6
+    },
+    "cover_style": "warning",
+    "cover_title": "Before OOM, After smooth"
+  },
+  "caption_preview": "📘 Comment BILLIONS and I'll DM you the free 30-page Billions of small files: HDFS vs S3 Guide PDF.\n\nBefore OOM, After smooth\n\nBillions of tiny files can drown y",
+  "created": "2026-12-26T15:43:23Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "replace",
+    "sources": 1,
+    "template": "blueprint",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "BILLIONS",
+    "title": "Billions of small files: HDFS vs S3 Guide",
+    "pdf": "reel-billions.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--04",
+    "specific": true
+  }
+}

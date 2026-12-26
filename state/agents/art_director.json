@@ -1,8 +1,181 @@
 {
   "agent": "art_director",
-  "runs": 107,
+  "runs": 109,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Billions of small files: HDFS vs S3",
+      "status": "ok",
+      "started": "2026-12-26T15:36:33Z",
+      "finished": "2026-12-26T15:38:20Z",
+      "seconds": 107.07,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "tiny files, massive storage | serif / editorial / fade / mesh / light h9 | adjusted: base_hue moved to 291 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern data centre hallway at dusk, teal server lights glowing and a large glass window overlooking a city skyline",
+        "scene_plan": [
+          {
+            "art": "a sleek data centre aisle bathed in soft teal light, rows of servers receding into depth, a subtle gradient sky visible through a glass wall",
+            "mascot": "big"
+          },
+          {
+            "art": "a bustling operations room with glowing monitors showing error logs, a red alert icon hovering, shadows emphasizing a chaotic workflow",
+            "mascot": "corner"
+          },
+          {
+            "art": "a split-screen of a tangled folder tree on the left and a streamlined bucket icon on the right, light highlighting the contrast",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a side‑by‑side view of a massive directory list cluttered with tiny file icons versus a clean S3 bucket silhouette, bright accent line separating",
+            "mascot": "corner"
+          },
+          {
+            "art": "a flowing diagram of data packets moving from on‑prem HDFS nodes through a pipe into cloud S3, animated arrows in accent colour",
+            "mascot": "big"
+          },
+          {
+            "art": "a calm overview of the data centre now illuminated with unified storage icons, gentle lens flare suggesting future lessons",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "tiny files, massive storage",
+        "brief": "Use a light editorial vibe with soft teal and warm gray tones, serif headlines centered, one italic accent word. Each scene presents a single focal element that appears as the voice names it, with a subtle slide‑in motion. The recurring replace badge appears in the top‑right corner of each replace scene, flipping from red X to green check. The cover shows the title bold with a numbered badge, drawing the eye immediately. In code and terminal scenes the background stays clean, text highlights slide in line by line. End with a calm overview that reinforces the storage lesson and invites the next reel.",
+        "design": {
+          "layout": "serif",
+          "background": "mesh",
+          "font_pair": "editorial",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h9",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f7ebf9",
+            "ink": "#220e25",
+            "accent": "#4d7109"
+          },
+          "variety_changes": [
+            "base_hue moved to 291 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--04/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Low‑cost archival with occasional ad‑hoc queries",
+      "status": "ok",
+      "started": "2026-12-26T14:56:00Z",
+      "finished": "2026-12-26T14:58:01Z",
+      "seconds": 121.39,
+      "run_id": "51960843760",
+      "error": null,
+      "log": [
+        "budget archive, on‑demand queries | sticker / archivo / fade / mesh / dark h10 | adjusted: font_pair: archivo -> geometric; base_hue moved to 305 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a quiet server room with rows of aging hard drives illuminated by soft amber light",
+        "scene_plan": [
+          {
+            "art": "a dimly lit data hall with stacked metal shelves, a single glowing archival tape reel on a pedestal, ambient amber glow",
+            "mascot": "big"
+          },
+          {
+            "art": "a close-up of a server rack showing a half‑filled SSD array, a sticky note labeled 'ad‑hoc query' attached, soft backlight",
+            "mascot": "corner"
+          },
+          {
+            "art": "a floating card with a red X over a bulky tape backup, next to a sleek cloud icon, muted background",
+            "mascot": "corner"
+          },
+          {
+            "art": "a second card shows a cheap HDD stack labeled 'archive', contrasted with a thin SSD labeled 'query', light from left",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "an animated flow diagram over a dark grid, arrows moving from archive storage to query engine, glowing nodes highlight steps",
+            "mascot": "none"
+          },
+          {
+            "art": "a clean summary card with a bold badge #05, checklist icons, background blurred data center, space for final call‑to‑action",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "budget archive, on‑demand queries",
+        "brief": "Use a dark palette anchored at hue 104 with a complementary accent at 180°, heavy neo‑brutalist sticker style. Background is a subtle mesh pattern. Cover shows the archival tape reel badge; the numbered badge appears in the top‑right and pulses when the voice says “#1”. In the scenario panel the eye lands first on the server rack illustration, then the sticky note slides in as spoken. Each replace scene introduces a card; the red X and cloud icon animate in sync with the “stop doing… do…” line, badge number increments. Terminal shows plain code window, flow animates arrows on cue, recap displays badge #05 with a brief checklist. End with a calm fade‑out leaving the logo in the top‑right.",
+        "design": {
+          "layout": "sticker",
+          "background": "mesh",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "karaoke",
+          "hue_family": "h10",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#210d20",
+            "ink": "#f9f6f9",
+            "accent": "#4cf059"
+          },
+          "variety_changes": [
+            "font_pair: archivo -> geometric",
+            "base_hue moved to 305 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--03/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Listing Parquet files on HDFS vs S3",
       "status": "ok",
@@ -843,128 +1016,35 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "failed",
-      "started": "2026-12-22T15:24:47Z",
-      "finished": "2026-12-22T15:24:47Z",
-      "seconds": 0.01,
-      "run_id": "51085249317",
-      "error": "BudgetExceeded: lesson data-engineering--m01-t03-core-data-formats--05 used 60821 of its 60000 model tokens; stopping it for this run",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-22T15:19:57Z",
-      "finished": "2026-12-22T15:21:33Z",
-      "seconds": 96.19,
-      "run_id": "51085249317",
-      "error": null,
-      "log": [
-        "Swap formats, keep data tight | sticker / archivo / zoom / mesh / dark h9 | adjusted: base_hue moved to 290 (away from recent colours)",
-        "kept the existing illustrations; only the design changed",
-        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a dimly lit data-center aisle with rows of servers blinking teal and a glass wall showing a city skyline at dusk",
-        "scene_plan": [
-          {
-            "art": "a data-center aisle with tall server racks, soft teal glow, glass wall behind, space on upper half empty for headline, floor reflected light",
-            "mascot": "big"
-          },
-          {
-            "art": "split view of two server racks, left rack labeled Parquet with stacked boxes, right rack labeled Avro with streamlined cylinders, muted lighting, central aisle cleared for text",
-            "mascot": "none"
-          },
-          {
-            "art": "single server rack labeled Parquet, dust particles floating, a red X overlay appears, then fades as a green check labeled Avro emerges, spotlight on rack",
-            "mascot": "corner"
-          },
-          {
-            "art": "same rack now showing side-by-side Parquet and Avro icons, arrows swapping direction, subtle motion lines, background remains mesh",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "data-center view from outside window, city lights, silhouette of presenter small bottom-right, space on upper half for recap headline, gentle lens flare",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Swap formats, keep data tight",
-        "brief": "Use dark background with deep charcoal, accent hue 89 yellow highlighter. Apply sticker layout: heavy black sans tiles with thick outlines, numbered badge #01 appears top-left on every scene. Background mesh pattern subtle. Transition zoom between scenes. Caption reveal style, two-word blocks lighting on spoken words. Scene 1 cover: large centered headline on top half, badge #01 below, animated underline draws as voice says title, presenter big bottom-left. Scene 2 compare: split panel left old format, right new format, large type labels, badge #02 slides in, panel slides horizontally on cue. Scene 3 replace: tile with “Stop using Parquet” fades out, badge #03 pops, then “Use Avro” slides in. Scene 4 replace: similar swap with badge #04. Scenes 5-6 terminal: code window appears, cursor types command, badge #05/06 stays static. Scene 7 recap: headline “Next: columnar storage”, badge #07 fades, presenter corner reacts, zoom out to logo top-right.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "zoom",
-          "caption_style": "block",
-          "hue_family": "h9",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#1e0d21",
-            "ink": "#f8f6f9",
-            "accent": "#67f04c"
-          },
-          "variety_changes": [
-            "base_hue moved to 290 (away from recent colours)"
-          ]
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--05/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Listing Parquet files on HDFS vs S3",
+    "subject": "Billions of small files: HDFS vs S3",
     "status": "ok",
-    "started": "2026-12-25T21:16:28Z",
-    "finished": "2026-12-25T21:19:25Z",
-    "seconds": 176.18,
-    "run_id": "51848736193",
+    "started": "2026-12-26T15:36:33Z",
+    "finished": "2026-12-26T15:38:20Z",
+    "seconds": 107.07,
+    "run_id": "51960843760",
     "error": null,
     "log": [
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-      "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-      "cover plate: template window via Inkscape + pillow"
+      "tiny files, massive storage | serif / editorial / fade / mesh / light h9 | adjusted: base_hue moved to 291 (away from recent colours)",
+      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A sleek data‑engineer workspace with muted teal walls, a glass desk, and glowing server racks beyond the window.",
+      "world": "a modern data centre hallway at dusk, teal server lights glowing and a large glass window overlooking a city skyline",
       "scene_plan": [
         {
-          "art": "A minimal white panel with a large centered badge #01, a bold title in Archivo, and a subtle diagonal teal gradient; lower‑left space reserved for the mascot.",
+          "art": "a sleek data centre aisle bathed in soft teal light, rows of servers receding into depth, a subtle gradient sky visible through a glass wall",
           "mascot": "big"
         },
         {
-          "art": "A calm half‑frame showing a file‑folder icon on the left, empty space on right; a red X will appear over the old HDFS icon when spoken.",
+          "art": "a bustling operations room with glowing monitors showing error logs, a red alert icon hovering, shadows emphasizing a chaotic workflow",
           "mascot": "corner"
         },
         {
-          "art": "Same layout mirrored, now a cloud icon representing S3 appears; the red X fades, highlighting the new icon.",
-          "mascot": "none"
+          "art": "a split-screen of a tangled folder tree on the left and a streamlined bucket icon on the right, light highlighting the contrast",
+          "mascot": "corner"
         },
         {
           "art": null,
@@ -975,44 +1055,50 @@
           "mascot": "none"
         },
         {
-          "art": "A simple flow diagram on a light slate background, arrows moving from a terminal to storage nodes; the voice triggers each arrow’s slide.",
-          "mascot": "none"
+          "art": "a side‑by‑side view of a massive directory list cluttered with tiny file icons versus a clean S3 bucket silhouette, bright accent line separating",
+          "mascot": "corner"
         },
         {
-          "art": "A clean card with a check‑mark badge, the title recap, and a faint pulse on the badge; the background darkens slightly for emphasis.",
-          "mascot": "none"
+          "art": "a flowing diagram of data packets moving from on‑prem HDFS nodes through a pipe into cloud S3, animated arrows in accent colour",
+          "mascot": "big"
+        },
+        {
+          "art": "a calm overview of the data centre now illuminated with unified storage icons, gentle lens flare suggesting future lessons",
+          "mascot": "corner"
         }
       ],
-      "concept": "Parquet Paths: HDFS vs S3",
-      "brief": "Use a vivid, teal‑leaning palette anchored at hue 216 with a 150° complementary offset. Layout is centered, clean, and neutral; Archivo font provides editorial weight with a single *italic accent* per headline. Cover shows the badge #01 and title front‑and‑center, a diagonal teal gradient and the mascot big in bottom‑left. In each replace scene the eye lands on the old storage icon, then a red X slides in as the voice names it, followed by the new icon sliding in; the recurring badge stays top‑right. Code and terminal panels stay on a plain background while the flow diagram animates arrows in sync with narration. Recap ends on a check‑mark badge with a subtle pulse, inviting the viewer to follow for the next lesson.",
+      "concept": "tiny files, massive storage",
+      "brief": "Use a light editorial vibe with soft teal and warm gray tones, serif headlines centered, one italic accent word. Each scene presents a single focal element that appears as the voice names it, with a subtle slide‑in motion. The recurring replace badge appears in the top‑right corner of each replace scene, flipping from red X to green check. The cover shows the title bold with a numbered badge, drawing the eye immediately. In code and terminal scenes the background stays clean, text highlights slide in line by line. End with a calm overview that reinforces the storage lesson and invites the next reel.",
       "design": {
-        "layout": "centered",
-        "background": "dots",
-        "font_pair": "archivo",
-        "transition": "push",
-        "caption_style": "reveal",
-        "hue_family": "h7",
-        "mood": "vivid",
+        "layout": "serif",
+        "background": "mesh",
+        "font_pair": "editorial",
+        "transition": "fade",
+        "caption_style": "block",
+        "hue_family": "h9",
+        "mood": "light",
         "motion": "calm",
         "palette": {
-          "bg": "#1e5cb8",
-          "ink": "#ffffff",
-          "accent": "#ffe14d"
+          "bg": "#f7ebf9",
+          "ink": "#220e25",
+          "accent": "#4d7109"
         },
         "variety_changes": [
-          "transition: slide -> push"
+          "base_hue moved to 291 (away from recent colours)"
         ]
       },
       "illustrations": {
-        "made": 0,
-        "planned": 5,
-        "models": []
+        "made": 6,
+        "planned": 6,
+        "models": [
+          "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+        ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--02/design/cover_plate.png",
+        "template": "blueprint",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--04/design/cover_plate.png",
         "raster": "pillow",
-        "illustration": false
+        "illustration": true
       }
     },
     "models": [
@@ -1023,5 +1109,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-25T21:56:12Z"
+  "updated": "2026-12-26T15:44:20Z"
 }
