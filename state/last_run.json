@@ -1,13 +1,10 @@
 {
   "workflow": "produce",
-  "run_id": "51960843760",
-  "finished": "2026-12-26T15:44:20Z",
+  "run_id": "52008754080",
+  "finished": "2026-12-26T21:18:08Z",
   "approved": [
-    "Low‑cost archival with occasional ad‑hoc queries",
-    "Billions of small files: HDFS vs S3"
+    "Immutable storage for raw data"
   ],
-  "failed": [
-    "data-engineering--m01-t04-data-storage-basics--01"
-  ],
-  "events": 19
+  "failed": [],
+  "events": 10
 }

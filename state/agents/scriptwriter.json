@@ -1,8 +1,44 @@
 {
   "agent": "scriptwriter",
-  "runs": 288,
+  "runs": 289,
   "failures": 182,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T21:10:09Z",
+      "finished": "2026-12-26T21:10:42Z",
+      "seconds": 32.88,
+      "run_id": "52008754080",
+      "error": null,
+      "log": [
+        "editor: 1 fixes applied: 1. On-screen text 'Raw stays read‑only, curated can be updated' exceeds 6 words; shorten it.",
+        "[replace / replace] 7 scenes, 125 words: flow > replace > compare > replace > terminal > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "2f3189fb4866",
+          "55c74d46e416",
+          "51a1f14b70a8",
+          "ea5c2908ef24",
+          "7e23eeb8885f"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "on",
+          "critique_points": 1
+        },
+        "format": {
+          "format": "replace",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "ok",
@@ -358,76 +394,46 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": "Decision matrix for storage vs transfer",
-      "status": "ok",
-      "started": "2026-12-23T10:26:56Z",
-      "finished": "2026-12-23T10:27:16Z",
-      "seconds": 19.7,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "[replace / badge] 7 scenes, 110 words: flow > replace > replace > compare > code > terminal > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "bba65c6ef80f",
-          "bd22babee9bb",
-          "75e5155d91fb",
-          "2d75263ba857",
-          "4927dfe9f47a"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "replace",
-          "device": "badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Billions of small files: HDFS vs S3",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-26T15:04:23Z",
-    "finished": "2026-12-26T15:36:26Z",
-    "seconds": 1923.42,
-    "run_id": "51960843760",
+    "started": "2026-12-26T21:10:09Z",
+    "finished": "2026-12-26T21:10:42Z",
+    "seconds": 32.88,
+    "run_id": "52008754080",
     "error": null,
     "log": [
-      "[Incident file / replace] 7 scenes, 96 words: scenario > replace > code > terminal > replace > flow > recap"
+      "editor: 1 fixes applied: 1. On-screen text 'Raw stays read‑only, curated can be updated' exceeds 6 words; shorten it.",
+      "[replace / replace] 7 scenes, 125 words: flow > replace > compare > replace > terminal > flow > recap"
     ],
     "decisions": {
       "recalled": [
-        "cd011ffc4558",
-        "beecbe1534b6",
-        "408bc6213c1d",
-        "a94e5e52cc9d",
-        "e825eb1f968a"
+        "2f3189fb4866",
+        "55c74d46e416",
+        "51a1f14b70a8",
+        "ea5c2908ef24",
+        "7e23eeb8885f"
       ],
-      "research_facts": 3,
+      "research_facts": 2,
       "critique": {
-        "critique": "off"
+        "critique": "on",
+        "critique_points": 1
       },
       "format": {
-        "format": "Incident file",
+        "format": "replace",
         "device": "replace"
       }
     },
     "models": [
+      "groq:openai/gpt-oss-120b",
       "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 11
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-26T15:44:20Z"
+  "updated": "2026-12-26T21:18:08Z"
 }

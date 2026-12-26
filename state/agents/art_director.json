@@ -1,8 +1,96 @@
 {
   "agent": "art_director",
-  "runs": 109,
+  "runs": 110,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T21:11:19Z",
+      "finished": "2026-12-26T21:13:08Z",
+      "seconds": 109.66,
+      "run_id": "52008754080",
+      "error": null,
+      "log": [
+        "Raw data as unbreakable glass blocks | split / grotesk / wipe / grid / light h1 | adjusted: base_hue moved to 39 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A minimalist, light-grey workspace with a subtle technical grid overlay and soft cyan ambient lighting.",
+        "scene_plan": [
+          {
+            "art": "A single, transparent glass cube sitting on a flat white surface, reflecting cyan light, with no text or labels.",
+            "mascot": "big"
+          },
+          {
+            "art": "A top-down view of a flat board with three identical glass tiles in a row, one of which is slightly cracked, indicating mutability.",
+            "mascot": "none"
+          },
+          {
+            "art": "A glass tile with a red, abstract 'X' shape overlaid on it, contrasting with a clean, unblemished tile next to it.",
+            "mascot": "none"
+          },
+          {
+            "art": "Two distinct glass blocks side-by-side: one with a moving, liquid-like texture (mutable) and one with a rigid, static texture (immutable).",
+            "mascot": "none"
+          },
+          {
+            "art": "A close-up of a glass block being struck by a soft, cyan pulse of light, showing its resistance to change.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A wide shot of a row of identical, clean glass blocks lined up on a shelf, representing a stable data lake.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Raw data as unbreakable glass blocks",
+        "brief": "Adopt a light, technical aesthetic with base hue 198 (cyan) and a 180-degree accent offset (magenta). Background is 'grid' with 'medium' motion. The cover features a large, solid cyan band with bold grotesk type and a 3D glass block illustration. The recurring device is a red 'X' stamp that appears over 'Mutable' text, followed by a clean 'Immutable' tag. In the terminal scene, the viewer sees a command being typed. Every scene shifts focus within 1.5 seconds. The final recap frame uses a 'block' caption style, highlighting the word 'follow' in magenta. No emojis, no exclamation marks. Clean, premium, and legible on mobile.",
+        "design": {
+          "layout": "split",
+          "background": "grid",
+          "font_pair": "grotesk",
+          "transition": "wipe",
+          "caption_style": "block",
+          "hue_family": "h1",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f9f4eb",
+            "ink": "#251d0e",
+            "accent": "#1050c6"
+          },
+          "variety_changes": [
+            "base_hue moved to 39 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "stripes",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "ok",
@@ -932,122 +1020,42 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-23T09:47:00Z",
-      "finished": "2026-12-23T09:49:16Z",
-      "seconds": 135.98,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "partitioned Spark power | serif / editorial / fade / dots / dark h9 | adjusted: base_hue moved to 288 (away from recent colours)",
-        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a dim data‑center aisle illuminated by amber server lights and a distant city glow",
-        "scene_plan": [
-          {
-            "art": "a close‑up of a server rack with amber LEDs, empty space above for headline, soft shadowed floor",
-            "mascot": "big"
-          },
-          {
-            "art": "a wide view of the same aisle, a flickering warning light on a panel, space for a text box",
-            "mascot": "corner"
-          },
-          {
-            "art": "an old CSV icon with a red X, next to a sleek Parquet box emerging, badge #01 floating",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "the CSV icon replaced by a partitioned Parquet icon, arrows indicating slices, badge reappears",
-            "mascot": "corner"
-          },
-          {
-            "art": "a minimal dark background with a faint grid, space for recap text, badge dimmed",
-            "mascot": "none"
-          }
-        ],
-        "concept": "partitioned Spark power",
-        "brief": "Use a dark editorial palette anchored at hue 20 with soft amber blobs. The cover shows a large serif headline centered, a bold numbered badge #01 in the top‑right, and the mascot big at bottom‑left. In the scenario scene the eye first sees a glowing server rack silhouette; a subtle slide‑in arrow appears as the voice mentions the symptom. Replace scenes feature a red X over an old file icon, then a fresh folder icon slides in, the recurring badge appears in the upper‑right each time. Code scene presents a clean code window with highlighted line; terminal scene types a command line cursor that blinks on each spoken token. The recap fades to a calm call‑to‑action with the badge dimmed.",
-        "design": {
-          "layout": "serif",
-          "background": "dots",
-          "font_pair": "editorial",
-          "transition": "fade",
-          "caption_style": "block",
-          "hue_family": "h9",
-          "mood": "dark",
-          "motion": "calm",
-          "palette": {
-            "bg": "#1d0d21",
-            "ink": "#f8f6f9",
-            "accent": "#4cf062"
-          },
-          "variety_changes": [
-            "base_hue moved to 288 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 5,
-          "planned": 5,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--06/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Billions of small files: HDFS vs S3",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-26T15:36:33Z",
-    "finished": "2026-12-26T15:38:20Z",
-    "seconds": 107.07,
-    "run_id": "51960843760",
+    "started": "2026-12-26T21:11:19Z",
+    "finished": "2026-12-26T21:13:08Z",
+    "seconds": 109.66,
+    "run_id": "52008754080",
     "error": null,
     "log": [
-      "tiny files, massive storage | serif / editorial / fade / mesh / light h9 | adjusted: base_hue moved to 291 (away from recent colours)",
+      "Raw data as unbreakable glass blocks | split / grotesk / wipe / grid / light h1 | adjusted: base_hue moved to 39 (away from recent colours)",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a modern data centre hallway at dusk, teal server lights glowing and a large glass window overlooking a city skyline",
+      "world": "A minimalist, light-grey workspace with a subtle technical grid overlay and soft cyan ambient lighting.",
       "scene_plan": [
         {
-          "art": "a sleek data centre aisle bathed in soft teal light, rows of servers receding into depth, a subtle gradient sky visible through a glass wall",
+          "art": "A single, transparent glass cube sitting on a flat white surface, reflecting cyan light, with no text or labels.",
           "mascot": "big"
         },
         {
-          "art": "a bustling operations room with glowing monitors showing error logs, a red alert icon hovering, shadows emphasizing a chaotic workflow",
-          "mascot": "corner"
+          "art": "A top-down view of a flat board with three identical glass tiles in a row, one of which is slightly cracked, indicating mutability.",
+          "mascot": "none"
         },
         {
-          "art": "a split-screen of a tangled folder tree on the left and a streamlined bucket icon on the right, light highlighting the contrast",
-          "mascot": "corner"
+          "art": "A glass tile with a red, abstract 'X' shape overlaid on it, contrasting with a clean, unblemished tile next to it.",
+          "mascot": "none"
         },
         {
-          "art": null,
+          "art": "Two distinct glass blocks side-by-side: one with a moving, liquid-like texture (mutable) and one with a rigid, static texture (immutable).",
+          "mascot": "none"
+        },
+        {
+          "art": "A close-up of a glass block being struck by a soft, cyan pulse of light, showing its resistance to change.",
           "mascot": "none"
         },
         {
@@ -1055,36 +1063,32 @@
           "mascot": "none"
         },
         {
-          "art": "a side‑by‑side view of a massive directory list cluttered with tiny file icons versus a clean S3 bucket silhouette, bright accent line separating",
-          "mascot": "corner"
+          "art": "A wide shot of a row of identical, clean glass blocks lined up on a shelf, representing a stable data lake.",
+          "mascot": "none"
         },
         {
-          "art": "a flowing diagram of data packets moving from on‑prem HDFS nodes through a pipe into cloud S3, animated arrows in accent colour",
-          "mascot": "big"
-        },
-        {
-          "art": "a calm overview of the data centre now illuminated with unified storage icons, gentle lens flare suggesting future lessons",
+          "art": null,
           "mascot": "corner"
         }
       ],
-      "concept": "tiny files, massive storage",
-      "brief": "Use a light editorial vibe with soft teal and warm gray tones, serif headlines centered, one italic accent word. Each scene presents a single focal element that appears as the voice names it, with a subtle slide‑in motion. The recurring replace badge appears in the top‑right corner of each replace scene, flipping from red X to green check. The cover shows the title bold with a numbered badge, drawing the eye immediately. In code and terminal scenes the background stays clean, text highlights slide in line by line. End with a calm overview that reinforces the storage lesson and invites the next reel.",
+      "concept": "Raw data as unbreakable glass blocks",
+      "brief": "Adopt a light, technical aesthetic with base hue 198 (cyan) and a 180-degree accent offset (magenta). Background is 'grid' with 'medium' motion. The cover features a large, solid cyan band with bold grotesk type and a 3D glass block illustration. The recurring device is a red 'X' stamp that appears over 'Mutable' text, followed by a clean 'Immutable' tag. In the terminal scene, the viewer sees a command being typed. Every scene shifts focus within 1.5 seconds. The final recap frame uses a 'block' caption style, highlighting the word 'follow' in magenta. No emojis, no exclamation marks. Clean, premium, and legible on mobile.",
       "design": {
-        "layout": "serif",
-        "background": "mesh",
-        "font_pair": "editorial",
-        "transition": "fade",
+        "layout": "split",
+        "background": "grid",
+        "font_pair": "grotesk",
+        "transition": "wipe",
         "caption_style": "block",
-        "hue_family": "h9",
+        "hue_family": "h1",
         "mood": "light",
-        "motion": "calm",
+        "motion": "medium",
         "palette": {
-          "bg": "#f7ebf9",
-          "ink": "#220e25",
-          "accent": "#4d7109"
+          "bg": "#f9f4eb",
+          "ink": "#251d0e",
+          "accent": "#1050c6"
         },
         "variety_changes": [
-          "base_hue moved to 291 (away from recent colours)"
+          "base_hue moved to 39 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -1095,19 +1099,19 @@
         ]
       },
       "design_plate": {
-        "template": "blueprint",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--04/design/cover_plate.png",
+        "template": "stripes",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-26T15:44:20Z"
+  "updated": "2026-12-26T21:18:08Z"
 }

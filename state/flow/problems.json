@@ -7,7 +7,7 @@
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N.N-lightning-N",
     "severity": "high",
     "last_seen": "2026-12-26T15:44:20Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open",
     "resolved": "2026-12-24T21:50:37Z"
   },
@@ -52,7 +52,7 @@
       "openai/gpt-oss-20b"
     ],
     "last_seen": "2026-12-26T15:44:20Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open"
   },
   "provider:google": {
@@ -88,7 +88,7 @@
     "detail": "0 of 5 planned images across 1 reels; check the image chain (Cloudflare FLUX/SDXL)",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-22T16:10:04Z"
   },
@@ -112,9 +112,9 @@
     "detail": "1x ValueError: operands could not be broadcast together with shapes (N,) (N,) ",
     "severity": "high",
     "last_seen": "2026-12-25T15:45:46Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-17T21:39:40Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-26T21:18:08Z"
   },
   "qa_skipped:vision_review": {
     "first_seen": "2026-12-19T07:10:19Z",
@@ -124,7 +124,7 @@
     "detail": "skipped on 1 of 1 reels: the reel was approved without it",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-25T15:45:46Z"
   },
@@ -136,7 +136,7 @@
     "detail": "1x BudgetExceeded: lesson data-engineering--mN-tN-data-storage-basics--N used N of its N model tokens; stopping ",
     "severity": "high",
     "last_seen": "2026-12-25T21:56:12Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-21T10:55:25Z"
   },

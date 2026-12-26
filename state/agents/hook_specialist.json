@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 84,
+  "runs": 85,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T21:10:42Z",
+      "finished": "2026-12-26T21:11:19Z",
+      "seconds": 36.94,
+      "run_id": "52008754080",
+      "error": null,
+      "log": [
+        "picked [start_over] Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest. | cover versus: Overwrite vs. Versioned ==raw== storage (score 7.0, similarity 0.08)"
+      ],
+      "decisions": {
+        "recalled": [
+          "a4e88549c2a8",
+          "6a754e89d847",
+          "e2fbd328146b",
+          "0354c74feca4",
+          "462e61c5ba38"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "start_over",
+          "cover_arm": "versus",
+          "theta": 0.1055
+        },
+        "cover": {
+          "style": "versus",
+          "title": "Overwrite vs. Versioned ==raw== storage",
+          "a": "Overwrite",
+          "b": "Versioned"
+        },
+        "hook": {
+          "spoken": "Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest.",
+          "pattern": "start_over",
+          "score": 7.0,
+          "adjusted": 7.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "ok",
@@ -472,91 +517,46 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-23T10:14:44Z",
-      "finished": "2026-12-23T10:14:51Z",
-      "seconds": 7.31,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes. | cover warning: Avro row reads ==crash== your analytics job (score 8.0, similarity 0.08)"
-      ],
-      "decisions": {
-        "recalled": [
-          "cd85214a5a61",
-          "5ddf29a02896",
-          "a371b7db58bd",
-          "bc4131a6cddc",
-          "798798cb66d6"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "warning",
-          "theta": 0.1534
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Avro row reads ==crash== your analytics job",
-          "sticker": "Late night OOM",
-          "big": "OOM"
-        },
-        "hook": {
-          "spoken": "Reading Avro row‑by‑row on analytics adds massive I/O, causing nightly OOM crashes.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Billions of small files: HDFS vs S3",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-26T15:36:26Z",
-    "finished": "2026-12-26T15:36:32Z",
-    "seconds": 5.98,
-    "run_id": "51960843760",
+    "started": "2026-12-26T21:10:42Z",
+    "finished": "2026-12-26T21:11:19Z",
+    "seconds": 36.94,
+    "run_id": "52008754080",
     "error": null,
     "log": [
-      "picked [before_after] Before: a billion files, NameNode OOM. After: 128 MB partitions, smooth runs. | cover warning: Before ==OOM==, After ==smooth== (score 9.0, similarity 0.11)"
+      "picked [start_over] Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest. | cover versus: Overwrite vs. Versioned ==raw== storage (score 7.0, similarity 0.08)"
     ],
     "decisions": {
       "recalled": [
         "a4e88549c2a8",
-        "60661d5e50c7",
-        "5ddf29a02896",
-        "a371b7db58bd",
-        "42f5c8e3730b"
+        "6a754e89d847",
+        "e2fbd328146b",
+        "0354c74feca4",
+        "462e61c5ba38"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "before_after",
-        "cover_arm": "warning",
-        "trials": 6
+        "mode": "exploit",
+        "arm": "start_over",
+        "cover_arm": "versus",
+        "theta": 0.1055
       },
       "cover": {
-        "style": "warning",
-        "title": "Before ==OOM==, After ==smooth==",
-        "sticker": "Batch your files",
-        "stamp": "FIX"
+        "style": "versus",
+        "title": "Overwrite vs. Versioned ==raw== storage",
+        "a": "Overwrite",
+        "b": "Versioned"
       },
       "hook": {
-        "spoken": "Before: a billion files, NameNode OOM. After: 128 MB partitions, smooth runs.",
-        "pattern": "before_after",
-        "score": 9.0,
-        "adjusted": 9.0,
-        "candidates": 5
+        "spoken": "Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest.",
+        "pattern": "start_over",
+        "score": 7.0,
+        "adjusted": 7.5,
+        "candidates": 3
       }
     },
     "models": [
@@ -567,5 +567,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-26T15:44:20Z"
+  "updated": "2026-12-26T21:18:08Z"
 }

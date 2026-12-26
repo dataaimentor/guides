@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--01",
+  "title": "Immutable storage for raw data",
+  "domain": "data-engineering",
+  "run_id": "52008754080",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--01",
+  "sha256": "98ee000a31967bfddab0c27290a7d3ce1e60d8e83505c4be8bb77569460e9d53",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest.",
+    "pattern": "start_over",
+    "score": 7.0,
+    "why": "Identifies the first mistake for beginners",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "start_over",
+      "cover_arm": "versus",
+      "theta": 0.1055
+    },
+    "cover_style": "versus",
+    "cover_title": "Overwrite vs. Versioned raw storage"
+  },
+  "caption_preview": "📘 Comment IMMUTABLE and I'll DM you the free 30-page Immutable storage for raw data Guide PDF.\n\nOverwrite vs. Versioned raw storage\n\nRaw data often gets overwri",
+  "created": "2026-12-26T21:17:20Z",
+  "meta": {
+    "format": "replace",
+    "device": "replace",
+    "sources": 2,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 1
+  },
+  "lead_magnet": {
+    "keyword": "IMMUTABLE",
+    "title": "Immutable storage for raw data Guide",
+    "pdf": "reel-immutable.pdf",
+    "pages": 30,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--01",
+    "specific": true
+  }
+}

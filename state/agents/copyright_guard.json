@@ -1,8 +1,32 @@
 {
   "agent": "copyright_guard",
-  "runs": 76,
+  "runs": 77,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T21:08:17Z",
+      "finished": "2026-12-26T21:08:17Z",
+      "seconds": 0.01,
+      "run_id": "52008754080",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "github.com (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "ok",
@@ -278,52 +302,26 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "ok",
-      "started": "2026-12-23T09:43:36Z",
-      "finished": "2026-12-23T09:43:36Z",
-      "seconds": 0.01,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Billions of small files: HDFS vs S3",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-26T14:26:01Z",
-    "finished": "2026-12-26T14:26:01Z",
-    "seconds": 0.02,
-    "run_id": "51960843760",
+    "started": "2026-12-26T21:08:17Z",
+    "finished": "2026-12-26T21:08:17Z",
+    "seconds": 0.01,
+    "run_id": "52008754080",
     "error": null,
     "log": [
-      "approved 3 of 3 facts from 2 sources"
+      "approved 2 of 2 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 3,
-        "of": 3,
+        "facts": 2,
+        "of": 2,
         "sources": [
           "Wikipedia (open)",
-          "arXiv (open)"
+          "github.com (open)"
         ]
       }
     },
@@ -333,5 +331,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-26T15:44:20Z"
+  "updated": "2026-12-26T21:18:08Z"
 }

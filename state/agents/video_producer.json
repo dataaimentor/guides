@@ -1,8 +1,39 @@
 {
   "agent": "video_producer",
-  "runs": 107,
+  "runs": 108,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Immutable storage for raw data",
+      "status": "ok",
+      "started": "2026-12-26T21:13:09Z",
+      "finished": "2026-12-26T21:14:53Z",
+      "seconds": 104.5,
+      "run_id": "52008754080",
+      "error": null,
+      "log": [
+        "rendered 65.69s, 1577 frames, voice am_michael, text scale 1.00-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 65.69,
+          "frames": 1577,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Billions of small files: HDFS vs S3",
       "status": "ok",
@@ -316,53 +347,23 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Optimizing Spark job with Parquet partitioning",
-      "status": "ok",
-      "started": "2026-12-23T09:49:17Z",
-      "finished": "2026-12-23T09:51:41Z",
-      "seconds": 144.53,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "rendered 63.72s, 1529 frames, voice am_michael, text scale 0.84-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 63.72,
-          "frames": 1529,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            0.84,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Billions of small files: HDFS vs S3",
+    "subject": "Immutable storage for raw data",
     "status": "ok",
-    "started": "2026-12-26T15:38:20Z",
-    "finished": "2026-12-26T15:40:41Z",
-    "seconds": 140.86,
-    "run_id": "51960843760",
+    "started": "2026-12-26T21:13:09Z",
+    "finished": "2026-12-26T21:14:53Z",
+    "seconds": 104.5,
+    "run_id": "52008754080",
     "error": null,
     "log": [
-      "rendered 58.06s, 1393 frames, voice am_michael, text scale 0.68-1.00"
+      "rendered 65.69s, 1577 frames, voice am_michael, text scale 1.00-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 58.06,
-        "frames": 1393,
+        "duration_sec": 65.69,
+        "frames": 1577,
         "voice": "am_michael",
         "text_scale": [
           1,
@@ -371,7 +372,7 @@
           1,
           1,
           1,
-          0.68,
+          1,
           1
         ]
       }
@@ -382,5 +383,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-26T15:44:20Z"
+  "updated": "2026-12-26T21:18:08Z"
 }

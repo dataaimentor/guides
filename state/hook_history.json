@@ -256,5 +256,11 @@
     "pattern": "before_after",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--04"
+  },
+  {
+    "spoken": "Starting raw data handling from day 1? First trap: writing over the same S3 key each ingest.",
+    "pattern": "start_over",
+    "cover_style": "versus",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--01"
   }
 ]

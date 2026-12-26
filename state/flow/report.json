@@ -1,45 +1,26 @@
 {
-  "run_id": "51960843760",
-  "checked": "2026-12-26T15:44:20Z",
+  "run_id": "52008754080",
+  "checked": "2026-12-26T21:18:08Z",
   "stats": {
-    "claimed": 3,
-    "approved": 2,
-    "tokens": 157417,
-    "tokens_per_approved": 78708,
+    "claimed": 1,
+    "approved": 1,
+    "tokens": 29568,
+    "tokens_per_approved": 29568,
     "agents": {
-      "scriptwriter": 3,
-      "hook_specialist": 2,
-      "art_director": 2,
-      "video_producer": 2,
-      "video_qa": 2,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 3,
-      "copyright_guard": 2
+      "research_agent": 1,
+      "copyright_guard": 1,
+      "scriptwriter": 1,
+      "hook_specialist": 1,
+      "art_director": 1,
+      "video_producer": 1,
+      "video_qa": 1
     },
-    "failed_runs": 1,
-    "qa_reels": 2,
-    "model_calls": 65,
-    "model_failures": 52
+    "failed_runs": 0,
+    "qa_reels": 1,
+    "model_calls": 12,
+    "model_failures": 5
   },
-  "problems": [
-    {
-      "key": "failed:scriptwriter",
-      "title": "scriptwriter failed 1x",
-      "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N.N-lightning-N",
-      "severity": "high"
-    },
-    {
-      "key": "provider:nvidia",
-      "title": "Model provider nvidia fails most calls",
-      "detail": "20 of 20 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b, openai/gpt-oss-20b",
-      "severity": "medium",
-      "retired": [
-        "deepseek-ai/deepseek-v4.1-flash",
-        "google/gemma-4-31b-it",
-        "nvidia/nemotron-3-ultra-550b-a55b",
-        "openai/gpt-oss-20b"
-      ]
-    }
-  ]
+  "problems": []
 }
