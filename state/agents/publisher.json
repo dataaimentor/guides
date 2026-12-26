@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 58,
+  "runs": 59,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-26T14:24:47Z",
+      "finished": "2026-12-26T14:24:51Z",
+      "seconds": 4.19,
+      "run_id": "51960764696",
+      "error": null,
+      "log": [
+        "released reel-2026-12-26-null - Zapier posts it to Instagram; saved archive/reel-2026-12-26-null.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-26-null",
+          "title": ":null",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-26-null",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -270,53 +296,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-21T14:44:09Z",
-      "finished": "2026-12-21T14:44:14Z",
-      "seconds": 5.67,
-      "run_id": "50825260721",
-      "error": null,
-      "log": [
-        "released reel-2026-12-21-client-needs-schema-validation-for-json - Zapier posts it to Instagram; saved archive/reel-2026-12-21-client-needs-schema-validation-for-json.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-21-client-needs-schema-validation-for-json",
-          "title": "Client needs schema validation for JSON payloads",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-21-client-needs-schema-validation-for-json",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-26T09:28:10Z",
-    "finished": "2026-12-26T09:28:18Z",
-    "seconds": 7.68,
-    "run_id": "51928122587",
+    "started": "2026-12-26T14:24:47Z",
+    "finished": "2026-12-26T14:24:51Z",
+    "seconds": 4.19,
+    "run_id": "51960764696",
     "error": null,
     "log": [
-      "released reel-2026-12-26-scenario - Zapier posts it to Instagram; saved archive/reel-2026-12-26-scenario.mp4"
+      "released reel-2026-12-26-null - Zapier posts it to Instagram; saved archive/reel-2026-12-26-null.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-26-scenario",
-        "title": "scenario",
+        "tag": "reel-2026-12-26-null",
+        "title": ":null",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-26-scenario",
+        "tag": "reel-2026-12-26-null",
         "verified": true,
         "attempt": 1
       }
@@ -327,5 +327,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-26T09:28:18Z"
+  "updated": "2026-12-26T14:24:51Z"
 }
