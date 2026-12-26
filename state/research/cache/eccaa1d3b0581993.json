@@ -1,0 +1,42 @@
+{
+  "query": "Data Storage Basics Billions",
+  "fetched": "2026-12-26T14:26:00Z",
+  "results": [
+    {
+      "title": "Data center",
+      "url": "https://en.wikipedia.org/wiki/Data_center",
+      "publisher": "Wikipedia",
+      "date": "2026-12-23",
+      "licence": "CC BY-SA 4.0",
+      "text": "A data center is a facility dedicated to housing computer equipment for the storage, manipulation, and transmission of digital information. It typically includes computer servers, data storage devices, networking and telecommunication equipment, electricity distribution, cooling systems, and security measures.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Cloud storage",
+      "url": "https://en.wikipedia.org/wiki/Cloud_storage",
+      "publisher": "Wikipedia",
+      "date": "2026-12-15",
+      "licence": "CC BY-SA 4.0",
+      "text": "Cloud storage is a model of computer data storage in which data, said to be on \"the cloud\", is stored remotely in logical pools and is accessible to users over a network, typically the Internet. The physical storage spans multiple servers, and the physical environment is typically owned and managed by a cloud computing provider. These cloud storage providers are responsible for keeping the data available and accessible, and the physical environment secured, protected, and running. People and organizations buy or lease storage capacity from the providers to store user, organization, or application data.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    }
+  ]
+}

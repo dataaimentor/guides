@@ -1,0 +1,33 @@
+{
+  "query": "Billions of small files  HDFS vs S3",
+  "fetched": "2026-12-26T14:25:58Z",
+  "results": [
+    {
+      "title": "Apache Hadoop",
+      "url": "https://en.wikipedia.org/wiki/Apache_Hadoop",
+      "publisher": "Wikipedia",
+      "date": "2026-12-11",
+      "licence": "CC BY-SA 4.0",
+      "text": "Apache Hadoop is a collection of open-source software utilities for reliable, scalable, distributed computing. It provides a software framework for distributed storage and processing of big data using the MapReduce programming model. Hadoop was originally designed for computer clusters built from commodity hardware, which is still the common use. It has since also found use on clusters of higher-end hardware. All the modules in Hadoop are designed with a fundamental assumption that hardware failures are common occurrences and should be automatically handled by the framework.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Hadoop Perfect File: A fast access container for small files with direct in disc metadata access",
+      "url": "http://arxiv.org/abs/1903.05838v2",
+      "publisher": "arXiv",
+      "date": "2019-03-14",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Storing and processing massive small files is one of the major challenges for the Hadoop Distributed File System (HDFS). In order to provide fast data access, the NameNode (NN) in HDFS maintains the metadata of all files in its main-memory. Hadoop performs well with a small number of large files that require relatively little metadata in the NN s memory. But for a large number of small files, Hadoop has problems such as NN memory overload caused by the huge metadata size of these small files. We present a new type of archive file, Hadoop Perfect File (HPF), to solve HDFS s small files problem by merging small files into a large file on HDFS. Existing archive files offer limited functionality",
+      "source": "arxiv"
+    },
+    {
+      "title": "A network file system over HTTP: remote access and modification of files and \"files\"",
+      "url": "http://arxiv.org/abs/cs/0003064v1",
+      "publisher": "arXiv",
+      "date": "2000-03-15",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The goal of the present HTTPFS project is to enable access to remote files, directories, and other containers through an HTTP pipe. HTTPFS system permits retrieval, creation and modification of these resources as if they were regular files and directories on a local filesystem. The remote host can be any UNIX or Win9x/WinNT box that is capable of running a Perl CGI script and accessible either directly or via a web proxy or a gateway. HTTPFS runs entirely in user space. The current implementation fully supports reading as well as creating, writing, appending, and truncating of files on a remote HTTP host. HTTPFS provides an isolation level for concurrent file access stronger than the one man",
+      "source": "arxiv"
+    }
+  ]
+}

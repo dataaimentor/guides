@@ -1,0 +1,42 @@
+{
+  "query": "Low cost archival with occasional ad hoc queries",
+  "fetched": "2026-12-26T14:25:56Z",
+  "results": [
+    {
+      "title": "Wi-Fi",
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi",
+      "publisher": "Wikipedia",
+      "date": "2026-12-18",
+      "licence": "CC BY-SA 4.0",
+      "text": "Wi-Fi is a family of wireless network protocols based on the IEEE 802.11 family of standards, which are commonly used for local area networking of devices and Internet access, allowing nearby digital devices to exchange data by radio waves. These are the most widely used computer networks, used globally in home and small office networks to link devices and to provide Internet access with wireless routers and wireless access points in public places such as coffee shops, restaurants, hotels, libraries, and airports.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Software testing",
+      "url": "https://en.wikipedia.org/wiki/Software_testing",
+      "publisher": "Wikipedia",
+      "date": "2026-12-20",
+      "licence": "CC BY-SA 4.0",
+      "text": "Software testing, also known as beta testing, is the act of checking whether software meets its intended objectives and satisfies expectations.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "An Overview of Mobile Ad Hoc Networks for the Existing Protocols and Applications",
+      "url": "http://arxiv.org/abs/1003.3565v1",
+      "publisher": "arXiv",
+      "date": "2010-03-18",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Mobile Ad Hoc Network (MANET) is a collection of two or more devices or nodes or terminals with wireless communications and networking capability that communicate with each other without the aid of any centralized administrator also the wireless nodes that can dynamically form a network to exchange information without using any existing fixed network infrastructure. And it's an autonomous system in which mobile hosts connected by wireless links are free to be dynamically and some time act as routers at the same time, and we discuss in this paper the distinct characteristics of traditional wired networks, including network configuration may change at any time, there is no direction or limit t",
+      "source": "arxiv"
+    },
+    {
+      "title": "Efficient Packet Forwarding Approach in Vehicular Ad Hoc Networks Using EBGR Algorithm",
+      "url": "http://arxiv.org/abs/1002.1186v1",
+      "publisher": "arXiv",
+      "date": "2010-02-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "VANETs (Vehicular Ad hoc Networks) are highly mobile wireless ad hoc networks and will play an important role in public safety communications and commercial applications. Routing of data in VANETs is a challenging task due to rapidly changing topology and high speed mobility of vehicles. Conventional routing protocols in MANETs (Mobile Ad hoc Networks) are unable to fully address the unique characteristics in vehicular networks. In this paper, we propose EBGR (Edge Node Based Greedy Routing), a reliable greedy position based routing approach to forward packets to the node present in the edge of the transmission range of source/forwarding node as most suitable next hop, with consideration of ",
+      "source": "arxiv"
+    }
+  ]
+}
