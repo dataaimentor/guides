@@ -18,6 +18,10 @@ Patterns: $patterns
 - challenge: invite the viewer to test themselves.
 - myth: state the myth plainly, promise the correction.
 - before_after: the painful before and the clean after in one breath.
+- start_over: restarting THIS topic from zero/day 1 — name the first trap to avoid ("Starting SQL from zero? Skip this trap first").
+- stopped_habit: I stopped/quit one specific habit in this topic for 30 days — what changed or broke.
+- worst_advice: the worst common advice in this topic, and why it is wrong in production.
+- result_no_extra: the concrete result this lesson gives without extra work/tools/cost — only if the lesson truly delivers it, no invented numbers.
 
 Each hook has:
 - spoken: max 20 words, said aloud over the cover, conversational, specific to THIS lesson.
@@ -41,6 +45,7 @@ Each hook has:
   that works without the voice.
 - why: one line.
 
+At least TWO of the six hooks MUST use start_over, stopped_habit, worst_advice or result_no_extra, adapted to this lesson's exact trap/habit/advice/result (never generic, never a topic title). Cover title must carry the same formula as the spoken line.
 Use at least four different cover styles across the six hooks.
 Recent cover styles on the channel (avoid repeating the last two): $recent_covers
 
