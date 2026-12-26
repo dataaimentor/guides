@@ -1,9 +1,8 @@
 {
-  "checked": "2026-12-25T19:45:19Z",
+  "checked": "2026-12-26T19:40:20Z",
   "confirmed": [
-    "data-engineering--m01-t03-core-data-formats--08",
-    "data-engineering--m01-t03-core-data-formats--09",
-    "data-engineering--m01-t03-core-data-formats--10"
+    "data-engineering--m01-t03-core-data-formats--11",
+    "data-engineering--m01-t03-core-data-formats--12"
   ],
   "waiting": [],
   "missing": []

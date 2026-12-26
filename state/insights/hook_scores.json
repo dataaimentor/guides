@@ -1,133 +1,133 @@
 {
-  "updated": "2026-12-25T19:45:19Z",
+  "updated": "2026-12-26T19:40:20Z",
   "pattern": {
-    "channel_mean": 0.1154,
+    "channel_mean": 0.1168,
     "groups": {
       "costly_mistake": {
-        "n": 6,
-        "views": 983.0,
-        "mean": 0.1438,
-        "shrunk": 0.1309
+        "n": 8,
+        "views": 1157.0,
+        "mean": 0.1402,
+        "shrunk": 0.1312
       },
       "challenge": {
         "n": 2,
         "views": 213.0,
         "mean": 0.1465,
-        "shrunk": 0.1243
+        "shrunk": 0.1253
       },
       "contrarian": {
         "n": 6,
-        "views": 1422.0,
-        "mean": 0.1283,
-        "shrunk": 0.1225
+        "views": 1423.0,
+        "mean": 0.1302,
+        "shrunk": 0.1241
       },
       "question": {
         "n": 5,
         "views": 635.0,
         "mean": 0.124,
-        "shrunk": 0.1197
-      },
-      "myth": {
-        "n": 4,
-        "views": 363.0,
-        "mean": 0.1053,
-        "shrunk": 0.1109
+        "shrunk": 0.1204
       },
       "story": {
         "n": 4,
         "views": 461.0,
         "mean": 0.1018,
-        "shrunk": 0.1093
+        "shrunk": 0.1101
+      },
+      "myth": {
+        "n": 5,
+        "views": 500.0,
+        "mean": 0.0946,
+        "shrunk": 0.1057
       },
       "number": {
-        "n": 11,
-        "views": 1422.0,
-        "mean": 0.092,
-        "shrunk": 0.0993
+        "n": 10,
+        "views": 1291.0,
+        "mean": 0.0977,
+        "shrunk": 0.1041
       }
     }
   },
   "cover_style": {
-    "channel_mean": 0.1154,
+    "channel_mean": 0.1168,
     "groups": {
       "warning": {
-        "n": 6,
-        "views": 918.0,
-        "mean": 0.1483,
-        "shrunk": 0.1334
+        "n": 9,
+        "views": 1227.0,
+        "mean": 0.1312,
+        "shrunk": 0.1261
       },
       "versus": {
         "n": 6,
-        "views": 693.0,
+        "views": 694.0,
         "mean": 0.125,
-        "shrunk": 0.1206
+        "shrunk": 0.1213
       },
       "question": {
         "n": 8,
-        "views": 1552.0,
-        "mean": 0.1199,
-        "shrunk": 0.1182
+        "views": 1553.0,
+        "mean": 0.1212,
+        "shrunk": 0.1195
       },
       "negative": {
         "n": 7,
-        "views": 914.0,
-        "mean": 0.1107,
-        "shrunk": 0.1127
+        "views": 915.0,
+        "mean": 0.1136,
+        "shrunk": 0.1149
       },
       "number": {
-        "n": 11,
-        "views": 1422.0,
-        "mean": 0.092,
-        "shrunk": 0.0993
+        "n": 10,
+        "views": 1291.0,
+        "mean": 0.0977,
+        "shrunk": 0.1041
       }
     }
   },
   "pattern_score": {
-    "channel_mean": 0.3663,
+    "channel_mean": 0.3722,
     "groups": {
       "costly_mistake": {
-        "n": 6,
-        "views": 983.0,
-        "mean": 0.4411,
-        "shrunk": 0.4071
+        "n": 8,
+        "views": 1157.0,
+        "mean": 0.4484,
+        "shrunk": 0.4191
       },
       "question": {
         "n": 5,
         "views": 635.0,
         "mean": 0.4426,
-        "shrunk": 0.4044
+        "shrunk": 0.4074
       },
       "contrarian": {
         "n": 6,
-        "views": 1422.0,
-        "mean": 0.3994,
-        "shrunk": 0.3844
+        "views": 1423.0,
+        "mean": 0.4015,
+        "shrunk": 0.3882
       },
       "challenge": {
         "n": 2,
         "views": 213.0,
         "mean": 0.3911,
-        "shrunk": 0.3734
+        "shrunk": 0.3776
       },
       "story": {
         "n": 4,
         "views": 461.0,
         "mean": 0.3715,
-        "shrunk": 0.3686
-      },
-      "myth": {
-        "n": 4,
-        "views": 363.0,
-        "mean": 0.3022,
-        "shrunk": 0.3378
+        "shrunk": 0.3719
       },
       "number": {
-        "n": 11,
-        "views": 1422.0,
-        "mean": 0.2897,
-        "shrunk": 0.3136
+        "n": 10,
+        "views": 1291.0,
+        "mean": 0.3109,
+        "shrunk": 0.3314
+      },
+      "myth": {
+        "n": 5,
+        "views": 500.0,
+        "mean": 0.2606,
+        "shrunk": 0.3164
       }
     }
   },
-  "reels": 38
+  "reels": 40
 }

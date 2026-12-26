@@ -1,8 +1,51 @@
 {
   "agent": "engagement_analyst",
-  "runs": 21,
+  "runs": 22,
   "failures": 0,
   "recent": [
+    {
+      "subject": "daily scores",
+      "status": "ok",
+      "started": "2026-12-26T19:39:23Z",
+      "finished": "2026-12-26T19:40:20Z",
+      "seconds": 56.98,
+      "run_id": "51998324510",
+      "error": null,
+      "log": [
+        "windsor: 105 posts",
+        "scored 92 reels (40 from the pipeline) from windsor; 5 insights saved to shared memory"
+      ],
+      "decisions": {
+        "source": "windsor",
+        "instagram_confirmation": {
+          "confirmed": [
+            "data-engineering--m01-t03-core-data-formats--11",
+            "data-engineering--m01-t03-core-data-formats--12"
+          ],
+          "waiting": [],
+          "missing": []
+        },
+        "scored": {
+          "reels": 92,
+          "pipeline_reels": 40,
+          "too_new": 6
+        },
+        "top_formats": [
+          "master_explainer",
+          "roadmap_guide",
+          "agent_lesson"
+        ],
+        "insights": [
+          "agent lesson reels keep 12% of viewers past 3 seconds (40 reels) vs 8% for comment keyword pdf; channel average 11%.",
+          "Best format by saves, shares and watch time: master explainer (score 0.39, 19 reels).",
+          "Strong opening: 'Myth: you must version tables after change' kept 23% past 3s, 3.7s average watch.",
+          "Strong opening: 'Batch is cheaper? Think again.' kept 20% past 3s, 4.7s average watch.",
+          "Hook pattern costly_mistake leads the hook test: 14% past 3s over 8 reels (pipeline average 12%)."
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "daily scores",
       "status": "ok",
@@ -469,71 +512,33 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "daily scores",
-      "status": "ok",
-      "started": "2026-12-16T19:42:44Z",
-      "finished": "2026-12-16T19:42:44Z",
-      "seconds": 0.53,
-      "run_id": "49887677263",
-      "error": null,
-      "log": [
-        "windsor failed: HTTPError: HTTP Error 400: BAD REQUEST",
-        "graph: not configured or returned nothing",
-        "no live source answered; scoring from saved snapshots",
-        "scored 36 reels (4 from the pipeline) from snapshot; 5 insights saved to shared memory"
-      ],
-      "decisions": {
-        "source": "snapshot",
-        "scored": {
-          "reels": 36,
-          "pipeline_reels": 4,
-          "too_new": 0
-        },
-        "top_formats": [
-          "agent_lesson",
-          "master_explainer",
-          "roadmap_guide"
-        ],
-        "insights": [
-          "agent lesson reels keep 18% of viewers past 3 seconds (4 reels) vs 8% for comment keyword pdf; channel average 11%.",
-          "Best format by saves, shares and watch time: agent lesson (score 0.43, 4 reels).",
-          "Strong opening: 'Raw CSV dumps crash pipelines' kept 27% past 3s, 4.0s average watch.",
-          "Strong opening: 'Batch is cheaper? Think again.' kept 21% past 3s, 4.7s average watch.",
-          "Hook pattern contrarian leads the hook test: 21% past 3s over 1 reels (pipeline average 18%)."
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "daily scores",
     "status": "ok",
-    "started": "2026-12-25T19:44:31Z",
-    "finished": "2026-12-25T19:45:19Z",
-    "seconds": 48.26,
-    "run_id": "51838343440",
+    "started": "2026-12-26T19:39:23Z",
+    "finished": "2026-12-26T19:40:20Z",
+    "seconds": 56.98,
+    "run_id": "51998324510",
     "error": null,
     "log": [
-      "windsor: 103 posts",
-      "scored 90 reels (38 from the pipeline) from windsor; 5 insights saved to shared memory"
+      "windsor: 105 posts",
+      "scored 92 reels (40 from the pipeline) from windsor; 5 insights saved to shared memory"
     ],
     "decisions": {
       "source": "windsor",
       "instagram_confirmation": {
         "confirmed": [
-          "data-engineering--m01-t03-core-data-formats--08",
-          "data-engineering--m01-t03-core-data-formats--09",
-          "data-engineering--m01-t03-core-data-formats--10"
+          "data-engineering--m01-t03-core-data-formats--11",
+          "data-engineering--m01-t03-core-data-formats--12"
         ],
         "waiting": [],
         "missing": []
       },
       "scored": {
-        "reels": 90,
-        "pipeline_reels": 38,
+        "reels": 92,
+        "pipeline_reels": 40,
         "too_new": 6
       },
       "top_formats": [
@@ -542,11 +547,11 @@
         "agent_lesson"
       ],
       "insights": [
-        "agent lesson reels keep 12% of viewers past 3 seconds (38 reels) vs 8% for comment keyword pdf; channel average 11%.",
+        "agent lesson reels keep 12% of viewers past 3 seconds (40 reels) vs 8% for comment keyword pdf; channel average 11%.",
         "Best format by saves, shares and watch time: master explainer (score 0.39, 19 reels).",
         "Strong opening: 'Myth: you must version tables after change' kept 23% past 3s, 3.7s average watch.",
         "Strong opening: 'Batch is cheaper? Think again.' kept 20% past 3s, 4.7s average watch.",
-        "Hook pattern costly_mistake leads the hook test: 14% past 3s over 6 reels (pipeline average 12%)."
+        "Hook pattern costly_mistake leads the hook test: 14% past 3s over 8 reels (pipeline average 12%)."
       ]
     },
     "models": [],
@@ -555,5 +560,5 @@
   "name": "Engagement Analyst",
   "role": "Scores reels from Instagram results and runs the hook A/B test",
   "color": "#0f9d58",
-  "updated": "2026-12-25T19:45:19Z"
+  "updated": "2026-12-26T19:40:20Z"
 }
