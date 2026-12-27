@@ -823,7 +823,7 @@ def read_design(data: bytes) -> dict | None:
     return dict(kv.split("=", 1) for kv in m.group(1).decode().split(";")) if m else None
 
 
-def _recent_designs(skip_pdf: str = "", n: int = 6) -> list[dict]:
+def _recent_designs(skip_pdf: str = "", n: int = 12) -> list[dict]:
     """Designs of the last n keyword PDFs (read from their own files), oldest first."""
     out = []
     for off in list(load_registry().values())[-(n + 1):]:

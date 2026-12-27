@@ -162,3 +162,24 @@ class ResumeTests(FakeModels):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoverVarietyTests(unittest.TestCase):
+    def test_about_twenty_covers_and_none_of_the_last_ten_repeats(self):
+        self.assertGreaterEqual(len(pdf_studio.COVERS), 20)
+        recent = []
+        for i in range(30):
+            d = pdf_studio.pick_design(f"cover{i}", recent)
+            self.assertNotIn(d["cover"], {r["cover"] for r in recent[-10:]}, i)
+            recent.append(d)
+
+    def test_every_cover_draws_with_the_brand(self):
+        secs = [("Chapter one", [("p", "Text " * 40), ("code", "x = 1\nprint(x)")])]
+        for cover in pdf_studio.COVERS:
+            d = pdf_studio.pick_design(cover, [])
+            d["cover"] = cover
+            pdf = pdf_studio.build_study_pdf("Immutable storage for raw data Guide", "IMMUTABLE", secs, d,
+                                             chips=["Object Lock", "Versioning", "Replay"],
+                                             promise="Keep raw data read-only so any pipeline can be replayed.")
+            self.assertEqual(lead_magnet.brand_problems(pdf), [], cover)
+            self.assertEqual(lead_magnet.read_design(pdf)["cover"], cover)

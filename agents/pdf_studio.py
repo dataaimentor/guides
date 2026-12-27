@@ -86,7 +86,9 @@ FONT_PAIRS = [
     ("archivo-plex", "Archivo.ttf", "IBMPlexSans.ttf", "FiraCode.ttf"),
     ("anton-inter", "Anton.ttf", "Inter.ttf", "JetBrainsMono-Regular.ttf"),
 ]
-COVERS = ("hero", "split", "poster", "paper")
+COVERS = ("hero", "split", "poster", "paper", "photo-top", "photo-frame", "photo-full", "sidebar", "mosaic",
+          "bignumber", "terminal", "magazine", "ticket", "orbit", "stripes", "blueprint", "checklist",
+          "shelf", "seal", "type", "vflow", "bars")
 HEADINGS = ("number", "rail", "band")
 PAPERS = {"white": (255, 255, 255), "warm": (252, 249, 242), "cool": (245, 247, 252)}
 BOX_SETS = {  # our own labels, never PracticAI's
@@ -135,7 +137,7 @@ def available_font_pairs() -> list[tuple]:
 AXES = {
     "palette": lambda: [t[0] for t in THEMES],
     "fonts": lambda: [fp[0] for fp in available_font_pairs()] or [FONT_PAIRS[0][0]],
-    "cover": lambda: list(COVERS),
+    "cover": lambda: [c for c in COVERS if not c.startswith("photo") or ART_DIR.exists()],
     "heading": lambda: list(HEADINGS),
     "paper": lambda: list(PAPERS),
     "boxes": lambda: list(BOX_SETS),
@@ -154,11 +156,13 @@ def pick_design(key: str, recent: list[dict] | None = None, avoid: int = 3) -> d
     import hashlib
     import random
     rng = random.Random(int(hashlib.sha256(str(key).encode()).hexdigest()[:16], 16))
-    recent = [r for r in (recent or []) if isinstance(r, dict)][-avoid:]
+    recent = [r for r in (recent or []) if isinstance(r, dict)]
     design = {}
     for axis, options in AXES.items():
         opts = options()
-        used = {r.get(axis) for r in recent}
+        # covers: with ~20 of them, none of the last 10 comes back (owner, 27 Dec 2026)
+        n = {"cover": 10, "palette": 6}.get(axis, avoid)
+        used = {r.get(axis) for r in recent[-n:]} if n else set()
         fresh = [o for o in opts if o not in used] or opts
         design[axis] = rng.choice(fresh)
     return design
@@ -537,7 +541,13 @@ def _hero_pipeline(p: Page, nodes: list[str], y0: float) -> None:
 
 def cover(title: str, keyword: str, category: str, promise: str, chips: list[str],
           n_pages: int, n_sections: int, action: bool = False, has_code: bool = True) -> Image.Image:
-    fn = {"split": _cover_split, "poster": _cover_poster, "paper": _cover_paper}.get(COVER, _cover_hero)
+    fn = {"split": _cover_split, "poster": _cover_poster, "paper": _cover_paper,
+          "photo-top": _cover_photo_top, "photo-frame": _cover_photo_frame, "photo-full": _cover_photo_full,
+          "sidebar": _cover_sidebar, "mosaic": _cover_mosaic, "bignumber": _cover_bignumber,
+          "terminal": _cover_terminal, "magazine": _cover_magazine, "ticket": _cover_ticket,
+          "orbit": _cover_orbit, "stripes": _cover_stripes, "blueprint": _cover_blueprint,
+          "checklist": _cover_checklist, "shelf": _cover_shelf, "seal": _cover_seal, "type": _cover_type,
+          "vflow": _cover_vflow, "bars": _cover_bars}.get(COVER, _cover_hero)
     return fn(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code)
 
 
@@ -556,8 +566,13 @@ def _proof(n_pages: int, n_sections: int, action: bool, has_code: bool) -> str:
 def _follow_strip(p: Page, fy: float, dark: bool = True) -> None:
     p.rect(M, fy, BASE_W - 2 * M, 88, NAVY_2 if dark else NAVY, r=20)
     p.tracked(M + 30, fy + 18, "FOLLOW OUR ACCOUNTS", "bold", 15, PERI, 0.25)
-    p.text(M + 30, fy + 46, "@dataaimentor  ·  @dataainews", "xbold", 26, (255, 255, 255))
-    p.text(BASE_W - M - 30, fy + 58, "Tap to follow on Instagram", "medium", 17, PERI_SOFT, anchor="ra")
+    handles, tap = "@dataaimentor  ·  @dataainews", "Tap to follow on Instagram"
+    room = BASE_W - 2 * M - 60 - font("medium", 17).getlength(tap) / SCALE - 24
+    size = 26
+    while size > 16 and font("xbold", size).getlength(handles) / SCALE > room:
+        size -= 1
+    p.text(M + 30, fy + 46, handles, "xbold", size, (255, 255, 255))
+    p.text(BASE_W - M - 30, fy + 58, tap, "medium", 17, PERI_SOFT, anchor="ra")
     p.link(M, fy, BASE_W - 2 * M, 88, INSTAGRAM_URL)
 
 
@@ -1104,8 +1119,464 @@ def build_study_pdf(title: str, keyword: str, sections: list[tuple[str, list[tup
     body, heads = flow_pages(title, secs, 3, 99)
     total = 3 + len(body)
     body, heads = flow_pages(title, secs, 3, total)
+    set_cover_extra(secs)
     pages = [cover(title, keyword, category, promise, chips, total, len(secs), False, has_code),
              contents(title, heads, total, False)] + body + \
         [closing(keyword, total, "Now run the code once, then teach it to someone." if has_code
                  else "Now try one idea at work, then teach it to someone.", shop=shop)]
     return write_pdf(pages, title, brand=True, tag=design_tag(design))
+
+
+# ---------------------------------------------------------------- more covers
+# Owner, 27 Dec 2026: "don't we have multiple cover pages? ... add around 20".
+# Each one is its own composition (layout, graphic, where the title sits),
+# not a recolour. pick_design avoids the last few covers like every axis.
+W = (255, 255, 255)
+COVER_EXTRA: dict = {}   # set per PDF: first code lines and chapter titles
+ART_DIR = ROOT / "assets" / "art" / "library"
+ART_INDEX = ROOT / "config" / "art_library.json"
+
+
+def set_cover_extra(sections) -> None:
+    code, heads = [], []
+    for h, items in sections or []:
+        heads.append(_clean(h))
+        for k, t in items:
+            if k == "code" and not code:
+                code = [ln for ln in str(t).splitlines() if ln.strip()][:7]
+    COVER_EXTRA.clear()
+    COVER_EXTRA.update(code=code, chapters=heads)
+
+
+def _art_for(text: str, seed: str):
+    """A picture from our own library (assets/art/library), matched by tags."""
+    import hashlib
+    import json as _json
+    if not ART_DIR.exists():
+        return None
+    files = sorted(ART_DIR.glob("*.jpg"))
+    if not files:
+        return None
+    words = set(re.findall(r"[a-z]+", text.lower()))
+    best = []
+    try:
+        for it in _json.loads(ART_INDEX.read_text()).get("items", []):
+            score = len(words & {t.lower() for t in it.get("tags", [])})
+            for f in files:
+                if f.stem.startswith(it["name"]):
+                    best.append((score, f))
+    except Exception:  # noqa: BLE001 - no index: any picture
+        best = [(0, f) for f in files]
+    if not best:
+        best = [(0, f) for f in files]
+    top = max(s for s, _ in best)
+    pool = [f for s, f in best if s == top]
+    h = int(hashlib.sha256(seed.encode()).hexdigest()[:8], 16)
+    return Image.open(pool[h % len(pool)]).convert("RGB")
+
+
+def _paste_art(p: Page, im, x, y, w, h, r=0, dim=0.0) -> None:
+    from PIL import ImageOps
+    im = ImageOps.fit(im, (_s(w), _s(h)), Image.LANCZOS)
+    if dim:
+        im = Image.blend(im, Image.new("RGB", im.size, NAVY), dim)
+    mask = None
+    if r:
+        mask = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, im.size[0] - 1, im.size[1] - 1], radius=_s(r), fill=255)
+    p.im.paste(im, (_s(x), _s(y)), mask)
+
+
+def _fade(p: Page, y0, y1, col) -> None:
+    """Vertical fade from transparent (y0) to col (y1) over whatever is drawn."""
+    for i in range(int(y1 - y0)):
+        a = i / max(1, (y1 - y0))
+        band = Image.new("RGB", (_s(BASE_W), max(1, _s(1))), col)
+        region = p.im.crop((0, _s(y0 + i), _s(BASE_W), _s(y0 + i) + max(1, _s(1))))
+        p.im.paste(Image.blend(region, band, a), (0, _s(y0 + i)))
+
+
+def _title_block(p: Page, title, y, col, accent, size=96, width=None, last_accent=True) -> float:
+    lines, sz = _title_lines(title, size, width or BASE_W - 2 * M)
+    for i, ln in enumerate(lines):
+        p.text(M, y, ln, "xbold", sz, accent if last_accent and i == len(lines) - 1 and len(lines) > 1 else col)
+        y += sz * 1.07
+    return y
+
+
+def _promise_block(p: Page, promise, y, col, size=30, lines=3, x=M, width=None) -> float:
+    for ln in wrap_plain(promise, "medium", size, width or BASE_W - 2 * M)[:lines]:
+        p.text(x, y, ln, "medium", size, col); y += size * 1.38
+    return y
+
+
+def _std_bottom(p: Page, keyword, dark=True) -> None:
+    _follow_strip(p, BASE_H - 210, dark=dark)
+    _cover_bottom(p, keyword)
+
+
+def _cover_photo_top(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    art = _art_for(title + " " + " ".join(chips), keyword)
+    if art:
+        _paste_art(p, art, 0, 0, BASE_W, 760)
+        _fade(p, 420, 760, NAVY)
+    _brand_row(p, 56)
+    y = _title_block(p, title, 640, W, PERI, 92)
+    y = _promise_block(p, promise, y + 18, TEXT_SOFT)
+    p.text(M, y + 12, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_photo_frame(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    y = _title_block(p, title, 210, INK, VIOLET, 78)
+    art = _art_for(title + " " + " ".join(chips), keyword)
+    fy = y + 30
+    if art:
+        p.rect(M + 14, fy + 14, BASE_W - 2 * M, 430, _mix(VIOLET, PAPER, 0.75), r=30)
+        _paste_art(p, art, M, fy, BASE_W - 2 * M, 430, r=30)
+    else:
+        p.rect(M, fy, BASE_W - 2 * M, 430, NAVY, r=30); _hero(p, chips, fy + 60)
+    y = _promise_block(p, promise, fy + 470, SLATE, 28, 2)
+    p.text(M, y + 6, _proof(n_pages, n_sections, action, has_code), "mono", 18, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_photo_full(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    art = _art_for(title + " " + " ".join(chips), keyword)
+    if art:
+        _paste_art(p, art, 0, 0, BASE_W, BASE_H, dim=0.35)
+    _fade(p, 500, BASE_H - 200, NAVY)
+    _brand_row(p, 56)
+    p.rect(M, 520, 90, 10, PERI)
+    y = _title_block(p, title, 560, W, PERI, 100)
+    y = _promise_block(p, promise, y + 16, TEXT_SOFT, 30, 3)
+    p.text(M, y + 10, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_sidebar(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    bw = 300
+    p.rect(0, 0, bw, BASE_H, NAVY)
+    word = keyword.upper()[:12]
+    size = 150
+    while size > 50 and (font("xbold", size).getlength(word) / SCALE > BASE_H - 560 or size * 1.3 > bw - 40):
+        size -= 6
+    tw = int(font("xbold", size).getlength(word)) + 20
+    th = int(size * SCALE * 1.3)
+    tmp = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
+    ImageDraw.Draw(tmp).text((10, 0), word, font=font("xbold", size), fill=PERI)
+    tmp = tmp.rotate(90, expand=True)
+    p.im.paste(tmp, (_s(bw / 2) - tmp.size[0] // 2, _s(BASE_H - 300) - tmp.size[1]), tmp)
+    p.logo(bw / 2 - 60, 60, 120)
+    x0 = bw + 56
+    p.tracked(x0, 120, category.upper()[:22], "bold", 18, VIOLET, 0.28)
+    lines, sz = _title_lines(title, 84, BASE_W - x0 - 56)
+    y = 170
+    for ln in lines:
+        p.text(x0, y, ln, "xbold", sz, INK); y += sz * 1.08
+    p.rect(x0, y + 14, 110, 8, VIOLET)
+    y = _promise_block(p, promise, y + 50, SLATE, 28, 4, x=x0, width=BASE_W - x0 - 56)
+    p.text(x0, y + 10, f"{n_pages} pages", "mono", 20, VIOLET)
+    p.text(x0, y + 44, f"{n_sections} sections", "mono", 20, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_mosaic(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    labels = [_short(re.sub(r"^[^:]{0,20}:\s*", "", c), 30) for c in (chips + COVER_EXTRA.get("chapters", []))][:9]
+    cols, gap = 3, 14
+    cw = (BASE_W - 2 * M - gap * 2) / cols
+    for i in range(9):
+        x = M + (i % cols) * (cw + gap); y = 210 + (i // cols) * 128
+        hi = i == 4
+        p.rect(x, y, cw, 114, PERI if hi else _mix(NAVY_2, PERI, 0.12 * (i % 3)), r=16)
+        if i < len(labels):
+            fs = 20
+            while fs > 14 and (len(wrap_plain(labels[i], "bold", fs, cw - 28)) > 3 or any(
+                    font("bold", fs).getlength(wd) / SCALE > cw - 28 for wd in labels[i].split())):
+                fs -= 1
+            for j, ln in enumerate(wrap_plain(labels[i], "bold", fs, cw - 28)[:3]):
+                p.text(x + 16, y + 18 + j * (fs + 6), ln, "bold", fs, NAVY if hi else W)
+    y = _title_block(p, title, 640, W, PERI, 88)
+    y = _promise_block(p, promise, y + 14, TEXT_SOFT, 28, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_bignumber(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    p.backdrop()
+    _brand_row(p, 56)
+    num = str(n_pages)
+    p.text(M - 10, 170, num, "xbold", 330, PERI)
+    nw = font("xbold", 330).getlength(num) / SCALE
+    p.text(M + nw + 10, 250, "PAGES", "bold", 40, W)
+    p.text(M + nw + 10, 304, f"{n_sections} sections", "medium", 28, PERI_SOFT)
+    p.text(M + nw + 10, 346, "practice with answers", "medium", 28, PERI_SOFT)
+    y = _title_block(p, title, 600, W, PERI, 90)
+    y = _promise_block(p, promise, y + 16, TEXT_SOFT, 28, 3)
+    _chips(p, chips, y + 10, NAVY_2, W)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_terminal(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    code = COVER_EXTRA.get("code") or [f"# {title}", f"guide = open('{keyword.lower()}.pdf')", "learn(guide)"]
+    h = 70 + len(code) * 36
+    p.rect(M, 210, BASE_W - 2 * M, h, CODE_BG, r=22)
+    for i, c in enumerate(((255, 95, 87), (254, 188, 46), (40, 200, 64))):
+        p.d.ellipse([_s(M + 26 + i * 24), _s(232), _s(M + 40 + i * 24), _s(246)], fill=c)
+    p.text(BASE_W - M - 26, 228, f"{keyword.lower()}.py", "mono", 16, PERI, anchor="ra")
+    for i, ln in enumerate(code):
+        p.text(M + 30, 270 + i * 36, ln[:52], "mono", 22, CODE_FG if i else PERI)
+    y = _title_block(p, title, 230 + h + 60, W, PERI, 84)
+    y = _promise_block(p, promise, y + 12, TEXT_SOFT, 28, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_magazine(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(_mix(PAPER, (250, 240, 222), 0.7))
+    p.tracked(M, 70, "DATA AI MENTOR", "xbold", 44, INK, 0.12)
+    p.rect(M, 136, BASE_W - 2 * M, 4, INK)
+    p.text(M, 152, f"FREE ISSUE  ·  {category.upper()[:24]}", "mono", 18, SLATE)
+    p.text(BASE_W - M, 152, f"{n_pages} PAGES", "mono", 18, SLATE, anchor="ra")
+    p.logo(BASE_W - M - 90, 40, 90)
+    y = _title_block(p, title, 260, INK, VIOLET, 104)
+    p.rect(M, y + 16, BASE_W - 2 * M, 2, INK)
+    y += 50
+    p.text(M, y, "“", "xbold", 90, VIOLET)
+    y = _promise_block(p, promise, y + 20, INK, 34, 4, x=M + 70, width=BASE_W - 2 * M - 70)
+    p.rect(M, y + 20, BASE_W - 2 * M, 2, INK)
+    cx = M
+    for c in chips[:4]:
+        p.text(cx, y + 44, _short(c, 18).upper(), "mono", 16, VIOLET)
+        cx += font("mono", 16).getlength(_short(c, 18).upper()) / SCALE + 34
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_ticket(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    p.backdrop()
+    _brand_row(p, 56)
+    x, y, w, h = M, 220, BASE_W - 2 * M, 760
+    p.rect(x, y, w, h, PAPER, r=30)
+    cut = y + 470
+    for cxp in (x, x + w):
+        p.d.ellipse([_s(cxp - 26), _s(cut - 26), _s(cxp + 26), _s(cut + 26)], fill=NAVY)
+    for dx in range(int(x + 40), int(x + w - 40), 26):
+        p.rect(dx, cut - 2, 14, 4, _mix(INK, PAPER, 0.7))
+    p.tracked(x + 40, y + 40, "ADMIT ONE  ·  FREE GUIDE", "bold", 18, VIOLET, 0.25)
+    lines, sz = _title_lines(title, 76, w - 80)
+    yy = y + 90
+    for ln in lines:
+        p.text(x + 40, yy, ln, "xbold", sz, INK); yy += sz * 1.06
+    for i, (k, v) in enumerate((("PAGES", str(n_pages)), ("SECTIONS", str(n_sections)), ("CODE", keyword[:10]))):
+        fx = x + 40 + i * (w - 80) / 3
+        p.text(fx, cut + 40, k, "mono", 16, SLATE)
+        vs = 40
+        while vs > 18 and font("xbold", vs).getlength(v) / SCALE > (w - 80) / 3 - 16:
+            vs -= 2
+        p.text(fx, cut + 66, v, "xbold", vs, INK)
+    _promise_block(p, promise, cut + 150, SLATE, 24, 3, x=x + 40, width=w - 80)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_orbit(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    cx, cy, r = BASE_W / 2, 400, 240
+    for k, rr in enumerate((r + 120, r + 60)):
+        p.d.ellipse([_s(cx - rr), _s(cy - rr), _s(cx + rr), _s(cy + rr)], outline=LINE_DARK, width=_s(2))
+    p.d.ellipse([_s(cx - r), _s(cy - r), _s(cx + r), _s(cy + r)], fill=PERI)
+    p.logo(cx - 130, cy - 130, 260)
+    import math
+    for i, c in enumerate(chips[:4]):
+        a = math.radians(200 + i * 45)
+        px, py = cx + (r + 120) * math.cos(a), cy + (r + 120) * math.sin(a)
+        lab = _short(c, 22)
+        tw = font("semi", 18).getlength(lab) / SCALE + 28
+        px = min(max(px, M + tw / 2), BASE_W - M - tw / 2)
+        p.rect(px - tw / 2, py - 20, tw, 40, NAVY_2, r=20)
+        p.text(px, py, lab, "semi", 18, W, anchor="mm")
+    y = _title_block(p, title, 800, W, PERI, 80)
+    _promise_block(p, promise, y + 10, TEXT_SOFT, 26, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_stripes(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    for k in range(-6, 14):
+        x0 = k * 110
+        p.d.polygon([(_s(x0), _s(0)), (_s(x0 + 50), 0), (_s(x0 + 50 - 400), _s(520)), (_s(x0 - 400), _s(520))],
+                    fill=PERI if k % 3 == 0 else NAVY_2)
+    p.rect(0, 520, BASE_W, BASE_H - 520, NAVY)
+    p.rect(M - 20, 140, 560, 130, NAVY, r=18)
+    _brand_row(p, 150, size=100)
+    y = _title_block(p, title, 580, W, PERI, 96)
+    y = _promise_block(p, promise, y + 16, TEXT_SOFT, 28, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_blueprint(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    bg = _mix(NAVY, (20, 60, 120), 0.5)
+    p = Page(bg)
+    for gx in range(0, BASE_W, 30):
+        p.d.line([(_s(gx), 0), (_s(gx), _s(BASE_H))], fill=_mix(bg, W, 0.07 if gx % 150 else 0.16), width=1)
+    for gy in range(0, BASE_H, 30):
+        p.d.line([(0, _s(gy)), (_s(BASE_W), _s(gy))], fill=_mix(bg, W, 0.07 if gy % 150 else 0.16), width=1)
+    _brand_row(p, 56)
+    bx, by, bw, bh = M + 20, 260, BASE_W - 2 * M - 40, 420
+    p.rect(bx, by, bw, bh, None, outline=W, width=3)
+    for (x1, y1, x2, y2) in ((bx, by - 30, bx + bw, by - 30), (bx - 30, by, bx - 30, by + bh)):
+        p.d.line([(_s(x1), _s(y1)), (_s(x2), _s(y2))], fill=PERI, width=_s(2))
+    p.text(bx + bw / 2, by - 56, f"{n_pages} pages", "mono", 16, PERI, anchor="ma")
+    lines, sz = _title_lines(title, 80, bw - 60)
+    yy = by + 40
+    for ln in lines:
+        p.text(bx + 30, yy, ln, "xbold", sz, W); yy += sz * 1.06
+    p.text(bx + 30, by + bh - 50, f"SPEC: {keyword}  ·  REV 1  ·  {category.upper()[:18]}", "mono", 16, PERI)
+    _promise_block(p, promise, by + bh + 50, TEXT_SOFT, 28, 3)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_checklist(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    y = _title_block(p, title, 210, INK, VIOLET, 80)
+    items = (COVER_EXTRA.get("chapters") or chips)[:5]
+    cy = y + 40
+    p.rect(M, cy, BASE_W - 2 * M, 70 + len(items) * 76, TINT, r=26)
+    p.tracked(M + 36, cy + 26, "INSIDE THIS GUIDE", "bold", 16, VIOLET, 0.2)
+    for i, it in enumerate(items):
+        yy = cy + 70 + i * 76
+        p.rect(M + 36, yy + 6, 34, 34, VIOLET, r=8)
+        p.text(M + 53, yy + 23, "✓" if False else "+", "bold", 22, W, anchor="mm")
+        p.text(M + 92, yy + 8, _short(it, 40), "semi", 26, INK)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_shelf(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    spines = (COVER_EXTRA.get("chapters") or chips)[:7]
+    x = M
+    base = 640
+    for i, s in enumerate(spines):
+        w = 84 + (i % 3) * 14; h = 300 + (i * 37) % 120
+        col = PERI if i == len(spines) // 2 else _mix(NAVY_2, PERI, 0.15 + 0.1 * (i % 3))
+        p.rect(x, base - h, w, h, col, r=8)
+        tmp = Image.new("RGBA", (_s(h - 30), _s(w - 20)), (0, 0, 0, 0))
+        ImageDraw.Draw(tmp).text((0, _s(6)), _short(s, 26), font=font("bold", 17),
+                                 fill=NAVY if col == PERI else W)
+        tmp = tmp.rotate(90, expand=True)
+        p.im.paste(tmp, (_s(x + 18), _s(base - h + 15)), tmp)
+        x += w + 12
+        if x > BASE_W - M - 100:
+            break
+    p.rect(M - 20, base, BASE_W - 2 * M + 40, 14, PERI_SOFT, r=6)
+    y = _title_block(p, title, base + 60, W, PERI, 84)
+    _promise_block(p, promise, y + 12, TEXT_SOFT, 26, 3)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_seal(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    p.rect(0, 0, BASE_W, 120, NAVY)
+    p.text(M, 60, "Data AI Mentor", "xbold", 30, W, anchor="lm")
+    p.text(BASE_W - M, 60, "Data | AI | Cloud | Career", "medium", 19, PERI_SOFT, anchor="rm")
+    cx, cy = BASE_W / 2, 430
+    for rr, col in ((230, VIOLET), (214, PAPER), (200, VIOLET)):
+        p.d.ellipse([_s(cx - rr), _s(cy - rr), _s(cx + rr), _s(cy + rr)], fill=col)
+    p.logo(cx - 110, cy - 150, 220)
+    p.text(cx, cy + 90, "FREE GUIDE", "xbold", 32, W, anchor="mm")
+    p.text(cx, cy + 132, f"{n_pages} PAGES", "mono", 20, W, anchor="mm")
+    lines, sz = _title_lines(title, 80, BASE_W - 2 * M)
+    y = 720
+    for ln in lines:
+        p.text(cx, y, ln, "xbold", sz, INK, anchor="ma"); y += sz * 1.06
+    for ln in wrap_plain(promise, "medium", 26, BASE_W - 2 * M - 40)[:3]:
+        p.text(cx, y + 14, ln, "medium", 26, SLATE, anchor="ma"); y += 36
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_type(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    t = re.sub(r"\s+Guide$", "", title).strip().upper()
+    words = t.split()
+    y, size = 220, 150
+    while size > 70 and max(font("xbold", size).getlength(wd) / SCALE for wd in words) > BASE_W - 2 * M:
+        size -= 8
+    lines = wrap_plain(t, "xbold", size, BASE_W - 2 * M)
+    while len(lines) * size * 0.98 > 720 and size > 60:
+        size -= 8; lines = wrap_plain(t, "xbold", size, BASE_W - 2 * M)
+    for i, ln in enumerate(lines):
+        p.text(M, y, ln, "xbold", size, PERI if i % 2 else W); y += size * 0.98
+    y = _promise_block(p, promise, y + 30, TEXT_SOFT, 28, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_vflow(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    p.backdrop()
+    _brand_row(p, 56)
+    nodes = [_short(c, 16) for c in (chips or ["Learn", "Practice", "Prove"])][:4]
+    nx, nw = BASE_W - M - 300, 300
+    for i, n in enumerate(nodes):
+        y = 220 + i * 150
+        last = i == len(nodes) - 1
+        p.rect(nx, y, nw, 104, PERI if last else NAVY_2, r=18, outline=None if last else LINE_DARK, width=2)
+        p.text(nx + 22, y + 20, f"{i + 1:02d}", "mono", 16, NAVY if last else PERI)
+        p.text(nx + 22, y + 52, n, "bold", 24, NAVY if last else W)
+        if not last:
+            p.rect(nx + nw / 2 - 2, y + 104, 4, 46, PERI)
+    lines, sz = _title_lines(title, 76, nx - M - 40)
+    y = 240
+    for ln in lines:
+        p.text(M, y, ln, "xbold", sz, W); y += sz * 1.08
+    p.rect(M, y + 10, 90, 8, PERI)
+    _promise_block(p, promise, y + 44, TEXT_SOFT, 24, 6, width=nx - M - 40)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_bars(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    base, n = 600, 7
+    bw = (BASE_W - 2 * M - (n - 1) * 18) / n
+    for i in range(n):
+        h = 90 + i * 55
+        p.rect(M + i * (bw + 18), base - h, bw, h, VIOLET if i == n - 1 else _mix(VIOLET, PAPER, 0.75), r=10)
+    p.rect(M, base, BASE_W - 2 * M, 4, INK)
+    p.text(M, base + 16, "where you start", "mono", 16, SLATE)
+    p.text(BASE_W - M, base + 16, "after this guide", "mono", 16, VIOLET, anchor="ra")
+    y = _title_block(p, title, base + 80, INK, VIOLET, 84)
+    y = _promise_block(p, promise, y + 10, SLATE, 26, 2)
+    _std_bottom(p, keyword, dark=False)
+    return p.im

@@ -73,18 +73,20 @@ class EngagementTests(unittest.TestCase):
 
 class PeekPagesTests(unittest.TestCase):
     def test_three_real_pages_and_the_pdf_keeps_their_look(self):
+        lesson = {**LESSON, "id": "test--peek--01", "title": "Zebra partition pruning drills"}
         tmp = Path(tempfile.mkdtemp())
         with mock.patch.object(store, "STATE", tmp / "state"), mock.patch.object(store, "OUT", tmp / "out"):
             llm.set_fake(fakes.fake)
             try:
-                offer = lead_magnet.reel_offer(LESSON, {})
-                pages = lead_magnet.peek_pages(LESSON, offer, fakes.script(), tmp / "peek")
+                offer = lead_magnet.reel_offer(lesson, {})
+                self.assertFalse((lead_magnet.ROOT / "docs" / offer["pdf"]).exists())
+                pages = lead_magnet.peek_pages(lesson, offer, fakes.script(), tmp / "peek")
                 self.assertEqual(len(pages), 3)
                 from agents import study_guide
                 part = study_guide.load_partial(offer["keyword"])
                 self.assertEqual(len(part["chapters"]), 1)
                 self.assertTrue((tmp / "out" / "results" / f"study-{offer['keyword'].lower()}.guide").exists())
-                data = lead_magnet.build_reel_pdf(LESSON, offer)
+                data = lead_magnet.build_reel_pdf(lesson, offer)
                 d = lead_magnet.read_design(data)
                 self.assertEqual(d["palette"], part["design"]["palette"])
                 self.assertEqual(d["cover"], part["design"]["cover"])
