@@ -6,7 +6,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agents import lead_magnet
+from agents import lead_magnet, llm, store  # noqa: E402
+
+import contextlib  # noqa: E402
+import tempfile  # noqa: E402
+from unittest import mock  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fakes  # noqa: E402
+
+
+@contextlib.contextmanager
+def fake_models():
+    """Study guides are written by the model chain; tests use the offline fake."""
+    tmp = Path(tempfile.mkdtemp())
+    with mock.patch.object(store, "STATE", tmp / "state"), mock.patch.object(store, "OUT", tmp / "out"):
+        llm.set_fake(fakes.fake)
+        try:
+            yield
+        finally:
+            llm.set_fake(None)
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERIC_KEYWORDS = {"AGENTS", "AIDATA", "AIENG", "LLM", "ROADMAP", "MODEL", "MCP", "CLEAN",
@@ -93,9 +112,10 @@ def test_reel_pdf_builder_page_count():
                              "ELT loads raw data first",
                              "ELT reduces duplication"]}
     offer = lead_magnet.reel_offer(lesson)
-    data = lead_magnet.build_reel_pdf(lesson, offer)
+    with fake_models():
+        data = lead_magnet.build_reel_pdf(lesson, offer)
     assert data.startswith(b"%PDF-")
-    assert lead_magnet.pdf_page_count(data) == offer["pages"] == 30
+    assert 20 <= lead_magnet.pdf_page_count(data) <= 40
     assert b"ETL vs ELT Paradigm Shift Guide" in data
 
 
@@ -193,7 +213,8 @@ def test_no_lesson_number_label_anywhere_visible():
     assert "Lesson 21" not in caption
     assert caption.splitlines()[0].endswith(
         "Data Engineering Overview Guide PDF.")
-    data = lead_magnet.build_reel_pdf(lesson, offer)
+    with fake_models():
+        data = lead_magnet.build_reel_pdf(lesson, offer)
     assert b"Lesson 21" not in data
     assert b"Data Engineering Overview Guide" in data
 
@@ -262,8 +283,9 @@ def test_ensure_reel_pdf_regenerates_corrupt_file(tmp_path=None):
     (root / "docs" / "reel-etl.pdf").write_bytes(b"not a pdf")
     lesson = {"title": "ETL vs ELT Paradigm Shift", "id": "lesson--07"}
     offer = lead_magnet.reel_offer(lesson)
-    path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
-    assert pages == 30 and lead_magnet.pdf_is_valid(path)
+    with fake_models():
+        path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
+    assert 20 <= pages <= 40 and lead_magnet.pdf_is_valid(path)
 
 
 class BrandRuleTests(unittest.TestCase):
@@ -273,9 +295,10 @@ class BrandRuleTests(unittest.TestCase):
     def test_reel_pdf_has_logo_pages_links_and_follow_line(self):
         lesson = {"id": "b1", "title": "ETL vs ELT Paradigm Shift", "angle": "When to transform",
                   "key_points": ["Extract", "Load", "Transform"]}
-        data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
+        with fake_models():
+            data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
         self.assertEqual(lead_magnet.brand_problems(data), [])
-        self.assertEqual(lead_magnet.pdf_page_count(data), lead_magnet.REEL_PAGES)
+        self.assertTrue(20 <= lead_magnet.pdf_page_count(data) <= 40)
         for _, _, url in lead_magnet.FOLLOW_ACCOUNTS:
             self.assertIn(url.encode(), data)
 
@@ -288,5 +311,6 @@ class BrandRuleTests(unittest.TestCase):
         offer = lead_magnet.reel_offer(lesson, {})
         (root / "docs").mkdir()
         (root / "docs" / offer["pdf"]).write_bytes(bare)
-        path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
+        with fake_models():
+            path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
         self.assertEqual(lead_magnet.brand_problems(path.read_bytes()), [])

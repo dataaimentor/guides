@@ -818,14 +818,61 @@ def reel_pdf_pages(lesson: dict, script: dict | None = None) -> list[tuple[str, 
     return pages
 
 
+def read_design(data: bytes) -> dict | None:
+    """The design a studio PDF records about itself (no Pillow needed, so the
+    collect and publish jobs can check PDFs without installing it)."""
+    m = re.search(rb"DESIGN ([a-z]+=[A-Za-z0-9_.-]+(?:;[a-z]+=[A-Za-z0-9_.-]+)*)", data or b"")
+    return dict(kv.split("=", 1) for kv in m.group(1).decode().split(";")) if m else None
+
+
+def _recent_designs(skip_pdf: str = "", n: int = 6) -> list[dict]:
+    """Designs of the last n keyword PDFs (read from their own files), oldest first."""
+    out = []
+    for off in list(load_registry().values())[-(n + 1):]:
+        name = (off or {}).get("pdf") or ""
+        p = ROOT / "docs" / name
+        if not name or name == skip_pdf or not p.exists():
+            continue
+        d = read_design(p.read_bytes())
+        if d:
+            out.append(d)
+    return out[-n:]
+
+
+def _category(lesson: dict) -> str:
+    dom = str(lesson.get("domain") or "data-engineering").replace("-", " ").title()
+    return dom.replace("Ai ", "AI ").replace(" Ai", " AI")
+
+
 def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
-    subtitle = _ascii(strip_lesson_label(lesson.get("angle") or "") or
-                      f"A practical guide to {strip_lesson_label(lesson.get('title', '')) or 'this topic'}")
-    data = build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script),
-                     offer["keyword"])
-    assert pdf_page_count(data) == REEL_PAGES
+    """The keyword PDF: a real ~30 page study guide (study_guide) drawn in a
+    design no recent PDF used (pdf_studio). Owner, 27 Dec 2026: like the
+    reels, every PDF changes its design, structure, fonts and colours, and it
+    must teach something real. Raises when the guide cannot be written; the
+    callers then fall back and never promise a missing PDF."""
+    from . import pdf_studio, study_guide
+    keyword = offer["keyword"]
+    title = strip_lesson_label(offer["title"])
+    old = ROOT / "docs" / offer.get("pdf", "")
+    design = read_design(old.read_bytes()) if offer.get("pdf") and old.exists() else None
+    if not design:  # a new PDF gets a fresh look; a rebuild keeps its own
+        design = pdf_studio.pick_design(f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
+    guide = study_guide.load_cached(keyword)
+    if guide:
+        design["plan"] = guide.get("plan", design.get("plan"))
+    else:
+        guide = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf")
+        study_guide.save(keyword, guide)
+    sections = study_guide.to_sections(guide) + [study_guide.keep_going(lesson)]
+    data = pdf_studio.build_study_pdf(title, keyword, sections, design, category=_category(lesson),
+                                      chips=guide.get("chips"), promise=guide.get("promise", ""))
     assert not brand_problems(data), brand_problems(data)
     return data
+
+
+def is_study_pdf(data: bytes) -> bool:
+    """True for a PDF built by the study-guide studio (27 Dec 2026 on)."""
+    return read_design(data) is not None
 
 
 def pdf_is_valid(path: Path) -> bool:
@@ -848,12 +895,52 @@ def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
     caption unless this returns successfully.
     """
     path = Path(root) / "docs" / offer["pdf"]
-    if pdf_is_valid(path) and not brand_problems(path.read_bytes()):
+    ok_old = pdf_is_valid(path) and not brand_problems(path.read_bytes())
+    if ok_old and is_study_pdf(path.read_bytes()):
         return path, pdf_page_count(path.read_bytes())
-    # an older PDF without our logo pages and links is rebuilt (owner, 25 Dec 2026)
+    # an older PDF without our logo pages and links is rebuilt (owner, 25 Dec 2026),
+    # and so is an old template PDF with no real content (owner, 27 Dec 2026)
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = build_reel_pdf(lesson, offer, script)
+    try:
+        data = build_reel_pdf(lesson, offer, script)
+    except Exception as exc:  # noqa: BLE001 - no model here: keep the branded PDF we have
+        if ok_old:
+            print(f"::warning::study guide for {offer['pdf']} not rebuilt ({type(exc).__name__}: {exc}); "
+                  "keeping the existing PDF")
+            return path, pdf_page_count(path.read_bytes())
+        raise
     path.write_bytes(data)
     if not pdf_is_valid(path):
         raise OSError(f"generated PDF at {path} failed validation")
     return path, pdf_page_count(data)
+
+
+def rebuild_pdfs(keywords: list[str] | None = None) -> int:
+    """Rewrite keyword PDFs as study guides (owner, 27 Dec 2026). With no
+    keywords: the reels waiting in state/ready. Returns how many failed."""
+    from . import curriculum, store
+    reg = load_registry(store.STATE)
+    if not keywords:
+        keywords = [((store.read_json(p, {}) or {}).get("lead_magnet") or {}).get("keyword", "")
+                    for p in sorted((store.STATE / "ready").glob("*.json"))]
+    want = {k.strip().upper() for k in keywords if k and k.strip()}
+    failed = 0
+    for lid, off in reg.items():
+        if off.get("keyword", "").upper() not in want:
+            continue
+        dom = lid.split("--")[0]
+        lesson = next((x for x in curriculum.lessons_of(dom) if x["id"] == lid), None)
+        if not lesson:
+            print(f"::warning::{off['keyword']}: lesson {lid} not found"); failed += 1
+            continue
+        try:
+            data = build_reel_pdf(lesson, {**off, "specific": True})
+        except Exception as exc:  # noqa: BLE001 - report and go on with the next one
+            print(f"::warning::{off['keyword']}: study guide failed ({type(exc).__name__}: {exc})"); failed += 1
+            continue
+        path = ROOT / "docs" / off["pdf"]
+        path.write_bytes(data)
+        off["pages"] = pdf_page_count(data)
+        print(f"{off['keyword']}: {path.name}, {off['pages']} pages, {len(data) // 1024} KB")
+    store.write_json(store.STATE / "lead_magnets.json", reg)
+    return failed

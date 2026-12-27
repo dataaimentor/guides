@@ -57,10 +57,12 @@ class PostingTests(TempState):
         with mock.patch.object(store, "ROOT", self.tmp):
             out = publisher.ensure_caption_cta(dest, item)
             # Lesson 20 gets its specific keyword, not the generic ROADMAP.
-            self.assertEqual(
+            # The page count is the real one of the study guide (owner, 27 Dec 2026: ~30 pages).
+            self.assertRegex(
                 out.splitlines()[0],
-                "📘 Comment ETL and I'll DM you the free 30-page "
-                "ETL vs ELT Paradigm Shift Guide PDF.")
+                r"^📘 Comment ETL and I'll DM you the free \d+-page ETL vs ELT Paradigm Shift Guide PDF\.$")
+            pages = lead_magnet.pdf_page_count((self.tmp / "docs" / "reel-etl.pdf").read_bytes())
+            self.assertIn(f"free {pages}-page", out.splitlines()[0])
             self.assertEqual((dest / "caption.txt").read_text(), out)
             # Its per-reel PDF was generated for docs/ (Pages -> DM poller).
             pdf = self.tmp / "docs" / "reel-etl.pdf"
@@ -113,7 +115,7 @@ class PostingTests(TempState):
         with mock.patch.object(store, "ROOT", self.tmp):
             out = publisher.ensure_caption_cta(dest, item, validate_only=True)
         self.assertTrue(out.splitlines()[0].startswith("📘 Comment DYNAMICTASK "))
-        self.assertIn("30-page", out.splitlines()[0])
+        self.assertRegex(out.splitlines()[0], r"free \d+-page ")
         # Nothing written: caption, registry and docs/ untouched.
         self.assertEqual((dest / "caption.txt").read_text(), original)
         self.assertEqual(lead_magnet.load_registry(store.STATE), {})

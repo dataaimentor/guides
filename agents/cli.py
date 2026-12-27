@@ -40,6 +40,8 @@ def main(argv=None) -> int:
     fl.add_argument("--digest", action="store_true", help="only write the weekly digest")
     fl.add_argument("--posting", action="store_true", help="audit the publish path: every approved reel must reach Instagram")
     sub.add_parser("engage", help="Engagement Analyst: pull metrics, score reels, update the hook A/B test")
+    rb = sub.add_parser("rebuild-pdfs", help="rewrite keyword PDFs as real study guides in a fresh design")
+    rb.add_argument("--keywords", default="", help="comma-separated keywords (default: reels waiting in state/ready)")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
     m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
@@ -113,6 +115,9 @@ def main(argv=None) -> int:
                 flow_monitor.run(json.loads(a.claimed), a.results, a.events, issues=not a.no_issues)
             finally:
                 supervisor.record_events()
+    elif a.cmd == "rebuild-pdfs":
+        from . import lead_magnet
+        return lead_magnet.rebuild_pdfs([k for k in a.keywords.split(",") if k.strip()])
     elif a.cmd == "record-events":
         supervisor.record_events()
     elif a.cmd == "memory":

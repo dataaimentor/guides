@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+
 import itertools
 
 _n = itertools.count()
@@ -87,7 +89,41 @@ def critique():
     return {"verdict": "revise", "points": ["1. Make the recap name the merge key explicitly."], "factual_error": False}
 
 
+def study_outline():
+    return {"promise": "Use this idea confidently in real pipelines and explain it in interviews.",
+            "chips": ["Basics", "Worked example", "Practice"],
+            "chapters": [{"title": f"Chapter part {i + 1}", "goal": "Learn one piece", "covers": ["a", "b"]}
+                         for i in range(12)]}
+
+
+def study_chapters(prompt: str):
+    import re as _re
+    want = json.loads(_re.search(r"titles exactly (\[.*?\])", prompt).group(1))
+    text = ("Raw data is the first copy you land from a source system, and you keep it exactly as it arrived. "
+            "When a later step has a bug, you can replay the pipeline from that untouched copy instead of "
+            "asking the source to send everything again, which is slow and sometimes impossible.")
+    blocks = [
+        {"type": "text", "text": text}, {"type": "text", "text": text}, {"type": "text", "text": text},
+        {"type": "text", "text": text}, {"type": "text", "text": text},
+        {"type": "bullets", "items": ["Replay: rebuild any table from raw after a bug is fixed.",
+                                      "Audit: show exactly what arrived and when it arrived.",
+                                      "Lineage: every downstream row points back to a raw file."]},
+        {"type": "code", "language": "python",
+         "code": "def raw_key(day, run_id):\n    return f\"raw/orders/dt={day}/part-{run_id}.json\"",
+         "notes": ["Line 2: each run writes a new key, so nothing is overwritten."]},
+        {"type": "table", "header": ["Approach", "Replay"], "rows": [["Overwrite", "Lost"], ["Append-only", "Kept"]]},
+        {"type": "box", "kind": "warn", "text": "A lifecycle rule that deletes raw files too early breaks replay."},
+        {"type": "quiz", "items": [{"q": "Why does overwriting raw data break replay?",
+                                    "a": "Because the earlier bytes are gone, so there is nothing left to replay from."}]},
+    ]
+    return {"chapters": [{"title": t, "blocks": blocks} for t in want]}
+
+
 def fake(agent_id: str, prompt: str, kind: str) -> dict:
+    if "Plan a free study guide" in prompt:
+        return study_outline()
+    if "chapters in full now" in prompt:
+        return study_chapters(prompt)
     if kind == "vision":
         return vision()
     if kind == "critic":
