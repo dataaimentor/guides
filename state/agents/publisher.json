@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 60,
+  "runs": 61,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-27T14:26:29Z",
+      "finished": "2026-12-27T14:26:45Z",
+      "seconds": 15.58,
+      "run_id": "52122535906",
+      "error": null,
+      "log": [
+        "released reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc - Zapier posts it to Instagram; saved archive/reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc",
+          "title": "Low‑cost archival with occasional ad‑hoc queries",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -270,53 +296,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-22T14:40:53Z",
-      "finished": "2026-12-22T14:41:00Z",
-      "seconds": 7.1,
-      "run_id": "51085049690",
-      "error": null,
-      "log": [
-        "released reel-2026-12-22-migrating-legacy-csv-pipelines-to-json - Zapier posts it to Instagram; saved archive/reel-2026-12-22-migrating-legacy-csv-pipelines-to-json.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
-          "title": "Migrating legacy CSV pipelines to JSON",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-22-migrating-legacy-csv-pipelines-to-json",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-27T09:28:20Z",
-    "finished": "2026-12-27T09:28:24Z",
-    "seconds": 4.09,
-    "run_id": "52088094947",
+    "started": "2026-12-27T14:26:29Z",
+    "finished": "2026-12-27T14:26:45Z",
+    "seconds": 15.58,
+    "run_id": "52122535906",
     "error": null,
     "log": [
-      "released reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3 - Zapier posts it to Instagram; saved archive/reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3.mp4"
+      "released reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc - Zapier posts it to Instagram; saved archive/reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3",
-        "title": "Listing Parquet files on HDFS vs S3",
+        "tag": "reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc",
+        "title": "Low‑cost archival with occasional ad‑hoc queries",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3",
+        "tag": "reel-2026-12-27-low-cost-archival-with-occasional-ad-hoc",
         "verified": true,
         "attempt": 1
       }
@@ -327,5 +327,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-27T09:28:24Z"
+  "updated": "2026-12-27T14:26:45Z"
 }
