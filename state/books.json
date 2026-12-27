@@ -376,7 +376,8 @@
       "cover": "docs/covers/data-engineering-m01-t04-data-storage-basics.png",
       "product_id": "0ZWFjcOXs4WVVPTqpw4jww==",
       "url": "https://dataaimentor.gumroad.com/l/yxgwne",
-      "drafted": "2026-12-27T18:58:42+00:00"
+      "drafted": "2026-12-27T18:58:42+00:00",
+      "images": true
     },
     "data-engineering--m01-t02-data-lifecycle": {
       "key": "data-engineering--m01-t02-data-lifecycle",
@@ -708,7 +709,7 @@
         "data-engineering--m01-t03-core-data-formats--12"
       ],
       "nocode": false,
-      "status": "written",
+      "status": "draft",
       "planned": "2026-12-27T18:58:50+00:00",
       "design": {
         "palette": "charcoal-lime",
@@ -725,7 +726,11 @@
       },
       "written": "2026-12-27T22:20:46+00:00",
       "pages": 38,
-      "cover": "docs/covers/data-engineering-m01-t03-core-data-formats.png"
+      "cover": "docs/covers/data-engineering-m01-t03-core-data-formats.png",
+      "product_id": "KsiDt7RSJw8Brq5fSozbFQ==",
+      "url": "https://dataaimentor.gumroad.com/l/zuhfnb",
+      "drafted": "2026-12-27T22:20:51+00:00",
+      "images": true
     }
   },
   "bundles": {}
