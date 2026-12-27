@@ -73,7 +73,7 @@ def test_caption_first_line_specific_cta():
               "id": "data-engineering--m01-t02-data-lifecycle--07"}
     caption = "5x fewer copies with ELT\n\nRaw data lands first.\n\n#etl #elt"
     out = lead_magnet.with_caption_cta(caption, lesson)
-    assert out.splitlines()[0] == ("📘 Comment ETL and I'll DM you the free 30-page "
+    assert out.splitlines()[0] == ("📘 Comment ETL (any word works) and I'll DM you the free 30-page "
                                    "ETL vs ELT Paradigm Shift Guide PDF.")
     assert out.splitlines()[1] == ""
     assert lead_magnet.with_caption_cta(out, lesson) == out
@@ -140,8 +140,9 @@ def test_new_formats_pdf_exists():
 def test_spoken_cta_matches_caption_keyword():
     lesson = {"title": "Delta MERGE upserts", "id": "lesson--42"}
     offer = lead_magnet.reel_offer(lesson)
+    # Any comment gets the PDF (owner, 27 Dec 2026); the caption still names the keyword for the poller.
     assert lead_magnet.spoken_cta(lesson, offer) == (
-        "Comment DELTAMERGE for the free PDF, and follow @dataaimentor.")
+        "Comment any word for the free PDF guide, and follow @dataaimentor.")
     caption = lead_magnet.with_caption_cta("Hook", lesson, offer)
     assert caption.splitlines()[0].startswith("📘 Comment DELTAMERGE ")
 
@@ -154,7 +155,7 @@ def test_ensure_spoken_cta_appends_and_is_idempotent():
     assert lead_magnet.ensure_spoken_cta(script, lesson) is True
     recap = script["scenes"][-1]["narration"]
     assert recap == ("Transform after loading. Keep raw data. "
-                     "Comment ETL for the free PDF, and follow @dataaimentor.")
+                     "Comment any word for the free PDF guide, and follow @dataaimentor.")
     assert lead_magnet.ensure_spoken_cta(script, lesson) is False
     assert script["scenes"][-1]["narration"] == recap
 
@@ -166,7 +167,7 @@ def test_ensure_spoken_cta_replaces_stale_keyword():
     assert lead_magnet.ensure_spoken_cta(script, lesson) is True
     recap = script["scenes"][-1]["narration"]
     assert "ROADMAP" not in recap
-    assert recap.endswith("Comment SCHEMA for the free PDF, and follow @dataaimentor.")
+    assert recap.endswith("Comment any word for the free PDF guide, and follow @dataaimentor.")
 
 
 def test_scriptwriter_prompt_and_validation_carry_spoken_cta():

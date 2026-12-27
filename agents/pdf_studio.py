@@ -337,7 +337,16 @@ def wrap_plain(text: str, kind: str, size: float, width: float) -> list[str]:
 
 
 # ---------------------------------------------------------------- blocks
-_GLYPHS = {"✓": "", "✗": "", "✔": "", "✘": "", "❌": "", "✅": "", "→": "->"}
+_GLYPHS = {"✓": "", "✗": "", "✔": "", "✘": "", "❌": "", "✅": "", "→": "->",
+           # dashes and spaces many fonts draw as empty boxes
+           "\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": " - ", "\u2212": "-",
+           "\u00a0": " ", "\u202f": " ", "\u2009": " ", "\u200b": ""}
+
+
+def clean_code(text: str) -> str:
+    for k in ("\u2010", "\u2011", "\u2012", "\u2013", "\u2212"):
+        text = text.replace(k, "-")
+    return text.replace("\u2014", "--").replace("\u00a0", " ").replace("\u202f", " ").replace("\u200b", "")
 
 
 def _clean(text: str) -> str:
@@ -463,7 +472,7 @@ def _short(text: str, n: int) -> str:
 
 
 def _hero(p: Page, nodes: list[str], y0: float) -> None:
-    nodes = [_short(n, 14) for n in nodes][:4] or ["Source", "Bronze", "Silver", "Gold"]
+    nodes = [_short(_clean(n), 24) for n in nodes][:4] or ["Source", "Bronze", "Silver", "Gold"]
     {"cards": _hero_cards, "stack": _hero_stack}.get(HERO, _hero_pipeline)(p, nodes, y0)
 
 
@@ -506,8 +515,12 @@ def _hero_pipeline(p: Page, nodes: list[str], y0: float) -> None:
         p.rect(x, y0, w, h, PERI if last else NAVY_2, r=18,
                outline=None if last else LINE_DARK, width=2)
         p.text(x + 18, y0 + 18, f"{i + 1:02d}", "mono", 18, NAVY if last else PERI)
-        for j, ln in enumerate(wrap_plain(label, "bold", 24, w - 36)[:2]):
-            p.text(x + 18, y0 + 50 + j * 30, ln, "bold", 24, NAVY if last else PAPER)
+        size = 24
+        while size > 15 and (len(wrap_plain(label, "bold", size, w - 36)) > 2 or any(
+                font("bold", size).getlength(wd) / SCALE > w - 36 for wd in label.split())):
+            size -= 1
+        for j, ln in enumerate(wrap_plain(label, "bold", size, w - 36)[:2]):
+            p.text(x + 18, y0 + 50 + j * (size + 6), ln, "bold", size, NAVY if last else (255, 255, 255))
         if not last:
             ax = x + w + 4
             p.d.line([(_s(ax), _s(y0 + h / 2)), (_s(ax + gap - 8), _s(y0 + h / 2))],
@@ -526,6 +539,11 @@ def cover(title: str, keyword: str, category: str, promise: str, chips: list[str
           n_pages: int, n_sections: int, action: bool = False, has_code: bool = True) -> Image.Image:
     fn = {"split": _cover_split, "poster": _cover_poster, "paper": _cover_paper}.get(COVER, _cover_hero)
     return fn(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code)
+
+
+def _pill(category: str) -> str:
+    full = f"FREE GUIDE · {category.upper()}"
+    return full if len(full) <= 30 else "FREE GUIDE"
 
 
 def _proof(n_pages: int, n_sections: int, action: bool, has_code: bool) -> str:
@@ -551,6 +569,8 @@ def _brand_row(p: Page, y: float, on_dark: bool = True, size: float = 112) -> No
 
 
 def _chips(p: Page, chips: list[str], y: float, fill, col) -> None:
+    if y + 44 > BASE_H - 230:  # never under the follow strip
+        return
     cx = M
     for c in [_short(c, 22) for c in chips[:5]]:
         cw = font("semi", 19).getlength(c) / SCALE + 34
@@ -636,7 +656,7 @@ def _cover_paper(title, keyword, category, promise, chips, n_pages, n_sections, 
     """A light paper cover with a dark diagram card."""
     p = Page(PAPER)
     _brand_row(p, 64, on_dark=False)
-    pill = f"FREE GUIDE · {category.upper()}"[:28]
+    pill = _pill(category)
     pw = font("bold", 18).getlength(pill) / SCALE + 44
     p.rect(BASE_W - M - pw, 88, pw, 46, VIOLET, r=23)
     p.text(BASE_W - M - pw / 2, 111, pill, "bold", 18, (255, 255, 255), anchor="mm")
@@ -666,7 +686,7 @@ def _cover_hero(title, keyword, category, promise, chips, n_pages, n_sections, a
     p.logo(M, 64, 112)
     p.text(M + 128, 92, "Data AI Mentor", "xbold", 30, PAPER)
     p.text(M + 128, 132, "Data | AI | Cloud | Career", "medium", 19, PERI_SOFT)
-    pill = f"FREE GUIDE · {category.upper()}"[:28]
+    pill = _pill(category)
     pw = font("bold", 18).getlength(pill) / SCALE + 44
     p.rect(BASE_W - M - pw, 88, pw, 46, None, r=23, outline=PERI, width=2)
     p.text(BASE_W - M - pw / 2, 111, pill, "bold", 18, PERI_SOFT, anchor="mm")
@@ -683,13 +703,13 @@ def _cover_hero(title, keyword, category, promise, chips, n_pages, n_sections, a
         p.text(M, y, ln, "xbold", size, PERI_SOFT if i == len(lines) - 1 and len(lines) > 1 else PAPER)
         y += size * 1.08
     y += 30
-    for ln in wrap_plain(promise, "semi", 34, BASE_W - 2 * M)[:3]:
-        p.text(M, y, ln, "semi", 34, TEXT_SOFT); y += 48
+    for ln in wrap_plain(promise, "semi", 32, BASE_W - 2 * M)[:4]:
+        p.text(M, y, ln, "semi", 32, TEXT_SOFT); y += 44
     y += 24
     proof = _proof(n_pages, n_sections, action, has_code)
     p.text(M, y, proof, "mono", 18, PERI); y += 50
     cx = M
-    for c in [_short(c, 22) for c in chips[:5]]:
+    for c in [_short(c, 22) for c in chips[:5]] if y + 44 < BASE_H - 230 else []:
         cw = font("semi", 19).getlength(c) / SCALE + 34
         if cx + cw > BASE_W - M:
             break
@@ -1076,10 +1096,11 @@ def build_study_pdf(title: str, keyword: str, sections: list[tuple[str, list[tup
     given design (pick_design). kinds: p, bullet, check, q, code, table,
     box:job, box:tip, box:prove, box:warn."""
     design = apply_design(design)
-    secs = [(h, [(k, _clean(t) if k != "code" else t) for k, t in items]) for h, items in sections if items]
+    secs = [(_clean(h), [(k, _clean(t) if k != "code" else clean_code(t)) for k, t in items])
+            for h, items in sections if items]
     has_code = any(k == "code" for _, items in secs for k, _ in items)
     chips = [_clean(c) for c in (chips or []) if 1 < len(_clean(c)) <= 26][:5]
-    promise = _short(promise or f"Everything you need to use {title} at work.", 120)
+    promise = _short(promise or f"Everything you need to use {title} at work.", 140)
     body, heads = flow_pages(title, secs, 3, 99)
     total = 3 + len(body)
     body, heads = flow_pages(title, secs, 3, total)

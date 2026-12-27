@@ -254,8 +254,9 @@ def generic_offer(lesson: dict) -> dict:
 
 
 def caption_cta(lesson: dict, offer: dict | None = None) -> str:
+    # Any comment gets the PDF (owner, 27 Dec 2026); the keyword stays so the DM poller knows which PDF.
     offer = offer or reel_offer(lesson)
-    return (f"📘 Comment {offer['keyword']} and I'll DM you the free "
+    return (f"📘 Comment {offer['keyword']} (any word works) and I'll DM you the free "
             f"{offer['pages']}-page {strip_lesson_label(offer['title'])} PDF.")
 
 
@@ -286,16 +287,13 @@ def with_caption_cta(caption: str, lesson: dict, offer: dict | None = None) -> s
 # --- spoken CTA (recap narration) ------------------------------------------
 
 def spoken_cta(lesson: dict, offer: dict | None = None) -> str:
-    """Exact recap sentence: same keyword as the caption, free PDF + follow."""
-    offer = offer or reel_offer(lesson, load_registry())
-    return f"Comment {offer['keyword']} for the free PDF, and follow {HANDLE}."
+    """Exact recap sentence: any comment gets the free PDF (owner, 27 Dec 2026), + follow."""
+    return f"Comment any word for the free PDF guide, and follow {HANDLE}."
 
 
 def has_spoken_cta(text: str, lesson: dict, offer: dict | None = None) -> bool:
-    offer = offer or reel_offer(lesson, load_registry())
     t = str(text or "").lower()
-    return bool(re.search(rf"\bcomment\s+{re.escape(offer['keyword'].lower())}\b", t)
-                and "free pdf" in t and "follow" in t and HANDLE in t)
+    return bool(re.search(r"\bcomment any word\b", t) and "free pdf" in t and "follow" in t and HANDLE in t)
 
 
 def ensure_spoken_cta(script: dict, lesson: dict,
@@ -864,10 +862,12 @@ def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None,
     title = strip_lesson_label(offer["title"])
     old = ROOT / "docs" / offer.get("pdf", "")
     design = read_design(old.read_bytes()) if offer.get("pdf") and old.exists() else None
+    part = study_guide.load_partial(keyword)
+    if not design and part and part.get("design"):  # the look the reel already showed
+        design = dict(part["design"])
     if not design:  # a new PDF gets a fresh look; a rebuild keeps its own
         design = pdf_studio.pick_design(f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
     guide = study_guide.load_cached(keyword)
-    part = study_guide.load_partial(keyword)
     if guide or part:  # finish (or reuse) the guide in the plan it was started in
         design["plan"] = (guide or part).get("plan", design.get("plan"))
     if not guide and not write:  # no model in this job: stand-in until rebuild-pdfs
@@ -972,3 +972,48 @@ def rebuild_pdfs(keywords: list[str] | None = None, minutes: float = 70) -> int:
         print(f"{off['keyword']}: {path.name}, {off['pages']} pages, {len(data) // 1024} KB")
     store.write_json(store.STATE / "lead_magnets.json", reg)
     return failed
+
+
+def peek_pages(lesson: dict, offer: dict, script: dict | None, out_dir: Path) -> list[str]:
+    """Three real pages of this reel's free PDF (cover, contents, first chapter)
+    for the reel's closing card (owner, 27 Dec 2026: show the reward). Writes
+    the guide's outline and first chapter now, in the PDF's own design; the
+    rest is finished by the PDF rebuild workflow with the same outline and look.
+    Returns [] when it cannot (the card then shows the question alone)."""
+    from . import pdf_studio, study_guide
+    out_dir = Path(out_dir)
+    files = [out_dir / f"pdf_page_{i}.jpg" for i in range(3)]
+    if all(f.exists() for f in files):
+        return [str(f) for f in files]
+    keyword, title = offer["keyword"], strip_lesson_label(offer["title"])
+    try:
+        guide = study_guide.load_cached(keyword)
+        part = guide or study_guide.load_partial(keyword) or {}
+        design = dict(part.get("design") or {}) or pdf_studio.pick_design(
+            f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
+        if not guide and len(part.get("chapters") or []) < 1:
+            part = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf",
+                                     keyword=keyword, stop_after=1)
+            part["design"] = design
+            study_guide.save_partial(keyword, part)
+        chapters = part["chapters"]
+        n_all = len((part.get("outline") or {}).get("chapters") or chapters)
+        design = pdf_studio.apply_design(design)
+        secs = study_guide.to_sections({"chapters": chapters[:1]})
+        has_code = any(k == "code" for _, items in secs for k, _ in items)
+        total = 3 + round(2.3 * n_all) + 1
+        heads = [(c["title"], 3 + int(i * 2.3)) for i, c in
+                 enumerate((part.get("outline") or {}).get("chapters") or chapters)]
+        promise = (part.get("outline") or part).get("promise", "")
+        chips = (part.get("outline") or part).get("chips", [])
+        imgs = [pdf_studio.cover(title, keyword, _category(lesson), pdf_studio._short(promise, 120),
+                                 chips, total, n_all, False, has_code),
+                pdf_studio.contents(title, heads, total, False),
+                pdf_studio.flow_pages(title, secs, 3, total)[0][0]]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for im, f in zip(imgs, files):
+            im.convert("RGB").resize((720, 900)).save(f, quality=88)
+        return [str(f) for f in files]
+    except Exception as exc:  # noqa: BLE001 - the reel goes on; the card shows the question alone
+        print(f"::warning::PDF pages for the reel's closing card failed ({type(exc).__name__}: {exc})")
+        return []

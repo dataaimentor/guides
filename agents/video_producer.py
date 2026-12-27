@@ -9,9 +9,21 @@ from engine import render as R
 from . import lead_magnet
 
 
-def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dict, art: dict, voice: str) -> dict:
+def closing_card(script: dict, pages: list | None = None) -> dict | None:
+    """The reel's last beat (owner, 27 Dec 2026): the question viewers answer in a
+    comment, over pages of the free PDF, with the comment-for-the-PDF ask."""
+    q = str(script.get("question") or "").strip()
+    if not q:
+        return None
+    return {"type": "peek", "narration": q,
+            "content": {"question": q, "cta": "Comment any word: free PDF", "pages": list(pages or [])[:3]}}
+
+
+def assemble(lesson: dict, pos: dict, course_title: str, hook: dict, script: dict, art: dict, voice: str,
+             peek_pages: list | None = None) -> dict:
     # Headings only: no "Lesson 21:" label in spoken narration or overlay.
-    scenes = lead_magnet.strip_lesson_labels([hook] + [s for s in script["scenes"]])
+    card = closing_card(script, peek_pages)
+    scenes = lead_magnet.strip_lesson_labels([hook] + [s for s in script["scenes"]] + ([card] if card else []))
     hook = scenes[0]
     for s in scenes:
         s.setdefault("content", {})

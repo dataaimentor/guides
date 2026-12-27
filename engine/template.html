@@ -89,6 +89,9 @@ del{color:var(--del)}
 .stat{font-family:var(--display);font-weight:700;font-size:max(var(--fmin),calc(var(--k)*240px));line-height:1;color:var(--accent)}
 .opt{font-size:max(var(--fmin),calc(var(--k)*44px));padding:calc(var(--k)*24px) calc(var(--k)*30px);border-radius:20px;background:var(--surface);color:var(--ink);border:4px solid transparent;width:100%;text-align:left}
 .opt.right{border-color:var(--accent)}
+.peek{position:relative;height:calc(var(--k)*760px);margin:calc(var(--k)*36px) 0}
+.peek .pg{position:absolute;width:50%;border-radius:18px;box-shadow:0 28px 70px rgba(0,0,0,.45);border:3px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.peek .pg0{left:0;top:9%;transform:rotate(-7deg)}.peek .pg1{left:25%;top:0;z-index:2}.peek .pg2{right:0;top:9%;transform:rotate(7deg)}
 .cta{display:inline-block;background:var(--accent);color:var(--on-accent);font:700 max(var(--fmin),calc(var(--k)*44px))/1.2 var(--body);padding:24px 40px;border-radius:999px}
 .t-cover .body{justify-content:center;gap:calc(var(--k)*40px)}
 .cv{display:flex;flex-direction:column;gap:calc(var(--k)*40px);width:100%;transform-origin:50% 45%}
@@ -173,6 +176,7 @@ del{color:var(--del)}
       (c.style === 'number' && c.big ? `<div class="cvn">${esc(c.big)}</div>` : '') +
       (c.style === 'versus' && c.a ? `<div class="vs"><div>${esc(c.a)}</div><b>vs</b><div>${esc(c.b)}</div></div>` : '') +
       `<div class="cvt">${md(c.title)}</div>` + (c.sticker ? `<div class="stk">${md(c.sticker)}</div>` : '') + `</div>`,
+    peek: c => H(0, c.question) + ((c.pages || []).length ? el(1, `<div class="peek">${c.pages.map((u, i) => `<img class="pg pg${i}" src="${u}" alt="">`).join('')}</div>`) : '') + el(2, `<div class="cta">${esc(c.cta)}</div>`),
     recap: c => H(0, c.headline) + `<ul class="list">${c.items.map((t, i) => `<li class="in" data-i="${i+1}"><i>✓</i><span>${md(t)}</span></li>`).join('')}</ul>` + el(c.items.length+1, `<div class="cta">${esc(c.cta)}</div>`)
   };
 

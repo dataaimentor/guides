@@ -24,6 +24,9 @@ RULES = {
     "replace": {"badge": (S, 8, True), "old": (S, 16), "new": (S, 16), "headline": (S, 48), "sub": (S, 80, True)},
     "terminal": {"headline": (S, 48), "command": (S, 60), "output": (L, 40, 1, 4), "note": (S, 70, True)},
     "recap": {"headline": (S, 40), "items": (L, 56, 2, 3), "cta": (S, 36)},
+    # Added by the pipeline, never written by the model (owner, 27 Dec 2026): the closing
+    # question viewers answer in a comment, over 3 real pages of the free PDF.
+    "peek": {"question": (S, 70), "cta": (S, 36)},
 }
 
 GUIDE = """Scene types and their content fields (character limits in brackets):
@@ -102,7 +105,7 @@ def check_scene(sc: dict, where: str) -> None:
 
 
 # Content fields that steer the renderer but are never drawn as text.
-HIDDEN = {"style", "answer", "highlight"}
+HIDDEN = {"style", "answer", "highlight", "pages"}
 
 
 def on_screen_text(sc: dict) -> list[str]:

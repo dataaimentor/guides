@@ -106,6 +106,20 @@ def plan(count: int | None = None) -> list[str]:
     return ids
 
 
+def engagement_lines(script: dict, pos: dict) -> list[str]:
+    """Owner, 27 Dec 2026: ask the reel's question, give people a reason to save,
+    and tease the next lesson in the series. No bait, no other accounts."""
+    out = []
+    q = str(script.get("question") or "").strip()
+    if q and q not in str(script.get("caption") or ""):
+        out.append(q + " Answer in the comments.")
+    out.append("Save this for your next interview.")
+    nxt = lead_magnet.strip_lesson_label(str(pos.get("next") or "")).strip()
+    if nxt:
+        out.append(f"Next in this series: {nxt}. Follow so you don't miss it.")
+    return out
+
+
 def step_research(lesson_id: str) -> dict:
     """Research Agent then Copyright Guard; never fails the plan (research is optional)."""
     budget.scope(lesson_id)
@@ -200,8 +214,15 @@ def step_render(lesson_id: str, use_tts: bool = True, voice: str | None = None) 
     cfg = store.config()
     voices = cfg["models"]["tts"]["voices"]
     voice = voice or voices[0]
+    script = _load(lesson_id, "script")
+    pages = []
+    if script.get("question"):  # the closing card shows 3 real pages of the free PDF
+        budget.scope(lesson_id)
+        offer = lead_magnet.reel_offer(L["lesson"], lead_magnet.load_registry(store.STATE))
+        if offer.get("specific"):
+            pages = lead_magnet.peek_pages(L["lesson"], offer, script, work(lesson_id) / "peek")
     plan_ = video_producer.assemble(L["lesson"], L["pos"], L["course_title"], _load(lesson_id, "hook"),
-                                    _load(lesson_id, "script"), _load(lesson_id, "art"), voice)
+                                    script, _load(lesson_id, "art"), voice, peek_pages=pages)
     _save(lesson_id, "plan", plan_)
     with agent("video_producer", L["lesson"]["title"]) as run:
         meta = video_producer.produce(plan_, work(lesson_id) / "render", cfg, run, use_tts)
@@ -330,6 +351,7 @@ def finalize(lesson_id: str) -> dict:
         first = hook.get("meta", {}).get("cover_title", "")
         creds = copyright_guard.credits(script, L.get("research") or {})
         caption = (first + "\n\n" if first else "") + script["caption"].strip() + "\n\n" + \
+            "\n\n".join(engagement_lines(script, L.get("pos") or {})) + "\n\n" + \
             " ".join("#" + h for h in script["hashtags"])
         # One comment ask: this lesson's specific keyword + per-reel PDF
         # (docs/reel-<keyword>.pdf). The poller in dataaimentor-content-platform

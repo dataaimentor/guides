@@ -141,7 +141,13 @@ def check_guide(guide: dict, code_topic: bool = True) -> None:
         raise ValueError("add at least one comparison table")
 
 
+def _label_free(v):
+    from .lead_magnet import strip_lesson_labels
+    return strip_lesson_labels(v)
+
+
 def _facts(lesson: dict, script: dict | None) -> str:
+    lesson = _label_free(lesson)
     keep = {k: lesson.get(k) for k in ("title", "angle", "objective", "key_points", "scenario", "code_hint",
                                         "topic_title", "subtopic_title", "module_title", "kind")
             if lesson.get(k)}
@@ -158,8 +164,8 @@ def _check_outline(d: dict) -> None:
     for c in chs:
         if not 4 <= len(str(c.get("title", ""))) <= 64 or not c.get("goal"):
             raise ValueError("every chapter needs a short title (under 64 characters) and a goal")
-    if not 30 <= len(str(d.get("promise", ""))) <= 140:
-        raise ValueError("promise must be one line of 30-140 characters")
+    if not 30 <= len(str(d.get("promise", ""))) <= 110:
+        raise ValueError("promise must be one line of 30-110 characters")
     chips = d.get("chips") or []
     if not 3 <= len(chips) <= 5 or any(len(str(c)) > 24 for c in chips):
         raise ValueError("give 3-5 chips of at most 24 characters")
@@ -209,7 +215,7 @@ def _code_topic(lesson: dict) -> bool:
 
 
 def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None,
-          keyword: str | None = None, minutes: float | None = None) -> dict:
+          keyword: str | None = None, minutes: float | None = None, stop_after: int | None = None) -> dict:
     """Write and check a whole study guide; raises when it cannot.
 
     One small model call per chapter (free hosts are slow and cap output per
@@ -217,7 +223,8 @@ def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None
     that runs out of time (minutes) resumes where it stopped next time."""
     import time
     t0 = time.time()
-    part = (store.read_json(cache_path(keyword), {}) if keyword and cache_path(keyword).exists() else {}) or {}
+    part = (load_partial(keyword) if keyword else None) or {}
+    design = part.get("design")
     plan_out = part.get("outline") if part.get("partial") and part.get("plan") == plan else None
     chapters: list[dict] = list(part.get("chapters") or []) if plan_out else []
     prev = budget.current_scope()
@@ -226,13 +233,15 @@ def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None
         if not plan_out:
             plan_out = outline(lesson, script, plan)
         for c in plan_out["chapters"][len(chapters):]:
+            if stop_after is not None and len(chapters) >= stop_after:
+                return {"partial": True, "plan": plan, "outline": plan_out, "chapters": chapters, "design": design}
             if minutes and time.time() - t0 > minutes * 60:
                 raise OutOfTime(f"stopped after {len(chapters)} of {len(plan_out['chapters'])} chapters "
                                 f"({minutes} min); the next run resumes")
             chapters += write_chapters(lesson, plan_out, [c], [x["title"] for x in chapters])
             if keyword:
-                store.write_json(cache_path(keyword), {"partial": True, "plan": plan, "outline": plan_out,
-                                                       "chapters": chapters})
+                save_partial(keyword, {"partial": True, "plan": plan, "outline": plan_out,
+                                       "chapters": chapters, "design": design})
     finally:
         budget.scope(prev)
     guide = {"plan": plan, "promise": plan_out["promise"], "chips": plan_out["chips"], "chapters": chapters}
@@ -275,6 +284,7 @@ def to_sections(guide: dict) -> list[tuple[str, list[tuple[str, str]]]]:
 
 def keep_going(lesson: dict) -> tuple[str, list[tuple[str, str]]]:
     """The routing page: real next lessons from our curriculum, and where to follow."""
+    lesson = _label_free(lesson)
     items: list[tuple[str, str]] = [
         ("p", "You now have the full picture of **" + str(lesson.get("title", "this topic")).strip() +
          "**. The best way to keep it is to use it once this week and explain it to someone.")]
@@ -283,7 +293,7 @@ def keep_going(lesson: dict) -> tuple[str, list[tuple[str, str]]]:
         lessons = curriculum.lessons_of(lesson.get("domain") or "")
         ids = [x["id"] for x in lessons]
         i = ids.index(lesson.get("id"))
-        nxt = [x["title"] for x in lessons[i + 1:i + 4]]
+        nxt = [_label_free(x["title"]) for x in lessons[i + 1:i + 4]]
     except Exception:  # noqa: BLE001 - the page still works without the list
         nxt = []
     if nxt:
@@ -317,7 +327,23 @@ def save(keyword: str, guide: dict) -> None:
         pass
 
 
+def _results_path(keyword: str) -> Path:
+    return store.OUT / "results" / f"study-{keyword.lower()}.guide"  # not *.json: results globs read those as reels
+
+
 def load_partial(keyword: str) -> dict | None:
-    p = cache_path(keyword)
-    data = store.read_json(p, {}) if p.exists() else None
-    return data if isinstance(data, dict) and data.get("partial") else None
+    for p in (cache_path(keyword), _results_path(keyword)):
+        data = store.read_json(p, {}) if p.exists() else None
+        if isinstance(data, dict) and data.get("partial"):
+            return data
+    return None
+
+
+def save_partial(keyword: str, part: dict) -> None:
+    """Progress so far, in state (rebuild job) and in the run's results (produce job:
+    collect keeps it, so the rebuild resumes with the same outline and design)."""
+    store.write_json(cache_path(keyword), part)
+    try:
+        store.write_json(_results_path(keyword), part)
+    except OSError:
+        pass

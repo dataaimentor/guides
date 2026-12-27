@@ -60,7 +60,7 @@ class PostingTests(TempState):
             # The page count is the real one of the study guide (owner, 27 Dec 2026: ~30 pages).
             self.assertRegex(
                 out.splitlines()[0],
-                r"^📘 Comment ETL and I'll DM you the free \d+-page ETL vs ELT Paradigm Shift Guide PDF\.$")
+                r"^📘 Comment ETL \(any word works\) and I'll DM you the free \d+-page ETL vs ELT Paradigm Shift Guide PDF\.$")
             pages = lead_magnet.pdf_page_count((self.tmp / "docs" / "reel-etl.pdf").read_bytes())
             self.assertIn(f"free {pages}-page", out.splitlines()[0])
             self.assertEqual((dest / "caption.txt").read_text(), out)
