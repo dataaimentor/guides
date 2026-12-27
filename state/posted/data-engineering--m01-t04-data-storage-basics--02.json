@@ -37,5 +37,9 @@
     "pages": 30,
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--02",
     "specific": true
-  }
+  },
+  "tag": "reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3",
+  "posted": "2026-12-27T09:28:24Z",
+  "publish_run": "52088094947",
+  "archive": "archive/reel-2026-12-27-listing-parquet-files-on-hdfs-vs-s3.mp4"
 }

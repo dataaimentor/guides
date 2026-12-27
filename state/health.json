@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-27T07:25:13Z",
+  "checked": "2026-12-27T09:28:24Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 2.0,
+  "ready": 3,
+  "runway_days": 1.5,
   "backlog": 30,
   "course_progress": {
-    "posted": 38,
+    "posted": 39,
     "planned_lessons": 74
   },
   "next_up": [
-    "Listing Parquet files on HDFS vs S3",
     "Low‑cost archival with occasional ad‑hoc queries",
     "Billions of small files: HDFS vs S3",
     "Immutable storage for raw data"
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-26T14:24:51Z"
+      "at": "2026-12-27T09:28:24Z"
     }
   }
 }
