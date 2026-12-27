@@ -13,6 +13,8 @@ from .curriculum import need
 SYSTEM = ("You write scripts for short technical Reels. Voice: a friendly senior engineer talking to one person. "
           "Plain words, concrete examples, no hype, no filler, no emojis. Every claim must be technically correct.")
 
+BAIT = re.compile(r"(?i)\b(like if|double tap|tag a friend|tag someone|share if|last chance|hurry|only today|before it'?s gone)\b")
+
 NEEDS = {"code_walkthrough": "code", "real_project": "code", "client_scenario": "scenario",
          "adhoc_incident": "scenario", "complex_problem": "scenario"}
 
@@ -44,6 +46,16 @@ def check(lesson: dict, pack: dict | None = None):
             cap = 41 if s["type"] == "recap" else 32  # recap also carries the spoken CTA
             need(len(s["narration"].split()) <= cap, f"scenes[{i}] narration over {cap - 2} words - split the scene")
         need(sc[-1]["type"] == "recap", "last scene must be recap")
+        # Engagement (owner, 27 Dec 2026): a save line on the recap, then the reel ends on a
+        # question viewers answer in a comment.
+        cta = str((sc[-1].get("content") or {}).get("cta") or "")
+        if "save" not in cta.lower():
+            sc[-1].setdefault("content", {})["cta"] = "Save this for your interview"
+        q = re.sub(r"\s+", " ", str(d.get("question") or "")).strip()
+        need(12 <= len(q) <= 70 and q.endswith("?"), 'add "question": one answerable question, 12-70 characters, ending with "?"')
+        need(not BAIT.search(q), 'the question must not bait ("like if", "tag a friend", urgency); '
+                                 'ask something worth answering')
+        d["question"] = q
         # Spoken CTA enforcement (prompt asks for it; this guarantees it):
         # recap narration ends "Comment KEYWORD for the free PDF, and follow
         # @dataaimentor." with this lesson's caption keyword. Appended/fixed

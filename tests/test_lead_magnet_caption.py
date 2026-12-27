@@ -6,7 +6,26 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from agents import lead_magnet
+from agents import lead_magnet, llm, store  # noqa: E402
+
+import contextlib  # noqa: E402
+import tempfile  # noqa: E402
+from unittest import mock  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fakes  # noqa: E402
+
+
+@contextlib.contextmanager
+def fake_models():
+    """Study guides are written by the model chain; tests use the offline fake."""
+    tmp = Path(tempfile.mkdtemp())
+    with mock.patch.object(store, "STATE", tmp / "state"), mock.patch.object(store, "OUT", tmp / "out"):
+        llm.set_fake(fakes.fake)
+        try:
+            yield
+        finally:
+            llm.set_fake(None)
 
 ROOT = Path(__file__).resolve().parents[1]
 GENERIC_KEYWORDS = {"AGENTS", "AIDATA", "AIENG", "LLM", "ROADMAP", "MODEL", "MCP", "CLEAN",
@@ -54,7 +73,7 @@ def test_caption_first_line_specific_cta():
               "id": "data-engineering--m01-t02-data-lifecycle--07"}
     caption = "5x fewer copies with ELT\n\nRaw data lands first.\n\n#etl #elt"
     out = lead_magnet.with_caption_cta(caption, lesson)
-    assert out.splitlines()[0] == ("📘 Comment ETL and I'll DM you the free 30-page "
+    assert out.splitlines()[0] == ("📘 Comment ETL (any word works) and I'll DM you the free 30-page "
                                    "ETL vs ELT Paradigm Shift Guide PDF.")
     assert out.splitlines()[1] == ""
     assert lead_magnet.with_caption_cta(out, lesson) == out
@@ -93,9 +112,10 @@ def test_reel_pdf_builder_page_count():
                              "ELT loads raw data first",
                              "ELT reduces duplication"]}
     offer = lead_magnet.reel_offer(lesson)
-    data = lead_magnet.build_reel_pdf(lesson, offer)
+    with fake_models():
+        data = lead_magnet.build_reel_pdf(lesson, offer)
     assert data.startswith(b"%PDF-")
-    assert lead_magnet.pdf_page_count(data) == offer["pages"] == 30
+    assert 3 <= lead_magnet.pdf_page_count(data) <= 5
     assert b"ETL vs ELT Paradigm Shift Guide" in data
 
 
@@ -120,8 +140,9 @@ def test_new_formats_pdf_exists():
 def test_spoken_cta_matches_caption_keyword():
     lesson = {"title": "Delta MERGE upserts", "id": "lesson--42"}
     offer = lead_magnet.reel_offer(lesson)
+    # Any comment gets the PDF (owner, 27 Dec 2026); the caption still names the keyword for the poller.
     assert lead_magnet.spoken_cta(lesson, offer) == (
-        "Comment DELTAMERGE for the free PDF, and follow @dataaimentor.")
+        "Comment any word for the free PDF guide, and follow @dataaimentor.")
     caption = lead_magnet.with_caption_cta("Hook", lesson, offer)
     assert caption.splitlines()[0].startswith("📘 Comment DELTAMERGE ")
 
@@ -134,7 +155,7 @@ def test_ensure_spoken_cta_appends_and_is_idempotent():
     assert lead_magnet.ensure_spoken_cta(script, lesson) is True
     recap = script["scenes"][-1]["narration"]
     assert recap == ("Transform after loading. Keep raw data. "
-                     "Comment ETL for the free PDF, and follow @dataaimentor.")
+                     "Comment any word for the free PDF guide, and follow @dataaimentor.")
     assert lead_magnet.ensure_spoken_cta(script, lesson) is False
     assert script["scenes"][-1]["narration"] == recap
 
@@ -146,7 +167,7 @@ def test_ensure_spoken_cta_replaces_stale_keyword():
     assert lead_magnet.ensure_spoken_cta(script, lesson) is True
     recap = script["scenes"][-1]["narration"]
     assert "ROADMAP" not in recap
-    assert recap.endswith("Comment SCHEMA for the free PDF, and follow @dataaimentor.")
+    assert recap.endswith("Comment any word for the free PDF guide, and follow @dataaimentor.")
 
 
 def test_scriptwriter_prompt_and_validation_carry_spoken_cta():
@@ -193,7 +214,8 @@ def test_no_lesson_number_label_anywhere_visible():
     assert "Lesson 21" not in caption
     assert caption.splitlines()[0].endswith(
         "Data Engineering Overview Guide PDF.")
-    data = lead_magnet.build_reel_pdf(lesson, offer)
+    with fake_models():
+        data = lead_magnet.build_reel_pdf(lesson, offer)
     assert b"Lesson 21" not in data
     assert b"Data Engineering Overview Guide" in data
 
@@ -262,8 +284,9 @@ def test_ensure_reel_pdf_regenerates_corrupt_file(tmp_path=None):
     (root / "docs" / "reel-etl.pdf").write_bytes(b"not a pdf")
     lesson = {"title": "ETL vs ELT Paradigm Shift", "id": "lesson--07"}
     offer = lead_magnet.reel_offer(lesson)
-    path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
-    assert pages == 30 and lead_magnet.pdf_is_valid(path)
+    with fake_models():
+        path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
+    assert 3 <= pages <= 5 and lead_magnet.pdf_is_valid(path)
 
 
 class BrandRuleTests(unittest.TestCase):
@@ -273,9 +296,10 @@ class BrandRuleTests(unittest.TestCase):
     def test_reel_pdf_has_logo_pages_links_and_follow_line(self):
         lesson = {"id": "b1", "title": "ETL vs ELT Paradigm Shift", "angle": "When to transform",
                   "key_points": ["Extract", "Load", "Transform"]}
-        data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
+        with fake_models():
+            data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
         self.assertEqual(lead_magnet.brand_problems(data), [])
-        self.assertEqual(lead_magnet.pdf_page_count(data), lead_magnet.REEL_PAGES)
+        self.assertTrue(3 <= lead_magnet.pdf_page_count(data) <= 5)
         for _, _, url in lead_magnet.FOLLOW_ACCOUNTS:
             self.assertIn(url.encode(), data)
 
@@ -288,5 +312,6 @@ class BrandRuleTests(unittest.TestCase):
         offer = lead_magnet.reel_offer(lesson, {})
         (root / "docs").mkdir()
         (root / "docs" / offer["pdf"]).write_bytes(bare)
-        path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
+        with fake_models():
+            path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
         self.assertEqual(lead_magnet.brand_problems(path.read_bytes()), [])

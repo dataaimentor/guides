@@ -90,7 +90,10 @@ def page_spec(plan: dict, timings: list[dict], total: float, cfg: dict, env: lis
     scenes = []
     for sc, tm in zip(plan["scenes"], timings):
         art = sc.get("art")
-        scenes.append({"type": sc["type"], "content": sc["content"], "start": tm["start"], "end": tm["end"],
+        content = sc["content"]
+        if content.get("pages"):  # the free PDF's pages shown in the closing card
+            content = {**content, "pages": [Path(p).resolve().as_uri() for p in content["pages"] if Path(p).exists()]}
+        scenes.append({"type": sc["type"], "content": content, "start": tm["start"], "end": tm["end"],
                        "speech": tm.get("speech"), "words": sc["narration"].split(),
                        "art": Path(art).resolve().as_uri() if art and Path(art).exists() else None,
                        "mascot": sc.get("mascot", "none")})

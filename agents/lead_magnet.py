@@ -254,8 +254,9 @@ def generic_offer(lesson: dict) -> dict:
 
 
 def caption_cta(lesson: dict, offer: dict | None = None) -> str:
+    # Any comment gets the PDF (owner, 27 Dec 2026); the keyword stays so the DM poller knows which PDF.
     offer = offer or reel_offer(lesson)
-    return (f"📘 Comment {offer['keyword']} and I'll DM you the free "
+    return (f"📘 Comment {offer['keyword']} (any word works) and I'll DM you the free "
             f"{offer['pages']}-page {strip_lesson_label(offer['title'])} PDF.")
 
 
@@ -286,16 +287,13 @@ def with_caption_cta(caption: str, lesson: dict, offer: dict | None = None) -> s
 # --- spoken CTA (recap narration) ------------------------------------------
 
 def spoken_cta(lesson: dict, offer: dict | None = None) -> str:
-    """Exact recap sentence: same keyword as the caption, free PDF + follow."""
-    offer = offer or reel_offer(lesson, load_registry())
-    return f"Comment {offer['keyword']} for the free PDF, and follow {HANDLE}."
+    """Exact recap sentence: any comment gets the free PDF (owner, 27 Dec 2026), + follow."""
+    return f"Comment any word for the free PDF guide, and follow {HANDLE}."
 
 
 def has_spoken_cta(text: str, lesson: dict, offer: dict | None = None) -> bool:
-    offer = offer or reel_offer(lesson, load_registry())
     t = str(text or "").lower()
-    return bool(re.search(rf"\bcomment\s+{re.escape(offer['keyword'].lower())}\b", t)
-                and "free pdf" in t and "follow" in t and HANDLE in t)
+    return bool(re.search(r"\bcomment any word\b", t) and "free pdf" in t and "follow" in t and HANDLE in t)
 
 
 def ensure_spoken_cta(script: dict, lesson: dict,
@@ -818,14 +816,85 @@ def reel_pdf_pages(lesson: dict, script: dict | None = None) -> list[tuple[str, 
     return pages
 
 
-def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
+def read_design(data: bytes) -> dict | None:
+    """The design a studio PDF records about itself (no Pillow needed, so the
+    collect and publish jobs can check PDFs without installing it)."""
+    m = re.search(rb"DESIGN ([a-z]+=[A-Za-z0-9_.-]+(?:;[a-z]+=[A-Za-z0-9_.-]+)*)", data or b"")
+    return dict(kv.split("=", 1) for kv in m.group(1).decode().split(";")) if m else None
+
+
+def _recent_designs(skip_pdf: str = "", n: int = 12) -> list[dict]:
+    """Designs of the last n keyword PDFs (read from their own files), oldest first."""
+    out = []
+    for off in list(load_registry().values())[-(n + 1):]:
+        name = (off or {}).get("pdf") or ""
+        p = ROOT / "docs" / name
+        if not name or name == skip_pdf or not p.exists():
+            continue
+        d = read_design(p.read_bytes())
+        if d:
+            out.append(d)
+    return out[-n:]
+
+
+def _category(lesson: dict) -> str:
+    dom = str(lesson.get("domain") or "data-engineering").replace("-", " ").title()
+    return dom.replace("Ai ", "AI ").replace(" Ai", " AI")
+
+
+def legacy_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
+    """The old template PDF, only as a stand-in until rebuild-pdfs writes the
+    study guide (jobs without a model or Pillow, or a guide that ran out of time)."""
     subtitle = _ascii(strip_lesson_label(lesson.get("angle") or "") or
                       f"A practical guide to {strip_lesson_label(lesson.get('title', '')) or 'this topic'}")
-    data = build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script),
-                     offer["keyword"])
-    assert pdf_page_count(data) == REEL_PAGES
+    return build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script), offer["keyword"])
+
+
+def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None,
+                   minutes: float | None = None, write: bool = True) -> bytes:
+    """The free guide sent by DM (owner, 27 Dec 2026): at most 5 pages on what
+    the reel showed, the full guide's chapters, and a button to that guide on
+    Gumroad. Like the reels, every PDF changes its design. No model call, so
+    every job can build it; `minutes` and `write` are kept for old callers."""
+    from . import books, free_guide, pdf_studio
+    title = strip_lesson_label(offer["title"])
+    old = ROOT / "docs" / offer.get("pdf", "")
+    design = read_design(old.read_bytes()) if offer.get("pdf") and old.exists() else None
+    if not design:
+        design = pdf_studio.pick_design(f"{offer['keyword']}|{title}", _recent_designs(offer.get("pdf", "")))
+    data_books = books.load()
+    book = books.book_for_lesson(lesson, data_books) if lesson.get("id") else None
+    bundle = books.bundle_for(book, data_books) if book else None
+    shown = {**strip_lesson_labels(lesson), "id": lesson.get("id")}
+    data = free_guide.build(shown, offer, strip_lesson_labels(script or _saved_script(lesson)), book, bundle,
+                            design, category=_category(lesson))
     assert not brand_problems(data), brand_problems(data)
     return data
+
+
+def _saved_script(lesson: dict) -> dict | None:
+    p = ROOT / "state" / "scripts" / f"{lesson.get('id', '')}.json"
+    try:
+        return json.loads(p.read_text()) if p.exists() else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_script(lesson: dict, script: dict) -> None:
+    """Keep the reel's script (public anyway: it is the reel) so the free guide
+    can be rebuilt later with the reel's own words."""
+    p = ROOT / "state" / "scripts" / f"{lesson.get('id', 'reel')}.json"
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        keep = {k: script.get(k) for k in ("scenes", "question", "format", "device") if script.get(k)}
+        p.write_text(json.dumps(keep, ensure_ascii=False, indent=1))
+    except OSError:
+        pass
+
+
+def is_study_pdf(data: bytes) -> bool:
+    """True for the free guide (max 5 pages, 27 Dec 2026 on)."""
+    return read_design(data) is not None and b"FREEGUIDE" in (data or b"")
 
 
 def pdf_is_valid(path: Path) -> bool:
@@ -838,22 +907,98 @@ def pdf_is_valid(path: Path) -> bool:
 
 
 def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
-                    script: dict | None = None) -> tuple[Path, int]:
+                    script: dict | None = None, minutes: float | None = None) -> tuple[Path, int]:
     """Write docs/reel-<keyword>.pdf under root if missing/invalid; return (path, pages).
 
-    A valid existing PDF is kept as-is (pre-generated guides stay
-    authoritative) and its actual page count is returned so captions stay
-    truthful. A corrupt/empty file is regenerated, and the written file is
-    verified before returning - callers must not promise the PDF in a
-    caption unless this returns successfully.
+    A valid study-guide PDF is kept as-is and its actual page count is
+    returned so captions stay truthful. With minutes (the produce job), the
+    study guide is written within that time; otherwise (collect, publish: no
+    model there) a cached guide is drawn, or an existing branded PDF is kept,
+    or the old template PDF stands in until rebuild-pdfs replaces it. The
+    written file is verified before returning - callers must not promise
+    the PDF in a caption unless this returns successfully.
     """
     path = Path(root) / "docs" / offer["pdf"]
-    if pdf_is_valid(path) and not brand_problems(path.read_bytes()):
+    ok_old = pdf_is_valid(path) and not brand_problems(path.read_bytes())
+    if ok_old and is_study_pdf(path.read_bytes()):
         return path, pdf_page_count(path.read_bytes())
-    # an older PDF without our logo pages and links is rebuilt (owner, 25 Dec 2026)
+    # an older PDF without our logo pages and links is rebuilt (owner, 25 Dec 2026),
+    # and so is an old template PDF with no real content (owner, 27 Dec 2026)
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = build_reel_pdf(lesson, offer, script)
+    try:
+        data = build_reel_pdf(lesson, offer, script, minutes=minutes, write=minutes is not None)
+    except Exception as exc:  # noqa: BLE001 - keep the reel moving; rebuild-pdfs finishes the guide
+        print(f"::warning::study guide for {offer['pdf']} not written yet ({type(exc).__name__}: {exc}); "
+              + ("keeping the existing PDF" if ok_old else "using the stand-in PDF until rebuild-pdfs runs"))
+        if ok_old:
+            return path, pdf_page_count(path.read_bytes())
+        data = legacy_reel_pdf(lesson, offer, script)
+    if ok_old and not is_study_pdf(data):
+        return path, pdf_page_count(path.read_bytes())
     path.write_bytes(data)
     if not pdf_is_valid(path):
         raise OSError(f"generated PDF at {path} failed validation")
     return path, pdf_page_count(data)
+
+
+def rebuild_pdfs(keywords: list[str] | None = None, minutes: float = 70) -> int:
+    """Rebuild free guides: the given keywords, or every reel whose guide is not
+    a free guide yet or whose full guide got a new Gumroad link. Returns how
+    many failed."""
+    from . import books, curriculum, store
+    reg = load_registry(store.STATE)
+    want = {k.strip().upper() for k in (keywords or []) if k and k.strip()}
+    data_books = books.load()
+    failed = 0
+    for lid, off in reg.items():
+        if want and off.get("keyword", "").upper() not in want:
+            continue
+        path = ROOT / "docs" / off["pdf"]
+        dom = lid.split("--")[0]
+        lesson = next((x for x in curriculum.lessons_of(dom) if x["id"] == lid), None)
+        if not lesson:
+            continue
+        book = data_books["books"].get(books.topic_key(lesson)) or {}
+        link = (book.get("url") or "").encode() if book.get("status") == "live" else b""
+        cur = path.read_bytes() if path.exists() else b""
+        if not want and is_study_pdf(cur) and (not link or link in cur):
+            continue
+        try:
+            data = build_reel_pdf(lesson, {**off, "specific": True})
+        except Exception as exc:  # noqa: BLE001 - report and go on with the next one
+            print(f"::warning::{off['keyword']}: free guide failed ({type(exc).__name__}: {exc})"); failed += 1
+            continue
+        path.write_bytes(data)
+        off["pages"] = pdf_page_count(data)
+        print(f"{off['keyword']}: {path.name}, {off['pages']} pages")
+    store.write_json(store.STATE / "lead_magnets.json", reg)
+    return failed
+
+
+def peek_pages(lesson: dict, offer: dict, script: dict | None, out_dir: Path) -> list[str]:
+    """Three real pages of this reel's free guide (cover, the reel's page, the
+    full-guide page) for the reel's closing card (owner, 27 Dec 2026: show the
+    reward). No model call. Returns [] when it cannot (the card then shows the
+    question alone)."""
+    from . import books, free_guide, pdf_studio
+    out_dir = Path(out_dir)
+    files = [out_dir / f"pdf_page_{i}.jpg" for i in range(3)]
+    if all(f.exists() for f in files):
+        return [str(f) for f in files]
+    try:
+        title = strip_lesson_label(offer["title"])
+        design = pdf_studio.pick_design(f"{offer['keyword']}|{title}", _recent_designs(offer.get("pdf", "")))
+        data_books = books.load()
+        book = books.book_for_lesson(lesson, data_books) if lesson.get("id") else None
+        pages, _t, _tag = free_guide.build_pages({**strip_lesson_labels(lesson), "id": lesson.get("id")},
+                                                offer, strip_lesson_labels(script), book,
+                                                books.bundle_for(book, data_books) if book else None,
+                                                design, category=_category(lesson))
+        pick = [pages[0], pages[1], pages[-2]]
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for im, f in zip(pick, files):
+            im.convert("RGB").resize((720, 900)).save(f, quality=88)
+        return [str(f) for f in files]
+    except Exception as exc:  # noqa: BLE001 - the reel goes on; the card shows the question alone
+        print(f"::warning::PDF pages for the reel's closing card failed ({type(exc).__name__}: {exc})")
+        return []

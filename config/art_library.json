@@ -1,0 +1,573 @@
+{
+ "model": "stabilityai/stable-diffusion-xl-base-1.0 (CreativeML Open RAIL++-M, commercial use allowed within its use rules)",
+ "style": "flat vector illustration, clean modern tech editorial style, soft gradients, gentle depth, wide empty space, vertical composition, high quality",
+ "negative": "text, letters, words, numbers, watermark, logo, signature, people, person, face, hands, brand, trademark, cartoon character, blurry, lowres, deformed",
+ "items": [
+  {
+   "name": "database-1",
+   "tags": [
+    "sql",
+    "database",
+    "table",
+    "query",
+    "index",
+    "join"
+   ],
+   "prompt": "a glowing stack of database cylinders on a desk, soft light",
+   "seed": 17
+  },
+  {
+   "name": "database-2",
+   "tags": [
+    "sql",
+    "database",
+    "table",
+    "query",
+    "index",
+    "join"
+   ],
+   "prompt": "a glowing stack of database cylinders on a desk, soft light",
+   "seed": 1034
+  },
+  {
+   "name": "tables-1",
+   "tags": [
+    "sql",
+    "table",
+    "rows",
+    "join",
+    "group"
+   ],
+   "prompt": "floating translucent spreadsheet tiles in a calm room",
+   "seed": 2017
+  },
+  {
+   "name": "tables-2",
+   "tags": [
+    "sql",
+    "table",
+    "rows",
+    "join",
+    "group"
+   ],
+   "prompt": "floating translucent spreadsheet tiles in a calm room",
+   "seed": 3034
+  },
+  {
+   "name": "pipeline-1",
+   "tags": [
+    "pipeline",
+    "etl",
+    "data",
+    "flow",
+    "airflow"
+   ],
+   "prompt": "pipes carrying glowing data droplets between machines, isometric",
+   "seed": 4017
+  },
+  {
+   "name": "pipeline-2",
+   "tags": [
+    "pipeline",
+    "etl",
+    "data",
+    "flow",
+    "airflow"
+   ],
+   "prompt": "pipes carrying glowing data droplets between machines, isometric",
+   "seed": 5034
+  },
+  {
+   "name": "cloud-1",
+   "tags": [
+    "cloud",
+    "azure",
+    "gcp",
+    "aws",
+    "warehouse"
+   ],
+   "prompt": "soft clouds with small server racks floating among them",
+   "seed": 6017
+  },
+  {
+   "name": "cloud-2",
+   "tags": [
+    "cloud",
+    "azure",
+    "gcp",
+    "aws",
+    "warehouse"
+   ],
+   "prompt": "soft clouds with small server racks floating among them",
+   "seed": 7034
+  },
+  {
+   "name": "ai-brain-1",
+   "tags": [
+    "ai",
+    "model",
+    "llm",
+    "neural",
+    "agent",
+    "ml"
+   ],
+   "prompt": "an abstract glowing neural network shaped like a seed of light",
+   "seed": 8017
+  },
+  {
+   "name": "ai-brain-2",
+   "tags": [
+    "ai",
+    "model",
+    "llm",
+    "neural",
+    "agent",
+    "ml"
+   ],
+   "prompt": "an abstract glowing neural network shaped like a seed of light",
+   "seed": 9034
+  },
+  {
+   "name": "agents-1",
+   "tags": [
+    "agent",
+    "agentic",
+    "workflow",
+    "automation",
+    "bot"
+   ],
+   "prompt": "small friendly abstract robots passing glowing cards along a conveyor",
+   "seed": 10017
+  },
+  {
+   "name": "agents-2",
+   "tags": [
+    "agent",
+    "agentic",
+    "workflow",
+    "automation",
+    "bot"
+   ],
+   "prompt": "small friendly abstract robots passing glowing cards along a conveyor",
+   "seed": 11034
+  },
+  {
+   "name": "code-desk-1",
+   "tags": [
+    "python",
+    "code",
+    "script",
+    "function",
+    "round",
+    "bug"
+   ],
+   "prompt": "a tidy developer desk with a laptop showing abstract colour blocks, plant, warm lamp",
+   "seed": 12017
+  },
+  {
+   "name": "code-desk-2",
+   "tags": [
+    "python",
+    "code",
+    "script",
+    "function",
+    "round",
+    "bug"
+   ],
+   "prompt": "a tidy developer desk with a laptop showing abstract colour blocks, plant, warm lamp",
+   "seed": 13034
+  },
+  {
+   "name": "charts-1",
+   "tags": [
+    "chart",
+    "dashboard",
+    "report",
+    "metrics",
+    "analytics",
+    "numbers"
+   ],
+   "prompt": "floating bar charts and pie charts made of glass in soft gradient space",
+   "seed": 14017
+  },
+  {
+   "name": "charts-2",
+   "tags": [
+    "chart",
+    "dashboard",
+    "report",
+    "metrics",
+    "analytics",
+    "numbers"
+   ],
+   "prompt": "floating bar charts and pie charts made of glass in soft gradient space",
+   "seed": 15034
+  },
+  {
+   "name": "library-1",
+   "tags": [
+    "index",
+    "book",
+    "learn",
+    "guide",
+    "pdf"
+   ],
+   "prompt": "tall library shelves with neatly labelled boxes, warm light",
+   "seed": 16017
+  },
+  {
+   "name": "library-2",
+   "tags": [
+    "index",
+    "book",
+    "learn",
+    "guide",
+    "pdf"
+   ],
+   "prompt": "tall library shelves with neatly labelled boxes, warm light",
+   "seed": 17034
+  },
+  {
+   "name": "sorting-1",
+   "tags": [
+    "sort",
+    "order",
+    "index",
+    "search",
+    "clean"
+   ],
+   "prompt": "colourful blocks being neatly sorted onto shelves by tiny mechanical arms",
+   "seed": 18017
+  },
+  {
+   "name": "sorting-2",
+   "tags": [
+    "sort",
+    "order",
+    "index",
+    "search",
+    "clean"
+   ],
+   "prompt": "colourful blocks being neatly sorted onto shelves by tiny mechanical arms",
+   "seed": 19034
+  },
+  {
+   "name": "cleaning-1",
+   "tags": [
+    "clean",
+    "quality",
+    "null",
+    "missing",
+    "duplicate"
+   ],
+   "prompt": "a sparkling water stream washing coloured cubes clean",
+   "seed": 20017
+  },
+  {
+   "name": "cleaning-2",
+   "tags": [
+    "clean",
+    "quality",
+    "null",
+    "missing",
+    "duplicate"
+   ],
+   "prompt": "a sparkling water stream washing coloured cubes clean",
+   "seed": 21034
+  },
+  {
+   "name": "money-1",
+   "tags": [
+    "earn",
+    "client",
+    "freelance",
+    "money",
+    "price",
+    "invoice"
+   ],
+   "prompt": "a calm desk with a laptop, a notebook and a few gold coins stacked neatly",
+   "seed": 22017
+  },
+  {
+   "name": "money-2",
+   "tags": [
+    "earn",
+    "client",
+    "freelance",
+    "money",
+    "price",
+    "invoice"
+   ],
+   "prompt": "a calm desk with a laptop, a notebook and a few gold coins stacked neatly",
+   "seed": 23034
+  },
+  {
+   "name": "clients-1",
+   "tags": [
+    "client",
+    "deliver",
+    "project",
+    "freelance",
+    "build"
+   ],
+   "prompt": "two glowing puzzle pieces fitting together over a soft gradient",
+   "seed": 24017
+  },
+  {
+   "name": "clients-2",
+   "tags": [
+    "client",
+    "deliver",
+    "project",
+    "freelance",
+    "build"
+   ],
+   "prompt": "two glowing puzzle pieces fitting together over a soft gradient",
+   "seed": 25034
+  },
+  {
+   "name": "rocket-1",
+   "tags": [
+    "fast",
+    "speed",
+    "launch",
+    "performance",
+    "scale"
+   ],
+   "prompt": "a small rocket lifting off from a laptop keyboard, light trails",
+   "seed": 26017
+  },
+  {
+   "name": "rocket-2",
+   "tags": [
+    "fast",
+    "speed",
+    "launch",
+    "performance",
+    "scale"
+   ],
+   "prompt": "a small rocket lifting off from a laptop keyboard, light trails",
+   "seed": 27034
+  },
+  {
+   "name": "lock-1",
+   "tags": [
+    "security",
+    "privacy",
+    "access",
+    "secret",
+    "key"
+   ],
+   "prompt": "a glowing padlock made of circuit lines",
+   "seed": 28017
+  },
+  {
+   "name": "lock-2",
+   "tags": [
+    "security",
+    "privacy",
+    "access",
+    "secret",
+    "key"
+   ],
+   "prompt": "a glowing padlock made of circuit lines",
+   "seed": 29034
+  },
+  {
+   "name": "magnifier-1",
+   "tags": [
+    "search",
+    "debug",
+    "trap",
+    "find",
+    "why"
+   ],
+   "prompt": "a large magnifying glass over a field of tiny glowing data points",
+   "seed": 30017
+  },
+  {
+   "name": "magnifier-2",
+   "tags": [
+    "search",
+    "debug",
+    "trap",
+    "find",
+    "why"
+   ],
+   "prompt": "a large magnifying glass over a field of tiny glowing data points",
+   "seed": 31034
+  },
+  {
+   "name": "warning-1",
+   "tags": [
+    "trap",
+    "mistake",
+    "wrong",
+    "error",
+    "bug"
+   ],
+   "prompt": "a yellow warning sign made of light standing on a grid floor",
+   "seed": 32017
+  },
+  {
+   "name": "warning-2",
+   "tags": [
+    "trap",
+    "mistake",
+    "wrong",
+    "error",
+    "bug"
+   ],
+   "prompt": "a yellow warning sign made of light standing on a grid floor",
+   "seed": 33034
+  },
+  {
+   "name": "puzzle-1",
+   "tags": [
+    "question",
+    "explained",
+    "simple",
+    "concept"
+   ],
+   "prompt": "floating question-mark shaped lantern over a calm lake at dusk",
+   "seed": 34017
+  },
+  {
+   "name": "puzzle-2",
+   "tags": [
+    "question",
+    "explained",
+    "simple",
+    "concept"
+   ],
+   "prompt": "floating question-mark shaped lantern over a calm lake at dusk",
+   "seed": 35034
+  },
+  {
+   "name": "timeline-1",
+   "tags": [
+    "date",
+    "time",
+    "window",
+    "schedule",
+    "stream"
+   ],
+   "prompt": "a long glowing clock spiral receding into space",
+   "seed": 36017
+  },
+  {
+   "name": "timeline-2",
+   "tags": [
+    "date",
+    "time",
+    "window",
+    "schedule",
+    "stream"
+   ],
+   "prompt": "a long glowing clock spiral receding into space",
+   "seed": 37034
+  },
+  {
+   "name": "network-1",
+   "tags": [
+    "api",
+    "network",
+    "request",
+    "connect",
+    "system"
+   ],
+   "prompt": "nodes connected by soft light threads across a dark gradient",
+   "seed": 38017
+  },
+  {
+   "name": "network-2",
+   "tags": [
+    "api",
+    "network",
+    "request",
+    "connect",
+    "system"
+   ],
+   "prompt": "nodes connected by soft light threads across a dark gradient",
+   "seed": 39034
+  },
+  {
+   "name": "factory-1",
+   "tags": [
+    "batch",
+    "process",
+    "job",
+    "spark",
+    "compute"
+   ],
+   "prompt": "a clean miniature factory turning blocks into glowing cubes",
+   "seed": 40017
+  },
+  {
+   "name": "factory-2",
+   "tags": [
+    "batch",
+    "process",
+    "job",
+    "spark",
+    "compute"
+   ],
+   "prompt": "a clean miniature factory turning blocks into glowing cubes",
+   "seed": 41034
+  },
+  {
+   "name": "garden-1",
+   "tags": [
+    "growth",
+    "learn",
+    "roadmap",
+    "career"
+   ],
+   "prompt": "a small digital garden with glowing plants growing from circuit soil",
+   "seed": 42017
+  },
+  {
+   "name": "garden-2",
+   "tags": [
+    "growth",
+    "learn",
+    "roadmap",
+    "career"
+   ],
+   "prompt": "a small digital garden with glowing plants growing from circuit soil",
+   "seed": 43034
+  },
+  {
+   "name": "calm-abstract-1-1",
+   "tags": [
+    "any"
+   ],
+   "prompt": "soft abstract gradient waves with gentle depth",
+   "seed": 44017
+  },
+  {
+   "name": "calm-abstract-1-2",
+   "tags": [
+    "any"
+   ],
+   "prompt": "soft abstract gradient waves with gentle depth",
+   "seed": 45034
+  },
+  {
+   "name": "calm-abstract-2-1",
+   "tags": [
+    "any"
+   ],
+   "prompt": "soft geometric shapes floating in gentle light, minimal",
+   "seed": 46017
+  },
+  {
+   "name": "calm-abstract-2-2",
+   "tags": [
+    "any"
+   ],
+   "prompt": "soft geometric shapes floating in gentle light, minimal",
+   "seed": 47034
+  }
+ ]
+}

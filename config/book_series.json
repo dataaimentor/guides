@@ -1,0 +1,28 @@
+{
+  "note": "Full-guide series this repo writes when no reel needs a new book (owner, 27 Dec 2026: at least 3 new full guides a week across both repos, series across all of Data & AI). Titles and plans are our own. The content platform repo owns the agents, AI-company, AI-tools and trap series, so the two repos never write the same book. The fresh-topics scout may append books here with their primary sources.",
+  "series": [
+    {"key": "ai-engineering", "title": "AI Engineering", "domain": "ai-engineering", "books": [
+      {"title": "Shipping LLM Features: From Prompt to Production", "promise": "Take an LLM feature from a notebook prompt to a tested, monitored service.", "chips": ["Prompts", "Evals", "Latency", "Cost"]},
+      {"title": "Structured Outputs: Make LLMs Return Data Your Code Trusts", "promise": "Get typed, validated JSON from models and handle the cases where it breaks.", "chips": ["JSON schema", "Validation", "Retries"]},
+      {"title": "Evals That Catch Regressions Before Users Do", "promise": "Build a small eval suite that tells you when a prompt or model change made things worse.", "chips": ["Golden sets", "LLM judges", "CI"]},
+      {"title": "Cost and Latency for LLM Apps: The Engineer's Playbook", "promise": "Measure and cut what each LLM call costs and how long it takes, without losing quality.", "chips": ["Caching", "Batching", "Model routing"]},
+      {"title": "Fine-Tuning or Not: When It Beats Prompting and RAG", "promise": "Decide when fine-tuning is worth it, and run a small, honest fine-tune end to end.", "chips": ["LoRA", "Datasets", "Evaluation"]}
+    ]},
+    {"key": "context-engineering", "title": "Context Engineering", "domain": "ai-engineering", "books": [
+      {"title": "Context Engineering: The Right Tokens at the Right Time", "promise": "Design what goes into a model's context window so it answers well, every turn.", "chips": ["Context budget", "Memory", "Retrieval"]},
+      {"title": "RAG That Answers From Your Own Data", "promise": "Build retrieval that finds the right passages, cites them and says when it doesn't know.", "chips": ["Chunking", "Embeddings", "Reranking"]},
+      {"title": "Memory for AI Assistants: What to Keep and What to Forget", "promise": "Give an assistant short and long-term memory that stays small, correct and private.", "chips": ["Summaries", "Stores", "Recall"]},
+      {"title": "Tool Calling Done Right: Functions, Schemas and Guardrails", "promise": "Let a model call your tools safely, with clear schemas, checks and fallbacks.", "chips": ["Function calling", "MCP", "Validation"]}
+    ]},
+    {"key": "harness-engineering", "title": "Harness Engineering", "domain": "ai-engineering", "books": [
+      {"title": "Harness Engineering: Building the Loop Around the Model", "promise": "Design the loop, tools, checks and limits that turn a model into a dependable agent.", "chips": ["Agent loop", "Tools", "Stop rules"]},
+      {"title": "Guardrails and Safety for LLM Apps", "promise": "Defend an LLM app against prompt injection, data leaks and unsafe actions.", "chips": ["Prompt injection", "Permissions", "Red teaming"]},
+      {"title": "Observability for AI Systems: Traces, Evals and Alerts", "promise": "See what your AI system did on every request and get told when it goes wrong.", "chips": ["Tracing", "Metrics", "Alerts"]}
+    ]},
+    {"key": "llmops", "title": "LLMOps", "domain": "ai-engineering", "books": [
+      {"title": "LLMOps: Run LLM Apps Reliably in Production", "promise": "Version, deploy, monitor and roll back LLM apps the way you run any production service.", "chips": ["Versioning", "Deploys", "Monitoring"]},
+      {"title": "Serving Open Models: From Laptop to API", "promise": "Run an open-weight model locally, then serve it as a fast, cheap API.", "chips": ["Quantization", "vLLM", "Ollama"]},
+      {"title": "FastAPI for AI Apps: Serve Models, RAG and Agents", "promise": "Wrap models, retrieval and agents in a clean, tested FastAPI service.", "chips": ["FastAPI", "Streaming", "Auth"]}
+    ]}
+  ]
+}

@@ -34,6 +34,9 @@ def _cover(h: dict) -> dict:
     return {k: c[k] for k in COVER_KEYS if c.get(k) not in (None, "")}
 
 
+INTRO = re.compile(r"(?i)^\s*(hi|hey|hello|welcome|today|in this (reel|video)|let'?s (talk|learn|look)|so,|okay|ok,|guys)\b")
+
+
 def repair(d: dict, allowed: set | None = None) -> None:
     good = []
     for h in d.get("hooks") or []:
@@ -71,7 +74,8 @@ def repair(d: dict, allowed: set | None = None) -> None:
             SC.check_scene({"type": "cover", "narration": h["spoken"], "content": _cover(h)}, "hook")
         except ValueError:
             continue  # drop just this hook; keep the good ones
-        if len(str(h["spoken"]).split()) <= 22:
+        # The first 1.5 seconds show the trap or result, never an intro (owner, 27 Dec 2026).
+        if len(str(h["spoken"]).split()) <= 22 and not INTRO.match(str(h["spoken"])):
             good.append(h)
     if len(good) >= 3:
         d["hooks"] = good
@@ -86,6 +90,7 @@ def check(d: dict, allowed: set | None = None) -> None:
         need(isinstance(h.get("score"), (int, float)) and 1 <= h["score"] <= 10, f"hooks[{i}].score 1-10")
         SC.check_scene({"type": "cover", "narration": h.get("spoken", ""), "content": _cover(h)}, f"hooks[{i}]")
         need(len(h["spoken"].split()) <= 22, f"hooks[{i}].spoken max 22 words")
+        need(not INTRO.match(h["spoken"]), f"hooks[{i}].spoken must open on the trap or result, not an intro")
 
 
 def write(lesson: dict, script: dict, recent: list[dict], run) -> dict:

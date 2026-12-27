@@ -38,10 +38,16 @@ single visual change it causes. Then group beats into scenes.
 6. Use the recurring device 2-4 times (e.g. two `replace` scenes with badges
    #01 and #02, or `points` rows that build one at a time).
 7. End with a `recap` scene: 2-3 takeaways, then end the recap narration with
-   this exact spoken CTA sentence (same keyword as the caption's first line):
+   this exact spoken CTA sentence:
    "$spoken_cta"
+   The recap's on-screen "cta" is a save line, e.g. "Save this for your interview".
    Keep the recap takeaways short enough that the whole recap narration,
    CTA included, stays within the scene word limit.
+7b. Write "question": the reel's last line, a question viewers can answer in one
+   comment and want to, because answering shows they understood: either "A or B?"
+   (name both options) or "What does this return?" style about something shown in
+   the reel. Max 70 characters, ends with "?". It is spoken and shown over pages of
+   the free PDF. Never "like if", "tag a friend" or fake urgency.
 8. Use inline emphasis sparingly: ==highlight==, *italic accent*, ~~strike~~.
 9. Every fact must be correct. Numbers with units, money or percentages may only appear if they are
    in the key points above; otherwise use words ("much faster", "a fraction of the cost").
@@ -56,6 +62,7 @@ that invites engineers to share their experience, then the heading
 Return JSON only:
 {"format": str, "device": str,
  "scenes": [{"type": str, "narration": str, "content": {...}}],
+ "question": str,
  "caption": str, "hashtags": [str], "sources": [str]}
 ("sources": ids of the research facts you used, e.g. ["S1"]; [] if none or no research was given.)
 $feedback
