@@ -1,0 +1,42 @@
+{
+  "query": "ACID vs BASE for analytics workloads",
+  "fetched": "2026-12-27T21:09:21Z",
+  "results": [
+    {
+      "title": "Databricks",
+      "url": "https://en.wikipedia.org/wiki/Databricks",
+      "publisher": "Wikipedia",
+      "date": "2026-12-20",
+      "licence": "CC BY-SA 4.0",
+      "text": "Databricks, Inc. is an American data software and artificial intelligence company headquartered in San Francisco, California. It was founded in 2013 by the original creators of Apache Spark, an open-source framework that was commercialized as Spark through the company. It offers cloud computing-based data analytics services.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Database scalability",
+      "url": "https://en.wikipedia.org/wiki/Database_scalability",
+      "publisher": "Wikipedia",
+      "date": "2026-08-14",
+      "licence": "CC BY-SA 4.0",
+      "text": "Database scalability is the ability of a database to handle changing demands by adding/removing resources. Databases use a host of techniques to cope. According to Marc Brooker: \"a system is scalable in the range where marginal cost of additional workload is nearly constant.\" Serverless technologies fit this definition but you need to consider total cost of ownership not just the infra cost.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "A Global Nucleic Acid Observatory for Biodefense and Planetary Health",
+      "url": "http://arxiv.org/abs/2108.02678v1",
+      "publisher": "arXiv",
+      "date": "2021-08-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The spread of pandemic viruses and invasive species can be catastrophic for human societies and natural ecosystems. SARS-CoV-2 demonstrated that the speed of our response is critical, as each day of delay permitted exponential growth and dispersion of the virus. Here we propose a global Nucleic Acid Observatory (NAO) to monitor the relative frequency of everything biological through comprehensive metagenomic sequencing of waterways and wastewater. By searching for divergences from historical baseline frequencies at sites throughout the world, NAO could detect any virus or invasive organism undergoing exponential growth whose nucleic acids end up in the water, even those previously unknown to",
+      "source": "arxiv"
+    },
+    {
+      "title": "Towards a Workload for Evolutionary Analytics",
+      "url": "http://arxiv.org/abs/1304.1838v3",
+      "publisher": "arXiv",
+      "date": "2013-04-06",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Emerging data analysis involves the ingestion and exploration of new data sets, application of complex functions, and frequent query revisions based on observing prior query answers. We call this new type of analysis evolutionary analytics and identify its properties. This type of analysis is not well represented by current benchmark workloads. In this paper, we present a workload and identify several metrics to test system support for evolutionary analytics. Along with our metrics, we present methodologies for running the workload that capture this analytical scenario.",
+      "source": "arxiv"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "query": "Data Storage Basics ACID",
+  "fetched": "2026-12-27T21:09:22Z",
+  "results": [
+    {
+      "title": "Lead–acid battery",
+      "url": "https://en.wikipedia.org/wiki/Lead%E2%80%93acid_battery",
+      "publisher": "Wikipedia",
+      "date": "2026-10-11",
+      "licence": "CC BY-SA 4.0",
+      "text": "The lead–acid battery is a type of rechargeable battery. First invented in 1859 by French physicist Gaston Planté, it was the first type of rechargeable battery ever created. Compared to the more modern rechargeable batteries, lead–acid batteries have relatively low energy density and heavier weight. Despite this, they are able to supply high surge currents. These features, along with their low cost, make them useful for motor vehicles in order to provide the high current required by starter motors. Lead–acid batteries suffer from relatively short cycle lifespan and overall lifespan, as well as long charging times; an average automotive battery takes anywhere between 6 and 12 hours to fully ",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Rechargeable battery",
+      "url": "https://en.wikipedia.org/wiki/Rechargeable_battery",
+      "publisher": "Wikipedia",
+      "date": "2026-12-17",
+      "licence": "CC BY-SA 4.0",
+      "text": "A rechargeable battery, storage battery, or secondary cell (formally a type of energy accumulator) is a type of electric battery which can be charged, discharged into a load, and recharged many times, as opposed to a disposable or primary battery, which is supplied fully charged and discarded after use. It is composed of one or more electrochemical cells. The term \"accumulator\" is used as it accumulates and stores energy through a reversible electrochemical reaction. Rechargeable batteries are produced in many different shapes and sizes, ranging from button cells to megawatt systems connected to stabilize an electrical distribution network. Several different combinations of electrode materia",
+      "source": "wikipedia"
+    },
+    {
+      "title": "A Global Nucleic Acid Observatory for Biodefense and Planetary Health",
+      "url": "http://arxiv.org/abs/2108.02678v1",
+      "publisher": "arXiv",
+      "date": "2021-08-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "The spread of pandemic viruses and invasive species can be catastrophic for human societies and natural ecosystems. SARS-CoV-2 demonstrated that the speed of our response is critical, as each day of delay permitted exponential growth and dispersion of the virus. Here we propose a global Nucleic Acid Observatory (NAO) to monitor the relative frequency of everything biological through comprehensive metagenomic sequencing of waterways and wastewater. By searching for divergences from historical baseline frequencies at sites throughout the world, NAO could detect any virus or invasive organism undergoing exponential growth whose nucleic acids end up in the water, even those previously unknown to",
+      "source": "arxiv"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    }
+  ]
+}
