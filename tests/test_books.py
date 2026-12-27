@@ -148,3 +148,19 @@ class BooksTest(unittest.TestCase):
         b = books.next_to_write(data)
         if (store.CONFIG / "book_series.json").exists():
             self.assertTrue(b and b["source"] == "series")
+
+
+class TestBundleTests(BooksTest):
+    def test_test_bundle_uses_draft_books_and_stays_a_draft(self):
+        data = books.load()
+        now = datetime.now(timezone.utc)
+        for i in range(2):
+            data["books"][f"d{i}"] = {"key": f"d{i}", "title": f"Draft {i}: Guide", "series": f"S{i}",
+                                      "status": "draft", "product_id": f"dp{i}", "drafted": now.isoformat(),
+                                      "pages": 30, "design": pick_design(f"d{i}", [])}
+        made = books.make_bundles(data, test=True)
+        self.assertEqual(len(made), 1)
+        b = data["bundles"][made[0]]
+        self.assertEqual(sorted(b["books"]), ["d0", "d1"])
+        self.assertEqual(b["status"], "draft")
+        self.assertFalse(self.fake.products[b["product_id"]]["published"])

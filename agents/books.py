@@ -319,22 +319,25 @@ def ship(data: dict, raw_base: str = RAW_BASE) -> list[str]:
     return done
 
 
-def make_bundles(data: dict, raw_base: str = RAW_BASE, force: bool = False) -> list[str]:
+def make_bundles(data: dict, raw_base: str = RAW_BASE, force: bool = False, test: bool = False) -> list[str]:
     """Weekly: live books from the last 9 days that share a series, 2 to 5 per
-    bundle, ₹249 each."""
+    bundle, ₹249 each. test=True (owner's review before going live): one draft
+    bundle of the newest draft books, whatever their series."""
     made: list[str] = []
-    if not gumroad.enabled() or not (force or now().weekday() == 6):
+    if not gumroad.enabled() or not (force or test or now().weekday() == 6):
         return made
     cut = now() - timedelta(days=BUNDLE_LOOKBACK_DAYS)
     bundled = {k for b in data["bundles"].values() for k in b.get("books") or []}
     groups: dict[str, list[dict]] = {}
     for b in data["books"].values():
+        when = b.get("drafted") if test else b.get("published")
         try:
-            fresh = b.get("published") and datetime.fromisoformat(b["published"]) > cut
+            fresh = when and datetime.fromisoformat(when) > cut
         except ValueError:
             fresh = False
-        if b.get("status") == "live" and fresh and b["key"] not in bundled:
-            groups.setdefault(b.get("series_key") or b.get("domain") or "misc", []).append(b)
+        ok = (b.get("product_id") and b.get("status") in ("draft", "live")) if test else b.get("status") == "live"
+        if ok and fresh and b["key"] not in bundled:
+            groups.setdefault("test" if test else (b.get("series_key") or b.get("domain") or "misc"), []).append(b)
     for skey, books in groups.items():
         books.sort(key=lambda b: b.get("published") or "")
         for i in range(0, len(books), gumroad.BUNDLE_MAX):
@@ -342,7 +345,7 @@ def make_bundles(data: dict, raw_base: str = RAW_BASE, force: bool = False) -> l
             if len(chunk) < 2:
                 continue
             key = f"bundle--{skey}--{chunk[0]['key']}"
-            series = chunk[0].get("series") or "Data & AI"
+            series = "Data & AI Starter" if test else (chunk[0].get("series") or "Data & AI")
             title = f"{series}: {len(chunk)}-Guide Bundle"
             bundle = {"key": key, "title": title, "series": series, "books": [b["key"] for b in chunk],
                       "status": "planned", "planned": _iso(), "design": chunk[0].get("design"),

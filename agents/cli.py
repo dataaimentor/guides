@@ -47,6 +47,7 @@ def main(argv=None) -> int:
     bk.add_argument("--minutes", type=float, default=50)
     bs = sub.add_parser("books-ship", help="put written books and weekly bundles on Gumroad")
     bs.add_argument("--bundles", action="store_true", help="make this week's bundles even if today is not Sunday")
+    bs.add_argument("--test-bundle", action="store_true", help="one draft bundle of the newest draft books, for review")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
     m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
@@ -132,7 +133,7 @@ def main(argv=None) -> int:
         data = books.load()
         books.ship_bundles(data)
         books.ship(data)
-        books.make_bundles(data, force=a.bundles)
+        books.make_bundles(data, force=a.bundles, test=a.test_bundle)
         books.save(data)
     elif a.cmd == "record-events":
         supervisor.record_events()
