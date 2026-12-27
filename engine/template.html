@@ -8,7 +8,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 #stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--body),sans-serif}
-#bgfx{position:absolute;inset:0;pointer-events:none}
+#bgfx{position:absolute;inset:-80px;pointer-events:none}
+#glow{position:absolute;width:900px;height:900px;left:0;top:0;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent) 0,transparent 68%)}
 .bg-mesh #bgfx{background:radial-gradient(circle at 18% 22%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 42%),radial-gradient(circle at 85% 78%,color-mix(in srgb,var(--accent2) 18%,transparent),transparent 45%)}
 .bg-grid #bgfx{background-image:linear-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 2px,transparent 2px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 7%,transparent) 2px,transparent 2px);background-size:90px 90px}
 .bg-dots #bgfx{background-image:radial-gradient(color-mix(in srgb,var(--ink) 13%,transparent) 3px,transparent 3.5px);background-size:46px 46px}
@@ -140,7 +141,7 @@ del{color:var(--del)}
 </style>
 </head>
 <body>
-<div id="stage"><div id="bgfx"></div>
+<div id="stage"><div id="bgfx"></div><div id="glow"></div>
   <div id="top"><img id="logo" alt="logo"><div id="series"></div></div>
   <div id="scenes"></div>
   <div id="cap"><span></span></div>
@@ -215,6 +216,11 @@ del{color:var(--del)}
   }
 
   window.renderAtTime = function (t) {
+    // Ambient motion on every frame (27 Dec 2026): a slow drift of the backdrop and a soft glow, so a
+    // long scene whose items are all on screen never reads as a frozen video.
+    const bgfx = document.getElementById('bgfx'), glow = document.getElementById('glow');
+    if (bgfx) bgfx.style.transform = `translate(${Math.sin(t / 3.1) * 40}px, ${Math.cos(t / 3.7) * 32}px)`;
+    if (glow) glow.style.transform = `translate(${90 + 520 * (0.5 + 0.5 * Math.sin(t / 2.3))}px, ${280 + 900 * (0.5 + 0.5 * Math.cos(t / 2.9))}px)`;
     const i = sceneAt(t), s = S.scenes[i], local = t - s.start, [dur, gap] = MOTION[S.design.motion];
     document.querySelectorAll('.scene').forEach((e, j) => { const on = j === i || (j === i - 1 && local < 0.42 && S.design.transition !== 'cut'); e.style.visibility = on ? 'visible' : 'hidden'; e.style.zIndex = j === i ? 2 : 1; });
     const cur = $('#sc' + i), prev = i ? $('#sc' + (i - 1)) : null;
