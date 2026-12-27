@@ -5,16 +5,15 @@
     "logo": "assets/logo.png"
   },
   "schedule": {
-    "posts_per_day": 2,
+    "posts_per_day": 1,
     "publish_slots_utc": [
-      "09:00",
-      "14:00"
+      "03:00"
     ],
     "note": "Publish slots must match the cron lines in .github/workflows/publish.yml."
   },
   "buffer": {
     "target_ready_reels": 4,
-    "max_reels_per_produce_run": 4,
+    "max_reels_per_produce_run": 2,
     "min_backlog_lessons": 14,
     "artifact_retention_days": 30
   },
