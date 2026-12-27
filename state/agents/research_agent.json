@@ -1,8 +1,63 @@
 {
   "agent": "research_agent",
-  "runs": 89,
+  "runs": 91,
   "failures": 0,
   "recent": [
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-27T21:09:20Z",
+      "finished": "2026-12-27T21:09:23Z",
+      "seconds": 3.88,
+      "run_id": "52171754291",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Databricks offers cloud analytics built on Apache Spark, prioritizing high throughput over strict ACID guarantees.",
+          "Scalable databases aim for near‑constant marginal cost, often using serverless designs that trade full ACID compliance for availability.",
+          "Evolutionary analytics requires continuous query adjustments, making eventual consistency acceptable for faster insights.",
+          "Serverless databases lower infrastructure expenses, prompting careful total cost of ownership analysis beyond raw compute costs."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-27T21:09:14Z",
+      "finished": "2026-12-27T21:09:20Z",
+      "seconds": 5.24,
+      "run_id": "52171754291",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Cloud storage stores data remotely in logical pools, accessed over the Internet.",
+          "Providers manage physical servers, ensuring data availability, security, and continuous operation.",
+          "Google Cloud Storage offers enterprise‑grade file storage, similar in function to Amazon S3."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -266,74 +321,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:14:54Z",
-      "finished": "2026-12-24T21:15:01Z",
-      "seconds": 6.46,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "null² was a Signature Pavilion at Expo 2025 Osaka, created by media artist Yoichi Ochiai.",
-          "The radial null‑null components of the Einstein tensor in Lovelock gravity can be expressed using the metric and Ricci tensor.",
-          "In Kerr-star spacetime, null geodesics cannot form closed loops or stay within a compact region.",
-          "A recent paper proposes an algebraic quantization of gravity based on the null cone."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-23T21:15:16Z",
-      "finished": "2026-12-23T21:15:25Z",
-      "seconds": 9.27,
-      "run_id": "51439643107",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": [
-          "Code smell describes code traits that suggest underlying issues, and its identification varies by language and developer.",
-          "Client Hints let servers request client configuration data via HTTP headers, enabling tailored responses like smaller images for tiny screens.",
-          "PgDog is a tool that scales PostgreSQL workloads without requiring application code modifications.",
-          "The ISO base media file format defines a generic container for time-based multimedia, standardized as MPEG‑4 Part 12."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "ACID vs BASE for analytics workloads",
     "status": "ok",
-    "started": "2026-12-26T21:08:15Z",
-    "finished": "2026-12-26T21:08:17Z",
-    "seconds": 2.82,
-    "run_id": "52008754080",
+    "started": "2026-12-27T21:09:20Z",
+    "finished": "2026-12-27T21:09:23Z",
+    "seconds": 3.88,
+    "run_id": "52171754291",
     "error": null,
     "log": [
-      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
@@ -341,8 +340,10 @@
         "approved": 6
       },
       "facts": [
-        "Rust’s design includes immutable data structures, promoting safety and preventing unintended modifications",
-        "Turbolite leverages Amazon S3’s immutable objects to deliver sub‑250 ms cold JOIN queries"
+        "Databricks offers cloud analytics built on Apache Spark, prioritizing high throughput over strict ACID guarantees.",
+        "Scalable databases aim for near‑constant marginal cost, often using serverless designs that trade full ACID compliance for availability.",
+        "Evolutionary analytics requires continuous query adjustments, making eventual consistency acceptable for faster insights.",
+        "Serverless databases lower infrastructure expenses, prompting careful total cost of ownership analysis beyond raw compute costs."
       ]
     },
     "models": [
@@ -353,5 +354,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-26T21:18:08Z"
+  "updated": "2026-12-27T21:50:47Z"
 }

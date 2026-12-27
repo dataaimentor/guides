@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--05",
+  "title": "S3 eventual consistency causing duplicate processing",
+  "domain": "data-engineering",
+  "run_id": "52171754291",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--05",
+  "sha256": "589b0ab4287aaa77e9fc338e67d0255a53c233de38131855c27e7183e162e5da",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "STOP. Never use LIST after PUT to verify uploads; it returns cached, stale results.",
+    "pattern": "worst_advice",
+    "score": 10,
+    "why": "Attack a specific, common anti-pattern with a strong 'Stop' verdict, which matches the high-performing 'warning' style in the data.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "worst_advice",
+      "cover_arm": "negative",
+      "theta": 0.1046
+    },
+    "cover_style": "negative",
+    "cover_title": "STOP relying on LIST\nto verify your S3 PUTs"
+  },
+  "caption_preview": "📘 Comment EVENTUAL (any word works) and I'll DM you the free 5-page S3 eventual consistency causing duplicate processing Guide PDF.\n\nSTOP relying on LIST\nto ver",
+  "created": "2026-12-27T21:18:45Z",
+  "meta": {
+    "format": "Incident file",
+    "device": "Numbered badge (#01, #02)",
+    "sources": 0,
+    "template": "window",
+    "critique": "on",
+    "critique_points": 3
+  },
+  "lead_magnet": {
+    "keyword": "EVENTUAL",
+    "title": "S3 eventual consistency causing duplicate processing Guide",
+    "pdf": "reel-eventual.pdf",
+    "pages": 5,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--05",
+    "specific": true
+  }
+}

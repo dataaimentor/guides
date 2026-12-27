@@ -1,8 +1,67 @@
 {
   "agent": "scriptwriter",
-  "runs": 289,
-  "failures": 182,
+  "runs": 291,
+  "failures": 183,
   "recent": [
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "failed",
+      "started": "2026-12-27T21:11:26Z",
+      "finished": "2026-12-27T21:50:05Z",
+      "seconds": 2318.4,
+      "run_id": "52171754291",
+      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[0].headline: text required | glm-4.7-flash: scenes[3].value: 15 chars, max 8 | glm-4.5-flash: reply was not valid JSON (Expecting ',' delimiter: line 54 column 6 (char 1852)); it began '\\n{\\n  \"format\": \"Myth vs fact\",\\n  \"device\": \"Old → new swap with red X\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"points\",\\n    '",
+      "log": [],
+      "decisions": {
+        "recalled": [
+          "8a7ee8fc724d",
+          "65edcdee75ef",
+          "14e81fe89670",
+          "eb2ab635e48d",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 4
+      },
+      "models": [],
+      "model_failures": 22
+    },
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-27T21:11:14Z",
+      "finished": "2026-12-27T21:11:34Z",
+      "seconds": 20.71,
+      "run_id": "52171754291",
+      "error": null,
+      "log": [
+        "editor: 3 fixes applied: 1. On-screen text in scene 1 exceeds 6 words (\"S3 LIST after PUT returned stale view\"). 2. On-screen text in scene 4 includes a long command line that is too long for a headline. 3. On-screen text in ",
+        "[Incident file / Numbered badge (#01, #02)] 7 scenes, 90 words: scenario > replace > replace > terminal > code > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "45bb82ee7375",
+          "2dbbe0e1dbdb",
+          "ee69ce061f27",
+          "3fedf8c3fe1d",
+          "abac9b44cf45"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "on",
+          "critique_points": 3
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "Numbered badge (#01, #02)"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -328,112 +387,32 @@
         "cloudflare:@cf/openai/gpt-oss-120b"
       ],
       "model_failures": 8
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:16:45Z",
-      "finished": "2026-12-24T21:16:58Z",
-      "seconds": 13.13,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "[Decision guide / compare] 6 scenes, 107 words: compare > replace > replace > compare > quiz > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "4927dfe9f47a",
-          "3fcf52735e4d"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Decision guide",
-          "device": "compare"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "code_hint",
-      "status": "ok",
-      "started": "2026-12-23T21:17:25Z",
-      "finished": "2026-12-23T21:17:38Z",
-      "seconds": 13.26,
-      "run_id": "51439643107",
-      "error": null,
-      "log": [
-        "[Myth vs fact / compare rows that build one at a time] 6 scenes, 84 words: compare > points > replace > terminal > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "9e66c592bcbf",
-          "532155520850",
-          "b174e2e78a91",
-          "4444b7a1ccfb",
-          "abac9b44cf45"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Myth vs fact",
-          "device": "compare rows that build one at a time"
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
-    "status": "ok",
-    "started": "2026-12-26T21:10:09Z",
-    "finished": "2026-12-26T21:10:42Z",
-    "seconds": 32.88,
-    "run_id": "52008754080",
-    "error": null,
-    "log": [
-      "editor: 1 fixes applied: 1. On-screen text 'Raw stays read‑only, curated can be updated' exceeds 6 words; shorten it.",
-      "[replace / replace] 7 scenes, 125 words: flow > replace > compare > replace > terminal > flow > recap"
-    ],
+    "subject": "ACID vs BASE for analytics workloads",
+    "status": "failed",
+    "started": "2026-12-27T21:11:26Z",
+    "finished": "2026-12-27T21:50:05Z",
+    "seconds": 2318.4,
+    "run_id": "52171754291",
+    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[0].headline: text required | glm-4.7-flash: scenes[3].value: 15 chars, max 8 | glm-4.5-flash: reply was not valid JSON (Expecting ',' delimiter: line 54 column 6 (char 1852)); it began '\\n{\\n  \"format\": \"Myth vs fact\",\\n  \"device\": \"Old → new swap with red X\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"points\",\\n    '",
+    "log": [],
     "decisions": {
       "recalled": [
-        "2f3189fb4866",
-        "55c74d46e416",
-        "51a1f14b70a8",
-        "ea5c2908ef24",
-        "7e23eeb8885f"
+        "8a7ee8fc724d",
+        "65edcdee75ef",
+        "14e81fe89670",
+        "eb2ab635e48d",
+        "4927dfe9f47a"
       ],
-      "research_facts": 2,
-      "critique": {
-        "critique": "on",
-        "critique_points": 1
-      },
-      "format": {
-        "format": "replace",
-        "device": "replace"
-      }
+      "research_facts": 4
     },
-    "models": [
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b"
-    ],
-    "model_failures": 1
+    "models": [],
+    "model_failures": 22
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-26T21:18:08Z"
+  "updated": "2026-12-27T21:50:47Z"
 }

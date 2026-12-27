@@ -1,0 +1,98 @@
+{
+ "scenes": [
+  {
+   "type": "scenario",
+   "narration": "Production alert: duplicate rows in the analytics DB after the S3 ingest job finished.",
+   "content": {
+    "label": "Incident",
+    "headline": "Duplicate rows in DB",
+    "problem": "Same file processed twice",
+    "cause": "S3 LIST returned stale view",
+    "fix": "Switch to EventBridge"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Stop relying on LIST after PUT; it can be stale.",
+   "content": {
+    "badge": "#01",
+    "old": "LIST after PUT",
+    "new": "EventBridge",
+    "headline": "Swap stale LIST",
+    "sub": "Use real-time events"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Stop assuming downstream writes are idempotent; add a checksum dedup step.",
+   "content": {
+    "badge": "#02",
+    "old": "No dedup",
+    "new": "Checksum dedup",
+    "headline": "Add idempotent step",
+    "sub": "Check ETag before insert"
+   }
+  },
+  {
+   "type": "terminal",
+   "narration": "Enable versioning on the bucket to track object versions.",
+   "content": {
+    "headline": "Enable versioning",
+    "command": "aws s3api put-bucket-versioning --bucket bkt -s Enabled",
+    "output": [
+     "Versioning: Enabled"
+    ],
+    "note": "Required for EventBridge"
+   }
+  },
+  {
+   "type": "code",
+   "narration": "Lambda checks the ETag against DynamoDB before writing to the database.",
+   "content": {
+    "headline": "Lambda dedup check",
+    "filename": "handler.py",
+    "lines": [
+     "import boto3",
+     "ddb = boto3.resource('dynamodb')",
+     "et = event['s3']['object']['eTag']",
+     "if not ddb.get_item(Key={'e': et}):",
+     "    write_to_db(event)"
+    ],
+    "highlight": [
+     4
+    ],
+    "note": "Idempotent write"
+   }
+  },
+  {
+   "type": "flow",
+   "narration": "The flow is now: Put object, EventBridge event, Lambda dedup, write to DB.",
+   "content": {
+    "headline": "Updated data flow",
+    "nodes": [
+     "Put object",
+     "EventBridge",
+     "Lambda dedup",
+     "Write to DB"
+    ],
+    "note": "Reliable trigger"
+   }
+  },
+  {
+   "type": "recap",
+   "narration": "LIST can be stale. Use EventBridge with versioning. Add checksum dedup. Comment any word for the free PDF guide, and follow @dataaimentor.",
+   "content": {
+    "headline": "Recap",
+    "items": [
+     "LIST after PUT may be stale",
+     "Use EventBridge + versioning",
+     "Add checksum dedup"
+    ],
+    "cta": "Save this for your interview"
+   }
+  }
+ ],
+ "question": "LIST or EventBridge for triggers?",
+ "format": "Incident file",
+ "device": "Numbered badge (#01, #02)"
+}

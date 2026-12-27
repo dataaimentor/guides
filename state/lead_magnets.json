@@ -124,5 +124,11 @@
     "title": "Immutable storage for raw data Guide",
     "pdf": "reel-immutable.pdf",
     "pages": 4
+  },
+  "data-engineering--m01-t04-data-storage-basics--05": {
+    "keyword": "EVENTUAL",
+    "title": "S3 eventual consistency causing duplicate processing Guide",
+    "pdf": "reel-eventual.pdf",
+    "pages": 5
   }
 }

@@ -1,8 +1,96 @@
 {
   "agent": "art_director",
-  "runs": 110,
+  "runs": 111,
   "failures": 6,
   "recent": [
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-27T21:12:20Z",
+      "finished": "2026-12-27T21:14:06Z",
+      "seconds": 106.44,
+      "run_id": "52171754291",
+      "error": null,
+      "log": [
+        "Duplicate S3 writes echo | cards / wide / cut / diagonal / vivid h4 | adjusted: base_hue moved to 141 (away from recent colours)",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern data‑center hallway with blue‑lit server racks and a glass wall overlooking a city skyline",
+        "scene_plan": [
+          {
+            "art": "a sleek data‑center corridor, rows of humming servers bathed in cool blue light, a glass window framing a sunrise cityscape",
+            "mascot": "big"
+          },
+          {
+            "art": "a glass tank spilling liquid into two identical transparent containers, one overflowing, under soft overhead lighting, camera angled low to show both vessels",
+            "mascot": "corner"
+          },
+          {
+            "art": "an old cracked hard drive on the left, a new sleek SSD on the right, a thin red X crossing the old, soft light highlighting the new",
+            "mascot": "none"
+          },
+          {
+            "art": "a hand‑drawn calendar page with a single checkmark beside a massive cloud‑based orchestrator diagram, red X over the calendar, gentle glow on the cloud",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a calm data‑center control room with a large monitor displaying a checkmark, ambient light, perspective from behind the presenter",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Duplicate S3 writes echo",
+        "brief": "Use vivid palette based on base hue 7 with complementary accent at 180°. Background is diagonal pattern in muted gray. Card layout gives floating surfaces with soft drop shadow. Cover shows large numbered badge #01 in top‑center, bold serif headline with one *italic accent* word, and a bright sticker graphic that slides in as voice says the title. Each scene uses a single floating card; first focus is the label (hook, scenario, replace, terminal, code, flow, recap) which fades in when spoken. The numbered badge repeats in the top‑right corner of every card. Final frame holds the badge, recap text and a subtle push of the logo, leaving a calm call to follow.",
+        "design": {
+          "layout": "cards",
+          "background": "diagonal",
+          "font_pair": "wide",
+          "transition": "cut",
+          "caption_style": "reveal",
+          "hue_family": "h4",
+          "mood": "vivid",
+          "motion": "medium",
+          "palette": {
+            "bg": "#116930",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 141 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--05/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -941,121 +1029,38 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-23T10:14:51Z",
-      "finished": "2026-12-23T10:17:43Z",
-      "seconds": 171.32,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template stripes via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A modern data lake office at dusk, glass walls revealing rows of servers and a calm water feature reflecting soft neon tones.",
-        "scene_plan": [
-          {
-            "art": "A sleek data lake surface at dusk, with floating translucent tiles representing files, soft neon glow reflecting off a calm water plane.",
-            "mascot": "big"
-          },
-          {
-            "art": "A split view of a rusted filing cabinet on the left and a polished glass vault on the right, spotlight on each side, neutral ceiling light.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A conveyor belt moving stacked data blocks; the first block marked Parquet crumbles, while a sleek Avro block glides forward, illuminated by a directional lamp.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A digital scale balances two glowing cylinders; the left side labeled Parquet tips down, the right side Avro rises, with subtle vapor rising.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A sunrise over the data lake, the same tiles now arranged in a neat grid, with a faint arrow pointing forward.",
-            "mascot": "big"
-          }
-        ],
-        "concept": "Compressed formats, schema showdown",
-        "brief": "Use a vivid 290° base hue with yellow highlighter accents on a mesh background. The sticker layout drives bold black sans tiles, each replace scene shows a numbered badge in the top‑right corner, a red X over the old element, then slides in the new element as the voice names it. First frame (cover) centers a large headline on a floating tile; the mascot appears big bottom‑left. In replace scenes the eye lands on the old format icon, then the X animates, followed by the new icon sliding from the right. The code scene presents a clean terminal window with highlighted line. Recap returns to the lake scene, the mascot big bottom‑left, ending with a subtle pulse urging the follow.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "zoom",
-          "caption_style": "block",
-          "hue_family": "h9",
-          "mood": "vivid",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#9f1eb8",
-            "ink": "#ffffff",
-            "accent": "#82fb6a"
-          },
-          "variety_changes": []
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--05/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "S3 eventual consistency causing duplicate processing",
     "status": "ok",
-    "started": "2026-12-26T21:11:19Z",
-    "finished": "2026-12-26T21:13:08Z",
-    "seconds": 109.66,
-    "run_id": "52008754080",
+    "started": "2026-12-27T21:12:20Z",
+    "finished": "2026-12-27T21:14:06Z",
+    "seconds": 106.44,
+    "run_id": "52171754291",
     "error": null,
     "log": [
-      "Raw data as unbreakable glass blocks | split / grotesk / wipe / grid / light h1 | adjusted: base_hue moved to 39 (away from recent colours)",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      "Duplicate S3 writes echo | cards / wide / cut / diagonal / vivid h4 | adjusted: base_hue moved to 141 (away from recent colours)",
+      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A minimalist, light-grey workspace with a subtle technical grid overlay and soft cyan ambient lighting.",
+      "world": "a modern data‑center hallway with blue‑lit server racks and a glass wall overlooking a city skyline",
       "scene_plan": [
         {
-          "art": "A single, transparent glass cube sitting on a flat white surface, reflecting cyan light, with no text or labels.",
+          "art": "a sleek data‑center corridor, rows of humming servers bathed in cool blue light, a glass window framing a sunrise cityscape",
           "mascot": "big"
         },
         {
-          "art": "A top-down view of a flat board with three identical glass tiles in a row, one of which is slightly cracked, indicating mutability.",
+          "art": "a glass tank spilling liquid into two identical transparent containers, one overflowing, under soft overhead lighting, camera angled low to show both vessels",
+          "mascot": "corner"
+        },
+        {
+          "art": "an old cracked hard drive on the left, a new sleek SSD on the right, a thin red X crossing the old, soft light highlighting the new",
           "mascot": "none"
         },
         {
-          "art": "A glass tile with a red, abstract 'X' shape overlaid on it, contrasting with a clean, unblemished tile next to it.",
-          "mascot": "none"
-        },
-        {
-          "art": "Two distinct glass blocks side-by-side: one with a moving, liquid-like texture (mutable) and one with a rigid, static texture (immutable).",
-          "mascot": "none"
-        },
-        {
-          "art": "A close-up of a glass block being struck by a soft, cyan pulse of light, showing its resistance to change.",
+          "art": "a hand‑drawn calendar page with a single checkmark beside a massive cloud‑based orchestrator diagram, red X over the calendar, gentle glow on the cloud",
           "mascot": "none"
         },
         {
@@ -1063,55 +1068,59 @@
           "mascot": "none"
         },
         {
-          "art": "A wide shot of a row of identical, clean glass blocks lined up on a shelf, representing a stable data lake.",
+          "art": null,
           "mascot": "none"
         },
         {
           "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "a calm data‑center control room with a large monitor displaying a checkmark, ambient light, perspective from behind the presenter",
           "mascot": "corner"
         }
       ],
-      "concept": "Raw data as unbreakable glass blocks",
-      "brief": "Adopt a light, technical aesthetic with base hue 198 (cyan) and a 180-degree accent offset (magenta). Background is 'grid' with 'medium' motion. The cover features a large, solid cyan band with bold grotesk type and a 3D glass block illustration. The recurring device is a red 'X' stamp that appears over 'Mutable' text, followed by a clean 'Immutable' tag. In the terminal scene, the viewer sees a command being typed. Every scene shifts focus within 1.5 seconds. The final recap frame uses a 'block' caption style, highlighting the word 'follow' in magenta. No emojis, no exclamation marks. Clean, premium, and legible on mobile.",
+      "concept": "Duplicate S3 writes echo",
+      "brief": "Use vivid palette based on base hue 7 with complementary accent at 180°. Background is diagonal pattern in muted gray. Card layout gives floating surfaces with soft drop shadow. Cover shows large numbered badge #01 in top‑center, bold serif headline with one *italic accent* word, and a bright sticker graphic that slides in as voice says the title. Each scene uses a single floating card; first focus is the label (hook, scenario, replace, terminal, code, flow, recap) which fades in when spoken. The numbered badge repeats in the top‑right corner of every card. Final frame holds the badge, recap text and a subtle push of the logo, leaving a calm call to follow.",
       "design": {
-        "layout": "split",
-        "background": "grid",
-        "font_pair": "grotesk",
-        "transition": "wipe",
-        "caption_style": "block",
-        "hue_family": "h1",
-        "mood": "light",
+        "layout": "cards",
+        "background": "diagonal",
+        "font_pair": "wide",
+        "transition": "cut",
+        "caption_style": "reveal",
+        "hue_family": "h4",
+        "mood": "vivid",
         "motion": "medium",
         "palette": {
-          "bg": "#f9f4eb",
-          "ink": "#251d0e",
-          "accent": "#1050c6"
+          "bg": "#116930",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
         "variety_changes": [
-          "base_hue moved to 39 (away from recent colours)"
+          "base_hue moved to 141 (away from recent colours)"
         ]
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
+        "made": 5,
+        "planned": 5,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "stripes",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
+        "template": "window",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--05/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
     },
     "models": [
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-26T21:18:08Z"
+  "updated": "2026-12-27T21:50:47Z"
 }

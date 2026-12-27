@@ -1,8 +1,40 @@
 {
   "agent": "video_producer",
-  "runs": 108,
+  "runs": 109,
   "failures": 2,
   "recent": [
+    {
+      "subject": "S3 eventual consistency causing duplicate processing",
+      "status": "ok",
+      "started": "2026-12-27T21:14:09Z",
+      "finished": "2026-12-27T21:16:13Z",
+      "seconds": 124.27,
+      "run_id": "52171754291",
+      "error": null,
+      "log": [
+        "rendered 51.37s, 1233 frames, voice am_michael, text scale 0.48-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 51.37,
+          "frames": 1233,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            0.48,
+            0.48,
+            1,
+            1,
+            1,
+            1,
+            0.8
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Immutable storage for raw data",
       "status": "ok",
@@ -318,62 +350,34 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Parquet vs Avro: compression and schema",
-      "status": "ok",
-      "started": "2026-12-23T10:17:43Z",
-      "finished": "2026-12-23T10:18:59Z",
-      "seconds": 76.72,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "rendered 50.58s, 1214 frames, voice am_michael, text scale 0.96-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 50.58,
-          "frames": 1214,
-          "voice": "am_michael",
-          "text_scale": [
-            0.96,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Immutable storage for raw data",
+    "subject": "S3 eventual consistency causing duplicate processing",
     "status": "ok",
-    "started": "2026-12-26T21:13:09Z",
-    "finished": "2026-12-26T21:14:53Z",
-    "seconds": 104.5,
-    "run_id": "52008754080",
+    "started": "2026-12-27T21:14:09Z",
+    "finished": "2026-12-27T21:16:13Z",
+    "seconds": 124.27,
+    "run_id": "52171754291",
     "error": null,
     "log": [
-      "rendered 65.69s, 1577 frames, voice am_michael, text scale 1.00-1.00"
+      "rendered 51.37s, 1233 frames, voice am_michael, text scale 0.48-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 65.69,
-        "frames": 1577,
+        "duration_sec": 51.37,
+        "frames": 1233,
         "voice": "am_michael",
         "text_scale": [
+          0.88,
+          1,
+          0.48,
+          0.48,
           1,
           1,
           1,
           1,
-          1,
-          1,
-          1,
-          1
+          0.8
         ]
       }
     },
@@ -383,5 +387,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-26T21:18:08Z"
+  "updated": "2026-12-27T21:50:47Z"
 }

@@ -262,5 +262,11 @@
     "pattern": "start_over",
     "cover_style": "versus",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--01"
+  },
+  {
+    "spoken": "STOP. Never use LIST after PUT to verify uploads; it returns cached, stale results.",
+    "pattern": "worst_advice",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--05"
   }
 ]
