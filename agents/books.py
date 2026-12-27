@@ -305,9 +305,25 @@ def ship(data: dict, raw_base: str = RAW_BASE) -> list[str]:
                                             "pdf guide", "interview prep"])
                 book.update(product_id=got["id"], url=got.get("url") or "", status="draft", drafted=_iso())
                 save(data)
+            else:
+                prod = gumroad.get_product(book["product_id"])
+                if prod and not gumroad.has_file(prod):
+                    pdf = private_pdf(book["key"])
+                    if not pdf.exists():
+                        guide = study_guide.load_cached(slug(book["key"]))
+                        if guide:
+                            build_full_pdf(book, guide)
+                    if pdf.exists():
+                        gumroad.attach_file(book["product_id"], pdf)
+                        book["file_attached"] = _iso(); save(data)
+                    else:
+                        print(f"::warning::{book['key']}: PDF missing; can't attach it again yet")
+                if prod and not book.get("images") and prod.get("covers"):
+                    book["has_cover"] = True
             if not book.get("images") and book.get("cover"):
                 c = book["cover"]
-                gumroad.add_images(book["product_id"], raw_base + c, raw_base + c.replace(".png", "-square.png"))
+                gumroad.add_images(book["product_id"], raw_base + c, raw_base + c.replace(".png", "-square.png"),
+                                   has_cover=bool(book.get("has_cover")))
                 book["images"] = True; save(data)
             if gumroad.publishing() and book["status"] == "draft":
                 got = gumroad.publish(book["product_id"], need_file=True)

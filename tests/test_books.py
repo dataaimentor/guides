@@ -42,6 +42,8 @@ class FakeGumroad:
         prod = self.products[pid]
         if path.endswith("/enable"):
             prod["published"] = True
+        elif method == "PUT" and path == f"/products/{pid}" and "files" in data:
+            prod["files"] = data["files"]
         elif path.endswith("/bundle_contents"):
             prod["bundle"] = [p["product_id"] for p in data["products"]]
         return 200, json.dumps({"success": True, "product": prod}).encode(), {}
@@ -108,6 +110,21 @@ class BooksTest(unittest.TestCase):
             books.ship(data)
         self.assertEqual(book["status"], "live")
         self.assertTrue(prod["published"])
+
+    def test_a_removed_pdf_is_attached_again_and_a_cover_is_not_doubled(self):
+        data, book = self._write(topic_lesson(0))
+        books.ship(data)
+        prod = self.fake.products[book["product_id"]]
+        prod["files"] = []
+        prod["covers"] = [{"id": "c1"}]
+        book["images"] = False
+        n_covers = sum(u.endswith("/covers") for _, u in self.fake.calls)
+        books.ship(data)
+        self.assertTrue(prod["files"])
+        self.assertIn("file_attached", book)
+        self.assertEqual(sum(u.endswith("/covers") for _, u in self.fake.calls), n_covers)
+        self.assertTrue(any(u.endswith("/thumbnail") for _, u in self.fake.calls))
+        self.assertFalse(prod["published"])
 
     def test_never_publishes_a_product_without_its_file(self):
         self.fake.products["p9"] = {"id": "p9", "published": False, "files": []}
