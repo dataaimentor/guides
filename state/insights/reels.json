@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T19:40:20Z",
+  "updated": "2026-12-27T19:41:23Z",
   "reels": [
     {
       "id": "17962944516336500",
@@ -61,12 +61,12 @@
     {
       "id": "18111963431322733",
       "ts": "2026-12-25T10:36:11+0000",
-      "title": "Decision matrix for storage vs transfer",
+      "title": "code_hint",
       "format": "agent_lesson",
       "pipeline": true,
-      "lesson_id": "data-engineering--m01-t03-core-data-formats--08",
-      "hook_pattern": "challenge",
-      "cover_style": "versus",
+      "lesson_id": "data-engineering--m01-t03-core-data-formats--09",
+      "hook_pattern": "contrarian",
+      "cover_style": "negative",
       "critique": "off",
       "views": 90.0,
       "reach": 85.0,
@@ -555,12 +555,12 @@
     {
       "id": "17967779982079661",
       "ts": "2026-12-18T09:58:17+0000",
-      "title": "Airflow DAG Design Patterns",
+      "title": "ETL vs ELT Paradigm Shift",
       "format": "agent_lesson",
       "pipeline": true,
-      "lesson_id": "data-engineering--m01-t02-data-lifecycle--10",
-      "hook_pattern": "myth",
-      "cover_style": "warning",
+      "lesson_id": "data-engineering--m01-t02-data-lifecycle--07",
+      "hook_pattern": "number",
+      "cover_style": "number",
       "critique": "on",
       "views": 135.0,
       "reach": 120.0,
