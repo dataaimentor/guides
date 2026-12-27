@@ -3,121 +3,121 @@
     "keyword": "ETL",
     "title": "ETL vs ELT Paradigm Shift Guide",
     "pdf": "reel-etl.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t02-data-lifecycle--09": {
     "keyword": "JOBSTALLS",
     "title": "Job Stalls Due to Skewed Join – Root Cause & Fix Guide",
     "pdf": "reel-jobstalls.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t02-data-lifecycle--12": {
     "keyword": "EXACTLYONCE",
     "title": "Exactly‑Once Across Multi‑Step Pipelines Guide",
     "pdf": "reel-exactlyonce.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t02-data-lifecycle--13": {
     "keyword": "CONTRACTS",
     "title": "Data Contracts & Testing Frameworks Guide",
     "pdf": "reel-contracts.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t02-data-lifecycle--11": {
     "keyword": "DYNAMICTASK",
     "title": "Dynamic Task Mapping for Per‑Customer Pipelines Guide",
     "pdf": "reel-dynamictask.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--01": {
     "keyword": "FORMATCHOICE",
     "title": "Why data format choice matters Guide",
     "pdf": "reel-formatchoice.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--04": {
     "keyword": "CLIENTNEEDS",
     "title": "Client needs schema validation for JSON payloads Guide",
     "pdf": "reel-clientneeds.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--02": {
     "keyword": "READINGCSV",
     "title": "Reading CSV vs JSON with Pandas Guide",
     "pdf": "reel-readingcsv.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--03": {
     "keyword": "MIGRATING",
     "title": "Migrating legacy CSV pipelines to JSON Guide",
     "pdf": "reel-migrating.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--05": {
     "keyword": "PARQUETAVRO",
     "title": "Parquet vs Avro: compression and schema Guide",
     "pdf": "reel-parquetavro.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--06": {
     "keyword": "OPTIMIZING",
     "title": "Optimizing Spark job with Parquet partitioning Guide",
     "pdf": "reel-optimizing.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--07": {
     "keyword": "BROKENAVRO",
     "title": "Broken Avro schema causing downstream failures Guide",
     "pdf": "reel-brokenavro.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--08": {
     "keyword": "DECISION",
     "title": "Decision matrix for storage vs transfer Guide",
     "pdf": "reel-decision.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--09": {
     "keyword": "CODEHINT",
     "title": "code_hint Guide",
     "pdf": "reel-codehint.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--10": {
     "keyword": "NULL",
     "title": ":null Guide",
     "pdf": "reel-null.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--11": {
     "keyword": "SCENARIO",
     "title": "scenario Guide",
     "pdf": "reel-scenario.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t03-core-data-formats--12": {
     "keyword": "NULL2",
     "title": ":null Guide",
     "pdf": "reel-null2.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t04-data-storage-basics--02": {
     "keyword": "LISTING",
     "title": "Listing Parquet files on HDFS vs S3 Guide",
     "pdf": "reel-listing.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t04-data-storage-basics--03": {
     "keyword": "LOWCOST",
     "title": "Low‑cost archival with occasional ad‑hoc queries Guide",
     "pdf": "reel-lowcost.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t04-data-storage-basics--04": {
     "keyword": "BILLIONS",
     "title": "Billions of small files: HDFS vs S3 Guide",
     "pdf": "reel-billions.pdf",
-    "pages": 30
+    "pages": 4
   },
   "data-engineering--m01-t04-data-storage-basics--01": {
     "keyword": "IMMUTABLE",

@@ -195,7 +195,7 @@
         "Immutable storage for raw data",
         "Listing Parquet files on HDFS vs S3",
         "Low‑cost archival with occasional ad‑hoc queries",
-        "Billions of small files: HDFS vs S3",
+        "Billians of small files: HDFS vs S3",
         "S3 eventual consistency causing duplicate processing",
         "ACID vs BASE for analytics workloads",
         "Dimensional model in Snowflake vs DynamoDB",
@@ -356,8 +356,360 @@
         "data-engineering--m01-t04-data-storage-basics--14"
       ],
       "nocode": false,
+      "status": "draft",
+      "planned": "2026-12-27T16:43:33+00:00",
+      "design": {
+        "palette": "slate-periwinkle",
+        "fonts": "outfit-inter",
+        "cover": "monogram",
+        "heading": "number",
+        "paper": "cool",
+        "boxes": "mentor",
+        "bullet": "dot",
+        "code": "window",
+        "hero": "stack",
+        "backdrop": "grid",
+        "plan": "drill"
+      },
+      "written": "2026-12-27T18:58:40+00:00",
+      "pages": 43,
+      "cover": "docs/covers/data-engineering-m01-t04-data-storage-basics.png",
+      "product_id": "0ZWFjcOXs4WVVPTqpw4jww==",
+      "url": "https://dataaimentor.gumroad.com/l/yxgwne",
+      "drafted": "2026-12-27T18:58:42+00:00"
+    },
+    "data-engineering--m01-t02-data-lifecycle": {
+      "key": "data-engineering--m01-t02-data-lifecycle",
+      "source": "topic",
+      "title": "Data Lifecycle: The Complete Guide",
+      "series_key": "data-engineering--m01",
+      "series": "Foundations of Data Engineering",
+      "domain": "data-engineering",
+      "promise": "Identify each stage from ingestion to consumption and its engineering responsibilities.",
+      "chips": [
+        "Data Ingestion",
+        "Data Storage & Lakehouse",
+        "Data Processing & Transf",
+        "Data Orchestration & Sch",
+        "Data Quality & Validatio"
+      ],
+      "chapters": [
+        "Real‑time vs Batch Ingestion",
+        "Kafka Consumer in Python (Avro)",
+        "Low‑Latency Ingestion on Limited Bandwidth",
+        "Object Storage vs Columnar Warehouse",
+        "Delta Lake on S3 with PySpark",
+        "Schema Evolution & Partition Pruning Performance",
+        "ETL vs ELT Paradigm Shift",
+        "Spark Structured Streaming Window Aggregation",
+        "Job Stalls Due to Skewed Join – Root Cause & Fix",
+        "Airflow DAG Design Patterns",
+        "Dynamic Task Mapping for Per‑Customer Pipelines",
+        "Exactly‑Once Across Multi‑Step Pipelines",
+        "Data Contracts & Testing Frameworks",
+        "Great Expectations Suite for JSON Logs"
+      ],
+      "chapter_plan": [
+        {
+          "title": "Real‑time vs Batch Ingestion",
+          "goal": "Why choosing the right ingestion mode impacts latency and cost",
+          "covers": [
+            "Batch suits high‑volume, tolerant workloads",
+            "Streaming enables sub‑second insights",
+            "Trade‑offs: complexity, ordering guarantees, resource usage"
+          ]
+        },
+        {
+          "title": "Kafka Consumer in Python (Avro)",
+          "goal": "Show a minimal consumer that deserializes schema‑registered messages",
+          "covers": [
+            "Use confluent_kafka.Consumer with AvroDeserializer",
+            "Commit offsets after processing",
+            "Handle schema registry errors gracefully"
+          ]
+        },
+        {
+          "title": "Low‑Latency Ingestion on Limited Bandwidth",
+          "goal": "How a senior engineer balances SLA and network constraints",
+          "covers": [
+            "Negotiate edge buffering with client’s ISP",
+            "Apply protobuf + compression to shrink payloads",
+            "Use edge‑side Kafka Connect with back‑pressure handling"
+          ]
+        },
+        {
+          "title": "Object Storage vs Columnar Warehouse",
+          "goal": "Choosing storage shapes query performance and cost",
+          "covers": [
+            "Object stores excel for immutable raw data",
+            "Columnar warehouses (Snowflake, Redshift) optimize analytic queries",
+            "Lakehouse bridges both with ACID and schema enforcement"
+          ]
+        },
+        {
+          "title": "Delta Lake on S3 with PySpark",
+          "goal": "Implement a performant, ACID‑compliant lake on cheap storage",
+          "covers": [
+            "Create Delta table pointing to s3://bucket/delta/",
+            "Enable Spark SQL MERGE for upserts",
+            "Configure checkpointing for streaming writes"
+          ]
+        },
+        {
+          "title": "Schema Evolution & Partition Pruning Performance",
+          "goal": "Balancing flexible schemas with fast query pruning",
+          "covers": [
+            "Add new columns via ALTER TABLE without rewriting data",
+            "Partition on immutable high‑cardinality field (date)",
+            "Use data skipping indexes for newly added columns"
+          ]
+        },
+        {
+          "title": "ETL vs ELT Paradigm Shift",
+          "goal": "Why moving transformations downstream matters for scalability",
+          "covers": [
+            "ETL loads transformed data into warehouses, limiting raw data access",
+            "ELT stores raw data first, leveraging warehouse compute for transforms",
+            "ELT reduces data duplication and simplifies lineage"
+          ]
+        },
+        {
+          "title": "Spark Structured Streaming Window Aggregation",
+          "goal": "A concise example of tumbling window counts",
+          "covers": [
+            "Define event‑time watermark",
+            "Use groupBy window to aggregate"
+          ]
+        },
+        {
+          "title": "Job Stalls Due to Skewed Join – Root Cause & Fix",
+          "goal": "Diagnosing and resolving a production slowdown",
+          "covers": [
+            "Symptom: Spark job runs >2 hrs, stages stuck at 99%",
+            "Root cause: One key value dominates (>70% of rows) causing shuffle skew",
+            "Fix: Broadcast small side, add salting key, repartition on skewed column"
+          ]
+        },
+        {
+          "title": "Airflow DAG Design Patterns",
+          "goal": "Reusable patterns improve maintainability",
+          "covers": [
+            "Modular task groups for logical separation",
+            "Dynamic task mapping for per‑entity parallelism",
+            "Retry/exponential backoff for flaky external calls"
+          ]
+        },
+        {
+          "title": "Dynamic Task Mapping for Per‑Customer Pipelines",
+          "goal": "Generate tasks at runtime based on config table",
+          "covers": [
+            "Read customer list from Postgres in DAG start task",
+            "Use TaskGroup + expand() to launch parallel extract jobs"
+          ]
+        },
+        {
+          "title": "Exactly‑Once Across Multi‑Step Pipelines",
+          "goal": "Guaranteeing no duplicate records when chaining streaming jobs",
+          "covers": [
+            "Use idempotent writes (Delta MERGE) at each stage",
+            "Persist checkpoint locations on durable storage",
+            "Coordinate offsets via external transaction log"
+          ]
+        },
+        {
+          "title": "Data Contracts & Testing Frameworks",
+          "goal": "Formal contracts catch schema drift early",
+          "covers": [
+            "Define expectations as JSON schema or Great Expectations suite",
+            "Validate at ingestion and before publishing downstream",
+            "Fail fast to prevent downstream corruption"
+          ]
+        },
+        {
+          "title": "Great Expectations Suite for JSON Logs",
+          "goal": "Show a minimal suite that asserts required fields",
+          "covers": [
+            "Create ExpectationSuite with column expectations",
+            "Run batch validation on S3 files"
+          ]
+        }
+      ],
+      "lessons": [
+        "data-engineering--m01-t02-data-lifecycle--01",
+        "data-engineering--m01-t02-data-lifecycle--02",
+        "data-engineering--m01-t02-data-lifecycle--03",
+        "data-engineering--m01-t02-data-lifecycle--04",
+        "data-engineering--m01-t02-data-lifecycle--05",
+        "data-engineering--m01-t02-data-lifecycle--06",
+        "data-engineering--m01-t02-data-lifecycle--07",
+        "data-engineering--m01-t02-data-lifecycle--08",
+        "data-engineering--m01-t02-data-lifecycle--09",
+        "data-engineering--m01-t02-data-lifecycle--10",
+        "data-engineering--m01-t02-data-lifecycle--11",
+        "data-engineering--m01-t02-data-lifecycle--12",
+        "data-engineering--m01-t02-data-lifecycle--13",
+        "data-engineering--m01-t02-data-lifecycle--14"
+      ],
+      "nocode": false,
       "status": "planned",
-      "planned": "2026-12-27T16:43:33+00:00"
+      "planned": "2026-12-27T18:58:43+00:00"
+    },
+    "data-engineering--m01-t03-core-data-formats": {
+      "key": "data-engineering--m01-t03-core-data-formats",
+      "source": "topic",
+      "title": "Core Data Formats: The Complete Guide",
+      "series_key": "data-engineering--m01",
+      "series": "Foundations of Data Engineering",
+      "domain": "data-engineering",
+      "promise": "Distinguish between CSV, JSON, Parquet, Avro and choose appropriate formats for storage and transfer.",
+      "chips": [
+        "Data format landscape",
+        "Row-oriented formats: CS",
+        "Columnar & binary format",
+        "Choosing the right forma"
+      ],
+      "chapters": [
+        "Why data format choice matters",
+        "Reading CSV vs JSON with Pandas",
+        "Migrating legacy CSV pipelines to JSON",
+        "Client needs schema validation for JSON payloads",
+        "Parquet vs Avro: compression and schema",
+        "Optimizing Spark job with Parquet partitioning",
+        "Broken Avro schema causing downstream failures",
+        "Decision matrix for storage vs transfer",
+        "code_hint",
+        ":null",
+        "scenario",
+        ":null"
+      ],
+      "chapter_plan": [
+        {
+          "title": "Why data format choice matters",
+          "goal": "Sets the cost, performance, and governance baseline",
+          "covers": [
+            "Different formats have distinct read/write latency",
+            "Schema enforcement varies, impacting data quality",
+            "Compression and storage cost differ per format"
+          ]
+        },
+        {
+          "title": "Reading CSV vs JSON with Pandas",
+          "goal": "Shows practical API differences for quick prototyping",
+          "covers": [
+            "use pd.read_csv for delimited rows",
+            "use pd.read_json for line-delimited JSON",
+            "specify orient='records' for array JSON",
+            "handle missing values consistently"
+          ]
+        },
+        {
+          "title": "Migrating legacy CSV pipelines to JSON",
+          "goal": "Modernizes ingestion while preserving downstream contracts",
+          "covers": [
+            "Map CSV columns to JSON keys",
+            "Introduce schema versioning in JSON",
+            "Update downstream parsers to handle optional fields",
+            "Benchmark I/O to verify no regressions"
+          ]
+        },
+        {
+          "title": "Client needs schema validation for JSON payloads",
+          "goal": "Ensures contract compliance before data lands in lake",
+          "covers": [
+            "Client supplies JSON Schema v7",
+            "Implement fast validation with jsonschema library",
+            "Fail fast on schema mismatch and alert client",
+            "Store validated payloads in a raw zone for audit"
+          ]
+        },
+        {
+          "title": "Parquet vs Avro: compression and schema",
+          "goal": "Helps pick the right columnar format for analytics vs streaming",
+          "covers": [
+            "Parquet is columnar, excels in scan-heavy analytics",
+            "Avro is row-oriented binary, ideal for event streams",
+            "Both embed schema; Avro stores it with each file, Parquet in footer",
+            "Snappy compression is default for Parquet, Deflate for Avro"
+          ]
+        },
+        {
+          "title": "Optimizing Spark job with Parquet partitioning",
+          "goal": "Reduces shuffle and I/O for massive fact tables",
+          "covers": [
+            "Identify high‑cardinality query filters (e.g., date, region)",
+            "Rewrite write path to partition by those columns",
+            "Use predicate push‑down to prune partitions",
+            "Monitor task duration before and after to quantify gain"
+          ]
+        },
+        {
+          "title": "Broken Avro schema causing downstream failures",
+          "goal": "Shows rapid diagnosis when schema drift breaks pipelines",
+          "covers": [
+            "Symptom: Consumer job throws MissingFieldException",
+            "Root cause: Producer added a required field without updating schema registry",
+            "Fix: Register new schema version, enable backward compatibility, redeploy consumer",
+            "Prevention: Enforce CI check that schema changes are compatible"
+          ]
+        },
+        {
+          "title": "Decision matrix for storage vs transfer",
+          "goal": "Provides a quick checklist for engineers to decide format per use‑case",
+          "covers": [
+            "If data is immutable and analytic‑heavy → Parquet",
+            "Provides a quick checklist for engineers to decide format per use‑case"
+          ]
+        },
+        {
+          "title": "code_hint",
+          "goal": "code_hint",
+          "covers": [
+            "code_hint",
+            "Where code_hint breaks in production"
+          ]
+        },
+        {
+          "title": ":null",
+          "goal": ":null",
+          "covers": [
+            ":null",
+            "Where:null breaks in production"
+          ]
+        },
+        {
+          "title": "scenario",
+          "goal": "scenario",
+          "covers": [
+            "scenario",
+            "Where scenario breaks in production"
+          ]
+        },
+        {
+          "title": ":null",
+          "goal": ":null",
+          "covers": [
+            ":null",
+            "Where:null breaks in production"
+          ]
+        }
+      ],
+      "lessons": [
+        "data-engineering--m01-t03-core-data-formats--01",
+        "data-engineering--m01-t03-core-data-formats--02",
+        "data-engineering--m01-t03-core-data-formats--03",
+        "data-engineering--m01-t03-core-data-formats--04",
+        "data-engineering--m01-t03-core-data-formats--05",
+        "data-engineering--m01-t03-core-data-formats--06",
+        "data-engineering--m01-t03-core-data-formats--07",
+        "data-engineering--m01-t03-core-data-formats--08",
+        "data-engineering--m01-t03-core-data-formats--09",
+        "data-engineering--m01-t03-core-data-formats--10",
+        "data-engineering--m01-t03-core-data-formats--11",
+        "data-engineering--m01-t03-core-data-formats--12"
+      ],
+      "nocode": false,
+      "status": "planned",
+      "planned": "2026-12-27T18:58:50+00:00"
     }
   },
   "bundles": {}
