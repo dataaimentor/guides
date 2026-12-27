@@ -118,20 +118,46 @@ class ReelPdfTests(FakeModels):
         old = lead_magnet.build_pdf("Old guide", "sub", [("Page", ["text"])] * 3, offer["keyword"])
         (root / "docs" / offer["pdf"]).write_bytes(old)
         llm.set_fake(lambda *a: (_ for _ in ()).throw(llm.LLMError("no model here")))
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)
+        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
+        self.assertEqual(path.read_bytes(), old)
+        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)  # no model job: no call at all
         self.assertEqual(path.read_bytes(), old)
         llm.set_fake(fakes.fake)
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)
+        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
         self.assertTrue(lead_magnet.is_study_pdf(path.read_bytes()))
 
     def test_a_study_pdf_is_never_rebuilt(self):
         root = self.tmp / "repo2"
         (root / "docs").mkdir(parents=True)
         offer = lead_magnet.reel_offer(LESSON, {})
-        lead_magnet.ensure_reel_pdf(root, LESSON, offer)
+        lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
         llm.set_fake(lambda *a: (_ for _ in ()).throw(AssertionError("no model call expected")))
         path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)
         self.assertTrue(lead_magnet.is_study_pdf(path.read_bytes()))
+
+
+class ResumeTests(FakeModels):
+    def test_a_guide_that_runs_out_of_time_resumes_where_it_stopped(self):
+        calls = []
+
+        def counting(agent, prompt, kind):
+            calls.append("chapter" if "in full now" in prompt else "outline")
+            return fakes.fake(agent, prompt, kind)
+
+        llm.set_fake(counting)
+        with mock.patch("time.time", side_effect=[0, 0, 0, 10_000] + [10_000] * 50):
+            with self.assertRaises(study_guide.OutOfTime):
+                study_guide.write(LESSON, None, "course", keyword="IMMUTABLE", minutes=1)
+        self.assertEqual(calls, ["outline", "chapter", "chapter"])
+        self.assertIsNone(study_guide.load_cached("IMMUTABLE"))
+        self.assertTrue(study_guide.load_partial("IMMUTABLE"))
+        calls.clear()
+        guide = study_guide.write(LESSON, None, "course", keyword="IMMUTABLE")
+        self.assertEqual(calls, ["chapter"] * 10)  # 12 planned, 2 already written
+        self.assertEqual(len(guide["chapters"]), 12)
+
+    def test_rebuild_skips_pdfs_that_are_already_study_guides(self):
+        self.assertEqual(lead_magnet.rebuild_pdfs([], minutes=1), 0)
 
 
 if __name__ == "__main__":

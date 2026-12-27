@@ -844,7 +844,16 @@ def _category(lesson: dict) -> str:
     return dom.replace("Ai ", "AI ").replace(" Ai", " AI")
 
 
-def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
+def legacy_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> bytes:
+    """The old template PDF, only as a stand-in until rebuild-pdfs writes the
+    study guide (jobs without a model or Pillow, or a guide that ran out of time)."""
+    subtitle = _ascii(strip_lesson_label(lesson.get("angle") or "") or
+                      f"A practical guide to {strip_lesson_label(lesson.get('title', '')) or 'this topic'}")
+    return build_pdf(strip_lesson_label(offer["title"]), subtitle, reel_pdf_pages(lesson, script), offer["keyword"])
+
+
+def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None,
+                   minutes: float | None = None, write: bool = True) -> bytes:
     """The keyword PDF: a real ~30 page study guide (study_guide) drawn in a
     design no recent PDF used (pdf_studio). Owner, 27 Dec 2026: like the
     reels, every PDF changes its design, structure, fonts and colours, and it
@@ -858,10 +867,14 @@ def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> byt
     if not design:  # a new PDF gets a fresh look; a rebuild keeps its own
         design = pdf_studio.pick_design(f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
     guide = study_guide.load_cached(keyword)
-    if guide:
-        design["plan"] = guide.get("plan", design.get("plan"))
-    else:
-        guide = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf")
+    part = study_guide.load_partial(keyword)
+    if guide or part:  # finish (or reuse) the guide in the plan it was started in
+        design["plan"] = (guide or part).get("plan", design.get("plan"))
+    if not guide and not write:  # no model in this job: stand-in until rebuild-pdfs
+        return legacy_reel_pdf(lesson, offer, script)
+    if not guide:
+        guide = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf",
+                                  keyword=keyword, minutes=minutes)
         study_guide.save(keyword, guide)
     sections = study_guide.to_sections(guide) + [study_guide.keep_going(lesson)]
     data = pdf_studio.build_study_pdf(title, keyword, sections, design, category=_category(lesson),
@@ -885,14 +898,16 @@ def pdf_is_valid(path: Path) -> bool:
 
 
 def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
-                    script: dict | None = None) -> tuple[Path, int]:
+                    script: dict | None = None, minutes: float | None = None) -> tuple[Path, int]:
     """Write docs/reel-<keyword>.pdf under root if missing/invalid; return (path, pages).
 
-    A valid existing PDF is kept as-is (pre-generated guides stay
-    authoritative) and its actual page count is returned so captions stay
-    truthful. A corrupt/empty file is regenerated, and the written file is
-    verified before returning - callers must not promise the PDF in a
-    caption unless this returns successfully.
+    A valid study-guide PDF is kept as-is and its actual page count is
+    returned so captions stay truthful. With minutes (the produce job), the
+    study guide is written within that time; otherwise (collect, publish: no
+    model there) a cached guide is drawn, or an existing branded PDF is kept,
+    or the old template PDF stands in until rebuild-pdfs replaces it. The
+    written file is verified before returning - callers must not promise
+    the PDF in a caption unless this returns successfully.
     """
     path = Path(root) / "docs" / offer["pdf"]
     ok_old = pdf_is_valid(path) and not brand_problems(path.read_bytes())
@@ -902,24 +917,31 @@ def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
     # and so is an old template PDF with no real content (owner, 27 Dec 2026)
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
-        data = build_reel_pdf(lesson, offer, script)
-    except Exception as exc:  # noqa: BLE001 - no model here: keep the branded PDF we have
+        data = build_reel_pdf(lesson, offer, script, minutes=minutes, write=minutes is not None)
+    except Exception as exc:  # noqa: BLE001 - keep the reel moving; rebuild-pdfs finishes the guide
+        print(f"::warning::study guide for {offer['pdf']} not written yet ({type(exc).__name__}: {exc}); "
+              + ("keeping the existing PDF" if ok_old else "using the stand-in PDF until rebuild-pdfs runs"))
         if ok_old:
-            print(f"::warning::study guide for {offer['pdf']} not rebuilt ({type(exc).__name__}: {exc}); "
-                  "keeping the existing PDF")
             return path, pdf_page_count(path.read_bytes())
-        raise
+        data = legacy_reel_pdf(lesson, offer, script)
+    if ok_old and not is_study_pdf(data):
+        return path, pdf_page_count(path.read_bytes())
     path.write_bytes(data)
     if not pdf_is_valid(path):
         raise OSError(f"generated PDF at {path} failed validation")
     return path, pdf_page_count(data)
 
 
-def rebuild_pdfs(keywords: list[str] | None = None) -> int:
+def rebuild_pdfs(keywords: list[str] | None = None, minutes: float = 70) -> int:
     """Rewrite keyword PDFs as study guides (owner, 27 Dec 2026). With no
-    keywords: the reels waiting in state/ready. Returns how many failed."""
+    keywords: the reels waiting in state/ready whose PDF is not a study guide
+    yet. Stops starting new work after `minutes`; a half-written guide is
+    saved chapter by chapter and resumes next run. Returns how many failed."""
+    import time
     from . import curriculum, store
+    t0 = time.time()
     reg = load_registry(store.STATE)
+    forced = bool(keywords)
     if not keywords:
         keywords = [((store.read_json(p, {}) or {}).get("lead_magnet") or {}).get("keyword", "")
                     for p in sorted((store.STATE / "ready").glob("*.json"))]
@@ -928,17 +950,23 @@ def rebuild_pdfs(keywords: list[str] | None = None) -> int:
     for lid, off in reg.items():
         if off.get("keyword", "").upper() not in want:
             continue
+        path = ROOT / "docs" / off["pdf"]
+        if not forced and path.exists() and is_study_pdf(path.read_bytes()):
+            continue
+        left = minutes - (time.time() - t0) / 60
+        if left < 3:
+            print(f"::warning::{off['keyword']}: out of time this run; next run picks it up"); failed += 1
+            continue
         dom = lid.split("--")[0]
         lesson = next((x for x in curriculum.lessons_of(dom) if x["id"] == lid), None)
         if not lesson:
             print(f"::warning::{off['keyword']}: lesson {lid} not found"); failed += 1
             continue
         try:
-            data = build_reel_pdf(lesson, {**off, "specific": True})
+            data = build_reel_pdf(lesson, {**off, "specific": True}, minutes=left)
         except Exception as exc:  # noqa: BLE001 - report and go on with the next one
             print(f"::warning::{off['keyword']}: study guide failed ({type(exc).__name__}: {exc})"); failed += 1
             continue
-        path = ROOT / "docs" / off["pdf"]
         path.write_bytes(data)
         off["pages"] = pdf_page_count(data)
         print(f"{off['keyword']}: {path.name}, {off['pages']} pages, {len(data) // 1024} KB")

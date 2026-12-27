@@ -186,11 +186,12 @@ def write_chapters(lesson: dict, plan_out: dict, batch: list[dict], done_titles:
         f"Lesson:\n{_facts(lesson, None)}\n\nFull chapter plan: "
         f"{json.dumps([c['title'] for c in plan_out['chapters']], ensure_ascii=False)}\n"
         f"Already written: {json.dumps(done_titles, ensure_ascii=False)}\n\n"
-        f"Write these {len(batch)} chapters in full now:\n{json.dumps(batch, ensure_ascii=False, indent=1)}\n\n"
+        f"Write {'this chapter' if len(batch) == 1 else f'these {len(batch)} chapters'} in full now:\n"
+        f"{json.dumps(batch, ensure_ascii=False, indent=1)}\n\n"
         "Each chapter: 350 to 550 words, 5 to 9 blocks, a mix of types. Explain step by step with concrete "
         "examples a learner can picture. Where code helps, show real code and explain it. End most chapters "
         "with a box (prove, tip or warn) or a short quiz.\n\n" + BLOCK_SPEC +
-        f"\n\nReturn JSON: {{\"chapters\": [{len(batch)} chapters, titles exactly {json.dumps(want)}]}}")
+        f"\n\nReturn JSON: {{\"chapters\": [{len(batch)} chapter(s), titles exactly {json.dumps(want)}]}}")
 
     def check(d: dict) -> None:
         check_chapters(d.get("chapters"), want)
@@ -198,21 +199,40 @@ def write_chapters(lesson: dict, plan_out: dict, batch: list[dict], done_titles:
     return llm.ask_json(prompt, check, system=SYSTEM, temperature=0.55)["chapters"]
 
 
+class OutOfTime(RuntimeError):
+    pass
+
+
 def _code_topic(lesson: dict) -> bool:
     text = json.dumps(lesson).lower()
     return not any(w in text for w in ("interview tips", "career", "soft skill", "resume"))
 
 
-def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None) -> dict:
-    """Write and check a whole study guide; raises when it cannot."""
+def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None,
+          keyword: str | None = None, minutes: float | None = None) -> dict:
+    """Write and check a whole study guide; raises when it cannot.
+
+    One small model call per chapter (free hosts are slow and cap output per
+    minute). With a keyword, progress is saved after every chapter, so a run
+    that runs out of time (minutes) resumes where it stopped next time."""
+    import time
+    t0 = time.time()
+    part = (store.read_json(cache_path(keyword), {}) if keyword and cache_path(keyword).exists() else {}) or {}
+    plan_out = part.get("outline") if part.get("partial") and part.get("plan") == plan else None
+    chapters: list[dict] = list(part.get("chapters") or []) if plan_out else []
     prev = budget.current_scope()
     budget.scope(scope or f"{lesson.get('id', 'lesson')}:pdf")
     try:
-        plan_out = outline(lesson, script, plan)
-        chapters: list[dict] = []
-        todo = plan_out["chapters"]
-        for i in range(0, len(todo), 3):
-            chapters += write_chapters(lesson, plan_out, todo[i:i + 3], [c["title"] for c in chapters])
+        if not plan_out:
+            plan_out = outline(lesson, script, plan)
+        for c in plan_out["chapters"][len(chapters):]:
+            if minutes and time.time() - t0 > minutes * 60:
+                raise OutOfTime(f"stopped after {len(chapters)} of {len(plan_out['chapters'])} chapters "
+                                f"({minutes} min); the next run resumes")
+            chapters += write_chapters(lesson, plan_out, [c], [x["title"] for x in chapters])
+            if keyword:
+                store.write_json(cache_path(keyword), {"partial": True, "plan": plan, "outline": plan_out,
+                                                       "chapters": chapters})
     finally:
         budget.scope(prev)
     guide = {"plan": plan, "promise": plan_out["promise"], "chips": plan_out["chips"], "chapters": chapters}
@@ -280,9 +300,9 @@ def cache_path(keyword: str) -> Path:
 
 
 def load_cached(keyword: str) -> dict | None:
-    for p in (cache_path(keyword), store.OUT / "results" / f"study-{keyword.lower()}.json"):
+    for p in (cache_path(keyword), store.OUT / "results" / f"study-{keyword.lower()}.guide"):
         data = store.read_json(p, {}) if p.exists() else None
-        if isinstance(data, dict) and data.get("chapters"):
+        if isinstance(data, dict) and data.get("chapters") and not data.get("partial"):
             return data
     return None
 
@@ -292,6 +312,12 @@ def save(keyword: str, guide: dict) -> None:
     try:
         res = store.OUT / "results"
         res.mkdir(parents=True, exist_ok=True)
-        store.write_json(res / f"study-{keyword.lower()}.json", guide)
+        store.write_json(res / f"study-{keyword.lower()}.guide", guide)  # not *.json: results globs read those as reels
     except OSError:
         pass
+
+
+def load_partial(keyword: str) -> dict | None:
+    p = cache_path(keyword)
+    data = store.read_json(p, {}) if p.exists() else None
+    return data if isinstance(data, dict) and data.get("partial") else None

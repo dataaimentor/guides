@@ -83,7 +83,7 @@ def ensure_caption_cta(dest: Path, item: dict, validate_only: bool = False) -> s
                 if lead_magnet.pdf_is_valid(existing):
                     offer["pages"] = lead_magnet.pdf_page_count(existing.read_bytes())
                 else:  # prove generation works without writing docs/
-                    data = lead_magnet.build_reel_pdf(lesson, offer)
+                    data = lead_magnet.build_reel_pdf(lesson, offer, write=False)
                     offer["pages"] = lead_magnet.pdf_page_count(data)
             else:
                 _path, offer["pages"] = lead_magnet.ensure_reel_pdf(store.ROOT, lesson, offer)

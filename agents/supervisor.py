@@ -85,8 +85,8 @@ def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob
                                 dest.parent.mkdir(parents=True, exist_ok=True)
                                 dest.write_bytes(Path(src).read_bytes())
                                 break
-                        for src in glob.glob(f"dl/*/results/study-{offer['keyword'].lower()}.json"):
-                            keep = store.STATE / "study_guides" / Path(src).name.replace("study-", "", 1)
+                        for src in glob.glob(f"dl/*/results/study-{offer['keyword'].lower()}.guide"):
+                            keep = store.STATE / "study_guides" / f"{offer['keyword'].lower()}.json"
                             keep.parent.mkdir(parents=True, exist_ok=True)
                             keep.write_bytes(Path(src).read_bytes())  # rebuilds need no model
                             break

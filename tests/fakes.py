@@ -122,7 +122,7 @@ def study_chapters(prompt: str):
 def fake(agent_id: str, prompt: str, kind: str) -> dict:
     if "Plan a free study guide" in prompt:
         return study_outline()
-    if "chapters in full now" in prompt:
+    if "in full now" in prompt:
         return study_chapters(prompt)
     if kind == "vision":
         return vision()

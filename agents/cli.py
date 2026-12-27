@@ -42,6 +42,7 @@ def main(argv=None) -> int:
     sub.add_parser("engage", help="Engagement Analyst: pull metrics, score reels, update the hook A/B test")
     rb = sub.add_parser("rebuild-pdfs", help="rewrite keyword PDFs as real study guides in a fresh design")
     rb.add_argument("--keywords", default="", help="comma-separated keywords (default: reels waiting in state/ready)")
+    rb.add_argument("--minutes", type=float, default=70, help="stop starting new guides after this long")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
     m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
@@ -117,7 +118,8 @@ def main(argv=None) -> int:
                 supervisor.record_events()
     elif a.cmd == "rebuild-pdfs":
         from . import lead_magnet
-        return lead_magnet.rebuild_pdfs([k for k in a.keywords.split(",") if k.strip()])
+        failed = lead_magnet.rebuild_pdfs([k for k in a.keywords.split(",") if k.strip()], a.minutes)
+        return 1 if failed else 0
     elif a.cmd == "record-events":
         supervisor.record_events()
     elif a.cmd == "memory":

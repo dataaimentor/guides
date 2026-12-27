@@ -1,10 +1,17 @@
 name: Rebuild keyword PDFs (study guides)
 
 # Rewrites keyword PDFs as real ~30 page study guides in a fresh design
-# (owner, 27 Dec 2026). Default: the reels waiting in state/ready. Never posts.
+# (owner, 27 Dec 2026). Default: the reels waiting in state/ready whose PDF is
+# still the stand-in. Runs right after each produce run, plus once a day to
+# finish any guide that ran out of time. Never posts.
 on:
   push:
     branches: [preview/pdf-studio]
+  workflow_run:
+    workflows: ["Produce reels (agents)"]
+    types: [completed]
+  schedule:
+    - cron: "30 23 * * *"   # 05:00 IST: finishes what the night run left
   workflow_dispatch:
     inputs:
       keywords:
@@ -36,26 +43,32 @@ env:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.event_name == 'push' && github.ref_name || 'main' }}" }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip, cache-dependency-path: requirements.txt }
       - run: pip install -r requirements.txt
       - name: Write the study guides and draw the PDFs
-        run: python -m agents.cli rebuild-pdfs --keywords "${{ github.event.inputs.keywords }}"
+        env:
+          KEYWORDS: ${{ github.event_name == 'push' && 'IMMUTABLE' || github.event.inputs.keywords }}
+        run: python -m agents.cli rebuild-pdfs --keywords "$KEYWORDS" --minutes 80
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: study-guide-pdfs, path: "docs/reel-*.pdf", retention-days: 7 }
-      - name: Save the PDFs and their text
+      - name: Save the PDFs and their text (also a half-written guide, so the next run resumes)
+        if: always()
         run: |
           git config user.name "dataaimentor-bot"
           git config user.email "dataaimentor-bot@users.noreply.github.com"
-          git add docs/reel-*.pdf state/study_guides state/lead_magnets.json
+          git add docs/reel-*.pdf state/lead_magnets.json
+          [ -d state/study_guides ] && git add state/study_guides
           git diff --cached --quiet && exit 0
           git commit -q -m "chore(pdfs): rebuild keyword PDFs as study guides"
           for i in 1 2 3 4 5; do
-            git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            BR="${{ github.event_name == 'push' && github.ref_name || 'main' }}"
+            git pull -q --rebase origin "$BR" && git push -q origin "HEAD:$BR" && exit 0
             sleep $((i * 7))
           done
           exit 1

@@ -339,6 +339,9 @@ def finalize(lesson_id: str) -> dict:
         offer = lead_magnet.reel_offer(L["lesson"], lead_magnet.load_registry(store.STATE))
         if offer.get("specific"):
             try:
+                # The study guide itself is written by the PDF rebuild workflow
+                # right after this run (free models are slow); a stand-in PDF
+                # serves until then.
                 pdf_path, offer["pages"] = lead_magnet.ensure_reel_pdf(
                     store.ROOT, L["lesson"], offer, script)
                 shutil.copy(pdf_path, pkg / offer["pdf"])
