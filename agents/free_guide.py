@@ -86,8 +86,10 @@ def _offer_page(title: str, book: dict, link: str, bundle: dict | None, chapter_
         y += size * 1.18
         p.text(P.M, y, ln, "xbold", size, P.INK)
     y += 70
-    pages = book.get("pages") or 36
-    facts = f"{pages} pages  ·  {len(book.get('chapters') or [])} chapters  ·  practice with answers"
+    pages = book.get("pages")
+    facts = "  ·  ".join(x for x in (f"{pages} pages" if pages else "",
+                                     f"{len(book.get('chapters') or [])} chapters" if book.get("chapters") else "",
+                                     "practice with answers") if x)
     p.text(P.M, y, facts, "mono", 18, P.SLATE)
     y += 44
     chs = [P._short(c, 34) for c in (book.get("chapters") or [])][:14]
