@@ -23,6 +23,10 @@ on:
         description: "Make this week's bundles now (normally Sundays)"
         type: boolean
         default: false
+      test_bundle:
+        description: "Make one draft bundle of the newest draft books, for review"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -83,7 +87,8 @@ jobs:
       - name: Put books and bundles on Gumroad
         env:
           BUNDLES: ${{ github.event.inputs.bundles }}
-        run: python -m agents.cli books-ship $([ "$BUNDLES" = "true" ] && echo --bundles)
+          TEST_BUNDLE: ${{ github.event.inputs.test_bundle }}
+        run: python -m agents.cli books-ship $([ "$BUNDLES" = "true" ] && echo --bundles) $([ "$TEST_BUNDLE" = "true" ] && echo --test-bundle)
       - name: Rebuild free guides that now have a Gumroad link
         run: python -m agents.cli rebuild-pdfs
       - name: Save the index, covers and free guides
