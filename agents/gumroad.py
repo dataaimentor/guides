@@ -196,8 +196,16 @@ def create_bundle(key: str, name: str, description: str, summary: str, product_i
     return {"id": pid, "url": prod.get("short_url", "")}
 
 
-def add_images(pid: str, cover_url: str, thumb_url: str) -> None:
-    if cover_url:
+def attach_file(pid: str, pdf: Path) -> str:
+    """Upload the PDF again and attach it to an existing product (e.g. after it
+    was removed in the editor)."""
+    file_url = upload_file(pdf)
+    _call("PUT", f"/products/{pid}", {"files": [{"url": file_url, "display_name": Path(pdf).stem}]})
+    return file_url
+
+
+def add_images(pid: str, cover_url: str, thumb_url: str, has_cover: bool = False) -> None:
+    if cover_url and not has_cover:
         _call("POST", f"/products/{pid}/covers", {"url": cover_url})
     if thumb_url:
         _call("POST", f"/products/{pid}/thumbnail", {"url": thumb_url})
