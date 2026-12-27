@@ -708,8 +708,24 @@
         "data-engineering--m01-t03-core-data-formats--12"
       ],
       "nocode": false,
-      "status": "planned",
-      "planned": "2026-12-27T18:58:50+00:00"
+      "status": "written",
+      "planned": "2026-12-27T18:58:50+00:00",
+      "design": {
+        "palette": "charcoal-lime",
+        "fonts": "anton-inter",
+        "cover": "quote",
+        "heading": "rail",
+        "paper": "warm",
+        "boxes": "field",
+        "bullet": "arrow",
+        "code": "rail",
+        "hero": "cards",
+        "backdrop": "diagonal",
+        "plan": "casebook"
+      },
+      "written": "2026-12-27T22:20:46+00:00",
+      "pages": 38,
+      "cover": "docs/covers/data-engineering-m01-t03-core-data-formats.png"
     }
   },
   "bundles": {}
