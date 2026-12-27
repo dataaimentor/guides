@@ -22,7 +22,8 @@ class FakeModels(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.patches = [mock.patch.object(store, "STATE", self.tmp / "state"),
-                        mock.patch.object(store, "OUT", self.tmp / "out")]
+                        mock.patch.object(store, "OUT", self.tmp / "out"),
+                        mock.patch.dict("os.environ", {"BOOKS_PRIVATE_DIR": str(self.tmp / "private")})]
         for p in self.patches:
             p.start()
         llm.set_fake(fakes.fake)
@@ -102,38 +103,38 @@ class ContentChecksTests(unittest.TestCase):
 
 
 class ReelPdfTests(FakeModels):
-    def test_reel_pdf_is_a_real_study_guide(self):
+    """Owner, 27 Dec 2026: the DMed guide is free and at most 5 pages; it points
+    to the full guide on Gumroad. It needs no model call."""
+
+    def test_reel_pdf_is_a_free_guide_of_at_most_five_pages(self):
         offer = lead_magnet.reel_offer(LESSON, {})
-        data = lead_magnet.build_reel_pdf(LESSON, offer)
+        llm.set_fake(lambda *a: (_ for _ in ()).throw(AssertionError("no model call expected")))
+        data = lead_magnet.build_reel_pdf(LESSON, offer, fakes.script())
         self.assertTrue(lead_magnet.is_study_pdf(data))
         self.assertEqual(lead_magnet.brand_problems(data), [])
-        self.assertTrue(20 <= lead_magnet.pdf_page_count(data) <= 40)
-        self.assertNotIn(b"quietly succeed or fail", data)
-        self.assertTrue(study_guide.load_cached(offer["keyword"]))  # rebuilds need no model
+        self.assertTrue(3 <= lead_magnet.pdf_page_count(data) <= 5)
+        self.assertIn(b"gumroad.com", data)               # the button to the full guides
+        self.assertIn(b"MERGE", data)                     # the reel's own content
+        self.assertIn(b"survives", data)                  # the reel's question
 
-    def test_old_template_pdf_is_rebuilt_but_kept_when_no_model_is_there(self):
+    def test_old_template_pdf_is_replaced_by_the_free_guide(self):
         root = self.tmp / "repo"
         (root / "docs").mkdir(parents=True)
         offer = lead_magnet.reel_offer(LESSON, {})
         old = lead_magnet.build_pdf("Old guide", "sub", [("Page", ["text"])] * 3, offer["keyword"])
         (root / "docs" / offer["pdf"]).write_bytes(old)
-        llm.set_fake(lambda *a: (_ for _ in ()).throw(llm.LLMError("no model here")))
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
-        self.assertEqual(path.read_bytes(), old)
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)  # no model job: no call at all
-        self.assertEqual(path.read_bytes(), old)
-        llm.set_fake(fakes.fake)
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
+        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer, fakes.script())
         self.assertTrue(lead_magnet.is_study_pdf(path.read_bytes()))
+        self.assertLessEqual(pages, 5)
 
-    def test_a_study_pdf_is_never_rebuilt(self):
+    def test_a_free_guide_is_kept_as_it_is(self):
         root = self.tmp / "repo2"
         (root / "docs").mkdir(parents=True)
         offer = lead_magnet.reel_offer(LESSON, {})
-        lead_magnet.ensure_reel_pdf(root, LESSON, offer, minutes=5)
-        llm.set_fake(lambda *a: (_ for _ in ()).throw(AssertionError("no model call expected")))
-        path, pages = lead_magnet.ensure_reel_pdf(root, LESSON, offer)
-        self.assertTrue(lead_magnet.is_study_pdf(path.read_bytes()))
+        path, _ = lead_magnet.ensure_reel_pdf(root, LESSON, offer, fakes.script())
+        first = path.read_bytes()
+        path, _ = lead_magnet.ensure_reel_pdf(root, LESSON, offer)
+        self.assertEqual(path.read_bytes(), first)
 
 
 class ResumeTests(FakeModels):

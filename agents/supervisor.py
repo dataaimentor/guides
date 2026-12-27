@@ -85,10 +85,10 @@ def collect(claimed: list[str], results_glob: str, events_glob: str, memory_glob
                                 dest.parent.mkdir(parents=True, exist_ok=True)
                                 dest.write_bytes(Path(src).read_bytes())
                                 break
-                        for src in glob.glob(f"dl/*/results/study-{offer['keyword'].lower()}.guide"):
-                            keep = store.STATE / "study_guides" / f"{offer['keyword'].lower()}.json"
+                        for src in glob.glob(f"dl/*/results/script-{lid}.reelscript"):
+                            keep = store.STATE / "scripts" / f"{lid}.json"
                             keep.parent.mkdir(parents=True, exist_ok=True)
-                            keep.write_bytes(Path(src).read_bytes())  # rebuilds need no model
+                            keep.write_bytes(Path(src).read_bytes())  # free-guide rebuilds use the reel's words
                             break
                         _path, offer["pages"] = lead_magnet.ensure_reel_pdf(
                             store.ROOT, lesson, offer)

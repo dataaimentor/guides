@@ -43,6 +43,10 @@ def main(argv=None) -> int:
     rb = sub.add_parser("rebuild-pdfs", help="rewrite keyword PDFs as real study guides in a fresh design")
     rb.add_argument("--keywords", default="", help="comma-separated keywords (default: reels waiting in state/ready)")
     rb.add_argument("--minutes", type=float, default=70, help="stop starting new guides after this long")
+    bk = sub.add_parser("books", help="write at most one full guide (Gumroad book) and draw its cover")
+    bk.add_argument("--minutes", type=float, default=50)
+    bs = sub.add_parser("books-ship", help="put written books and weekly bundles on Gumroad")
+    bs.add_argument("--bundles", action="store_true", help="make this week's bundles even if today is not Sunday")
     sub.add_parser("unpark", help="give every parked lesson a fresh start (after fixing what made them fail)")
     m = sub.add_parser("memory", help="shared memory: recall, remember, stats, prune, backfill")
     m.add_argument("action", choices=["recall", "remember", "stats", "prune", "backfill"])
@@ -120,6 +124,16 @@ def main(argv=None) -> int:
         from . import lead_magnet
         failed = lead_magnet.rebuild_pdfs([k for k in a.keywords.split(",") if k.strip()], a.minutes)
         return 1 if failed else 0
+    elif a.cmd == "books":
+        from . import books
+        books.run_write(a.minutes)
+    elif a.cmd == "books-ship":
+        from . import books
+        data = books.load()
+        books.ship_bundles(data)
+        books.ship(data)
+        books.make_bundles(data, force=a.bundles)
+        books.save(data)
     elif a.cmd == "record-events":
         supervisor.record_events()
     elif a.cmd == "memory":

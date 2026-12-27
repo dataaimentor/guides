@@ -541,19 +541,36 @@ def _hero_pipeline(p: Page, nodes: list[str], y0: float) -> None:
 
 def cover(title: str, keyword: str, category: str, promise: str, chips: list[str],
           n_pages: int, n_sections: int, action: bool = False, has_code: bool = True) -> Image.Image:
-    fn = {"split": _cover_split, "poster": _cover_poster, "paper": _cover_paper,
-          "photo-top": _cover_photo_top, "photo-frame": _cover_photo_frame, "photo-full": _cover_photo_full,
-          "sidebar": _cover_sidebar, "mosaic": _cover_mosaic, "bignumber": _cover_bignumber,
-          "terminal": _cover_terminal, "magazine": _cover_magazine, "ticket": _cover_ticket,
-          "orbit": _cover_orbit, "stripes": _cover_stripes, "blueprint": _cover_blueprint,
-          "checklist": _cover_checklist, "shelf": _cover_shelf, "seal": _cover_seal, "type": _cover_type,
-          "vflow": _cover_vflow, "bars": _cover_bars}.get(COVER, _cover_hero)
+    fn = globals().get("_cover_" + COVER.replace("-", "_"), _cover_hero)
     return fn(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code)
 
 
+# What the cover says the book is (owner, 27 Dec 2026): the DMed guide is
+# free; the 30-40 page book and the series bundle are sold on Gumroad.
+COVER_MODE = "free"            # free | full | bundle
+_MODE_LABEL = {"free": "FREE GUIDE", "full": "FULL GUIDE", "bundle": "SERIES BUNDLE"}
+
+
+def label() -> str:
+    return _MODE_LABEL.get(COVER_MODE, "FREE GUIDE")
+
+
+def set_cover_mode(mode: str) -> None:
+    global COVER_MODE
+    COVER_MODE = mode if mode in _MODE_LABEL else "free"
+
+
+def _bottom_line(keyword: str) -> str:
+    if COVER_MODE == "full":
+        return "The complete guide  ·  Data AI Mentor"
+    if COVER_MODE == "bundle":
+        return "The full series in one bundle"
+    return f"Your free guide: {keyword}. Keep this one."
+
+
 def _pill(category: str) -> str:
-    full = f"FREE GUIDE · {category.upper()}"
-    return full if len(full) <= 30 else "FREE GUIDE"
+    full = f"{label()} · {category.upper()}"
+    return full if len(full) <= 30 else label()
 
 
 def _proof(n_pages: int, n_sections: int, action: bool, has_code: bool) -> str:
@@ -611,7 +628,7 @@ def _cover_bottom(p: Page, keyword: str) -> None:
     p.rect(0, BASE_H - 92, BASE_W, 92, BAND)
     p.text(M, BASE_H - 46, "@dataaimentor", "bold", 22, (255, 255, 255), anchor="lm")
     p.link(M, BASE_H - 72, 220, 52, INSTAGRAM_URL)
-    p.text(BASE_W - M, BASE_H - 46, f"Your free guide: {keyword}. Keep this one.", "medium", 19,
+    p.text(BASE_W - M, BASE_H - 46, _bottom_line(keyword), "medium", 19,
            PERI_SOFT, anchor="rm")
 
 
@@ -740,7 +757,7 @@ def _cover_hero(title, keyword, category, promise, chips, n_pages, n_sections, a
     p.rect(0, BASE_H - 92, BASE_W, 92, BAND)
     p.text(M, BASE_H - 46, "@dataaimentor", "bold", 22, PAPER, anchor="lm")
     p.link(M, BASE_H - 72, 220, 52, INSTAGRAM_URL)
-    p.text(BASE_W - M, BASE_H - 46, f"Your free guide: {keyword}. Keep this one.", "medium", 19,
+    p.text(BASE_W - M, BASE_H - 46, _bottom_line(keyword), "medium", 19,
            PERI_SOFT, anchor="rm")
     return p.im
 
@@ -1353,7 +1370,7 @@ def _cover_magazine(title, keyword, category, promise, chips, n_pages, n_section
     p = Page(_mix(PAPER, (250, 240, 222), 0.7))
     p.tracked(M, 70, "DATA AI MENTOR", "xbold", 44, INK, 0.12)
     p.rect(M, 136, BASE_W - 2 * M, 4, INK)
-    p.text(M, 152, f"FREE ISSUE  ·  {category.upper()[:24]}", "mono", 18, SLATE)
+    p.text(M, 152, f"{label().split()[0]} ISSUE  ·  {category.upper()[:24]}", "mono", 18, SLATE)
     p.text(BASE_W - M, 152, f"{n_pages} PAGES", "mono", 18, SLATE, anchor="ra")
     p.logo(BASE_W - M - 90, 40, 90)
     y = _title_block(p, title, 260, INK, VIOLET, 104)
@@ -1381,7 +1398,7 @@ def _cover_ticket(title, keyword, category, promise, chips, n_pages, n_sections,
         p.d.ellipse([_s(cxp - 26), _s(cut - 26), _s(cxp + 26), _s(cut + 26)], fill=NAVY)
     for dx in range(int(x + 40), int(x + w - 40), 26):
         p.rect(dx, cut - 2, 14, 4, _mix(INK, PAPER, 0.7))
-    p.tracked(x + 40, y + 40, "ADMIT ONE  ·  FREE GUIDE", "bold", 18, VIOLET, 0.25)
+    p.tracked(x + 40, y + 40, f"ADMIT ONE  ·  {label()}", "bold", 18, VIOLET, 0.25)
     lines, sz = _title_lines(title, 76, w - 80)
     yy = y + 90
     for ln in lines:
@@ -1510,7 +1527,7 @@ def _cover_seal(title, keyword, category, promise, chips, n_pages, n_sections, a
     for rr, col in ((230, VIOLET), (214, PAPER), (200, VIOLET)):
         p.d.ellipse([_s(cx - rr), _s(cy - rr), _s(cx + rr), _s(cy + rr)], fill=col)
     p.logo(cx - 110, cy - 150, 220)
-    p.text(cx, cy + 90, "FREE GUIDE", "xbold", 32, W, anchor="mm")
+    p.text(cx, cy + 90, label(), "xbold", 32 if len(label()) < 12 else 26, W, anchor="mm")
     p.text(cx, cy + 132, f"{n_pages} PAGES", "mono", 20, W, anchor="mm")
     lines, sz = _title_lines(title, 80, BASE_W - 2 * M)
     y = 720
@@ -1580,3 +1597,568 @@ def _cover_bars(title, keyword, category, promise, chips, n_pages, n_sections, a
     y = _promise_block(p, promise, y + 10, SLATE, 26, 2)
     _std_bottom(p, keyword, dark=False)
     return p.im
+
+
+# ---------------------------------------------------------------- 28 more covers
+# Owner, 27 Dec 2026: "we can have around 50 cover pages, so that none of them
+# looks same". Each is its own layout and graphic, drawn in the PDF's palette.
+def _chapters(chips, n=6):
+    return [c for c in (COVER_EXTRA.get("chapters") or chips or ["Learn", "Practice", "Prove"])][:n]
+
+
+def _cover_corner(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    r = 560
+    p.d.ellipse([_s(BASE_W - r), _s(BASE_H - 210 - r), _s(BASE_W + r), _s(BASE_H - 210 + r)], fill=PERI)
+    p.d.ellipse([_s(BASE_W - r + 90), _s(BASE_H - 210 - r + 90), _s(BASE_W + r), _s(BASE_H - 210 + r)],
+                fill=_mix(PERI, NAVY, 0.25))
+    _brand_row(p, 56)
+    p.text(M, 220, _pill(category), "bold", 18, PERI)
+    y = _title_block(p, title, 262, W, PERI_SOFT, 92, width=BASE_W - 2 * M - 80)
+    _promise_block(p, promise, y + 18, TEXT_SOFT, 27, 3, width=BASE_W - 2 * M - 200)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_grid9(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    s, g = 150, 14
+    x0 = BASE_W - M - 3 * s - 2 * g
+    for i in range(9):
+        x, y = x0 + (i % 3) * (s + g), 70 + (i // 3) * (s + g)
+        hi = i == 4
+        p.rect(x, y, s, s, VIOLET if hi else _mix(VIOLET, PAPER, 0.85 - 0.08 * (i % 3)), r=18)
+        if hi:
+            p.logo(x + 25, y + 25, s - 50)
+    p.text(M, 90, "Data AI Mentor", "xbold", 30, INK)
+    p.text(M, 132, "Data | AI | Cloud | Career", "medium", 19, SLATE)
+    p.text(M, 190, label(), "bold", 18, VIOLET)
+    y = _title_block(p, title, 600, INK, VIOLET, 90)
+    y = _promise_block(p, promise, y + 14, SLATE, 27, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_index(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    y = _title_block(p, title, 220, W, PERI, 80)
+    p.rect(M, y + 20, BASE_W - 2 * M, 2, LINE_DARK)
+    yy = y + 50
+    for i, c in enumerate(_chapters(chips, 7)):
+        if yy > BASE_H - 280:
+            break
+        p.text(M, yy, f"{i + 1:02d}", "mono", 22, PERI)
+        p.text(M + 70, yy - 2, _short(c, 42), "semi", 26, W)
+        p.text(BASE_W - M, yy, f"p.{3 + i * max(1, (n_pages - 4) // max(1, n_sections))}", "mono", 18,
+               MUTED_DARK, anchor="ra")
+        yy += 56
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_spotlight(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    cx, cy = BASE_W / 2, 470
+    for k in range(18, 0, -1):
+        rr = 40 + k * 26
+        p.d.ellipse([_s(cx - rr), _s(cy - rr), _s(cx + rr), _s(cy + rr)],
+                    fill=_mix(NAVY, PERI, 0.04 + (18 - k) * 0.028))
+    p.logo(cx - 90, cy - 90, 180)
+    p.text(cx, 90, label(), "bold", 20, PERI_SOFT, anchor="ma")
+    lines, sz = _title_lines(title, 84, BASE_W - 2 * M)
+    y = 860 - len(lines) * sz * 1.05
+    for ln in lines:
+        p.text(cx, y, ln, "xbold", sz, W, anchor="ma"); y += sz * 1.05
+    for ln in wrap_plain(promise, "medium", 25, BASE_W - 2 * M - 60)[:2]:
+        p.text(cx, y + 12, ln, "medium", 25, TEXT_SOFT, anchor="ma"); y += 34
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_wave(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    import math
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    for j in range(7):
+        pts = [(_s(x), _s(470 + j * 26 + 60 * math.sin(x / 120 + j * 0.6))) for x in range(0, BASE_W + 10, 10)]
+        p.d.line(pts, fill=_mix(NAVY, PERI, 0.25 + j * 0.1), width=_s(5 if j == 3 else 2))
+    y = _title_block(p, title, 700, W, PERI, 88)
+    y = _promise_block(p, promise, y + 14, TEXT_SOFT, 26, 2)
+    p.text(M, 250, _pill(category), "bold", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_frame(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    p.rect(30, 30, BASE_W - 60, BASE_H - 270, None, outline=VIOLET, width=14)
+    p.rect(60, 60, BASE_W - 120, BASE_H - 330, None, outline=_mix(VIOLET, PAPER, 0.6), width=2)
+    p.logo(BASE_W / 2 - 60, 110, 120)
+    p.text(BASE_W / 2, 250, label(), "bold", 20, VIOLET, anchor="ma")
+    lines, sz = _title_lines(title, 86, BASE_W - 2 * M - 80)
+    y = 320
+    for ln in lines:
+        p.text(BASE_W / 2, y, ln, "xbold", sz, INK, anchor="ma"); y += sz * 1.06
+    p.rect(BASE_W / 2 - 60, y + 20, 120, 6, VIOLET)
+    for ln in wrap_plain(promise, "medium", 26, BASE_W - 2 * M - 120)[:3]:
+        p.text(BASE_W / 2, y + 56, ln, "medium", 26, SLATE, anchor="ma"); y += 36
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_diagonal(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    p.d.polygon([(0, 0), (_s(BASE_W), 0), (_s(BASE_W), _s(330)), (0, _s(620))], fill=PERI)
+    p.logo(M, 56, 100)
+    p.text(M + 116, 86, "Data AI Mentor", "xbold", 30, NAVY)
+    p.text(M + 116, 124, label(), "bold", 18, NAVY)
+    y = _title_block(p, title, 660, W, PERI, 92)
+    y = _promise_block(p, promise, y + 14, TEXT_SOFT, 27, 3)
+    p.text(M, y + 6, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_chart(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    x0, y0, w, h = M, 230, BASE_W - 2 * M, 330
+    for k in range(5):
+        p.rect(x0, y0 + k * h / 4, w, 1, _mix(SLATE, PAPER, 0.75))
+    vals = [0.15, 0.22, 0.2, 0.35, 0.33, 0.5, 0.62, 0.58, 0.8, 0.95]
+    pts = [(_s(x0 + i * w / (len(vals) - 1)), _s(y0 + h - v * h)) for i, v in enumerate(vals)]
+    p.d.polygon(pts + [(_s(x0 + w), _s(y0 + h)), (_s(x0), _s(y0 + h))], fill=_mix(VIOLET, PAPER, 0.85))
+    p.d.line(pts, fill=VIOLET, width=_s(6))
+    lx, ly = pts[-1]
+    p.d.ellipse([lx - _s(12), ly - _s(12), lx + _s(12), ly + _s(12)], fill=VIOLET)
+    p.text(x0, y0 + h + 14, "skill", "mono", 16, SLATE)
+    p.text(x0 + w, y0 + h + 14, "chapter by chapter", "mono", 16, VIOLET, anchor="ra")
+    y = _title_block(p, title, 640, INK, VIOLET, 86)
+    _promise_block(p, promise, y + 12, SLATE, 26, 3)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_codecard(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(_mix(PAPER, VIOLET, 0.06))
+    _brand_row(p, 56, on_dark=False)
+    y = _title_block(p, title, 210, INK, VIOLET, 80)
+    lines = COVER_EXTRA.get("code") or [f"# {keyword.lower()}", "def learn(topic):", "    return practice(topic)"]
+    cy = y + 30
+    ch = 70 + 36 * min(7, len(lines))
+    p.rect(M + 12, cy + 12, BASE_W - 2 * M, ch, _mix(VIOLET, PAPER, 0.7), r=22)
+    p.rect(M, cy, BASE_W - 2 * M, ch, CODE_BG, r=22)
+    for i, c in enumerate(((255, 95, 86), (255, 189, 46), (39, 201, 63))):
+        p.d.ellipse([_s(M + 26 + i * 24), _s(cy + 22), _s(M + 40 + i * 24), _s(cy + 36)], fill=c)
+    for i, ln in enumerate(lines[:7]):
+        p.text(M + 30, cy + 58 + i * 36, _short(ln, 48), "mono", 21, CODE_FG)
+    _promise_block(p, promise, cy + ch + 34, SLATE, 26, 2)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_quote(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    p.text(M - 10, 170, "\u201c", "xbold", 300, PERI)
+    yy = 380
+    for ln in wrap_plain(promise, "semi", 40, BASE_W - 2 * M)[:4]:
+        p.text(M, yy, ln, "semi", 40, W); yy += 54
+    p.rect(M, yy + 20, 80, 6, PERI)
+    lines, sz = _title_lines(title, 60, BASE_W - 2 * M)
+    yy += 60
+    for ln in lines:
+        p.text(M, yy, ln, "xbold", sz, PERI); yy += sz * 1.06
+    p.text(M, yy + 10, label(), "bold", 18, PERI_SOFT)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_steps(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    n = 5
+    sw = (BASE_W - 2 * M) / n
+    for i in range(n):
+        h = 80 + i * 70
+        p.rect(M + i * sw, 640 - h, sw - 8, h, PERI if i == n - 1 else _mix(NAVY_2, PERI, 0.12 + 0.1 * i), r=6)
+        p.text(M + i * sw + 16, 640 - h + 14, f"{i + 1}", "mono", 18, NAVY if i == n - 1 else PERI_SOFT)
+    y = _title_block(p, title, 690, W, PERI, 86)
+    _promise_block(p, promise, y + 12, TEXT_SOFT, 26, 3)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_badges(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    p.text(M, 200, label(), "bold", 18, VIOLET)
+    y = _title_block(p, title, 240, INK, VIOLET, 88)
+    stats = [(str(n_pages), "pages"), (str(n_sections), "chapters"), ("code" if has_code else "steps", "inside")]
+    d = (BASE_W - 2 * M - 40) / 3
+    for i, (big, small) in enumerate(stats):
+        cx, cy = M + d / 2 + i * (d + 20), y + 170
+        p.d.ellipse([_s(cx - 110), _s(cy - 110), _s(cx + 110), _s(cy + 110)],
+                    fill=VIOLET if i == 0 else _mix(VIOLET, PAPER, 0.85))
+        col = W if i == 0 else INK
+        p.text(cx, cy - 10, big, "xbold", 54 if len(big) < 4 else 38, col, anchor="mm")
+        p.text(cx, cy + 44, small, "medium", 20, col if i == 0 else SLATE, anchor="mm")
+    _promise_block(p, promise, y + 320, SLATE, 26, 2)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_notebook(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page((252, 250, 240))
+    for yy in range(200, BASE_H - 230, 44):
+        p.rect(0, yy, BASE_W, 1, _mix((120, 160, 220), (252, 250, 240), 0.55))
+    p.rect(M + 40, 0, 2, BASE_H - 220, (230, 110, 110))
+    _brand_row(p, 56, on_dark=False, size=96)
+    y = _title_block(p, title, 268, INK, VIOLET, 84)
+    p.rect(M + 60, y + 2, 300, 10, _mix(VIOLET, PAPER, 0.55), r=5)
+    yy = y + 50
+    for c in _chapters(chips, 5):
+        if yy > BASE_H - 300:
+            break
+        p.text(M + 70, yy, "- " + _short(c, 40), "medium", 26, SLATE); yy += 44
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_polaroid(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    p.backdrop()
+    _brand_row(p, 56)
+    card = Image.new("RGB", (_s(560), _s(620)), (250, 250, 250))
+    art = _art_for(title + " " + " ".join(chips), keyword)
+    if art:
+        from PIL import ImageOps
+        card.paste(ImageOps.fit(art, (_s(500), _s(470)), Image.LANCZOS), (_s(30), _s(30)))
+    else:
+        ImageDraw.Draw(card).rectangle([_s(30), _s(30), _s(530), _s(500)], fill=PERI)
+    ImageDraw.Draw(card).text((_s(30), _s(530)), _short(keyword, 18).lower(), font=font("mono", 26), fill=SLATE)
+    rot = card.rotate(-6, expand=True, fillcolor=NAVY)
+    p.im.paste(rot, (_s(BASE_W - M - 600), _s(190)))
+    y = _title_block(p, title, 860, W, PERI, 80, width=BASE_W - 2 * M)
+    p.text(M, 210, label(), "bold", 18, PERI)
+    _promise_block(p, promise, 250, TEXT_SOFT, 24, 5, width=360)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_duotone(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    from PIL import ImageOps
+    p = Page(NAVY)
+    art = _art_for(title + " " + " ".join(chips), keyword + "duo")
+    if art:
+        g = ImageOps.fit(art, (_s(BASE_W), _s(820)), Image.LANCZOS).convert("L")
+        p.im.paste(ImageOps.colorize(g, NAVY, PERI), (0, 0))
+    else:
+        p.rect(0, 0, BASE_W, 820, PERI)
+    p.rect(0, 720, BASE_W, BASE_H - 720, NAVY)
+    p.rect(M, 640, 300, 60, NAVY, r=12)
+    p.text(M + 22, 670, label(), "bold", 20, PERI, anchor="lm")
+    p.logo(BASE_W - M - 110, 56, 110)
+    y = _title_block(p, title, 760, W, PERI, 84)
+    _promise_block(p, promise, y + 10, TEXT_SOFT, 24, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_halfleft(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    art = _art_for(title + " " + " ".join(chips), keyword + "half")
+    if art:
+        _paste_art(p, art, 0, 0, 430, BASE_H - 210)
+    else:
+        p.rect(0, 0, 430, BASE_H - 210, VIOLET)
+    x = 480
+    p.logo(x, 60, 90)
+    p.text(x, 190, label(), "bold", 18, VIOLET)
+    lines, sz = _title_lines(title, 72, BASE_W - x - M)
+    y = 230
+    for ln in lines:
+        p.text(x, y, ln, "xbold", sz, INK); y += sz * 1.07
+    for ln in wrap_plain(promise, "medium", 24, BASE_W - x - M)[:5]:
+        p.text(x, y + 18, ln, "medium", 24, SLATE); y += 33
+    p.text(x, y + 40, _short(f"{n_pages} pages · {n_sections} chapters", 40), "mono", 18, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_rings(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    cx, cy = BASE_W - 120, 230
+    for k in range(9):
+        rr = 60 + k * 52
+        p.d.ellipse([_s(cx - rr), _s(cy - rr), _s(cx + rr), _s(cy + rr)], outline=_mix(NAVY, PERI, 0.2 + 0.08 * k),
+                    width=_s(3))
+    _brand_row(p, 56)
+    p.text(M, 470, _pill(category), "bold", 18, PERI)
+    y = _title_block(p, title, 510, W, PERI, 92)
+    y = _promise_block(p, promise, y + 14, TEXT_SOFT, 27, 3)
+    p.text(M, y + 6, _proof(n_pages, n_sections, action, has_code), "mono", 18, PERI)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_tabs(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(_mix(PAPER, VIOLET, 0.05))
+    tabs = _chapters(chips, 4)
+    tw = (BASE_W - 2 * M) / max(1, len(tabs))
+    for i, t in enumerate(tabs):
+        col = VIOLET if i == 0 else _mix(VIOLET, PAPER, 0.7 - 0.12 * i)
+        p.rect(M + i * tw, 200, tw - 10, 90, col, r=16)
+        p.text(M + i * tw + 18, 222, _short(t, 15), "semi", 20, W if i == 0 else INK)
+    p.rect(M, 270, BASE_W - 2 * M, 700, PAPER, r=20)
+    p.rect(M, 270, BASE_W - 2 * M, 700, None, outline=VIOLET, width=3, r=20)
+    _brand_row(p, 56, on_dark=False, size=100)
+    y = 330
+    lines, sz = _title_lines(title, 80, BASE_W - 2 * M - 80)
+    for ln in lines:
+        p.text(M + 40, y, ln, "xbold", sz, INK); y += sz * 1.07
+    for ln in wrap_plain(promise, "medium", 26, BASE_W - 2 * M - 80)[:3]:
+        p.text(M + 40, y + 16, ln, "medium", 26, SLATE); y += 36
+    p.text(M + 40, 920, label(), "bold", 18, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_postcard(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page((250, 246, 236))
+    p.rect(M, 60, BASE_W - 2 * M, 900, None, outline=SLATE, width=2, r=10)
+    sx, sy = BASE_W - M - 200, 90
+    p.rect(sx, sy, 170, 200, None, outline=VIOLET, width=4)
+    p.logo(sx + 25, sy + 30, 120)
+    p.text(sx + 85, sy + 168, label().split()[0], "mono", 16, VIOLET, anchor="ma")
+    p.text(M + 30, 100, "Data AI Mentor", "xbold", 30, INK)
+    p.text(M + 30, 142, "Data | AI | Cloud | Career", "medium", 19, SLATE)
+    lines, sz = _title_lines(title, 80, BASE_W - 2 * M - 60)
+    y = 360
+    for ln in lines:
+        p.text(M + 30, y, ln, "xbold", sz, INK); y += sz * 1.07
+    for i in range(4):
+        p.rect(M + 30, y + 40 + i * 60, BASE_W - 2 * M - 60, 2, _mix(SLATE, PAPER, 0.5))
+    for i, ln in enumerate(wrap_plain(promise, "medium", 24, BASE_W - 2 * M - 60)[:4]):
+        p.text(M + 30, y + 8 + i * 60, ln, "medium", 24, SLATE)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_matrix(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    import hashlib
+    p = Page(NAVY)
+    seed = hashlib.sha256(keyword.encode()).digest()
+    chars = (keyword + "01{}[]<>=").upper()
+    for col in range(0, BASE_W, 36):
+        n = 4 + seed[(col // 36) % len(seed)] % 14
+        for r in range(n):
+            ch = chars[(col + r * 7) % len(chars)]
+            p.text(col + 8, 20 + r * 34, ch, "mono", 22, _mix(NAVY, PERI, 0.15 + 0.6 * (r == n - 1)))
+    p.rect(0, 560, BASE_W, BASE_H - 560, NAVY)
+    _brand_row(p, 600, size=96)
+    y = _title_block(p, title, 740, W, PERI, 84)
+    _promise_block(p, promise, y + 10, TEXT_SOFT, 25, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_venn(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    _brand_row(p, 56, on_dark=False)
+    a, b = (_chapters(chips, 2) + ["Theory", "Practice"])[:2]
+    over = Image.new("RGBA", p.im.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(over)
+    for cx, col in ((BASE_W / 2 - 130, VIOLET), (BASE_W / 2 + 130, PERI)):
+        od.ellipse([_s(cx - 220), _s(200), _s(cx + 220), _s(640)], fill=col + (120,))
+    p.im.paste(over, (0, 0), over)
+    p.text(BASE_W / 2 - 230, 420, _short(a, 14), "bold", 24, INK, anchor="mm")
+    p.text(BASE_W / 2 + 230, 420, _short(b, 14), "bold", 24, INK, anchor="mm")
+    p.text(BASE_W / 2, 420, "you", "xbold", 30, W, anchor="mm")
+    y = _title_block(p, title, 690, INK, VIOLET, 84)
+    _promise_block(p, promise, y + 10, SLATE, 25, 3)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_timeline(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    y = _title_block(p, title, 220, W, PERI, 86)
+    y = _promise_block(p, promise, y + 12, TEXT_SOFT, 26, 2)
+    items = _chapters(chips, 5)
+    ty = max(y + 80, 700)
+    p.rect(M, ty, BASE_W - 2 * M, 4, PERI)
+    step = (BASE_W - 2 * M) / max(1, len(items) - 1) if len(items) > 1 else 0
+    for i, it in enumerate(items):
+        x = M + i * step
+        p.d.ellipse([_s(x - 14), _s(ty - 12), _s(x + 14), _s(ty + 16)], fill=PERI if i == len(items) - 1 else W)
+        anchor = "la" if i == 0 else "ra" if i == len(items) - 1 else "ma"
+        labs = wrap_plain(_short(it, 30), "semi", 18, step - 16 if step else 200)[:2]
+        base = ty + 34 if i % 2 == 0 else ty - 34 - 26 * len(labs)
+        for k, lab in enumerate(labs):
+            p.text(x, base + k * 26, lab, "semi", 18, TEXT_SOFT, anchor=anchor)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_minimal(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    p.logo(M, 60, 70)
+    p.text(BASE_W - M, 90, label(), "bold", 18, SLATE, anchor="ra")
+    lines, sz = _title_lines(title, 74, BASE_W - 2 * M - 120)
+    y = 880 - len(lines) * sz * 1.08
+    p.rect(M, y - 40, 60, 4, VIOLET)
+    for ln in lines:
+        p.text(M, y, ln, "xbold", sz, INK); y += sz * 1.08
+    _promise_block(p, promise, y + 10, SLATE, 22, 2, width=BASE_W - 2 * M - 200)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_monogram(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    letter = (re.sub(r"[^A-Za-z]", "", keyword) or "D")[0].upper()
+    p.text(BASE_W - M + 30, -40, letter, "xbold", 720, _mix(NAVY, PERI, 0.35), anchor="ra")
+    _brand_row(p, 56)
+    p.text(M, 640, _pill(category), "bold", 18, PERI)
+    y = _title_block(p, title, 680, W, PERI, 88)
+    _promise_block(p, promise, y + 12, TEXT_SOFT, 26, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_fan(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    items = _chapters(chips, 5)
+    for i, it in enumerate(items):
+        card = Image.new("RGBA", (_s(300), _s(400)), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        last = i == len(items) - 1
+        cd.rounded_rectangle([0, 0, _s(300) - 1, _s(400) - 1], radius=_s(24),
+                             fill=(PERI if last else _mix(NAVY_2, PERI, 0.15 * i)) + (255,))
+        cd.text((_s(24), _s(24)), f"{i + 1:02d}", font=font("mono", 22), fill=NAVY if last else PERI_SOFT)
+        for j, ln in enumerate(wrap_plain(it, "bold", 26, 250)[:4]):
+            cd.text((_s(24), _s(80 + j * 36)), ln, font=font("bold", 26), fill=NAVY if last else W)
+        rot = card.rotate(18 - i * 9, expand=True, resample=Image.BICUBIC)
+        p.im.paste(rot, (_s(150 + i * 120), _s(200 + abs(2 - i) * 20)), rot)
+    y = _title_block(p, title, 760, W, PERI, 82)
+    _promise_block(p, promise, y + 8, TEXT_SOFT, 24, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_hex(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    import math
+    p = Page(NAVY)
+    r = 62
+    for row in range(0, 8):
+        for col in range(0, 10):
+            cx = col * r * 1.75 + (r * 0.87 if row % 2 else 0)
+            cy = 80 + row * r * 1.5
+            if cy > 640:
+                continue
+            pts = [(_s(cx + r * math.cos(math.radians(60 * k + 30))), _s(cy + r * math.sin(math.radians(60 * k + 30))))
+                   for k in range(6)]
+            hi = (row * 3 + col) % 7 == 0
+            p.d.polygon(pts, outline=_mix(NAVY, PERI, 0.35), fill=PERI if hi else None, width=_s(2))
+    p.rect(M - 20, 40, 560, 140, NAVY, r=18)
+    _brand_row(p, 56)
+    y = _title_block(p, title, 690, W, PERI, 86)
+    _promise_block(p, promise, y + 10, TEXT_SOFT, 25, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_ribbon(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    rib = Image.new("RGBA", (_s(700), _s(90)), VIOLET + (255,))
+    ImageDraw.Draw(rib).text((_s(350), _s(45)), label(), font=font("xbold", 30), fill=W, anchor="mm")
+    rib = rib.rotate(-35, expand=True, resample=Image.BICUBIC)
+    p.im.paste(rib, (_s(BASE_W - 470), _s(-110)), rib)
+    _brand_row(p, 56, on_dark=False)
+    y = _title_block(p, title, 360, INK, VIOLET, 92)
+    y = _promise_block(p, promise, y + 16, SLATE, 27, 3)
+    p.text(M, y + 8, _proof(n_pages, n_sections, action, has_code), "mono", 18, VIOLET)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_kanban(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    cols = ["LEARN", "PRACTICE", "PROVE"]
+    items = _chapters(chips, 6)
+    cw = (BASE_W - 2 * M - 40) / 3
+    for i, c in enumerate(cols):
+        x = M + i * (cw + 20)
+        p.rect(x, 210, cw, 420, NAVY_2, r=18)
+        p.text(x + 20, 232, c, "bold", 16, PERI)
+        for j in range(2):
+            it = items[(i * 2 + j) % max(1, len(items))] if items else c
+            p.rect(x + 14, 280 + j * 165, cw - 28, 140, PERI if (i == 2 and j == 1) else _mix(NAVY_2, PERI, 0.18), r=12)
+            for k, ln in enumerate(wrap_plain(it, "semi", 19, cw - 60)[:3]):
+                p.text(x + 30, 300 + j * 165 + k * 26, ln, "semi", 19, NAVY if (i == 2 and j == 1) else W)
+    y = _title_block(p, title, 680, W, PERI, 84)
+    _promise_block(p, promise, y + 8, TEXT_SOFT, 24, 2)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_split_v(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(PAPER)
+    p.rect(BASE_W - 380, 0, 380, BASE_H - 210, VIOLET)
+    p.logo(BASE_W - 290, 80, 200)
+    for i, c in enumerate(_chapters(chips, 5)):
+        p.text(BASE_W - 350, 360 + i * 70, f"{i + 1:02d}  {_short(c, 16)}", "semi", 20, W)
+    p.text(M, 90, "Data AI Mentor", "xbold", 30, INK)
+    p.text(M, 132, label(), "bold", 18, VIOLET)
+    lines, sz = _title_lines(title, 76, BASE_W - 380 - M - 50)
+    y = 260
+    for ln in lines:
+        p.text(M, y, ln, "xbold", sz, INK); y += sz * 1.07
+    _promise_block(p, promise, y + 14, SLATE, 24, 6, width=BASE_W - 380 - M - 50)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+def _cover_bracket(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    p = Page(NAVY)
+    _brand_row(p, 56)
+    p.text(M - 20, 230, "{", "xbold", 520, PERI)
+    lines, sz = _title_lines(title, 80, BASE_W - 2 * M - 260)
+    y = 330
+    for ln in lines:
+        p.text(M + 210, y, ln, "xbold", sz, W); y += sz * 1.06
+    p.text(BASE_W - M + 10, 230, "}", "xbold", 520, PERI, anchor="ra")
+    _promise_block(p, promise, max(y + 30, 820), TEXT_SOFT, 26, 3)
+    p.text(M, 210, label(), "bold", 18, PERI_SOFT)
+    _std_bottom(p, keyword)
+    return p.im
+
+
+def _cover_dots(title, keyword, category, promise, chips, n_pages, n_sections, action, has_code):
+    import math
+    p = Page(PAPER)
+    for row in range(14):
+        for col in range(20):
+            x, y = M + col * 48, 200 + row * 30
+            d = math.hypot(col - 15, row - 4)
+            r = max(1.5, 13 - d * 1.3)
+            p.d.ellipse([_s(x - r), _s(y - r), _s(x + r), _s(y + r)], fill=_mix(VIOLET, PAPER, min(0.85, d * 0.07)))
+    _brand_row(p, 56, on_dark=False)
+    p.text(M, 640, label(), "bold", 18, VIOLET)
+    y = _title_block(p, title, 680, INK, VIOLET, 86)
+    _promise_block(p, promise, y + 10, SLATE, 25, 2)
+    _std_bottom(p, keyword, dark=False)
+    return p.im
+
+
+NEW_COVERS = ("corner", "grid9", "index", "spotlight", "wave", "frame", "diagonal", "chart", "codecard", "quote",
+              "steps", "badges", "notebook", "polaroid", "duotone", "halfleft", "rings", "tabs", "postcard",
+              "matrix", "venn", "timeline", "minimal", "monogram", "fan", "hex", "ribbon", "kanban", "split-v",
+              "bracket", "dots")
+COVERS = tuple(COVERS) + tuple(c for c in NEW_COVERS if c not in COVERS)

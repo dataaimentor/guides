@@ -18,6 +18,7 @@ later rebuild of the same PDF needs no model at all.
 from __future__ import annotations
 
 import json
+import os
 import re
 from pathlib import Path
 
@@ -196,7 +197,10 @@ def write_chapters(lesson: dict, plan_out: dict, batch: list[dict], done_titles:
         f"{json.dumps(batch, ensure_ascii=False, indent=1)}\n\n"
         "Each chapter: 350 to 550 words, 5 to 9 blocks, a mix of types. Explain step by step with concrete "
         "examples a learner can picture. Where code helps, show real code and explain it. End most chapters "
-        "with a box (prove, tip or warn) or a short quiz.\n\n" + BLOCK_SPEC +
+        "with a box (prove, tip or warn) or a short quiz.\n\n" +
+        ("This guide is for using tools, not coding: use NO code blocks. Teach with numbered steps, real example "
+         "prompts written as text, settings to check, tables and checklists.\n\n" if lesson.get("nocode") else "")
+        + BLOCK_SPEC +
         f"\n\nReturn JSON: {{\"chapters\": [{len(batch)} chapter(s), titles exactly {json.dumps(want)}]}}")
 
     def check(d: dict) -> None:
@@ -205,11 +209,30 @@ def write_chapters(lesson: dict, plan_out: dict, batch: list[dict], done_titles:
     return llm.ask_json(prompt, check, system=SYSTEM, temperature=0.55)["chapters"]
 
 
+def fixed_outline(lesson: dict) -> dict | None:
+    """A book whose chapters are already known (a curriculum topic: one chapter
+    per lesson, so every reel on the topic is a chapter of the same book)."""
+    chs = [c for c in lesson.get("chapters") or [] if isinstance(c, dict) and c.get("title")]
+    if len(chs) < 6:
+        return None
+    chips = [str(c)[:24] for c in (lesson.get("chips") or [])][:5]
+    while len(chips) < 3:
+        chips.append(["Hands-on", "Interview ready", "Practice"][len(chips)])
+    promise = str(lesson.get("promise") or lesson.get("objective") or lesson.get("title"))[:110]
+    if len(promise) < 30:
+        promise = (promise + " explained step by step, with practice")[:110]
+    return {"promise": promise, "chips": chips,
+            "chapters": [{"title": str(c["title"])[:64], "goal": c.get("goal") or c["title"],
+                          "covers": list(c.get("covers") or [])[:4]} for c in chs[:14]]}
+
+
 class OutOfTime(RuntimeError):
     pass
 
 
 def _code_topic(lesson: dict) -> bool:
+    if lesson.get("nocode"):
+        return False
     text = json.dumps(lesson).lower()
     return not any(w in text for w in ("interview tips", "career", "soft skill", "resume"))
 
@@ -231,7 +254,7 @@ def write(lesson: dict, script: dict | None, plan: str, scope: str | None = None
     budget.scope(scope or f"{lesson.get('id', 'lesson')}:pdf")
     try:
         if not plan_out:
-            plan_out = outline(lesson, script, plan)
+            plan_out = fixed_outline(lesson) or outline(lesson, script, plan)
         for c in plan_out["chapters"][len(chapters):]:
             if stop_after is not None and len(chapters) >= stop_after:
                 return {"partial": True, "plan": plan, "outline": plan_out, "chapters": chapters, "design": design}
@@ -305,45 +328,34 @@ def keep_going(lesson: dict) -> tuple[str, list[tuple[str, str]]]:
     return ("Keep going", items)
 
 
+# Full guides are sold on Gumroad (owner, 27 Dec 2026), so their text never goes
+# into this public repo: it lives in private/ (git-ignored; the books workflow
+# keeps it in an encrypted cache between runs).
+def private_dir() -> Path:
+    return Path(os.environ.get("BOOKS_PRIVATE_DIR") or (store.ROOT / "private"))
+
+
 def cache_path(keyword: str) -> Path:
-    return store.STATE / "study_guides" / f"{keyword.lower()}.json"
+    return private_dir() / "study_guides" / f"{keyword.lower()}.json"
 
 
 def load_cached(keyword: str) -> dict | None:
-    for p in (cache_path(keyword), store.OUT / "results" / f"study-{keyword.lower()}.guide"):
-        data = store.read_json(p, {}) if p.exists() else None
-        if isinstance(data, dict) and data.get("chapters") and not data.get("partial"):
-            return data
+    p = cache_path(keyword)
+    data = store.read_json(p, {}) if p.exists() else None
+    if isinstance(data, dict) and data.get("chapters") and not data.get("partial"):
+        return data
     return None
 
 
 def save(keyword: str, guide: dict) -> None:
     store.write_json(cache_path(keyword), guide)
-    try:
-        res = store.OUT / "results"
-        res.mkdir(parents=True, exist_ok=True)
-        store.write_json(res / f"study-{keyword.lower()}.guide", guide)  # not *.json: results globs read those as reels
-    except OSError:
-        pass
-
-
-def _results_path(keyword: str) -> Path:
-    return store.OUT / "results" / f"study-{keyword.lower()}.guide"  # not *.json: results globs read those as reels
 
 
 def load_partial(keyword: str) -> dict | None:
-    for p in (cache_path(keyword), _results_path(keyword)):
-        data = store.read_json(p, {}) if p.exists() else None
-        if isinstance(data, dict) and data.get("partial"):
-            return data
-    return None
+    p = cache_path(keyword)
+    data = store.read_json(p, {}) if p.exists() else None
+    return data if isinstance(data, dict) and data.get("partial") else None
 
 
 def save_partial(keyword: str, part: dict) -> None:
-    """Progress so far, in state (rebuild job) and in the run's results (produce job:
-    collect keeps it, so the rebuild resumes with the same outline and design)."""
     store.write_json(cache_path(keyword), part)
-    try:
-        store.write_json(_results_path(keyword), part)
-    except OSError:
-        pass

@@ -1,0 +1,364 @@
+{
+  "books": {
+    "data-engineering--m01-t01-data-engineering-overview": {
+      "key": "data-engineering--m01-t01-data-engineering-overview",
+      "source": "topic",
+      "title": "Data Engineering Overview: The Complete Guide",
+      "series_key": "data-engineering--m01",
+      "series": "Foundations of Data Engineering",
+      "domain": "data-engineering",
+      "promise": "Explain the role of a data engineer and the end‑to‑end data lifecycle.",
+      "chips": [
+        "What a Data Engineer Doe",
+        "End‑to‑End Data Lifecycl",
+        "Designing for Scale & Re",
+        "Collaboration & Governan"
+      ],
+      "chapters": [
+        "Defining the Data Engineer Role",
+        "Bridging Data Science and Operations",
+        "Typical Day: End‑to‑End Pipeline",
+        "Ingestion: From Sources to Landing Zone",
+        "Storage & Modeling: Raw, Refined, Curated",
+        "Orchestration & Scheduling",
+        "Monitoring & Alerting",
+        "Partitioning & Indexing Strategies",
+        "Handling Schema Evolution",
+        "Performance Tuning a Data Warehouse Query",
+        "Data Contracts with Product Teams",
+        "Implementing Data Quality Tests",
+        "Incident Response Playbook"
+      ],
+      "chapter_plan": [
+        {
+          "title": "Defining the Data Engineer Role",
+          "goal": "Sets the foundation for why the role exists",
+          "covers": [
+            "Transforms raw data into usable assets",
+            "Ensures data reliability, latency, and cost targets",
+            "Acts as the bridge between data producers and consumers"
+          ]
+        },
+        {
+          "title": "Bridging Data Science and Operations",
+          "goal": "Shows the unique cross‑functional impact",
+          "covers": [
+            "Provides clean, versioned datasets for ML models",
+            "Builds feature pipelines that run in production",
+            "Collaborates with ops to embed data services into services"
+          ]
+        },
+        {
+          "title": "Typical Day: End‑to‑End Pipeline",
+          "goal": "Illustrates a concrete, production‑ready workflow",
+          "covers": [
+            "Read source CSV from S3 with pandas",
+            "Apply business‑logic transformations",
+            "Write result as partitioned Parquet to a data lake",
+            "Trigger downstream downstream jobs via Airflow"
+          ]
+        },
+        {
+          "title": "Ingestion: From Sources to Landing Zone",
+          "goal": "Why reliable ingestion is the first gatekeeper",
+          "covers": [
+            "Use Kafka Connect for streaming sources",
+            "Batch pull with AWS Glue for legacy databases",
+            "Validate schema on arrival",
+            "Write immutable files to a landing S3 bucket"
+          ]
+        },
+        {
+          "title": "Storage & Modeling: Raw, Refined, Curated",
+          "goal": "Explains the layered architecture that keeps data clean",
+          "covers": [
+            "Raw zone stores exact source copies",
+            "Refined zone applies cleansing and standardization",
+            "Curated zone presents star‑schema tables for analytics",
+            "Each layer has its own SLA and access controls"
+          ]
+        },
+        {
+          "title": "Orchestration & Scheduling",
+          "goal": "Shows how pipelines stay reliable over time",
+          "covers": [
+            "Airflow DAG defines task dependencies",
+            "Idempotent operators enable safe retries",
+            "Dynamic DAG generation for new source tables",
+            "SLAs and alerts built into the DAG"
+          ]
+        },
+        {
+          "title": "Monitoring & Alerting",
+          "goal": "Prevents silent data loss before it hurts the business",
+          "covers": [
+            "Symptom: downstream dashboard shows zero rows",
+            "Root cause: S3 landing bucket ACL changed, ingestion stopped",
+            "Fix: Restored correct IAM role and re‑ran backfill job",
+            "Prevention: Add CloudWatch metric on object count and SNS alert"
+          ]
+        },
+        {
+          "title": "Partitioning & Indexing Strategies",
+          "goal": "Key to keeping queries fast as data grows",
+          "covers": [
+            "Choose partition key based on most common filter (e.g., event_date)",
+            "Avoid small partitions that cause metadata explosion",
+            "Create clustering columns for high‑cardinality filters",
+            "Test query plans with EXPLAIN before production rollout"
+          ]
+        },
+        {
+          "title": "Handling Schema Evolution",
+          "goal": "Clients often add fields; engineers must stay flexible",
+          "covers": [
+            "Client adds optional JSON field to event payload",
+            "Solution: Use schema‑on‑read with a tolerant parser (e.g., Spark StructType with nullable)",
+            "Backfill historic data using a migration script that fills default values",
+            "Document change in data contract and version the downstream tables"
+          ]
+        },
+        {
+          "title": "Performance Tuning a Data Warehouse Query",
+          "goal": "Shows systematic approach to speed up costly reports",
+          "covers": [
+            "Identify hot query with Snowflake QUERY_HISTORY",
+            "Rewrite joins to use broadcast when one side is small",
+            "Materialize intermediate results as a transient table",
+            "Leverage result caching for repeat runs"
+          ]
+        },
+        {
+          "title": "Data Contracts with Product Teams",
+          "goal": "Sets clear expectations and reduces rework",
+          "covers": [
+            "Define JSON schema and SLA in a shared Confluence page",
+            "Agree on versioning policy (major for breaking changes)",
+            "Automate contract validation in CI pipeline",
+            "Review contract quarterly with product owners"
+          ]
+        },
+        {
+          "title": "Implementing Data Quality Tests",
+          "goal": "Prevents bad data from propagating downstream",
+          "covers": [
+            "Use Great Expectations to define expectations on row counts, nulls, and value ranges",
+            "Run tests as part of Airflow DAG after each load step",
+            "Fail the DAG and raise an alert on test failure",
+            "Store validation results in a monitoring dashboard"
+          ]
+        },
+        {
+          "title": "Incident Response Playbook",
+          "goal": "Ensures rapid, repeatable recovery from failures",
+          "covers": [
+            "Symptom: Data pipeline stalls at 80% with no error logs",
+            "Root cause: Downstream Redshift cluster reached concurrency limit",
+            "Fix: Increase WLM queue slots and restart the stalled query",
+            "Prevention: Implement concurrency guard in Airflow and add capacity alerts"
+          ]
+        }
+      ],
+      "lessons": [
+        "data-engineering--m01-t01-data-engineering-overview--01",
+        "data-engineering--m01-t01-data-engineering-overview--02",
+        "data-engineering--m01-t01-data-engineering-overview--03",
+        "data-engineering--m01-t01-data-engineering-overview--04",
+        "data-engineering--m01-t01-data-engineering-overview--05",
+        "data-engineering--m01-t01-data-engineering-overview--06",
+        "data-engineering--m01-t01-data-engineering-overview--07",
+        "data-engineering--m01-t01-data-engineering-overview--08",
+        "data-engineering--m01-t01-data-engineering-overview--09",
+        "data-engineering--m01-t01-data-engineering-overview--10",
+        "data-engineering--m01-t01-data-engineering-overview--11",
+        "data-engineering--m01-t01-data-engineering-overview--12",
+        "data-engineering--m01-t01-data-engineering-overview--13"
+      ],
+      "nocode": false,
+      "status": "planned",
+      "planned": "2026-12-27T16:39:18+00:00"
+    },
+    "data-engineering--m01-t04-data-storage-basics": {
+      "key": "data-engineering--m01-t04-data-storage-basics",
+      "source": "topic",
+      "title": "Data Storage Basics: The Complete Guide",
+      "series_key": "data-engineering--m01",
+      "series": "Foundations of Data Engineering",
+      "domain": "data-engineering",
+      "promise": "Compare file systems, object stores, and databases for raw and processed data.",
+      "chips": [
+        "File Systems and Object ",
+        "Relational vs NoSQL Data",
+        "Choosing the Right Stora"
+      ],
+      "chapters": [
+        "Immutable storage for raw data",
+        "Listing Parquet files on HDFS vs S3",
+        "Low‑cost archival with occasional ad‑hoc queries",
+        "Billions of small files: HDFS vs S3",
+        "S3 eventual consistency causing duplicate processing",
+        "ACID vs BASE for analytics workloads",
+        "Dimensional model in Snowflake vs DynamoDB",
+        "Sub‑second dashboard latency requirement",
+        "Scaling joins across sharded PostgreSQL clusters",
+        "Deadlock spikes after nightly ETL load",
+        "Cost vs performance matrix",
+        "Data lifecycle policy: S3 to Glacier",
+        "Regulatory immutable audit logs",
+        "Designing a hot‑warm‑cold architecture"
+      ],
+      "chapter_plan": [
+        {
+          "title": "Immutable storage for raw data",
+          "goal": "Why raw data is kept read‑only",
+          "covers": [
+            "Prevents accidental overwrites",
+            "Enables reproducible pipelines",
+            "Simplifies data lineage",
+            "Supports cheap append‑only writes"
+          ]
+        },
+        {
+          "title": "Listing Parquet files on HDFS vs S3",
+          "goal": "Show syntax differences in Spark",
+          "covers": [
+            "Use spark.read.format for both",
+            "HDFS path starts with hdfs://",
+            "S3 path uses s3a:// and credentials",
+            "Show lazy evaluation of file discovery"
+          ]
+        },
+        {
+          "title": "Low‑cost archival with occasional ad‑hoc queries",
+          "goal": "Balancing cost and accessibility",
+          "covers": [
+            "Client stores logs for 7 years",
+            "Choose S3 Standard‑IA for warm tier, Glacier for cold",
+            "Enable S3 Select for quick CSV scans",
+            "Negotiate bucket lifecycle policies"
+          ]
+        },
+        {
+          "title": "Billions of small files: HDFS vs S3",
+          "goal": "Avoiding metadata explosion",
+          "covers": [
+            "HDFS NameNode memory grows with file count",
+            "S3 has no metadata limit but higher request latency",
+            "Solution: combine small files into larger partitions (e.g., 128 MB)",
+            "Use Hadoop archive (HAR) or S3 multipart uploads"
+          ]
+        },
+        {
+          "title": "S3 eventual consistency causing duplicate processing",
+          "goal": "Symptom → root cause → fix",
+          "covers": [
+            "Duplicate records appeared in downstream DB",
+            "Root cause: S3 LIST after PUT returned stale view",
+            "Fix: Use S3 EventBridge with versioning or add idempotent dedup step",
+            "Prevention: Enable S3 Object Lock and use checksum tracking"
+          ]
+        },
+        {
+          "title": "ACID vs BASE for analytics workloads",
+          "goal": "Choosing consistency model",
+          "covers": [
+            "ACID guarantees transactional safety",
+            "BASE favors availability and partition tolerance",
+            "Analytics often tolerate eventual consistency for speed",
+            "Match model to SLA and data freshness needs"
+          ]
+        },
+        {
+          "title": "Dimensional model in Snowflake vs DynamoDB",
+          "goal": "Show two implementation styles",
+          "covers": [
+            "Snowflake: create star schema with fact and dimension tables",
+            "DynamoDB: use composite primary key and GSI for dimensions",
+            "Query patterns differ: SQL joins vs key‑value lookups",
+            "Performance: Snowflake scales compute, DynamoDB scales reads/writes"
+          ]
+        },
+        {
+          "title": "Sub‑second dashboard latency requirement",
+          "goal": "Choosing storage for fast lookups",
+          "covers": [
+            "Client needs <200 ms response on 10 M rows",
+            "Use columnar store with caching (e.g., ClickHouse)",
+            "Or materialized view in PostgreSQL with index on filter columns",
+            "Consider pre‑aggregations in Redis for hottest queries"
+          ]
+        },
+        {
+          "title": "Scaling joins across sharded PostgreSQL clusters",
+          "goal": "Maintaining query performance",
+          "covers": [
+            "Cross‑shard joins are expensive",
+            "Solution: co‑locate related tables on same shard",
+            "Or use foreign data wrappers to push down joins",
+            "Alternative: denormalize into wide tables or use a distributed SQL engine like Citus"
+          ]
+        },
+        {
+          "title": "Deadlock spikes after nightly ETL load",
+          "goal": "Diagnosing and fixing deadlocks",
+          "covers": [
+            "Symptom: ETL jobs stall, Postgres logs show deadlock detected",
+            "Diagnosing and fixing deadlocks"
+          ]
+        },
+        {
+          "title": "Cost vs performance matrix",
+          "goal": "Guiding storage decisions",
+          "covers": [
+            "Map latency requirements to storage tier (hot, warm, cold)",
+            "Guiding storage decisions"
+          ]
+        },
+        {
+          "title": "Data lifecycle policy: S3 to Glacier",
+          "goal": "Automate tiering with Boto3",
+          "covers": [
+            "Define transition days",
+            "Automate tiering with Boto3"
+          ]
+        },
+        {
+          "title": "Regulatory immutable audit logs",
+          "goal": "Ensuring tamper‑proof storage",
+          "covers": [
+            "Client subject to SOX",
+            "Ensuring tamper‑proof storage"
+          ]
+        },
+        {
+          "title": "Designing a hot‑warm‑cold architecture",
+          "goal": "Balancing latency, cost, and durability",
+          "covers": [
+            "Hot layer: Redis or Snowflake for real‑time queries",
+            "Balancing latency, cost, and durability"
+          ]
+        }
+      ],
+      "lessons": [
+        "data-engineering--m01-t04-data-storage-basics--01",
+        "data-engineering--m01-t04-data-storage-basics--02",
+        "data-engineering--m01-t04-data-storage-basics--03",
+        "data-engineering--m01-t04-data-storage-basics--04",
+        "data-engineering--m01-t04-data-storage-basics--05",
+        "data-engineering--m01-t04-data-storage-basics--06",
+        "data-engineering--m01-t04-data-storage-basics--07",
+        "data-engineering--m01-t04-data-storage-basics--08",
+        "data-engineering--m01-t04-data-storage-basics--09",
+        "data-engineering--m01-t04-data-storage-basics--10",
+        "data-engineering--m01-t04-data-storage-basics--11",
+        "data-engineering--m01-t04-data-storage-basics--12",
+        "data-engineering--m01-t04-data-storage-basics--13",
+        "data-engineering--m01-t04-data-storage-basics--14"
+      ],
+      "nocode": false,
+      "status": "planned",
+      "planned": "2026-12-27T16:43:33+00:00"
+    }
+  },
+  "bundles": {}
+}

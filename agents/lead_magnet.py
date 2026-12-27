@@ -852,40 +852,49 @@ def legacy_reel_pdf(lesson: dict, offer: dict, script: dict | None = None) -> by
 
 def build_reel_pdf(lesson: dict, offer: dict, script: dict | None = None,
                    minutes: float | None = None, write: bool = True) -> bytes:
-    """The keyword PDF: a real ~30 page study guide (study_guide) drawn in a
-    design no recent PDF used (pdf_studio). Owner, 27 Dec 2026: like the
-    reels, every PDF changes its design, structure, fonts and colours, and it
-    must teach something real. Raises when the guide cannot be written; the
-    callers then fall back and never promise a missing PDF."""
-    from . import pdf_studio, study_guide
-    keyword = offer["keyword"]
+    """The free guide sent by DM (owner, 27 Dec 2026): at most 5 pages on what
+    the reel showed, the full guide's chapters, and a button to that guide on
+    Gumroad. Like the reels, every PDF changes its design. No model call, so
+    every job can build it; `minutes` and `write` are kept for old callers."""
+    from . import books, free_guide, pdf_studio
     title = strip_lesson_label(offer["title"])
     old = ROOT / "docs" / offer.get("pdf", "")
     design = read_design(old.read_bytes()) if offer.get("pdf") and old.exists() else None
-    part = study_guide.load_partial(keyword)
-    if not design and part and part.get("design"):  # the look the reel already showed
-        design = dict(part["design"])
-    if not design:  # a new PDF gets a fresh look; a rebuild keeps its own
-        design = pdf_studio.pick_design(f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
-    guide = study_guide.load_cached(keyword)
-    if guide or part:  # finish (or reuse) the guide in the plan it was started in
-        design["plan"] = (guide or part).get("plan", design.get("plan"))
-    if not guide and not write:  # no model in this job: stand-in until rebuild-pdfs
-        return legacy_reel_pdf(lesson, offer, script)
-    if not guide:
-        guide = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf",
-                                  keyword=keyword, minutes=minutes)
-        study_guide.save(keyword, guide)
-    sections = study_guide.to_sections(guide) + [study_guide.keep_going(lesson)]
-    data = pdf_studio.build_study_pdf(title, keyword, sections, design, category=_category(lesson),
-                                      chips=guide.get("chips"), promise=guide.get("promise", ""))
+    if not design:
+        design = pdf_studio.pick_design(f"{offer['keyword']}|{title}", _recent_designs(offer.get("pdf", "")))
+    data_books = books.load()
+    book = books.book_for_lesson(lesson, data_books) if lesson.get("id") else None
+    bundle = books.bundle_for(book, data_books) if book else None
+    shown = {**strip_lesson_labels(lesson), "id": lesson.get("id")}
+    data = free_guide.build(shown, offer, strip_lesson_labels(script or _saved_script(lesson)), book, bundle,
+                            design, category=_category(lesson))
     assert not brand_problems(data), brand_problems(data)
     return data
 
 
+def _saved_script(lesson: dict) -> dict | None:
+    p = ROOT / "state" / "scripts" / f"{lesson.get('id', '')}.json"
+    try:
+        return json.loads(p.read_text()) if p.exists() else None
+    except (OSError, ValueError):
+        return None
+
+
+def save_script(lesson: dict, script: dict) -> None:
+    """Keep the reel's script (public anyway: it is the reel) so the free guide
+    can be rebuilt later with the reel's own words."""
+    p = ROOT / "state" / "scripts" / f"{lesson.get('id', 'reel')}.json"
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        keep = {k: script.get(k) for k in ("scenes", "question", "format", "device") if script.get(k)}
+        p.write_text(json.dumps(keep, ensure_ascii=False, indent=1))
+    except OSError:
+        pass
+
+
 def is_study_pdf(data: bytes) -> bool:
-    """True for a PDF built by the study-guide studio (27 Dec 2026 on)."""
-    return read_design(data) is not None
+    """True for the free guide (max 5 pages, 27 Dec 2026 on)."""
+    return read_design(data) is not None and b"FREEGUIDE" in (data or b"")
 
 
 def pdf_is_valid(path: Path) -> bool:
@@ -933,85 +942,61 @@ def ensure_reel_pdf(root: Path, lesson: dict, offer: dict,
 
 
 def rebuild_pdfs(keywords: list[str] | None = None, minutes: float = 70) -> int:
-    """Rewrite keyword PDFs as study guides (owner, 27 Dec 2026). With no
-    keywords: the reels waiting in state/ready whose PDF is not a study guide
-    yet. Stops starting new work after `minutes`; a half-written guide is
-    saved chapter by chapter and resumes next run. Returns how many failed."""
-    import time
-    from . import curriculum, store
-    t0 = time.time()
+    """Rebuild free guides: the given keywords, or every reel whose guide is not
+    a free guide yet or whose full guide got a new Gumroad link. Returns how
+    many failed."""
+    from . import books, curriculum, store
     reg = load_registry(store.STATE)
-    forced = bool(keywords)
-    if not keywords:
-        keywords = [((store.read_json(p, {}) or {}).get("lead_magnet") or {}).get("keyword", "")
-                    for p in sorted((store.STATE / "ready").glob("*.json"))]
-    want = {k.strip().upper() for k in keywords if k and k.strip()}
+    want = {k.strip().upper() for k in (keywords or []) if k and k.strip()}
+    data_books = books.load()
     failed = 0
     for lid, off in reg.items():
-        if off.get("keyword", "").upper() not in want:
+        if want and off.get("keyword", "").upper() not in want:
             continue
         path = ROOT / "docs" / off["pdf"]
-        if not forced and path.exists() and is_study_pdf(path.read_bytes()):
-            continue
-        left = minutes - (time.time() - t0) / 60
-        if left < 3:
-            print(f"::warning::{off['keyword']}: out of time this run; next run picks it up"); failed += 1
-            continue
         dom = lid.split("--")[0]
         lesson = next((x for x in curriculum.lessons_of(dom) if x["id"] == lid), None)
         if not lesson:
-            print(f"::warning::{off['keyword']}: lesson {lid} not found"); failed += 1
+            continue
+        book = data_books["books"].get(books.topic_key(lesson)) or {}
+        link = (book.get("url") or "").encode() if book.get("status") == "live" else b""
+        cur = path.read_bytes() if path.exists() else b""
+        if not want and is_study_pdf(cur) and (not link or link in cur):
             continue
         try:
-            data = build_reel_pdf(lesson, {**off, "specific": True}, minutes=left)
+            data = build_reel_pdf(lesson, {**off, "specific": True})
         except Exception as exc:  # noqa: BLE001 - report and go on with the next one
-            print(f"::warning::{off['keyword']}: study guide failed ({type(exc).__name__}: {exc})"); failed += 1
+            print(f"::warning::{off['keyword']}: free guide failed ({type(exc).__name__}: {exc})"); failed += 1
             continue
         path.write_bytes(data)
         off["pages"] = pdf_page_count(data)
-        print(f"{off['keyword']}: {path.name}, {off['pages']} pages, {len(data) // 1024} KB")
+        print(f"{off['keyword']}: {path.name}, {off['pages']} pages")
     store.write_json(store.STATE / "lead_magnets.json", reg)
     return failed
 
 
 def peek_pages(lesson: dict, offer: dict, script: dict | None, out_dir: Path) -> list[str]:
-    """Three real pages of this reel's free PDF (cover, contents, first chapter)
-    for the reel's closing card (owner, 27 Dec 2026: show the reward). Writes
-    the guide's outline and first chapter now, in the PDF's own design; the
-    rest is finished by the PDF rebuild workflow with the same outline and look.
-    Returns [] when it cannot (the card then shows the question alone)."""
-    from . import pdf_studio, study_guide
+    """Three real pages of this reel's free guide (cover, the reel's page, the
+    full-guide page) for the reel's closing card (owner, 27 Dec 2026: show the
+    reward). No model call. Returns [] when it cannot (the card then shows the
+    question alone)."""
+    from . import books, free_guide, pdf_studio
     out_dir = Path(out_dir)
     files = [out_dir / f"pdf_page_{i}.jpg" for i in range(3)]
     if all(f.exists() for f in files):
         return [str(f) for f in files]
-    keyword, title = offer["keyword"], strip_lesson_label(offer["title"])
     try:
-        guide = study_guide.load_cached(keyword)
-        part = guide or study_guide.load_partial(keyword) or {}
-        design = dict(part.get("design") or {}) or pdf_studio.pick_design(
-            f"{keyword}|{title}", _recent_designs(offer.get("pdf", "")))
-        if not guide and len(part.get("chapters") or []) < 1:
-            part = study_guide.write(lesson, script, design["plan"], scope=f"{lesson.get('id', keyword)}:pdf",
-                                     keyword=keyword, stop_after=1)
-            part["design"] = design
-            study_guide.save_partial(keyword, part)
-        chapters = part["chapters"]
-        n_all = len((part.get("outline") or {}).get("chapters") or chapters)
-        design = pdf_studio.apply_design(design)
-        secs = study_guide.to_sections({"chapters": chapters[:1]})
-        has_code = any(k == "code" for _, items in secs for k, _ in items)
-        total = 3 + round(2.3 * n_all) + 1
-        heads = [(c["title"], 3 + int(i * 2.3)) for i, c in
-                 enumerate((part.get("outline") or {}).get("chapters") or chapters)]
-        promise = (part.get("outline") or part).get("promise", "")
-        chips = (part.get("outline") or part).get("chips", [])
-        imgs = [pdf_studio.cover(title, keyword, _category(lesson), pdf_studio._short(promise, 120),
-                                 chips, total, n_all, False, has_code),
-                pdf_studio.contents(title, heads, total, False),
-                pdf_studio.flow_pages(title, secs, 3, total)[0][0]]
+        title = strip_lesson_label(offer["title"])
+        design = pdf_studio.pick_design(f"{offer['keyword']}|{title}", _recent_designs(offer.get("pdf", "")))
+        data_books = books.load()
+        book = books.book_for_lesson(lesson, data_books) if lesson.get("id") else None
+        pages, _t, _tag = free_guide.build_pages({**strip_lesson_labels(lesson), "id": lesson.get("id")},
+                                                offer, strip_lesson_labels(script), book,
+                                                books.bundle_for(book, data_books) if book else None,
+                                                design, category=_category(lesson))
+        pick = [pages[0], pages[1], pages[-2]]
         out_dir.mkdir(parents=True, exist_ok=True)
-        for im, f in zip(imgs, files):
+        for im, f in zip(pick, files):
             im.convert("RGB").resize((720, 900)).save(f, quality=88)
         return [str(f) for f in files]
     except Exception as exc:  # noqa: BLE001 - the reel goes on; the card shows the question alone

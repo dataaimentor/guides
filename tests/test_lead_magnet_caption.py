@@ -115,7 +115,7 @@ def test_reel_pdf_builder_page_count():
     with fake_models():
         data = lead_magnet.build_reel_pdf(lesson, offer)
     assert data.startswith(b"%PDF-")
-    assert 20 <= lead_magnet.pdf_page_count(data) <= 40
+    assert 3 <= lead_magnet.pdf_page_count(data) <= 5
     assert b"ETL vs ELT Paradigm Shift Guide" in data
 
 
@@ -286,7 +286,7 @@ def test_ensure_reel_pdf_regenerates_corrupt_file(tmp_path=None):
     offer = lead_magnet.reel_offer(lesson)
     with fake_models():
         path, pages = lead_magnet.ensure_reel_pdf(root, lesson, offer)
-    assert 20 <= pages <= 40 and lead_magnet.pdf_is_valid(path)
+    assert 3 <= pages <= 5 and lead_magnet.pdf_is_valid(path)
 
 
 class BrandRuleTests(unittest.TestCase):
@@ -299,7 +299,7 @@ class BrandRuleTests(unittest.TestCase):
         with fake_models():
             data = lead_magnet.build_reel_pdf(lesson, lead_magnet.reel_offer(lesson, {}))
         self.assertEqual(lead_magnet.brand_problems(data), [])
-        self.assertTrue(20 <= lead_magnet.pdf_page_count(data) <= 40)
+        self.assertTrue(3 <= lead_magnet.pdf_page_count(data) <= 5)
         for _, _, url in lead_magnet.FOLLOW_ACCOUNTS:
             self.assertIn(url.encode(), data)
 

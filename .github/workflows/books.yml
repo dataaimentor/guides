@@ -1,0 +1,108 @@
+name: Books (full guides on Gumroad)
+
+# Owner, 27 Dec 2026: each reel's free guide (max 5 pages, sent by DM) points to
+# a full 30-40 page guide sold on Gumroad at Rs 79. Reels on the same topic share
+# one book; at least 3 new books a week across both repos (2 from here); once a
+# week the books from the last 9 days that form a series become a Rs 249 bundle
+# of up to 5. Never posts to Instagram.
+#
+# The full guides never go into this public repo: their text and PDF live in
+# private/, kept between runs in an encrypted cache (key: GUMROAD_ACCESS_TOKEN).
+# Only the public index (state/books.json) and the cover images are committed.
+# Products are made as Gumroad drafts; they go live only when the repository
+# variable GUMROAD_PUBLISH is "on", and never without their PDF attached.
+on:
+  workflow_run:
+    workflows: ["Produce reels (agents)"]
+    types: [completed]
+  schedule:
+    - cron: "30 23 * * *"   # 05:00 IST
+  workflow_dispatch:
+    inputs:
+      bundles:
+        description: "Make this week's bundles now (normally Sundays)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: books
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+  GITHUB_MODELS_TOKEN: ${{ secrets.GITHUB_MODELS_TOKEN || github.token }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+  NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+  MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+  SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+  GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+  ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+  GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+  GUMROAD_PUBLISH: ${{ vars.GUMROAD_PUBLISH }}
+
+jobs:
+  books:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip, cache-dependency-path: requirements.txt }
+      - run: pip install -r requirements.txt
+      - name: Restore the private guides (encrypted)
+        uses: actions/cache/restore@v4
+        with:
+          path: private.tar.enc
+          key: books-private-${{ github.run_id }}
+          restore-keys: books-private-
+      - name: Unlock the private guides
+        run: |
+          if [ -f private.tar.enc ] && [ -n "$GUMROAD_ACCESS_TOKEN" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -pass env:GUMROAD_ACCESS_TOKEN -in private.tar.enc | tar -x \
+              || echo "::warning::could not unlock the private guides; unfinished books start again"
+          fi
+      - name: Write at most one full guide and draw its cover
+        run: python -m agents.cli books --minutes 50
+      - name: Save the index and covers (public parts only)
+        run: |
+          git config user.name "dataaimentor-bot"
+          git config user.email "dataaimentor-bot@users.noreply.github.com"
+          git add state/books.json state/gumroad_log.json docs/covers 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(books): book index and covers"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          exit 1
+      - name: Put books and bundles on Gumroad
+        env:
+          BUNDLES: ${{ github.event.inputs.bundles }}
+        run: python -m agents.cli books-ship $([ "$BUNDLES" = "true" ] && echo --bundles)
+      - name: Rebuild free guides that now have a Gumroad link
+        run: python -m agents.cli rebuild-pdfs
+      - name: Save the index, covers and free guides
+        if: always()
+        run: |
+          git add state/books.json state/gumroad_log.json docs/covers docs/reel-*.pdf state/lead_magnets.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "chore(books): Gumroad links and free guides"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          exit 1
+      - name: Lock the private guides again
+        if: always()
+        run: |
+          if [ -d private ] && [ -n "$GUMROAD_ACCESS_TOKEN" ]; then
+            tar -c private | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:GUMROAD_ACCESS_TOKEN -out private.tar.enc
+          fi
+      - name: Keep them for the next run
+        if: always() && hashFiles('private.tar.enc') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: private.tar.enc
+          key: books-private-${{ github.run_id }}

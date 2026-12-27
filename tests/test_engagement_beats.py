@@ -76,20 +76,14 @@ class PeekPagesTests(unittest.TestCase):
         lesson = {**LESSON, "id": "test--peek--01", "title": "Zebra partition pruning drills"}
         tmp = Path(tempfile.mkdtemp())
         with mock.patch.object(store, "STATE", tmp / "state"), mock.patch.object(store, "OUT", tmp / "out"):
-            llm.set_fake(fakes.fake)
+            llm.set_fake(lambda *a: (_ for _ in ()).throw(AssertionError("no model call expected")))
             try:
                 offer = lead_magnet.reel_offer(lesson, {})
                 self.assertFalse((lead_magnet.ROOT / "docs" / offer["pdf"]).exists())
                 pages = lead_magnet.peek_pages(lesson, offer, fakes.script(), tmp / "peek")
                 self.assertEqual(len(pages), 3)
-                from agents import study_guide
-                part = study_guide.load_partial(offer["keyword"])
-                self.assertEqual(len(part["chapters"]), 1)
-                self.assertTrue((tmp / "out" / "results" / f"study-{offer['keyword'].lower()}.guide").exists())
-                data = lead_magnet.build_reel_pdf(lesson, offer)
-                d = lead_magnet.read_design(data)
-                self.assertEqual(d["palette"], part["design"]["palette"])
-                self.assertEqual(d["cover"], part["design"]["cover"])
+                for f in pages:
+                    self.assertTrue(Path(f).exists())
             finally:
                 llm.set_fake(None)
 

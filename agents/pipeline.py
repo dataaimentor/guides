@@ -361,15 +361,19 @@ def finalize(lesson_id: str) -> dict:
         offer = lead_magnet.reel_offer(L["lesson"], lead_magnet.load_registry(store.STATE))
         if offer.get("specific"):
             try:
-                # The study guide itself is written by the PDF rebuild workflow
-                # right after this run (free models are slow); a stand-in PDF
-                # serves until then.
+                # The free guide (max 5 pages) needs no model; its full guide is
+                # written and put on Gumroad by the books workflow.
                 pdf_path, offer["pages"] = lead_magnet.ensure_reel_pdf(
                     store.ROOT, L["lesson"], offer, script)
                 shutil.copy(pdf_path, pkg / offer["pdf"])
                 results_dir = store.OUT / "results"
                 results_dir.mkdir(parents=True, exist_ok=True)
                 shutil.copy(pdf_path, results_dir / offer["pdf"])
+                # the script, so the free guide can be rebuilt later in the reel's words
+                lead_magnet.save_script(L["lesson"], script)
+                saved = store.ROOT / "state" / "scripts" / f"{lesson_id}.json"
+                if saved.exists():
+                    shutil.copy(saved, results_dir / f"script-{lesson_id}.reelscript")
             except Exception as exc:  # noqa: BLE001 - spoken CTA already says this keyword
                 # Keep caption == spoken keyword here; collect regenerates
                 # the PDF into docs/ and the publisher verifies it (generic
