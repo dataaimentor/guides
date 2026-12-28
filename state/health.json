@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-28T06:59:41Z",
+  "checked": "2026-12-28T11:04:51Z",
   "level": "amber",
   "problems": [
     "last run failed for: scriptwriter",
@@ -7,15 +7,14 @@
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 3,
-  "runway_days": 3.0,
+  "ready": 2,
+  "runway_days": 2.0,
   "backlog": 29,
   "course_progress": {
-    "posted": 40,
+    "posted": 41,
     "planned_lessons": 74
   },
   "next_up": [
-    "Billions of small files: HDFS vs S3",
     "Immutable storage for raw data",
     "S3 eventual consistency causing duplicate processing"
   ],
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-27T14:26:45Z"
+      "at": "2026-12-28T11:04:51Z"
     }
   }
 }
