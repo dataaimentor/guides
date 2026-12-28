@@ -552,7 +552,7 @@
         "data-engineering--m01-t02-data-lifecycle--14"
       ],
       "nocode": false,
-      "status": "written",
+      "status": "draft",
       "planned": "2026-12-27T18:58:43+00:00",
       "design": {
         "palette": "indigo-sky",
@@ -569,7 +569,11 @@
       },
       "written": "2026-12-28T03:37:35+00:00",
       "pages": 53,
-      "cover": "docs/covers/data-engineering-m01-t02-data-lifecycle.png"
+      "cover": "docs/covers/data-engineering-m01-t02-data-lifecycle.png",
+      "product_id": "RppUUY7VWfYRdlgQkfusLg==",
+      "url": "https://dataaimentor.gumroad.com/l/nvsiy",
+      "drafted": "2026-12-28T03:37:39+00:00",
+      "images": true
     },
     "data-engineering--m01-t03-core-data-formats": {
       "key": "data-engineering--m01-t03-core-data-formats",
