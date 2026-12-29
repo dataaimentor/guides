@@ -1,0 +1,24 @@
+{
+  "query": "Dimensional model in Snowflake vs DynamoDB",
+  "fetched": "2026-12-29T03:12:41Z",
+  "results": [
+    {
+      "title": "A comparison of optimisation algorithms for high-dimensional particle and astrophysics applications",
+      "url": "http://arxiv.org/abs/2101.04525v2",
+      "publisher": "arXiv",
+      "date": "2021-01-12",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Optimisation problems are ubiquitous in particle and astrophysics, and involve locating the optimum of a complicated function of many parameters that may be computationally expensive to evaluate. We describe a number of global optimisation algorithms that are not yet widely used in particle astrophysics, benchmark them against random sampling and existing techniques, and perform a detailed comparison of their performance on a range of test functions. These include four analytic test functions of varying dimensionality, and a realistic example derived from a recent global fit of weak-scale supersymmetry. Although the best algorithm to use depends on the function being investigated, we are abl",
+      "source": "arxiv"
+    },
+    {
+      "title": "Isometric embeddings of snowflakes into finite-dimensional Banach spaces",
+      "url": "http://arxiv.org/abs/1609.03377v1",
+      "publisher": "arXiv",
+      "date": "2016-09-12",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We consider a general notion of snowflake of a metric space by composing the distance by a nontrivial concave function. We prove that a snowflake of a metric space $X$ isometrically embeds into some finite-dimensional normed space if and only if $X$ is finite. In the case of power functions we give a uniform bound on the cardinality of $X$ depending only on the power exponent and the dimension of the vector space.",
+      "source": "arxiv"
+    }
+  ]
+}
