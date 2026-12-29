@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 62,
+  "runs": 63,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-29T10:41:37Z",
+      "finished": "2026-12-29T10:41:53Z",
+      "seconds": 16.85,
+      "run_id": "52503152492",
+      "error": null,
+      "log": [
+        "released reel-2026-12-29-immutable-storage-for-raw-data - Zapier posts it to Instagram; saved archive/reel-2026-12-29-immutable-storage-for-raw-data.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-29-immutable-storage-for-raw-data",
+          "title": "Immutable storage for raw data",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-29-immutable-storage-for-raw-data",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,44 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "failed",
-      "started": "2026-12-23T09:43:07Z",
-      "finished": "2026-12-23T09:43:07Z",
-      "seconds": 0.0,
-      "run_id": "51300549728",
-      "error": "RuntimeError: Buffer empty: no approved reel to publish",
-      "log": [
-        "nothing approved in the buffer - skipping this slot"
-      ],
-      "decisions": {
-        "published": null
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-28T11:04:34Z",
-    "finished": "2026-12-28T11:04:51Z",
-    "seconds": 17.55,
-    "run_id": "52281501590",
+    "started": "2026-12-29T10:41:37Z",
+    "finished": "2026-12-29T10:41:53Z",
+    "seconds": 16.85,
+    "run_id": "52503152492",
     "error": null,
     "log": [
-      "released reel-2026-12-28-billions-of-small-files-hdfs-vs-s3 - Zapier posts it to Instagram; saved archive/reel-2026-12-28-billions-of-small-files-hdfs-vs-s3.mp4"
+      "released reel-2026-12-29-immutable-storage-for-raw-data - Zapier posts it to Instagram; saved archive/reel-2026-12-29-immutable-storage-for-raw-data.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-28-billions-of-small-files-hdfs-vs-s3",
-        "title": "Billions of small files: HDFS vs S3",
+        "tag": "reel-2026-12-29-immutable-storage-for-raw-data",
+        "title": "Immutable storage for raw data",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-28-billions-of-small-files-hdfs-vs-s3",
+        "tag": "reel-2026-12-29-immutable-storage-for-raw-data",
         "verified": true,
         "attempt": 1
       }
@@ -336,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-28T11:04:51Z"
+  "updated": "2026-12-29T10:41:53Z"
 }
