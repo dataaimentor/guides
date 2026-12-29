@@ -1,8 +1,45 @@
 {
   "agent": "engagement_analyst",
-  "runs": 23,
+  "runs": 24,
   "failures": 0,
   "recent": [
+    {
+      "subject": "daily scores",
+      "status": "ok",
+      "started": "2026-12-29T02:20:19Z",
+      "finished": "2026-12-29T02:21:19Z",
+      "seconds": 60.45,
+      "run_id": "52432175602",
+      "error": null,
+      "log": [
+        "windsor failed: TimeoutError: The read operation timed out",
+        "graph: not configured or returned nothing",
+        "no live source answered; scoring from saved snapshots",
+        "scored 98 reels (45 from the pipeline) from snapshot; 5 insights saved to shared memory"
+      ],
+      "decisions": {
+        "source": "snapshot",
+        "scored": {
+          "reels": 98,
+          "pipeline_reels": 45,
+          "too_new": 0
+        },
+        "top_formats": [
+          "master_explainer",
+          "agent_lesson",
+          "roadmap_guide"
+        ],
+        "insights": [
+          "agent lesson reels keep 12% of viewers past 3 seconds (45 reels) vs 8% for comment keyword pdf; channel average 11%.",
+          "Best format by saves, shares and watch time: master explainer (score 0.40, 19 reels).",
+          "Strong opening: 'Myth: you must version tables after change' kept 23% past 3s, 3.7s average watch.",
+          "Strong opening: '📘 Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.' kept 21% past 3s, 4.3s average watch.",
+          "Hook pattern costly_mistake leads the hook test: 15% past 3s over 9 reels (pipeline average 12%)."
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "daily scores",
       "status": "ok",
@@ -475,77 +512,40 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "daily scores",
-      "status": "ok",
-      "started": "2026-12-18T05:59:58Z",
-      "finished": "2026-12-18T06:00:01Z",
-      "seconds": 2.65,
-      "run_id": "50236404484",
-      "error": null,
-      "log": [
-        "windsor failed: RuntimeError: HTTP 400: {\"error\":\"Instagram account 17841476956181310: Instagram Insights Media API endpoint does not support the metrics: reposts. Please refer to https://de",
-        "graph: not configured or returned nothing",
-        "no live source answered; scoring from saved snapshots",
-        "scored 36 reels (4 from the pipeline) from snapshot; 5 insights saved to shared memory"
-      ],
-      "decisions": {
-        "source": "snapshot",
-        "scored": {
-          "reels": 36,
-          "pipeline_reels": 4,
-          "too_new": 0
-        },
-        "top_formats": [
-          "agent_lesson",
-          "master_explainer",
-          "roadmap_guide"
-        ],
-        "insights": [
-          "agent lesson reels keep 18% of viewers past 3 seconds (4 reels) vs 8% for comment keyword pdf; channel average 11%.",
-          "Best format by saves, shares and watch time: agent lesson (score 0.43, 4 reels).",
-          "Strong opening: 'Raw CSV dumps crash pipelines' kept 27% past 3s, 4.0s average watch.",
-          "Strong opening: 'Batch is cheaper? Think again.' kept 21% past 3s, 4.7s average watch.",
-          "Hook pattern contrarian leads the hook test: 21% past 3s over 1 reels (pipeline average 18%)."
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "daily scores",
     "status": "ok",
-    "started": "2026-12-27T19:40:23Z",
-    "finished": "2026-12-27T19:41:23Z",
-    "seconds": 60.49,
-    "run_id": "52161145828",
+    "started": "2026-12-29T02:20:19Z",
+    "finished": "2026-12-29T02:21:19Z",
+    "seconds": 60.45,
+    "run_id": "52432175602",
     "error": null,
     "log": [
       "windsor failed: TimeoutError: The read operation timed out",
       "graph: not configured or returned nothing",
       "no live source answered; scoring from saved snapshots",
-      "scored 96 reels (43 from the pipeline) from snapshot; 5 insights saved to shared memory"
+      "scored 98 reels (45 from the pipeline) from snapshot; 5 insights saved to shared memory"
     ],
     "decisions": {
       "source": "snapshot",
       "scored": {
-        "reels": 96,
-        "pipeline_reels": 43,
-        "too_new": 2
+        "reels": 98,
+        "pipeline_reels": 45,
+        "too_new": 0
       },
       "top_formats": [
         "master_explainer",
-        "roadmap_guide",
-        "agent_lesson"
+        "agent_lesson",
+        "roadmap_guide"
       ],
       "insights": [
-        "agent lesson reels keep 12% of viewers past 3 seconds (43 reels) vs 8% for comment keyword pdf; channel average 11%.",
-        "Best format by saves, shares and watch time: master explainer (score 0.39, 19 reels).",
+        "agent lesson reels keep 12% of viewers past 3 seconds (45 reels) vs 8% for comment keyword pdf; channel average 11%.",
+        "Best format by saves, shares and watch time: master explainer (score 0.40, 19 reels).",
         "Strong opening: 'Myth: you must version tables after change' kept 23% past 3s, 3.7s average watch.",
-        "Strong opening: 'Batch is cheaper? Think again.' kept 20% past 3s, 4.7s average watch.",
-        "Hook pattern costly_mistake leads the hook test: 14% past 3s over 8 reels (pipeline average 12%)."
+        "Strong opening: '📘 Comment NULL2 and I'll DM you the free 30-page:null Guide PDF.' kept 21% past 3s, 4.3s average watch.",
+        "Hook pattern costly_mistake leads the hook test: 15% past 3s over 9 reels (pipeline average 12%)."
       ]
     },
     "models": [],
@@ -554,5 +554,5 @@
   "name": "Engagement Analyst",
   "role": "Scores reels from Instagram results and runs the hook A/B test",
   "color": "#0f9d58",
-  "updated": "2026-12-27T19:41:23Z"
+  "updated": "2026-12-29T02:21:19Z"
 }
