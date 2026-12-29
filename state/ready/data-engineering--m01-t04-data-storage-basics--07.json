@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--07",
+  "title": "Dimensional model in Snowflake vs DynamoDB",
+  "domain": "data-engineering",
+  "run_id": "52438973868",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--07",
+  "sha256": "60a0157230d0a62377eb6b5dddee810fdde3197ed54d45a022ddcb85addfc01e",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Get sub‑second lookups in DynamoDB without extra code – just design the composite key.",
+    "pattern": "result_no_extra",
+    "score": 8.0,
+    "why": "Delivers instant performance without additional tooling.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "exploit",
+      "arm": "result_no_extra",
+      "cover_arm": "warning",
+      "theta": 0.1148
+    },
+    "cover_style": "warning",
+    "cover_title": "Sub‑second lookups now – no extra code"
+  },
+  "caption_preview": "📘 Comment DIMENSIONAL (any word works) and I'll DM you the free 5-page Dimensional model in Snowflake vs DynamoDB Guide PDF.\n\nSub‑second lookups now – no extra ",
+  "created": "2026-12-29T03:47:41Z",
+  "meta": {
+    "format": "Myth vs fact",
+    "device": "compare",
+    "sources": 0,
+    "template": "blueprint",
+    "critique": "on",
+    "critique_points": 0
+  },
+  "lead_magnet": {
+    "keyword": "DIMENSIONAL",
+    "title": "Dimensional model in Snowflake vs DynamoDB Guide",
+    "pdf": "reel-dimensional.pdf",
+    "pages": 5,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--07",
+    "specific": true
+  }
+}

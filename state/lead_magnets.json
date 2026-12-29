@@ -130,5 +130,17 @@
     "title": "S3 eventual consistency causing duplicate processing Guide",
     "pdf": "reel-eventual.pdf",
     "pages": 5
+  },
+  "data-engineering--m01-t04-data-storage-basics--06": {
+    "keyword": "ACID",
+    "title": "ACID vs BASE for analytics workloads Guide",
+    "pdf": "reel-acid.pdf",
+    "pages": 5
+  },
+  "data-engineering--m01-t04-data-storage-basics--07": {
+    "keyword": "DIMENSIONAL",
+    "title": "Dimensional model in Snowflake vs DynamoDB Guide",
+    "pdf": "reel-dimensional.pdf",
+    "pages": 5
   }
 }

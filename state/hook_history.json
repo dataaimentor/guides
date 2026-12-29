@@ -268,5 +268,17 @@
     "pattern": "worst_advice",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--05"
+  },
+  {
+    "spoken": "BASE gives you double the query speed without adding any servers.",
+    "pattern": "result_no_extra",
+    "cover_style": "number",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--06"
+  },
+  {
+    "spoken": "Get sub‑second lookups in DynamoDB without extra code – just design the composite key.",
+    "pattern": "result_no_extra",
+    "cover_style": "warning",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--07"
   }
 ]

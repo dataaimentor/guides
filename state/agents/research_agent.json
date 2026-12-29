@@ -1,8 +1,64 @@
 {
   "agent": "research_agent",
-  "runs": 91,
+  "runs": 93,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-29T03:12:40Z",
+      "finished": "2026-12-29T03:12:43Z",
+      "seconds": 3.81,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "A metric space's snowflake transformation uses a concave function to modify distances, embedding only finite spaces into finite-dimensional normed spaces.",
+          "Data orientation describes how tabular data is stored, commonly as column‑oriented or row‑oriented structures.",
+          "Data centers host servers, storage, networking, power, cooling, and security to support digital information processing.",
+          "Proximal Gradient Descent is used for data‑parallel optimization, while Coordinate Descent suits sample‑parallel scenarios."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-29T03:12:35Z",
+      "finished": "2026-12-29T03:12:40Z",
+      "seconds": 4.15,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 7,
+          "approved": 6
+        },
+        "facts": [
+          "Databricks, founded by Apache Spark creators, provides cloud‑based data analytics services that often prioritize performance over strict ACID guarantees.",
+          "Scalable databases use techniques like serverless architectures, balancing constant marginal cost with availability, aligning with BASE principles.",
+          "Evolutionary analytics involves iterative queries on fresh data, favoring eventual consistency to enable rapid insight revisions.",
+          "Total cost of ownership, not just infrastructure spend, is crucial when choosing BASE‑oriented analytics solutions."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ACID vs BASE for analytics workloads",
       "status": "ok",
@@ -265,85 +321,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T14:40:10Z",
-      "finished": "2026-12-25T14:40:14Z",
-      "seconds": 3.72,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "Wikipedia lists multiple meanings for 'null', including the concept of no value or empty reference.",
-          "The 'null²' pavilion, designed by Yoichi Ochiai, was exhibited at Expo 2025 Osaka on Yumeshima Island.",
-          "Lovelock models use radial null‑null Einstein tensor components to prove a Birkhoff‑like theorem for these theories.",
-          "In Kerr‑star spacetime, null geodesics cannot be closed nor confined to any compact subset."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:15:01Z",
-      "finished": "2026-12-24T21:15:07Z",
-      "seconds": 6.2,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 10,
-          "approved": 6
-        },
-        "facts": [
-          "A scenario refers to a possible situation or sequence of events.",
-          "Dream Scenario (2023) is a surreal comedy where Nicolas Cage’s professor character appears in others’ dreams.",
-          "AutoMine mines high‑value, safety‑critical driving scenarios using LLMs and VLMs, scoring 36.38 HOTA‑Temporal at CVPR 2026.",
-          "Six new MSSM Higgs‑boson benchmark scenarios align with LHC Run 2 data and include a scalar matching the observed Higgs."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ACID vs BASE for analytics workloads",
+    "subject": "Dimensional model in Snowflake vs DynamoDB",
     "status": "ok",
-    "started": "2026-12-27T21:09:20Z",
-    "finished": "2026-12-27T21:09:23Z",
-    "seconds": 3.88,
-    "run_id": "52171754291",
+    "started": "2026-12-29T03:12:40Z",
+    "finished": "2026-12-29T03:12:43Z",
+    "seconds": 3.81,
+    "run_id": "52438973868",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 7,
+        "found": 6,
         "approved": 6
       },
       "facts": [
-        "Databricks offers cloud analytics built on Apache Spark, prioritizing high throughput over strict ACID guarantees.",
-        "Scalable databases aim for near‑constant marginal cost, often using serverless designs that trade full ACID compliance for availability.",
-        "Evolutionary analytics requires continuous query adjustments, making eventual consistency acceptable for faster insights.",
-        "Serverless databases lower infrastructure expenses, prompting careful total cost of ownership analysis beyond raw compute costs."
+        "A metric space's snowflake transformation uses a concave function to modify distances, embedding only finite spaces into finite-dimensional normed spaces.",
+        "Data orientation describes how tabular data is stored, commonly as column‑oriented or row‑oriented structures.",
+        "Data centers host servers, storage, networking, power, cooling, and security to support digital information processing.",
+        "Proximal Gradient Descent is used for data‑parallel optimization, while Coordinate Descent suits sample‑parallel scenarios."
       ]
     },
     "models": [
@@ -354,5 +354,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-27T21:50:47Z"
+  "updated": "2026-12-29T03:48:32Z"
 }

@@ -1,8 +1,59 @@
 {
   "agent": "copyright_guard",
-  "runs": 79,
+  "runs": 81,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-29T03:12:43Z",
+      "finished": "2026-12-29T03:12:43Z",
+      "seconds": 0.03,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-29T03:12:40Z",
+      "finished": "2026-12-29T03:12:40Z",
+      "seconds": 0.03,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "arXiv (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "ACID vs BASE for analytics workloads",
       "status": "ok",
@@ -247,76 +298,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:15:07Z",
-      "finished": "2026-12-24T21:15:07Z",
-      "seconds": 0.02,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:15:01Z",
-      "finished": "2026-12-24T21:15:01Z",
-      "seconds": 0.02,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "arxiv.org (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ACID vs BASE for analytics workloads",
+    "subject": "Dimensional model in Snowflake vs DynamoDB",
     "status": "ok",
-    "started": "2026-12-27T21:09:23Z",
-    "finished": "2026-12-27T21:09:23Z",
+    "started": "2026-12-29T03:12:43Z",
+    "finished": "2026-12-29T03:12:43Z",
     "seconds": 0.03,
-    "run_id": "52171754291",
+    "run_id": "52438973868",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 3 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
+          "arXiv (open)",
           "Wikipedia (open)",
           "Wikipedia (open)",
           "arXiv (open)"
@@ -329,5 +329,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-27T21:50:47Z"
+  "updated": "2026-12-29T03:48:32Z"
 }

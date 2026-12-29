@@ -1,0 +1,96 @@
+{
+ "scenes": [
+  {
+   "type": "compare",
+   "narration": "Same data, two very different shapes. Snowflake uses a star schema with SQL joins. DynamoDB uses key-value lookups with global secondary indexes.",
+   "content": {
+    "headline": "==Star Schema== vs Key-Value",
+    "left_label": "Snowflake",
+    "right_label": "DynamoDB",
+    "rows": [
+     [
+      "Fact + Dim tables",
+      "Composite PK + GSI"
+     ],
+     [
+      "SQL JOINs",
+      "Key-value lookups"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "code",
+   "narration": "In Snowflake, you define explicit tables. The fact table holds the events; dimensions hold the context. Joins connect them at query time.",
+   "content": {
+    "headline": "Snowflake: ==Explicit Schema==",
+    "filename": "schema.sql",
+    "lines": [
+     "CREATE TABLE sales_fact (",
+     "  order_id INT,",
+     "  customer_id INT,",
+     "  amount DECIMAL(10,2)",
+     ");"
+    ],
+    "highlight": [
+     1,
+     2
+    ],
+    "note": "Join to customer_dim for details"
+   }
+  },
+  {
+   "type": "code",
+   "narration": "In DynamoDB, you flatten the context into the key. A composite key like CUSTOMER#123 lets you find all orders for one customer instantly.",
+   "content": {
+    "headline": "DynamoDB: ==Key-Value== Access",
+    "filename": "put_item.py",
+    "lines": [
+     "table.put_item(Item={",
+     "  'pk': 'CUSTOMER#123',",
+     "  'sk': 'ORDER#456',",
+     "  'amount': 50.00",
+     "})"
+    ],
+    "highlight": [
+     2
+    ],
+    "note": "GSI for other dimension lookups"
+   }
+  },
+  {
+   "type": "compare",
+   "narration": "Snowflake scales compute: you pay for the query. DynamoDB scales reads and writes: you pay for the throughput. Pick based on your access pattern.",
+   "content": {
+    "headline": "Scaling ==Model==",
+    "left_label": "Snowflake",
+    "right_label": "DynamoDB",
+    "rows": [
+     [
+      "Scales compute",
+      "Scales reads/writes"
+     ],
+     [
+      "Complex joins",
+      "Simple lookups"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "recap",
+   "narration": "Star schema for analytics. Key-value for transactional speed. Match the model to your query pattern. Comment any word for the free PDF guide, and follow @dataaimentor.",
+   "content": {
+    "headline": "Key Takeaways",
+    "items": [
+     "Snowflake: SQL joins",
+     "DynamoDB: Key lookups"
+    ],
+    "cta": "Save for your next design"
+   }
+  }
+ ],
+ "question": "Which handles joins better?",
+ "format": "Myth vs fact",
+ "device": "compare"
+}

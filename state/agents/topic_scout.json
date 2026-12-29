@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 76,
+  "runs": 77,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2026-12",
+      "status": "ok",
+      "started": "2026-12-29T03:12:35Z",
+      "finished": "2026-12-29T03:12:35Z",
+      "seconds": 0.02,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "Data Engineering: 29 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Data Engineering",
+        "backlog": 29,
+        "next_lessons": [
+          "ACID vs BASE for analytics workloads",
+          "Dimensional model in Snowflake vs DynamoDB",
+          "Scaling joins across sharded PostgreSQL clusters",
+          "Deadlock spikes after nightly ETL load",
+          "Cost vs performance matrix"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +302,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-21T21:16:52Z",
-      "finished": "2026-12-21T21:16:52Z",
-      "seconds": 0.01,
-      "run_id": "50900989792",
-      "error": null,
-      "log": [
-        "Data Engineering: 43 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 43,
-        "next_lessons": [
-          "Great Expectations Suite for JSON Logs",
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2026-12",
     "status": "ok",
-    "started": "2026-12-27T21:09:14Z",
-    "finished": "2026-12-27T21:09:14Z",
+    "started": "2026-12-29T03:12:35Z",
+    "finished": "2026-12-29T03:12:35Z",
     "seconds": 0.02,
-    "run_id": "52171754291",
+    "run_id": "52438973868",
     "error": null,
     "log": [
-      "Data Engineering: 30 lessons waiting (target 14)"
+      "Data Engineering: 29 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Data Engineering",
-      "backlog": 30,
+      "backlog": 29,
       "next_lessons": [
-        "S3 eventual consistency causing duplicate processing",
         "ACID vs BASE for analytics workloads",
         "Dimensional model in Snowflake vs DynamoDB",
         "Scaling joins across sharded PostgreSQL clusters",
-        "Deadlock spikes after nightly ETL load"
+        "Deadlock spikes after nightly ETL load",
+        "Cost vs performance matrix"
       ]
     },
     "models": [],
@@ -332,5 +332,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-27T21:50:47Z"
+  "updated": "2026-12-29T03:48:32Z"
 }

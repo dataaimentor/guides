@@ -1,0 +1,75 @@
+{
+ "scenes": [
+  {
+   "type": "replace",
+   "narration": "First, stop assuming every query needs ACID; analytics often work fine with BASE, trading strict consistency for speed.",
+   "content": {
+    "badge": "#01",
+    "old": "Assume ACID",
+    "new": "Use BASE",
+    "headline": "Swap consistency mindset",
+    "sub": "Eventual consistency OK"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Second, dashboards need high availability; BASE lets your system stay responsive even when a partition occurs.",
+   "content": {
+    "badge": "#02",
+    "old": "Zero loss",
+    "new": "High uptime",
+    "headline": "Shift focus for dashboards",
+    "sub": "Uptime over strictness"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Third, raw event logs require rapid ingest; a NoSQL store like Cassandra writes cheap and scales horizontally.",
+   "content": {
+    "badge": "#03",
+    "old": "SQL DB",
+    "new": "NoSQL store",
+    "headline": "Choose fast ingest",
+    "sub": "Cheap horizontal writes"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Fourth, if your SLA tolerates data a few minutes old, BASE is a better fit; ACID is overkill.",
+   "content": {
+    "badge": "#04",
+    "old": "Sec fresh",
+    "new": "Min fresh",
+    "headline": "Match SLA",
+    "sub": "Minutes freshness OK"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Finally, choose the consistency model that matches your freshness and reliability requirements, not a one‑size‑fits‑all approach.",
+   "content": {
+    "badge": "#05",
+    "old": "One size",
+    "new": "Use case",
+    "headline": "Pick the right model",
+    "sub": "Align with freshness"
+   }
+  },
+  {
+   "type": "recap",
+   "narration": "Remember: BASE gives you availability and speed, ACID guarantees safety; align the model with your freshness SLA. Comment any word for the free PDF guide, and follow @dataaimentor.",
+   "content": {
+    "headline": "Key takeaways",
+    "items": [
+     "BASE = availability & speed for analytics",
+     "ACID = transactional safety",
+     "Match model to SLA freshness"
+    ],
+    "cta": "Save this for your interview"
+   }
+  }
+ ],
+ "question": "For a real‑time dashboard, would you pick BASE or ACID?",
+ "format": "replace",
+ "device": "swap list"
+}

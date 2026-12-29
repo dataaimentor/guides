@@ -1,8 +1,81 @@
 {
   "agent": "scriptwriter",
-  "runs": 291,
+  "runs": 293,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-29T03:15:04Z",
+      "finished": "2026-12-29T03:16:18Z",
+      "seconds": 73.53,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Myth vs fact / compare] 5 scenes, 117 words: compare > code > code > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9b8b9ffbb0ba",
+          "1f9a2acfced3",
+          "f8908cd216a9",
+          "6705ea51d03b",
+          "4927dfe9f47a"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Myth vs fact",
+          "device": "compare"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-29T03:15:01Z",
+      "finished": "2026-12-29T03:38:00Z",
+      "seconds": 1378.65,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "editor: 2 fixes applied: Scene 3 on‑screen text \"BASE stores like Cassandra scale cheap writes\" exceeds 6 words; shorten to 6 or fewer words. Scene 4 on‑screen text \"Choose BASE for minutes freshness, ACID for zero loss\" exce",
+        "[replace / swap list] 6 scenes, 113 words: replace > replace > replace > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "ed36ad5c149e",
+          "8a7ee8fc724d",
+          "32e4cde555a8",
+          "65edcdee75ef",
+          "9d8050c0af99"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 2
+        },
+        "format": {
+          "format": "replace",
+          "device": "swap list"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 7
+    },
     {
       "subject": "ACID vs BASE for analytics workloads",
       "status": "failed",
@@ -317,102 +390,46 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 9
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T14:42:16Z",
-      "finished": "2026-12-25T15:09:43Z",
-      "seconds": 1647.69,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten on‑screen text in scenes 2‑4 to 6 words or fewer. 2. Replace the sentence \"Jobs can re‑read original files, guaranteeing same results.\" with a concise phrase such as \"Re‑read original files",
-        "[Swap list / replace] 5 scenes, 121 words: replace > replace > replace > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "2f3189fb4866",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "9de2e31c2ea9"
-        ],
-        "research_facts": 1,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 10
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:16:54Z",
-      "finished": "2026-12-24T21:43:36Z",
-      "seconds": 1602.34,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "[scenario / replace] 7 scenes, 96 words: scenario > replace > replace > code > terminal > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "4927dfe9f47a",
-          "ccc11c1d0070"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "scenario",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b"
-      ],
-      "model_failures": 8
     }
   ],
   "last": {
-    "subject": "ACID vs BASE for analytics workloads",
-    "status": "failed",
-    "started": "2026-12-27T21:11:26Z",
-    "finished": "2026-12-27T21:50:05Z",
-    "seconds": 2318.4,
-    "run_id": "52171754291",
-    "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[0].headline: text required | glm-4.7-flash: scenes[3].value: 15 chars, max 8 | glm-4.5-flash: reply was not valid JSON (Expecting ',' delimiter: line 54 column 6 (char 1852)); it began '\\n{\\n  \"format\": \"Myth vs fact\",\\n  \"device\": \"Old → new swap with red X\",\\n  \"scenes\": [\\n    {\\n      \"type\": \"points\",\\n    '",
-    "log": [],
+    "subject": "Dimensional model in Snowflake vs DynamoDB",
+    "status": "ok",
+    "started": "2026-12-29T03:15:04Z",
+    "finished": "2026-12-29T03:16:18Z",
+    "seconds": 73.53,
+    "run_id": "52438973868",
+    "error": null,
+    "log": [
+      "editor: draft ships as written",
+      "[Myth vs fact / compare] 5 scenes, 117 words: compare > code > code > compare > recap"
+    ],
     "decisions": {
       "recalled": [
-        "8a7ee8fc724d",
-        "65edcdee75ef",
-        "14e81fe89670",
-        "eb2ab635e48d",
+        "9b8b9ffbb0ba",
+        "1f9a2acfced3",
+        "f8908cd216a9",
+        "6705ea51d03b",
         "4927dfe9f47a"
       ],
-      "research_facts": 4
+      "research_facts": 4,
+      "critique": {
+        "critique": "on",
+        "critique_points": 0
+      },
+      "format": {
+        "format": "Myth vs fact",
+        "device": "compare"
+      }
     },
-    "models": [],
-    "model_failures": 22
+    "models": [
+      "groq:openai/gpt-oss-20b",
+      "groq:qwen/qwen3.8-27b"
+    ],
+    "model_failures": 2
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-27T21:50:47Z"
+  "updated": "2026-12-29T03:48:32Z"
 }

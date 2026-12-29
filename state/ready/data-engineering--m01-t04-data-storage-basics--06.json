@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--06",
+  "title": "ACID vs BASE for analytics workloads",
+  "domain": "data-engineering",
+  "run_id": "52438973868",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--06",
+  "sha256": "60a26b2049da1917c70ef5390be567ff467aa564aef59bc52a5026e56fc99582",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "BASE gives you double the query speed without adding any servers.",
+    "pattern": "result_no_extra",
+    "score": 8.0,
+    "why": "Concrete benefit without extra cost",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "result_no_extra",
+      "cover_arm": "number",
+      "trials": 11
+    },
+    "cover_style": "number",
+    "cover_title": "BASE gives 2× speed, no extra servers"
+  },
+  "caption_preview": "📘 Comment ACID (any word works) and I'll DM you the free 5-page ACID vs BASE for analytics workloads Guide PDF.\n\nBASE gives 2× speed, no extra servers\n\nWhen you",
+  "created": "2026-12-29T03:46:27Z",
+  "meta": {
+    "format": "replace",
+    "device": "swap list",
+    "sources": 3,
+    "template": "blueprint",
+    "critique": "on",
+    "critique_points": 2
+  },
+  "lead_magnet": {
+    "keyword": "ACID",
+    "title": "ACID vs BASE for analytics workloads Guide",
+    "pdf": "reel-acid.pdf",
+    "pages": 5,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--06",
+    "specific": true
+  }
+}

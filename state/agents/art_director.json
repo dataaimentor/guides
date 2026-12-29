@@ -1,8 +1,170 @@
 {
   "agent": "art_director",
-  "runs": 111,
+  "runs": 113,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Dimensional model in Snowflake vs DynamoDB",
+      "status": "ok",
+      "started": "2026-12-29T03:40:58Z",
+      "finished": "2026-12-29T03:42:46Z",
+      "seconds": 107.78,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "Snowflake vs DynamoDB Showdown | centered / geometric / slide / mesh / light h6",
+        "illustrations: 4 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a sleek modern data lab with frosted glass walls, blue LED‑lit racks and a large digital map of cloud architecture",
+        "scene_plan": [
+          {
+            "art": "a wide view of the data lab’s glass wall, soft blue LED strips tracing the ceiling, a faint city skyline beyond, gentle morning light",
+            "mascot": "big"
+          },
+          {
+            "art": "a split view of a holographic cube on the left labeled “myth”, and a glowing cube on the right labeled “fact”, with subtle data streams swirling around, dim upper space for text",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a side‑by‑side comparison of a tangled rope (myth) and a straight cable (fact), data packets floating, with space above for labels",
+            "mascot": "corner"
+          },
+          {
+            "art": "a panoramic view of the lab’s central console bathed in warm amber light, the city window now twilight, space at top for recap text",
+            "mascot": "big"
+          }
+        ],
+        "concept": "Snowflake vs DynamoDB Showdown",
+        "brief": "Use a light, premium look with base hue 207° blue and a complementary orange accent (180° offset). Geometric sans fonts in a centered layout, calm motion. Cover: large centered title slides in, numbered badge #01 fades, soft pastel blobs behind. Compare scenes: left myth label with red X, right fact label with green check, recurring numbered badge appears top‑left, data‑stream graphics animate as voice mentions each point. Code scenes: clean code window on neutral background, highlighted line pulses when spoken. Recap: badge #03 reappears, title fades out, logo in top‑right, leaving a calm invitation to follow.",
+        "design": {
+          "layout": "centered",
+          "background": "mesh",
+          "font_pair": "geometric",
+          "transition": "slide",
+          "caption_style": "karaoke",
+          "hue_family": "h6",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ebf3f9",
+            "ink": "#0e1b25",
+            "accent": "#aa540e"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 4,
+          "planned": 4,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--07/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "ACID vs BASE for analytics workloads",
+      "status": "ok",
+      "started": "2026-12-29T03:38:05Z",
+      "finished": "2026-12-29T03:39:57Z",
+      "seconds": 111.28,
+      "run_id": "52438973868",
+      "error": null,
+      "log": [
+        "ACID vs BASE showdown | editorial / bebas / slide / blobs / dark h7 | adjusted: base_hue moved to 221 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a dimly lit data centre at night, teal server lights humming and a large glass window revealing a city skyline",
+        "scene_plan": [
+          {
+            "art": "dark data centre hallway, green LED strips along the ceiling, faint glow on a glass wall, space left for bold title",
+            "mascot": "big"
+          },
+          {
+            "art": "server rack with locked cabinets on the left, open racks on the right, light spilling onto a floating ledger icon hovering above the floor",
+            "mascot": "corner"
+          },
+          {
+            "art": "single glowing disk on a pedestal left, beside a cluster of three spinning disks right, shadows cast on concrete floor",
+            "mascot": "none"
+          },
+          {
+            "art": "massive index book closed on a table, raw CSV files streaming into a processing node, ambient neon light outlines the flow",
+            "mascot": "none"
+          },
+          {
+            "art": "two mirrored servers, one solid left, one blurred right, dotted line of logs moving from solid to blurred, floor reflected",
+            "mascot": "none"
+          },
+          {
+            "art": "tall tower of hardware on the left, grid of smaller boxes side by side on the right, spotlight on the grid",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "corner"
+          }
+        ],
+        "concept": "ACID vs BASE showdown",
+        "brief": "Use the editorial layout on a dark canvas with base hue 87 and subtle teal accents. Each replace scene opens with a numbered badge in the left margin, then a large keyword appears, followed by a red X over the old term and the new term slides in from the right as the voice names it. The badge repeats in every replace frame as the swap‑list device. Motion stays calm: slide in of badges, fade of old text, slide of new text. The recap ends with the final badge, a short takeaway line, and a small mascot in the corner, then a fade to the logo.",
+        "design": {
+          "layout": "editorial",
+          "background": "blobs",
+          "font_pair": "bebas",
+          "transition": "slide",
+          "caption_style": "lower",
+          "hue_family": "h7",
+          "mood": "dark",
+          "motion": "calm",
+          "palette": {
+            "bg": "#0d1321",
+            "ink": "#f6f7f9",
+            "accent": "#f06a4c"
+          },
+          "variety_changes": [
+            "base_hue moved to 221 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--06/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "S3 eventual consistency causing duplicate processing",
       "status": "ok",
@@ -859,211 +1021,33 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Decision matrix for storage vs transfer",
-      "status": "ok",
-      "started": "2026-12-23T10:27:20Z",
-      "finished": "2026-12-23T10:30:30Z",
-      "seconds": 190.16,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template stripes via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A minimalist, high-tech workspace with floating geometric data blocks and soft cyan ambient lighting",
-        "scene_plan": [
-          {
-            "art": "A heavy, glowing data cube balanced on a sleek, futuristic digital scale. The scale tilts slightly, showing tension. Soft cyan glow, no text, clean background.",
-            "mascot": "big"
-          },
-          {
-            "art": "A wide, horizontal tunnel of light with data packets flowing through it. The packets vary in size, showing the transfer path. Dark background, bright cyan streams.",
-            "mascot": "none"
-          },
-          {
-            "art": "A bulky, tangled ball of yarn representing messy storage, placed next to a tight, compact sphere. Contrast between chaotic and organized forms. Neutral grey background.",
-            "mascot": "none"
-          },
-          {
-            "art": "A heavy, slow-moving stone versus a fast, light feather. The stone is dark and dense, the feather is bright and airy. Split lighting to emphasize the difference.",
-            "mascot": "none"
-          },
-          {
-            "art": "Two distinct pathways diverging from a single point. One path is wide and slow, the other narrow and fast. Glowing edges, dark void background.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A clean, open desk with a single, glowing decision matrix icon. The icon is a simple grid with one cell highlighted. Soft, inviting light.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Storage versus transfer as a physical weight decision",
-        "brief": "Vivid, high-contrast design rooted in a cool cyan base with magenta accents. Use a clean, centered layout with bold editorial typography to ensure maximum legibility on mobile. The recurring device is a numbered badge (#01, #02) that stamps onto the screen to mark each decision point. Start with a cover where a heavy data block sits on a digital scale, commanding attention with a stark question. In the flow scene, arrows pulse to show data movement. For replace scenes, old formats are struck through with a red X as the badge increments. The compare scene splits the screen to show size vs. speed. Code and terminal scenes remain clean, highlighting specific JSON and Parquet lines. The recap ends with the mentor pointing to a 'follow' badge, reinforcing the decision framework.",
-        "design": {
-          "layout": "centered",
-          "background": "solid",
-          "font_pair": "editorial",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h8",
-          "mood": "vivid",
-          "motion": "medium",
-          "palette": {
-            "bg": "#681fc1",
-            "ink": "#ffffff",
-            "accent": "#bafb6a"
-          },
-          "variety_changes": [
-            "base_hue moved to 267 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 6,
-          "models": []
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--08/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
-    },
-    {
-      "subject": "Broken Avro schema causing downstream failures",
-      "status": "ok",
-      "started": "2026-12-23T10:23:43Z",
-      "finished": "2026-12-23T10:26:32Z",
-      "seconds": 168.87,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template stripes via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A quiet night‑shift data centre, rows of humming servers bathed in teal glow, with a large window showing a city skyline.",
-        "scene_plan": [
-          {
-            "art": "A wide‑angle view of the data‑centre floor, dimly lit racks stretching into depth, a soft teal mesh overlay on the ceiling, space for bold headline.",
-            "mascot": "big"
-          },
-          {
-            "art": "A close‑up of a server rack door ajar, a cracked Avro file icon flickering on the screen, teal backlight highlighting the fault.",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A split panel showing two tiles: left a red X over a tangled schema diagram, right a clean green check on a tidy schema, badge #01 centered.",
-            "mascot": "none"
-          },
-          {
-            "art": "Another panel replaces the old data‑flow arrow with a straight green arrow, old arrow crossed out in red, badge updates to #02.",
-            "mascot": "none"
-          },
-          {
-            "art": "A dark slate canvas with a glowing badge #02 in the center, a short follow‑prompt text below, subtle mesh pattern.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Broken schema, broken pipeline",
-        "brief": "Use a dark slate background with a muted teal accent hue 110. The numbered badge #01 sits in the upper‑right corner of every frame, pulsing in when mentioned. Cover shows a bold poster‑style headline in oversized uppercase, the badge larger, and a subtle mesh pattern; the mascot stands big bottom‑left. Scenario illustration places a dim data‑center rack with a broken Avro file icon on a server screen; the badge appears, then slides in as voice says “broken schema”. Terminal scene is a clean code window where typed commands appear line by line, badge stays static. Each replace scene swaps a red X over the old schema tile with a green check, badge updates. Recap fades to the badge and a short call‑to‑follow text, leaving a calm lingering pulse.",
-        "design": {
-          "layout": "terminal",
-          "background": "mesh",
-          "font_pair": "poster",
-          "transition": "zoom",
-          "caption_style": "block",
-          "hue_family": "h8",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#0e0d21",
-            "ink": "#f6f6f9",
-            "accent": "#e5f04c"
-          },
-          "variety_changes": [
-            "base_hue moved to 244 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--07/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "S3 eventual consistency causing duplicate processing",
+    "subject": "Dimensional model in Snowflake vs DynamoDB",
     "status": "ok",
-    "started": "2026-12-27T21:12:20Z",
-    "finished": "2026-12-27T21:14:06Z",
-    "seconds": 106.44,
-    "run_id": "52171754291",
+    "started": "2026-12-29T03:40:58Z",
+    "finished": "2026-12-29T03:42:46Z",
+    "seconds": 107.78,
+    "run_id": "52438973868",
     "error": null,
     "log": [
-      "Duplicate S3 writes echo | cards / wide / cut / diagonal / vivid h4 | adjusted: base_hue moved to 141 (away from recent colours)",
-      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "Snowflake vs DynamoDB Showdown | centered / geometric / slide / mesh / light h6",
+      "illustrations: 4 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a modern data‑center hallway with blue‑lit server racks and a glass wall overlooking a city skyline",
+      "world": "a sleek modern data lab with frosted glass walls, blue LED‑lit racks and a large digital map of cloud architecture",
       "scene_plan": [
         {
-          "art": "a sleek data‑center corridor, rows of humming servers bathed in cool blue light, a glass window framing a sunrise cityscape",
+          "art": "a wide view of the data lab’s glass wall, soft blue LED strips tracing the ceiling, a faint city skyline beyond, gentle morning light",
           "mascot": "big"
         },
         {
-          "art": "a glass tank spilling liquid into two identical transparent containers, one overflowing, under soft overhead lighting, camera angled low to show both vessels",
+          "art": "a split view of a holographic cube on the left labeled “myth”, and a glowing cube on the right labeled “fact”, with subtle data streams swirling around, dim upper space for text",
           "mascot": "corner"
         },
         {
-          "art": "an old cracked hard drive on the left, a new sleek SSD on the right, a thin red X crossing the old, soft light highlighting the new",
-          "mascot": "none"
-        },
-        {
-          "art": "a hand‑drawn calendar page with a single checkmark beside a massive cloud‑based orchestrator diagram, red X over the calendar, gentle glow on the cloud",
-          "mascot": "none"
-        },
-        {
           "art": null,
           "mascot": "none"
         },
@@ -1072,44 +1056,42 @@
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "a calm data‑center control room with a large monitor displaying a checkmark, ambient light, perspective from behind the presenter",
+          "art": "a side‑by‑side comparison of a tangled rope (myth) and a straight cable (fact), data packets floating, with space above for labels",
           "mascot": "corner"
+        },
+        {
+          "art": "a panoramic view of the lab’s central console bathed in warm amber light, the city window now twilight, space at top for recap text",
+          "mascot": "big"
         }
       ],
-      "concept": "Duplicate S3 writes echo",
-      "brief": "Use vivid palette based on base hue 7 with complementary accent at 180°. Background is diagonal pattern in muted gray. Card layout gives floating surfaces with soft drop shadow. Cover shows large numbered badge #01 in top‑center, bold serif headline with one *italic accent* word, and a bright sticker graphic that slides in as voice says the title. Each scene uses a single floating card; first focus is the label (hook, scenario, replace, terminal, code, flow, recap) which fades in when spoken. The numbered badge repeats in the top‑right corner of every card. Final frame holds the badge, recap text and a subtle push of the logo, leaving a calm call to follow.",
+      "concept": "Snowflake vs DynamoDB Showdown",
+      "brief": "Use a light, premium look with base hue 207° blue and a complementary orange accent (180° offset). Geometric sans fonts in a centered layout, calm motion. Cover: large centered title slides in, numbered badge #01 fades, soft pastel blobs behind. Compare scenes: left myth label with red X, right fact label with green check, recurring numbered badge appears top‑left, data‑stream graphics animate as voice mentions each point. Code scenes: clean code window on neutral background, highlighted line pulses when spoken. Recap: badge #03 reappears, title fades out, logo in top‑right, leaving a calm invitation to follow.",
       "design": {
-        "layout": "cards",
-        "background": "diagonal",
-        "font_pair": "wide",
-        "transition": "cut",
-        "caption_style": "reveal",
-        "hue_family": "h4",
-        "mood": "vivid",
-        "motion": "medium",
+        "layout": "centered",
+        "background": "mesh",
+        "font_pair": "geometric",
+        "transition": "slide",
+        "caption_style": "karaoke",
+        "hue_family": "h6",
+        "mood": "light",
+        "motion": "calm",
         "palette": {
-          "bg": "#116930",
-          "ink": "#ffffff",
-          "accent": "#ffe14d"
+          "bg": "#ebf3f9",
+          "ink": "#0e1b25",
+          "accent": "#aa540e"
         },
-        "variety_changes": [
-          "base_hue moved to 141 (away from recent colours)"
-        ]
+        "variety_changes": []
       },
       "illustrations": {
-        "made": 5,
-        "planned": 5,
+        "made": 4,
+        "planned": 4,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--05/design/cover_plate.png",
+        "template": "blueprint",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--07/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1122,5 +1104,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-27T21:50:47Z"
+  "updated": "2026-12-29T03:48:32Z"
 }
