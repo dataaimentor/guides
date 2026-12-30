@@ -1,6 +1,101 @@
 {
-  "updated": "2026-12-29T02:21:19Z",
+  "updated": "2026-12-30T00:28:19Z",
   "reels": [
+    {
+      "id": "18140120804498474",
+      "ts": "2026-12-29T10:58:53+0000",
+      "title": "Immutable storage for raw data",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t04-data-storage-basics--01",
+      "hook_pattern": "start_over",
+      "cover_style": "versus",
+      "critique": "on",
+      "views": 75.0,
+      "reach": 61.0,
+      "saves": 0.0,
+      "shares": 1.0,
+      "retention": 0.086,
+      "watch_s": 1.82,
+      "engagement": 0.0656,
+      "score": 0.3407
+    },
+    {
+      "id": "18099243884498393",
+      "ts": "2026-12-28T11:19:07+0000",
+      "title": "Billions of small files: HDFS vs S3",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t04-data-storage-basics--04",
+      "hook_pattern": "before_after",
+      "cover_style": "warning",
+      "critique": "off",
+      "views": 112.0,
+      "reach": 99.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "retention": 0.077,
+      "watch_s": 2.17,
+      "engagement": 0.0303,
+      "score": 0.2305
+    },
+    {
+      "id": "18137800393806612",
+      "ts": "2026-12-27T14:37:57+0000",
+      "title": "Low‑cost archival with occasional ad‑hoc queries",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t04-data-storage-basics--03",
+      "hook_pattern": "question",
+      "cover_style": "question",
+      "critique": "on",
+      "views": 79.0,
+      "reach": 66.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "retention": 0.186,
+      "watch_s": 3.35,
+      "engagement": 0.0758,
+      "score": 0.5269
+    },
+    {
+      "id": "18139257742760974",
+      "ts": "2026-12-27T09:46:05+0000",
+      "title": "Listing Parquet files on HDFS vs S3",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t04-data-storage-basics--02",
+      "hook_pattern": "story",
+      "cover_style": "versus",
+      "critique": "off",
+      "views": 127.0,
+      "reach": 104.0,
+      "saves": 2.0,
+      "shares": 0.0,
+      "retention": 0.076,
+      "watch_s": 2.11,
+      "engagement": 0.0769,
+      "score": 0.368
+    },
+    {
+      "id": "18121589114147304",
+      "ts": "2026-12-26T19:56:12+0000",
+      "title": "📘 Comment DATATRAP and I'll DM you the free Safe Delete SQL checklist PDF",
+      "format": "other",
+      "pipeline": false,
+      "lesson_id": null,
+      "hook_pattern": null,
+      "cover_style": null,
+      "critique": null,
+      "views": 116.0,
+      "reach": 102.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "retention": 0.126,
+      "watch_s": 2.16,
+      "engagement": 0.0,
+      "score": 0.2008
+    },
     {
       "id": "17962944516336500",
       "ts": "2026-12-26T14:30:45+0000",
@@ -11,14 +106,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "negative",
       "critique": "on",
-      "views": 64.0,
-      "reach": 52.0,
+      "views": 124.0,
+      "reach": 107.0,
       "saves": 1.0,
       "shares": 2.0,
-      "retention": 0.212,
-      "watch_s": 4.3,
-      "engagement": 0.1731,
-      "score": 0.651
+      "retention": 0.213,
+      "watch_s": 3.58,
+      "engagement": 0.0935,
+      "score": 0.6182
     },
     {
       "id": "17999665260078955",
@@ -30,14 +125,14 @@
       "hook_pattern": "question",
       "cover_style": "question",
       "critique": "off",
-      "views": 118.0,
-      "reach": 97.0,
-      "saves": 2.0,
-      "shares": 1.0,
-      "retention": 0.123,
-      "watch_s": 3.24,
-      "engagement": 0.134,
-      "score": 0.5185
+      "views": 156.0,
+      "reach": 128.0,
+      "saves": 5.0,
+      "shares": 2.0,
+      "retention": 0.138,
+      "watch_s": 3.58,
+      "engagement": 0.1953,
+      "score": 0.5442
     },
     {
       "id": "17921539263515038",
@@ -49,14 +144,14 @@
       "hook_pattern": "story",
       "cover_style": "warning",
       "critique": "off",
-      "views": 121.0,
-      "reach": 108.0,
+      "views": 122.0,
+      "reach": 109.0,
       "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.062,
-      "watch_s": 1.47,
-      "engagement": 0.1111,
-      "score": 0.407
+      "retention": 0.07,
+      "watch_s": 1.53,
+      "engagement": 0.1101,
+      "score": 0.4181
     },
     {
       "id": "18111963431322733",
@@ -69,13 +164,13 @@
       "cover_style": "negative",
       "critique": "off",
       "views": 90.0,
-      "reach": 85.0,
+      "reach": 86.0,
       "saves": 1.0,
       "shares": 0.0,
       "retention": 0.148,
       "watch_s": 2.2,
-      "engagement": 0.0471,
-      "score": 0.3701
+      "engagement": 0.0465,
+      "score": 0.3685
     },
     {
       "id": "18119749031125371",
@@ -372,14 +467,14 @@
       "hook_pattern": "challenge",
       "cover_style": "versus",
       "critique": "on",
-      "views": 140.0,
+      "views": 141.0,
       "reach": 127.0,
       "saves": 2.0,
       "shares": 1.0,
-      "retention": 0.134,
-      "watch_s": 3.27,
-      "engagement": 0.1102,
-      "score": 0.5329
+      "retention": 0.141,
+      "watch_s": 3.43,
+      "engagement": 0.126,
+      "score": 0.5449
     },
     {
       "id": "18132571745482939",
@@ -543,14 +638,14 @@
       "hook_pattern": "number",
       "cover_style": "number",
       "critique": "on",
-      "views": 150.0,
+      "views": 153.0,
       "reach": 134.0,
       "saves": 3.0,
       "shares": 0.0,
-      "retention": 0.152,
-      "watch_s": 2.58,
+      "retention": 0.149,
+      "watch_s": 2.55,
       "engagement": 0.0821,
-      "score": 0.4879
+      "score": 0.4835
     },
     {
       "id": "17967779982079661",
@@ -643,9 +738,9 @@
       "saves": 4.0,
       "shares": 0.0,
       "retention": 0.088,
-      "watch_s": 2.26,
+      "watch_s": 2.33,
       "engagement": 0.1157,
-      "score": 0.4552
+      "score": 0.4566
     },
     {
       "id": "18146090938637923",
@@ -700,9 +795,9 @@
       "saves": 3.0,
       "shares": 1.0,
       "retention": 0.188,
-      "watch_s": 3.15,
+      "watch_s": 3.16,
       "engagement": 0.054,
-      "score": 0.4598
+      "score": 0.46
     },
     {
       "id": "18124086095021213",
@@ -719,9 +814,9 @@
       "saves": 4.0,
       "shares": 2.0,
       "retention": 0.182,
-      "watch_s": 4.37,
+      "watch_s": 4.36,
       "engagement": 0.16,
-      "score": 0.6148
+      "score": 0.6147
     },
     {
       "id": "17987667776904200",
@@ -871,9 +966,9 @@
       "saves": 5.0,
       "shares": 3.0,
       "retention": 0.129,
-      "watch_s": 4.45,
+      "watch_s": 4.43,
       "engagement": 0.1598,
-      "score": 0.5502
+      "score": 0.5499
     },
     {
       "id": "18185828311432977",
@@ -1189,14 +1284,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": null,
-      "views": 310.0,
-      "reach": 264.0,
+      "views": 311.0,
+      "reach": 260.0,
       "saves": 8.0,
       "shares": 3.0,
       "retention": 0.173,
       "watch_s": 3.81,
-      "engagement": 0.1515,
-      "score": 0.5926
+      "engagement": 0.1538,
+      "score": 0.5924
     },
     {
       "id": "18140862397709024",
@@ -1284,14 +1379,14 @@
       "hook_pattern": "contrarian",
       "cover_style": "question",
       "critique": null,
-      "views": 711.0,
-      "reach": 609.0,
+      "views": 712.0,
+      "reach": 611.0,
       "saves": 10.0,
       "shares": 3.0,
-      "retention": 0.202,
+      "retention": 0.203,
       "watch_s": 4.67,
-      "engagement": 0.0722,
-      "score": 0.5626
+      "engagement": 0.072,
+      "score": 0.5632
     },
     {
       "id": "18041108336659458",

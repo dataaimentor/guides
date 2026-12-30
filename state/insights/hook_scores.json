@@ -1,133 +1,133 @@
 {
-  "updated": "2026-12-29T02:21:19Z",
+  "updated": "2026-12-30T00:28:19Z",
   "pattern": {
-    "channel_mean": 0.1187,
+    "channel_mean": 0.1199,
     "groups": {
       "costly_mistake": {
         "n": 9,
-        "views": 1221.0,
-        "mean": 0.1482,
-        "shrunk": 0.1377
+        "views": 1282.0,
+        "mean": 0.1483,
+        "shrunk": 0.1382
       },
-      "contrarian": {
+      "question": {
         "n": 7,
-        "views": 1513.0,
-        "mean": 0.1327,
-        "shrunk": 0.1269
+        "views": 870.0,
+        "mean": 0.1349,
+        "shrunk": 0.1286
       },
       "challenge": {
         "n": 3,
-        "views": 336.0,
-        "mean": 0.1393,
-        "shrunk": 0.1265
+        "views": 337.0,
+        "mean": 0.1417,
+        "shrunk": 0.128
       },
-      "question": {
-        "n": 6,
-        "views": 753.0,
-        "mean": 0.1238,
-        "shrunk": 0.1215
+      "contrarian": {
+        "n": 7,
+        "views": 1514.0,
+        "mean": 0.1329,
+        "shrunk": 0.1274
       },
       "myth": {
         "n": 4,
         "views": 365.0,
         "mean": 0.1102,
-        "shrunk": 0.115
+        "shrunk": 0.1156
       },
       "story": {
-        "n": 5,
-        "views": 582.0,
-        "mean": 0.0938,
-        "shrunk": 0.1063
+        "n": 6,
+        "views": 710.0,
+        "mean": 0.0922,
+        "shrunk": 0.1048
       },
       "number": {
         "n": 11,
-        "views": 1426.0,
-        "mean": 0.0917,
-        "shrunk": 0.1002
+        "views": 1429.0,
+        "mean": 0.0915,
+        "shrunk": 0.1003
       }
     }
   },
   "cover_style": {
-    "channel_mean": 0.1187,
+    "channel_mean": 0.1199,
     "groups": {
       "warning": {
         "n": 9,
-        "views": 1213.0,
-        "mean": 0.1346,
-        "shrunk": 0.1289
+        "views": 1215.0,
+        "mean": 0.1354,
+        "shrunk": 0.1299
+      },
+      "question": {
+        "n": 10,
+        "views": 1789.0,
+        "mean": 0.1295,
+        "shrunk": 0.1263
       },
       "negative": {
         "n": 9,
-        "views": 1069.0,
-        "mean": 0.1283,
-        "shrunk": 0.1249
+        "views": 1129.0,
+        "mean": 0.1284,
+        "shrunk": 0.1254
       },
       "versus": {
-        "n": 7,
-        "views": 817.0,
-        "mean": 0.125,
-        "shrunk": 0.1224
-      },
-      "question": {
-        "n": 9,
-        "views": 1671.0,
-        "mean": 0.1214,
-        "shrunk": 0.1205
+        "n": 8,
+        "views": 945.0,
+        "mean": 0.1197,
+        "shrunk": 0.1198
       },
       "number": {
         "n": 11,
-        "views": 1426.0,
-        "mean": 0.0917,
-        "shrunk": 0.1002
+        "views": 1429.0,
+        "mean": 0.0915,
+        "shrunk": 0.1003
       }
     }
   },
   "pattern_score": {
-    "channel_mean": 0.3862,
+    "channel_mean": 0.389,
     "groups": {
       "costly_mistake": {
         "n": 9,
-        "views": 1221.0,
-        "mean": 0.4709,
-        "shrunk": 0.4407
+        "views": 1282.0,
+        "mean": 0.4672,
+        "shrunk": 0.4393
       },
       "question": {
-        "n": 6,
-        "views": 753.0,
-        "mean": 0.4552,
-        "shrunk": 0.4239
+        "n": 7,
+        "views": 870.0,
+        "mean": 0.4692,
+        "shrunk": 0.4358
       },
       "challenge": {
         "n": 3,
-        "views": 336.0,
-        "mean": 0.4419,
-        "shrunk": 0.4071
+        "views": 337.0,
+        "mean": 0.4459,
+        "shrunk": 0.4104
       },
       "contrarian": {
         "n": 7,
-        "views": 1513.0,
-        "mean": 0.397,
-        "shrunk": 0.3925
+        "views": 1514.0,
+        "mean": 0.3968,
+        "shrunk": 0.3936
       },
       "story": {
-        "n": 5,
-        "views": 582.0,
-        "mean": 0.3786,
-        "shrunk": 0.3824
+        "n": 6,
+        "views": 710.0,
+        "mean": 0.3787,
+        "shrunk": 0.3834
       },
       "myth": {
         "n": 4,
         "views": 365.0,
         "mean": 0.308,
-        "shrunk": 0.3515
+        "shrunk": 0.353
       },
       "number": {
         "n": 11,
-        "views": 1426.0,
-        "mean": 0.2891,
-        "shrunk": 0.3194
+        "views": 1429.0,
+        "mean": 0.2887,
+        "shrunk": 0.32
       }
     }
   },
-  "reels": 45
+  "reels": 47
 }

@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-29T02:21:19Z",
+  "updated": "2026-12-30T00:28:19Z",
   "by_module": {
-    "channel_mean": 0.3862,
+    "channel_mean": 0.389,
     "groups": {
       "m01": {
-        "n": 45,
-        "views": 6196.0,
-        "mean": 0.3862,
-        "shrunk": 0.3862
+        "n": 47,
+        "views": 6507.0,
+        "mean": 0.389,
+        "shrunk": 0.389
       }
     }
   },

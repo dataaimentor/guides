@@ -1,8 +1,10 @@
 {
-  "checked": "2026-12-26T19:40:20Z",
+  "checked": "2026-12-30T00:28:19Z",
   "confirmed": [
-    "data-engineering--m01-t03-core-data-formats--11",
-    "data-engineering--m01-t03-core-data-formats--12"
+    "data-engineering--m01-t04-data-storage-basics--01",
+    "data-engineering--m01-t04-data-storage-basics--02",
+    "data-engineering--m01-t04-data-storage-basics--03",
+    "data-engineering--m01-t04-data-storage-basics--04"
   ],
   "waiting": [],
   "missing": []
