@@ -1,0 +1,24 @@
+{
+  "query": "Scaling joins across sharded PostgreSQL clusters",
+  "fetched": "2026-12-30T01:33:44Z",
+  "results": [
+    {
+      "title": "MongoDB",
+      "url": "https://en.wikipedia.org/wiki/MongoDB",
+      "publisher": "Wikipedia",
+      "date": "2026-12-03",
+      "licence": "CC BY-SA 4.0",
+      "text": "MongoDB is a source-available, cross-platform, document-oriented database program. Classified as a NoSQL database product, MongoDB uses JSON-like documents with optional schemas. Released in February 2009 by 10gen, it supports features like sharding, replication, and ACID transactions. MongoDB Atlas, its managed cloud service, operates on AWS, Google Cloud Platform, and Microsoft Azure. Current versions are licensed under the Server Side Public License (SSPL). MongoDB is a member of the MACH Alliance.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "MariaDB",
+      "url": "https://en.wikipedia.org/wiki/MariaDB",
+      "publisher": "Wikipedia",
+      "date": "2026-12-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "MariaDB is an open-source relational database management system (RDBMS) sharing a common heritage with MySQL, from which it was forked in 2009 by original MySQL developers following Oracle Corporation's acquisition of Sun Microsystems, with the intent to keep it free and open-source software under the GNU General Public License.",
+      "source": "wikipedia"
+    }
+  ]
+}

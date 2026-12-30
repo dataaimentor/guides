@@ -1,0 +1,33 @@
+{
+  "query": "Data Storage Basics Scaling",
+  "fetched": "2026-12-30T01:34:05Z",
+  "results": [
+    {
+      "title": "Data center",
+      "url": "https://en.wikipedia.org/wiki/Data_center",
+      "publisher": "Wikipedia",
+      "date": "2026-12-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "A data center is a facility dedicated to housing computer equipment for the storage, manipulation, and transmission of digital information. It typically includes computer servers, data storage devices, networking and telecommunication equipment, electricity distribution, cooling systems, and security measures.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Grid energy storage",
+      "url": "https://en.wikipedia.org/wiki/Grid_energy_storage",
+      "publisher": "Wikipedia",
+      "date": "2026-12-05",
+      "licence": "CC BY-SA 4.0",
+      "text": "Grid energy storage, also known as large-scale energy storage, is a set of technologies connected to the electrical power grid that store energy for later use. These systems help balance supply and demand by storing excess electricity from variable renewables such as solar and inflexible sources like nuclear power, releasing it when needed. They further provide essential grid services, such as helping to restart the grid after a power outage.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Launch HN: Captain (YC W26) – Automated RAG for Files",
+      "url": "https://www.runcaptain.com/",
+      "publisher": "runcaptain.com",
+      "date": "2026-03-13",
+      "licence": "unknown",
+      "text": "Launch HN: Captain (YC W26) – Automated RAG for Files",
+      "source": "hackernews"
+    }
+  ]
+}
