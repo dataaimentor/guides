@@ -1,8 +1,33 @@
 {
   "agent": "copyright_guard",
-  "runs": 81,
+  "runs": 82,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Scaling joins across sharded PostgreSQL clusters",
+      "status": "ok",
+      "started": "2026-12-30T01:34:09Z",
+      "finished": "2026-12-30T01:34:09Z",
+      "seconds": 0.02,
+      "run_id": "52655384826",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Dimensional model in Snowflake vs DynamoDB",
       "status": "ok",
@@ -272,54 +297,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T14:40:14Z",
-      "finished": "2026-12-25T14:40:14Z",
-      "seconds": 0.02,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dimensional model in Snowflake vs DynamoDB",
+    "subject": "Scaling joins across sharded PostgreSQL clusters",
     "status": "ok",
-    "started": "2026-12-29T03:12:43Z",
-    "finished": "2026-12-29T03:12:43Z",
-    "seconds": 0.03,
-    "run_id": "52438973868",
+    "started": "2026-12-30T01:34:09Z",
+    "finished": "2026-12-30T01:34:09Z",
+    "seconds": 0.02,
+    "run_id": "52655384826",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 4 sources"
+      "approved 4 of 4 facts from 3 sources"
     ],
     "decisions": {
       "approved": {
         "facts": 4,
         "of": 4,
         "sources": [
-          "arXiv (open)",
           "Wikipedia (open)",
           "Wikipedia (open)",
-          "arXiv (open)"
+          "Wikipedia (open)"
         ]
       }
     },
@@ -329,5 +327,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-29T03:48:32Z"
+  "updated": "2026-12-30T02:10:31Z"
 }

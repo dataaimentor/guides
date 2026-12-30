@@ -1,0 +1,42 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--09",
+  "title": "Scaling joins across sharded PostgreSQL clusters",
+  "domain": "data-engineering",
+  "run_id": "52655384826",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--09",
+  "sha256": "fd3eb23eb6ed0543d8f6a0cbbeddad95e9ff3b60f11a3c816237a37883e33e57",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "Never use a foreign data wrapper for joins – that advice kills performance on distributed data.",
+    "pattern": "worst_advice",
+    "score": 8.0,
+    "why": "Calls out a harmful myth and promises a better approach.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "worst_advice",
+      "cover_arm": "negative",
+      "trials": 9
+    },
+    "cover_style": "negative",
+    "cover_title": "Never use FDW for joins – Wrong"
+  },
+  "caption_preview": "📘 Comment SCALINGJOINS (any word works) and I'll DM you the free 5-page Scaling joins across sharded PostgreSQL clusters Guide PDF.\n\nNever use FDW for joins – W",
+  "created": "2026-12-30T02:09:39Z",
+  "meta": {
+    "format": "scenario",
+    "device": "replace",
+    "sources": 0,
+    "template": "stripes",
+    "critique": "on",
+    "critique_points": 5
+  },
+  "lead_magnet": {
+    "keyword": "SCALINGJOINS",
+    "title": "Scaling joins across sharded PostgreSQL clusters Guide",
+    "pdf": "reel-scalingjoins.pdf",
+    "pages": 5,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--09",
+    "specific": true
+  }
+}

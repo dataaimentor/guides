@@ -1,0 +1,64 @@
+{
+ "scenes": [
+  {
+   "type": "scenario",
+   "narration": "Our dashboard needs sub‑second latency, but after the nightly ETL the join between users and orders times out.",
+   "content": {
+    "label": "Production incident",
+    "headline": "Cross‑shard join timeout",
+    "problem": "Dashboard joins across shards exceed sub‑second latency budget after nightly ETL.",
+    "cause": "Each shard requires a network round‑trip, causing timeout.",
+    "fix": "Co‑locate tables, use FDW, or denormalize."
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "First fix: store users and orders on the same shard key so the join stays local.",
+   "content": {
+    "badge": "#01",
+    "old": "Cross‑shard",
+    "new": "Local join",
+    "headline": "Co‑locate tables",
+    "sub": "Same shard key"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Second fix: add a foreign data wrapper so PostgreSQL executes the join on the remote shard.",
+   "content": {
+    "badge": "#02",
+    "old": "App join",
+    "new": "FDW pushdown",
+    "headline": "Push join to remote",
+    "sub": "FDW executes join"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Third fix: denormalize into a wide table or switch to Citus for distributed SQL joins.",
+   "content": {
+    "badge": "#03",
+    "old": "Normalized",
+    "new": "Denormalized",
+    "headline": "Wide table or Citus",
+    "sub": "Reduce join cost"
+   }
+  },
+  {
+   "type": "recap",
+   "narration": "Co‑locate on shard key, push down with FDW, or denormalize / use Citus. Comment any word for the free PDF guide, and follow @dataaimentor.",
+   "content": {
+    "headline": "Key takeaways",
+    "items": [
+     "Co‑locate on key",
+     "Push down with FDW",
+     "Denormalize or Citus"
+    ],
+    "cta": "Save this for your interview"
+   }
+  }
+ ],
+ "question": "Which fix would you apply first: co‑locate tables or use FDW?",
+ "format": "scenario",
+ "device": "replace"
+}

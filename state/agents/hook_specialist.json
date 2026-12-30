@@ -1,8 +1,53 @@
 {
   "agent": "hook_specialist",
-  "runs": 88,
+  "runs": 89,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Scaling joins across sharded PostgreSQL clusters",
+      "status": "ok",
+      "started": "2026-12-30T02:03:10Z",
+      "finished": "2026-12-30T02:03:16Z",
+      "seconds": 6.23,
+      "run_id": "52655384826",
+      "error": null,
+      "log": [
+        "picked [worst_advice] Never use a foreign data wrapper for joins – that advice kills performance on distributed data. | cover negative: Never use FDW for joins – ==Wrong== (score 8.0, similarity 0.11)"
+      ],
+      "decisions": {
+        "recalled": [
+          "7a4aed2bab32",
+          "58fe641f7274",
+          "fe6ee513e315",
+          "a4e88549c2a8",
+          "60661d5e50c7"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "worst_advice",
+          "cover_arm": "negative",
+          "trials": 9
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Never use FDW for joins – ==Wrong==",
+          "sticker": "Performance killer",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Never use a foreign data wrapper for joins – that advice kills performance on distributed data.",
+          "pattern": "worst_advice",
+          "score": 8.0,
+          "adjusted": 8.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "ACID vs BASE for analytics workloads",
       "status": "ok",
@@ -471,90 +516,46 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:16:58Z",
-      "finished": "2026-12-24T21:17:41Z",
-      "seconds": 42.82,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "picked [story] A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive. | cover warning: Schema change broke pipeline – Avro ==saved== us (score 7.0, similarity 0.28)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e15c12c2e67b",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca",
-          "6a754e89d847"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "explore",
-          "arm": "story",
-          "cover_arm": "warning",
-          "trials": 8
-        },
-        "cover": {
-          "style": "warning",
-          "title": "Schema change broke pipeline – Avro ==saved== us",
-          "sticker": "Live data"
-        },
-        "hook": {
-          "spoken": "A single Avro schema change broke our nightly batch, but switching to Avro kept the pipeline alive.",
-          "pattern": "story",
-          "score": 7.0,
-          "adjusted": 7.0,
-          "candidates": 3
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "ACID vs BASE for analytics workloads",
+    "subject": "Scaling joins across sharded PostgreSQL clusters",
     "status": "ok",
-    "started": "2026-12-29T03:38:00Z",
-    "finished": "2026-12-29T03:38:05Z",
-    "seconds": 5.26,
-    "run_id": "52438973868",
+    "started": "2026-12-30T02:03:10Z",
+    "finished": "2026-12-30T02:03:16Z",
+    "seconds": 6.23,
+    "run_id": "52655384826",
     "error": null,
     "log": [
-      "picked [result_no_extra] BASE gives you double the query speed without adding any servers. | cover number: BASE gives ==2×== speed, no extra servers (score 8.0, similarity 0.06)"
+      "picked [worst_advice] Never use a foreign data wrapper for joins – that advice kills performance on distributed data. | cover negative: Never use FDW for joins – ==Wrong== (score 8.0, similarity 0.11)"
     ],
     "decisions": {
       "recalled": [
         "7a4aed2bab32",
+        "58fe641f7274",
+        "fe6ee513e315",
         "a4e88549c2a8",
-        "60661d5e50c7",
-        "5ddf29a02896",
-        "a371b7db58bd"
+        "60661d5e50c7"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "explore",
-        "arm": "result_no_extra",
-        "cover_arm": "number",
-        "trials": 11
+        "arm": "worst_advice",
+        "cover_arm": "negative",
+        "trials": 9
       },
       "cover": {
-        "style": "number",
-        "title": "BASE gives ==2×== speed, no extra servers",
-        "sticker": "Free performance",
-        "big": "2×"
+        "style": "negative",
+        "title": "Never use FDW for joins – ==Wrong==",
+        "sticker": "Performance killer",
+        "stamp": "Stop"
       },
       "hook": {
-        "spoken": "BASE gives you double the query speed without adding any servers.",
-        "pattern": "result_no_extra",
+        "spoken": "Never use a foreign data wrapper for joins – that advice kills performance on distributed data.",
+        "pattern": "worst_advice",
         "score": 8.0,
         "adjusted": 8.5,
-        "candidates": 4
+        "candidates": 3
       }
     },
     "models": [
@@ -565,5 +566,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-29T03:48:32Z"
+  "updated": "2026-12-30T02:10:31Z"
 }

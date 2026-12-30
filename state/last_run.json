@@ -1,11 +1,10 @@
 {
   "workflow": "produce",
-  "run_id": "52438973868",
-  "finished": "2026-12-29T03:48:32Z",
+  "run_id": "52655384826",
+  "finished": "2026-12-30T02:10:31Z",
   "approved": [
-    "ACID vs BASE for analytics workloads",
-    "Dimensional model in Snowflake vs DynamoDB"
+    "Scaling joins across sharded PostgreSQL clusters"
   ],
   "failed": [],
-  "events": 17
+  "events": 10
 }

@@ -7,7 +7,7 @@
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N.N-lightning-N",
     "severity": "high",
     "last_seen": "2026-12-27T21:50:47Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open",
     "resolved": "2026-12-24T21:50:37Z"
   },
@@ -40,17 +40,16 @@
   },
   "provider:nvidia": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 32,
+    "count": 33,
     "key": "provider:nvidia",
     "title": "Model provider nvidia fails most calls",
-    "detail": "12 of 12 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it, nvidia/nemotron-3-ultra-550b-a55b",
+    "detail": "6 of 7 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash, google/gemma-4-31b-it",
     "severity": "medium",
     "retired": [
       "deepseek-ai/deepseek-v4.1-flash",
-      "google/gemma-4-31b-it",
-      "nvidia/nemotron-3-ultra-550b-a55b"
+      "google/gemma-4-31b-it"
     ],
-    "last_seen": "2026-12-29T03:48:32Z",
+    "last_seen": "2026-12-30T02:10:31Z",
     "clean_runs": 0,
     "status": "open"
   },

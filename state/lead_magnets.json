@@ -142,5 +142,11 @@
     "title": "Dimensional model in Snowflake vs DynamoDB Guide",
     "pdf": "reel-dimensional.pdf",
     "pages": 5
+  },
+  "data-engineering--m01-t04-data-storage-basics--09": {
+    "keyword": "SCALINGJOINS",
+    "title": "Scaling joins across sharded PostgreSQL clusters Guide",
+    "pdf": "reel-scalingjoins.pdf",
+    "pages": 5
   }
 }

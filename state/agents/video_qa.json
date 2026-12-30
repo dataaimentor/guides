@@ -1,8 +1,107 @@
 {
   "agent": "video_qa",
-  "runs": 109,
+  "runs": 110,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Scaling joins across sharded PostgreSQL clusters",
+      "status": "ok",
+      "started": "2026-12-30T02:07:13Z",
+      "finished": "2026-12-30T02:09:39Z",
+      "seconds": 145.8,
+      "run_id": "52655384826",
+      "error": null,
+      "log": [
+        "APPROVED - 12/12 checks passed"
+      ],
+      "decisions": {
+        "qa": {
+          "approved": true,
+          "passed": 12,
+          "total": 12,
+          "failed": [],
+          "warnings": [],
+          "checks": [
+            {
+              "check": "container",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "length",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "av_drift",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "layout",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "black_frames",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "frozen_video",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "logo",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "ocr_readability",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "loudness",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "voice_matches_script",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            },
+            {
+              "check": "scene_sync",
+              "ok": true,
+              "skipped": false,
+              "advisory": true
+            },
+            {
+              "check": "vision_review",
+              "ok": true,
+              "skipped": false,
+              "advisory": false
+            }
+          ]
+        }
+      },
+      "models": [
+        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
+      ],
+      "model_failures": 3
+    },
     {
       "subject": "Dimensional model in Snowflake vs DynamoDB",
       "status": "ok",
@@ -1090,114 +1189,15 @@
         "google:gemma-4-31b-it"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Decision matrix for storage vs transfer",
-      "status": "ok",
-      "started": "2026-12-23T10:31:55Z",
-      "finished": "2026-12-23T10:33:07Z",
-      "seconds": 71.39,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "google:gemma-4-31b-it"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dimensional model in Snowflake vs DynamoDB",
+    "subject": "Scaling joins across sharded PostgreSQL clusters",
     "status": "ok",
-    "started": "2026-12-29T03:45:15Z",
-    "finished": "2026-12-29T03:47:41Z",
-    "seconds": 145.33,
-    "run_id": "52438973868",
+    "started": "2026-12-30T02:07:13Z",
+    "finished": "2026-12-30T02:09:39Z",
+    "seconds": 145.8,
+    "run_id": "52655384826",
     "error": null,
     "log": [
       "APPROVED - 12/12 checks passed"
@@ -1293,5 +1293,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-29T03:48:32Z"
+  "updated": "2026-12-30T02:10:31Z"
 }

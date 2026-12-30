@@ -552,5 +552,17 @@
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--07",
     "at": "2026-12-29T03:47:41Z",
     "template": "blueprint"
+  },
+  {
+    "layout": "terminal",
+    "background": "grid",
+    "font_pair": "editorial",
+    "transition": "zoom",
+    "caption_style": "reveal",
+    "hue_family": "h10",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--09",
+    "at": "2026-12-30T02:09:39Z",
+    "template": "stripes"
   }
 ]

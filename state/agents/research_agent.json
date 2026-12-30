@@ -1,8 +1,38 @@
 {
   "agent": "research_agent",
-  "runs": 93,
+  "runs": 94,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Scaling joins across sharded PostgreSQL clusters",
+      "status": "ok",
+      "started": "2026-12-30T01:33:43Z",
+      "finished": "2026-12-30T01:34:09Z",
+      "seconds": 26.07,
+      "run_id": "52655384826",
+      "error": null,
+      "log": [
+        "arxiv failed for 'Scaling joins across sharded PostgreSQL clusters': HTTPError: HTTP Error 429: Unknown Error",
+        "arxiv failed for 'Data Storage Basics Scaling': TimeoutError: The read operation timed out",
+        "4 facts drafted from 5 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 5,
+          "approved": 5
+        },
+        "facts": [
+          "MongoDB includes built-in sharding to distribute data across multiple nodes.",
+          "MongoDB supports ACID transactions even when data is sharded.",
+          "MariaDB is an open-source RDBMS that forked from MySQL in 2009.",
+          "Data centers house servers, storage, networking, power, cooling, and security equipment."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Dimensional model in Snowflake vs DynamoDB",
       "status": "ok",
@@ -296,54 +326,31 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T14:40:14Z",
-      "finished": "2026-12-25T14:40:17Z",
-      "seconds": 3.66,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "1 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Rust’s design incorporates immutability, promoting safe handling of data without unintended modifications."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Dimensional model in Snowflake vs DynamoDB",
+    "subject": "Scaling joins across sharded PostgreSQL clusters",
     "status": "ok",
-    "started": "2026-12-29T03:12:40Z",
-    "finished": "2026-12-29T03:12:43Z",
-    "seconds": 3.81,
-    "run_id": "52438973868",
+    "started": "2026-12-30T01:33:43Z",
+    "finished": "2026-12-30T01:34:09Z",
+    "seconds": 26.07,
+    "run_id": "52655384826",
     "error": null,
     "log": [
-      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "arxiv failed for 'Scaling joins across sharded PostgreSQL clusters': HTTPError: HTTP Error 429: Unknown Error",
+      "arxiv failed for 'Data Storage Basics Scaling': TimeoutError: The read operation timed out",
+      "4 facts drafted from 5 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
-        "approved": 6
+        "found": 5,
+        "approved": 5
       },
       "facts": [
-        "A metric space's snowflake transformation uses a concave function to modify distances, embedding only finite spaces into finite-dimensional normed spaces.",
-        "Data orientation describes how tabular data is stored, commonly as column‑oriented or row‑oriented structures.",
-        "Data centers host servers, storage, networking, power, cooling, and security to support digital information processing.",
-        "Proximal Gradient Descent is used for data‑parallel optimization, while Coordinate Descent suits sample‑parallel scenarios."
+        "MongoDB includes built-in sharding to distribute data across multiple nodes.",
+        "MongoDB supports ACID transactions even when data is sharded.",
+        "MariaDB is an open-source RDBMS that forked from MySQL in 2009.",
+        "Data centers house servers, storage, networking, power, cooling, and security equipment."
       ]
     },
     "models": [
@@ -354,5 +361,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-29T03:48:32Z"
+  "updated": "2026-12-30T02:10:31Z"
 }

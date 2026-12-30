@@ -280,5 +280,11 @@
     "pattern": "result_no_extra",
     "cover_style": "warning",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--07"
+  },
+  {
+    "spoken": "Never use a foreign data wrapper for joins – that advice kills performance on distributed data.",
+    "pattern": "worst_advice",
+    "cover_style": "negative",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--09"
   }
 ]

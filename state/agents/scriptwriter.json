@@ -1,8 +1,45 @@
 {
   "agent": "scriptwriter",
-  "runs": 293,
+  "runs": 294,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Scaling joins across sharded PostgreSQL clusters",
+      "status": "ok",
+      "started": "2026-12-30T01:36:00Z",
+      "finished": "2026-12-30T02:03:09Z",
+      "seconds": 1629.68,
+      "run_id": "52655384826",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Trim the on‑screen text in scene 1 so every headline is ≤6 words – e.g., change \"Dashboard joins users + orders across shards\" to \"Dashboard joins across shards\". 2. Keep all on‑screen labels conci",
+        "[scenario / replace] 5 scenes, 89 words: scenario > replace > replace > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9656168b79b2",
+          "a5f52e89377f",
+          "a053b9b5bbeb",
+          "8a1ab28ce4b7",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "scenario",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 8
+    },
     {
       "subject": "Dimensional model in Snowflake vs DynamoDB",
       "status": "ok",
@@ -353,83 +390,47 @@
       },
       "models": [],
       "model_failures": 12
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T14:42:30Z",
-      "finished": "2026-12-25T15:09:14Z",
-      "seconds": 1603.85,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Scenes do not reflect the lesson title \"null (concept)\" – they discuss CSV/Parquet/JSON/Avro instead of null handling. 2. The hook in the first two scenes fails to explain why null matters; start w",
-        "[replace / replace] 6 scenes, 90 words: replace > replace > replace > compare > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "d38577a391b9",
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "4927dfe9f47a"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "replace",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 9
     }
   ],
   "last": {
-    "subject": "Dimensional model in Snowflake vs DynamoDB",
+    "subject": "Scaling joins across sharded PostgreSQL clusters",
     "status": "ok",
-    "started": "2026-12-29T03:15:04Z",
-    "finished": "2026-12-29T03:16:18Z",
-    "seconds": 73.53,
-    "run_id": "52438973868",
+    "started": "2026-12-30T01:36:00Z",
+    "finished": "2026-12-30T02:03:09Z",
+    "seconds": 1629.68,
+    "run_id": "52655384826",
     "error": null,
     "log": [
-      "editor: draft ships as written",
-      "[Myth vs fact / compare] 5 scenes, 117 words: compare > code > code > compare > recap"
+      "editor: 5 fixes applied: 1. Trim the on‑screen text in scene 1 so every headline is ≤6 words – e.g., change \"Dashboard joins users + orders across shards\" to \"Dashboard joins across shards\". 2. Keep all on‑screen labels conci",
+      "[scenario / replace] 5 scenes, 89 words: scenario > replace > replace > replace > recap"
     ],
     "decisions": {
       "recalled": [
-        "9b8b9ffbb0ba",
-        "1f9a2acfced3",
-        "f8908cd216a9",
-        "6705ea51d03b",
-        "4927dfe9f47a"
+        "9656168b79b2",
+        "a5f52e89377f",
+        "a053b9b5bbeb",
+        "8a1ab28ce4b7",
+        "abac9b44cf45"
       ],
       "research_facts": 4,
       "critique": {
         "critique": "on",
-        "critique_points": 0
+        "critique_points": 5
       },
       "format": {
-        "format": "Myth vs fact",
-        "device": "compare"
+        "format": "scenario",
+        "device": "replace"
       }
     },
     "models": [
+      "groq:openai/gpt-oss-120b",
       "groq:openai/gpt-oss-20b",
-      "groq:qwen/qwen3.8-27b"
+      "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
     ],
-    "model_failures": 2
+    "model_failures": 8
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-29T03:48:32Z"
+  "updated": "2026-12-30T02:10:31Z"
 }
