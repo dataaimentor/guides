@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-30T06:52:19Z",
+  "checked": "2026-12-30T10:30:10Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 4.0,
+  "ready": 3,
+  "runway_days": 3.0,
   "backlog": 26,
   "course_progress": {
-    "posted": 42,
+    "posted": 43,
     "planned_lessons": 74
   },
   "next_up": [
-    "S3 eventual consistency causing duplicate processing",
     "ACID vs BASE for analytics workloads",
     "Dimensional model in Snowflake vs DynamoDB",
     "Scaling joins across sharded PostgreSQL clusters"
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-29T10:41:53Z"
+      "at": "2026-12-30T10:30:10Z"
     }
   }
 }
