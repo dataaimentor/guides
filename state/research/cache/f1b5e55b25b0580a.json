@@ -1,0 +1,42 @@
+{
+  "query": "Data Storage Basics Deadlock",
+  "fetched": "2026-12-31T01:18:22Z",
+  "results": [
+    {
+      "title": "Microsoft SQL Server",
+      "url": "https://en.wikipedia.org/wiki/Microsoft_SQL_Server",
+      "publisher": "Wikipedia",
+      "date": "2026-11-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Microsoft SQL Server is a proprietary relational database management system developed by Microsoft using Structured Query Language. As a database server, it is a software product with the primary function of storing and retrieving data as requested by other software applications—which may run either on the same computer or on another computer across a network. Microsoft markets at least a dozen different editions of Microsoft SQL Server, aimed at different audiences and for workloads ranging from small single-machine applications to large Internet-facing applications with many concurrent users.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Message Passing Interface",
+      "url": "https://en.wikipedia.org/wiki/Message_Passing_Interface",
+      "publisher": "Wikipedia",
+      "date": "2026-12-27",
+      "licence": "CC BY-SA 4.0",
+      "text": "The Message Passing Interface (MPI) is a portable message-passing standard designed to function on parallel computing architectures. The MPI standard defines the syntax and semantics of library routines that are useful to a wide range of users writing portable message-passing programs in C, C++, and Fortran. There are several open-source MPI implementations, which fostered the development of a parallel software industry, and encouraged development of portable and scalable large-scale parallel applications.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Data Encoding for Byzantine-Resilient Distributed Optimization",
+      "url": "http://arxiv.org/abs/1907.02664v2",
+      "publisher": "arXiv",
+      "date": "2019-07-05",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed optimization in the presence of Byzantine adversaries, where both data and computation are distributed among $m$ worker machines, $t$ of which may be corrupt. The compromised nodes may collaboratively and arbitrarily deviate from their pre-specified programs, and a designated (master) node iteratively computes the model/parameter vector for generalized linear models. In this work, we primarily focus on two iterative algorithms: Proximal Gradient Descent (PGD) and Coordinate Descent (CD). Gradient descent (GD) is a special case of these algorithms. PGD is typically used in the data-parallel setting, where data is partitioned across different samples, whereas, CD is used i",
+      "source": "arxiv"
+    },
+    {
+      "title": "Byzantine-Resilient SGD in High Dimensions on Heterogeneous Data",
+      "url": "http://arxiv.org/abs/2005.07866v1",
+      "publisher": "arXiv",
+      "date": "2020-05-16",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We study distributed stochastic gradient descent (SGD) in the master-worker architecture under Byzantine attacks. We consider the heterogeneous data model, where different workers may have different local datasets, and we do not make any probabilistic assumptions on data generation. At the core of our algorithm, we use the polynomial-time outlier-filtering procedure for robust mean estimation proposed by Steinhardt et al. (ITCS 2018) to filter-out corrupt gradients. In order to be able to apply their filtering procedure in our {\\em heterogeneous} data setting where workers compute {\\em stochastic} gradients, we derive a new matrix concentration result, which may be of independent interest. W",
+      "source": "arxiv"
+    }
+  ]
+}

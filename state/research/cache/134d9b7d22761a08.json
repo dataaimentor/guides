@@ -1,0 +1,24 @@
+{
+  "query": "Deadlock spikes after nightly ETL load",
+  "fetched": "2026-12-31T01:18:21Z",
+  "results": [
+    {
+      "title": "Spikes as regularizers",
+      "url": "http://arxiv.org/abs/1611.06245v1",
+      "publisher": "arXiv",
+      "date": "2016-11-18",
+      "licence": "arXiv abstract (metadata)",
+      "text": "We present a confidence-based single-layer feed-forward learning algorithm SPIRAL (Spike Regularized Adaptive Learning) relying on an encoding of activation spikes. We adaptively update a weight vector relying on confidence estimates and activation offsets relative to previous activity. We regularize updates proportionally to item-level confidence and weight-specific support, loosely inspired by the observation from neurophysiology that high spike rates are sometimes accompanied by low temporal precision. Our experiments suggest that the new learning algorithm SPIRAL is more robust and less prone to overfitting than both the averaged perceptron and AROW.",
+      "source": "arxiv"
+    },
+    {
+      "title": "Adaptive Data Profiling with ML-Based Quality Checks for ETL Pipeline Quality and Cost Optimization",
+      "url": "http://arxiv.org/abs/2612.00456v1",
+      "publisher": "arXiv",
+      "date": "2026-11-30",
+      "licence": "arXiv abstract (metadata)",
+      "text": "Extract, Transform, Load (ETL) pipelines guard data quality mostly with rule-based checks. These catch type, null, and range violations, but not values that are technically valid yet far from the historical norm. We study whether a lightweight, per-column machine-learning layer can flag such deviations at the point where data first enters the pipeline, following the shift-left principle. We build a complete ETL pipeline and add an adaptive profiler: for each configured column an Optuna search selects a classical PyOD detector and its hyperparameters, and the fitted model scores incoming batches. We evaluate on two seasonal domains, hourly weather across five cities and British electricity de",
+      "source": "arxiv"
+    }
+  ]
+}
