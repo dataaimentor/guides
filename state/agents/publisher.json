@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 64,
+  "runs": 65,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2026-12-31T10:29:32Z",
+      "finished": "2026-12-31T10:29:39Z",
+      "seconds": 7.13,
+      "run_id": "52948121735",
+      "error": null,
+      "log": [
+        "released reel-2026-12-31-acid-vs-base-for-analytics-workloads - Zapier posts it to Instagram; saved archive/reel-2026-12-31-acid-vs-base-for-analytics-workloads.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
+          "title": "ACID vs BASE for analytics workloads",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-24T09:42:18Z",
-      "finished": "2026-12-24T09:42:23Z",
-      "seconds": 4.76,
-      "run_id": "51557949549",
-      "error": null,
-      "log": [
-        "released reel-2026-12-24-parquet-vs-avro-compression-and-schema - Zapier posts it to Instagram; saved archive/reel-2026-12-24-parquet-vs-avro-compression-and-schema.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-24-parquet-vs-avro-compression-and-schema",
-          "title": "Parquet vs Avro: compression and schema",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-24-parquet-vs-avro-compression-and-schema",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-30T10:30:04Z",
-    "finished": "2026-12-30T10:30:10Z",
-    "seconds": 5.75,
-    "run_id": "52731092990",
+    "started": "2026-12-31T10:29:32Z",
+    "finished": "2026-12-31T10:29:39Z",
+    "seconds": 7.13,
+    "run_id": "52948121735",
     "error": null,
     "log": [
-      "released reel-2026-12-30-s3-eventual-consistency-causing-duplicat - Zapier posts it to Instagram; saved archive/reel-2026-12-30-s3-eventual-consistency-causing-duplicat.mp4"
+      "released reel-2026-12-31-acid-vs-base-for-analytics-workloads - Zapier posts it to Instagram; saved archive/reel-2026-12-31-acid-vs-base-for-analytics-workloads.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-30-s3-eventual-consistency-causing-duplicat",
-        "title": "S3 eventual consistency causing duplicate processing",
+        "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
+        "title": "ACID vs BASE for analytics workloads",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-30-s3-eventual-consistency-causing-duplicat",
+        "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-30T10:30:10Z"
+  "updated": "2026-12-31T10:29:39Z"
 }

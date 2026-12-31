@@ -1,20 +1,19 @@
 {
-  "checked": "2026-12-31T06:53:13Z",
+  "checked": "2026-12-31T10:29:39Z",
   "level": "amber",
   "problems": [
     "2 lessons parked after 3 failed attempts"
   ],
   "domain_of_month": "Data Engineering",
   "month": "2026-12",
-  "ready": 4,
-  "runway_days": 4.0,
+  "ready": 3,
+  "runway_days": 3.0,
   "backlog": 25,
   "course_progress": {
-    "posted": 43,
+    "posted": 44,
     "planned_lessons": 74
   },
   "next_up": [
-    "ACID vs BASE for analytics workloads",
     "Dimensional model in Snowflake vs DynamoDB",
     "Scaling joins across sharded PostgreSQL clusters",
     "Deadlock spikes after nightly ETL load"
@@ -78,7 +77,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-30T10:30:10Z"
+      "at": "2026-12-31T10:29:39Z"
     }
   }
 }
