@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T00:28:19Z",
+  "updated": "2026-12-31T00:27:10Z",
   "metric": "3-second retention",
   "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
   "arms": {
@@ -7,15 +7,15 @@
       "arms": {
         "costly_mistake": {
           "reels": 9,
-          "kept": 194.0,
-          "skipped": 1088.0,
-          "retention": 0.1513
+          "kept": 195.5,
+          "skipped": 1089.5,
+          "retention": 0.1521
         },
         "contrarian": {
           "reels": 7,
-          "kept": 201.5,
-          "skipped": 1100.5,
-          "retention": 0.1548
+          "kept": 202.0,
+          "skipped": 1100.0,
+          "retention": 0.1552
         },
         "story": {
           "reels": 6,
@@ -46,6 +46,12 @@
           "kept": 46.9,
           "skipped": 290.1,
           "retention": 0.1391
+        },
+        "before_after": {
+          "reels": 1,
+          "kept": 8.6,
+          "skipped": 103.4,
+          "retention": 0.077
         }
       },
       "leader": "contrarian"
@@ -60,15 +66,15 @@
         },
         "question": {
           "reels": 10,
-          "kept": 227.0,
-          "skipped": 1350.0,
-          "retention": 0.144
+          "kept": 227.5,
+          "skipped": 1349.5,
+          "retention": 0.1443
         },
         "warning": {
-          "reels": 9,
-          "kept": 178.1,
-          "skipped": 1036.9,
-          "retention": 0.1466
+          "reels": 10,
+          "kept": 188.2,
+          "skipped": 1141.8,
+          "retention": 0.1415
         },
         "versus": {
           "reels": 8,
@@ -83,7 +89,7 @@
           "retention": 0.0959
         }
       },
-      "leader": "warning"
+      "leader": "question"
     }
   }
 }

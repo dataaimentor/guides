@@ -1,6 +1,25 @@
 {
-  "updated": "2026-12-30T00:28:19Z",
+  "updated": "2026-12-31T00:27:10Z",
   "reels": [
+    {
+      "id": "18135530539837152",
+      "ts": "2026-12-30T10:41:14+0000",
+      "title": "S3 eventual consistency causing duplicate processing",
+      "format": "agent_lesson",
+      "pipeline": true,
+      "lesson_id": "data-engineering--m01-t04-data-storage-basics--05",
+      "hook_pattern": "worst_advice",
+      "cover_style": "negative",
+      "critique": "on",
+      "views": 46.0,
+      "reach": 40.0,
+      "saves": 1.0,
+      "shares": 0.0,
+      "retention": 0.238,
+      "watch_s": 2.49,
+      "engagement": 0.075,
+      "score": 0.5722
+    },
     {
       "id": "18140120804498474",
       "ts": "2026-12-29T10:58:53+0000",
@@ -11,14 +30,14 @@
       "hook_pattern": "start_over",
       "cover_style": "versus",
       "critique": "on",
-      "views": 75.0,
-      "reach": 61.0,
+      "views": 99.0,
+      "reach": 82.0,
       "saves": 0.0,
       "shares": 1.0,
-      "retention": 0.086,
-      "watch_s": 1.82,
-      "engagement": 0.0656,
-      "score": 0.3407
+      "retention": 0.088,
+      "watch_s": 1.77,
+      "engagement": 0.0488,
+      "score": 0.2917
     },
     {
       "id": "18099243884498393",
@@ -296,14 +315,14 @@
       "hook_pattern": null,
       "cover_style": null,
       "critique": null,
-      "views": 115.0,
-      "reach": 104.0,
+      "views": 116.0,
+      "reach": 105.0,
       "saves": 0.0,
       "shares": 0.0,
       "retention": 0.028,
-      "watch_s": 1.15,
+      "watch_s": 1.16,
       "engagement": 0.0,
-      "score": 0.0581
+      "score": 0.0582
     },
     {
       "id": "18123283874095533",
@@ -1284,14 +1303,14 @@
       "hook_pattern": "costly_mistake",
       "cover_style": "warning",
       "critique": null,
-      "views": 311.0,
+      "views": 314.0,
       "reach": 260.0,
       "saves": 8.0,
       "shares": 3.0,
-      "retention": 0.173,
-      "watch_s": 3.81,
+      "retention": 0.176,
+      "watch_s": 3.84,
       "engagement": 0.1538,
-      "score": 0.5924
+      "score": 0.5967
     },
     {
       "id": "18140862397709024",
@@ -1379,14 +1398,14 @@
       "hook_pattern": "contrarian",
       "cover_style": "question",
       "critique": null,
-      "views": 712.0,
+      "views": 713.0,
       "reach": 611.0,
       "saves": 10.0,
       "shares": 3.0,
-      "retention": 0.203,
-      "watch_s": 4.67,
+      "retention": 0.204,
+      "watch_s": 4.69,
       "engagement": 0.072,
-      "score": 0.5632
+      "score": 0.5648
     },
     {
       "id": "18041108336659458",
