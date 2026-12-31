@@ -1,8 +1,96 @@
 {
   "agent": "art_director",
-  "runs": 114,
+  "runs": 115,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:21:13Z",
+      "finished": "2026-12-31T01:23:22Z",
+      "seconds": 128.64,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "Nightly ETL Deadlock Spike | poster / grotesk / push / dots / dark h0 | adjusted: base_hue moved to 23 (away from recent colours)",
+        "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dimly lit data‑center at 2 am, rows of servers humming under muted red warning LEDs.",
+        "scene_plan": [
+          {
+            "art": "A dim data‑center aisle bathed in deep navy, red warning LEDs pulsing, a towering server rack silhouette, and a faint digital clock showing 02:00, all under a soft gradient blur.",
+            "mascot": "big"
+          },
+          {
+            "art": "A congested rack of spinning disks spilling over, tangled cables forming a knot, and a monitor flickering with a deadlock error icon, illuminated by cold white light.",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A rusted gear representing the old ETL lock sits left, while a sleek blue arrow, symbolising the optimized pipeline, emerges right, both against a muted steel background.",
+            "mascot": "none"
+          },
+          {
+            "art": "An overloaded queue of data packets is crossed out with a bold red X, replaced by a streamlined green flow line that curves smoothly across the frame.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A sunrise of soft amber light spills over the data‑center, casting calm shadows as servers hum peacefully, indicating the deadlock has been resolved.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Nightly ETL Deadlock Spike",
+        "brief": "Use a dark, premium palette anchored at hue 249 with a complementary accent at 180° for neon‑yellow highlights. The poster layout demands oversized uppercase type on the cover; the big mascot sits bottom‑left, a bold title in grotesk dominates the frame, while a subtle blurred server‑room backdrop fills the upper half. For each scene, the first visual element is the recurring numbered badge (#01‑#03) placed top‑right, then the key graphic slides in sync with the voice: a scenario illustration, then a terminal window, followed by two replace swaps where the old icon fades out and the new icon pops. Code appears on a clean dark canvas; the recap ends with the badge fading and the brand logo in the top‑right, leaving a calm resolve.",
+        "design": {
+          "layout": "poster",
+          "background": "dots",
+          "font_pair": "grotesk",
+          "transition": "push",
+          "caption_style": "reveal",
+          "hue_family": "h0",
+          "mood": "dark",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#21150d",
+            "ink": "#f9f7f6",
+            "accent": "#4cb1f0"
+          },
+          "variety_changes": [
+            "base_hue moved to 23 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 5,
+          "planned": 5,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "window",
+          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--10/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -930,161 +1018,87 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:17:41Z",
-      "finished": "2026-12-24T21:19:53Z",
-      "seconds": 132.38,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "Choosing the right data format | poster / syne / cut / rings / light h10 | adjusted: base_hue moved to 308 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a modern data‑engineer workspace with dimmed walls, neon‑blue server racks and a large glass window overlooking a city skyline at dusk",
-        "scene_plan": [
-          {
-            "art": "a high‑contrast vertical banner with a large #01 badge, bold uppercase title, soft teal blobs behind, space for headline",
-            "mascot": "big"
-          },
-          {
-            "art": "split-screen of CSV icon on left and Parquet icon on right, each on floating card with soft shadow, accent band across top",
-            "mascot": "corner"
-          },
-          {
-            "art": "a crumpled CSV sheet being torn apart, replaced by a sleek Parquet block, light rays highlighting the new block",
-            "mascot": "none"
-          },
-          {
-            "art": "a tangled JSON tree being swapped for a compact Avro cube, subtle glow on the Avro shape",
-            "mascot": "none"
-          },
-          {
-            "art": "side‑by‑side view of Avro and ORC icons on floating cards, numbered badge #03 appears top‑right",
-            "mascot": "corner"
-          },
-          {
-            "art": "large question mark over a data lake, two tiled options labeled A and B below, badge #04 flips when answer spoken",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          }
-        ],
-        "concept": "Choosing the right data format",
-        "brief": "Poster layout with light mood, base hue 241, accent hue offset 180. Use oversized uppercase type in syne, punchy motion. Cover shows bold headline over a floating numbered badge; badge pulses when voice says \"compare\". Each compare scene places a split card front‑center, left side old format, right side new format, badge #02 or #03 appears top‑right and slides in sync with narration. Replace scenes feature a crumpled old‑format icon transforming into a sleek new‑format icon, motion follows voice cue. Quiz scene shows two tiled options A and B under a large question mark; badge flips to indicate answer. Recap ends with a forward arrow and call‑to‑follow, logo in top‑right.",
-        "design": {
-          "layout": "poster",
-          "background": "rings",
-          "font_pair": "syne",
-          "transition": "cut",
-          "caption_style": "reveal",
-          "hue_family": "h10",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#f9ebf7",
-            "ink": "#250e22",
-            "accent": "#097117"
-          },
-          "variety_changes": [
-            "base_hue moved to 308 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "blueprint",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--10/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T02:03:16Z",
-    "finished": "2026-12-30T02:05:21Z",
-    "seconds": 125.04,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:21:13Z",
+    "finished": "2026-12-31T01:23:22Z",
+    "seconds": 128.64,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "Shards syncing into one | terminal / editorial / zoom / grid / dark h10",
-      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
+      "Nightly ETL Deadlock Spike | poster / grotesk / push / dots / dark h0 | adjusted: base_hue moved to 23 (away from recent colours)",
+      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A dim data‑centre at night, violet server lights humming, a large floor‑to‑ceiling window showing a muted city skyline.",
+      "world": "A dimly lit data‑center at 2 am, rows of servers humming under muted red warning LEDs.",
       "scene_plan": [
         {
-          "art": "A dimly lit data‑centre aisle with rows of rack servers glowing violet, a faint grid overlay on the floor, and a subtle spotlight on an empty terminal frame.",
+          "art": "A dim data‑center aisle bathed in deep navy, red warning LEDs pulsing, a towering server rack silhouette, and a faint digital clock showing 02:00, all under a soft gradient blur.",
           "mascot": "big"
         },
         {
-          "art": "A chaotic console wall displaying scrolling error logs, red warning lights flickering, and tangled cables symbolising overloaded sharded PostgreSQL clusters.",
+          "art": "A congested rack of spinning disks spilling over, tangled cables forming a knot, and a monitor flickering with a deadlock error icon, illuminated by cold white light.",
           "mascot": "corner"
         },
         {
-          "art": "A split view of two server racks: left side crowded with fragmented shards, right side streamlined into a single unified node, highlighted by a red X over the left side.",
+          "art": null,
           "mascot": "none"
         },
         {
-          "art": "An abstract map of data‑flow arrows; the old path is jagged red, the new optimized route smooth green, with a bold numbered badge #02 overlay.",
+          "art": "A rusted gear representing the old ETL lock sits left, while a sleek blue arrow, symbolising the optimized pipeline, emerges right, both against a muted steel background.",
           "mascot": "none"
         },
         {
-          "art": "A close‑up of a PostgreSQL logo morphing into a globe icon, a glowing accent line indicating cross‑cluster joins, and a badge #03 floating nearby.",
+          "art": "An overloaded queue of data packets is crossed out with a bold red X, replaced by a streamlined green flow line that curves smoothly across the frame.",
           "mascot": "none"
         },
         {
-          "art": "A calm night‑time data centre bathed in soft violet, sunrise hint on the window, conveying closure and invitation to the next lesson.",
+          "art": null,
           "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A sunrise of soft amber light spills over the data‑center, casting calm shadows as servers hum peacefully, indicating the deadlock has been resolved.",
+          "mascot": "corner"
         }
       ],
-      "concept": "Shards syncing into one",
-      "brief": "Use a dark, violet‑rich palette centered on base hue 315. The cover shows a data‑centre aisle; the title appears in large serif, centered, with one *italic accent* word, and a bold numbered badge slides in from the left. In the scenario scene the eye first catches a red warning light as the voice names the problem, then a terminal window slides up. Each replace scene introduces the recurring numbered badge (#02, #03…) that flips from old to new while a smooth zoom follows the voice cue. Motion is calm: elements fade in sync with narration, then slide out. The recap fades to a sunrise over the server room, ending with a subtle call‑to‑action in the accent colour.",
+      "concept": "Nightly ETL Deadlock Spike",
+      "brief": "Use a dark, premium palette anchored at hue 249 with a complementary accent at 180° for neon‑yellow highlights. The poster layout demands oversized uppercase type on the cover; the big mascot sits bottom‑left, a bold title in grotesk dominates the frame, while a subtle blurred server‑room backdrop fills the upper half. For each scene, the first visual element is the recurring numbered badge (#01‑#03) placed top‑right, then the key graphic slides in sync with the voice: a scenario illustration, then a terminal window, followed by two replace swaps where the old icon fades out and the new icon pops. Code appears on a clean dark canvas; the recap ends with the badge fading and the brand logo in the top‑right, leaving a calm resolve.",
       "design": {
-        "layout": "terminal",
-        "background": "grid",
-        "font_pair": "editorial",
-        "transition": "zoom",
+        "layout": "poster",
+        "background": "dots",
+        "font_pair": "grotesk",
+        "transition": "push",
         "caption_style": "reveal",
-        "hue_family": "h10",
+        "hue_family": "h0",
         "mood": "dark",
-        "motion": "calm",
+        "motion": "punchy",
         "palette": {
-          "bg": "#210d1c",
-          "ink": "#f9f6f8",
-          "accent": "#75f04c"
+          "bg": "#21150d",
+          "ink": "#f9f7f6",
+          "accent": "#4cb1f0"
         },
-        "variety_changes": []
+        "variety_changes": [
+          "base_hue moved to 23 (away from recent colours)"
+        ]
       },
       "illustrations": {
-        "made": 6,
-        "planned": 6,
+        "made": 5,
+        "planned": 5,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "stripes",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--09/design/cover_plate.png",
+        "template": "window",
+        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--10/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1097,5 +1111,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

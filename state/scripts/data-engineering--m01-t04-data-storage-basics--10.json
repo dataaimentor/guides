@@ -1,0 +1,96 @@
+{
+ "scenes": [
+  {
+   "type": "scenario",
+   "narration": "Our nightly ETL jobs started stalling, and Postgres reported a deadlock.",
+   "content": {
+    "label": "Production incident",
+    "headline": "Deadlock spikes after nightly ETL load",
+    "problem": "ETL jobs stall; Postgres logs show deadlock detected",
+    "cause": "Concurrent INSERTs into the same partitioned table with overlapping keys",
+    "fix": "Order inserts or use INSERT … ON CONFLICT; add retry logic; monitor pg_locks"
+   }
+  },
+  {
+   "type": "terminal",
+   "narration": "The log shows `ERROR: deadlock detected` with the involved transaction IDs.",
+   "content": {
+    "headline": "Log snippet",
+    "command": "SELECT * FROM pg_locks WHERE granted = false;",
+    "output": [
+     "ERROR: deadlock detected",
+     "Process 12345 waits for ShareLock",
+     "on transaction 67890"
+    ]
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "First fix: insert rows in a deterministic order to avoid key collisions.",
+   "content": {
+    "badge": "#01",
+    "old": "Random order",
+    "new": "Ordered INSERT",
+    "headline": "Fix #01: deterministic order",
+    "sub": "Insert rows sorted by primary key"
+   }
+  },
+  {
+   "type": "replace",
+   "narration": "Second fix: let PostgreSQL resolve duplicates with `ON CONFLICT DO NOTHING`.",
+   "content": {
+    "badge": "#02",
+    "old": "No conflict",
+    "new": "ON CONFLICT",
+    "headline": "Fix #02: conflict clause",
+    "sub": "Let PostgreSQL skip duplicates safely"
+   }
+  },
+  {
+   "type": "code",
+   "narration": "A minimal safe insert uses `INSERT INTO e(id,data) VALUES($1,$2) ON CONFLICT(id) DO NOTHING;`.",
+   "content": {
+    "headline": "Safe insert statement",
+    "filename": "load_events.sql",
+    "lines": [
+     "BEGIN;",
+     "INSERT INTO e(id,data) VALUES($1,$2)",
+     "ON CONFLICT(id) DO NOTHING;",
+     "COMMIT;"
+    ],
+    "highlight": [
+     2
+    ],
+    "note": "Key line prevents duplicate key errors"
+   }
+  },
+  {
+   "type": "terminal",
+   "narration": "Add a simple retry loop; the job now completes without deadlocks.",
+   "content": {
+    "headline": "Retry loop output",
+    "command": "python retry_load.py",
+    "output": [
+     "Attempt 1: deadlock, retrying...",
+     "Attempt 2: success"
+    ]
+   }
+  },
+  {
+   "type": "recap",
+   "narration": "Key takeaways: order inserts, use ON CONFLICT, monitor pg_locks. Comment any word for the free PDF guide, and follow @dataaimentor.",
+   "content": {
+    "headline": "Recap",
+    "items": [
+     "Order inserts to avoid collisions",
+     "Use ON CONFLICT for duplicates",
+     "Monitor pg_locks for deadlocks"
+    ],
+    "cta": "Save this for your interview"
+   }
+  }
+ ],
+ "question": "Should you order inserts or rely on ON CONFLICT to prevent deadlocks?",
+ "format": "scenario",
+ "device": "replace"
+}

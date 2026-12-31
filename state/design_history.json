@@ -564,5 +564,17 @@
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--09",
     "at": "2026-12-30T02:09:39Z",
     "template": "stripes"
+  },
+  {
+    "layout": "poster",
+    "background": "dots",
+    "font_pair": "grotesk",
+    "transition": "push",
+    "caption_style": "reveal",
+    "hue_family": "h0",
+    "mood": "dark",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--10",
+    "at": "2026-12-31T01:36:57Z",
+    "template": "window"
   }
 ]

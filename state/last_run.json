@@ -1,9 +1,9 @@
 {
   "workflow": "produce",
-  "run_id": "52655384826",
-  "finished": "2026-12-30T02:10:31Z",
+  "run_id": "52877370228",
+  "finished": "2026-12-31T01:37:52Z",
   "approved": [
-    "Scaling joins across sharded PostgreSQL clusters"
+    "Deadlock spikes after nightly ETL load"
   ],
   "failed": [],
   "events": 10

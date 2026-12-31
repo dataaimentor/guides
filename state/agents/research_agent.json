@@ -1,8 +1,34 @@
 {
   "agent": "research_agent",
-  "runs": 94,
+  "runs": 95,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:18:20Z",
+      "finished": "2026-12-31T01:18:26Z",
+      "seconds": 5.94,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 6,
+          "approved": 6
+        },
+        "facts": [
+          "ETL pipelines typically rely on rule‑based checks for type, null, and range violations, missing anomalous but valid values",
+          "Microsoft SQL Server is a commercial relational DBMS that manages data storage and retrieval through SQL commands"
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -299,67 +325,36 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T14:40:18Z",
-      "finished": "2026-12-25T14:40:23Z",
-      "seconds": 5.66,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "In cloud data warehouses, scanning data and the associated storage round trips consume about half of the overall query execution time.",
-          "Parquet dominates as the leading columnar format for analytics, providing native compression and column‑level filtering.",
-          "In column‑oriented storage, data is stored per column, which improves compression and speeds up selective column reads."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T01:33:43Z",
-    "finished": "2026-12-30T01:34:09Z",
-    "seconds": 26.07,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:18:20Z",
+    "finished": "2026-12-31T01:18:26Z",
+    "seconds": 5.94,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "arxiv failed for 'Scaling joins across sharded PostgreSQL clusters': HTTPError: HTTP Error 429: Unknown Error",
-      "arxiv failed for 'Data Storage Basics Scaling': TimeoutError: The read operation timed out",
-      "4 facts drafted from 5 sources; handing them to the Copyright Guard"
+      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 5,
-        "approved": 5
+        "found": 6,
+        "approved": 6
       },
       "facts": [
-        "MongoDB includes built-in sharding to distribute data across multiple nodes.",
-        "MongoDB supports ACID transactions even when data is sharded.",
-        "MariaDB is an open-source RDBMS that forked from MySQL in 2009.",
-        "Data centers house servers, storage, networking, power, cooling, and security equipment."
+        "ETL pipelines typically rely on rule‑based checks for type, null, and range violations, missing anomalous but valid values",
+        "Microsoft SQL Server is a commercial relational DBMS that manages data storage and retrieval through SQL commands"
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

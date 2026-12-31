@@ -1,8 +1,41 @@
 {
   "agent": "scriptwriter",
-  "runs": 294,
+  "runs": 295,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:20:16Z",
+      "finished": "2026-12-31T01:20:27Z",
+      "seconds": 11.59,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "[scenario / replace] 7 scenes, 89 words: scenario > terminal > replace > replace > code > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "9ff90dd0ab76",
+          "8dfafb28ac72",
+          "92df82890cba",
+          "abac9b44cf45",
+          "c0057ac6a94d"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "off"
+        },
+        "format": {
+          "format": "scenario",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -368,54 +401,30 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 22
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "failed",
-      "started": "2026-12-25T15:15:21Z",
-      "finished": "2026-12-25T15:45:07Z",
-      "seconds": 1785.4,
-      "run_id": "51801065029",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): @cf/openai/gpt-oss-120b: scenes[0].lines: 3-10 items required | @cf/openai/gpt-oss-120b: reply was not valid JSON (Expecting value: line 4 column 12 (char 67)); it began '{\\n  \"format\": \"Build it\",\\n  \"device\": \"numbered badge\",\\n  \"scenes\":' | openai/gpt-oss-20b: scenes[0].old: 20 chars, max 16 | openai/gpt-oss-20b: scenes[2].lines: item over 36 chars or empty: 'spark = SparkSession.builder.g'",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "0c75a01b75b0",
-          "f37bf7ca77ac",
-          "3e08e4b02ae3",
-          "4927dfe9f47a",
-          "abac9b44cf45"
-        ],
-        "research_facts": 3
-      },
-      "models": [],
-      "model_failures": 12
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T01:36:00Z",
-    "finished": "2026-12-30T02:03:09Z",
-    "seconds": 1629.68,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:20:16Z",
+    "finished": "2026-12-31T01:20:27Z",
+    "seconds": 11.59,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "editor: 5 fixes applied: 1. Trim the on‑screen text in scene 1 so every headline is ≤6 words – e.g., change \"Dashboard joins users + orders across shards\" to \"Dashboard joins across shards\". 2. Keep all on‑screen labels conci",
-      "[scenario / replace] 5 scenes, 89 words: scenario > replace > replace > replace > recap"
+      "[scenario / replace] 7 scenes, 89 words: scenario > terminal > replace > replace > code > terminal > recap"
     ],
     "decisions": {
       "recalled": [
-        "9656168b79b2",
-        "a5f52e89377f",
-        "a053b9b5bbeb",
-        "8a1ab28ce4b7",
-        "abac9b44cf45"
+        "9ff90dd0ab76",
+        "8dfafb28ac72",
+        "92df82890cba",
+        "abac9b44cf45",
+        "c0057ac6a94d"
       ],
-      "research_facts": 4,
+      "research_facts": 2,
       "critique": {
-        "critique": "on",
-        "critique_points": 5
+        "critique": "off"
       },
       "format": {
         "format": "scenario",
@@ -423,14 +432,12 @@
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b",
-      "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 8
+    "model_failures": 1
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

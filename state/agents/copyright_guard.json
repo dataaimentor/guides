@@ -1,8 +1,32 @@
 {
   "agent": "copyright_guard",
-  "runs": 82,
+  "runs": 83,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:18:26Z",
+      "finished": "2026-12-31T01:18:26Z",
+      "seconds": 0.01,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "arXiv (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -274,49 +298,25 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T14:40:17Z",
-      "finished": "2026-12-25T14:40:18Z",
-      "seconds": 0.12,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "approved 1 of 1 facts from 1 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 1,
-          "of": 1,
-          "sources": [
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T01:34:09Z",
-    "finished": "2026-12-30T01:34:09Z",
-    "seconds": 0.02,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:18:26Z",
+    "finished": "2026-12-31T01:18:26Z",
+    "seconds": 0.01,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "approved 4 of 4 facts from 3 sources"
+      "approved 2 of 2 facts from 2 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 4,
-        "of": 4,
+        "facts": 2,
+        "of": 2,
         "sources": [
-          "Wikipedia (open)",
-          "Wikipedia (open)",
+          "arXiv (open)",
           "Wikipedia (open)"
         ]
       }
@@ -327,5 +327,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

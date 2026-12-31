@@ -1,8 +1,40 @@
 {
   "agent": "video_producer",
-  "runs": 112,
+  "runs": 113,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:23:25Z",
+      "finished": "2026-12-31T01:26:04Z",
+      "seconds": 159.74,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "rendered 58.78s, 1411 frames, voice am_michael, text scale 0.64-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 58.78,
+          "frames": 1411,
+          "voice": "am_michael",
+          "text_scale": [
+            0.92,
+            0.72,
+            1,
+            0.96,
+            0.96,
+            1,
+            1,
+            1,
+            0.64
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -321,62 +353,34 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:19:53Z",
-      "finished": "2026-12-24T21:21:51Z",
-      "seconds": 117.28,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "rendered 52.52s, 1261 frames, voice am_michael, text scale 0.80-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 52.52,
-          "frames": 1261,
-          "voice": "am_michael",
-          "text_scale": [
-            0.8,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T02:05:22Z",
-    "finished": "2026-12-30T02:07:13Z",
-    "seconds": 111.0,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:23:25Z",
+    "finished": "2026-12-31T01:26:04Z",
+    "seconds": 159.74,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "rendered 53.83s, 1292 frames, voice am_michael, text scale 0.48-1.00"
+      "rendered 58.78s, 1411 frames, voice am_michael, text scale 0.64-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 53.83,
-        "frames": 1292,
+        "duration_sec": 58.78,
+        "frames": 1411,
         "voice": "am_michael",
         "text_scale": [
+          0.92,
+          0.72,
           1,
-          0.88,
+          0.96,
+          0.96,
           1,
           1,
-          0.48,
           1,
-          0.76
+          0.64
         ]
       }
     },
@@ -386,5 +390,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

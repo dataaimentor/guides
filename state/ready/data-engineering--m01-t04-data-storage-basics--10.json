@@ -1,0 +1,41 @@
+{
+  "lesson_id": "data-engineering--m01-t04-data-storage-basics--10",
+  "title": "Deadlock spikes after nightly ETL load",
+  "domain": "data-engineering",
+  "run_id": "52877370228",
+  "artifact": "reel-data-engineering--m01-t04-data-storage-basics--10",
+  "sha256": "f05c58470802760726f4773defb83f380f8afb6e344b5e42a3031a78c33abce4",
+  "series_label": "Comprehensive Data Engineering Mastery",
+  "hook": {
+    "spoken": "I stopped inserting rows randomly for a month – the nightly job finally finished.",
+    "pattern": "stopped_habit",
+    "score": 8.0,
+    "why": "Personal habit change makes the problem relatable.",
+    "ab": {
+      "experiment": "hook_pattern+cover_style",
+      "mode": "explore",
+      "arm": "stopped_habit",
+      "cover_arm": "question",
+      "trials": 10
+    },
+    "cover_style": "question",
+    "cover_title": "Quit unordered inserts – did your jobs freeze?"
+  },
+  "caption_preview": "📘 Comment DEADLOCK (any word works) and I'll DM you the free 5-page Deadlock spikes after nightly ETL load Guide PDF.\n\nQuit unordered inserts – did your jobs fr",
+  "created": "2026-12-31T01:36:57Z",
+  "meta": {
+    "format": "scenario",
+    "device": "replace",
+    "sources": 1,
+    "template": "window",
+    "critique": "off"
+  },
+  "lead_magnet": {
+    "keyword": "DEADLOCK",
+    "title": "Deadlock spikes after nightly ETL load Guide",
+    "pdf": "reel-deadlock.pdf",
+    "pages": 5,
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--10",
+    "specific": true
+  }
+}

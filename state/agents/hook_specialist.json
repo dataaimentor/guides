@@ -1,8 +1,52 @@
 {
   "agent": "hook_specialist",
-  "runs": 89,
+  "runs": 90,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Deadlock spikes after nightly ETL load",
+      "status": "ok",
+      "started": "2026-12-31T01:20:28Z",
+      "finished": "2026-12-31T01:21:13Z",
+      "seconds": 45.4,
+      "run_id": "52877370228",
+      "error": null,
+      "log": [
+        "picked [stopped_habit] I stopped inserting rows randomly for a month – the nightly job finally finished. | cover question: ==Quit== unordered inserts – did your jobs freeze? (score 8.0, similarity 0.09)"
+      ],
+      "decisions": {
+        "recalled": [
+          "1d471da12784",
+          "4778c9fa25c7",
+          "1cb0278241f0",
+          "7a4aed2bab32",
+          "d1ae8c6a428a"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "stopped_habit",
+          "cover_arm": "question",
+          "trials": 10
+        },
+        "cover": {
+          "style": "question",
+          "title": "==Quit== unordered inserts – did your jobs freeze?",
+          "sticker": "One habit changed"
+        },
+        "hook": {
+          "spoken": "I stopped inserting rows randomly for a month – the nightly job finally finished.",
+          "pattern": "stopped_habit",
+          "score": 8.0,
+          "adjusted": 8.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Scaling joins across sharded PostgreSQL clusters",
       "status": "ok",
@@ -472,87 +516,42 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:43:36Z",
-      "finished": "2026-12-24T21:43:42Z",
-      "seconds": 5.68,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "picked [question] Which file format validates schema automatically and saves you a nightly debugging session? | cover question: Which format ==auto‑validates== schema? (score 8.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e15c12c2e67b",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca",
-          "6a754e89d847"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "question",
-          "cover_arm": "question",
-          "theta": 0.1336
-        },
-        "cover": {
-          "style": "question",
-          "title": "Which format ==auto‑validates== schema?",
-          "sticker": "Pick the right one"
-        },
-        "hook": {
-          "spoken": "Which file format validates schema automatically and saves you a nightly debugging session?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Scaling joins across sharded PostgreSQL clusters",
+    "subject": "Deadlock spikes after nightly ETL load",
     "status": "ok",
-    "started": "2026-12-30T02:03:10Z",
-    "finished": "2026-12-30T02:03:16Z",
-    "seconds": 6.23,
-    "run_id": "52655384826",
+    "started": "2026-12-31T01:20:28Z",
+    "finished": "2026-12-31T01:21:13Z",
+    "seconds": 45.4,
+    "run_id": "52877370228",
     "error": null,
     "log": [
-      "picked [worst_advice] Never use a foreign data wrapper for joins – that advice kills performance on distributed data. | cover negative: Never use FDW for joins – ==Wrong== (score 8.0, similarity 0.11)"
+      "picked [stopped_habit] I stopped inserting rows randomly for a month – the nightly job finally finished. | cover question: ==Quit== unordered inserts – did your jobs freeze? (score 8.0, similarity 0.09)"
     ],
     "decisions": {
       "recalled": [
+        "1d471da12784",
+        "4778c9fa25c7",
+        "1cb0278241f0",
         "7a4aed2bab32",
-        "58fe641f7274",
-        "fe6ee513e315",
-        "a4e88549c2a8",
-        "60661d5e50c7"
+        "d1ae8c6a428a"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "explore",
-        "arm": "worst_advice",
-        "cover_arm": "negative",
-        "trials": 9
+        "arm": "stopped_habit",
+        "cover_arm": "question",
+        "trials": 10
       },
       "cover": {
-        "style": "negative",
-        "title": "Never use FDW for joins – ==Wrong==",
-        "sticker": "Performance killer",
-        "stamp": "Stop"
+        "style": "question",
+        "title": "==Quit== unordered inserts – did your jobs freeze?",
+        "sticker": "One habit changed"
       },
       "hook": {
-        "spoken": "Never use a foreign data wrapper for joins – that advice kills performance on distributed data.",
-        "pattern": "worst_advice",
+        "spoken": "I stopped inserting rows randomly for a month – the nightly job finally finished.",
+        "pattern": "stopped_habit",
         "score": 8.0,
         "adjusted": 8.5,
         "candidates": 3
@@ -566,5 +565,5 @@
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-30T02:10:31Z"
+  "updated": "2026-12-31T01:37:52Z"
 }

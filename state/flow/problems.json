@@ -7,9 +7,9 @@
     "detail": "1x LLMError: gave up after N model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-N.N-lightning-N",
     "severity": "high",
     "last_seen": "2026-12-27T21:50:47Z",
-    "clean_runs": 2,
-    "status": "open",
-    "resolved": "2026-12-24T21:50:37Z"
+    "clean_runs": 3,
+    "status": "resolved",
+    "resolved": "2026-12-31T01:37:52Z"
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
@@ -50,7 +50,7 @@
       "google/gemma-4-31b-it"
     ],
     "last_seen": "2026-12-30T02:10:31Z",
-    "clean_runs": 0,
+    "clean_runs": 1,
     "status": "open"
   },
   "provider:google": {

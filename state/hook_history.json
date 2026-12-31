@@ -286,5 +286,11 @@
     "pattern": "worst_advice",
     "cover_style": "negative",
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--09"
+  },
+  {
+    "spoken": "I stopped inserting rows randomly for a month – the nightly job finally finished.",
+    "pattern": "stopped_habit",
+    "cover_style": "question",
+    "lesson_id": "data-engineering--m01-t04-data-storage-basics--10"
   }
 ]
