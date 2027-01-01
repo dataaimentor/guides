@@ -1,0 +1,200 @@
+{
+  "topic_id": "m01-t01-what-is-a-language-model",
+  "title": "What is a language model?",
+  "module_id": "m01",
+  "created": "2027-01-01T01:07:12Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "Probabilistic Foundations",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--01",
+          "title": "Language model as a probability distribution",
+          "kind": "concept",
+          "angle": "Understanding the core math lets you reason about model behavior",
+          "key_points": [
+            "Defines P(word1,…,wordN) over token sequences",
+            "Captures real‑world language regularities",
+            "Enables likelihood‑based training",
+            "Forms basis for generation and evaluation"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--02",
+          "title": "Chain‑rule computation in Python",
+          "kind": "code_walkthrough",
+          "angle": "Shows how a model turns a sentence into a joint probability",
+          "key_points": [
+            "Iterate tokens and multiply conditional probs",
+            "Use log‑probability to avoid underflow",
+            "Demonstrates token‑level API calls",
+            "Matches textbook definition"
+          ],
+          "code_hint": "python: for i,token in enumerate(tokens): prob *= model.prob(token|tokens[:i]) # log version: logp+=math.log(prob)",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--03",
+          "title": "Production spike in token probabilities",
+          "kind": "adhoc_incident",
+          "angle": "Detecting and fixing probability anomalies prevents bad outputs",
+          "key_points": [
+            "Symptom: sudden high probability for rare token in logs",
+            "Root cause: mis‑aligned tokenizer after version upgrade",
+            "Fix: lock tokenizer version and add sanity check on probs",
+            "Prevention: monitor KL divergence between successive releases"
+          ],
+          "code_hint": null,
+          "scenario": "Detecting and fixing probability anomalies prevents bad outputs"
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Conditional Probability & Next‑Token Prediction",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--04",
+          "title": "Predicting the next token given context",
+          "kind": "concept",
+          "angle": "Core operation that powers every generation request",
+          "key_points": [
+            "Model estimates P(next|previous tokens)",
+            "Context window limits long‑range dependencies",
+            "Softmax converts logits to probabilities",
+            "Used repeatedly in autoregressive generation"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--05",
+          "title": "Building a next‑token API with Flask",
+          "kind": "real_project",
+          "angle": "Shows how to expose the model for low‑latency calls",
+          "key_points": [
+            "Load model once at startup to avoid reload latency",
+            "Accept JSON with token list, return top‑k probabilities",
+            "Batch requests to leverage GPU parallelism",
+            "Add timeout handling for safety"
+          ],
+          "code_hint": "python: @app.route('/next',methods=['POST']) def next_token(): ctx=request.json['tokens']; logits=model(ctx); probs=softmax(logits[-1]); return jsonify(topk(probs,5))",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--06",
+          "title": "Client needs deterministic output for compliance",
+          "kind": "client_scenario",
+          "angle": "Balancing reproducibility with model flexibility",
+          "key_points": [
+            "Use fixed random seed and deterministic ops (torch.use_deterministic_algorithms)",
+            "Disable nondeterministic kernels like cuDNN autotune",
+            "Document trade‑off: may reduce throughput",
+            "Provide fallback to greedy decoding for audit trails"
+          ],
+          "code_hint": null,
+          "scenario": "A financial regulator requires that identical inputs always produce the same text; senior engineer pins library versions, sets torch.manual_seed(42), and disables nondeterministic GPU kernels."
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Sampling Strategies for Text Generation",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--07",
+          "title": "Greedy, top‑k, and nucleus (top‑p) sampling",
+          "kind": "concept",
+          "angle": "Choosing a sampler directly shapes output quality",
+          "key_points": [
+            "Greedy picks max prob token – fast but can be bland",
+            "Top‑k limits selection to k most likely tokens",
+            "Top‑p selects smallest set with cumulative prob ≥ p",
+            "Temperature scales the distribution for diversity"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--08",
+          "title": "Designing diversity vs coherence for a chatbot",
+          "kind": "complex_problem",
+          "angle": "Ensures the bot is engaging without hallucinating",
+          "key_points": [
+            "Problem: high temperature yields creative but off‑topic replies",
+            "Solution: use top‑p=0.9 with temperature 0.7 for balanced output",
+            "Add repetition penalty to avoid loops",
+            "Run A/B tests measuring user satisfaction vs factual accuracy"
+          ],
+          "code_hint": null,
+          "scenario": "Ensures the bot is engaging without hallucinating"
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--09",
+          "title": "Memory leak during high‑throughput sampling",
+          "kind": "adhoc_incident",
+          "angle": "Leaks can crash a production service under load",
+          "key_points": [
+            "Symptom: RAM climbs after thousands of generate calls",
+            "Root cause: retaining token tensors in a Python list for logging",
+            "Fix: log only IDs, call torch.cuda.empty_cache() periodically",
+            "Prevention: use context manager that clears temporary buffers"
+          ],
+          "code_hint": null,
+          "scenario": "Leaks can crash a production service under load"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Evaluation & Metrics for Language Models",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--10",
+          "title": "Perplexity as an intrinsic metric",
+          "kind": "concept",
+          "angle": "Provides a single number to compare model fit",
+          "key_points": [
+            "Perplexity = exp(cross‑entropy)",
+            "Lower perplexity indicates better predictive power",
+            "Computed on held‑out token sequences",
+            "Not sufficient alone – must pair with downstream tests"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--11",
+          "title": "Integrating BLEU/ROUGE checks into CI",
+          "kind": "real_project",
+          "angle": "Catches regressions in generated quality before release",
+          "key_points": [
+            "Generate sample outputs for a fixed prompt set",
+            "Compute BLEU/ROUGE against reference texts",
+            "Fail the build if scores drop >5%",
+            "Store diffs for reviewer inspection"
+          ],
+          "code_hint": "python: outputs=model.generate(prompts); scores=bleu(outputs,refs); if scores['bleu']<threshold: raise CIError('BLEU regression')",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t01-what-is-a-language-model--12",
+          "title": "Client demands sub‑200 ms latency on mobile",
+          "kind": "client_scenario",
+          "angle": "Latency constraints drive engineering choices",
+          "key_points": [
+            "Profile end‑to‑end latency: tokenization, model inference, decoding",
+            "Quantize model to int8 and use ONNX Runtime for speed",
+            "Cache frequent prompts and reuse embeddings",
+            "Set SLA monitoring and auto‑scale on spikes"
+          ],
+          "code_hint": null,
+          "scenario": "A mobile app provider requires that any user query returns a response within 200 ms; senior engineer proposes model quantization, prompt caching, and edge deployment to meet the SLA."
+        }
+      ]
+    }
+  ]
+}

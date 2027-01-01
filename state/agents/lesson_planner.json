@@ -1,8 +1,42 @@
 {
   "agent": "lesson_planner",
-  "runs": 7,
+  "runs": 9,
   "failures": 0,
   "recent": [
+    {
+      "subject": "N‑gram basics and limits",
+      "status": "ok",
+      "started": "2027-01-01T01:07:12Z",
+      "finished": "2027-01-01T01:07:14Z",
+      "seconds": 2.84,
+      "run_id": "53066734872",
+      "error": null,
+      "log": [
+        "N‑gram basics and limits: 5 subtopics, 14 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "What is a language model?",
+      "status": "ok",
+      "started": "2027-01-01T01:07:09Z",
+      "finished": "2027-01-01T01:07:12Z",
+      "seconds": 2.96,
+      "run_id": "53066734872",
+      "error": null,
+      "log": [
+        "What is a language model?: 4 subtopics, 12 lessons"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Relational vs NoSQL Fundamentals",
       "status": "ok",
@@ -124,15 +158,15 @@
     }
   ],
   "last": {
-    "subject": "Relational vs NoSQL Fundamentals",
+    "subject": "N‑gram basics and limits",
     "status": "ok",
-    "started": "2026-12-09T15:43:21Z",
-    "finished": "2026-12-09T15:43:31Z",
-    "seconds": 9.98,
-    "run_id": "48337410439",
+    "started": "2027-01-01T01:07:12Z",
+    "finished": "2027-01-01T01:07:14Z",
+    "seconds": 2.84,
+    "run_id": "53066734872",
     "error": null,
     "log": [
-      "Relational vs NoSQL Fundamentals: 5 subtopics, 20 lessons"
+      "N‑gram basics and limits: 5 subtopics, 14 lessons"
     ],
     "decisions": {},
     "models": [
@@ -143,5 +177,5 @@
   "name": "Lesson Planner",
   "role": "Breaks a topic into subtopics and reel-sized lessons with code, projects and incidents",
   "color": "#5a3de6",
-  "updated": "2026-12-09T15:51:55Z"
+  "updated": "2027-01-01T01:07:14Z"
 }

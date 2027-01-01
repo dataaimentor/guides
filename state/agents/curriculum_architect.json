@@ -1,8 +1,25 @@
 {
   "agent": "curriculum_architect",
-  "runs": 1,
+  "runs": 2,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Generative AI and LLM Engineering",
+      "status": "ok",
+      "started": "2027-01-01T01:07:01Z",
+      "finished": "2027-01-01T01:07:09Z",
+      "seconds": 7.41,
+      "run_id": "53066734872",
+      "error": null,
+      "log": [
+        "designed Generative AI and LLM Engineering: 12 modules, 72 topics"
+      ],
+      "decisions": {},
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Data Engineering",
       "status": "ok",
@@ -22,15 +39,15 @@
     }
   ],
   "last": {
-    "subject": "Data Engineering",
+    "subject": "Generative AI and LLM Engineering",
     "status": "ok",
-    "started": "2026-12-05T06:43:51Z",
-    "finished": "2026-12-05T06:43:58Z",
-    "seconds": 6.71,
-    "run_id": "47490397670",
+    "started": "2027-01-01T01:07:01Z",
+    "finished": "2027-01-01T01:07:09Z",
+    "seconds": 7.41,
+    "run_id": "53066734872",
     "error": null,
     "log": [
-      "designed Data Engineering: 12 modules, 84 topics"
+      "designed Generative AI and LLM Engineering: 12 modules, 72 topics"
     ],
     "decisions": {},
     "models": [
@@ -41,5 +58,5 @@
   "name": "Curriculum Architect",
   "role": "Picks the domain of the month and designs its full course",
   "color": "#e0413a",
-  "updated": "2026-12-05T07:17:42Z"
+  "updated": "2027-01-01T01:07:14Z"
 }

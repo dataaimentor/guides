@@ -1,6 +1,7 @@
 {
   "months": {
-    "2026-12": "data-engineering"
+    "2026-12": "data-engineering",
+    "2027-01": "genai-llm-engineering"
   },
   "added_domains": []
 }

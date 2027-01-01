@@ -1,8 +1,34 @@
 {
   "agent": "topic_scout",
-  "runs": 79,
+  "runs": 80,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2027-01",
+      "status": "ok",
+      "started": "2027-01-01T01:07:01Z",
+      "finished": "2027-01-01T01:07:14Z",
+      "seconds": 13.22,
+      "run_id": "53066734872",
+      "error": null,
+      "log": [
+        "no course yet for Generative AI and LLM Engineering - calling Curriculum Architect",
+        "Generative AI and LLM Engineering: 26 lessons waiting (target 20)"
+      ],
+      "decisions": {
+        "domain_of_month": "Generative AI and LLM Engineering",
+        "backlog": 26,
+        "next_lessons": [
+          "Language model as a probability distribution",
+          "Chain‑rule computation in Python",
+          "Production spike in token probabilities",
+          "Predicting the next token given context",
+          "Building a next‑token API with Flask"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2026-12",
       "status": "ok",
@@ -277,53 +303,29 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-22T21:15:24Z",
-      "finished": "2026-12-22T21:15:24Z",
-      "seconds": 0.02,
-      "run_id": "51171606668",
-      "error": null,
-      "log": [
-        "Data Engineering: 43 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 43,
-        "next_lessons": [
-          "Great Expectations Suite for JSON Logs",
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "2026-12",
+    "subject": "2027-01",
     "status": "ok",
-    "started": "2026-12-31T01:18:20Z",
-    "finished": "2026-12-31T01:18:20Z",
-    "seconds": 0.02,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:07:01Z",
+    "finished": "2027-01-01T01:07:14Z",
+    "seconds": 13.22,
+    "run_id": "53066734872",
     "error": null,
     "log": [
-      "Data Engineering: 26 lessons waiting (target 14)"
+      "no course yet for Generative AI and LLM Engineering - calling Curriculum Architect",
+      "Generative AI and LLM Engineering: 26 lessons waiting (target 20)"
     ],
     "decisions": {
-      "domain_of_month": "Data Engineering",
+      "domain_of_month": "Generative AI and LLM Engineering",
       "backlog": 26,
       "next_lessons": [
-        "Deadlock spikes after nightly ETL load",
-        "Cost vs performance matrix",
-        "Data lifecycle policy: S3 to Glacier",
-        "Regulatory immutable audit logs",
-        "Designing a hot‑warm‑cold architecture"
+        "Language model as a probability distribution",
+        "Chain‑rule computation in Python",
+        "Production spike in token probabilities",
+        "Predicting the next token given context",
+        "Building a next‑token API with Flask"
       ]
     },
     "models": [],
@@ -332,5 +334,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T01:07:15Z"
 }

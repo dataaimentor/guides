@@ -1,0 +1,454 @@
+{
+  "domain": "genai-llm-engineering",
+  "title": "Generative AI and LLM Engineering for Developers",
+  "audience": "developers building LLM applications",
+  "summary": "A year‑long, reel‑by‑reel curriculum that builds engineers from core language‑model theory to production‑grade LLM systems, covering data pipelines, model internals, prompt engineering, scaling, deployment, cost, security, debugging, testing, and interview‑ready expertise.",
+  "created": "2027-01-01T01:07:09Z",
+  "extensions": 0,
+  "modules": [
+    {
+      "id": "m01",
+      "title": "Foundations of Language Modeling",
+      "level": "foundation",
+      "topics": [
+        {
+          "id": "m01-t01-what-is-a-language-model",
+          "title": "What is a language model?",
+          "goal": "Explain the probabilistic definition of a language model and its role in generating text."
+        },
+        {
+          "id": "m01-t02-n-gram-basics-and-limits",
+          "title": "N‑gram basics and limits",
+          "goal": "Implement a simple n‑gram model and identify why neural models outperform it."
+        },
+        {
+          "id": "m01-t03-neural-language-models-overview",
+          "title": "Neural language models overview",
+          "goal": "Describe the shift from feed‑forward to recurrent to transformer architectures."
+        },
+        {
+          "id": "m01-t04-transformer-self-attention-intui",
+          "title": "Transformer self‑attention intuition",
+          "goal": "Illustrate how self‑attention aggregates contextual information across a sequence."
+        },
+        {
+          "id": "m01-t05-training-objective-next-token-pr",
+          "title": "Training objective: next‑token prediction",
+          "goal": "Write code that computes cross‑entropy loss for next‑token prediction."
+        },
+        {
+          "id": "m01-t06-evaluation-metrics-for-generativ",
+          "title": "Evaluation metrics for generative text",
+          "goal": "Apply perplexity, BLEU, ROUGE, and human‑eval criteria to assess model output."
+        }
+      ]
+    },
+    {
+      "id": "m02",
+      "title": "Data Collection & Preprocessing for LLMs",
+      "level": "foundation",
+      "topics": [
+        {
+          "id": "m02-t01-curating-high-quality-text-corpo",
+          "title": "Curating high‑quality text corpora",
+          "goal": "Design a pipeline to scrape, filter, and store diverse textual data."
+        },
+        {
+          "id": "m02-t02-cleaning-and-deduplication-strat",
+          "title": "Cleaning and deduplication strategies",
+          "goal": "Implement scripts that remove noise, profanity, and duplicate passages."
+        },
+        {
+          "id": "m02-t03-metadata-tagging-and-provenance",
+          "title": "Metadata tagging and provenance tracking",
+          "goal": "Attach source identifiers to each document for auditability."
+        },
+        {
+          "id": "m02-t04-balancing-domain-coverage-and-bi",
+          "title": "Balancing domain coverage and bias mitigation",
+          "goal": "Create a sampling plan that ensures representation while reducing harmful bias."
+        },
+        {
+          "id": "m02-t05-streaming-data-pipelines-with-ap",
+          "title": "Streaming data pipelines with Apache Beam",
+          "goal": "Build a Beam pipeline that processes raw text into tokenized batches."
+        },
+        {
+          "id": "m02-t06-versioning-datasets-with-dvc",
+          "title": "Versioning datasets with DVC",
+          "goal": "Track dataset revisions and reproduce experiments reliably."
+        }
+      ]
+    },
+    {
+      "id": "m03",
+      "title": "Tokenization and Embedding Mechanics",
+      "level": "foundation",
+      "topics": [
+        {
+          "id": "m03-t01-byte-pair-encoding-bpe-fundament",
+          "title": "Byte‑Pair Encoding (BPE) fundamentals",
+          "goal": "Generate a BPE vocabulary from a sample corpus and explain merge operations."
+        },
+        {
+          "id": "m03-t02-wordpiece-vs-sentencepiece-trade",
+          "title": "WordPiece vs. SentencePiece trade‑offs",
+          "goal": "Compare two subword tokenizers and choose appropriate settings for a project."
+        },
+        {
+          "id": "m03-t03-handling-out-of-vocabulary-and-r",
+          "title": "Handling out‑of‑vocabulary and rare tokens",
+          "goal": "Implement fallback strategies for unseen token sequences."
+        },
+        {
+          "id": "m03-t04-embedding-layers-and-positional",
+          "title": "Embedding layers and positional encodings",
+          "goal": "Code a learnable embedding matrix and sinusoidal positional encoding module."
+        },
+        {
+          "id": "m03-t05-embedding-compression-techniques",
+          "title": "Embedding compression techniques",
+          "goal": "Apply quantization and low‑rank factorization to reduce embedding memory."
+        },
+        {
+          "id": "m03-t06-evaluating-tokenization-impact-o",
+          "title": "Evaluating tokenization impact on downstream performance",
+          "goal": "Run experiments showing how token granularity affects model perplexity."
+        }
+      ]
+    },
+    {
+      "id": "m04",
+      "title": "Training Fundamentals and Optimization",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m04-t01-gradient-descent-variants-for-la",
+          "title": "Gradient descent variants for large models",
+          "goal": "Implement AdamW and LAMB optimizers and compare convergence speed."
+        },
+        {
+          "id": "m04-t02-mixed-precision-training-with-py",
+          "title": "Mixed‑precision training with PyTorch AMP",
+          "goal": "Accelerate training by 2× while maintaining numerical stability."
+        },
+        {
+          "id": "m04-t03-distributed-data-parallelism-bas",
+          "title": "Distributed data parallelism basics",
+          "goal": "Set up multi‑GPU training using torch.distributed and troubleshoot common issues."
+        },
+        {
+          "id": "m04-t04-learning-rate-schedules-and-warm",
+          "title": "Learning rate schedules and warm‑up",
+          "goal": "Design a cosine‑annealing schedule with linear warm‑up for stable training."
+        },
+        {
+          "id": "m04-t05-regularization-dropout-weight-de",
+          "title": "Regularization: dropout, weight decay, and label smoothing",
+          "goal": "Apply three regularization methods and measure their effect on overfitting."
+        },
+        {
+          "id": "m04-t06-checkpointing-and-resume-trainin",
+          "title": "Checkpointing and resume‑training workflows",
+          "goal": "Create a robust checkpoint system that supports pre‑emptible cloud instances."
+        }
+      ]
+    },
+    {
+      "id": "m05",
+      "title": "Model Architectures & Scaling Laws",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m05-t01-standard-transformer-encoder-dec",
+          "title": "Standard transformer encoder‑decoder stack",
+          "goal": "Assemble a full transformer from scratch and verify shape dimensions."
+        },
+        {
+          "id": "m05-t02-sparse-and-mixture-of-experts-mo",
+          "title": "Sparse and mixture‑of‑experts (MoE) models",
+          "goal": "Implement a simple MoE layer and observe compute savings on a toy task."
+        },
+        {
+          "id": "m05-t03-understanding-scaling-laws-for-c",
+          "title": "Understanding scaling laws for compute, data, and parameters",
+          "goal": "Plot empirical scaling curves and predict required resources for target performance."
+        },
+        {
+          "id": "m05-t04-efficient-attention-mechanisms-e",
+          "title": "Efficient attention mechanisms (e.g., FlashAttention, Linformer)",
+          "goal": "Swap standard attention with an efficient variant and benchmark speed‑memory trade‑offs."
+        },
+        {
+          "id": "m05-t05-parameter-sharing-and-weight-tyi",
+          "title": "Parameter sharing and weight tying techniques",
+          "goal": "Reduce model size by sharing embeddings and output projection matrices."
+        },
+        {
+          "id": "m05-t06-model-parallelism-vs-pipeline-pa",
+          "title": "Model parallelism vs. pipeline parallelism",
+          "goal": "Explain when to use each strategy and configure DeepSpeed or Megatron‑LLM accordingly."
+        }
+      ]
+    },
+    {
+      "id": "m06",
+      "title": "Prompt Engineering & In‑Context Learning",
+      "level": "intermediate",
+      "topics": [
+        {
+          "id": "m06-t01-prompt-templates-and-few-shot-fo",
+          "title": "Prompt templates and few‑shot formatting",
+          "goal": "Craft prompts that elicit desired behavior with zero, one, and few examples."
+        },
+        {
+          "id": "m06-t02-chain-of-thought-prompting-for-r",
+          "title": "Chain‑of‑thought prompting for reasoning tasks",
+          "goal": "Design multi‑step prompts that improve logical accuracy on benchmark problems."
+        },
+        {
+          "id": "m06-t03-dynamic-prompt-generation-with-e",
+          "title": "Dynamic prompt generation with external knowledge bases",
+          "goal": "Integrate a retrieval system to augment prompts with relevant facts."
+        },
+        {
+          "id": "m06-t04-prompt-tuning-vs-full-fine-tunin",
+          "title": "Prompt tuning vs. full fine‑tuning",
+          "goal": "Apply soft prompt vectors to a frozen model and compare performance gains."
+        },
+        {
+          "id": "m06-t05-evaluating-prompt-robustness-acr",
+          "title": "Evaluating prompt robustness across domains",
+          "goal": "Run systematic tests to measure sensitivity to wording, temperature, and token limits."
+        },
+        {
+          "id": "m06-t06-automated-prompt-optimization-us",
+          "title": "Automated prompt optimization using reinforcement learning",
+          "goal": "Implement a simple RL loop that iteratively improves a prompt for a target metric."
+        }
+      ]
+    },
+    {
+      "id": "m07",
+      "title": "Fine‑Tuning, Adaptation, and Retrieval‑Augmented Generation",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m07-t01-supervised-fine-tuning-workflow",
+          "title": "Supervised fine‑tuning workflow with HuggingFace Trainer",
+          "goal": "Fine‑tune a 7B model on a custom Q&A dataset and achieve target accuracy."
+        },
+        {
+          "id": "m07-t02-parameter-efficient-adaptation-l",
+          "title": "Parameter‑efficient adaptation (LoRA, Adapter, IA³)",
+          "goal": "Integrate LoRA modules into a large model and reduce fine‑tuning compute by 90%."
+        },
+        {
+          "id": "m07-t03-instruction-tuning-for-conversat",
+          "title": "Instruction tuning for conversational agents",
+          "goal": "Create instruction‑following data and train a model to follow natural language commands."
+        },
+        {
+          "id": "m07-t04-retrieval-augmented-generation-r",
+          "title": "Retrieval‑augmented generation (RAG) architecture",
+          "goal": "Build a pipeline that retrieves documents, encodes them, and conditions generation on the results."
+        },
+        {
+          "id": "m07-t05-multi-modal-fine-tuning-text-ima",
+          "title": "Multi‑modal fine‑tuning (text‑image, text‑audio)",
+          "goal": "Extend a language model with vision encoders to answer visual questions."
+        },
+        {
+          "id": "m07-t06-continual-learning-and-catastrop",
+          "title": "Continual learning and catastrophic forgetting mitigation",
+          "goal": "Apply Elastic Weight Consolidation to retain previous capabilities after new tasks."
+        }
+      ]
+    },
+    {
+      "id": "m08",
+      "title": "Production Deployment Patterns & APIs",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m08-t01-containerizing-llm-inference-wit",
+          "title": "Containerizing LLM inference with Docker and ONNX Runtime",
+          "goal": "Package a model server into a lightweight container ready for cloud deployment."
+        },
+        {
+          "id": "m08-t02-serverless-inference-using-aws-l",
+          "title": "Serverless inference using AWS Lambda and Cloudflare Workers",
+          "goal": "Deploy a quantized model to a serverless endpoint and measure latency."
+        },
+        {
+          "id": "m08-t03-batching-request-routing-and-gpu",
+          "title": "Batching, request routing, and GPU multiplexing",
+          "goal": "Implement a request scheduler that maximizes GPU utilization for concurrent users."
+        },
+        {
+          "id": "m08-t04-designing-rest-vs-grpc-apis-for",
+          "title": "Designing REST vs. gRPC APIs for LLM services",
+          "goal": "Expose model endpoints via both protocols and compare developer ergonomics."
+        },
+        {
+          "id": "m08-t05-edge-deployment-strategies-for-o",
+          "title": "Edge deployment strategies for on‑device inference",
+          "goal": "Run a 1B model on a mobile GPU using TensorRT‑LLM and evaluate performance."
+        },
+        {
+          "id": "m08-t06-a-b-testing-and-canary-releases",
+          "title": "A/B testing and canary releases for model updates",
+          "goal": "Set up a traffic‑splitting framework to safely roll out new model versions."
+        }
+      ]
+    },
+    {
+      "id": "m09",
+      "title": "Monitoring, Debugging, and Incident Response",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m09-t01-logging-inference-latency-token",
+          "title": "Logging inference latency, token usage, and error rates",
+          "goal": "Instrument a service to emit structured logs and visualize metrics in Grafana."
+        },
+        {
+          "id": "m09-t02-detecting-hallucinations-and-con",
+          "title": "Detecting hallucinations and content policy violations",
+          "goal": "Build a classifier that flags suspicious outputs in real time."
+        },
+        {
+          "id": "m09-t03-root-cause-analysis-of-token-lev",
+          "title": "Root‑cause analysis of token‑level failures",
+          "goal": "Trace a faulty generation back to tokenization or attention anomalies."
+        },
+        {
+          "id": "m09-t04-automated-rollback-and-fallback",
+          "title": "Automated rollback and fallback models",
+          "goal": "Configure a system that automatically switches to a stable model version on degradation."
+        },
+        {
+          "id": "m09-t05-stress-testing-with-synthetic-tr",
+          "title": "Stress testing with synthetic traffic generators",
+          "goal": "Simulate peak load and identify bottlenecks in the inference pipeline."
+        },
+        {
+          "id": "m09-t06-post-mortem-reporting-and-learni",
+          "title": "Post‑mortem reporting and learning loop integration",
+          "goal": "Write a concise incident report and feed findings into the CI/CD pipeline."
+        }
+      ]
+    },
+    {
+      "id": "m10",
+      "title": "Cost, Performance, and Efficiency Engineering",
+      "level": "advanced",
+      "topics": [
+        {
+          "id": "m10-t01-profiling-gpu-memory-and-compute",
+          "title": "Profiling GPU memory and compute hotspots",
+          "goal": "Use Nsight Systems to pinpoint inefficiencies in model kernels."
+        },
+        {
+          "id": "m10-t02-quantization-int8-fp4-and-its-im",
+          "title": "Quantization (int8, fp4) and its impact on quality",
+          "goal": "Apply post‑training quantization and evaluate trade‑offs in perplexity."
+        },
+        {
+          "id": "m10-t03-distillation-of-large-models-int",
+          "title": "Distillation of large models into smaller student networks",
+          "goal": "Train a 3B student to match a 13B teacher with minimal loss in performance."
+        },
+        {
+          "id": "m10-t04-dynamic-batching-and-token-level",
+          "title": "Dynamic batching and token‑level caching",
+          "goal": "Implement a cache that reuses KV‑cache across similar prompts to cut latency."
+        },
+        {
+          "id": "m10-t05-cost-modeling-for-cloud-inferenc",
+          "title": "Cost modeling for cloud inference (per‑token pricing)",
+          "goal": "Calculate expected monthly spend for different traffic patterns and model sizes."
+        },
+        {
+          "id": "m10-t06-energy-aware-scheduling-for-sust",
+          "title": "Energy‑aware scheduling for sustainable AI",
+          "goal": "Integrate carbon‑aware instance selection into the deployment pipeline."
+        }
+      ]
+    },
+    {
+      "id": "m11",
+      "title": "Security, Privacy, and Responsible AI",
+      "level": "expert",
+      "topics": [
+        {
+          "id": "m11-t01-threat-modeling-for-llm-services",
+          "title": "Threat modeling for LLM services",
+          "goal": "Identify attack vectors such as prompt injection, data leakage, and model stealing."
+        },
+        {
+          "id": "m11-t02-implementing-input-sanitization",
+          "title": "Implementing input sanitization and rate limiting",
+          "goal": "Protect the API from malicious prompts and denial‑of‑service attacks."
+        },
+        {
+          "id": "m11-t03-differential-privacy-in-training",
+          "title": "Differential privacy in training data pipelines",
+          "goal": "Apply DP‑SGD to a dataset and measure privacy‑budget consumption."
+        },
+        {
+          "id": "m11-t04-model-watermarking-and-provenanc",
+          "title": "Model watermarking and provenance verification",
+          "goal": "Embed a cryptographic watermark into a model and verify ownership."
+        },
+        {
+          "id": "m11-t05-bias-detection-mitigation-and-do",
+          "title": "Bias detection, mitigation, and documentation",
+          "goal": "Run bias audits on model outputs and produce a model card summarizing findings."
+        },
+        {
+          "id": "m11-t06-compliance-with-gdpr-ccpa-and-em",
+          "title": "Compliance with GDPR, CCPA, and emerging AI regulations",
+          "goal": "Map data handling practices to legal requirements and create a compliance checklist."
+        }
+      ]
+    },
+    {
+      "id": "m12",
+      "title": "Capstone Projects & Interview Mastery",
+      "level": "expert",
+      "topics": [
+        {
+          "id": "m12-t01-end-to-end-rag-product-for-a-cli",
+          "title": "End‑to‑end RAG product for a client use‑case",
+          "goal": "Deliver a complete retrieval‑augmented generation system from data ingestion to UI."
+        },
+        {
+          "id": "m12-t02-design-a-multi-tenant-llm-saas-p",
+          "title": "Design a multi‑tenant LLM SaaS platform",
+          "goal": "Architect isolation, billing, and scaling for dozens of concurrent customers."
+        },
+        {
+          "id": "m12-t03-performance-optimization-case-st",
+          "title": "Performance optimization case study (latency <100 ms)",
+          "goal": "Refactor a deployment to meet strict latency SLAs while staying within budget."
+        },
+        {
+          "id": "m12-t04-debugging-a-real-production-inci",
+          "title": "Debugging a real production incident report",
+          "goal": "Analyze a simulated outage, identify root cause, and propose a fix."
+        },
+        {
+          "id": "m12-t05-system-design-interview-llm-powe",
+          "title": "System design interview: LLM‑powered chatbot architecture",
+          "goal": "Explain trade‑offs and component choices in a whiteboard scenario."
+        },
+        {
+          "id": "m12-t06-behavioral-interview-prep-commun",
+          "title": "Behavioral interview prep: communicating AI risk and ethics",
+          "goal": "Articulate responsible AI considerations in a concise, impact‑focused narrative."
+        }
+      ]
+    }
+  ]
+}

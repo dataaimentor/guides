@@ -1,0 +1,240 @@
+{
+  "topic_id": "m01-t02-n-gram-basics-and-limits",
+  "title": "N‑gram basics and limits",
+  "module_id": "m01",
+  "created": "2027-01-01T01:07:14Z",
+  "subtopics": [
+    {
+      "id": "s01",
+      "title": "N‑gram fundamentals",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--01",
+          "title": "What is an n‑gram?",
+          "kind": "concept",
+          "angle": "Grasp the basic unit that powers classic language models",
+          "key_points": [
+            "An n‑gram is a contiguous sequence of n tokens",
+            "Unigrams, bigrams, trigrams are most common",
+            "Used to estimate P(next|history) via frequency counts",
+            "Simple to compute from raw text"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--02",
+          "title": "Counting n‑gram frequencies",
+          "kind": "code_walkthrough",
+          "angle": "Learn the core data‑structure that powers probability estimation",
+          "key_points": [
+            "Iterate over token list with sliding window",
+            "Use a dict of dicts (history→next→count)",
+            "Handle start/end tokens for sentence boundaries",
+            "Store total counts for normalization"
+          ],
+          "code_hint": "python: shows a 8‑line loop building a defaultdict(Counter) of bigram counts",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--03",
+          "title": "Building a probability table",
+          "kind": "code_walkthrough",
+          "angle": "Turn raw counts into usable probabilities for generation",
+          "key_points": [
+            "Divide each next‑token count by its history total",
+            "Store log‑probabilities to avoid underflow",
+            "Smooth zero‑count events with add‑one or Kneser‑Ney",
+            "Serialize table for fast lookup"
+          ],
+          "code_hint": "python: 9‑line snippet converting counts dict to probs dict with log values",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--04",
+          "title": "Handling unknown words (OOV)",
+          "kind": "concept",
+          "angle": "Ensure the model degrades gracefully on unseen input",
+          "key_points": [
+            "Introduce a <UNK> token during training",
+            "Map rare words (<threshold) to <UNK>",
+            "During inference, fallback to uniform or backoff probabilities",
+            "Prevents zero‑probability crashes"
+          ],
+          "code_hint": null,
+          "scenario": null
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "title": "Implementing a simple n‑gram LM",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--05",
+          "title": "Training script walkthrough",
+          "kind": "code_walkthrough",
+          "angle": "See a production‑ready pipeline from raw corpus to model file",
+          "key_points": [
+            "Read large text file line by line",
+            "Tokenize with whitespace split",
+            "Call the frequency builder from earlier",
+            "Apply smoothing and write JSON model",
+            "Log progress and timing"
+          ],
+          "code_hint": "python: 10‑line script reading corpus, building bigram probs, saving to model.json",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--06",
+          "title": "Generating text with an n‑gram",
+          "kind": "code_walkthrough",
+          "angle": "Demo how to sample next tokens using the probability table",
+          "key_points": [
+            "Start with <s> tokens matching model order",
+            "Sample next token via weighted random choice",
+            "Append token and shift context window",
+            "Stop at </s> or max length",
+            "Optionally use temperature scaling"
+          ],
+          "code_hint": "python: 9‑line function sample_next(model, history) returning a token",
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--07",
+          "title": "Real project: autocomplete widget",
+          "kind": "real_project",
+          "angle": "Apply the n‑gram model to a UI feature that users see daily",
+          "key_points": [
+            "Integrate model.json into a front‑end service via REST",
+            "Expose endpoint that returns top‑5 next tokens given prefix",
+            "Cache recent prefix results for latency <50 ms",
+            "Monitor hit‑rate of OOV predictions",
+            "Iterate based on A/B test click‑through rates"
+          ],
+          "code_hint": "python: 8‑line Flask route loading model and returning suggestions",
+          "scenario": null
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "title": "Limitations of n‑gram models",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--08",
+          "title": "Data sparsity and curse of dimensionality",
+          "kind": "concept",
+          "angle": "Understand why higher‑order n‑grams explode in size and error",
+          "key_points": [
+            "Number of possible histories grows exponentially with n",
+            "Most histories never appear in training data",
+            "Leads to many zero‑probability events",
+            "Requires massive corpora or aggressive smoothing"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--09",
+          "title": "Lack of long‑range dependencies",
+          "kind": "concept",
+          "angle": "See why n‑grams cannot capture context beyond their window",
+          "key_points": [
+            "Only condition on last n‑1 tokens",
+            "Fails for agreements spanning sentences (e.g., subject‑verb)",
+            "Cannot model discourse or topic shifts",
+            "Neural models use attention to see entire sequence"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--10",
+          "title": "Client scenario: multilingual support constraint",
+          "kind": "client_scenario",
+          "angle": "Show how to handle a request for language‑agnostic autocomplete",
+          "key_points": [
+            "Client wants one model for English, Spanish, German",
+            "N‑gram tables would need separate vocabularies → huge memory",
+            "Solution: fall back to character‑level n‑grams or switch to subword neural model",
+            "Explain trade‑offs in latency vs coverage",
+            "Set expectation on maintenance overhead"
+          ],
+          "code_hint": null,
+          "scenario": "Client asks for a single autocomplete service covering three languages; senior engineer proposes hybrid char‑gram for low‑resource languages and neural subword model for high‑resource, citing memory limits of pure word‑level n‑grams"
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "title": "Why neural models outperform n‑grams",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--11",
+          "title": "Embeddings capture similarity",
+          "kind": "concept",
+          "angle": "Explain the core advantage of dense vector representations",
+          "key_points": [
+            "Each token maps to a continuous vector",
+            "Similar words have close vectors, enabling generalization",
+            "Reduces sparsity compared to one‑hot counts",
+            "Feeds into downstream layers for richer context"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--12",
+          "title": "Transformer architecture handles arbitrary context",
+          "kind": "concept",
+          "angle": "Show how attention removes fixed‑window limits",
+          "key_points": [
+            "Self‑attention computes weighted sum over all positions",
+            "Context length limited only by compute, not n",
+            "Learns long‑range syntactic/semantic relations",
+            "Parallelizable training on GPUs/TPUs"
+          ],
+          "code_hint": null,
+          "scenario": null
+        },
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--13",
+          "title": "Complex problem: scaling to billions of tokens",
+          "kind": "complex_problem",
+          "angle": "Design a training pipeline that keeps cost manageable",
+          "key_points": [
+            "Use mixed‑precision FP16 to halve memory",
+            "Shard data across many workers with data‑parallelism",
+            "Apply gradient checkpointing to trade compute for memory",
+            "Employ distributed optimizer (e.g., ZeRO) for parameter sharding",
+            "Validate that perplexity improves over n‑gram baseline"
+          ],
+          "code_hint": null,
+          "scenario": "Design a training pipeline that keeps cost manageable"
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "title": "Production incident with n‑gram model",
+      "lessons": [
+        {
+          "id": "genai-llm-engineering--m01-t02-n-gram-basics-and-limits--14",
+          "title": "Memory blowout on high‑order n‑gram lookup",
+          "kind": "adhoc_incident",
+          "angle": "Illustrate a real failure and how to fix it",
+          "key_points": [
+            "Symptom: API latency spikes to seconds, OOM kills process",
+            "Root cause: loading a 5‑gram table with millions of histories into RAM",
+            "Fix: Switch to on‑disk trie with lazy loading, limit order to 3",
+            "Prevention: Add automated size check and alert when model >2 GB",
+            "Documented rollback plan for future model upgrades"
+          ],
+          "code_hint": null,
+          "scenario": "Illustrate a real failure and how to fix it"
+        }
+      ]
+    }
+  ]
+}
