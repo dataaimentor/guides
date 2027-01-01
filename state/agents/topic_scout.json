@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 80,
+  "runs": 81,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2027-01",
+      "status": "ok",
+      "started": "2027-01-01T01:37:30Z",
+      "finished": "2027-01-01T01:37:30Z",
+      "seconds": 0.0,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "Generative AI and LLM Engineering: 26 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Generative AI and LLM Engineering",
+        "backlog": 26,
+        "next_lessons": [
+          "Language model as a probability distribution",
+          "Chain‑rule computation in Python",
+          "Production spike in token probabilities",
+          "Predicting the next token given context",
+          "Building a next‑token API with Flask"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2027-01",
       "status": "ok",
@@ -278,44 +303,18 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-23T09:43:29Z",
-      "finished": "2026-12-23T09:43:29Z",
-      "seconds": 0.02,
-      "run_id": "51300736272",
-      "error": null,
-      "log": [
-        "Data Engineering: 42 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 42,
-        "next_lessons": [
-          "Parquet vs Avro: compression and schema",
-          "Optimizing Spark job with Parquet partitioning",
-          "Broken Avro schema causing downstream failures",
-          "Decision matrix for storage vs transfer",
-          "code_hint"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2027-01",
     "status": "ok",
-    "started": "2027-01-01T01:07:01Z",
-    "finished": "2027-01-01T01:07:14Z",
-    "seconds": 13.22,
-    "run_id": "53066734872",
+    "started": "2027-01-01T01:37:30Z",
+    "finished": "2027-01-01T01:37:30Z",
+    "seconds": 0.0,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "no course yet for Generative AI and LLM Engineering - calling Curriculum Architect",
-      "Generative AI and LLM Engineering: 26 lessons waiting (target 20)"
+      "Generative AI and LLM Engineering: 26 lessons waiting (target 14)"
     ],
     "decisions": {
       "domain_of_month": "Generative AI and LLM Engineering",
@@ -334,5 +333,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2027-01-01T01:07:15Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

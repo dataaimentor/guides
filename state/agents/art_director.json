@@ -1,8 +1,96 @@
 {
   "agent": "art_director",
-  "runs": 115,
+  "runs": 116,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-01T01:59:00Z",
+      "finished": "2027-01-01T02:00:50Z",
+      "seconds": 110.61,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "Probability clouds over words | serif / editorial / fade / solid / light h3 | adjusted: font_pair: editorial -> poster",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a bright modern office with a large window overlooking a city skyline, soft natural light spilling onto a wooden desk",
+        "scene_plan": [
+          {
+            "art": "a sleek wooden desk near a floor‑to‑ceiling window, cityscape blurred outside, a single floating glass sphere reflecting light, space above for headline",
+            "mascot": "big"
+          },
+          {
+            "art": "a chalkboard wall with hand‑drawn arrows, a stack of notebooks, a glowing laptop screen showing code snippets, lower half open for overlay",
+            "mascot": "corner"
+          },
+          {
+            "art": "a minimal data pipeline diagram projected onto a frosted glass panel, tubes of light connecting nodes, ambient teal glow, upper area clear for text",
+            "mascot": "corner"
+          },
+          {
+            "art": "a split tabletop with a vintage typewriter on the left and a modern laptop on the right, soft shadows, left side dimmed, right side lit",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a whiteboard with sticky notes arranged in a flow, a red X crossing an outdated diagram, a green check on the new version, space below for labels",
+            "mascot": "corner"
+          },
+          {
+            "art": "a calm evening office view with a glowing desk lamp, the city lights twinkling, a closed notebook beside a coffee mug, room ready for closing",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Probability clouds over words",
+        "brief": "Use a light editorial style with soft pastel accents around hue 93. The background is solid white; transitions fade between scenes. Motion stays calm, letting each element appear as the voice names it. In the cover, a large serif headline centered, with one *italic accent* word, sits over the floating glass sphere; the mascot appears big bottom-left. The replace device shows a red X over old content and a green check on new, appearing in both replace scenes and animated to swap on cue. Flow scene draws a glowing pipeline line; compare splits the frame left/right. Code and terminal panels stay clean with no illustration. The recap returns to the desk setting, ending with a subtle logo in the top-right.",
+        "design": {
+          "layout": "serif",
+          "background": "solid",
+          "font_pair": "editorial",
+          "transition": "fade",
+          "caption_style": "none",
+          "hue_family": "h3",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#f2f9eb",
+            "ink": "#18250e",
+            "accent": "#1910c6"
+          },
+          "variety_changes": [
+            "font_pair: editorial -> poster"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -930,118 +1018,38 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:43:42Z",
-      "finished": "2026-12-24T21:45:29Z",
-      "seconds": 107.21,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "Data formats as interchangeable blocks | editorial / wide / slide / rings / vivid h2 | adjusted: base_hue moved to 68 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a sleek data center corridor with ambient teal lighting and rows of glass‑encased servers",
-        "scene_plan": [
-          {
-            "art": "soft teal background with a subtle blob shape, space for headline and badge",
-            "mascot": "big"
-          },
-          {
-            "art": "calm server room, glass cabinets, ambient light, focus on a floating data cylinder",
-            "mascot": "corner"
-          },
-          {
-            "art": "illustration of an old CSV file icon fading out, red X appearing, then a Parquet icon sliding in with green check",
-            "mascot": "none"
-          },
-          {
-            "art": "illustration of an old JSON blob dissolving, red X, then an Avro schema icon emerging with green check",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "flow diagram with arrows connecting data ingestion, transformation, storage nodes, accent color highlights each step",
-            "mascot": "none"
-          },
-          {
-            "art": "minimal background, accent band at top, bold call‑to‑action text, logo in corner",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Data formats as interchangeable blocks",
-        "brief": "Use editorial layout with vivid palette centered on a soft teal base hue near 1. Cover shows a bold numbered badge #01 over a large serif headline, *italic accent* word highlighted, with a subtle blob behind; the badge slides in as voice says \"Core Data Formats\". Scenario scene places a calm server room illustration; the eye first sees a floating data cylinder, then a label fades in when mentioned. Each replace scene swaps an old file icon for a new format icon, red X over old, green check over new, motion timed to voice. Code scene presents clean code window, terminal shows typed command, flow diagram animates arrows linking steps. Recap ends with a centered call to follow, background dimming to emphasize logo.",
-        "design": {
-          "layout": "editorial",
-          "background": "rings",
-          "font_pair": "wide",
-          "transition": "slide",
-          "caption_style": "lower",
-          "hue_family": "h2",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#566010",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "base_hue moved to 68 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "blueprint",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--11/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
+    "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2026-12-31T01:21:13Z",
-    "finished": "2026-12-31T01:23:22Z",
-    "seconds": 128.64,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:59:00Z",
+    "finished": "2027-01-01T02:00:50Z",
+    "seconds": 110.61,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "Nightly ETL Deadlock Spike | poster / grotesk / push / dots / dark h0 | adjusted: base_hue moved to 23 (away from recent colours)",
-      "illustrations: 5 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-      "cover plate: template window via Inkscape + pillow with the FLUX illustration"
+      "Probability clouds over words | serif / editorial / fade / solid / light h3 | adjusted: font_pair: editorial -> poster",
+      "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+      "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A dimly lit data‑center at 2 am, rows of servers humming under muted red warning LEDs.",
+      "world": "a bright modern office with a large window overlooking a city skyline, soft natural light spilling onto a wooden desk",
       "scene_plan": [
         {
-          "art": "A dim data‑center aisle bathed in deep navy, red warning LEDs pulsing, a towering server rack silhouette, and a faint digital clock showing 02:00, all under a soft gradient blur.",
+          "art": "a sleek wooden desk near a floor‑to‑ceiling window, cityscape blurred outside, a single floating glass sphere reflecting light, space above for headline",
           "mascot": "big"
         },
         {
-          "art": "A congested rack of spinning disks spilling over, tangled cables forming a knot, and a monitor flickering with a deadlock error icon, illuminated by cold white light.",
+          "art": "a chalkboard wall with hand‑drawn arrows, a stack of notebooks, a glowing laptop screen showing code snippets, lower half open for overlay",
+          "mascot": "corner"
+        },
+        {
+          "art": "a minimal data pipeline diagram projected onto a frosted glass panel, tubes of light connecting nodes, ambient teal glow, upper area clear for text",
+          "mascot": "corner"
+        },
+        {
+          "art": "a split tabletop with a vintage typewriter on the left and a modern laptop on the right, soft shadows, left side dimmed, right side lit",
           "mascot": "corner"
         },
         {
@@ -1049,56 +1057,48 @@
           "mascot": "none"
         },
         {
-          "art": "A rusted gear representing the old ETL lock sits left, while a sleek blue arrow, symbolising the optimized pipeline, emerges right, both against a muted steel background.",
-          "mascot": "none"
-        },
-        {
-          "art": "An overloaded queue of data packets is crossed out with a bold red X, replaced by a streamlined green flow line that curves smoothly across the frame.",
-          "mascot": "none"
-        },
-        {
           "art": null,
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
+          "art": "a whiteboard with sticky notes arranged in a flow, a red X crossing an outdated diagram, a green check on the new version, space below for labels",
+          "mascot": "corner"
         },
         {
-          "art": "A sunrise of soft amber light spills over the data‑center, casting calm shadows as servers hum peacefully, indicating the deadlock has been resolved.",
+          "art": "a calm evening office view with a glowing desk lamp, the city lights twinkling, a closed notebook beside a coffee mug, room ready for closing",
           "mascot": "corner"
         }
       ],
-      "concept": "Nightly ETL Deadlock Spike",
-      "brief": "Use a dark, premium palette anchored at hue 249 with a complementary accent at 180° for neon‑yellow highlights. The poster layout demands oversized uppercase type on the cover; the big mascot sits bottom‑left, a bold title in grotesk dominates the frame, while a subtle blurred server‑room backdrop fills the upper half. For each scene, the first visual element is the recurring numbered badge (#01‑#03) placed top‑right, then the key graphic slides in sync with the voice: a scenario illustration, then a terminal window, followed by two replace swaps where the old icon fades out and the new icon pops. Code appears on a clean dark canvas; the recap ends with the badge fading and the brand logo in the top‑right, leaving a calm resolve.",
+      "concept": "Probability clouds over words",
+      "brief": "Use a light editorial style with soft pastel accents around hue 93. The background is solid white; transitions fade between scenes. Motion stays calm, letting each element appear as the voice names it. In the cover, a large serif headline centered, with one *italic accent* word, sits over the floating glass sphere; the mascot appears big bottom-left. The replace device shows a red X over old content and a green check on new, appearing in both replace scenes and animated to swap on cue. Flow scene draws a glowing pipeline line; compare splits the frame left/right. Code and terminal panels stay clean with no illustration. The recap returns to the desk setting, ending with a subtle logo in the top-right.",
       "design": {
-        "layout": "poster",
-        "background": "dots",
-        "font_pair": "grotesk",
-        "transition": "push",
-        "caption_style": "reveal",
-        "hue_family": "h0",
-        "mood": "dark",
-        "motion": "punchy",
+        "layout": "serif",
+        "background": "solid",
+        "font_pair": "editorial",
+        "transition": "fade",
+        "caption_style": "none",
+        "hue_family": "h3",
+        "mood": "light",
+        "motion": "calm",
         "palette": {
-          "bg": "#21150d",
-          "ink": "#f9f7f6",
-          "accent": "#4cb1f0"
+          "bg": "#f2f9eb",
+          "ink": "#18250e",
+          "accent": "#1910c6"
         },
         "variety_changes": [
-          "base_hue moved to 23 (away from recent colours)"
+          "font_pair: editorial -> poster"
         ]
       },
       "illustrations": {
-        "made": 5,
-        "planned": 5,
+        "made": 6,
+        "planned": 6,
         "models": [
           "cloudflare:@cf/black-forest-labs/flux-1-schnell"
         ]
       },
       "design_plate": {
-        "template": "window",
-        "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--10/design/cover_plate.png",
+        "template": "blueprint",
+        "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--01/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1111,5 +1111,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

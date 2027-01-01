@@ -1,8 +1,21 @@
 {
   "agent": "video_qa",
-  "runs": 111,
-  "failures": 0,
+  "runs": 112,
+  "failures": 1,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "failed",
+      "started": "2027-01-01T02:02:30Z",
+      "finished": "2027-01-01T02:02:51Z",
+      "seconds": 20.82,
+      "run_id": "53070184672",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -1090,208 +1103,23 @@
         "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-24T21:21:51Z",
-      "finished": "2026-12-24T21:24:39Z",
-      "seconds": 168.16,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
-    "status": "ok",
-    "started": "2026-12-31T01:26:05Z",
-    "finished": "2026-12-31T01:36:57Z",
-    "seconds": 651.93,
-    "run_id": "52877370228",
-    "error": null,
-    "log": [
-      "APPROVED - 12/12 checks passed"
-    ],
-    "decisions": {
-      "qa": {
-        "approved": true,
-        "passed": 12,
-        "total": 12,
-        "failed": [],
-        "warnings": [],
-        "checks": [
-          {
-            "check": "container",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "length",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "av_drift",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "layout",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "black_frames",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "frozen_video",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "logo",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "ocr_readability",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "loudness",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "voice_matches_script",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          },
-          {
-            "check": "scene_sync",
-            "ok": true,
-            "skipped": false,
-            "advisory": true
-          },
-          {
-            "check": "vision_review",
-            "ok": true,
-            "skipped": false,
-            "advisory": false
-          }
-        ]
-      }
-    },
-    "models": [
-      "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-    ],
-    "model_failures": 3
+    "subject": "Language model as a probability distribution",
+    "status": "failed",
+    "started": "2027-01-01T02:02:30Z",
+    "finished": "2027-01-01T02:02:51Z",
+    "seconds": 20.82,
+    "run_id": "53070184672",
+    "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+    "log": [],
+    "decisions": {},
+    "models": [],
+    "model_failures": 0
   },
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

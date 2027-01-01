@@ -1,8 +1,45 @@
 {
   "agent": "scriptwriter",
-  "runs": 295,
+  "runs": 296,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-01T01:39:43Z",
+      "finished": "2027-01-01T01:40:50Z",
+      "seconds": 67.36,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "editor: 2 fixes applied: 1. Hook does not immediately convey why probability distribution matters; consider a stronger hook in the first scene. 2. On-screen text in scene 4 includes 'Outputs ranked by likelihood' which could ",
+        "[Build it / replace] 7 scenes, 83 words: replace > flow > compare > code > terminal > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "3438750eb91a",
+          "e4837843d148",
+          "f5f0b8e7bf5c",
+          "a67cdd901531",
+          "abac9b44cf45"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 2
+        },
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 2
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -364,80 +401,47 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T21:15:00Z",
-      "finished": "2026-12-25T21:55:31Z",
-      "seconds": 2431.66,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "editor revision failed; keeping the first draft",
-        "[replace / badge] 6 scenes, 88 words: replace > replace > replace > replace > replace > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "2f3189fb4866",
-          "51a1f14b70a8",
-          "70eb57a82130",
-          "abac9b44cf45",
-          "c0057ac6a94d"
-        ],
-        "research_facts": 2,
-        "critique": {
-          "critique": "on",
-          "critique_points": 5,
-          "critique_reason": "revision failed: LLMError"
-        },
-        "format": {
-          "format": "replace",
-          "device": "badge"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 22
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
+    "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2026-12-31T01:20:16Z",
-    "finished": "2026-12-31T01:20:27Z",
-    "seconds": 11.59,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:39:43Z",
+    "finished": "2027-01-01T01:40:50Z",
+    "seconds": 67.36,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "[scenario / replace] 7 scenes, 89 words: scenario > terminal > replace > replace > code > terminal > recap"
+      "editor: 2 fixes applied: 1. Hook does not immediately convey why probability distribution matters; consider a stronger hook in the first scene. 2. On-screen text in scene 4 includes 'Outputs ranked by likelihood' which could ",
+      "[Build it / replace] 7 scenes, 83 words: replace > flow > compare > code > terminal > replace > recap"
     ],
     "decisions": {
       "recalled": [
-        "9ff90dd0ab76",
-        "8dfafb28ac72",
-        "92df82890cba",
-        "abac9b44cf45",
-        "c0057ac6a94d"
+        "3438750eb91a",
+        "e4837843d148",
+        "f5f0b8e7bf5c",
+        "a67cdd901531",
+        "abac9b44cf45"
       ],
-      "research_facts": 2,
+      "research_facts": 4,
       "critique": {
-        "critique": "off"
+        "critique": "on",
+        "critique_points": 2
       },
       "format": {
-        "format": "scenario",
+        "format": "Build it",
         "device": "replace"
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "groq:openai/gpt-oss-120b",
+      "groq:openai/gpt-oss-20b",
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 1
+    "model_failures": 2
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

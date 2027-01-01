@@ -1,8 +1,36 @@
 {
   "agent": "research_agent",
-  "runs": 95,
+  "runs": 96,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-01T01:37:30Z",
+      "finished": "2027-01-01T01:37:39Z",
+      "seconds": 8.53,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "LLMs are neural networks trained on massive text corpora for tasks like generation, summarization, translation, and analysis.",
+          "A language model predicts natural language sequences and supports speech recognition, translation, generation, OCR, routing, handwriting, grammar induction, and disaster response.",
+          "The binomial distribution gives probabilities of success counts in n independent yes‑no trials, each with probability p.",
+          "Many important probability distributions have specific names in theory and applications."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -299,62 +327,38 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T21:13:23Z",
-      "finished": "2026-12-25T21:13:27Z",
-      "seconds": 3.98,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Turbolite provides a SQLite VFS that runs sub‑250 ms cold JOIN queries directly on data stored in Amazon S3.",
-          "Rust’s language design includes immutable data structures, helping developers avoid accidental overwrites in code."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
+    "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2026-12-31T01:18:20Z",
-    "finished": "2026-12-31T01:18:26Z",
-    "seconds": 5.94,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:37:30Z",
+    "finished": "2027-01-01T01:37:39Z",
+    "seconds": 8.53,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 6,
+        "found": 8,
         "approved": 6
       },
       "facts": [
-        "ETL pipelines typically rely on rule‑based checks for type, null, and range violations, missing anomalous but valid values",
-        "Microsoft SQL Server is a commercial relational DBMS that manages data storage and retrieval through SQL commands"
+        "LLMs are neural networks trained on massive text corpora for tasks like generation, summarization, translation, and analysis.",
+        "A language model predicts natural language sequences and supports speech recognition, translation, generation, OCR, routing, handwriting, grammar induction, and disaster response.",
+        "The binomial distribution gives probabilities of success counts in n independent yes‑no trials, each with probability p.",
+        "Many important probability distributions have specific names in theory and applications."
       ]
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 1
+    "model_failures": 0
   },
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

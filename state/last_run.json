@@ -1,10 +1,10 @@
 {
   "workflow": "produce",
-  "run_id": "52877370228",
-  "finished": "2026-12-31T01:37:52Z",
-  "approved": [
-    "Deadlock spikes after nightly ETL load"
+  "run_id": "53070184672",
+  "finished": "2027-01-01T02:03:32Z",
+  "approved": [],
+  "failed": [
+    "genai-llm-engineering--m01-t01-what-is-a-language-model--01"
   ],
-  "failed": [],
   "events": 10
 }

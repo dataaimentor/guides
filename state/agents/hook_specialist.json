@@ -1,8 +1,52 @@
 {
   "agent": "hook_specialist",
-  "runs": 90,
+  "runs": 91,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-01T01:40:51Z",
+      "finished": "2027-01-01T01:59:00Z",
+      "seconds": 1088.97,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "picked [start_over] Starting LLMs from zero? First trap: assuming the model stores facts like a database. | cover warning: This assumption ==breaks== production LLM apps (score 9.0, similarity 0.17)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "a4e88549c2a8",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "bc4131a6cddc"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "start_over",
+          "cover_arm": "warning",
+          "theta": 0.1208
+        },
+        "cover": {
+          "style": "warning",
+          "title": "This assumption ==breaks== production LLM apps",
+          "sticker": "First lesson trap"
+        },
+        "hook": {
+          "spoken": "Starting LLMs from zero? First trap: assuming the model stores facts like a database.",
+          "pattern": "start_over",
+          "score": 9.0,
+          "adjusted": 9.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 5
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -471,99 +515,54 @@
         "groq:qwen/qwen3.8-27b"
       ],
       "model_failures": 2
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T15:09:14Z",
-      "finished": "2026-12-25T15:09:18Z",
-      "seconds": 4.22,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] Treating empty strings as data adds hidden NULLs, causing nightly join failures that stall pipelines. | cover negative: Stop treating ==empty strings== as data (score 8.0, similarity 0.12)"
-      ],
-      "decisions": {
-        "recalled": [
-          "e15c12c2e67b",
-          "499c88255512",
-          "88272056d648",
-          "59e38d040dca",
-          "6a754e89d847"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "negative",
-          "theta": 0.1321
-        },
-        "cover": {
-          "style": "negative",
-          "title": "Stop treating ==empty strings== as data",
-          "sticker": "Most pipelines leak this",
-          "stamp": "STOP"
-        },
-        "hook": {
-          "spoken": "Treating empty strings as data adds hidden NULLs, causing nightly join failures that stall pipelines.",
-          "pattern": "costly_mistake",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 4
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
+    "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2026-12-31T01:20:28Z",
-    "finished": "2026-12-31T01:21:13Z",
-    "seconds": 45.4,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:40:51Z",
+    "finished": "2027-01-01T01:59:00Z",
+    "seconds": 1088.97,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "picked [stopped_habit] I stopped inserting rows randomly for a month – the nightly job finally finished. | cover question: ==Quit== unordered inserts – did your jobs freeze? (score 8.0, similarity 0.09)"
+      "picked [start_over] Starting LLMs from zero? First trap: assuming the model stores facts like a database. | cover warning: This assumption ==breaks== production LLM apps (score 9.0, similarity 0.17)"
     ],
     "decisions": {
       "recalled": [
-        "1d471da12784",
-        "4778c9fa25c7",
-        "1cb0278241f0",
-        "7a4aed2bab32",
-        "d1ae8c6a428a"
+        "59e38d040dca",
+        "a4e88549c2a8",
+        "5ddf29a02896",
+        "a371b7db58bd",
+        "bc4131a6cddc"
       ],
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
-        "mode": "explore",
-        "arm": "stopped_habit",
-        "cover_arm": "question",
-        "trials": 10
+        "mode": "exploit",
+        "arm": "start_over",
+        "cover_arm": "warning",
+        "theta": 0.1208
       },
       "cover": {
-        "style": "question",
-        "title": "==Quit== unordered inserts – did your jobs freeze?",
-        "sticker": "One habit changed"
+        "style": "warning",
+        "title": "This assumption ==breaks== production LLM apps",
+        "sticker": "First lesson trap"
       },
       "hook": {
-        "spoken": "I stopped inserting rows randomly for a month – the nightly job finally finished.",
-        "pattern": "stopped_habit",
-        "score": 8.0,
-        "adjusted": 8.5,
+        "spoken": "Starting LLMs from zero? First trap: assuming the model stores facts like a database.",
+        "pattern": "start_over",
+        "score": 9.0,
+        "adjusted": 9.5,
         "candidates": 3
       }
     },
     "models": [
-      "groq:openai/gpt-oss-120b"
+      "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
     ],
-    "model_failures": 0
+    "model_failures": 5
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }

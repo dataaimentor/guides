@@ -13,14 +13,14 @@
   },
   "none:approved": {
     "first_seen": "2026-12-11T22:02:42Z",
-    "count": 12,
+    "count": 13,
     "key": "none:approved",
     "title": "Run approved no reel",
-    "detail": "0 of 2 lessons approved",
+    "detail": "0 of 1 lessons approved",
     "severity": "high",
-    "last_seen": "2026-12-22T22:04:36Z",
-    "clean_runs": 3,
-    "status": "resolved",
+    "last_seen": "2027-01-01T02:03:32Z",
+    "clean_runs": 0,
+    "status": "open",
     "resolved": "2026-12-24T21:50:37Z"
   },
   "provider:groq": {
@@ -50,7 +50,7 @@
       "google/gemma-4-31b-it"
     ],
     "last_seen": "2026-12-30T02:10:31Z",
-    "clean_runs": 1,
+    "clean_runs": 2,
     "status": "open"
   },
   "provider:google": {
@@ -174,5 +174,16 @@
     "clean_runs": 3,
     "status": "resolved",
     "resolved": "2026-12-23T21:22:46Z"
+  },
+  "failed:video_qa": {
+    "first_seen": "2027-01-01T02:03:32Z",
+    "count": 1,
+    "key": "failed:video_qa",
+    "title": "video_qa failed 1x",
+    "detail": "1x TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+    "severity": "high",
+    "last_seen": "2027-01-01T02:03:32Z",
+    "clean_runs": 0,
+    "status": "open"
   }
 }

@@ -1,11 +1,11 @@
 {
-  "run_id": "52877370228",
-  "checked": "2026-12-31T01:37:52Z",
+  "run_id": "53070184672",
+  "checked": "2027-01-01T02:03:32Z",
   "stats": {
     "claimed": 1,
-    "approved": 1,
-    "tokens": 26286,
-    "tokens_per_approved": 26286,
+    "approved": 0,
+    "tokens": 28936,
+    "tokens_per_approved": null,
     "agents": {
       "scriptwriter": 1,
       "hook_specialist": 1,
@@ -17,10 +17,23 @@
       "research_agent": 1,
       "copyright_guard": 1
     },
-    "failed_runs": 0,
-    "qa_reels": 1,
-    "model_calls": 10,
-    "model_failures": 5
+    "failed_runs": 1,
+    "qa_reels": 0,
+    "model_calls": 13,
+    "model_failures": 7
   },
-  "problems": []
+  "problems": [
+    {
+      "key": "failed:video_qa",
+      "title": "video_qa failed 1x",
+      "detail": "1x TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "severity": "high"
+    },
+    {
+      "key": "none:approved",
+      "title": "Run approved no reel",
+      "detail": "0 of 1 lessons approved",
+      "severity": "high"
+    }
+  ]
 }

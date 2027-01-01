@@ -1,8 +1,34 @@
 {
   "agent": "copyright_guard",
-  "runs": 83,
+  "runs": 84,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-01T01:37:39Z",
+      "finished": "2027-01-01T01:37:39Z",
+      "seconds": 0.03,
+      "run_id": "53070184672",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Deadlock spikes after nightly ETL load",
       "status": "ok",
@@ -273,50 +299,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T14:40:23Z",
-      "finished": "2026-12-25T14:40:23Z",
-      "seconds": 0.01,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 3 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Deadlock spikes after nightly ETL load",
+    "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2026-12-31T01:18:26Z",
-    "finished": "2026-12-31T01:18:26Z",
-    "seconds": 0.01,
-    "run_id": "52877370228",
+    "started": "2027-01-01T01:37:39Z",
+    "finished": "2027-01-01T01:37:39Z",
+    "seconds": 0.03,
+    "run_id": "53070184672",
     "error": null,
     "log": [
-      "approved 2 of 2 facts from 2 sources"
+      "approved 4 of 4 facts from 4 sources"
     ],
     "decisions": {
       "approved": {
-        "facts": 2,
-        "of": 2,
+        "facts": 4,
+        "of": 4,
         "sources": [
-          "arXiv (open)",
+          "Wikipedia (open)",
+          "Wikipedia (open)",
+          "Wikipedia (open)",
           "Wikipedia (open)"
         ]
       }
@@ -327,5 +330,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2026-12-31T01:37:52Z"
+  "updated": "2027-01-01T02:03:32Z"
 }
