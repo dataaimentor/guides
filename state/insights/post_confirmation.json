@@ -1,8 +1,8 @@
 {
-  "checked": "2026-12-31T00:27:10Z",
-  "confirmed": [
-    "data-engineering--m01-t04-data-storage-basics--05"
+  "checked": "2027-01-01T00:20:19Z",
+  "confirmed": [],
+  "waiting": [
+    "data-engineering--m01-t04-data-storage-basics--06"
   ],
-  "waiting": [],
   "missing": []
 }

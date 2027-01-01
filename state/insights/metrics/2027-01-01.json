@@ -1,0 +1,21 @@
+{
+  "pulled": "2027-01-01T00:20:19Z",
+  "source": "windsor",
+  "rows": [
+    {
+      "id": "Uh-oh! These are not your real numbers: reads are paused because you have 3 accounts connected (instagram: 3) and your Free plan includes 1 account. To resume, disconnect 2 accounts at https://onboard.windsor.ai/app/plan-accounts or upgrade to the Basic plan at https://onboard.windsor.ai/app/pricing#p=basic, then wait 1 minute",
+      "ts": null,
+      "type": "UH-OH! THESE ARE NOT YOUR REAL NUMBERS: READS ARE PAUSED BECAUSE YOU HAVE 3 ACCOUNTS CONNECTED (INSTAGRAM: 3) AND YOUR FREE PLAN INCLUDES 1 ACCOUNT. TO RESUME, DISCONNECT 2 ACCOUNTS AT HTTPS://ONBOARD.WINDSOR.AI/APP/PLAN-ACCOUNTS OR UPGRADE TO THE BASIC PLAN AT HTTPS://ONBOARD.WINDSOR.AI/APP/PRICING#P=BASIC, THEN WAIT 1 MINUTE",
+      "first_line": "Uh-oh! These are not your real numbers: reads are paused because you have 3 accounts connected (instagram: 3) and your Free plan includes 1 account. To resume, disconnect 2 accounts at https://onboard.windsor.ai/app/plan-accounts or upgrade to the Basic plan at https://onboard.windsor.ai/app/pricing#p=basic, then wait 1 minute",
+      "reach": 0.0,
+      "views": 0.0,
+      "likes": 0.0,
+      "comments": 0.0,
+      "saves": 0.0,
+      "shares": 0.0,
+      "reposts": null,
+      "avg_watch_ms": 0.0,
+      "skip_rate": 0.0
+    }
+  ]
+}
