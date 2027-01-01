@@ -1,20 +1,19 @@
 {
-  "checked": "2027-01-01T07:16:59Z",
+  "checked": "2027-01-01T10:52:58Z",
   "level": "amber",
   "problems": [
     "last run failed for: video_qa"
   ],
   "domain_of_month": "Generative AI and LLM Engineering",
   "month": "2027-01",
-  "ready": 3,
-  "runway_days": 3.0,
+  "ready": 2,
+  "runway_days": 2.0,
   "backlog": 26,
   "course_progress": {
     "posted": 0,
     "planned_lessons": 26
   },
   "next_up": [
-    "Dimensional model in Snowflake vs DynamoDB",
     "Scaling joins across sharded PostgreSQL clusters",
     "Deadlock spikes after nightly ETL load"
   ],
@@ -74,7 +73,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2026-12-31T10:29:39Z"
+      "at": "2027-01-01T10:52:58Z"
     }
   }
 }

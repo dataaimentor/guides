@@ -1,8 +1,34 @@
 {
   "agent": "publisher",
-  "runs": 65,
+  "runs": 66,
   "failures": 19,
   "recent": [
+    {
+      "subject": "next slot",
+      "status": "ok",
+      "started": "2027-01-01T10:52:53Z",
+      "finished": "2027-01-01T10:52:58Z",
+      "seconds": 5.13,
+      "run_id": "53128176737",
+      "error": null,
+      "log": [
+        "released reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo - Zapier posts it to Instagram; saved archive/reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo.mp4"
+      ],
+      "decisions": {
+        "release": {
+          "tag": "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo",
+          "title": "Dimensional model in Snowflake vs DynamoDB",
+          "series": "Comprehensive Data Engineering Mastery"
+        },
+        "release_asset": {
+          "tag": "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo",
+          "verified": true,
+          "attempt": 1
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "next slot",
       "status": "ok",
@@ -288,53 +314,27 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "next slot",
-      "status": "ok",
-      "started": "2026-12-24T14:40:53Z",
-      "finished": "2026-12-24T14:41:03Z",
-      "seconds": 9.84,
-      "run_id": "51606703472",
-      "error": null,
-      "log": [
-        "released reel-2026-12-24-broken-avro-schema-causing-downstream-fa - Zapier posts it to Instagram; saved archive/reel-2026-12-24-broken-avro-schema-causing-downstream-fa.mp4"
-      ],
-      "decisions": {
-        "release": {
-          "tag": "reel-2026-12-24-broken-avro-schema-causing-downstream-fa",
-          "title": "Broken Avro schema causing downstream failures",
-          "series": "Comprehensive Data Engineering Mastery"
-        },
-        "release_asset": {
-          "tag": "reel-2026-12-24-broken-avro-schema-causing-downstream-fa",
-          "verified": true,
-          "attempt": 1
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "next slot",
     "status": "ok",
-    "started": "2026-12-31T10:29:32Z",
-    "finished": "2026-12-31T10:29:39Z",
-    "seconds": 7.13,
-    "run_id": "52948121735",
+    "started": "2027-01-01T10:52:53Z",
+    "finished": "2027-01-01T10:52:58Z",
+    "seconds": 5.13,
+    "run_id": "53128176737",
     "error": null,
     "log": [
-      "released reel-2026-12-31-acid-vs-base-for-analytics-workloads - Zapier posts it to Instagram; saved archive/reel-2026-12-31-acid-vs-base-for-analytics-workloads.mp4"
+      "released reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo - Zapier posts it to Instagram; saved archive/reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo.mp4"
     ],
     "decisions": {
       "release": {
-        "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
-        "title": "ACID vs BASE for analytics workloads",
+        "tag": "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo",
+        "title": "Dimensional model in Snowflake vs DynamoDB",
         "series": "Comprehensive Data Engineering Mastery"
       },
       "release_asset": {
-        "tag": "reel-2026-12-31-acid-vs-base-for-analytics-workloads",
+        "tag": "reel-2027-01-01-dimensional-model-in-snowflake-vs-dynamo",
         "verified": true,
         "attempt": 1
       }
@@ -345,5 +345,5 @@
   "name": "Publisher",
   "role": "Takes the next approved reel to a GitHub Release for Zapier",
   "color": "#5c6b8a",
-  "updated": "2026-12-31T10:29:39Z"
+  "updated": "2027-01-01T10:52:58Z"
 }
