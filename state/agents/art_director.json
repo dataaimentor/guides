@@ -1,8 +1,180 @@
 {
   "agent": "art_director",
-  "runs": 118,
+  "runs": 120,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:11:48Z",
+      "finished": "2027-01-02T10:14:00Z",
+      "seconds": 131.92,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "chain rule unwrapped | sticker / archivo / fade / solid / vivid h2 | adjusted: base_hue moved to 79 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A dimly lit home office at twilight, soft teal light spilling from a monitor onto a black desk, city lights glimmer beyond a large window.",
+        "scene_plan": [
+          {
+            "art": "A sleek workstation desk at dusk, neon teal monitor glow reflecting on a matte black surface, soft ambient light from a window framing a city skyline, leaving space above for bold title.",
+            "mascot": "big"
+          },
+          {
+            "art": "A close‑up of the same desk, focus on a handwritten notebook opened to a sketch of a graph, faint backlight highlights the page, upper half clear for bullet points.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A whiteboard view with a chalk‑drawn chain of derivatives, a red X crossing the tangled scribble, and a clean highlighted arrow pointing to a neat Python snippet, upper half blank for label.",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "A dynamic flowchart hovering over the desk, nodes glowing cyan connected by animated lines, the central node shows a tiny Python function icon, upper half free for caption.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split screen: left side a sluggish batch script, right side a sleek async Python chain, red X over left, green check on right, space above for title.",
+            "mascot": "none"
+          },
+          {
+            "art": "A calm night‑time data centre aisle, rows of blinking servers bathed in blue, a subtle spotlight on a floating card with the next lesson cue, upper half empty.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "chain rule unwrapped",
+        "brief": "Use a vivid neon palette anchored at hue 238 with a punchy sticker style. The cover shows a sleek desk with a teal‑lit monitor; the title sits bold across the top and a numbered badge #01 flashes. In points, the eye lands on a floating bullet list that slides in as the voice enumerates, while a small corner mascot watches. Each replace scene introduces a red X over the old formula and a #02 or #03 badge that pops, then swaps to a clean Python snippet. Code and terminal frames stay on a solid background with crisp mono type. Flow visualises animated arrows linking functions. The recap fades to a calm data‑centre scene with a final badge prompting the next lesson, ending with the logo in the top‑right corner.",
+        "design": {
+          "layout": "sticker",
+          "background": "solid",
+          "font_pair": "archivo",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h2",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#4d6911",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": [
+            "base_hue moved to 79 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--02/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:11:16Z",
+      "finished": "2027-01-02T10:13:25Z",
+      "seconds": 128.52,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "probability clouds over text | serif / editorial / fade / solid / light h3 | adjusted: font_pair: editorial -> syne",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a quiet data lab at dusk with soft green monitor glow and a large window overlooking a city skyline",
+        "scene_plan": [
+          {
+            "art": "a soft teal gradient wall with subtle pastel blobs, empty space on upper half for headline, a faint outline of a data rack in background",
+            "mascot": "big"
+          },
+          {
+            "art": "a minimalist desk view, notebook open with scribbles, a floating overlay panel on right side, light shadows, space left for compare badge",
+            "mascot": "corner"
+          },
+          {
+            "art": "a clean whiteboard angled slightly, hand-drawn arrows pointing between two boxes, subtle gradient floor, room lit from window, space above for flow text",
+            "mascot": "none"
+          },
+          {
+            "art": "a dim server room with glowing green LEDs, cables coiled on floor, a lone monitor displaying error, upper half clear for caption",
+            "mascot": "corner"
+          },
+          {
+            "art": "a close-up of a terminal screen on a desk, old command line faded, new command highlighted, soft desk lamp glow, room background blurred",
+            "mascot": "none"
+          },
+          {
+            "art": "a perspective view of a cloud of probability nodes floating above a laptop, lines connecting nodes, light ambient glow, space below for text",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "big"
+          }
+        ],
+        "concept": "probability clouds over text",
+        "brief": "Use a light pastel palette centered on hue 118, serif editorial layout with one *italic accent* word in headline. Cover shows large centered title, badge device #01 appears top left, background solid. Compare scene places eye on side‑by‑side myth and fact panels; badge #02 slides in as voice names myth, then fact replaces with red X. Flow scene draws attention to a simple arrow diagram that animates when flow is spoken. Scenario shows a dim server room; mascot corner reacts as voice describes the problem. Replace scene fades old command line, slides new line up, badge #03 appears. Recap presents a calm headline, mascot big bottom left, ends with fade out encouraging follow.",
+        "design": {
+          "layout": "serif",
+          "background": "solid",
+          "font_pair": "editorial",
+          "transition": "fade",
+          "caption_style": "block",
+          "hue_family": "h3",
+          "mood": "light",
+          "motion": "calm",
+          "palette": {
+            "bg": "#ecf9eb",
+            "ink": "#0f250e",
+            "accent": "#c010c6"
+          },
+          "variety_changes": [
+            "font_pair: editorial -> syne"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -848,237 +1020,75 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T14:56:00Z",
-      "finished": "2026-12-26T14:58:01Z",
-      "seconds": 121.39,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "budget archive, on‑demand queries | sticker / archivo / fade / mesh / dark h10 | adjusted: font_pair: archivo -> geometric; base_hue moved to 305 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "a quiet server room with rows of aging hard drives illuminated by soft amber light",
-        "scene_plan": [
-          {
-            "art": "a dimly lit data hall with stacked metal shelves, a single glowing archival tape reel on a pedestal, ambient amber glow",
-            "mascot": "big"
-          },
-          {
-            "art": "a close-up of a server rack showing a half‑filled SSD array, a sticky note labeled 'ad‑hoc query' attached, soft backlight",
-            "mascot": "corner"
-          },
-          {
-            "art": "a floating card with a red X over a bulky tape backup, next to a sleek cloud icon, muted background",
-            "mascot": "corner"
-          },
-          {
-            "art": "a second card shows a cheap HDD stack labeled 'archive', contrasted with a thin SSD labeled 'query', light from left",
-            "mascot": "corner"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "an animated flow diagram over a dark grid, arrows moving from archive storage to query engine, glowing nodes highlight steps",
-            "mascot": "none"
-          },
-          {
-            "art": "a clean summary card with a bold badge #05, checklist icons, background blurred data center, space for final call‑to‑action",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "budget archive, on‑demand queries",
-        "brief": "Use a dark palette anchored at hue 104 with a complementary accent at 180°, heavy neo‑brutalist sticker style. Background is a subtle mesh pattern. Cover shows the archival tape reel badge; the numbered badge appears in the top‑right and pulses when the voice says “#1”. In the scenario panel the eye lands first on the server rack illustration, then the sticky note slides in as spoken. Each replace scene introduces a card; the red X and cloud icon animate in sync with the “stop doing… do…” line, badge number increments. Terminal shows plain code window, flow animates arrows on cue, recap displays badge #05 with a brief checklist. End with a calm fade‑out leaving the logo in the top‑right.",
-        "design": {
-          "layout": "sticker",
-          "background": "mesh",
-          "font_pair": "archivo",
-          "transition": "fade",
-          "caption_style": "karaoke",
-          "hue_family": "h10",
-          "mood": "dark",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#210d20",
-            "ink": "#f9f6f9",
-            "accent": "#4cf059"
-          },
-          "variety_changes": [
-            "font_pair: archivo -> geometric",
-            "base_hue moved to 305 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "blueprint",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--03/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:16:28Z",
-      "finished": "2026-12-25T21:19:25Z",
-      "seconds": 176.18,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/bytedance/stable-diffusion-xl-lightning was deprecated on 2026-11-20. See the model catalog for a'",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "[art] cloudflare HTTP 410: b'{\"errors\":[{\"message\":\"AiError: Model has been deprecated: @cf/stabilityai/stable-diffusion-xl-base-1.0 was deprecated on 2026-11-20. See the model catalog for '",
-        "illustrations: 0 drawn (no free image provider answered; design backgrounds used)",
-        "cover plate: template window via Inkscape + pillow"
-      ],
-      "decisions": {
-        "world": "A sleek data‑engineer workspace with muted teal walls, a glass desk, and glowing server racks beyond the window.",
-        "scene_plan": [
-          {
-            "art": "A minimal white panel with a large centered badge #01, a bold title in Archivo, and a subtle diagonal teal gradient; lower‑left space reserved for the mascot.",
-            "mascot": "big"
-          },
-          {
-            "art": "A calm half‑frame showing a file‑folder icon on the left, empty space on right; a red X will appear over the old HDFS icon when spoken.",
-            "mascot": "corner"
-          },
-          {
-            "art": "Same layout mirrored, now a cloud icon representing S3 appears; the red X fades, highlighting the new icon.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "none"
-          },
-          {
-            "art": "A simple flow diagram on a light slate background, arrows moving from a terminal to storage nodes; the voice triggers each arrow’s slide.",
-            "mascot": "none"
-          },
-          {
-            "art": "A clean card with a check‑mark badge, the title recap, and a faint pulse on the badge; the background darkens slightly for emphasis.",
-            "mascot": "none"
-          }
-        ],
-        "concept": "Parquet Paths: HDFS vs S3",
-        "brief": "Use a vivid, teal‑leaning palette anchored at hue 216 with a 150° complementary offset. Layout is centered, clean, and neutral; Archivo font provides editorial weight with a single *italic accent* per headline. Cover shows the badge #01 and title front‑and‑center, a diagonal teal gradient and the mascot big in bottom‑left. In each replace scene the eye lands on the old storage icon, then a red X slides in as the voice names it, followed by the new icon sliding in; the recurring badge stays top‑right. Code and terminal panels stay on a plain background while the flow diagram animates arrows in sync with narration. Recap ends on a check‑mark badge with a subtle pulse, inviting the viewer to follow for the next lesson.",
-        "design": {
-          "layout": "centered",
-          "background": "dots",
-          "font_pair": "archivo",
-          "transition": "push",
-          "caption_style": "reveal",
-          "hue_family": "h7",
-          "mood": "vivid",
-          "motion": "calm",
-          "palette": {
-            "bg": "#1e5cb8",
-            "ink": "#ffffff",
-            "accent": "#ffe14d"
-          },
-          "variety_changes": [
-            "transition: slide -> push"
-          ]
-        },
-        "illustrations": {
-          "made": 0,
-          "planned": 5,
-          "models": []
-        },
-        "design_plate": {
-          "template": "window",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--02/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": false
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Language model as a probability distribution",
+    "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-02T02:04:35Z",
-    "finished": "2027-01-02T02:06:25Z",
-    "seconds": 110.01,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:11:48Z",
+    "finished": "2027-01-02T10:14:00Z",
+    "seconds": 131.92,
+    "run_id": "53282367721",
     "error": null,
     "log": [
-      "Language Model as Probability Landscape | cards / classic / fade / solid / light h2 | adjusted: base_hue moved to 80 (away from recent colours)",
+      "chain rule unwrapped | sticker / archivo / fade / solid / vivid h2 | adjusted: base_hue moved to 79 (away from recent colours)",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
       "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "A quiet office with a large window overlooking a city skyline, soft daylight filtering onto a wooden desk.",
+      "world": "A dimly lit home office at twilight, soft teal light spilling from a monitor onto a black desk, city lights glimmer beyond a large window.",
       "scene_plan": [
         {
-          "art": "A minimalist office desk scene, wooden surface, laptop closed, coffee mug, window view of city, morning light spilling onto the desk, space above empty for title.",
+          "art": "A sleek workstation desk at dusk, neon teal monitor glow reflecting on a matte black surface, soft ambient light from a window framing a city skyline, leaving space above for bold title.",
           "mascot": "big"
         },
         {
-          "art": "A whiteboard wall with hand‑drawn curve graph, points rising, arrows indicating direction, soft shadows, lower half empty for overlay text.",
+          "art": "A close‑up of the same desk, focus on a handwritten notebook opened to a sketch of a graph, faint backlight highlights the page, upper half clear for bullet points.",
           "mascot": "corner"
         },
         {
-          "art": "A split desk view, left side cluttered notes, right side clean code snippet on screen, light gradient separating halves.",
-          "mascot": "corner"
-        },
-        {
-          "art": "A bookshelf with outdated textbooks on left, modern AI monograph on right, subtle spotlight on the new book.",
-          "mascot": "corner"
-        },
-        {
-          "art": "Two side‑by‑side screens, left shows raw token list, right shows probability heat map, thin divider, muted background.",
+          "art": "A whiteboard view with a chalk‑drawn chain of derivatives, a red X crossing the tangled scribble, and a clean highlighted arrow pointing to a neat Python snippet, upper half blank for label.",
           "mascot": "none"
         },
         {
-          "art": "A calm office night view, desk lamp glowing, empty chair, space above for concluding text, subtle city lights.",
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": null,
+          "mascot": "none"
+        },
+        {
+          "art": "A dynamic flowchart hovering over the desk, nodes glowing cyan connected by animated lines, the central node shows a tiny Python function icon, upper half free for caption.",
+          "mascot": "corner"
+        },
+        {
+          "art": "A split screen: left side a sluggish batch script, right side a sleek async Python chain, red X over left, green check on right, space above for title.",
+          "mascot": "none"
+        },
+        {
+          "art": "A calm night‑time data centre aisle, rows of blinking servers bathed in blue, a subtle spotlight on a floating card with the next lesson cue, upper half empty.",
           "mascot": "corner"
         }
       ],
-      "concept": "Language Model as Probability Landscape",
-      "brief": "Use a light pastel palette anchored at hue 306 with a complementary accent offset of 150°. Layout cards float on a solid background. The cover shows the title centered on the upper half, a bold numbered badge #01 in the top‑right, and a highlighter bar sliding in as the voice says “Language model as probability distribution”. In the flow scene the eye lands on a curved graph line; the line draws from left to right synchronized with narration. Each replace scene introduces the numbered badge again, the left panel fades while the right panel slides up. The compare scene splits the screen, the divider slides in. End with a calm desk lamp glow and a call‑to‑follow caption.",
+      "concept": "chain rule unwrapped",
+      "brief": "Use a vivid neon palette anchored at hue 238 with a punchy sticker style. The cover shows a sleek desk with a teal‑lit monitor; the title sits bold across the top and a numbered badge #01 flashes. In points, the eye lands on a floating bullet list that slides in as the voice enumerates, while a small corner mascot watches. Each replace scene introduces a red X over the old formula and a #02 or #03 badge that pops, then swaps to a clean Python snippet. Code and terminal frames stay on a solid background with crisp mono type. Flow visualises animated arrows linking functions. The recap fades to a calm data‑centre scene with a final badge prompting the next lesson, ending with the logo in the top‑right corner.",
       "design": {
-        "layout": "cards",
+        "layout": "sticker",
         "background": "solid",
-        "font_pair": "classic",
+        "font_pair": "archivo",
         "transition": "fade",
-        "caption_style": "karaoke",
+        "caption_style": "block",
         "hue_family": "h2",
-        "mood": "light",
-        "motion": "medium",
+        "mood": "vivid",
+        "motion": "punchy",
         "palette": {
-          "bg": "#f5f9eb",
-          "ink": "#1d250e",
-          "accent": "#102ec6"
+          "bg": "#4d6911",
+          "ink": "#ffffff",
+          "accent": "#ffe14d"
         },
         "variety_changes": [
-          "base_hue moved to 80 (away from recent colours)"
+          "base_hue moved to 79 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -1090,7 +1100,7 @@
       },
       "design_plate": {
         "template": "blueprint",
-        "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--01/design/cover_plate.png",
+        "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--02/design/cover_plate.png",
         "raster": "pillow",
         "illustration": true
       }
@@ -1103,5 +1113,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

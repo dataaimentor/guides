@@ -1,8 +1,62 @@
 {
   "agent": "research_agent",
-  "runs": 98,
+  "runs": 100,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:07:42Z",
+      "finished": "2027-01-02T10:07:43Z",
+      "seconds": 1.04,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Python emphasizes readable code through indentation and includes a comprehensive standard library.",
+          "LLMs are neural networks trained on massive text corpora to perform generation, summarization, translation, and analysis.",
+          "Prompt engineering structures inputs to guide generative AI outputs, while context engineering manages surrounding metadata and tools.",
+          "ArcadeDB‑embedded is a Python package that runs the Java‑based multi‑model database inside a Python process via JPype."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:07:39Z",
+      "finished": "2027-01-02T10:07:42Z",
+      "seconds": 3.14,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "LLMs are neural networks trained on huge text corpora to generate, summarize, translate, and analyze language.",
+          "A language model predicts natural language token sequences and supports tasks like speech recognition, translation, generation, OCR, and information retrieval."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Chain‑rule computation in Python",
       "status": "ok",
@@ -278,65 +332,15 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Billions of small files: HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-26T14:25:58Z",
-      "finished": "2026-12-26T14:26:01Z",
-      "seconds": 3.11,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "HDFS NameNode stores all file metadata in RAM, causing memory overload when many small files exist.",
-          "Hadoop Perfect File (HPF) merges many small files into a single large archive to alleviate NameNode metadata pressure.",
-          "Hadoop assumes hardware failures are common and automatically handles them within the framework."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T14:25:54Z",
-      "finished": "2026-12-26T14:25:58Z",
-      "seconds": 3.17,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "0 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 8,
-          "approved": 6
-        },
-        "facts": []
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-02T01:36:09Z",
-    "finished": "2027-01-02T01:36:13Z",
-    "seconds": 4.3,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:07:42Z",
+    "finished": "2027-01-02T10:07:43Z",
+    "seconds": 1.04,
+    "run_id": "53282367721",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
@@ -350,7 +354,7 @@
         "Python emphasizes readable code through indentation and includes a comprehensive standard library.",
         "LLMs are neural networks trained on massive text corpora to perform generation, summarization, translation, and analysis.",
         "Prompt engineering structures inputs to guide generative AI outputs, while context engineering manages surrounding metadata and tools.",
-        "ArcadeDB-embedded provides a Python package that runs the Java database inside the Python process via JPype."
+        "ArcadeDB‑embedded is a Python package that runs the Java‑based multi‑model database inside a Python process via JPype."
       ]
     },
     "models": [
@@ -361,5 +365,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

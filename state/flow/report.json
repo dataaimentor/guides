@@ -1,10 +1,10 @@
 {
-  "run_id": "53230271398",
-  "checked": "2027-01-02T02:09:55Z",
+  "run_id": "53282367721",
+  "checked": "2027-01-02T10:17:33Z",
   "stats": {
     "claimed": 2,
     "approved": 0,
-    "tokens": 102294,
+    "tokens": 55300,
     "tokens_per_approved": null,
     "agents": {
       "scriptwriter": 2,
@@ -19,8 +19,8 @@
     },
     "failed_runs": 2,
     "qa_reels": 0,
-    "model_calls": 32,
-    "model_failures": 20
+    "model_calls": 18,
+    "model_failures": 7
   },
   "problems": [
     {
@@ -34,15 +34,6 @@
       "title": "Run approved no reel",
       "detail": "0 of 2 lessons approved",
       "severity": "high"
-    },
-    {
-      "key": "provider:nvidia",
-      "title": "Model provider nvidia fails most calls",
-      "detail": "8 of 9 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
-      "severity": "medium",
-      "retired": [
-        "deepseek-ai/deepseek-v4.1-flash"
-      ]
     }
   ]
 }

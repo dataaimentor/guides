@@ -1,8 +1,58 @@
 {
   "agent": "copyright_guard",
-  "runs": 86,
+  "runs": 88,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:07:43Z",
+      "finished": "2027-01-02T10:07:43Z",
+      "seconds": 0.02,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:07:42Z",
+      "finished": "2027-01-02T10:07:42Z",
+      "seconds": 0.01,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "approved 2 of 2 facts from 2 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 2,
+          "of": 2,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Chain‑rule computation in Python",
       "status": "ok",
@@ -252,63 +302,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Billions of small files: HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-26T14:26:01Z",
-      "finished": "2026-12-26T14:26:01Z",
-      "seconds": 0.02,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "approved 3 of 3 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 3,
-          "of": 3,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-26T14:25:54Z",
-      "finished": "2026-12-26T14:25:54Z",
-      "seconds": 0.01,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "Wikipedia (open)",
-            "github.com (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-02T01:36:13Z",
-    "finished": "2027-01-02T01:36:13Z",
+    "started": "2027-01-02T10:07:43Z",
+    "finished": "2027-01-02T10:07:43Z",
     "seconds": 0.02,
-    "run_id": "53230271398",
+    "run_id": "53282367721",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -331,5 +333,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

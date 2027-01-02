@@ -1,8 +1,71 @@
 {
   "agent": "video_producer",
-  "runs": 116,
+  "runs": 118,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:14:02Z",
+      "finished": "2027-01-02T10:16:01Z",
+      "seconds": 119.35,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "rendered 59.07s, 1418 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 59.07,
+          "frames": 1418,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.8
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:13:27Z",
+      "finished": "2027-01-02T10:15:05Z",
+      "seconds": 98.45,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "rendered 51.52s, 1236 frames, voice am_michael, text scale 0.88-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 51.52,
+          "frames": 1236,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.88
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -313,86 +376,28 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T14:58:01Z",
-      "finished": "2026-12-26T15:00:06Z",
-      "seconds": 124.86,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "rendered 54.91s, 1318 frames, voice am_michael, text scale 0.92-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 54.91,
-          "frames": 1318,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            0.92,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:19:25Z",
-      "finished": "2026-12-25T21:20:57Z",
-      "seconds": 92.36,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "rendered 58.81s, 1411 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 58.81,
-          "frames": 1411,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Language model as a probability distribution",
+    "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-02T02:06:26Z",
-    "finished": "2027-01-02T02:08:32Z",
-    "seconds": 125.94,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:14:02Z",
+    "finished": "2027-01-02T10:16:01Z",
+    "seconds": 119.35,
+    "run_id": "53282367721",
     "error": null,
     "log": [
-      "rendered 53.07s, 1274 frames, voice am_michael, text scale 0.80-1.00"
+      "rendered 59.07s, 1418 frames, voice am_michael, text scale 0.80-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 53.07,
-        "frames": 1274,
+        "duration_sec": 59.07,
+        "frames": 1418,
         "voice": "am_michael",
         "text_scale": [
           0.88,
+          1,
+          1,
           1,
           1,
           1,
@@ -408,5 +413,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

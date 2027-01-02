@@ -1,8 +1,80 @@
 {
   "agent": "scriptwriter",
-  "runs": 298,
+  "runs": 300,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:09:30Z",
+      "finished": "2027-01-02T10:10:10Z",
+      "seconds": 40.34,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Scene 4 on‑screen text contains placeholder '#02' and the word 'Random', which are not short, relevant labels and repeat the narration; remove or replace them. 2. Ensure all on‑screen text is a con",
+        "[Myth vs fact / compare] 6 scenes, 91 words: compare > flow > scenario > replace > flow > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "71f4a5e492c5",
+          "589099d49817",
+          "3438750eb91a",
+          "f5f0b8e7bf5c",
+          "e4837843d148"
+        ],
+        "research_facts": 2,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Myth vs fact",
+          "device": "compare"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 4
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:09:26Z",
+      "finished": "2027-01-02T10:10:07Z",
+      "seconds": 40.88,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "editor: draft ships as written",
+        "[Build it / replace] 7 scenes, 105 words: points > replace > code > terminal > flow > replace > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "50e7d4959f55",
+          "1f211790971e",
+          "f5c43683a274",
+          "fe50dfc00388",
+          "cae6a9cbfb91"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 0
+        },
+        "format": {
+          "format": "Build it",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -351,102 +423,46 @@
         "groq:openai/gpt-oss-20b"
       ],
       "model_failures": 1
-    },
-    {
-      "subject": "Billions of small files: HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-26T15:04:23Z",
-      "finished": "2026-12-26T15:36:26Z",
-      "seconds": 1923.42,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "[Incident file / replace] 7 scenes, 96 words: scenario > replace > code > terminal > replace > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "cd011ffc4558",
-          "beecbe1534b6",
-          "408bc6213c1d",
-          "a94e5e52cc9d",
-          "e825eb1f968a"
-        ],
-        "research_facts": 3,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "Incident file",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-20b"
-      ],
-      "model_failures": 11
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "failed",
-      "started": "2026-12-26T14:28:01Z",
-      "finished": "2026-12-26T15:15:18Z",
-      "seconds": 2837.3,
-      "run_id": "51960843760",
-      "error": "LLMError: gave up after 8 model answers failed the checks (budget.max_requests_per_ask): nvidia/nemotron-3.5-lightning-30b-a3b: nvidia/nvidia/nemotron-3.5-lightning-30b-a3b: LLMError: empty completion | glm-4.7-flash: scenes[3].output: 1-4 items required | glm-4.7-flash: scenes[4].cta: 61 chars, max 36 | glm-4.5-flash: scenes[5].cta: 61 chars, max 36",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "2f3189fb4866",
-          "51a1f14b70a8",
-          "ea5c2908ef24",
-          "266495af7af3",
-          "70eb57a82130"
-        ],
-        "research_facts": 2
-      },
-      "models": [],
-      "model_failures": 22
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-02T01:37:58Z",
-    "finished": "2027-01-02T02:04:30Z",
-    "seconds": 1591.71,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:09:30Z",
+    "finished": "2027-01-02T10:10:10Z",
+    "seconds": 40.34,
+    "run_id": "53282367721",
     "error": null,
     "log": [
-      "editor: 2 fixes applied: 1. In scene 2, replace the long on‑screen text \"A rule picks one word, a distribution scores all.\" with a concise label such as \"Rule vs Distribution\" (≤6 words). 2. In scene 3, replace the long on‑sc",
-      "[Swap list / replace] 5 scenes, 87 words: flow > replace > replace > compare > recap"
+      "editor: 5 fixes applied: 1. Scene 4 on‑screen text contains placeholder '#02' and the word 'Random', which are not short, relevant labels and repeat the narration; remove or replace them. 2. Ensure all on‑screen text is a con",
+      "[Myth vs fact / compare] 6 scenes, 91 words: compare > flow > scenario > replace > flow > recap"
     ],
     "decisions": {
       "recalled": [
         "71f4a5e492c5",
+        "589099d49817",
         "3438750eb91a",
         "f5f0b8e7bf5c",
-        "e4837843d148",
-        "21ada08b39e0"
+        "e4837843d148"
       ],
-      "research_facts": 3,
+      "research_facts": 2,
       "critique": {
         "critique": "on",
-        "critique_points": 2
+        "critique_points": 5
       },
       "format": {
-        "format": "Swap list",
-        "device": "replace"
+        "format": "Myth vs fact",
+        "device": "compare"
       }
     },
     "models": [
-      "cloudflare:@cf/openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b"
+      "groq:openai/gpt-oss-20b",
+      "groq:qwen/qwen3.8-27b"
     ],
-    "model_failures": 10
+    "model_failures": 4
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

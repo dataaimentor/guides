@@ -1,8 +1,34 @@
 {
   "agent": "video_qa",
-  "runs": 114,
-  "failures": 3,
+  "runs": 116,
+  "failures": 5,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "failed",
+      "started": "2027-01-02T10:16:01Z",
+      "finished": "2027-01-02T10:16:17Z",
+      "seconds": 15.22,
+      "run_id": "53282367721",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "failed",
+      "started": "2027-01-02T10:15:05Z",
+      "finished": "2027-01-02T10:15:26Z",
+      "seconds": 20.73,
+      "run_id": "53282367721",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "failed",
@@ -734,212 +760,15 @@
         "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
       ],
       "model_failures": 3
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T15:00:06Z",
-      "finished": "2026-12-26T15:02:43Z",
-      "seconds": 156.51,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 3
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:20:57Z",
-      "finished": "2026-12-25T21:38:27Z",
-      "seconds": 1049.68,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "not run: vision_review",
-        "APPROVED - 11/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 11,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": true,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 9
     }
   ],
   "last": {
-    "subject": "Language model as a probability distribution",
+    "subject": "Chain‑rule computation in Python",
     "status": "failed",
-    "started": "2027-01-02T02:08:33Z",
-    "finished": "2027-01-02T02:08:53Z",
-    "seconds": 20.16,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:16:01Z",
+    "finished": "2027-01-02T10:16:17Z",
+    "seconds": 15.22,
+    "run_id": "53282367721",
     "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
     "log": [],
     "decisions": {},
@@ -949,5 +778,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

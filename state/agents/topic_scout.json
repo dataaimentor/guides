@@ -1,8 +1,33 @@
 {
   "agent": "topic_scout",
-  "runs": 82,
+  "runs": 83,
   "failures": 0,
   "recent": [
+    {
+      "subject": "2027-01",
+      "status": "ok",
+      "started": "2027-01-02T10:07:39Z",
+      "finished": "2027-01-02T10:07:39Z",
+      "seconds": 0.01,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "Generative AI and LLM Engineering: 26 lessons waiting (target 14)"
+      ],
+      "decisions": {
+        "domain_of_month": "Generative AI and LLM Engineering",
+        "backlog": 26,
+        "next_lessons": [
+          "Language model as a probability distribution",
+          "Chain‑rule computation in Python",
+          "Production spike in token probabilities",
+          "Predicting the next token given context",
+          "Building a next‑token API with Flask"
+        ]
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "2027-01",
       "status": "ok",
@@ -278,40 +303,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "2026-12",
-      "status": "ok",
-      "started": "2026-12-24T21:14:54Z",
-      "finished": "2026-12-24T21:14:54Z",
-      "seconds": 0.01,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "Data Engineering: 37 lessons waiting (target 14)"
-      ],
-      "decisions": {
-        "domain_of_month": "Data Engineering",
-        "backlog": 37,
-        "next_lessons": [
-          ":null",
-          "scenario",
-          ":null",
-          "Immutable storage for raw data",
-          "Listing Parquet files on HDFS vs S3"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "2027-01",
     "status": "ok",
-    "started": "2027-01-02T01:36:06Z",
-    "finished": "2027-01-02T01:36:06Z",
-    "seconds": 0.02,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:07:39Z",
+    "finished": "2027-01-02T10:07:39Z",
+    "seconds": 0.01,
+    "run_id": "53282367721",
     "error": null,
     "log": [
       "Generative AI and LLM Engineering: 26 lessons waiting (target 14)"
@@ -333,5 +333,5 @@
   "name": "Topic Scout",
   "role": "Keeps the lesson backlog full so the loop never ends",
   "color": "#8fbf1f",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }

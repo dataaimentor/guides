@@ -1,8 +1,97 @@
 {
   "agent": "hook_specialist",
-  "runs": 93,
+  "runs": 95,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T10:10:10Z",
+      "finished": "2027-01-02T10:11:16Z",
+      "seconds": 66.05,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "picked [costly_mistake] Treating a language model like a dictionary costs you endless hallucinations in production. | cover warning: Treating LM as a dictionary ==breaks== output (score 7.0, similarity 0.04)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "a4e88549c2a8",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "bc4131a6cddc"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "costly_mistake",
+          "cover_arm": "warning",
+          "theta": 0.1421
+        },
+        "cover": {
+          "style": "warning",
+          "title": "Treating LM as a dictionary ==breaks== output",
+          "sticker": "Most pipelines fail"
+        },
+        "hook": {
+          "spoken": "Treating a language model like a dictionary costs you endless hallucinations in production.",
+          "pattern": "costly_mistake",
+          "score": 7.0,
+          "adjusted": 7.0,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T10:10:07Z",
+      "finished": "2027-01-02T10:11:48Z",
+      "seconds": 100.33,
+      "run_id": "53282367721",
+      "error": null,
+      "log": [
+        "picked [result_no_extra] Get sentence likelihood in pure Python. No PyTorch, no GPU, just math. | cover number: Compute P(sentence) with *zero* deps (score 8.0, similarity 0.10)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "9e76733cf545",
+          "195bcb12438e",
+          "a4e88549c2a8",
+          "fffa4219f389"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "result_no_extra",
+          "cover_arm": "number",
+          "trials": 11
+        },
+        "cover": {
+          "style": "number",
+          "title": "Compute P(sentence) with *zero* deps",
+          "sticker": "Pure Python logic",
+          "big": "0"
+        },
+        "hook": {
+          "spoken": "Get sentence likelihood in pure Python. No PyTorch, no GPU, just math.",
+          "pattern": "result_no_extra",
+          "score": 8.0,
+          "adjusted": 8.5,
+          "candidates": 5
+        }
+      },
+      "models": [
+        "groq:qwen/qwen3.8-27b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -449,83 +538,18 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T14:55:49Z",
-      "finished": "2026-12-26T14:55:59Z",
-      "seconds": 10.23,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "picked [question] Is your archive strategy automatically deleting data you still need to query? | cover question: Does your archive *delete* active data? (score 8.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "9e76733cf545",
-          "195bcb12438e",
-          "d95c9a4305ba",
-          "3aaea52560fe",
-          "a4e88549c2a8"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "question",
-          "cover_arm": "question",
-          "theta": 0.1334
-        },
-        "cover": {
-          "style": "question",
-          "title": "Does your archive *delete* active data?",
-          "sticker": "Check your lifecycle"
-        },
-        "hook": {
-          "spoken": "Is your archive strategy automatically deleting data you still need to query?",
-          "pattern": "question",
-          "score": 8.0,
-          "adjusted": 8.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "failed",
-      "started": "2026-12-25T21:55:32Z",
-      "finished": "2026-12-25T21:55:33Z",
-      "seconds": 1.87,
-      "run_id": "51848736193",
-      "error": "BudgetExceeded: lesson data-engineering--m01-t04-data-storage-basics--01 used 61611 of its 60000 model tokens; stopping it for this run",
-      "log": [],
-      "decisions": {
-        "recalled": [
-          "a4e88549c2a8",
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "462e61c5ba38"
-        ]
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-02T02:04:30Z",
-    "finished": "2027-01-02T02:04:35Z",
-    "seconds": 4.76,
-    "run_id": "53230271398",
+    "started": "2027-01-02T10:10:10Z",
+    "finished": "2027-01-02T10:11:16Z",
+    "seconds": 66.05,
+    "run_id": "53282367721",
     "error": null,
     "log": [
-      "picked [start_over] Starting language models from zero? First trap: assuming they output only the top token. | cover number: Start from zero: avoid the ==top‑only== trap (score 8.0, similarity 0.16)"
+      "picked [costly_mistake] Treating a language model like a dictionary costs you endless hallucinations in production. | cover warning: Treating LM as a dictionary ==breaks== output (score 7.0, similarity 0.04)"
     ],
     "decisions": {
       "recalled": [
@@ -538,31 +562,30 @@
       "ab_test": {
         "experiment": "hook_pattern+cover_style",
         "mode": "exploit",
-        "arm": "start_over",
-        "cover_arm": "number",
-        "theta": 0.1001
+        "arm": "costly_mistake",
+        "cover_arm": "warning",
+        "theta": 0.1421
       },
       "cover": {
-        "style": "number",
-        "title": "Start from zero: avoid the ==top‑only== trap",
-        "sticker": "New to LMs?",
-        "big": "1"
+        "style": "warning",
+        "title": "Treating LM as a dictionary ==breaks== output",
+        "sticker": "Most pipelines fail"
       },
       "hook": {
-        "spoken": "Starting language models from zero? First trap: assuming they output only the top token.",
-        "pattern": "start_over",
-        "score": 8.0,
-        "adjusted": 8.5,
+        "spoken": "Treating a language model like a dictionary costs you endless hallucinations in production.",
+        "pattern": "costly_mistake",
+        "score": 7.0,
+        "adjusted": 7.0,
         "candidates": 4
       }
     },
     "models": [
       "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 0
+    "model_failures": 1
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2027-01-02T02:09:55Z"
+  "updated": "2027-01-02T10:17:33Z"
 }
