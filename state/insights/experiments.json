@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T00:20:19Z",
+  "updated": "2027-01-02T00:38:36Z",
   "metric": "3-second retention",
   "how": "Thompson sampling across reels; explore_share of reels use the least-tried arm",
   "arms": {
@@ -58,17 +58,23 @@
           "kept": 8.7,
           "skipped": 90.3,
           "retention": 0.088
+        },
+        "worst_advice": {
+          "reels": 1,
+          "kept": 10.9,
+          "skipped": 35.1,
+          "retention": 0.238
         }
       },
-      "leader": "contrarian"
+      "leader": "worst_advice"
     },
     "cover_style": {
       "arms": {
         "negative": {
-          "reels": 9,
-          "kept": 153.2,
-          "skipped": 975.8,
-          "retention": 0.1357
+          "reels": 10,
+          "kept": 164.2,
+          "skipped": 1010.8,
+          "retention": 0.1397
         },
         "question": {
           "reels": 10,
