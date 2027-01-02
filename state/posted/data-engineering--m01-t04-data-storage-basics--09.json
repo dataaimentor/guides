@@ -38,5 +38,9 @@
     "pages": 5,
     "lesson_id": "data-engineering--m01-t04-data-storage-basics--09",
     "specific": true
-  }
+  },
+  "tag": "reel-2027-01-02-scaling-joins-across-sharded-postgresql",
+  "posted": "2027-01-02T10:06:12Z",
+  "publish_run": "53282277244",
+  "archive": "archive/reel-2027-01-02-scaling-joins-across-sharded-postgresql.mp4"
 }

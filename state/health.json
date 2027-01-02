@@ -1,20 +1,19 @@
 {
-  "checked": "2027-01-02T06:49:37Z",
+  "checked": "2027-01-02T10:06:12Z",
   "level": "amber",
   "problems": [
     "last run failed for: video_qa"
   ],
   "domain_of_month": "Generative AI and LLM Engineering",
   "month": "2027-01",
-  "ready": 2,
-  "runway_days": 2.0,
+  "ready": 1,
+  "runway_days": 1.0,
   "backlog": 26,
   "course_progress": {
     "posted": 0,
     "planned_lessons": 26
   },
   "next_up": [
-    "Scaling joins across sharded PostgreSQL clusters",
     "Deadlock spikes after nightly ETL load"
   ],
   "parked": [],
@@ -73,7 +72,7 @@
     },
     "publisher": {
       "status": "ok",
-      "at": "2027-01-01T10:52:58Z"
+      "at": "2027-01-02T10:06:12Z"
     }
   }
 }
