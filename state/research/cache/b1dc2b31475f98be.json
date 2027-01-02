@@ -1,0 +1,60 @@
+{
+  "query": "What is a language model Chain",
+  "fetched": "2027-01-02T01:36:12Z",
+  "results": [
+    {
+      "title": "Large language model",
+      "url": "https://en.wikipedia.org/wiki/Large_language_model",
+      "publisher": "Wikipedia",
+      "date": "2026-12-30",
+      "licence": "CC BY-SA 4.0",
+      "text": "A large language model (LLM) is a machine learning model—typically a neural network—trained on a vast amount of text for natural language processing tasks, especially language generation. LLMs can typically generate, summarize, translate, and analyze text in many contexts. They are the basis for many modern chatbots such as ChatGPT, Claude and Gemini. Some LLMs like Qwen and DeepSeek are open-weight, meaning that they are publicly available for download.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Prompt engineering",
+      "url": "https://en.wikipedia.org/wiki/Prompt_engineering",
+      "publisher": "Wikipedia",
+      "date": "2026-12-28",
+      "licence": "CC BY-SA 4.0",
+      "text": "Prompt engineering is the process of structuring natural language inputs to produce specified outputs from a generative AI model. Context engineering is the related area of software engineering that focuses on the management of non-prompt and prompt contexts supplied to the GenAI model, such as system instructions, metadata, API tools and tokens.",
+      "source": "wikipedia"
+    },
+    {
+      "title": "Observation of the rare $B^0_s\\toμ^+μ^-$ decay from the combined analysis of CMS and LHCb data",
+      "url": "http://arxiv.org/abs/1411.4413v2",
+      "publisher": "arXiv",
+      "date": "2014-11-17",
+      "licence": "arXiv abstract (metadata)",
+      "text": "A joint measurement is presented of the branching fractions $B^0_s\\toμ^+μ^-$ and $B^0\\toμ^+μ^-$ in proton-proton collisions at the LHC by the CMS and LHCb experiments. The data samples were collected in 2011 at a centre-of-mass energy of 7 TeV, and in 2012 at 8 TeV. The combined analysis produces the first observation of the $B^0_s\\toμ^+μ^-$ decay, with a statistical significance exceeding six standard deviations, and the best measurement of its branching fraction so far. Furthermore, evidence for the $B^0\\toμ^+μ^-$ decay is obtained with a statistical significance of three standard deviations. The branching fraction measurements are statistically compatible with SM predictions and impose st",
+      "source": "arxiv"
+    },
+    {
+      "title": "Expected Performance of the ATLAS Experiment - Detector, Trigger and Physics",
+      "url": "http://arxiv.org/abs/0901.0512v4",
+      "publisher": "arXiv",
+      "date": "2008-12-28",
+      "licence": "arXiv abstract (metadata)",
+      "text": "A detailed study is presented of the expected performance of the ATLAS detector. The reconstruction of tracks, leptons, photons, missing energy and jets is investigated, together with the performance of b-tagging and the trigger. The physics potential for a variety of interesting physics processes, within the Standard Model and beyond, is examined. The study comprises a series of notes based on simulations of the detector and physics processes, with particular emphasis given to the data expected from the first years of operation of the LHC at CERN.",
+      "source": "arxiv"
+    },
+    {
+      "title": "Show HN: Gigacatalyst – Extend your SaaS with an embedded AI builder",
+      "url": "https://news.ycombinator.com/item?id=48110593",
+      "publisher": "news.ycombinator.com",
+      "date": "2026-05-12",
+      "licence": "unknown",
+      "text": "Show HN: Gigacatalyst – Extend your SaaS with an embedded AI builder",
+      "source": "hackernews"
+    },
+    {
+      "title": "Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12",
+      "url": "https://news.ycombinator.com/item?id=48981136",
+      "publisher": "news.ycombinator.com",
+      "date": "2026-07-20",
+      "licence": "unknown",
+      "text": "Launch HN: Bloomy (YC S26) – AI-powered mastery learning for K-12",
+      "source": "hackernews"
+    }
+  ]
+}
