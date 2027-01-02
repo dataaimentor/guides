@@ -1,8 +1,82 @@
 {
   "agent": "scriptwriter",
-  "runs": 296,
+  "runs": 298,
   "failures": 183,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T01:37:58Z",
+      "finished": "2027-01-02T02:04:30Z",
+      "seconds": 1591.71,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "editor: 2 fixes applied: 1. In scene 2, replace the long on‑screen text \"A rule picks one word, a distribution scores all.\" with a concise label such as \"Rule vs Distribution\" (≤6 words). 2. In scene 3, replace the long on‑sc",
+        "[Swap list / replace] 5 scenes, 87 words: flow > replace > replace > compare > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "71f4a5e492c5",
+          "3438750eb91a",
+          "f5f0b8e7bf5c",
+          "e4837843d148",
+          "21ada08b39e0"
+        ],
+        "research_facts": 3,
+        "critique": {
+          "critique": "on",
+          "critique_points": 2
+        },
+        "format": {
+          "format": "Swap list",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "cloudflare:@cf/openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-120b",
+        "groq:openai/gpt-oss-20b"
+      ],
+      "model_failures": 10
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T01:37:57Z",
+      "finished": "2027-01-02T02:01:21Z",
+      "seconds": 1404.3,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "editor: 5 fixes applied: 1. Shorten the recap headline \"Chain rule = loop over tokens, multiply P(tok|context)\" to 6 words or fewer (e.g., \"Loop over tokens, multiply P(tok|ctx)\"). 2. Remove the extra takeaway in the recap to",
+        "[Incident file / replace] 7 scenes, 103 words: points > code > terminal > replace > code > terminal > recap"
+      ],
+      "decisions": {
+        "recalled": [
+          "50e7d4959f55",
+          "f5c43683a274",
+          "fe50dfc00388",
+          "cae6a9cbfb91",
+          "71f4a5e492c5"
+        ],
+        "research_facts": 4,
+        "critique": {
+          "critique": "on",
+          "critique_points": 5
+        },
+        "format": {
+          "format": "Incident file",
+          "device": "replace"
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-20b",
+        "groq:qwen/qwen3.8-27b",
+        "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      ],
+      "model_failures": 9
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -332,116 +406,47 @@
       },
       "models": [],
       "model_failures": 22
-    },
-    {
-      "subject": "Low‑cost archival with occasional ad‑hoc queries",
-      "status": "ok",
-      "started": "2026-12-26T14:27:46Z",
-      "finished": "2026-12-26T14:55:49Z",
-      "seconds": 1683.15,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "editor: 5 fixes applied: 1. Shorten all on‑screen text to 6 words or fewer; e.g., replace \"Store massive logs cheaply while allowing occasional ad‑hoc Spark queries.\" with \"Cheap logs, occasional Spark queries.\" 2. Replace \"U",
-        "[Swap list / replace] 6 scenes, 108 words: scenario > replace > replace > terminal > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "abac9b44cf45",
-          "c0057ac6a94d",
-          "3fedf8c3fe1d",
-          "896aadccf3aa",
-          "6aacb28d99b5"
-        ],
-        "critique": {
-          "critique": "on",
-          "critique_points": 5
-        },
-        "format": {
-          "format": "Swap list",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "cloudflare:@cf/openai/gpt-oss-120b",
-        "groq:openai/gpt-oss-20b",
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 11
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:15:12Z",
-      "finished": "2026-12-25T21:16:07Z",
-      "seconds": 55.37,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "[build_it / replace] 6 scenes, 109 words: replace > replace > code > terminal > flow > recap"
-      ],
-      "decisions": {
-        "recalled": [
-          "a94e5e52cc9d",
-          "e825eb1f968a",
-          "bffb89efcbf0",
-          "0c75a01b75b0",
-          "f37bf7ca77ac"
-        ],
-        "research_facts": 4,
-        "critique": {
-          "critique": "off"
-        },
-        "format": {
-          "format": "build_it",
-          "device": "replace"
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-01T01:39:43Z",
-    "finished": "2027-01-01T01:40:50Z",
-    "seconds": 67.36,
-    "run_id": "53070184672",
+    "started": "2027-01-02T01:37:58Z",
+    "finished": "2027-01-02T02:04:30Z",
+    "seconds": 1591.71,
+    "run_id": "53230271398",
     "error": null,
     "log": [
-      "editor: 2 fixes applied: 1. Hook does not immediately convey why probability distribution matters; consider a stronger hook in the first scene. 2. On-screen text in scene 4 includes 'Outputs ranked by likelihood' which could ",
-      "[Build it / replace] 7 scenes, 83 words: replace > flow > compare > code > terminal > replace > recap"
+      "editor: 2 fixes applied: 1. In scene 2, replace the long on‑screen text \"A rule picks one word, a distribution scores all.\" with a concise label such as \"Rule vs Distribution\" (≤6 words). 2. In scene 3, replace the long on‑sc",
+      "[Swap list / replace] 5 scenes, 87 words: flow > replace > replace > compare > recap"
     ],
     "decisions": {
       "recalled": [
+        "71f4a5e492c5",
         "3438750eb91a",
-        "e4837843d148",
         "f5f0b8e7bf5c",
-        "a67cdd901531",
-        "abac9b44cf45"
+        "e4837843d148",
+        "21ada08b39e0"
       ],
-      "research_facts": 4,
+      "research_facts": 3,
       "critique": {
         "critique": "on",
         "critique_points": 2
       },
       "format": {
-        "format": "Build it",
+        "format": "Swap list",
         "device": "replace"
       }
     },
     "models": [
+      "cloudflare:@cf/openai/gpt-oss-120b",
       "groq:openai/gpt-oss-120b",
-      "groq:openai/gpt-oss-20b",
-      "groq:qwen/qwen3.8-27b"
+      "groq:openai/gpt-oss-20b"
     ],
-    "model_failures": 2
+    "model_failures": 10
   },
   "name": "Scriptwriter",
   "role": "Writes the narration and on-screen text for one lesson",
   "color": "#d62f8a",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

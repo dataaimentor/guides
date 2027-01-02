@@ -1,39 +1,48 @@
 {
-  "run_id": "53070184672",
-  "checked": "2027-01-01T02:03:32Z",
+  "run_id": "53230271398",
+  "checked": "2027-01-02T02:09:55Z",
   "stats": {
-    "claimed": 1,
+    "claimed": 2,
     "approved": 0,
-    "tokens": 28936,
+    "tokens": 102294,
     "tokens_per_approved": null,
     "agents": {
-      "scriptwriter": 1,
-      "hook_specialist": 1,
-      "art_director": 1,
-      "video_producer": 1,
-      "video_qa": 1,
+      "scriptwriter": 2,
+      "hook_specialist": 2,
+      "art_director": 2,
+      "video_producer": 2,
+      "video_qa": 2,
       "supervisor": 2,
       "topic_scout": 1,
-      "research_agent": 1,
-      "copyright_guard": 1
+      "research_agent": 2,
+      "copyright_guard": 2
     },
-    "failed_runs": 1,
+    "failed_runs": 2,
     "qa_reels": 0,
-    "model_calls": 13,
-    "model_failures": 7
+    "model_calls": 32,
+    "model_failures": 20
   },
   "problems": [
     {
       "key": "failed:video_qa",
-      "title": "video_qa failed 1x",
-      "detail": "1x TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "title": "video_qa failed 2x",
+      "detail": "2x TypeError: open() got an unexpected keyword argument 'metadata_errors'",
       "severity": "high"
     },
     {
       "key": "none:approved",
       "title": "Run approved no reel",
-      "detail": "0 of 1 lessons approved",
+      "detail": "0 of 2 lessons approved",
       "severity": "high"
+    },
+    {
+      "key": "provider:nvidia",
+      "title": "Model provider nvidia fails most calls",
+      "detail": "8 of 9 calls failed; retired models: deepseek-ai/deepseek-v4.1-flash",
+      "severity": "medium",
+      "retired": [
+        "deepseek-ai/deepseek-v4.1-flash"
+      ]
     }
   ]
 }

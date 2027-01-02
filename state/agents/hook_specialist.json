@@ -1,8 +1,98 @@
 {
   "agent": "hook_specialist",
-  "runs": 91,
+  "runs": 93,
   "failures": 5,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T02:04:30Z",
+      "finished": "2027-01-02T02:04:35Z",
+      "seconds": 4.76,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "picked [start_over] Starting language models from zero? First trap: assuming they output only the top token. | cover number: Start from zero: avoid the ==top‑only== trap (score 8.0, similarity 0.16)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "a4e88549c2a8",
+          "5ddf29a02896",
+          "a371b7db58bd",
+          "bc4131a6cddc"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "exploit",
+          "arm": "start_over",
+          "cover_arm": "number",
+          "theta": 0.1001
+        },
+        "cover": {
+          "style": "number",
+          "title": "Start from zero: avoid the ==top‑only== trap",
+          "sticker": "New to LMs?",
+          "big": "1"
+        },
+        "hook": {
+          "spoken": "Starting language models from zero? First trap: assuming they output only the top token.",
+          "pattern": "start_over",
+          "score": 8.0,
+          "adjusted": 8.5,
+          "candidates": 4
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T02:01:21Z",
+      "finished": "2027-01-02T02:02:27Z",
+      "seconds": 65.68,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "picked [start_over] Starting probability calculations from scratch? First trap: multiplying raw probabilities directly. | cover negative: Stop multiplying raw probs – ==underflows== (score 9.0, similarity 0.23)"
+      ],
+      "decisions": {
+        "recalled": [
+          "59e38d040dca",
+          "9e76733cf545",
+          "195bcb12438e",
+          "a4e88549c2a8",
+          "fffa4219f389"
+        ],
+        "ab_test": {
+          "experiment": "hook_pattern+cover_style",
+          "mode": "explore",
+          "arm": "start_over",
+          "cover_arm": "negative",
+          "trials": 11
+        },
+        "cover": {
+          "style": "negative",
+          "title": "Stop multiplying raw probs – ==underflows==",
+          "sticker": "First trap",
+          "stamp": "Stop"
+        },
+        "hook": {
+          "spoken": "Starting probability calculations from scratch? First trap: multiplying raw probabilities directly.",
+          "pattern": "start_over",
+          "score": 9.0,
+          "adjusted": 5.5,
+          "candidates": 3
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 1
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -424,109 +514,18 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:16:07Z",
-      "finished": "2026-12-25T21:16:28Z",
-      "seconds": 20.77,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "picked [story] A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min. | cover versus: Runtime: 2 h vs 5 min (score 9.0, similarity 0.16)"
-      ],
-      "decisions": {
-        "recalled": [
-          "a4e88549c2a8",
-          "60661d5e50c7",
-          "afb26254a725",
-          "5ddf29a02896",
-          "a371b7db58bd"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "story",
-          "cover_arm": "versus",
-          "theta": 0.1127
-        },
-        "cover": {
-          "style": "versus",
-          "title": "Runtime: 2 h vs 5 min",
-          "sticker": "Speed boost",
-          "a": "2 h",
-          "b": "5 min"
-        },
-        "hook": {
-          "spoken": "A missing s3a:// caused our nightly job to time‑out; fixing it cut runtime from 2 h to 5 min.",
-          "pattern": "story",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 6
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T15:09:44Z",
-      "finished": "2026-12-25T15:10:58Z",
-      "seconds": 74.27,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "picked [costly_mistake] One accidental overwrite breaks your entire audit trail. Immutable storage stops this. | cover negative: ~~Overwriting~~ raw data is a ==fatal== error (score 9.0, similarity 0.11)"
-      ],
-      "decisions": {
-        "recalled": [
-          "a4e88549c2a8",
-          "6a754e89d847",
-          "e2fbd328146b",
-          "0354c74feca4",
-          "462e61c5ba38"
-        ],
-        "ab_test": {
-          "experiment": "hook_pattern+cover_style",
-          "mode": "exploit",
-          "arm": "costly_mistake",
-          "cover_arm": "negative",
-          "theta": 0.1349
-        },
-        "cover": {
-          "style": "negative",
-          "title": "~~Overwriting~~ raw data is a ==fatal== error",
-          "sticker": "Breaks reproducibility",
-          "stamp": "STOP"
-        },
-        "hook": {
-          "spoken": "One accidental overwrite breaks your entire audit trail. Immutable storage stops this.",
-          "pattern": "costly_mistake",
-          "score": 9.0,
-          "adjusted": 9.0,
-          "candidates": 5
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 2
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-01T01:40:51Z",
-    "finished": "2027-01-01T01:59:00Z",
-    "seconds": 1088.97,
-    "run_id": "53070184672",
+    "started": "2027-01-02T02:04:30Z",
+    "finished": "2027-01-02T02:04:35Z",
+    "seconds": 4.76,
+    "run_id": "53230271398",
     "error": null,
     "log": [
-      "picked [start_over] Starting LLMs from zero? First trap: assuming the model stores facts like a database. | cover warning: This assumption ==breaks== production LLM apps (score 9.0, similarity 0.17)"
+      "picked [start_over] Starting language models from zero? First trap: assuming they output only the top token. | cover number: Start from zero: avoid the ==top‑only== trap (score 8.0, similarity 0.16)"
     ],
     "decisions": {
       "recalled": [
@@ -540,29 +539,30 @@
         "experiment": "hook_pattern+cover_style",
         "mode": "exploit",
         "arm": "start_over",
-        "cover_arm": "warning",
-        "theta": 0.1208
+        "cover_arm": "number",
+        "theta": 0.1001
       },
       "cover": {
-        "style": "warning",
-        "title": "This assumption ==breaks== production LLM apps",
-        "sticker": "First lesson trap"
+        "style": "number",
+        "title": "Start from zero: avoid the ==top‑only== trap",
+        "sticker": "New to LMs?",
+        "big": "1"
       },
       "hook": {
-        "spoken": "Starting LLMs from zero? First trap: assuming the model stores facts like a database.",
+        "spoken": "Starting language models from zero? First trap: assuming they output only the top token.",
         "pattern": "start_over",
-        "score": 9.0,
-        "adjusted": 9.5,
-        "candidates": 3
+        "score": 8.0,
+        "adjusted": 8.5,
+        "candidates": 4
       }
     },
     "models": [
-      "nvidia:nvidia/nemotron-3-ultra-550b-a55b"
+      "groq:openai/gpt-oss-120b"
     ],
-    "model_failures": 5
+    "model_failures": 0
   },
   "name": "Hook Specialist",
   "role": "Writes and scores opening hooks for the first three seconds",
   "color": "#f08a24",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

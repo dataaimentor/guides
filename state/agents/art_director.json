@@ -1,8 +1,174 @@
 {
   "agent": "art_director",
-  "runs": 116,
+  "runs": 118,
   "failures": 6,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T02:04:35Z",
+      "finished": "2027-01-02T02:06:25Z",
+      "seconds": 110.01,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "Language Model as Probability Landscape | cards / classic / fade / solid / light h2 | adjusted: base_hue moved to 80 (away from recent colours)",
+        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "A quiet office with a large window overlooking a city skyline, soft daylight filtering onto a wooden desk.",
+        "scene_plan": [
+          {
+            "art": "A minimalist office desk scene, wooden surface, laptop closed, coffee mug, window view of city, morning light spilling onto the desk, space above empty for title.",
+            "mascot": "big"
+          },
+          {
+            "art": "A whiteboard wall with hand‑drawn curve graph, points rising, arrows indicating direction, soft shadows, lower half empty for overlay text.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A split desk view, left side cluttered notes, right side clean code snippet on screen, light gradient separating halves.",
+            "mascot": "corner"
+          },
+          {
+            "art": "A bookshelf with outdated textbooks on left, modern AI monograph on right, subtle spotlight on the new book.",
+            "mascot": "corner"
+          },
+          {
+            "art": "Two side‑by‑side screens, left shows raw token list, right shows probability heat map, thin divider, muted background.",
+            "mascot": "none"
+          },
+          {
+            "art": "A calm office night view, desk lamp glowing, empty chair, space above for concluding text, subtle city lights.",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Language Model as Probability Landscape",
+        "brief": "Use a light pastel palette anchored at hue 306 with a complementary accent offset of 150°. Layout cards float on a solid background. The cover shows the title centered on the upper half, a bold numbered badge #01 in the top‑right, and a highlighter bar sliding in as the voice says “Language model as probability distribution”. In the flow scene the eye lands on a curved graph line; the line draws from left to right synchronized with narration. Each replace scene introduces the numbered badge again, the left panel fades while the right panel slides up. The compare scene splits the screen, the divider slides in. End with a calm desk lamp glow and a call‑to‑follow caption.",
+        "design": {
+          "layout": "cards",
+          "background": "solid",
+          "font_pair": "classic",
+          "transition": "fade",
+          "caption_style": "karaoke",
+          "hue_family": "h2",
+          "mood": "light",
+          "motion": "medium",
+          "palette": {
+            "bg": "#f5f9eb",
+            "ink": "#1d250e",
+            "accent": "#102ec6"
+          },
+          "variety_changes": [
+            "base_hue moved to 80 (away from recent colours)"
+          ]
+        },
+        "illustrations": {
+          "made": 6,
+          "planned": 6,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--01/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T02:02:27Z",
+      "finished": "2027-01-02T02:04:37Z",
+      "seconds": 129.53,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "Derivative flow through tokens | split / poster / fade / solid / vivid h2",
+        "illustrations: 4 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
+        "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
+      ],
+      "decisions": {
+        "world": "a modern AI lab with glass walls, soft blue ambient lighting and rows of server racks humming",
+        "scene_plan": [
+          {
+            "art": "a sleek matte board with a bold headline banner, a glowing number badge #01, and abstract data ribbons swirling behind the presenter",
+            "mascot": "big"
+          },
+          {
+            "art": "a floating list of three tiles on a subtle gradient, each tile shows a single icon representing a step, shadows give depth",
+            "mascot": "corner"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "two side‑by‑side panels, left shows a red‑crossed old formula, right reveals a clean new Python snippet, a swipe arrow bridges them",
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": null,
+            "mascot": "none"
+          },
+          {
+            "art": "a minimal card with a highlighted call‑to‑action badge, background fades to brand colour, presenter peeks from corner with a thumbs‑up",
+            "mascot": "corner"
+          }
+        ],
+        "concept": "Derivative flow through tokens",
+        "brief": "Use a split layout with a vivid palette centered on a base hue of 66 and a complementary accent offset of 180 degrees. The thumbnail band holds a bold poster‑style headline and a numbered badge, with the presenter large in the lower left. Each scene introduces one visual focus: the cover shows the badge and headline, the points scene reveals floating list tiles as the voice names each step, code scenes appear on a clean background with terminal windows, the replace scene swaps an old formula for a new Python snippet using the recurring badge device, and the recap displays a call‑to‑action card. Motion follows the voice, slide‑in of elements, and a calm‑to‑punchy pace ends with a confident brand cue.",
+        "design": {
+          "layout": "split",
+          "background": "solid",
+          "font_pair": "poster",
+          "transition": "fade",
+          "caption_style": "reveal",
+          "hue_family": "h2",
+          "mood": "vivid",
+          "motion": "punchy",
+          "palette": {
+            "bg": "#586010",
+            "ink": "#ffffff",
+            "accent": "#ffe14d"
+          },
+          "variety_changes": []
+        },
+        "illustrations": {
+          "made": 4,
+          "planned": 4,
+          "models": [
+            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
+          ]
+        },
+        "design_plate": {
+          "template": "blueprint",
+          "file": "/home/runner/work/guides/guides/out/lessons/genai-llm-engineering--m01-t01-what-is-a-language-model--02/design/cover_plate.png",
+          "raster": "pillow",
+          "illustration": true
+        }
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -852,241 +1018,67 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T15:10:58Z",
-      "finished": "2026-12-25T15:12:54Z",
-      "seconds": 116.41,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "Immutable raw data vault | sticker / archivo / fade / grid / light h5 | adjusted: transition: slide -> fade; base_hue moved to 156 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A sleek data‑lake office at dusk, glass walls reveal rows of storage racks glowing soft amber.",
-        "scene_plan": [
-          {
-            "art": "A wide view of the office floor with a clean glass wall, soft amber light spilling onto a minimalist desk; upper half empty for headline.",
-            "mascot": "big"
-          },
-          {
-            "art": "A close‑up of a server rack labeled ‘raw bucket’, a red X hovers over a leaking bucket, new sealed container appears beside it.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A floating tile shows a data file icon, the old version fades, a bright checkmark slides in, highlighting the immutable flag.",
-            "mascot": "none"
-          },
-          {
-            "art": "A schematic diagram of a storage pipeline, the cracked pipe morphs into a solid pipe, arrows animate to illustrate the swap.",
-            "mascot": "none"
-          },
-          {
-            "art": "A hand‑drawn ledger page flips, the mutable entry is crossed out, a new immutable entry glows, reinforcing the rule.",
-            "mascot": "none"
-          },
-          {
-            "art": "The office view returns, the sealed container sits prominently on the desk, a subtle pulse emphasizes the call‑to‑follow.",
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Immutable raw data vault",
-        "brief": "Use a light palette centered on hue 89 with soft amber accents. Cover shows a bold sticker headline in heavy black sans, numbered badge #01 top‑left, and a bright yellow highlighter underline. Each replace scene introduces one tile or icon; the eye lands first on the central graphic, then a motion cue follows the spoken word, swapping the old element for the new. The recurring numbered badge appears in the upper right of every replace panel, incrementing. Motion stays punchy with quick slide transitions. Recap returns to the office view, badge #05 fades in, and a subtle pulse invites the viewer to follow for more.",
-        "design": {
-          "layout": "sticker",
-          "background": "grid",
-          "font_pair": "archivo",
-          "transition": "fade",
-          "caption_style": "reveal",
-          "hue_family": "h5",
-          "mood": "light",
-          "motion": "punchy",
-          "palette": {
-            "bg": "#ebf9f4",
-            "ink": "#0e251c",
-            "accent": "#c610b4"
-          },
-          "variety_changes": [
-            "transition: slide -> fade",
-            "base_hue moved to 156 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t04-data-storage-basics--01/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T15:09:19Z",
-      "finished": "2026-12-25T15:12:04Z",
-      "seconds": 165.21,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "Data formats as physical blocks | terminal / bebas / zoom / grid / dark h5 | adjusted: transition: cut -> zoom; base_hue moved to 170 (away from recent colours)",
-        "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
-        "cover plate: template stripes via Inkscape + pillow with the FLUX illustration"
-      ],
-      "decisions": {
-        "world": "A dark, minimalist void with faint magenta grid lines hovering in the background, resembling a 3D design canvas.",
-        "scene_plan": [
-          {
-            "art": "A chaotic pile of crumpled, semi-transparent paper sheets and tangled wires in the lower third, lit by a single harsh magenta spot from above.",
-            "mascot": "big"
-          },
-          {
-            "art": "A single crumpled paper ball dissolving into dust on the left, while a perfect, glowing magenta cube materializes on the right, floating in mid-air.",
-            "mascot": "corner"
-          },
-          {
-            "art": "A messy, unstructured cloud of beige particles coalescing into a rigid, transparent grid structure that locks into place.",
-            "mascot": "none"
-          },
-          {
-            "art": "A jagged, broken stone slab being replaced by a smooth, reflective glass block with internal magenta light pulsing softly.",
-            "mascot": "none"
-          },
-          {
-            "art": "Two distinct zones: left side is a dim, cluttered shelf; right side is a bright, empty, clean pedestal with a spotlight.",
-            "mascot": "none"
-          },
-          {
-            "art": "A vertical conveyor belt moving perfectly identical magenta cubes upward in a seamless, rhythmic loop against a dark background.",
-            "mascot": "none"
-          },
-          {
-            "art": null,
-            "mascot": "corner"
-          }
-        ],
-        "concept": "Data formats as physical blocks",
-        "brief": "Dark purple background with bright magenta accents. Use a terminal layout where data appears as physical 3D blocks. In replace scenes, show old formats as crumpled, messy paper being swapped for clean, glowing grid blocks. The eye lands on the swap action. Final frame shows a neatly stacked column of data blocks. Motion is medium, precise, and mechanical. No text in illustrations, only the 3D shape metaphors. The mascot stands bottom-left on the cover, reacting to the mess. Ensure high contrast between the dark background and the magenta data elements.",
-        "design": {
-          "layout": "terminal",
-          "background": "grid",
-          "font_pair": "bebas",
-          "transition": "zoom",
-          "caption_style": "reveal",
-          "hue_family": "h5",
-          "mood": "dark",
-          "motion": "medium",
-          "palette": {
-            "bg": "#0d211e",
-            "ink": "#f6f9f8",
-            "accent": "#f4768b"
-          },
-          "variety_changes": [
-            "transition: cut -> zoom",
-            "base_hue moved to 170 (away from recent colours)"
-          ]
-        },
-        "illustrations": {
-          "made": 6,
-          "planned": 6,
-          "models": [
-            "cloudflare:@cf/black-forest-labs/flux-1-schnell"
-          ]
-        },
-        "design_plate": {
-          "template": "stripes",
-          "file": "/home/runner/work/guides/guides/out/lessons/data-engineering--m01-t03-core-data-formats--12/design/cover_plate.png",
-          "raster": "pillow",
-          "illustration": true
-        }
-      },
-      "models": [
-        "groq:qwen/qwen3.8-27b"
-      ],
-      "model_failures": 1
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-01T01:59:00Z",
-    "finished": "2027-01-01T02:00:50Z",
-    "seconds": 110.61,
-    "run_id": "53070184672",
+    "started": "2027-01-02T02:04:35Z",
+    "finished": "2027-01-02T02:06:25Z",
+    "seconds": 110.01,
+    "run_id": "53230271398",
     "error": null,
     "log": [
-      "Probability clouds over words | serif / editorial / fade / solid / light h3 | adjusted: font_pair: editorial -> poster",
+      "Language Model as Probability Landscape | cards / classic / fade / solid / light h2 | adjusted: base_hue moved to 80 (away from recent colours)",
       "illustrations: 6 drawn with cloudflare:@cf/black-forest-labs/flux-1-schnell",
       "cover plate: template blueprint via Inkscape + pillow with the FLUX illustration"
     ],
     "decisions": {
-      "world": "a bright modern office with a large window overlooking a city skyline, soft natural light spilling onto a wooden desk",
+      "world": "A quiet office with a large window overlooking a city skyline, soft daylight filtering onto a wooden desk.",
       "scene_plan": [
         {
-          "art": "a sleek wooden desk near a floor‑to‑ceiling window, cityscape blurred outside, a single floating glass sphere reflecting light, space above for headline",
+          "art": "A minimalist office desk scene, wooden surface, laptop closed, coffee mug, window view of city, morning light spilling onto the desk, space above empty for title.",
           "mascot": "big"
         },
         {
-          "art": "a chalkboard wall with hand‑drawn arrows, a stack of notebooks, a glowing laptop screen showing code snippets, lower half open for overlay",
+          "art": "A whiteboard wall with hand‑drawn curve graph, points rising, arrows indicating direction, soft shadows, lower half empty for overlay text.",
           "mascot": "corner"
         },
         {
-          "art": "a minimal data pipeline diagram projected onto a frosted glass panel, tubes of light connecting nodes, ambient teal glow, upper area clear for text",
+          "art": "A split desk view, left side cluttered notes, right side clean code snippet on screen, light gradient separating halves.",
           "mascot": "corner"
         },
         {
-          "art": "a split tabletop with a vintage typewriter on the left and a modern laptop on the right, soft shadows, left side dimmed, right side lit",
+          "art": "A bookshelf with outdated textbooks on left, modern AI monograph on right, subtle spotlight on the new book.",
           "mascot": "corner"
         },
         {
-          "art": null,
+          "art": "Two side‑by‑side screens, left shows raw token list, right shows probability heat map, thin divider, muted background.",
           "mascot": "none"
         },
         {
-          "art": null,
-          "mascot": "none"
-        },
-        {
-          "art": "a whiteboard with sticky notes arranged in a flow, a red X crossing an outdated diagram, a green check on the new version, space below for labels",
-          "mascot": "corner"
-        },
-        {
-          "art": "a calm evening office view with a glowing desk lamp, the city lights twinkling, a closed notebook beside a coffee mug, room ready for closing",
+          "art": "A calm office night view, desk lamp glowing, empty chair, space above for concluding text, subtle city lights.",
           "mascot": "corner"
         }
       ],
-      "concept": "Probability clouds over words",
-      "brief": "Use a light editorial style with soft pastel accents around hue 93. The background is solid white; transitions fade between scenes. Motion stays calm, letting each element appear as the voice names it. In the cover, a large serif headline centered, with one *italic accent* word, sits over the floating glass sphere; the mascot appears big bottom-left. The replace device shows a red X over old content and a green check on new, appearing in both replace scenes and animated to swap on cue. Flow scene draws a glowing pipeline line; compare splits the frame left/right. Code and terminal panels stay clean with no illustration. The recap returns to the desk setting, ending with a subtle logo in the top-right.",
+      "concept": "Language Model as Probability Landscape",
+      "brief": "Use a light pastel palette anchored at hue 306 with a complementary accent offset of 150°. Layout cards float on a solid background. The cover shows the title centered on the upper half, a bold numbered badge #01 in the top‑right, and a highlighter bar sliding in as the voice says “Language model as probability distribution”. In the flow scene the eye lands on a curved graph line; the line draws from left to right synchronized with narration. Each replace scene introduces the numbered badge again, the left panel fades while the right panel slides up. The compare scene splits the screen, the divider slides in. End with a calm desk lamp glow and a call‑to‑follow caption.",
       "design": {
-        "layout": "serif",
+        "layout": "cards",
         "background": "solid",
-        "font_pair": "editorial",
+        "font_pair": "classic",
         "transition": "fade",
-        "caption_style": "none",
-        "hue_family": "h3",
+        "caption_style": "karaoke",
+        "hue_family": "h2",
         "mood": "light",
-        "motion": "calm",
+        "motion": "medium",
         "palette": {
-          "bg": "#f2f9eb",
-          "ink": "#18250e",
-          "accent": "#1910c6"
+          "bg": "#f5f9eb",
+          "ink": "#1d250e",
+          "accent": "#102ec6"
         },
         "variety_changes": [
-          "font_pair: editorial -> poster"
+          "base_hue moved to 80 (away from recent colours)"
         ]
       },
       "illustrations": {
@@ -1111,5 +1103,5 @@
   "name": "Art Director",
   "role": "Writes the visual brief: layout, palette, type, motion, scene plan",
   "color": "#1fa3a3",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

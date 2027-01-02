@@ -1,8 +1,63 @@
 {
   "agent": "research_agent",
-  "runs": 96,
+  "runs": 98,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T01:36:09Z",
+      "finished": "2027-01-02T01:36:13Z",
+      "seconds": 4.3,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 10,
+          "approved": 6
+        },
+        "facts": [
+          "Python emphasizes readable code through indentation and includes a comprehensive standard library.",
+          "LLMs are neural networks trained on massive text corpora to perform generation, summarization, translation, and analysis.",
+          "Prompt engineering structures inputs to guide generative AI outputs, while context engineering manages surrounding metadata and tools.",
+          "ArcadeDB-embedded provides a Python package that runs the Java database inside the Python process via JPype."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T01:36:06Z",
+      "finished": "2027-01-02T01:36:09Z",
+      "seconds": 3.35,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "3 facts drafted from 6 sources; handing them to the Copyright Guard"
+      ],
+      "decisions": {
+        "sources": {
+          "found": 8,
+          "approved": 6
+        },
+        "facts": [
+          "The binomial distribution describes the probability of obtaining a specific count of successes across independent yes‑no experiments.",
+          "Large language models are neural networks trained on massive text corpora to perform tasks like generation, summarization, and translation.",
+          "A language model predicts the next tokens in natural language sequences, supporting applications such as speech recognition and machine translation."
+        ]
+      },
+      "models": [
+        "groq:openai/gpt-oss-120b"
+      ],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -273,83 +328,29 @@
         "groq:openai/gpt-oss-120b"
       ],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-26T14:25:51Z",
-      "finished": "2026-12-26T14:25:54Z",
-      "seconds": 3.58,
-      "run_id": "51960843760",
-      "error": null,
-      "log": [
-        "2 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Rust enforces immutability at compile time, enabling safe, append‑only data structures without runtime overhead.",
-          "Turbolite leverages Amazon S3 as an immutable object store to deliver sub‑250 ms cold JOIN queries."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:13:27Z",
-      "finished": "2026-12-25T21:13:28Z",
-      "seconds": 1.04,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "4 facts drafted from 6 sources; handing them to the Copyright Guard"
-      ],
-      "decisions": {
-        "sources": {
-          "found": 7,
-          "approved": 6
-        },
-        "facts": [
-          "Scanning storage accounts for about 50% of query runtime in cloud data warehouses.",
-          "Parquet is the leading columnar file format for large‑scale analytics.",
-          "Apache Drill enables interactive analysis of massive datasets using distributed query execution.",
-          "Column‑oriented storage stores data by fields, improving compression and scan efficiency."
-        ]
-      },
-      "models": [
-        "groq:openai/gpt-oss-120b"
-      ],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Language model as a probability distribution",
+    "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-01T01:37:30Z",
-    "finished": "2027-01-01T01:37:39Z",
-    "seconds": 8.53,
-    "run_id": "53070184672",
+    "started": "2027-01-02T01:36:09Z",
+    "finished": "2027-01-02T01:36:13Z",
+    "seconds": 4.3,
+    "run_id": "53230271398",
     "error": null,
     "log": [
       "4 facts drafted from 6 sources; handing them to the Copyright Guard"
     ],
     "decisions": {
       "sources": {
-        "found": 8,
+        "found": 10,
         "approved": 6
       },
       "facts": [
-        "LLMs are neural networks trained on massive text corpora for tasks like generation, summarization, translation, and analysis.",
-        "A language model predicts natural language sequences and supports speech recognition, translation, generation, OCR, routing, handwriting, grammar induction, and disaster response.",
-        "The binomial distribution gives probabilities of success counts in n independent yes‑no trials, each with probability p.",
-        "Many important probability distributions have specific names in theory and applications."
+        "Python emphasizes readable code through indentation and includes a comprehensive standard library.",
+        "LLMs are neural networks trained on massive text corpora to perform generation, summarization, translation, and analysis.",
+        "Prompt engineering structures inputs to guide generative AI outputs, while context engineering manages surrounding metadata and tools.",
+        "ArcadeDB-embedded provides a Python package that runs the Java database inside the Python process via JPype."
       ]
     },
     "models": [
@@ -360,5 +361,5 @@
   "name": "Research Agent",
   "role": "Finds fresh, sourced facts for each lesson (Wikipedia, arXiv, Hacker News, Tavily)",
   "color": "#3b8bd9",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

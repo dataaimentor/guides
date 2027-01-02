@@ -1,10 +1,11 @@
 {
   "workflow": "produce",
-  "run_id": "53070184672",
-  "finished": "2027-01-01T02:03:32Z",
+  "run_id": "53230271398",
+  "finished": "2027-01-02T02:09:55Z",
   "approved": [],
   "failed": [
-    "genai-llm-engineering--m01-t01-what-is-a-language-model--01"
+    "genai-llm-engineering--m01-t01-what-is-a-language-model--01",
+    "genai-llm-engineering--m01-t01-what-is-a-language-model--02"
   ],
-  "events": 10
+  "events": 17
 }

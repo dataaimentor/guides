@@ -1,8 +1,70 @@
 {
   "agent": "video_producer",
-  "runs": 114,
+  "runs": 116,
   "failures": 2,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T02:06:26Z",
+      "finished": "2027-01-02T02:08:32Z",
+      "seconds": 125.94,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "rendered 53.07s, 1274 frames, voice am_michael, text scale 0.80-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 53.07,
+          "frames": 1274,
+          "voice": "am_michael",
+          "text_scale": [
+            0.88,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.8
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T02:04:38Z",
+      "finished": "2027-01-02T02:06:29Z",
+      "seconds": 111.13,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "rendered 60.49s, 1452 frames, voice am_michael, text scale 0.76-1.00"
+      ],
+      "decisions": {
+        "render": {
+          "duration_sec": 60.49,
+          "frames": 1452,
+          "voice": "am_michael",
+          "text_scale": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0.76
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -311,77 +373,32 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "failed",
-      "started": "2026-12-25T15:12:55Z",
-      "finished": "2026-12-25T15:13:23Z",
-      "seconds": 28.53,
-      "run_id": "51801065029",
-      "error": "ValueError: operands could not be broadcast together with shapes (1678352,) (1678351,) ",
-      "log": [],
-      "decisions": {},
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T15:12:04Z",
-      "finished": "2026-12-25T15:13:30Z",
-      "seconds": 86.54,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "rendered 49.2s, 1181 frames, voice am_michael, text scale 1.00-1.00"
-      ],
-      "decisions": {
-        "render": {
-          "duration_sec": 49.2,
-          "frames": 1181,
-          "voice": "am_michael",
-          "text_scale": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "ok",
-    "started": "2027-01-01T02:00:52Z",
-    "finished": "2027-01-01T02:02:30Z",
-    "seconds": 97.69,
-    "run_id": "53070184672",
+    "started": "2027-01-02T02:06:26Z",
+    "finished": "2027-01-02T02:08:32Z",
+    "seconds": 125.94,
+    "run_id": "53230271398",
     "error": null,
     "log": [
-      "rendered 49.8s, 1195 frames, voice am_michael, text scale 0.88-1.00"
+      "rendered 53.07s, 1274 frames, voice am_michael, text scale 0.80-1.00"
     ],
     "decisions": {
       "render": {
-        "duration_sec": 49.8,
-        "frames": 1195,
+        "duration_sec": 53.07,
+        "frames": 1274,
         "voice": "am_michael",
         "text_scale": [
+          0.88,
           1,
           1,
           1,
           1,
           1,
-          1,
-          1,
-          1,
-          0.88
+          0.8
         ]
       }
     },
@@ -391,5 +408,5 @@
   "name": "Video Producer",
   "role": "Renders scenes, Kokoro voice-over and the final MP4",
   "color": "#9b4dff",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

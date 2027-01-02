@@ -1,8 +1,59 @@
 {
   "agent": "copyright_guard",
-  "runs": 84,
+  "runs": 86,
   "failures": 0,
   "recent": [
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "ok",
+      "started": "2027-01-02T01:36:13Z",
+      "finished": "2027-01-02T01:36:13Z",
+      "seconds": 0.02,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "approved 4 of 4 facts from 4 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 4,
+          "of": 4,
+          "sources": [
+            "Wikipedia (open)",
+            "arXiv (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "ok",
+      "started": "2027-01-02T01:36:09Z",
+      "finished": "2027-01-02T01:36:09Z",
+      "seconds": 0.02,
+      "run_id": "53230271398",
+      "error": null,
+      "log": [
+        "approved 3 of 3 facts from 3 sources"
+      ],
+      "decisions": {
+        "approved": {
+          "facts": 3,
+          "of": 3,
+          "sources": [
+            "Wikipedia (open)",
+            "Wikipedia (open)",
+            "Wikipedia (open)"
+          ]
+        }
+      },
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "ok",
@@ -249,65 +300,15 @@
       },
       "models": [],
       "model_failures": 0
-    },
-    {
-      "subject": "Listing Parquet files on HDFS vs S3",
-      "status": "ok",
-      "started": "2026-12-25T21:13:28Z",
-      "finished": "2026-12-25T21:13:28Z",
-      "seconds": 0.02,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "approved 4 of 4 facts from 4 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 4,
-          "of": 4,
-          "sources": [
-            "Wikipedia (open)",
-            "arXiv (open)",
-            "arXiv (open)",
-            "Wikipedia (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
-    },
-    {
-      "subject": "Immutable storage for raw data",
-      "status": "ok",
-      "started": "2026-12-25T21:13:27Z",
-      "finished": "2026-12-25T21:13:27Z",
-      "seconds": 0.02,
-      "run_id": "51848736193",
-      "error": null,
-      "log": [
-        "approved 2 of 2 facts from 2 sources"
-      ],
-      "decisions": {
-        "approved": {
-          "facts": 2,
-          "of": 2,
-          "sources": [
-            "Wikipedia (open)",
-            "github.com (open)"
-          ]
-        }
-      },
-      "models": [],
-      "model_failures": 0
     }
   ],
   "last": {
-    "subject": "Language model as a probability distribution",
+    "subject": "Chain‑rule computation in Python",
     "status": "ok",
-    "started": "2027-01-01T01:37:39Z",
-    "finished": "2027-01-01T01:37:39Z",
-    "seconds": 0.03,
-    "run_id": "53070184672",
+    "started": "2027-01-02T01:36:13Z",
+    "finished": "2027-01-02T01:36:13Z",
+    "seconds": 0.02,
+    "run_id": "53230271398",
     "error": null,
     "log": [
       "approved 4 of 4 facts from 4 sources"
@@ -318,7 +319,7 @@
         "of": 4,
         "sources": [
           "Wikipedia (open)",
-          "Wikipedia (open)",
+          "arXiv (open)",
           "Wikipedia (open)",
           "Wikipedia (open)"
         ]
@@ -330,5 +331,5 @@
   "name": "Copyright Guard",
   "role": "Approves sources, blocks copied wording or code, writes the caption credits",
   "color": "#7a5c3e",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }

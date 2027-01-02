@@ -1,8 +1,34 @@
 {
   "agent": "video_qa",
-  "runs": 112,
-  "failures": 1,
+  "runs": 114,
+  "failures": 3,
   "recent": [
+    {
+      "subject": "Language model as a probability distribution",
+      "status": "failed",
+      "started": "2027-01-02T02:08:33Z",
+      "finished": "2027-01-02T02:08:53Z",
+      "seconds": 20.16,
+      "run_id": "53230271398",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
+    {
+      "subject": "Chain‑rule computation in Python",
+      "status": "failed",
+      "started": "2027-01-02T02:06:30Z",
+      "finished": "2027-01-02T02:06:45Z",
+      "seconds": 14.86,
+      "run_id": "53230271398",
+      "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
+      "log": [],
+      "decisions": {},
+      "models": [],
+      "model_failures": 0
+    },
     {
       "subject": "Language model as a probability distribution",
       "status": "failed",
@@ -905,213 +931,15 @@
       },
       "models": [],
       "model_failures": 9
-    },
-    {
-      "subject": ":null",
-      "status": "ok",
-      "started": "2026-12-25T15:13:31Z",
-      "finished": "2026-12-25T15:16:02Z",
-      "seconds": 151.68,
-      "run_id": "51801065029",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 3
-    },
-    {
-      "subject": "scenario",
-      "status": "ok",
-      "started": "2026-12-24T21:47:31Z",
-      "finished": "2026-12-24T21:50:00Z",
-      "seconds": 149.72,
-      "run_id": "51668061813",
-      "error": null,
-      "log": [
-        "APPROVED - 12/12 checks passed"
-      ],
-      "decisions": {
-        "qa": {
-          "approved": true,
-          "passed": 12,
-          "total": 12,
-          "failed": [],
-          "warnings": [],
-          "checks": [
-            {
-              "check": "container",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "length",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "av_drift",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "layout",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "black_frames",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "frozen_video",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "logo",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "ocr_readability",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "loudness",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "voice_matches_script",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            },
-            {
-              "check": "scene_sync",
-              "ok": true,
-              "skipped": false,
-              "advisory": true
-            },
-            {
-              "check": "vision_review",
-              "ok": true,
-              "skipped": false,
-              "advisory": false
-            }
-          ]
-        }
-      },
-      "models": [
-        "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct"
-      ],
-      "model_failures": 3
     }
   ],
   "last": {
     "subject": "Language model as a probability distribution",
     "status": "failed",
-    "started": "2027-01-01T02:02:30Z",
-    "finished": "2027-01-01T02:02:51Z",
-    "seconds": 20.82,
-    "run_id": "53070184672",
+    "started": "2027-01-02T02:08:33Z",
+    "finished": "2027-01-02T02:08:53Z",
+    "seconds": 20.16,
+    "run_id": "53230271398",
     "error": "TypeError: open() got an unexpected keyword argument 'metadata_errors'",
     "log": [],
     "decisions": {},
@@ -1121,5 +949,5 @@
   "name": "Video QA",
   "role": "Frame-by-frame review of text, logo, audio and sync; approves or sends back",
   "color": "#c2185b",
-  "updated": "2027-01-01T02:03:32Z"
+  "updated": "2027-01-02T02:09:55Z"
 }
